@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Earth Online · 原创行星经纬与等高线粒子官网</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html,body { width:100%; height:100%; overflow:hidden; background:#02050c; color:#f4f8ff; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Display",sans-serif; -webkit-font-smoothing:antialiased; }
+    .mono { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    canvas { position:fixed; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; }
+    canvas.drag { cursor:grabbing; }
+
+    header { position:fixed; top:0; left:0; right:0; z-index:20; height:64px; padding:0 36px; display:flex; align-items:center; justify-content:space-between; pointer-events:none; }
+    header>* { pointer-events:auto; }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .brand strong { font-size:14.5px; font-weight:650; letter-spacing:.08em; }
+    .nav { display:flex; gap:26px; font-size:12.5px; color:#9eb0c8; }
+    .nav span { cursor:pointer; transition:.15s; }
+    .nav span:hover, .nav span.on { color:#fff; }
+    .top-cta { border:1px solid rgba(100,228,255,.38); padding:8px 18px; border-radius:999px; background:rgba(8,22,42,.68); color:#e8f8ff; font-size:12px; font-weight:600; cursor:pointer; backdrop-filter:blur(10px); }
+    .top-cta:hover { background:#5ee4ff; color:#020812; }
+
+    .center-hero { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); z-index:12; text-align:center; width:min(740px, 88vw); pointer-events:none; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:10.5px; letter-spacing:.18em; color:#7de6ff; margin-bottom:14px; }
+    .eyebrow i { width:6px; height:6px; border-radius:50%; background:#ffbe6b; box-shadow:0 0 10px #ffbe6b; display:block; }
+    .center-hero h1 { font-size:clamp(34px,4.8vw,64px); font-weight:580; line-height:1.12; letter-spacing:-.04em; color:#ffffff; text-shadow:0 8px 36px rgba(0,0,0,.92); }
+    .center-hero p { margin:16px auto 0; max-width:480px; font-size:14px; line-height:1.74; color:#bfd2e8; text-shadow:0 4px 20px rgba(0,0,0,.92); }
+    .center-acts { margin-top:26px; display:flex; justify-content:center; gap:12px; pointer-events:auto; }
+    .btn-main { border:0; padding:12px 26px; border-radius:999px; background:linear-gradient(135deg,#0ea5e9,#38bdf8); color:#020914; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:0 10px 32px rgba(14,165,233,.46); transition:.15s; }
+    .btn-main:hover { filter:brightness(1.1); transform:translateY(-1px); }
+    .btn-ghost { border:1px solid rgba(255,255,255,.22); padding:12px 20px; border-radius:999px; background:rgba(4,10,22,.62); backdrop-filter:blur(10px); color:#e6f2ff; font-size:13px; cursor:pointer; }
+    .btn-ghost:hover { border-color:rgba(125,230,255,.65); }
+
+    .bot { position:fixed; left:0; right:0; bottom:24px; z-index:15; display:flex; flex-direction:column; align-items:center; gap:10px; pointer-events:none; }
+    .seg { pointer-events:auto; display:inline-flex; gap:4px; padding:4px; border-radius:999px; background:rgba(5,12,26,.76); border:1px solid rgba(100,228,255,.24); backdrop-filter:blur(12px); }
+    .seg button { border:0; background:transparent; color:#9eb8d6; font-size:11.5px; padding:6px 14px; border-radius:999px; cursor:pointer; transition:.15s; }
+    .seg button.on { background:#38bdf8; color:#020914; font-weight:700; }
+    .cap { font-size:10px; letter-spacing:.12em; color:#7390b2; }
+
+    .modal-bg { position:fixed; inset:0; z-index:30; background:rgba(0,0,0,.76); backdrop-filter:blur(10px); display:none; align-items:center; justify-content:center; padding:18px; }
+    .modal-bg.open { display:flex; }
+    .modal { width:min(430px,100%); background:#071120; border:1px solid rgba(100,228,255,.30); border-radius:18px; padding:24px; }
+    .modal h3 { font-size:19px; margin-bottom:6px; }
+    .modal .mc { font-size:11px; color:#7de6ff; margin-bottom:12px; }
+    .modal p { font-size:13px; color:#b8cce2; line-height:1.72; margin-bottom:16px; }
+    .mrow { display:flex; gap:8px; }
+    .mrow input { flex:1; height:40px; border-radius:8px; border:1px solid rgba(255,255,255,.22); background:#02060f; color:#fff; padding:0 12px; font-size:13px; }
+    .mmsg { margin-top:10px; font-size:12px; color:#7ef0c4; display:none; }
+  </style>
+</head>
+<body>
+  <canvas id="gl"></canvas>
+
+  <header>
+    <a class="brand" href="javascript:void(0)">
+      <svg width="26" height="26" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="13" stroke="#fff" stroke-width="1.4"/>
+        <ellipse cx="20" cy="20" rx="19" ry="6.2" transform="rotate(-28 20 20)" stroke="#5ee4ff" stroke-width="1.4"/>
+        <circle cx="33" cy="12" r="2.2" fill="#ffbe6b"/>
+      </svg>
+      <strong>EARTH ONLINE</strong>
+    </a>
+    <nav class="nav">
+      <span class="on">行星视界</span>
+      <span>珠峰 1:1 实景</span>
+      <span>全球 16 地标</span>
+      <span>3DGS 空间引擎</span>
+    </nav>
+    <button type="button" class="top-cta" id="top-cta">进入内测 ↗</button>
+  </header>
+
+  <main class="center-hero">
+    <div class="eyebrow mono"><i></i>FORMABLE WORLDS · ORIGINAL GEODESIC FIELD</div>
+    <h1>从看见世界，<br/>到走进世界。</h1>
+    <p>原创地球经纬星环与实时等高线粒子视界——以 1:1 真实高程 DEM 与 3DGS 重构珠峰及全球 16 处实景，向首批 200 位探索先锋开放内测。</p>
+    <div class="center-acts">
+      <button type="button" class="btn-main" id="hero-cta">凭邀请码进入内测 ↗</button>
+      <button type="button" class="btn-ghost" id="btn-wave">触发空间引力脉冲 ◎</button>
+    </div>
+  </main>
+
+  <div class="bot">
+    <div class="seg" role="group" aria-label="原创地球粒子形态">
+      <button type="button" class="on" data-mode="0">行星经纬环 · Meridian</button>
+      <button type="button" data-mode="1">等高线山海 · Iso-Topo</button>
+      <button type="button" data-mode="2">双极极光场 · Aurora</button>
+    </div>
+    <div class="cap mono">ORIGINAL PLANETARY GEODESIC TOPOLOGY · 36,000 LIVE 3D PARTICLES · DRAG TO ORBIT</div>
+  </div>
+
+  <div class="modal-bg" id="modal-bg">
+    <div class="modal">
+      <h3>Earth Online · 封闭内测入口</h3>
+      <div class="mc mono">DEMO CODES: EARTH-2026 / MOCK-8888 · v0.9.4-beta</div>
+      <p>输入邀请码即可原位解锁 iOS TestFlight、macOS、Windows 与 Web 实景体验。</p>
+      <div class="mrow">
+        <input id="m-in" class="mono" value="EARTH-2026" />
+        <button type="button" class="btn-main" style="padding:0 18px" id="m-go">验证</button>
+        <button type="button" class="btn-ghost" style="padding:0 14px" id="m-close">关闭</button>
+      </div>
+      <div class="mmsg mono" id="m-msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('modal-bg');
+    document.getElementById('top-cta').onclick = () => modal.classList.add('open');
+    document.getElementById('hero-cta').onclick = () => modal.classList.add('open');
+    document.getElementById('m-close').onclick = () => modal.classList.remove('open');
+    modal.onclick = e => { if (e.target === modal) modal.classList.remove('open'); };
+    document.getElementById('m-go').onclick = () => {
+      const v = document.getElementById('m-in').value.trim().toUpperCase();
+      const m = document.getElementById('m-msg'); m.style.display = 'block';
+      if (v === 'EARTH-2026' || v === 'MOCK-8888') { m.style.color = '#7ef0c4'; m.textContent = '✓ 邀请码已验证 · iOS / macOS / Windows / Web 通道已解锁'; }
+      else { m.style.color = '#ff9c9c'; m.textContent = '请输入 EARTH-2026 或 MOCK-8888'; }
+    };
+
+    // 100% ORIGINAL Earth Online 3-Mode Geodesic Particle Topology (ZERO Gemini 4-point star logo!)
+    const vsSrc = `#version 300 es
+      in vec3 aM0, aM1, aM2, aSeed;
+      uniform mat4 uProj;
+      uniform float uTime, uDpr, uW0, uW1, uW2, uPulse;
+      uniform vec2 uRot, uMouse;
+      out vec3 vCol; out float vAlpha;
+
+      void main() {
+        vec3 base = aM0 * uW0 + aM1 * uW1 + aM2 * uW2;
+
+        // Living orbital flow + topographic breathing wave
+        float ang = uTime * (0.14 + aSeed.x * 0.12) * (aSeed.y > 0.5 ? 1.0 : -0.75);
+        float ca = cos(ang * 0.35), sa = sin(ang * 0.35);
+        vec3 pos = vec3(base.x * ca - base.z * sa, base.y + sin(base.x * 1.4 + uTime * 0.9 + aSeed.z * 6.28) * 0.08, base.x * sa + base.z * ca);
+
+        // Gravitational pulse ring expanding smoothly outward
+        float rLen = length(pos.xy);
+        float pWave = uPulse * 0.55 * exp(-pow((rLen - (1.4 + (1.0 - uPulse) * 3.8)) * 1.6, 2.0));
+        pos += normalize(pos + vec3(1e-4)) * pWave;
+
+        // Fluid cursor interaction
+        vec2 mW = uMouse * vec2(4.4, 2.6);
+        vec2 toM = pos.xy - mW;
+        float dM = length(toM);
+        float push = exp(-dM * dM * 0.42) * 0.44;
+        pos.xy += normalize(toM + vec2(1e-4)) * push;
+        pos.z += push * 0.75;
+
+        // Smooth 3D camera orbit
+        float ry = uRot.x * 0.65 + sin(uTime * 0.20) * 0.12;
+        float rx = uRot.y * 0.48 + cos(uTime * 0.16) * 0.08;
+        float cy = cos(ry), sy = sin(ry), cx = cos(rx), sx = sin(rx);
+        vec3 p1 = vec3(pos.x * cy - pos.z * sy, pos.y, pos.x * sy + pos.z * cy);
+        vec3 p2 = vec3(p1.x, p1.y * cx - p1.z * sx, p1.y * sx + p1.z * cx);
+        p2.z -= 7.4;
+
+        gl_Position = uProj * vec4(p2, 1.0);
+        float depth = clamp((p2.z + 11.5) / 7.5, 0.0, 1.0);
+        float sparkle = pow(aSeed.z, 6.0);
+        gl_PointSize = max(1.3, uDpr * (1.45 + depth * 1.65 + sparkle * 2.2 + push * 1.8));
+
+        // Original Earth Online palette: Deep Ocean Cobalt -> Glacial Aurora Cyan -> Warm Alpine Summit Gold!
+        vec3 ocean = vec3(0.08, 0.34, 0.94);
+        vec3 glacial = vec3(0.26, 0.88, 1.00);
+        vec3 gold = vec3(1.00, 0.72, 0.36);
+        vec3 col = mix(ocean, glacial, clamp(0.32 + depth * 0.68, 0.0, 1.0));
+        float isGoldBand = smoothstep(0.76, 0.96, aSeed.x);
+        col = mix(col, gold, isGoldBand * (0.68 + uW1 * 0.25));
+        vCol = mix(col, vec3(0.96, 0.99, 1.0), sparkle * 0.75 + push * 0.42);
+        float twinkle = 0.74 + 0.26 * sin(uTime * (1.9 + aSeed.x * 3.0) + aSeed.y * 26.0);
+        vAlpha = (0.24 + depth * 0.68 + sparkle * 0.32 + push * 0.32) * twinkle;
+      }
+    `;
+    const fsSrc = `#version 300 es
+      precision mediump float; in vec3 vCol; in float vAlpha; out vec4 fragColor;
+      void main() {
+        float r = length(gl_PointCoord - 0.5) * 2.0;
+        float a = vAlpha * (1.0 - smoothstep(0.10, 1.0, r));
+        if (a < 0.005) discard;
+        fragColor = vec4(vCol, a);
+      }
+    `;
+
+    (function boot() {
+      const canvas = document.getElementById('gl');
+      const gl = canvas.getContext('webgl2', { alpha: false, antialias: true });
+      if (!gl) return;
+      const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      const gpuStr = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '') : String(gl.getParameter(gl.RENDERER) || '');
+      const isSW = /swiftshader|llvmpipe|software|mesa offscreen/i.test(gpuStr);
+
+      const cSh = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh)); return sh; };
+      const prog = gl.createProgram(); gl.attachShader(prog, cSh(gl.VERTEX_SHADER, vsSrc)); gl.attachShader(prog, cSh(gl.FRAGMENT_SHADER, fsSrc)); gl.linkProgram(prog);
+      gl.useProgram(prog);
+
+      const N = 36000;
+      const m0 = new Float32Array(N * 3), m1 = new Float32Array(N * 3), m2 = new Float32Array(N * 3), seed = new Float32Array(N * 3);
+      let s = 20268848; const rnd = () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; };
+
+      for (let i = 0; i < N; i++) {
+        // MODE 0: Original Earth Planetary Eclipse Horizon + Twin Intersecting Tilted Geodesic Meridian Rings!
+        if (i < 16000) {
+          // Circular Planetary Eclipse Aperture framing centered copy cleanly!
+          const a = rnd() * Math.PI * 2;
+          const r = 2.05 + Math.pow(rnd(), 2.2) * 2.45;
+          m0[i*3] = Math.cos(a) * r * 1.18;
+          m0[i*3+1] = Math.sin(a) * r * 0.96;
+          m0[i*3+2] = (rnd() - 0.5) * (0.6 + (r - 2.0) * 0.8);
+        } else if (i < 27000) {
+          // Primary 23.4° tilted Equatorial Orbital Ribbon
+          const a = rnd() * Math.PI * 2;
+          const r = 2.75 + Math.pow(rnd(), 1.5) * 1.85;
+          const px = Math.cos(a) * r * 1.35, py = (rnd() - 0.5) * 0.28, pz = Math.sin(a) * r;
+          const t = -0.40, ct = Math.cos(t), st = Math.sin(t);
+          m0[i*3] = px * ct - py * st; m0[i*3+1] = px * st + py * ct; m0[i*3+2] = pz;
+        } else {
+          // Counter-tilted Meridian Arc
+          const a = rnd() * Math.PI * 2;
+          const r = 2.55 + Math.pow(rnd(), 1.6) * 1.45;
+          const px = Math.cos(a) * r, py = (rnd() - 0.5) * 0.24, pz = Math.sin(a) * r;
+          const t = 0.72, ct = Math.cos(t), st = Math.sin(t);
+          m0[i*3] = px * ct - py * st; m0[i*3+1] = px * st + py * ct; m0[i*3+2] = pz;
+        }
+
+        // MODE 1: 3D Undulating Topographic Elevation Iso-Contour Relief (Himalayan Ridge Waves!)
+        const gx = (rnd() - 0.5) * 8.6;
+        const gz = (rnd() - 0.5) * 6.4;
+        const ringBand = Math.floor(rnd() * 14) / 14;
+        const distC = Math.hypot(gx * 0.72, gz * 0.95);
+        const h = (Math.exp(-distC * distC * 0.22) * 1.65 + Math.sin(gx * 1.1) * Math.cos(gz * 1.1) * 0.45);
+        // Quantize slightly toward elevation contour lines!
+        const qH = Math.round(h * 5.0) / 5.0 * 0.62 + h * 0.38;
+        m1[i*3] = gx;
+        m1[i*3+1] = qH - 1.05 + (ringBand - 0.5) * 0.06;
+        m1[i*3+2] = gz;
+
+        // MODE 2: Twin Polar Magnetic Aurora Ribbons flowing across space!
+        const u = rnd() * Math.PI * 2;
+        const pole = (i % 2 === 0) ? 1 : -1;
+        const rL = 1.9 + Math.pow(rnd(), 1.4) * 2.5;
+        const ribbon = Math.sin(u * 2.0 + pole * 0.8) * 0.85;
+        m2[i*3] = Math.cos(u) * rL * 1.25;
+        m2[i*3+1] = pole * (1.25 + Math.abs(Math.sin(u * 1.5)) * 1.15) + ribbon * 0.45 + (rnd() - 0.5) * 0.45;
+        m2[i*3+2] = Math.sin(u) * rL;
+
+        seed[i*3] = rnd(); seed[i*3+1] = rnd(); seed[i*3+2] = rnd();
+      }
+
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+      const bind3 = (name, arr) => {
+        const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+        const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 3, gl.FLOAT, false, 0, 0);
+      };
+      bind3('aM0', m0); bind3('aM1', m1); bind3('aM2', m2); bind3('aSeed', seed);
+
+      let rw = 1, rh = 1, dpr = 1;
+      function resize() {
+        rw = Math.max(300, innerWidth); rh = Math.max(300, innerHeight);
+        dpr = isSW ? 1.0 : Math.min(devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rw * dpr); canvas.height = Math.round(rh * dpr);
+        gl.viewport(0, 0, canvas.width, canvas.height);
+      }
+      addEventListener('resize', resize); resize();
+
+      let targetMode = 0, w0 = 1, w1 = 0, w2 = 0, pulse = 0, rotX = 0, rotY = 0.16, mx = 0, my = 0, drag = null;
+      const mBtns = document.querySelectorAll('[data-mode]');
+      mBtns.forEach(b => b.onclick = () => {
+        targetMode = Number(b.dataset.mode); pulse = 0.85;
+        mBtns.forEach(x => x.classList.toggle('on', x === b));
+      });
+      document.getElementById('btn-wave').onclick = () => { pulse = 1.0; };
+
+      canvas.addEventListener('pointerdown', e => { drag = { lx: e.clientX, ly: e.clientY }; canvas.classList.add('drag'); });
+      addEventListener('pointermove', e => {
+        mx = (e.clientX / rw) * 2 - 1; my = 1 - (e.clientY / rh) * 2;
+        if (!drag) return;
+        rotX += (e.clientX - drag.lx) / rh * 2.2;
+        rotY = Math.max(-1.0, Math.min(1.0, rotY + (e.clientY - drag.ly) / rh * 2.2));
+        drag.lx = e.clientX; drag.ly = e.clientY;
+      });
+      addEventListener('pointerup', () => { drag = null; canvas.classList.remove('drag'); });
+
+      function persp(fov, asp, n, f) {
+        const t = 1 / Math.tan(fov * Math.PI / 360), nf = 1 / (n - f);
+        return new Float32Array([t/asp,0,0,0, 0,t,0,0, 0,0,(f+n)*nf,-1, 0,0,2*f*n*nf,0]);
+      }
+
+      let last = performance.now(), simT = 0;
+      function frame(now) {
+        const f0 = performance.now();
+        const dt = Math.min(0.05, (now - last) / 1000); last = now; simT += dt;
+        const k = 1 - Math.exp(-dt * 4.5);
+        w0 += ((targetMode === 0 ? 1 : 0) - w0) * k;
+        w1 += ((targetMode === 1 ? 1 : 0) - w1) * k;
+        w2 += ((targetMode === 2 ? 1 : 0) - w2) * k;
+        pulse = Math.max(0, pulse - dt * 1.4);
+
+        gl.clearColor(0.008, 0.018, 0.042, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+        gl.useProgram(prog);
+        gl.uniformMatrix4fv(gl.getUniformLocation(prog, 'uProj'), false, persp(44, rw / rh, 0.1, 40));
+        gl.uniform1f(gl.getUniformLocation(prog, 'uTime'), simT);
+        gl.uniform1f(gl.getUniformLocation(prog, 'uDpr'), dpr);
+        gl.uniform1f(gl.getUniformLocation(prog, 'uW0'), w0);
+        gl.uniform1f(gl.getUniformLocation(prog, 'uW1'), w1);
+        gl.uniform1f(gl.getUniformLocation(prog, 'uW2'), w2);
+        gl.uniform1f(gl.getUniformLocation(prog, 'uPulse'), pulse);
+        gl.uniform2f(gl.getUniformLocation(prog, 'uRot'), rotX + mx * 0.22, rotY + my * 0.16);
+        gl.uniform2f(gl.getUniformLocation(prog, 'uMouse'), mx, my);
+        gl.bindVertexArray(vao);
+        gl.drawArrays(gl.POINTS, 0, N);
+
+        const ms = performance.now() - f0;
+        if (isSW || ms > 34) setTimeout(() => requestAnimationFrame(frame), Math.min(180, Math.max(70, Math.round(ms * 1.3))));
+        else requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>

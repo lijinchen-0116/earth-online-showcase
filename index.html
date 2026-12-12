@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Earth Online（地球 Online）· 终选六版官网全览与实机交互展厅</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --bg:#05070c; --panel:#0c111b; --card:#101624;
+      --line:rgba(255,255,255,.10); --fg:#f3f6fc; --muted:#95a3b8;
+    }
+    html, body { height:100%; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif; -webkit-font-smoothing:antialiased; }
+    body { padding:10px; display:flex; flex-direction:column; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .app {
+      width:100%; max-width:1440px; margin:0 auto; flex:1; min-height:0;
+      background:var(--panel); border:1px solid var(--line); border-radius:14px;
+      display:flex; flex-direction:column; overflow:hidden;
+      box-shadow:0 24px 64px rgba(0,0,0,.65);
+    }
+    .topbar {
+      flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:8px 12px; border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(16,22,36,.95), rgba(11,16,26,.92));
+    }
+    .brand { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+    .brand-txt strong { display:block; font-size:12px; letter-spacing:.08em; color:#fff; }
+    .brand-txt small { display:block; font-size:9px; color:#7f90aa; letter-spacing:.06em; }
+    .tabs { display:flex; align-items:center; gap:5px; overflow-x:auto; scrollbar-width:none; padding:2px 0; }
+    .tabs::-webkit-scrollbar { display:none; }
+    .tab {
+      border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.035); color:#c4d2e6;
+      font-size:11px; padding:5px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+      transition:.14s ease; display:inline-flex; align-items:center; gap:5px;
+    }
+    .tab:hover { background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.24); }
+    .tab.active { background:#ffffff; border-color:#ffffff; color:#050810; font-weight:650; }
+    .tab .dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
+    .right-acts { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .pill-btn {
+      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#dce7f8;
+      font-size:10.5px; padding:5px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+      text-decoration:none; display:inline-flex; align-items:center; gap:4px; transition:.14s;
+    }
+    .pill-btn:hover { background:rgba(255,255,255,.15); color:#fff; }
+    .pill-btn.primary { background:rgba(111,220,255,.18); border-color:rgba(111,220,255,.45); color:#a6ecff; }
+
+    .grid-wrap {
+      flex:1; min-height:0; overflow-y:auto; padding:12px;
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-auto-rows:minmax(220px, 1fr);
+      gap:12px; background:radial-gradient(ellipse at 50% 0%, rgba(36,78,148,.14), transparent 65%);
+    }
+    .grid-wrap[hidden] { display:none !important; }
+    .ecard {
+      background:var(--card); border:1px solid rgba(255,255,255,.10); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column; cursor:pointer;
+      transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    }
+    .ecard:hover { transform:translateY(-2px); border-color:rgba(130,214,255,.55); box-shadow:0 14px 32px rgba(0,0,0,.55); }
+    .ethumb { position:relative; flex:1; min-height:130px; background:#000; overflow:hidden; }
+    .ethumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
+    .ecard:hover .ethumb img { transform:scale(1.03); }
+    .ebadge {
+      position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; gap:5px;
+      padding:3px 8px; border-radius:999px; background:rgba(4,7,14,.78);
+      border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px);
+      font-size:10px; color:#fff; font-weight:620;
+    }
+    .ebadge i { width:5px; height:5px; border-radius:50%; display:block; }
+    .elaunch {
+      position:absolute; right:8px; bottom:8px; padding:4px 10px; border-radius:999px;
+      background:rgba(255,255,255,.93); color:#050810; font-size:10.5px; font-weight:680;
+      box-shadow:0 6px 16px rgba(0,0,0,.55); transition:.15s;
+    }
+    .ecard:hover .elaunch { background:#7ee4ff; }
+    .emeta {
+      padding:8px 10px 9px; display:flex; flex-direction:column; gap:3px;
+      background:linear-gradient(180deg, rgba(16,22,36,.92), rgba(12,17,27,.98));
+      border-top:1px solid rgba(255,255,255,.07);
+    }
+    .emeta-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .emeta h3 { font-size:12.5px; font-weight:640; color:#f4f7fc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .vote-btn {
+      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#b8c8de;
+      font-size:10px; padding:2px 7px; border-radius:999px; cursor:pointer; flex-shrink:0; transition:.14s;
+    }
+    .vote-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .vote-btn.voted { background:rgba(52,211,153,.20); border-color:#5eead4; color:#8ef7cf; font-weight:650; }
+    .emeta p { font-size:10.5px; color:#8f9eb5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .stage-wrap { flex:1; min-height:0; display:flex; flex-direction:column; padding:8px 10px 9px; gap:7px; background:#070a12; }
+    .stage-wrap[hidden] { display:none !important; }
+    .stage-vp { position:relative; flex:1; min-height:0; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#000; }
+    .stage-vp iframe { width:100%; height:100%; border:0; display:block; background:#000; }
+    .stage-foot { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:#b6c6dd; }
+    .stage-desc { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .stage-ctl { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+
+    @media (max-width:960px) { .grid-wrap { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    @media (max-width:600px) { .grid-wrap { grid-template-columns:1fr; } .brand-txt small { display:none; } }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+          <circle cx="20" cy="20" r="13" stroke="#fff" stroke-width="1.8"/>
+          <ellipse cx="20" cy="20" rx="19" ry="6.2" transform="rotate(-34 20 20)" stroke="#6fdcff" stroke-width="1.8"/>
+        </svg>
+        <div class="brand-txt">
+          <strong>EARTH ONLINE</strong>
+          <small class="mono">6 FINALIST EDITIONS · LIVE INTERACTIVE</small>
+        </div>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="官网版本切换"></nav>
+      <div class="right-acts">
+        <button type="button" class="pill-btn" id="btn-fs">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <section class="grid-wrap" id="grid-wrap"></section>
+
+    <section class="stage-wrap" id="stage-wrap" hidden>
+      <div class="stage-vp" id="stage-vp"></div>
+      <div class="stage-foot">
+        <div class="stage-desc" id="stage-desc"></div>
+        <div class="stage-ctl">
+          <a class="pill-btn" id="btn-open-raw" target="_blank" rel="noopener">新窗口独享 ↗</a>
+          <button type="button" class="pill-btn" id="btn-prev">‹ 上一版</button>
+          <button type="button" class="pill-btn" id="btn-next">下一版 ›</button>
+          <button type="button" class="pill-btn primary" id="btn-back-grid">返回总览 ⊞</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const EDITIONS = [{"id": "e5", "num": "01", "code": "E5", "tab": "炽橙玻璃", "pos": "center 60%", "tag": "吹制玻璃流体 × 6景活态透镜", "accent": "#ff8c2e", "title": "炽橙吹制玻璃流体 × 实景凝结", "short": "无框纯黑剧场 · 划开透出 6 大实景并支持 3D 视差漫游", "tips": "点击画面或横向划开凝结实景 · 点 ‹ / › 或滚轮切换 6 大地标", "href": "eo_apple_fluid_world.html", "img": "portal_thumbs/e5.webp"}, {"id": "v1", "num": "02", "code": "V1", "tab": "地球倾角", "pos": "center center", "tag": "地球倾角 × 液态水弹流穹顶", "accent": "#ffd28e", "title": "地球倾角 · 液态水弹流穹顶", "short": "-9.5° 行星倾角 · 宽窄电影画幅双向洋流 · 剧场聚光", "tips": "移动鼠标感受景深聚光与坐标微标 · 拖拽四向无限漫游 · 点击进入地标", "href": "eo_v1_liquid_globe.html", "img": "portal_thumbs/v1.webp"}, {"id": "v2", "num": "03", "code": "V2", "tab": "3D珠峰", "pos": "center center", "tag": "120km 3D 珠峰 × 实时天气与代码", "accent": "#5ecbff", "title": "无边界 120km 3D 珠峰群山", "short": "零蓝边 360° 真实珠峰 · 晴雪 / 暴雪 / 日照金山 + 空间代码", "tips": "拖拽 360° 旋转珠峰群山 · 底部一键切换晴雪旗云 / 暴雪风吟 / 日照金山", "href": "v2_everest_code_live.html", "img": "portal_thumbs/v2.webp"}, {"id": "e11", "num": "04", "code": "#11", "tab": "等高线", "pos": "center center", "tag": "满屏 PBR 珠峰 × 悬停热区唤醒", "accent": "#6ce5ff", "title": "等高线全域 × 悬停唤醒超清珠峰", "short": "鼠标移到哪块，哪块柔和羽化显影 1792px 超清 PBR 高模", "tips": "在山体上自由移动鼠标，感受柔和羽化热区实时显影超清 PBR 高模", "href": "eo_11_basement.html", "img": "portal_thumbs/e11.webp"}, {"id": "e14", "num": "05", "code": "#14", "tab": "光学球", "pos": "center center", "tag": "先锋光学色散玻璃球", "accent": "#a68cff", "title": "光学色散折射玻璃球 · Monopo", "short": "极简先锋艺术画廊感 · 鼠标实时驱动光学色散与折射", "tips": "移动鼠标体验实时光学色散、玻璃折射与极简先锋排版节奏", "href": "eo_14_monopo.html", "img": "portal_thumbs/e14.webp"}, {"id": "g1", "num": "06", "code": "G1", "tab": "经纬粒子", "pos": "center center", "tag": "原创地球经纬星环 × 36,000 粒子", "accent": "#4ef2c8", "title": "地球经纬星环 × 等高线粒子视界", "short": "100% 原创无序活态粒子 · 经纬星环 / 等高线山海 / 双极极光", "tips": "移动鼠标拨动 36,000 枚流体粒子 · 底部切换经纬星环 / 等高线山海 / 双极极光", "href": "eo_gemini_particles.html", "img": "portal_thumbs/g1.webp"}];
+    let activeView = "grid";
+    const votes = JSON.parse(localStorage.getItem("eo_final6_votes") || "{}");
+
+    const tabsEl = document.getElementById("tabs");
+    const gridWrap = document.getElementById("grid-wrap");
+    const stageWrap = document.getElementById("stage-wrap");
+    const stageVp = document.getElementById("stage-vp");
+    const stageDesc = document.getElementById("stage-desc");
+    const btnOpenRaw = document.getElementById("btn-open-raw");
+
+    function renderTabs() {
+      let h = `<button type="button" class="tab ${activeView==='grid'?'active':''}" data-view="grid">⊞ 总览全部 (6)</button>`;
+      for (const ed of EDITIONS) {
+        h += `<button type="button" class="tab ${activeView===ed.id?'active':''}" data-view="${ed.id}"><i class="dot" style="background:${ed.accent}"></i>${ed.code} ${ed.tab}</button>`;
+      }
+      tabsEl.innerHTML = h;
+      tabsEl.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openView(b.dataset.view));
+    }
+
+    function renderGrid() {
+      let h = "";
+      for (const ed of EDITIONS) {
+        const vCount = votes[ed.id] || 0;
+        h += `<article class="ecard" data-open="${ed.id}">
+          <div class="ethumb">
+            <img src="${ed.img}" alt="${ed.title}" loading="eager" style="object-position:${ed.pos}" />
+            <span class="ebadge mono"><i style="background:${ed.accent}"></i>${ed.num} · ${ed.code} · ${ed.tag}</span>
+            <span class="elaunch">进入实时体验 ↗</span>
+          </div>
+          <div class="emeta">
+            <div class="emeta-top">
+              <h3>${ed.title}</h3>
+              <button type="button" class="vote-btn ${vCount>0?'voted':''}" data-vote="${ed.id}">★ ${vCount > 0 ? '已推荐 ('+vCount+')' : '推荐'}</button>
+            </div>
+            <p>${ed.short}</p>
+          </div>
+        </article>`;
+      }
+      gridWrap.innerHTML = h;
+      gridWrap.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
+        if (e.target.closest("[data-vote]")) return;
+        openView(el.dataset.open);
+      });
+      gridWrap.querySelectorAll("[data-vote]").forEach(b => b.onclick = e => {
+        e.stopPropagation();
+        const id = b.dataset.vote;
+        votes[id] = (votes[id] || 0) + 1;
+        try { localStorage.setItem("eo_final6_votes", JSON.stringify(votes)); } catch (_) {}
+        renderGrid();
+      });
+    }
+
+    function openView(view) {
+      activeView = view;
+      renderTabs();
+      if (view === "grid") {
+        stageVp.replaceChildren();
+        stageWrap.hidden = true;
+        gridWrap.hidden = false;
+        history.replaceState(null, "", "#grid");
+      } else {
+        const ed = EDITIONS.find(x => x.id === view) || EDITIONS[0];
+        gridWrap.hidden = true;
+        stageWrap.hidden = false;
+        stageDesc.innerHTML = `<strong style="color:${ed.accent};margin-right:6px" class="mono">${ed.num} · ${ed.code}</strong><strong style="color:#fff;margin-right:8px">${ed.title}</strong><span style="color:#8da0bc">${ed.tips}</span>`;
+        btnOpenRaw.href = ed.href;
+        const ifr = document.createElement("iframe");
+        ifr.setAttribute("title", ed.title);
+        ifr.src = ed.href;
+        stageVp.replaceChildren(ifr);
+        history.replaceState(null, "", "#" + ed.id);
+      }
+    }
+
+    function stepEdition(delta) {
+      const idx = EDITIONS.findIndex(x => x.id === activeView);
+      const next = (idx < 0 ? 0 : (idx + delta + EDITIONS.length) % EDITIONS.length);
+      openView(EDITIONS[next].id);
+    }
+    document.getElementById("btn-back-grid").onclick = () => openView("grid");
+    document.getElementById("btn-prev").onclick = () => stepEdition(-1);
+    document.getElementById("btn-next").onclick = () => stepEdition(1);
+    document.getElementById("btn-fs").onclick = () => {
+      const el = document.getElementById("app");
+      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.().catch(() => {});
+    };
+    addEventListener("keydown", e => {
+      if (activeView === "grid") return;
+      if (e.key === "Escape") openView("grid");
+      else if (e.key === "ArrowRight") stepEdition(1);
+      else if (e.key === "ArrowLeft") stepEdition(-1);
+    });
+
+    renderGrid();
+    const initial = location.hash.replace("#", "");
+    openView(EDITIONS.some(x => x.id === initial) ? initial : "grid");
+  </script>
+</body>
+</html>
