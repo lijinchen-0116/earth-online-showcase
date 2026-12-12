@@ -1,241 +1,1093 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <link rel="icon" href="data:," />
-  <title>Earth Online（地球 Online）· 终选六版官网全览与实机交互展厅</title>
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="Earth Online by Formable Worlds — Don't just look at Earth. Step inside real 1:1 alpine worlds, photorealistic Spark 3DGS landmarks, and 360° ground routes across Web and iOS." />
+  <title>Earth Online · Formable Worlds — Don't just look. Step inside.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23eaf4ff' stroke-width='2'/%3E%3Cellipse cx='24' cy='24' rx='23' ry='8' transform='rotate(-36 24 24)' fill='none' stroke='%236fdcff' stroke-width='2'/%3E%3C/svg%3E" />
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
     :root {
-      --bg:#05070c; --panel:#0c111b; --card:#101624;
-      --line:rgba(255,255,255,.10); --fg:#f3f6fc; --muted:#95a3b8;
+      --bg:#000000;
+      --surface:#070a10;
+      --card:#0b0f18;
+      --line:rgba(255,255,255,.10);
+      --line-strong:rgba(255,255,255,.20);
+      --fg:#f5f7fc;
+      --muted:#94a3b8;
+      --dim:#64748b;
+      --accent:#6fdcff;
+      --ok:#34d399;
+      --err:#fb7185;
+      --shell:1220px;
     }
-    html, body { height:100%; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif; -webkit-font-smoothing:antialiased; }
-    body { padding:10px; display:flex; flex-direction:column; }
+    html { scroll-behavior:smooth; background:var(--bg); color:var(--fg); }
+    body {
+      background:var(--bg);
+      color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC","Helvetica Neue",sans-serif;
+      line-height:1.55;
+      -webkit-font-smoothing:antialiased;
+      overflow-x:hidden;
+    }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
-    .app {
-      width:100%; max-width:1440px; margin:0 auto; flex:1; min-height:0;
-      background:var(--panel); border:1px solid var(--line); border-radius:14px;
-      display:flex; flex-direction:column; overflow:hidden;
-      box-shadow:0 24px 64px rgba(0,0,0,.65);
-    }
-    .topbar {
-      flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:10px;
-      padding:8px 12px; border-bottom:1px solid var(--line);
-      background:linear-gradient(180deg, rgba(16,22,36,.95), rgba(11,16,26,.92));
-    }
-    .brand { display:flex; align-items:center; gap:8px; flex-shrink:0; }
-    .brand-txt strong { display:block; font-size:12px; letter-spacing:.08em; color:#fff; }
-    .brand-txt small { display:block; font-size:9px; color:#7f90aa; letter-spacing:.06em; }
-    .tabs { display:flex; align-items:center; gap:5px; overflow-x:auto; scrollbar-width:none; padding:2px 0; }
-    .tabs::-webkit-scrollbar { display:none; }
-    .tab {
-      border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.035); color:#c4d2e6;
-      font-size:11px; padding:5px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
-      transition:.14s ease; display:inline-flex; align-items:center; gap:5px;
-    }
-    .tab:hover { background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.24); }
-    .tab.active { background:#ffffff; border-color:#ffffff; color:#050810; font-weight:650; }
-    .tab .dot { width:5px; height:5px; border-radius:50%; display:inline-block; }
-    .right-acts { display:flex; align-items:center; gap:6px; flex-shrink:0; }
-    .pill-btn {
-      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#dce7f8;
-      font-size:10.5px; padding:5px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
-      text-decoration:none; display:inline-flex; align-items:center; gap:4px; transition:.14s;
-    }
-    .pill-btn:hover { background:rgba(255,255,255,.15); color:#fff; }
-    .pill-btn.primary { background:rgba(111,220,255,.18); border-color:rgba(111,220,255,.45); color:#a6ecff; }
+    .shell { width:100%; max-width:var(--shell); margin:0 auto; padding:0 24px; }
 
-    .grid-wrap {
-      flex:1; min-height:0; overflow-y:auto; padding:12px;
-      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-auto-rows:minmax(220px, 1fr);
-      gap:12px; background:radial-gradient(ellipse at 50% 0%, rgba(36,78,148,.14), transparent 65%);
+    /* Fixed xAI-minimalist top bar */
+    .site-header {
+      position:fixed; top:0; left:0; right:0; z-index:100;
+      height:60px;
+      background:rgba(0,0,0,.78);
+      backdrop-filter:blur(16px);
+      -webkit-backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
     }
-    .grid-wrap[hidden] { display:none !important; }
-    .ecard {
-      background:var(--card); border:1px solid rgba(255,255,255,.10); border-radius:12px;
-      overflow:hidden; display:flex; flex-direction:column; cursor:pointer;
-      transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+    .header-row {
+      height:100%; display:flex; align-items:center; justify-content:space-between; gap:16px;
     }
-    .ecard:hover { transform:translateY(-2px); border-color:rgba(130,214,255,.55); box-shadow:0 14px 32px rgba(0,0,0,.55); }
-    .ethumb { position:relative; flex:1; min-height:130px; background:#000; overflow:hidden; }
-    .ethumb img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .35s ease; }
-    .ecard:hover .ethumb img { transform:scale(1.03); }
-    .ebadge {
-      position:absolute; top:8px; left:8px; display:inline-flex; align-items:center; gap:5px;
-      padding:3px 8px; border-radius:999px; background:rgba(4,7,14,.78);
-      border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px);
-      font-size:10px; color:#fff; font-weight:620;
+    .wordmark {
+      display:inline-flex; align-items:center; gap:10px;
+      color:#fff; text-decoration:none; flex-shrink:0;
     }
-    .ebadge i { width:5px; height:5px; border-radius:50%; display:block; }
-    .elaunch {
-      position:absolute; right:8px; bottom:8px; padding:4px 10px; border-radius:999px;
-      background:rgba(255,255,255,.93); color:#050810; font-size:10.5px; font-weight:680;
-      box-shadow:0 6px 16px rgba(0,0,0,.55); transition:.15s;
-    }
-    .ecard:hover .elaunch { background:#7ee4ff; }
-    .emeta {
-      padding:8px 10px 9px; display:flex; flex-direction:column; gap:3px;
-      background:linear-gradient(180deg, rgba(16,22,36,.92), rgba(12,17,27,.98));
-      border-top:1px solid rgba(255,255,255,.07);
-    }
-    .emeta-top { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-    .emeta h3 { font-size:12.5px; font-weight:640; color:#f4f7fc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .vote-btn {
-      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#b8c8de;
-      font-size:10px; padding:2px 7px; border-radius:999px; cursor:pointer; flex-shrink:0; transition:.14s;
-    }
-    .vote-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
-    .vote-btn.voted { background:rgba(52,211,153,.20); border-color:#5eead4; color:#8ef7cf; font-weight:650; }
-    .emeta p { font-size:10.5px; color:#8f9eb5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .wordmark strong { display:block; font-size:13px; letter-spacing:.12em; font-weight:700; line-height:1.1; }
+    .wordmark small { display:block; font-size:9.5px; letter-spacing:.14em; color:var(--muted); margin-top:2px; }
 
-    .stage-wrap { flex:1; min-height:0; display:flex; flex-direction:column; padding:8px 10px 9px; gap:7px; background:#070a12; }
-    .stage-wrap[hidden] { display:none !important; }
-    .stage-vp { position:relative; flex:1; min-height:0; border-radius:10px; overflow:hidden; border:1px solid rgba(255,255,255,.12); background:#000; }
-    .stage-vp iframe { width:100%; height:100%; border:0; display:block; background:#000; }
-    .stage-foot { flex-shrink:0; display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:#b6c6dd; }
-    .stage-desc { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .stage-ctl { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .main-nav { display:flex; align-items:center; gap:22px; }
+    .nav-link {
+      color:var(--muted); text-decoration:none; font-size:13px; font-weight:500;
+      transition:color .15s; white-space:nowrap;
+    }
+    .nav-link:hover, .nav-link.current { color:#fff; }
 
-    @media (max-width:960px) { .grid-wrap { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-    @media (max-width:600px) { .grid-wrap { grid-template-columns:1fr; } .brand-txt small { display:none; } }
+    .header-actions { display:flex; align-items:center; gap:10px; flex-shrink:0; }
+    .lang-switch {
+      display:inline-flex; align-items:center; gap:2px;
+      padding:3px; border-radius:999px;
+      background:rgba(255,255,255,.05); border:1px solid var(--line);
+    }
+    .lang-switch button {
+      border:0; background:transparent; color:var(--muted);
+      font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px;
+      cursor:pointer; transition:.15s;
+    }
+    .lang-switch button[aria-pressed="true"] { background:#fff; color:#000; }
+    .lang-switch button:hover:not([aria-pressed="true"]) { color:#fff; }
+
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      border-radius:999px; font-size:13px; font-weight:600; padding:9px 18px;
+      text-decoration:none; cursor:pointer; border:1px solid transparent;
+      transition:all .16s ease; white-space:nowrap;
+    }
+    .btn-primary { background:#ffffff; color:#000000; border-color:#ffffff; }
+    .btn-primary:hover { background:#dff6ff; border-color:#dff6ff; transform:translateY(-1px); }
+    .btn-outline { background:rgba(255,255,255,.04); color:#f3f6fc; border-color:var(--line-strong); }
+    .btn-outline:hover { background:rgba(255,255,255,.11); border-color:rgba(255,255,255,.35); }
+    .btn-sm { font-size:12px; padding:7px 14px; }
+
+    /* =========================================================================
+       SECTION 1: FULL-BLEED FINALIZED VISUAL HERO + 6-EDITION LIVE SWITCHER
+       ========================================================================= */
+    .hero-stage {
+      position:relative;
+      margin-top:60px;
+      width:100%;
+      height:calc(100vh - 60px);
+      min-height:640px;
+      max-height:920px;
+      background:#000;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      flex-direction:column;
+      overflow:hidden;
+    }
+    .hero-frame {
+      width:100%; flex:1; min-height:0; border:0; display:block; background:#000;
+    }
+    .hero-dock {
+      flex-shrink:0;
+      width:100%;
+      display:flex; align-items:center; justify-content:center; gap:6px;
+      padding:8px 16px;
+      background:#05070d;
+      border-top:1px solid var(--line);
+      overflow-x:auto; scrollbar-width:none;
+    }
+    .hero-dock::-webkit-scrollbar { display:none; }
+    .dock-label {
+      font-size:10px; color:var(--dim); letter-spacing:.08em; padding:0 6px 0 8px;
+      white-space:nowrap; text-transform:uppercase;
+    }
+    .hero-pill {
+      border:1px solid transparent; background:transparent; color:#b8c7dc;
+      font-size:11px; padding:5px 10px; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:5px; white-space:nowrap; transition:.15s;
+    }
+    .hero-pill:hover { background:rgba(255,255,255,.08); color:#fff; }
+    .hero-pill.active { background:#fff; color:#000; font-weight:650; }
+    .hero-pill i { width:5px; height:5px; border-radius:50%; display:inline-block; }
+    .dock-sep { width:1px; height:16px; background:rgba(255,255,255,.14); margin:0 2px; flex-shrink:0; }
+    .dock-link {
+      color:var(--accent); text-decoration:none; font-size:11px; font-weight:600;
+      padding:5px 10px; border-radius:999px; white-space:nowrap;
+      background:rgba(111,220,255,.10); border:1px solid rgba(111,220,255,.28);
+      transition:.15s;
+    }
+    .dock-link:hover { background:rgba(111,220,255,.20); color:#fff; }
+
+    /* =========================================================================
+       SECTION 2: PROOF & SCALE STRIP
+       ========================================================================= */
+    .proof-band {
+      background:var(--surface);
+      border-bottom:1px solid var(--line);
+    }
+    .proof-grid {
+      display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
+    }
+    .proof-cell {
+      padding:30px 24px;
+      border-right:1px solid var(--line);
+    }
+    .proof-cell:last-child { border-right:0; }
+    .proof-val { font-size:28px; font-weight:700; letter-spacing:-.02em; color:#fff; margin-bottom:8px; }
+    .proof-label { font-size:13px; color:#cbd5e1; margin-bottom:10px; line-height:1.5; }
+    .proof-meta { font-size:10.5px; color:var(--dim); letter-spacing:.08em; }
+
+    /* =========================================================================
+       SHARED SECTION LAYOUT
+       ========================================================================= */
+    .section {
+      padding:92px 0;
+      border-bottom:1px solid var(--line);
+      position:relative;
+    }
+    .section-kicker {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:11px; letter-spacing:.14em; color:var(--accent);
+      text-transform:uppercase; margin-bottom:14px;
+    }
+    .section-kicker span.dot { width:6px; height:6px; border-radius:50%; background:var(--accent); display:inline-block; }
+    .section-head {
+      display:grid; grid-template-columns:1.15fr 1fr; gap:40px; align-items:end;
+      margin-bottom:48px;
+    }
+    .section-head h2 {
+      font-size:clamp(28px, 3.6vw, 44px); line-height:1.12; letter-spacing:-.025em;
+      font-weight:700; color:#fff;
+    }
+    .section-head p { font-size:15.5px; color:var(--muted); line-height:1.65; }
+
+    /* =========================================================================
+       SECTION 3: WHAT IS EARTH ONLINE (3 PILLARS + CONTRAST STRIP)
+       ========================================================================= */
+    .pillar-grid {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px;
+      margin-bottom:28px;
+    }
+    .pillar {
+      background:var(--card); border:1px solid var(--line); border-radius:14px;
+      overflow:hidden; display:flex; flex-direction:column;
+      transition:border-color .2s, transform .2s;
+    }
+    .pillar:hover { border-color:var(--line-strong); transform:translateY(-2px); }
+    .pillar-img { position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; }
+    .pillar-img img { width:100%; height:100%; object-fit:cover; display:block; }
+    .pillar-coord {
+      position:absolute; left:12px; bottom:10px;
+      font-size:10px; letter-spacing:.08em; color:#fff;
+      background:rgba(0,0,0,.72); border:1px solid rgba(255,255,255,.16);
+      padding:3px 8px; border-radius:999px; backdrop-filter:blur(8px);
+    }
+    .pillar-body { padding:22px; flex:1; display:flex; flex-direction:column; gap:10px; }
+    .pillar-num { font-size:11px; color:var(--accent); letter-spacing:.12em; }
+    .pillar-body h3 { font-size:18px; font-weight:650; color:#fff; letter-spacing:-.01em; }
+    .pillar-body p { font-size:13.5px; color:var(--muted); line-height:1.6; }
+
+    .contrast-strip {
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      background:var(--surface); border:1px solid var(--line); border-radius:14px;
+      overflow:hidden;
+    }
+    .contrast-item { padding:22px 24px; border-right:1px solid var(--line); }
+    .contrast-item:last-child { border-right:0; }
+    .contrast-vs { font-size:10.5px; letter-spacing:.10em; color:var(--dim); text-transform:uppercase; margin-bottom:8px; }
+    .contrast-old { font-size:12.5px; color:#64748b; text-decoration:line-through; margin-bottom:6px; }
+    .contrast-new { font-size:14px; color:#f1f5f9; font-weight:550; line-height:1.5; }
+
+    /* =========================================================================
+       SECTION 4: FLAGSHIP REAL-WORLD DESTINATIONS
+       ========================================================================= */
+    .dest-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .dest-card {
+      background:var(--card); border:1px solid var(--line); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column;
+    }
+    .dest-media { position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; }
+    .dest-media img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
+    .dest-card:hover .dest-media img { transform:scale(1.04); }
+    .dest-tag {
+      position:absolute; top:10px; left:10px;
+      font-size:10px; letter-spacing:.08em; color:#fff;
+      background:rgba(0,0,0,.74); border:1px solid rgba(255,255,255,.18);
+      padding:3px 8px; border-radius:999px; backdrop-filter:blur(8px);
+    }
+    .dest-body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:6px; }
+    .dest-coords { font-size:10.5px; color:var(--accent); letter-spacing:.06em; }
+    .dest-body h3 { font-size:16px; font-weight:640; color:#fff; }
+    .dest-body p { font-size:13px; color:var(--muted); line-height:1.55; }
+    .dest-cta-row {
+      margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+      gap:16px; padding:20px 24px;
+      background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    }
+    .dest-cta-row p { font-size:14px; color:#cbd5e1; }
+
+    /* =========================================================================
+       SECTION 5: SPATIAL ENGINE & ARCHITECTURE
+       ========================================================================= */
+    .arch-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px; }
+    .arch-card {
+      background:var(--card); border:1px solid var(--line); border-radius:14px;
+      padding:26px; display:flex; flex-direction:column; gap:12px;
+    }
+    .arch-tag { font-size:11px; letter-spacing:.12em; color:var(--accent); }
+    .arch-card h3 { font-size:19px; font-weight:650; color:#fff; letter-spacing:-.01em; }
+    .arch-card p { font-size:14px; color:var(--muted); line-height:1.62; }
+    .arch-specs { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:8px; }
+    .arch-specs span {
+      font-size:10.5px; color:#cbd5e1; padding:4px 10px; border-radius:999px;
+      background:rgba(255,255,255,.04); border:1px solid var(--line);
+    }
+
+    /* =========================================================================
+       SECTION 6: BETA ACCESS — CLAIM INVITE CODE + REDEEM + 4-PLATFORM DOWNLOADS
+       ========================================================================= */
+    .access-section {
+      background:radial-gradient(ellipse at 50% 0%, rgba(111,220,255,.08), transparent 60%), var(--bg);
+    }
+    .access-layout {
+      display:grid; grid-template-columns:1fr 1.25fr; gap:44px; align-items:start;
+    }
+    .access-copy h2 {
+      font-size:clamp(30px, 3.8vw, 48px); line-height:1.08; letter-spacing:-.03em;
+      font-weight:700; color:#fff; margin-bottom:16px;
+    }
+    .access-copy p { font-size:15px; color:var(--muted); line-height:1.65; margin-bottom:22px; }
+    .status-pill {
+      display:inline-flex; align-items:center; gap:9px;
+      padding:8px 14px; border-radius:999px;
+      background:rgba(255,255,255,.04); border:1px solid var(--line);
+      font-size:11.5px; color:#dce7f8; margin-bottom:20px;
+    }
+    .status-dot { width:7px; height:7px; border-radius:50%; background:var(--ok); box-shadow:0 0 12px var(--ok); display:inline-block; }
+    .access-bullets { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .access-bullets li { font-size:13.5px; color:#cbd5e1; display:flex; align-items:flex-start; gap:10px; }
+    .access-bullets li span.ic { color:var(--accent); font-weight:700; }
+
+    .portal {
+      background:var(--card); border:1px solid var(--line-strong); border-radius:16px;
+      overflow:hidden; box-shadow:0 24px 64px rgba(0,0,0,.6);
+    }
+    .portal-tabs {
+      display:grid; grid-template-columns:1fr 1fr;
+      border-bottom:1px solid var(--line); background:rgba(255,255,255,.02);
+    }
+    .portal-tab {
+      border:0; background:transparent; color:var(--muted);
+      font-size:13.5px; font-weight:600; padding:16px 18px; cursor:pointer;
+      border-bottom:2px solid transparent; transition:.15s;
+    }
+    .portal-tab:hover { color:#fff; }
+    .portal-tab[aria-selected="true"] {
+      color:#fff; background:rgba(255,255,255,.03); border-bottom-color:var(--accent);
+    }
+    .portal-panel { padding:26px; }
+
+    .form-label { display:block; font-size:12px; font-weight:600; color:#cbd5e1; margin-bottom:8px; }
+    .field-row { display:flex; gap:10px; }
+    .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .input, .select {
+      width:100%; background:#05080f; color:#fff;
+      border:1px solid var(--line-strong); border-radius:10px;
+      padding:11px 14px; font-size:14px; outline:none; transition:border-color .15s;
+    }
+    .input:focus, .select:focus { border-color:var(--accent); }
+    .input[aria-invalid="true"] { border-color:var(--err); }
+    .field-note { font-size:12px; color:var(--muted); margin-top:10px; line-height:1.5; }
+    .field-note code {
+      background:rgba(255,255,255,.08); color:#fff; padding:2px 7px;
+      border-radius:6px; font-size:11.5px; cursor:pointer;
+    }
+    .form-error { font-size:12.5px; color:var(--err); margin-top:8px; }
+    .inline-link {
+      background:none; border:0; color:var(--accent); font-size:12.5px; font-weight:600;
+      cursor:pointer; padding:0; text-decoration:underline; text-underline-offset:3px;
+    }
+
+    /* Claimed Pass Card */
+    .pass-card {
+      background:linear-gradient(180deg, rgba(111,220,255,.08), rgba(11,15,24,.95));
+      border:1px solid rgba(111,220,255,.35); border-radius:14px; padding:22px;
+    }
+    .pass-top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+    .pass-id { font-size:12px; color:var(--accent); padding:3px 9px; border-radius:999px; background:rgba(111,220,255,.12); border:1px solid rgba(111,220,255,.30); }
+    .pass-card h3 { font-size:20px; color:#fff; margin-bottom:6px; }
+    .pass-meta { font-size:13px; color:var(--muted); margin-bottom:16px; }
+    .pass-flow {
+      list-style:none; display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-bottom:18px;
+    }
+    .pass-flow li {
+      font-size:11.5px; text-align:center; padding:8px 6px; border-radius:8px;
+      background:rgba(255,255,255,.04); border:1px solid var(--line); color:var(--muted);
+    }
+    .pass-flow li.active { background:rgba(52,211,153,.14); border-color:rgba(52,211,153,.45); color:#a7f3d0; font-weight:600; }
+    .code-box {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:12px 14px; border-radius:10px;
+      background:#04070d; border:1px dashed rgba(111,220,255,.45); margin-bottom:14px;
+    }
+    .code-box strong { font-size:18px; letter-spacing:.08em; color:#fff; }
+    .pass-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+
+    /* Unlocked 4-Platform Releases */
+    .release-banner {
+      display:flex; align-items:flex-start; gap:12px;
+      padding:14px 16px; border-radius:12px;
+      background:rgba(52,211,153,.10); border:1px solid rgba(52,211,153,.32);
+      margin-bottom:16px;
+    }
+    .release-banner h3 { font-size:16px; color:#fff; margin-bottom:3px; }
+    .release-banner p { font-size:12.5px; color:#cbd5e1; }
+    .release-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:16px; }
+    .release-card {
+      background:#060910; border:1px solid var(--line); border-radius:12px;
+      padding:15px; display:flex; flex-direction:column; gap:7px;
+    }
+    .release-card h4 { font-size:14.5px; color:#fff; }
+    .release-meta { font-size:11px; color:var(--accent); }
+    .release-req { font-size:12px; color:var(--muted); line-height:1.45; flex:1; }
+    .release-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; }
+    .release-dl {
+      font-size:12px; font-weight:650; color:#000; background:#fff;
+      padding:6px 12px; border-radius:999px; text-decoration:none; transition:.15s;
+      white-space:nowrap; flex-shrink:0;
+    }
+    .release-dl:hover { background:#7ee4ff; }
+    .sha-btn {
+      background:none; border:0; color:var(--dim); font-size:11px; cursor:pointer;
+      padding:4px 6px; border-radius:6px; white-space:nowrap; flex-shrink:0;
+    }
+    .sha-btn:hover { color:#fff; background:rgba(255,255,255,.06); }
+
+    .referral-card {
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:16px; border-radius:12px;
+      background:rgba(255,255,255,.03); border:1px solid var(--line);
+    }
+    .referral-card h4 { font-size:14px; color:#fff; margin-bottom:3px; }
+    .referral-card p { font-size:12px; color:var(--muted); }
+    .portal-status {
+      margin:0 26px 22px; padding:10px 14px; border-radius:10px;
+      background:rgba(111,220,255,.10); border:1px solid rgba(111,220,255,.30);
+      font-size:12.5px; color:#ccf2ff;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding:36px 0;
+      background:#000;
+    }
+    .footer-row {
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;
+      font-size:12px; color:var(--dim);
+    }
+    .footer-links { display:flex; align-items:center; gap:18px; }
+    .footer-links a { color:var(--muted); text-decoration:none; }
+    .footer-links a:hover { color:#fff; }
+
+    @media (max-width: 980px) {
+      .main-nav { display:none; }
+      .proof-grid { grid-template-columns:repeat(2, 1fr); }
+      .proof-cell { border-bottom:1px solid var(--line); }
+      .section-head, .access-layout { grid-template-columns:1fr; gap:24px; }
+      .pillar-grid, .dest-grid, .contrast-strip { grid-template-columns:1fr; }
+      .contrast-item { border-right:0; border-bottom:1px solid var(--line); }
+      .contrast-item:last-child { border-bottom:0; }
+      .arch-grid, .release-grid, .field-grid { grid-template-columns:1fr; }
+      .field-row { flex-direction:column; }
+      .referral-card { flex-direction:column; align-items:flex-start; }
+    }
   </style>
 </head>
 <body>
-  <div class="app" id="app">
-    <header class="topbar">
-      <div class="brand">
-        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
-          <circle cx="20" cy="20" r="13" stroke="#fff" stroke-width="1.8"/>
-          <ellipse cx="20" cy="20" rx="19" ry="6.2" transform="rotate(-34 20 20)" stroke="#6fdcff" stroke-width="1.8"/>
+  <header class="site-header">
+    <div class="shell header-row">
+      <a class="wordmark" href="#explore" aria-label="Earth Online by Formable Worlds">
+        <svg width="28" height="28" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <circle cx="20" cy="20" r="13" stroke="#ffffff" stroke-width="1.5"/>
+          <ellipse cx="20" cy="20" rx="19.5" ry="6.2" transform="rotate(-34 20 20)" stroke="#6fdcff" stroke-width="1.5"/>
         </svg>
-        <div class="brand-txt">
-          <strong>EARTH ONLINE</strong>
-          <small class="mono">6 FINALIST EDITIONS · LIVE INTERACTIVE</small>
+        <span><strong>EARTH ONLINE</strong><small class="mono">FORMABLE WORLDS</small></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a class="nav-link current" href="#explore" data-i18n="Explore|探索地球">Explore</a>
+        <a class="nav-link" href="#what-is" data-i18n="What It Is|产品是什么">What It Is</a>
+        <a class="nav-link" href="#destinations" data-i18n="Destinations|全球实景">Destinations</a>
+        <a class="nav-link" href="#engine" data-i18n="Engine|空间引擎">Engine</a>
+        <a class="nav-link" href="#access" data-i18n="Beta Access|获取内测码">Beta Access</a>
+        <a class="nav-link" href="./gallery.html" data-i18n="6 Visuals ↗|6版视觉展厅 ↗">6 Visuals ↗</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
         </div>
+        <a class="btn btn-primary btn-sm" href="#access" id="nav-beta-cta" data-i18n="Get Invite Code ↗|获取内测码 ↗">Get Invite Code ↗</a>
       </div>
-      <nav class="tabs" id="tabs" aria-label="官网版本切换"></nav>
-      <div class="right-acts">
-        <button type="button" class="pill-btn" id="btn-fs">⛶ 全屏</button>
-      </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="grid-wrap" id="grid-wrap"></section>
+  <main>
+    <!-- 1. FINALIZED INTERACTIVE HERO STAGE WITH 6-EDITION SWITCHER -->
+    <section class="hero-stage" id="explore" aria-label="Interactive Earth Online Hero">
+      <iframe class="hero-frame" id="hero-frame" title="Earth Online Interactive Visual Hero"></iframe>
+      <div class="hero-dock" id="hero-dock" role="toolbar" aria-label="Finalized visual hero selector"></div>
+    </section>
 
-    <section class="stage-wrap" id="stage-wrap" hidden>
-      <div class="stage-vp" id="stage-vp"></div>
-      <div class="stage-foot">
-        <div class="stage-desc" id="stage-desc"></div>
-        <div class="stage-ctl">
-          <a class="pill-btn" id="btn-open-raw" target="_blank" rel="noopener">新窗口独享 ↗</a>
-          <button type="button" class="pill-btn" id="btn-prev">‹ 上一版</button>
-          <button type="button" class="pill-btn" id="btn-next">下一版 ›</button>
-          <button type="button" class="pill-btn primary" id="btn-back-grid">返回总览 ⊞</button>
+    <!-- 2. PROOF & SCALE METRICS -->
+    <section class="proof-band" aria-label="Key product metrics">
+      <div class="shell proof-grid">
+        <div class="proof-cell">
+          <div class="proof-val mono">25+</div>
+          <p class="proof-label" data-i18n="Autonomous real-world destinations built across four continents—mountains, ancient sites, reefs, and skylines.|已建成 25+ 独立真实世界场景包，覆盖四大洲山岳、古建、岛礁与都市天际线。">Autonomous real-world destinations built across four continents—mountains, ancient sites, reefs, and skylines.</p>
+          <p class="proof-meta mono">EVEREST · MATTERHORN · PETRA · DOLOMITES · VENICE</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-val mono">1:1 DEM</div>
+          <p class="proof-label" data-i18n="True GPS coordinates and real elevation scale with 60Hz climbing, skiing, paragliding, and optical rangefinding.|真实经纬度与 1:1 高程还原，支持攀登、60Hz 滑雪速降、滑翔伞与光学测距。">True GPS coordinates and real elevation scale with 60Hz climbing, skiing, paragliding, and optical rangefinding.</p>
+          <p class="proof-meta mono">8,848.86M SCALE · 60HZ ALPINE PHYSICS</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-val mono">WebGPU</div>
+          <p class="proof-label" data-i18n="Single Three.js + Spark 3DGS spatial core powering both instant desktop browsers and native iOS 17+ apps.|单版本 Three.js + Spark 3DGS 同源引擎，同时驱动浏览器与原生 iOS 17+ 应用。">Single Three.js + Spark 3DGS spatial core powering both instant desktop browsers and native iOS 17+ apps.</p>
+          <p class="proof-meta mono">WEBGPU FIRST · WEBGL2 FALLBACK · SPARK 3DGS</p>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-val mono">200 Seats</div>
+          <p class="proof-label" data-i18n="Cohort 01 private beta now open. Every verified explorer receives 3 personal referral invites.|首批 200 席封闭内测开放中，每位核心体验官可携 3 位同行者共同探索。">Cohort 01 private beta now open. Every verified explorer receives 3 personal referral invites.</p>
+          <p class="proof-meta mono">COHORT 01 · TESTFLIGHT &amp; WEB EARLY ACCESS</p>
         </div>
       </div>
     </section>
-  </div>
+
+    <!-- 3. WHAT IS EARTH ONLINE? -->
+    <section class="section" id="what-is" aria-labelledby="what-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono"><span class="dot"></span><span data-i18n="WHAT IS EARTH ONLINE|什么是地球 ONLINE">WHAT IS EARTH ONLINE</span></p>
+            <h2 id="what-title" data-i18n="Don't just look at Earth. Step inside it.|不是看世界，而是亲身步入真实地球。">Don't just look at Earth. Step inside it.</h2>
+          </div>
+          <p data-i18n="Earth Online is a real-world spatial platform by Formable Worlds. Instead of flat videos or cartoon metaverses, we fuse 1:1 satellite elevation, Spark 3D Gaussian Splatting, and 360° ground capture into living, playable places you can walk, climb, ski, and glide through—on iOS and the Web.|地球 Online（可塑性科技 Formable Worlds）是一款真实世界空间交互平台。拒绝扁平视频与卡通元宇宙，我们将 1:1 真实高程、Spark 3D 高斯泼溅与 360° 地面实景融为可亲自步入、攀登、滑雪与滑翔的活态世界，原生支持 iOS 与 Web 端。">Earth Online is a real-world spatial platform by Formable Worlds. Instead of flat videos or cartoon metaverses, we fuse 1:1 satellite elevation, Spark 3D Gaussian Splatting, and 360° ground capture into living, playable places you can walk, climb, ski, and glide through—on iOS and the Web.</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pillar">
+            <div class="pillar-img">
+              <img src="./assets/everest-hero.webp" alt="Mount Everest 1:1 Alpine Expedition" loading="lazy" />
+              <span class="pillar-coord mono">27.9881°N · 86.9250°E · 8,848M</span>
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num mono" data-i18n="01 · REAL-SCALE EXPEDITIONS|01 · 1:1 极限山岳远征">01 · REAL-SCALE EXPEDITIONS</span>
+              <h3 data-i18n="Climb, Ski &amp; Paraglide True 1:1 Peaks|1:1 真实尺度攀登、滑雪与滑翔">Climb, Ski &amp; Paraglide True 1:1 Peaks</h3>
+              <p data-i18n="Ascend Mount Everest, Matterhorn, Mt. Fuji, Kilimanjaro, and Norway's Segla with real topography, optical laser rangefinding, dynamic alpine weather, and seamless in-place ski &amp; paraglide launch.|以真实高程攀登珠峰、马特洪、富士山、乞力马扎罗与塞格拉峰，内置光学激光测距、实时高山气象，以及原地无缝切换滑雪与滑翔伞起降。">Ascend Mount Everest, Matterhorn, Mt. Fuji, Kilimanjaro, and Norway's Segla with real topography, optical laser rangefinding, dynamic alpine weather, and seamless in-place ski &amp; paraglide launch.</p>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-img">
+              <img src="./assets/petra-treasury.jpg" alt="Petra Treasury Spark 3DGS" loading="lazy" style="object-position:center bottom;transform:scale(1.18);transform-origin:center bottom;" />
+              <span class="pillar-coord mono">30.3220°N · 35.4516°E · 3DGS</span>
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num mono" data-i18n="02 · PHOTOREALISTIC 3DGS|02 · 照片级 3DGS 地标">02 · PHOTOREALISTIC 3DGS</span>
+              <h3 data-i18n="Walkable Spark 3DGS World Landmarks|可步入的 Spark 3DGS 真实地标">Walkable Spark 3DGS World Landmarks</h3>
+              <p data-i18n="Step directly into Petra Treasury, the Roman Colosseum, Venice Grand Canal, and Maldives reefs—preserving real light, stone texture, and grounded walkable collision boundaries.|亲身步入佩特拉神殿、罗马斗兽场、威尼斯运河与马尔代夫珊瑚礁——完整保留真实光线、建筑肌理与地面物理碰撞边界。">Step directly into Petra Treasury, the Roman Colosseum, Venice Grand Canal, and Maldives reefs—preserving real light, stone texture, and grounded walkable collision boundaries.</p>
+            </div>
+          </article>
+
+          <article class="pillar">
+            <div class="pillar-img">
+              <img src="./assets/dolomites.webp" alt="Dolomites 360 Ground Route" loading="lazy" />
+              <span class="pillar-coord mono">46.5405°N · 11.8765°E · 4K 360°</span>
+            </div>
+            <div class="pillar-body">
+              <span class="pillar-num mono" data-i18n="03 · 360° GROUND ROUTES|03 · 360° 地面实景路线">03 · 360° GROUND ROUTES</span>
+              <h3 data-i18n="Roam Scenic Roads &amp; Dismount Anytime|沿真实路线环视行进，随时下车探索">Roam Scenic Roads &amp; Dismount Anytime</h3>
+              <p data-i18n="Ride or hike first-person 360° ground routes across the Dolomites and Arctic Lofoten coast, then seamlessly step off the trail directly into interactive 3DGS stops along the same route.|以第一人称沿多洛米蒂、罗弗敦海岸与城市街巷自由环视行进，随时停靠并无缝步入同路线的 3DGS 实景地标。">Ride or hike first-person 360° ground routes across the Dolomites and Arctic Lofoten coast, then seamlessly step off the trail directly into interactive 3DGS stops along the same route.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="contrast-strip" aria-label="How Earth Online differs">
+          <div class="contrast-item">
+            <div class="contrast-vs mono" data-i18n="VS. VIDEO &amp; STREET VIEW|对比 传统视频与街景">VS. VIDEO &amp; STREET VIEW</div>
+            <div class="contrast-old" data-i18n="Passive playback locked to fixed camera rails|固定机位被动观看，无法自由交互">Passive playback locked to fixed camera rails</div>
+            <div class="contrast-new" data-i18n="Free 6-DoF movement, 60Hz outdoor physics, and live dynamic weather.|自由六自由度移动、60Hz 真实户外物理与动态气象光影。">Free 6-DoF movement, 60Hz outdoor physics, and live dynamic weather.</div>
+          </div>
+          <div class="contrast-item">
+            <div class="contrast-vs mono" data-i18n="VS. CARTOON METAVERSE|对比 卡通虚拟元宇宙">VS. CARTOON METAVERSE</div>
+            <div class="contrast-old" data-i18n="Synthetic low-poly islands disconnected from reality|失真低模卡通岛屿，缺乏真实世界感">Synthetic low-poly islands disconnected from reality</div>
+            <div class="contrast-new" data-i18n="100% anchored to real GPS coordinates, 1:1 DEM, and photorealistic 3DGS.|100% 锚定真实经纬度、1:1 高程地形与照片级 3DGS 实景。">100% anchored to real GPS coordinates, 1:1 DEM, and photorealistic 3DGS.</div>
+          </div>
+          <div class="contrast-item">
+            <div class="contrast-vs mono" data-i18n="VS. HEAVY PC-ONLY APPS|对比 笨重端游与专业软件">VS. HEAVY PC-ONLY APPS</div>
+            <div class="contrast-old" data-i18n="Multi-GB downloads requiring desktop gaming GPUs|动辄数十 GB 下载，门槛极高">Multi-GB downloads requiring desktop gaming GPUs</div>
+            <div class="contrast-new" data-i18n="Instant WebGPU browser access + lightweight native iOS 17+ app.|打开 WebGPU 浏览器即刻体验，同源交付轻量级原生 iOS 17+ 应用。">Instant WebGPU browser access + lightweight native iOS 17+ app.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FLAGSHIP DESTINATIONS -->
+    <section class="section" id="destinations" aria-labelledby="dest-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono"><span class="dot"></span><span data-i18n="FLAGSHIP DESTINATIONS|代表性真实世界节点">FLAGSHIP DESTINATIONS</span></p>
+            <h2 id="dest-title" data-i18n="Built from real places. Ready to explore today.|真实地球节点，首批内测即可体验。">Built from real places. Ready to explore today.</h2>
+          </div>
+          <p data-i18n="Every destination is packaged as an autonomous coordinate-anchored world with verified frame rates, custom soundscapes, and real physics—ready for Cohort 01 explorers.|每个真实地点均以自治世界包交付，经过真机帧率与多维视觉质检，首批 200 席内测用户即刻畅游。">Every destination is packaged as an autonomous coordinate-anchored world with verified frame rates, custom soundscapes, and real physics—ready for Cohort 01 explorers.</p>
+        </div>
+
+        <div class="dest-grid" id="dest-grid"></div>
+
+        <div class="dest-cta-row">
+          <p data-i18n="Want to test an interactive spatial demo right in your browser before downloading?|想在下载前直接在浏览器里试玩一段珠峰实景交互演示？">Want to test an interactive spatial demo right in your browser before downloading?</p>
+          <a class="btn btn-outline" id="try-preview-btn" href="./preview.html?lang=en" data-i18n="Launch Everest Route Preview →|立即试玩珠峰路线演示 →">Launch Everest Route Preview →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SPATIAL ENGINE & ARCHITECTURE -->
+    <section class="section" id="engine" aria-labelledby="engine-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker mono"><span class="dot"></span><span data-i18n="ARCHITECTURE &amp; MOAT|技术架构与护城河">ARCHITECTURE &amp; MOAT</span></p>
+            <h2 id="engine-title" data-i18n="One spatial runtime. Every real place on Earth.|一套空间运行时，交付全平台真实世界。">One spatial runtime. Every real place on Earth.</h2>
+          </div>
+          <p data-i18n="Engineered for global scale: modular world packages, streaming 3DGS LoD, automated visual QA gates, and unified Web + iOS delivery from a single codebase.|为规模化重构地球而建：模块化自治场景工厂、流式 3DGS 渲染、自动化质检门禁，以及 Web 与原生 iOS 同源交付。">Engineered for global scale: modular world packages, streaming 3DGS LoD, automated visual QA gates, and unified Web + iOS delivery from a single codebase.</p>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <span class="arch-tag mono">01 · RUNTIME CORE</span>
+            <h3 data-i18n="WebGPU-First + Spark 3DGS Hybrid Pipeline|WebGPU 优先 + Spark 3DGS 混合管线">WebGPU-First + Spark 3DGS Hybrid Pipeline</h3>
+            <p data-i18n="Single pinned Three.js + Spark 3DGS core rendering 1:1 DEM meshes, GLB landmarks, and streaming Gaussian splats in one unified depth pass with automatic WebGL2 fallback.|单一锁定版本 Three.js 与 Spark 3DGS 同帧深度遮挡混合渲染高精度 DEM 地形、GLB 建筑与流式高斯泼溅，自动降级 WebGL2。">Single pinned Three.js + Spark 3DGS core rendering 1:1 DEM meshes, GLB landmarks, and streaming Gaussian splats in one unified depth pass with automatic WebGL2 fallback.</p>
+            <div class="arch-specs mono"><span>WebGPU → WebGL2</span><span>Streaming 3DGS LoD</span><span>Zero Leak Disposal</span></div>
+          </article>
+
+          <article class="arch-card">
+            <span class="arch-tag mono">02 · CROSS-PLATFORM DELIVERY</span>
+            <h3 data-i18n="Unified Web + Native iOS 17+ Architecture|Web 与原生 iOS 17+ 双端同源架构">Unified Web + Native iOS 17+ Architecture</h3>
+            <p data-i18n="One TypeScript + WebGPU source of truth ships identically to desktop browsers and our lightweight SwiftUI + WKWebView native iOS container with haptics and verified on-device FPS.|单一 TypeScript 源码与资产真源同时服务桌面 Web 与轻量级 SwiftUI + WKWebView 原生 iOS 容器，真机实测流畅帧率与触觉反馈。">One TypeScript + WebGPU source of truth ships identically to desktop browsers and our lightweight SwiftUI + WKWebView native iOS container with haptics and verified on-device FPS.</p>
+            <div class="arch-specs mono"><span>iOS 17.0+ TestFlight</span><span>macOS / Windows / Web</span><span>600KB Native Shell</span></div>
+          </article>
+
+          <article class="arch-card">
+            <span class="arch-tag mono">03 · AUTONOMOUS WORLD FACTORY</span>
+            <h3 data-i18n="Modular Scene Packages Built to Scale|一景点一自治包，规模化扩展地球节点">Modular Scene Packages Built to Scale</h3>
+            <p data-i18n="Each destination is self-contained with its own coordinates, assets, physics, and soundscape—25+ worlds live today, backed by 158+ automated runtime and visual QA gates.|每个真实地点独立封装坐标、资产、物理与声景，已建成 25+ 全球场景，并由 158+ 自动化运行时与视觉质检门禁保障品质。">Each destination is self-contained with its own coordinates, assets, physics, and soundscape—25+ worlds live today, backed by 158+ automated runtime and visual QA gates.</p>
+            <div class="arch-specs mono"><span>25+ Live Worlds</span><span>158+ QA Gates</span><span>Lazy Load &amp; Dispose</span></div>
+          </article>
+
+          <article class="arch-card">
+            <span class="arch-tag mono">04 · LONG-TERM VISION</span>
+            <h3 data-i18n="Formable Worlds — A Computable Living Earth|可塑性世界 —— 持续存在的数字地球介质">Formable Worlds — A Computable Living Earth</h3>
+            <p data-i18n="Starting with faithful real-world exploration, Formable Worlds is building the spatial foundation where people and persistent digital companions can move, meet, and create across real Earth.|以真实地理空间保真为起点，可塑性科技（Formable Worlds）正在打造让人类与持续存在的数字分身在真实尺度地球上行动、同行与共创的新一代空间介质。">Starting with faithful real-world exploration, Formable Worlds is building the spatial foundation where people and persistent digital companions can move, meet, and create across real Earth.</p>
+            <div class="arch-specs mono"><span>Formable Worlds</span><span>Cohort 01 Private Beta</span><span>Partner &amp; Investor Ready</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. BETA ACCESS: CLAIM INVITE CODE & REDEEM DOWNLOADS -->
+    <section class="section access-section" id="access" aria-labelledby="access-title">
+      <div class="shell access-layout">
+        <div class="access-copy">
+          <p class="section-kicker mono"><span class="dot"></span><span data-i18n="PRIVATE BETA &amp; INVITE CODES|内测码获取与下载">PRIVATE BETA &amp; INVITE CODES</span></p>
+          <h2 id="access-title" data-i18n="Next stop, Earth.|下一站，地球。">Next stop, Earth.</h2>
+          <p data-i18n="Cohort 01 is open to our first 200 early explorers, creators, and partners. Claim your Cohort 01 invite code right here—or redeem an existing code to unlock iOS TestFlight, macOS, Windows, and Web builds.|首批面向 200 位核心体验官、创作者与合作投资人开放封闭内测。你可以直接在此申领 Cohort 01 内测码，或输入已有邀请码即刻解锁四端测试包与 Web 直连体验。">Cohort 01 is open to our first 200 early explorers, creators, and partners. Claim your Cohort 01 invite code right here—or redeem an existing code to unlock iOS TestFlight, macOS, Windows, and Web builds.</p>
+          <div class="status-pill mono">
+            <span class="status-dot"></span>
+            <span>v0.9.4-beta</span>
+            <span style="opacity:.35">/</span>
+            <span data-i18n="COHORT 01 · 200 SEATS|封闭内测 · 200 席">COHORT 01 · 200 SEATS</span>
+          </div>
+          <ul class="access-bullets">
+            <li><span class="ic">→</span><span data-i18n="Instant Cohort 01 preview invite code issued upon email registration.|登记邮箱即可领取 Cohort 01 体验内测码与专属候补通行证。">Instant Cohort 01 preview invite code issued upon email registration.</span></li>
+            <li><span class="ic">→</span><span data-i18n="Verified builds for iOS TestFlight, macOS Apple Silicon, Windows x64 &amp; Web with SHA-256 checksums.|解锁 iOS TestFlight、macOS、Windows 与 Web 四端入口，均附 SHA-256 校验值。">Verified builds for iOS TestFlight, macOS Apple Silicon, Windows x64 &amp; Web with SHA-256 checksums.</span></li>
+            <li><span class="ic">→</span><span data-i18n="Every unlocked seat includes a personal link to invite 3 fellow explorers.|每个已解锁席位附带专属邀请链接，可邀 3 位同行者共同探索。">Every unlocked seat includes a personal link to invite 3 fellow explorers.</span></li>
+          </ul>
+        </div>
+
+        <div class="portal">
+          <div class="portal-tabs" role="tablist" aria-label="Beta access mode">
+            <button type="button" class="portal-tab" id="tab-claim" role="tab" aria-selected="true" aria-controls="panel-claim" data-tab="claim" data-i18n="Get an Invite Code|获取内测码">Get an Invite Code</button>
+            <button type="button" class="portal-tab" id="tab-redeem" role="tab" aria-selected="false" aria-controls="panel-redeem" tabindex="-1" data-tab="redeem" data-i18n="Redeem Code &amp; Download|输入邀请码 / 下载">Redeem Code &amp; Download</button>
+          </div>
+
+          <!-- TAB 1: CLAIM / GET AN INVITE CODE -->
+          <section class="portal-panel" id="panel-claim" role="tabpanel" aria-labelledby="tab-claim">
+            <form id="claim-form" novalidate>
+              <div style="margin-bottom:14px;">
+                <label class="form-label" for="claim-email" data-i18n="Work or personal email|电子邮箱">Work or personal email</label>
+                <input class="input" type="email" id="claim-email" name="email" placeholder="alex@formableworlds.com" autocomplete="email" maxlength="254" required />
+              </div>
+              <div class="field-grid">
+                <div>
+                  <label class="form-label" for="claim-platform" data-i18n="Preferred platform|意向体验平台">Preferred platform</label>
+                  <select class="select" id="claim-platform" name="platform">
+                    <option value="iOS TestFlight">iOS TestFlight (iOS 17+)</option>
+                    <option value="macOS (Apple Silicon)">macOS (Apple Silicon)</option>
+                    <option value="Windows (x64)">Windows (x64)</option>
+                    <option value="Web Early Access">Web Early Access</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label" for="claim-role" data-i18n="I am joining as|身份角色">I am joining as</label>
+                  <select class="select" id="claim-role" name="role">
+                    <option value="Explorer" data-i18n="Early Explorer|早期体验官">Early Explorer</option>
+                    <option value="Creator / Engineer" data-i18n="3D Creator / Engineer|3D 创作者 / 工程师">3D Creator / Engineer</option>
+                    <option value="Investor / Partner" data-i18n="Investor / Partner|投资人 / 合作伙伴">Investor / Partner</option>
+                  </select>
+                </div>
+              </div>
+              <p class="form-error" id="claim-error" role="alert" hidden></p>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;">
+                <button type="submit" class="btn btn-primary" data-i18n="Claim Cohort 01 Invite Code →|领取 Cohort 01 内测码 →">Claim Cohort 01 Invite Code →</button>
+                <button type="button" class="inline-link" id="jump-redeem" data-i18n="Already have a code? Redeem it|已有邀请码？直接兑换">Already have a code? Redeem it</button>
+              </div>
+              <p class="field-note" data-i18n="Priority TestFlight seats are issued in registration order; Cohort 01 preview invite codes are issued immediately upon sign-up.|正式 TestFlight 席位按登记顺序发放；完成登记后将立即生成可用的 Cohort 01 内测体验码。">Priority TestFlight seats are issued in registration order; Cohort 01 preview invite codes are issued immediately upon sign-up.</p>
+            </form>
+
+            <div class="pass-card" id="claim-pass" hidden>
+              <div class="pass-top">
+                <span class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--accent);" data-i18n="COHORT 01 BETA PASS|COHORT 01 内测通行证">COHORT 01 BETA PASS</span>
+                <span class="mono pass-id" id="pass-id"></span>
+              </div>
+              <h3 id="pass-title" tabindex="-1" data-i18n="Your Beta Invite Code Is Ready|你的内测邀请码已生成">Your Beta Invite Code Is Ready</h3>
+              <p class="pass-meta" id="pass-meta"></p>
+              <ol class="pass-flow">
+                <li class="active" data-i18n="1. Registered ✓|1. 已登记 ✓">1. Registered ✓</li>
+                <li class="active" data-i18n="2. Code Issued ✓|2. 已发内测码 ✓">2. Code Issued ✓</li>
+                <li data-i18n="3. Unlock Builds|3. 解锁下载">3. Unlock Builds</li>
+              </ol>
+              <div class="code-box">
+                <div>
+                  <div class="mono" style="font-size:10px;color:var(--muted);letter-spacing:.08em;margin-bottom:2px;" data-i18n="YOUR PERSONAL INVITE CODE|专属内测邀请码">YOUR PERSONAL INVITE CODE</div>
+                  <strong class="mono" id="issued-code"></strong>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-copy-issued" data-i18n="Copy Code|复制内测码">Copy Code</button>
+              </div>
+              <div class="pass-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="btn-use-issued" data-i18n="Redeem &amp; Unlock Downloads Now ↗|立即验证并解锁下载 ↗">Redeem &amp; Unlock Downloads Now ↗</button>
+                <button type="button" class="inline-link" id="btn-edit-claim" data-i18n="Edit registration|修改登记信息">Edit registration</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- TAB 2: REDEEM INVITE CODE & UNLOCK 4-PLATFORM DOWNLOADS -->
+          <section class="portal-panel" id="panel-redeem" role="tabpanel" aria-labelledby="tab-redeem" hidden>
+            <form id="redeem-form" novalidate>
+              <label class="form-label" for="invite-code" data-i18n="Enter invite code|输入内测邀请码">Enter invite code</label>
+              <div class="field-row">
+                <input id="invite-code" class="input mono" name="code" type="text" placeholder="EARTH-2026" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="32" required />
+                <button class="btn btn-primary" type="submit" data-i18n="Verify &amp; Unlock ↗|验证并解锁 ↗">Verify &amp; Unlock ↗</button>
+              </div>
+              <p id="invite-error" class="form-error" role="alert" hidden></p>
+              <p class="field-note">
+                <span data-i18n="Demo codes (click to fill):|演示测试码（点击自动填入）：">Demo codes (click to fill):</span>
+                <code data-fill-code="EARTH-2026">EARTH-2026</code>
+                <code data-fill-code="MOCK-8888">MOCK-8888</code>
+                · <button type="button" class="inline-link" id="jump-claim" data-i18n="Need a code? Claim one here →|还没有码？点此领取 →">Need a code? Claim one here →</button>
+              </p>
+            </form>
+
+            <div id="release-area" hidden>
+              <div class="release-banner">
+                <span class="status-dot" style="margin-top:6px;flex-shrink:0;"></span>
+                <div style="flex:1;">
+                  <h3 id="release-title" tabindex="-1" data-i18n="Invite Verified — Early Access Unlocked|邀请码已验证 · 四端内测入口已解锁">Invite Verified — Early Access Unlocked</h3>
+                  <p data-i18n="Download verified Cohort 01 builds with SHA-256 checksums or launch the Web preview immediately.|以下为当前 Cohort 01 认证测试包（附 SHA-256 校验值）及 Web 端直连体验。">Download verified Cohort 01 builds with SHA-256 checksums or launch the Web preview immediately.</p>
+                </div>
+                <button type="button" class="inline-link" id="btn-reset-unlock" style="white-space:nowrap;" data-i18n="Change code|更换邀请码">Change code</button>
+              </div>
+
+              <div class="release-grid" id="release-grid"></div>
+
+              <div class="referral-card">
+                <div>
+                  <h4 data-i18n="Invite 3 Fellow Explorers|邀请 3 位同行者">Invite 3 Fellow Explorers</h4>
+                  <p data-i18n="Share your personal referral link so friends or teammates can jump straight into Earth Online.|复制专属同行链接，让好友或团队成员直接验证进入地球 Online。">Share your personal referral link so friends or teammates can jump straight into Earth Online.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="copy-referral" data-i18n="Copy Invite Link ↗|复制专属邀请链接 ↗">Copy Invite Link ↗</button>
+              </div>
+            </div>
+          </section>
+
+          <p id="portal-status" class="portal-status" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-row">
+      <span class="mono">© 2026 FORMABLE WORLDS / EARTH ONLINE · ALL 6 VISUAL EDITIONS FINALIZED</span>
+      <div class="footer-links">
+        <a href="./gallery.html" data-i18n="Compare All 6 Visuals|对比全部 6 版视觉">Compare All 6 Visuals</a>
+        <a href="./preview.html?lang=en" id="footer-preview-link" data-i18n="Everest Live Demo|珠峰试玩演示">Everest Live Demo</a>
+        <a href="#explore" data-i18n="Back to Top ↑|返回顶部 ↑">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
 
   <script>
-    const EDITIONS = [{"id": "e5", "num": "01", "code": "E5", "tab": "炽橙玻璃", "pos": "center 60%", "tag": "吹制玻璃流体 × 6景活态透镜", "accent": "#ff8c2e", "title": "炽橙吹制玻璃流体 × 实景凝结", "short": "无框纯黑剧场 · 划开透出 6 大实景并支持 3D 视差漫游", "tips": "点击画面或横向划开凝结实景 · 点 ‹ / › 或滚轮切换 6 大地标", "href": "eo_apple_fluid_world.html", "img": "portal_thumbs/e5.webp"}, {"id": "v1", "num": "02", "code": "V1", "tab": "地球倾角", "pos": "center center", "tag": "地球倾角 × 液态水弹流穹顶", "accent": "#ffd28e", "title": "地球倾角 · 液态水弹流穹顶", "short": "-9.5° 行星倾角 · 宽窄电影画幅双向洋流 · 剧场聚光", "tips": "移动鼠标感受景深聚光与坐标微标 · 拖拽四向无限漫游 · 点击进入地标", "href": "eo_v1_liquid_globe.html", "img": "portal_thumbs/v1.webp"}, {"id": "v2", "num": "03", "code": "V2", "tab": "3D珠峰", "pos": "center center", "tag": "120km 3D 珠峰 × 实时天气与代码", "accent": "#5ecbff", "title": "无边界 120km 3D 珠峰群山", "short": "零蓝边 360° 真实珠峰 · 晴雪 / 暴雪 / 日照金山 + 空间代码", "tips": "拖拽 360° 旋转珠峰群山 · 底部一键切换晴雪旗云 / 暴雪风吟 / 日照金山", "href": "v2_everest_code_live.html", "img": "portal_thumbs/v2.webp"}, {"id": "e11", "num": "04", "code": "#11", "tab": "等高线", "pos": "center center", "tag": "满屏 PBR 珠峰 × 悬停热区唤醒", "accent": "#6ce5ff", "title": "等高线全域 × 悬停唤醒超清珠峰", "short": "鼠标移到哪块，哪块柔和羽化显影 1792px 超清 PBR 高模", "tips": "在山体上自由移动鼠标，感受柔和羽化热区实时显影超清 PBR 高模", "href": "eo_11_basement.html", "img": "portal_thumbs/e11.webp"}, {"id": "e14", "num": "05", "code": "#14", "tab": "光学球", "pos": "center center", "tag": "先锋光学色散玻璃球", "accent": "#a68cff", "title": "光学色散折射玻璃球 · Monopo", "short": "极简先锋艺术画廊感 · 鼠标实时驱动光学色散与折射", "tips": "移动鼠标体验实时光学色散、玻璃折射与极简先锋排版节奏", "href": "eo_14_monopo.html", "img": "portal_thumbs/e14.webp"}, {"id": "g1", "num": "06", "code": "G1", "tab": "经纬粒子", "pos": "center center", "tag": "原创地球经纬星环 × 36,000 粒子", "accent": "#4ef2c8", "title": "地球经纬星环 × 等高线粒子视界", "short": "100% 原创无序活态粒子 · 经纬星环 / 等高线山海 / 双极极光", "tips": "移动鼠标拨动 36,000 枚流体粒子 · 底部切换经纬星环 / 等高线山海 / 双极极光", "href": "eo_gemini_particles.html", "img": "portal_thumbs/g1.webp"}];
-    let activeView = "grid";
-    const votes = JSON.parse(localStorage.getItem("eo_final6_votes") || "{}");
+    const HEROES = [{"id": "e5", "num": "01", "code": "E5", "en": "Blown-Glass Fluid", "zh": "炽橙吹制玻璃", "href": "eo_apple_fluid_world.html", "accent": "#ff8c2e", "img": "portal_thumbs/e5.webp", "pos": "center 60%", "descEn": "Frameless obsidian theater with molten-amber blown glass opening into 6 living 3D real-world portals.", "descZh": "无框纯黑剧场，炽橙吹制玻璃流体划开即透出 6 大活态 3D 实景。"}, {"id": "v1", "num": "02", "code": "V1", "en": "Orbital Glass Dome", "zh": "地球倾角穹顶", "href": "eo_v1_liquid_globe.html", "accent": "#ffd28e", "img": "portal_thumbs/v1.webp", "pos": "center center", "descEn": "-9.5° tilted planetary liquid-glass cinema ribbons with counter-flowing currents and optical depth focus.", "descZh": "-9.5° 行星倾角宽窄电影画幅双向洋流，等向水弹折光与剧场聚光。"}, {"id": "v2", "num": "03", "code": "V2", "en": "120km 3D Everest", "zh": "120km 3D 珠峰", "href": "v2_everest_code_live.html", "accent": "#5ecbff", "img": "portal_thumbs/v2.webp", "pos": "center center", "descEn": "Boundless 120 km 3D rotatable Mount Everest massif with 3 live Himalayan weather modes & spatial code.", "descZh": "零蓝边 120km 360° 可旋转真实珠峰，支持晴雪/暴雪/日照金山与空间代码。"}, {"id": "e11", "num": "04", "code": "#11", "en": "Contour Heat-Zone", "zh": "等高线热区", "href": "eo_11_basement.html", "accent": "#6ce5ff", "img": "portal_thumbs/e11.webp", "pos": "center center", "descEn": "Full-screen contour elevation base map where your cursor organically awakens 1792px HD PBR Everest.", "descZh": "暗蓝等高线地形底图，鼠标悬停处柔和羽化实时显影 1792px 超清 PBR 珠峰。"}, {"id": "e14", "num": "05", "code": "#14", "en": "Optical Dispersion", "zh": "光学色散球", "href": "eo_14_monopo.html", "accent": "#a68cff", "img": "portal_thumbs/e14.webp", "pos": "center center", "descEn": "Avant-garde gallery typography paired with a real-time chromatic dispersion glass orb.", "descZh": "极简先锋画廊排版与鼠标实时驱动的光学色散折射玻璃球。"}, {"id": "g1", "num": "06", "code": "G1", "en": "Meridian Particles", "zh": "经纬星环粒子", "href": "eo_gemini_particles.html", "accent": "#4ef2c8", "img": "portal_thumbs/g1.webp", "pos": "center center", "descEn": "36,000 living particles forming planetary meridian rings, iso-topo ridges, and polar aurora fields.", "descZh": "36,000 枚原创无序活态粒子，支持经纬星环、等高线山海与双极极光切换。"}];
+    const DESTINATIONS = [{"img": "./assets/everest-hero.webp", "tag": "1:1 ALPINE DEM", "coords": "27.9881°N · 86.9250°E · 8,848M", "en": "Mount Everest & Khumbu Icefall", "zh": "珠峰与昆布冰瀑", "descEn": "5-act real-scale ascent with Leica-inspired optical laser rangefinder, 60Hz skiing, and paragliding.", "descZh": "1:1 真实高程五幕式攀登，配备光学激光测距、60Hz 滑雪速降与滑翔伞自由起降。"}, {"img": "./assets/petra-treasury.jpg", "tag": "SPARK 3DGS", "coords": "30.3220°N · 35.4516°E · 810M", "en": "Petra Treasury, Jordan", "zh": "约旦佩特拉神殿", "descEn": "Photorealistic sandstone light fidelity with real ground elevation clamping and walkable physics.", "descZh": "照片级玫瑰岩光影与真实地面高程贴合，可自由步入探索。"}, {"img": "./assets/dolomites.webp", "tag": "4K 360° ROUTE", "coords": "46.5405°N · 11.8765°E · 2,519M", "en": "Dolomites Seceda Ridge", "zh": "意大利多洛米蒂山脊", "descEn": "Ground-level alpine scenic route with 360° free look and seamless dismount into 3DGS stops.", "descZh": "第一人称地面实景路线与 360° 自由环视，随时停靠步入 3DGS 地标。"}, {"img": "./assets/venice.webp", "tag": "SPARK 3DGS", "coords": "45.4408°N · 12.3155°E · 2M", "en": "Venice Grand Canal", "zh": "威尼斯大运河", "descEn": "Water reflections, historic facades, and intimate alleyways captured from real-world geometry.", "descZh": "真实水面反射、历史建筑立面与水巷空间的厘米级复原。"}, {"img": "./assets/hongkong.webp", "tag": "1:1 URBAN + DEM", "coords": "22.2759°N · 114.1455°E · 552M", "en": "Hong Kong Victoria Peak", "zh": "香港太平山夜景", "descEn": "Full harbor skyline vista blending 1:1 terrain ridges with living nocturnal city lighting.", "descZh": "维多利亚港立体天际线与 1:1 山脊地形融合的活态夜景空间。"}, {"img": "./assets/maldives-villa.webp", "tag": "SPARK 3DGS", "coords": "5.1128°N · 73.4136°E · 1M", "en": "Maldives Soneva Jani & Reef", "zh": "马尔代夫水屋与珊瑚礁", "descEn": "Crystal turquoise lagoon and walkable overwater boardwalk rendered live in browser & iOS.", "descZh": "清澈泻湖与水上栈道实时渲染，Web 与原生 iOS 同源直达。"}];
 
-    const tabsEl = document.getElementById("tabs");
-    const gridWrap = document.getElementById("grid-wrap");
-    const stageWrap = document.getElementById("stage-wrap");
-    const stageVp = document.getElementById("stage-vp");
-    const stageDesc = document.getElementById("stage-desc");
-    const btnOpenRaw = document.getElementById("btn-open-raw");
+    const $ = id => document.getElementById(id);
+    const readStore = k => { try { return JSON.parse(localStorage.getItem("earth-online:" + k)); } catch (_) { return null; } };
+    const writeStore = (k, v) => { try { localStorage.setItem("earth-online:" + k, JSON.stringify(v)); } catch (_) {} };
 
-    function renderTabs() {
-      let h = `<button type="button" class="tab ${activeView==='grid'?'active':''}" data-view="grid">⊞ 总览全部 (6)</button>`;
-      for (const ed of EDITIONS) {
-        h += `<button type="button" class="tab ${activeView===ed.id?'active':''}" data-view="${ed.id}"><i class="dot" style="background:${ed.accent}"></i>${ed.code} ${ed.tab}</button>`;
-      }
-      tabsEl.innerHTML = h;
-      tabsEl.querySelectorAll("[data-view]").forEach(b => b.onclick = () => openView(b.dataset.view));
-    }
-
-    function renderGrid() {
-      let h = "";
-      for (const ed of EDITIONS) {
-        const vCount = votes[ed.id] || 0;
-        h += `<article class="ecard" data-open="${ed.id}">
-          <div class="ethumb">
-            <img src="${ed.img}" alt="${ed.title}" loading="eager" style="object-position:${ed.pos}" />
-            <span class="ebadge mono"><i style="background:${ed.accent}"></i>${ed.num} · ${ed.code} · ${ed.tag}</span>
-            <span class="elaunch">进入实时体验 ↗</span>
-          </div>
-          <div class="emeta">
-            <div class="emeta-top">
-              <h3>${ed.title}</h3>
-              <button type="button" class="vote-btn ${vCount>0?'voted':''}" data-vote="${ed.id}">★ ${vCount > 0 ? '已推荐 ('+vCount+')' : '推荐'}</button>
-            </div>
-            <p>${ed.short}</p>
-          </div>
-        </article>`;
-      }
-      gridWrap.innerHTML = h;
-      gridWrap.querySelectorAll("[data-open]").forEach(el => el.onclick = e => {
-        if (e.target.closest("[data-vote]")) return;
-        openView(el.dataset.open);
-      });
-      gridWrap.querySelectorAll("[data-vote]").forEach(b => b.onclick = e => {
-        e.stopPropagation();
-        const id = b.dataset.vote;
-        votes[id] = (votes[id] || 0) + 1;
-        try { localStorage.setItem("eo_final6_votes", JSON.stringify(votes)); } catch (_) {}
-        renderGrid();
-      });
-    }
-
-    function openView(view) {
-      activeView = view;
-      renderTabs();
-      if (view === "grid") {
-        stageVp.replaceChildren();
-        stageWrap.hidden = true;
-        gridWrap.hidden = false;
-        history.replaceState(null, "", "#grid");
-      } else {
-        const ed = EDITIONS.find(x => x.id === view) || EDITIONS[0];
-        gridWrap.hidden = true;
-        stageWrap.hidden = false;
-        stageDesc.innerHTML = `<strong style="color:${ed.accent};margin-right:6px" class="mono">${ed.num} · ${ed.code}</strong><strong style="color:#fff;margin-right:8px">${ed.title}</strong><span style="color:#8da0bc">${ed.tips}</span>`;
-        btnOpenRaw.href = ed.href;
-        const ifr = document.createElement("iframe");
-        ifr.setAttribute("title", ed.title);
-        ifr.src = ed.href;
-        stageVp.replaceChildren(ifr);
-        history.replaceState(null, "", "#" + ed.id);
-      }
-    }
-
-    function stepEdition(delta) {
-      const idx = EDITIONS.findIndex(x => x.id === activeView);
-      const next = (idx < 0 ? 0 : (idx + delta + EDITIONS.length) % EDITIONS.length);
-      openView(EDITIONS[next].id);
-    }
-    document.getElementById("btn-back-grid").onclick = () => openView("grid");
-    document.getElementById("btn-prev").onclick = () => stepEdition(-1);
-    document.getElementById("btn-next").onclick = () => stepEdition(1);
-    document.getElementById("btn-fs").onclick = () => {
-      const el = document.getElementById("app");
-      if (!document.fullscreenElement) el.requestFullscreen?.().catch(() => {});
-      else document.exitFullscreen?.().catch(() => {});
+    // Language: English-first default!
+    const urlParams = new URLSearchParams(location.search);
+    let lang = (urlParams.get("lang") === "zh") ? "zh" : (urlParams.get("lang") === "en" ? "en" : (readStore("language") === "zh" ? "zh" : "en"));
+    const tr = pair => {
+      const parts = pair.split("|");
+      return lang === "zh" ? (parts[1] ?? parts[0]) : parts[0];
     };
-    addEventListener("keydown", e => {
-      if (activeView === "grid") return;
-      if (e.key === "Escape") openView("grid");
-      else if (e.key === "ArrowRight") stepEdition(1);
-      else if (e.key === "ArrowLeft") stepEdition(-1);
+
+    // Active Hero Edition
+    const qHero = urlParams.get("hero");
+    let activeHeroId = HEROES.some(h => h.id === qHero) ? qHero : "e5";
+    const heroFrame = $("hero-frame");
+    const heroDock = $("hero-dock");
+
+    function mountHero(id) {
+      activeHeroId = id;
+      const h = HEROES.find(x => x.id === id) || HEROES[0];
+      heroFrame.src = `${h.href}?embed=1&lang=${lang}`;
+      renderHeroDock();
+      const u = new URL(location.href);
+      u.searchParams.set("hero", id);
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+
+    function renderHeroDock() {
+      let html = `<span class="dock-label mono">${lang === "zh" ? "定稿视觉" : "HERO"}</span>`;
+      for (const h of HEROES) {
+        html += `<button type="button" class="hero-pill ${h.id === activeHeroId ? "active" : ""}" data-hero="${h.id}"><i style="background:${h.accent}"></i>${h.code} ${lang === "zh" ? h.zh : h.en}</button>`;
+      }
+      html += `<span class="dock-sep"></span><a class="dock-link" href="./gallery.html">${lang === "zh" ? "⊞ 总览 6 版" : "⊞ All 6"}</a><a class="dock-link" href="#what-is">${lang === "zh" ? "↓ 了解产品" : "↓ What It Is"}</a>`;
+      heroDock.innerHTML = html;
+      heroDock.querySelectorAll("[data-hero]").forEach(b => b.addEventListener("click", () => mountHero(b.dataset.hero)));
+    }
+
+    // Render Flagship Destinations
+    function renderDestinations() {
+      const grid = $("dest-grid");
+      grid.innerHTML = DESTINATIONS.map(d => `
+        <article class="dest-card">
+          <div class="dest-media">
+            <img src="${d.img}" alt="${lang === "zh" ? d.zh : d.en}" loading="lazy" style="${d.img.includes('petra') ? 'object-position:center bottom;transform:scale(1.18);transform-origin:center bottom;' : ''}" />
+            <span class="dest-tag mono">${d.tag}</span>
+          </div>
+          <div class="dest-body">
+            <span class="dest-coords mono">${d.coords}</span>
+            <h3>${lang === "zh" ? d.zh : d.en}</h3>
+            <p>${lang === "zh" ? d.descZh : d.descEn}</p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Beta Portal State
+    const BASE_CODES = new Set(["EARTH-2026", "MOCK-8888"]);
+    let claimedPass = readStore("waitlist_v2");
+    let unlocked = readStore("unlocked") === true;
+    let referral = readStore("referral");
+    let releaseManifest = null;
+    let releaseLoadFailed = false;
+    let statusPair = "";
+
+    const genHex = len => Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(len / 2))), b => b.toString(16).padStart(2, "0")).join("").toUpperCase().slice(0, len);
+
+    function isValidCode(code) {
+      if (BASE_CODES.has(code)) return true;
+      if (claimedPass && claimedPass.code && code === claimedPass.code) return true;
+      return /^EO-2026-[A-Z0-9]{4}$/.test(code);
+    }
+
+    function showStatus(pair) {
+      statusPair = pair;
+      const el = $("portal-status");
+      el.textContent = pair ? tr(pair) : "";
+      el.hidden = !pair;
+    }
+
+    function showError(inputId, errId, pair) {
+      const inp = $(inputId), err = $(errId);
+      if (!inp || !err) return;
+      err.textContent = pair ? tr(pair) : "";
+      err.hidden = !pair;
+      if (pair) inp.setAttribute("aria-invalid", "true");
+      else inp.removeAttribute("aria-invalid");
+    }
+
+    async function copyText(text, okPair) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus(okPair);
+      } catch (_) {
+        showStatus("Copied text ready below: " + text + "|请手动复制：" + text);
+      }
+    }
+
+    function showTab(name) {
+      document.querySelectorAll("[data-tab]").forEach(t => {
+        const sel = t.dataset.tab === name;
+        t.setAttribute("aria-selected", sel);
+        t.tabIndex = sel ? 0 : -1;
+        const panel = $(t.getAttribute("aria-controls"));
+        if (panel) panel.hidden = !sel;
+      });
+      showStatus("");
+    }
+
+    document.querySelectorAll("[data-tab]").forEach(t => t.addEventListener("click", () => showTab(t.dataset.tab)));
+    $("jump-redeem").addEventListener("click", () => { showTab("redeem"); $("invite-code").focus(); });
+    $("jump-claim").addEventListener("click", () => { showTab("claim"); $("claim-email").focus(); });
+
+    // Claim Invite Code Form
+    function renderClaimPass() {
+      const form = $("claim-form"), pass = $("claim-pass");
+      const hasPass = Boolean(claimedPass);
+      form.hidden = hasPass;
+      pass.hidden = !hasPass;
+      if (!hasPass) return;
+      $("pass-id").textContent = claimedPass.passId;
+      $("pass-meta").textContent = `${claimedPass.role} · ${claimedPass.platform} · ${claimedPass.email}`;
+      $("issued-code").textContent = claimedPass.code;
+    }
+
+    $("claim-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const emailEl = $("claim-email");
+      const email = emailEl.value.trim().toLowerCase();
+      if (!email || !emailEl.validity.valid) {
+        showError("claim-email", "claim-error", "Please enter a valid email address.|请输入有效的电子邮箱地址。");
+        emailEl.focus();
+        return;
+      }
+      showError("claim-email", "claim-error", "");
+      const reuse = claimedPass && claimedPass.email === email;
+      claimedPass = {
+        email,
+        platform: $("claim-platform").value,
+        role: $("claim-role").value,
+        passId: reuse ? claimedPass.passId : "EO-" + genHex(8),
+        code: reuse ? claimedPass.code : "EO-2026-" + genHex(4),
+      };
+      writeStore("waitlist_v2", claimedPass);
+      renderClaimPass();
+      showStatus("Cohort 01 Beta Pass & invite code issued!|Cohort 01 内测通行证与专属内测码已发放！");
+      $("pass-title").focus({ preventScroll: true });
+    });
+    $("claim-email").addEventListener("input", () => showError("claim-email", "claim-error", ""));
+    $("btn-copy-issued").addEventListener("click", () => {
+      if (claimedPass) copyText(claimedPass.code, `Invite code ${claimedPass.code} copied!|已复制内测码 ${claimedPass.code}！`);
+    });
+    $("btn-use-issued").addEventListener("click", () => {
+      if (!claimedPass) return;
+      showTab("redeem");
+      $("invite-code").value = claimedPass.code;
+      unlocked = true;
+      writeStore("unlocked", true);
+      renderUnlocked(true);
+      showStatus(`Invite code ${claimedPass.code} verified — downloads unlocked!|内测码 ${claimedPass.code} 已验证，四端下载已解锁！`);
+    });
+    $("btn-edit-claim").addEventListener("click", () => {
+      if (claimedPass) {
+        $("claim-email").value = claimedPass.email;
+        $("claim-platform").value = claimedPass.platform;
+        $("claim-role").value = claimedPass.role;
+      }
+      $("claim-form").hidden = false;
+      $("claim-pass").hidden = true;
+      $("claim-email").focus();
     });
 
-    renderGrid();
-    const initial = location.hash.replace("#", "");
-    openView(EDITIONS.some(x => x.id === initial) ? initial : "grid");
+    // Redeem & 4-Platform Releases
+    const RELEASE_DEFS = [
+      ["ios", "iOS TestFlight|iOS TestFlight", "iOS 17.0+ · Native WKWebView + WebGPU · Requires TestFlight invite.|iOS 17.0+ · 原生 WKWebView + WebGPU · 需 TestFlight 邀请。"],
+      ["mac", "macOS (Apple Silicon)|macOS (Apple Silicon)", "macOS 14+ · Apple Silicon · Safari / Chrome WebGPU.|macOS 14+ · Apple Silicon · Safari / Chrome WebGPU。"],
+      ["win", "Windows (x64)|Windows (x64)", "Windows 10/11 · x64 · Edge / Chrome WebGPU.|Windows 10/11 · x64 · Edge / Chrome WebGPU。"],
+      ["web", "Web Early Access|Web 端抢先体验", "Modern browser · Instant interactive Everest route demo.|现代浏览器 · 珠峰路线互动演示（即开即玩）。"],
+    ];
+
+    let manifestPromise = null;
+    function renderReleases() {
+      const grid = $("release-grid");
+      if (!unlocked) return;
+      if (!releaseManifest) {
+        grid.innerHTML = `<p class="field-note">${tr(releaseLoadFailed ? "Could not load build manifest. Refresh to retry.|无法读取构建清单，请刷新重试。" : "Loading verified release manifest…|正在加载构建清单…")}</p>`;
+        return;
+      }
+      grid.innerHTML = "";
+      for (const [key, titlePair, reqPair] of RELEASE_DEFS) {
+        const build = releaseManifest.files[key];
+        if (!build) continue;
+        const kb = (build.bytes / 1024).toFixed(1);
+        const card = document.createElement("article");
+        card.className = "release-card";
+        const href = key === "web" ? `${build.path}?lang=${lang}` : build.path;
+        card.innerHTML = `
+          <h4>${tr(titlePair)}</h4>
+          <div class="release-meta mono">${releaseManifest.version} · ${kb} KiB</div>
+          <p class="release-req">${tr(reqPair)}</p>
+          <div class="release-foot">
+            <a class="release-dl" href="${href}" ${key !== "web" ? "download" : ""}>${tr(key === "web" ? "Launch Web ↗|网页体验 ↗" : "Download ↓|下载测试包 ↓")}</a>
+            <button type="button" class="sha-btn mono" title="${build.sha256}">SHA ${build.sha256.slice(0, 8)}… ⧉</button>
+          </div>
+        `;
+        card.querySelector(".sha-btn").addEventListener("click", () => copyText(build.sha256, "SHA-256 checksum copied.|已复制 SHA-256 校验值。"));
+        grid.appendChild(card);
+      }
+    }
+
+    function renderUnlocked(focusTitle = false) {
+      $("redeem-form").hidden = unlocked;
+      $("release-area").hidden = !unlocked;
+      if (!unlocked) return;
+      renderReleases();
+      manifestPromise ??= fetch("./releases/catalog.json")
+        .then(r => { if (!r.ok) throw new Error("manifest"); return r.json(); })
+        .then(data => { releaseManifest = data; })
+        .catch(() => { releaseLoadFailed = true; })
+        .finally(renderReleases);
+      if (focusTitle) $("release-title").focus({ preventScroll: true });
+    }
+
+    $("redeem-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const code = $("invite-code").value.trim().toUpperCase();
+      if (!isValidCode(code)) {
+        showError("invite-code", "invite-error", "Invalid invite code. Try EARTH-2026 or claim one in the first tab.|邀请码无效。请使用 EARTH-2026，或点击左侧标签页免费领取一个。");
+        $("invite-code").focus();
+        return;
+      }
+      showError("invite-code", "invite-error", "");
+      unlocked = true;
+      writeStore("unlocked", true);
+      renderUnlocked(true);
+    });
+    $("invite-code").addEventListener("input", () => showError("invite-code", "invite-error", ""));
+    document.querySelectorAll("[data-fill-code]").forEach(el => el.addEventListener("click", () => {
+      $("invite-code").value = el.dataset.fillCode;
+      showError("invite-code", "invite-error", "");
+      $("invite-code").focus();
+    }));
+    $("btn-reset-unlock").addEventListener("click", () => {
+      unlocked = false;
+      writeStore("unlocked", false);
+      renderUnlocked(false);
+      $("invite-code").focus();
+    });
+    $("copy-referral").addEventListener("click", () => {
+      if (!referral) {
+        referral = genHex(10);
+        writeStore("referral", referral);
+      }
+      const u = new URL(location.href);
+      u.search = "";
+      u.searchParams.set("invite", `EARTH-2026~${referral}`);
+      u.hash = "access";
+      copyText(u.href, "Personal invite link copied (3 explorer seats).|已复制专属邀请链接（含 3 位同行者名额）。");
+    });
+
+    // Check URL ?invite=... pre-fill
+    const incomingInvite = urlParams.get("invite");
+    if (incomingInvite) {
+      const [code] = incomingInvite.split("~");
+      if (isValidCode(code.toUpperCase())) {
+        $("invite-code").value = code.toUpperCase();
+        showTab("redeem");
+      }
+    } else if (unlocked) {
+      showTab("redeem");
+    }
+
+    // Parent-child message bridge from Hero iframe CTAs
+    window.addEventListener("message", e => {
+      if (e.data && e.data.type === "eo-goto-access") {
+        showTab(e.data.tab === "waitlist" ? "claim" : (unlocked ? "redeem" : "claim"));
+        $("access").scrollIntoView({ behavior: "smooth" });
+      }
+    });
+
+    // Bilingual Switch Engine (English-first!)
+    function applyLanguage(next) {
+      lang = (next === "zh") ? "zh" : "en";
+      writeStore("language", lang);
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.title = lang === "en"
+        ? "Earth Online · Formable Worlds — Don't just look. Step inside."
+        : "Earth Online（地球 Online）· 可塑性科技 — 从看见世界，到走进世界。";
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = tr(el.dataset.i18n);
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.langBtn === lang));
+      });
+      $("try-preview-btn").href = `./preview.html?lang=${lang}`;
+      $("footer-preview-link").href = `./preview.html?lang=${lang}`;
+
+      renderHeroDock();
+      renderDestinations();
+      renderReleases();
+      if (statusPair) showStatus(statusPair);
+      try { heroFrame.contentWindow?.postMessage({ type: "eo-lang", lang }, "*"); } catch (_) {}
+    }
+
+    document.querySelectorAll("[data-lang-btn]").forEach(b => b.addEventListener("click", () => applyLanguage(b.dataset.langBtn)));
+
+    // Scroll-spy for top navigation
+    const navLinks = [...document.querySelectorAll(".nav-link[href^='#']")];
+    const sections = navLinks.map(l => document.querySelector(l.getAttribute("href"))).filter(Boolean);
+    function updateSpy() {
+      const line = Math.min(window.innerHeight * 0.35, 240);
+      let idx = 0;
+      sections.forEach((s, i) => { if (s.getBoundingClientRect().top <= line) idx = i; });
+      navLinks.forEach((l, i) => l.classList.toggle("current", i === idx));
+    }
+    window.addEventListener("scroll", updateSpy, { passive: true });
+
+    // Init
+    mountHero(activeHeroId);
+    renderClaimPass();
+    renderUnlocked(false);
+    applyLanguage(lang);
+    updateSpy();
   </script>
 </body>
 </html>

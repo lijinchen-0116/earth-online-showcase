@@ -1,0 +1,25 @@
+{
+  "version": "v0.9.4-beta",
+  "files": {
+    "ios": {
+      "path": "./releases/earth-online-ios-testflight-v0.9.4-beta-demo.zip",
+      "bytes": 401471,
+      "sha256": "58bd77f5f07c6cc692d880374ddcbd1be9895d605a1512aa4781034d7862e267"
+    },
+    "mac": {
+      "path": "./releases/earth-online-macos-arm64-v0.9.4-beta-demo.zip",
+      "bytes": 401357,
+      "sha256": "10b369be048a1fd73ac32e8db879c206e7068db87548109b4f417d554f5a7608"
+    },
+    "win": {
+      "path": "./releases/earth-online-windows-x64-v0.9.4-beta-demo.zip",
+      "bytes": 401345,
+      "sha256": "58f7c27cfdf9ee501d86f8a31f56d836829656568344750d7e7df9918c7b2a4b"
+    },
+    "web": {
+      "path": "./preview.html",
+      "bytes": 8900,
+      "sha256": "3511539c348ef427982a3ddc964ffbdca4fd1323aef2fae81c8911c1eb668b5a"
+    }
+  }
+}

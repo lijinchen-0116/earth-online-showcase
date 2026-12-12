@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <title>Earth Online · All 6 Finalized Visual Editions</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23eaf4ff' stroke-width='2'/%3E%3Cellipse cx='24' cy='24' rx='23' ry='8' transform='rotate(-36 24 24)' fill='none' stroke='%236fdcff' stroke-width='2'/%3E%3C/svg%3E" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root { --bg:#05070c; --panel:#0b0f18; --card:#101624; --line:rgba(255,255,255,.10); --fg:#f5f7fc; --muted:#94a3b8; --accent:#6fdcff; }
+    html, body { min-height:100%; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif; -webkit-font-smoothing:antialiased; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .topbar {
+      position:sticky; top:0; z-index:20;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:12px 24px; background:rgba(5,7,12,.88); backdrop-filter:blur(14px);
+      border-bottom:1px solid var(--line);
+    }
+    .brand { display:flex; align-items:center; gap:10px; color:#fff; text-decoration:none; }
+    .brand strong { display:block; font-size:13px; letter-spacing:.10em; }
+    .brand small { display:block; font-size:9.5px; color:var(--muted); letter-spacing:.08em; }
+    .acts { display:flex; align-items:center; gap:10px; }
+    .lang { display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--line); }
+    .lang button { border:0; background:transparent; color:var(--muted); font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px; cursor:pointer; }
+    .lang button[aria-pressed="true"] { background:#fff; color:#000; }
+    .btn {
+      display:inline-flex; align-items:center; gap:6px; padding:7px 14px; border-radius:999px;
+      font-size:12px; font-weight:600; text-decoration:none; border:1px solid rgba(255,255,255,.18);
+      color:#fff; background:rgba(255,255,255,.06); transition:.15s;
+    }
+    .btn:hover { background:rgba(255,255,255,.15); }
+    .btn.primary { background:#fff; color:#000; border-color:#fff; }
+    .btn.primary:hover { background:#c9f2ff; }
+    .wrap { max-width:1380px; margin:0 auto; padding:26px 24px 48px; }
+    .intro { margin-bottom:22px; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; }
+    .intro h1 { font-size:26px; letter-spacing:-.02em; margin-bottom:6px; }
+    .intro p { font-size:14px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .card {
+      background:var(--card); border:1px solid var(--line); border-radius:14px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.18s;
+    }
+    .card:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
+    .thumb { position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; }
+    .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .badge {
+      position:absolute; top:10px; left:10px; padding:3px 9px; border-radius:999px;
+      background:rgba(0,0,0,.78); border:1px solid rgba(255,255,255,.18); backdrop-filter:blur(8px);
+      font-size:10.5px; color:#fff; display:inline-flex; align-items:center; gap:6px;
+    }
+    .badge i { width:6px; height:6px; border-radius:50%; display:inline-block; }
+    .body { padding:16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .body h2 { font-size:16px; font-weight:650; }
+    .body p { font-size:13px; color:var(--muted); line-height:1.5; flex:1; }
+    .card-acts { display:flex; gap:8px; margin-top:6px; }
+    .card-acts a { flex:1; justify-content:center; }
+    @media (max-width:960px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width:620px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <svg width="24" height="24" viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="13" stroke="#fff" stroke-width="1.6"/><ellipse cx="20" cy="20" rx="19" ry="6.2" transform="rotate(-34 20 20)" stroke="#6fdcff" stroke-width="1.6"/></svg>
+      <span><strong>EARTH ONLINE</strong><small class="mono">ALL 6 FINALIZED VISUAL EDITIONS</small></span>
+    </a>
+    <div class="acts">
+      <div class="lang">
+        <button type="button" data-l="en" aria-pressed="true">EN</button>
+        <button type="button" data-l="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="btn primary" href="./index.html#access" id="gal-cta">Get Invite Code ↗</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1 id="gal-h1">6 Finalized Visual Editions</h1>
+        <p id="gal-sub">Choose any visual hero to launch the complete Earth Online official website, or open the standalone full-screen 3D canvas.</p>
+      </div>
+      <a class="btn" href="./index.html" id="gal-back">← Full Official Website</a>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <script>
+    const HEROES = [{"id": "e5", "num": "01", "code": "E5", "en": "Blown-Glass Fluid", "zh": "炽橙吹制玻璃", "href": "eo_apple_fluid_world.html", "accent": "#ff8c2e", "img": "portal_thumbs/e5.webp", "pos": "center 60%", "descEn": "Frameless obsidian theater with molten-amber blown glass opening into 6 living 3D real-world portals.", "descZh": "无框纯黑剧场，炽橙吹制玻璃流体划开即透出 6 大活态 3D 实景。"}, {"id": "v1", "num": "02", "code": "V1", "en": "Orbital Glass Dome", "zh": "地球倾角穹顶", "href": "eo_v1_liquid_globe.html", "accent": "#ffd28e", "img": "portal_thumbs/v1.webp", "pos": "center center", "descEn": "-9.5° tilted planetary liquid-glass cinema ribbons with counter-flowing currents and optical depth focus.", "descZh": "-9.5° 行星倾角宽窄电影画幅双向洋流，等向水弹折光与剧场聚光。"}, {"id": "v2", "num": "03", "code": "V2", "en": "120km 3D Everest", "zh": "120km 3D 珠峰", "href": "v2_everest_code_live.html", "accent": "#5ecbff", "img": "portal_thumbs/v2.webp", "pos": "center center", "descEn": "Boundless 120 km 3D rotatable Mount Everest massif with 3 live Himalayan weather modes & spatial code.", "descZh": "零蓝边 120km 360° 可旋转真实珠峰，支持晴雪/暴雪/日照金山与空间代码。"}, {"id": "e11", "num": "04", "code": "#11", "en": "Contour Heat-Zone", "zh": "等高线热区", "href": "eo_11_basement.html", "accent": "#6ce5ff", "img": "portal_thumbs/e11.webp", "pos": "center center", "descEn": "Full-screen contour elevation base map where your cursor organically awakens 1792px HD PBR Everest.", "descZh": "暗蓝等高线地形底图，鼠标悬停处柔和羽化实时显影 1792px 超清 PBR 珠峰。"}, {"id": "e14", "num": "05", "code": "#14", "en": "Optical Dispersion", "zh": "光学色散球", "href": "eo_14_monopo.html", "accent": "#a68cff", "img": "portal_thumbs/e14.webp", "pos": "center center", "descEn": "Avant-garde gallery typography paired with a real-time chromatic dispersion glass orb.", "descZh": "极简先锋画廊排版与鼠标实时驱动的光学色散折射玻璃球。"}, {"id": "g1", "num": "06", "code": "G1", "en": "Meridian Particles", "zh": "经纬星环粒子", "href": "eo_gemini_particles.html", "accent": "#4ef2c8", "img": "portal_thumbs/g1.webp", "pos": "center center", "descEn": "36,000 living particles forming planetary meridian rings, iso-topo ridges, and polar aurora fields.", "descZh": "36,000 枚原创无序活态粒子，支持经纬星环、等高线山海与双极极光切换。"}];
+    let lang = (() => { try { return JSON.parse(localStorage.getItem("earth-online:language")) === "zh" ? "zh" : "en"; } catch (_) { return "en"; } })();
+
+    function render() {
+      document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
+      document.querySelectorAll("[data-l]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === lang)));
+      document.getElementById("gal-h1").textContent = lang === "zh" ? "6 套已定稿视觉方案总览" : "6 Finalized Visual Editions";
+      document.getElementById("gal-sub").textContent = lang === "zh"
+        ? "点击任意方案即可载入完整的 Earth Online 正式官网（含产品介绍与内测码领取），或单独全屏体验实时 3D 首屏。"
+        : "Choose any visual hero to launch the complete Earth Online official website (with product story & invite-code portal), or open the standalone 3D canvas.";
+      document.getElementById("gal-back").textContent = lang === "zh" ? "← 返回完整正式官网" : "← Full Official Website";
+      document.getElementById("gal-cta").textContent = lang === "zh" ? "获取内测码 ↗" : "Get Invite Code ↗";
+
+      document.getElementById("grid").innerHTML = HEROES.map(h => `
+        <article class="card">
+          <div class="thumb">
+            <img src="${h.img}" alt="${h.en}" style="object-position:${h.pos}" />
+            <span class="badge mono"><i style="background:${h.accent}"></i>${h.num} · ${h.code}</span>
+          </div>
+          <div class="body">
+            <h2>${lang === "zh" ? h.zh : h.en}</h2>
+            <p>${lang === "zh" ? h.descZh : h.descEn}</p>
+            <div class="card-acts">
+              <a class="btn primary" href="./index.html?hero=${h.id}&lang=${lang}">${lang === "zh" ? "以此首屏看完整官网" : "Open Full Site"}</a>
+              <a class="btn" href="./${h.href}?lang=${lang}">${lang === "zh" ? "全屏实机 ↗" : "Full 3D ↗"}</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-l]").forEach(b => b.addEventListener("click", () => {
+      lang = b.dataset.l;
+      try { localStorage.setItem("earth-online:language", JSON.stringify(lang)); } catch (_) {}
+      render();
+    }));
+    render();
+  </script>
+</body>
+</html>

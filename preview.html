@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Earth Online · Khumbu Field Preview</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: dark; --line: rgba(255,255,255,.12); --ice: #c1d5ec; --muted: #adb5c0; --mono: ui-monospace, monospace; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #000; color: #f1f3f6; font: 15px/1.6 system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    header, main { width: min(calc(100% - 36px), 960px); margin: auto; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 15px; min-height: 67px; border-bottom: 1px solid var(--line); }
+    header strong { font-size: 13px; letter-spacing: .12em; }
+    .header-actions { display: flex; align-items: center; gap: 15px; font-size: 12px; }
+    main { padding-block: 38px 62px; }
+    figure { position: relative; margin: 0; height: clamp(180px, 34vw, 380px); overflow: hidden; border: 1px solid var(--line); border-radius: 6px; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 52%; }
+    figcaption { position: absolute; inset: auto 0 0; padding: 16px; background: linear-gradient(transparent, #000c); color: #dce8f5; font: 11px var(--mono); }
+    article { display: grid; grid-template-columns: .95fr 1.05fr; gap: 32px; margin-top: 27px; }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: clamp(32px, 4.6vw, 55px); font-weight: 570; letter-spacing: -.055em; line-height: 1.12; margin-block: 10px 12px; }
+    h2 { font-size: 19px; font-weight: 600; margin-top: 9px; }
+    .kicker { color: var(--ice); font: 11px var(--mono); letter-spacing: .13em; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .challenge { padding: 18px; border: 1px solid var(--line); background: #080a0d; border-radius: 6px; }
+    .progress { height: 3px; width: 100%; margin-top: 10px; appearance: none; border: 0; background: #2b323d; }
+    .progress::-webkit-progress-bar { background: #2b323d; }
+    .progress::-webkit-progress-value { background: var(--ice); }
+    .progress::-moz-progress-bar { background: var(--ice); }
+    .choices { display: grid; gap: 7px; margin-top: 14px; }
+    button { font: inherit; color: inherit; border: 1px solid #ffffff38; border-radius: 4px; background: #11151c; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+    button:hover { border-color: var(--ice); }
+    button:focus-visible, a:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+    .choices button { text-align: left; }
+    .feedback { margin-block: 11px 4px; color: #ffa9a9; font-size: 13px; min-height: 1.6em; }
+    .feedback.correct { color: var(--ice); }
+    #advance { background: #e5ecf5; color: #080a0d; }
+    @media (max-width: 650px) { article { grid-template-columns: 1fr; gap: 17px; } main { padding-top: 20px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>EARTH ONLINE</strong>
+    <div class="header-actions">
+      <a id="back" href="./index.html#access" data-t>返回官网|Back to the site</a>
+      <button type="button" id="language" aria-label="切换语言 / Change language">EN</button>
+    </div>
+  </header>
+  <main>
+    <figure><img src="./assets/everest-hero.webp" alt=""><figcaption>27.9881°N, 86.9250°E · 5,486m</figcaption></figure>
+    <article>
+      <div>
+        <p class="kicker" data-t>网页抢先体验 · 路线练习|WEB PREVIEW · ROUTE EXERCISE</p>
+        <h1 data-t>珠峰昆布冰瀑|Khumbu Icefall</h1>
+        <p class="muted" data-t>这是一项实景照片辅助的路线判断练习。你可以依次完成三个情景，体验路线点和即时反馈的玩法。|A route exercise paired with a real photograph. Work through three scenarios to try checkpoint decisions and immediate feedback.</p>
+      </div>
+      <section class="challenge" aria-labelledby="question">
+        <p class="kicker" id="step"></p>
+        <progress class="progress" id="progress" max="3" value="0" aria-label="Progress / 进度"></progress>
+        <h2 id="question" tabindex="-1"></h2>
+        <div class="choices" id="choices"></div>
+        <p class="feedback" id="feedback" role="status"></p>
+        <button type="button" id="advance" hidden></button>
+      </section>
+    </article>
+  </main>
+  <script>
+    const steps = [
+      {
+        question: '前方出现冰裂隙。你会选择哪里观察路线？|A crevasse appears ahead. Where will you assess the route?',
+        options: ['停在标记观察点|Stop at the marked viewpoint', '靠近裂隙边缘|Approach the edge of the crevasse', '离开标记路线|Leave the marked route'],
+        answer: 0,
+        feedback: '观察点提供完整视野。已通过第一处路线点。|The marked viewpoint gives you a clear view. Checkpoint one complete.',
+        hint: '找一处可以安全停留并看到全貌的位置。|Look for a spot where you can stop and see the full terrain.',
+      }, {
+        question: '冰塔遮挡了下一段路线。先找什么线索？|Ice towers obscure the next section. What should you look for first?',
+        options: ['最近的一道冰缝|The nearest gap in the ice', '前方的路线标记|The next route marker', '远处最高的山峰|The highest faraway peak'],
+        answer: 1,
+        feedback: '路线标记连起了两个观察点。已通过第二处路线点。|The marker connects the two viewpoints. Checkpoint two complete.',
+        hint: '寻找能指向下一处观察点的人工标记。|Look for a marker that directs you to the next checkpoint.',
+      }, {
+        question: '视野变差，已经看不到下一处路线标记。接下来怎么做？|Visibility drops and the next marker disappears. What do you do?',
+        options: ['沿原方向继续前进|Keep moving in the same direction', '从冰塔旁抄近路|Take a shortcut past the ice tower', '在已知路线点停下重新确认|Stop at a known checkpoint and reassess'],
+        answer: 2,
+        feedback: '你选择在已知路线点确认方向。第三处路线点已完成。|You reassessed from a known point. Checkpoint three complete.',
+        hint: '先留在能够确认方向和位置的地方。|Stay somewhere you can verify your position and heading.',
+      },
+    ];
+    const byId = (id) => document.getElementById(id);
+    const translated = Array.from(document.querySelectorAll('[data-t]'), (el) => [el, el.textContent]);
+    let language = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    let index = 0;
+    let answered = false;
+    let feedback = '';
+    const t = (text) => text.split('|')[language === 'en' ? 1 : 0] ?? text;
+    byId('back').hidden = location.protocol === 'file:';
+    function render() {
+      document.documentElement.lang = language === 'en' ? 'en' : 'zh-CN';
+      byId('language').textContent = language === 'en' ? '中' : 'EN';
+      for (const [el, original] of translated) el.textContent = t(original);
+      const step = steps[index];
+      byId('step').textContent = step ? t('路线点|CHECKPOINT') + ' / 0' + (index + 1) + ' · 03' : t('练习完成|EXERCISE COMPLETE') + ' / 03 · 03';
+      byId('progress').value = index + Number(answered);
+      byId('question').textContent = t(step?.question ?? '已完成三个路线判断。|All three route decisions complete.');
+      byId('choices').replaceChildren();
+      if (step && !answered) step.options.forEach((text, option) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = t(text);
+        button.addEventListener('click', () => {
+          answered = option === step.answer;
+          feedback = answered ? step.feedback : step.hint;
+          byId('feedback').textContent = t(feedback);
+          byId('feedback').classList.toggle('correct', answered);
+          if (answered) {
+            render();
+            byId('advance').focus();
+          }
+        });
+        byId('choices').append(button);
+      });
+      byId('feedback').textContent = t(feedback);
+      byId('feedback').classList.toggle('correct', answered);
+      byId('advance').hidden = Boolean(step && !answered);
+      byId('advance').textContent = t(!step ? '再试一次|Try again' : index === 2 ? '查看结果|See results' : '下一路线点|Next checkpoint');
+    }
+    byId('advance').addEventListener('click', () => {
+      index = index === steps.length ? 0 : index + 1;
+      answered = false;
+      feedback = '';
+      render();
+      byId('question').focus();
+    });
+    byId('language').addEventListener('click', () => {
+      language = language === 'zh' ? 'en' : 'zh';
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>
