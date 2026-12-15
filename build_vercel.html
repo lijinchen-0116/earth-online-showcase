@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:," />
+  <title>MockLife · Step Inside Real Earth</title>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:#ffffff; color:#0a0a0a;
+      font-family:-apple-system,BlinkMacSystemFont,"Geist","SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+
+    /* Vercel architectural hairline top bar */
+    .v-nav {
+      position:sticky; top:0; z-index:40;
+      background:rgba(255,255,255,.88); backdrop-filter:blur(16px);
+      border-bottom:1px solid #eaeaea;
+    }
+    .v-nav-in {
+      max-width:1280px; margin:0 auto; padding:13px 28px;
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .v-brand {
+      display:flex; align-items:center; gap:9px; text-decoration:none; color:#0a0a0a;
+      font-size:15px; font-weight:700; letter-spacing:-.02em;
+    }
+    .v-brand img { width:24px; height:24px; border-radius:50%; object-fit:cover; }
+    .v-links { display:flex; align-items:center; gap:26px; }
+    .v-links a { text-decoration:none; color:#666; font-size:13.5px; font-weight:500; transition:.15s; }
+    .v-links a:hover { color:#0a0a0a; }
+    .v-right { display:flex; align-items:center; gap:10px; }
+    .lang-sw {
+      display:inline-flex; border:1px solid #e5e5e5; border-radius:999px; padding:2px; background:#fafafa;
+    }
+    .lang-sw button {
+      border:0; background:transparent; color:#666; font-size:11.5px; font-weight:600;
+      padding:4px 10px; border-radius:999px; cursor:pointer;
+    }
+    .lang-sw button[aria-pressed="true"] { background:#0a0a0a; color:#fff; }
+    .v-pill-sm {
+      background:#0a0a0a; color:#fff; text-decoration:none;
+      font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; transition:.15s;
+    }
+    .v-pill-sm:hover { background:#2a2a2a; }
+
+    /* Vercel 3-column architectural hero grid */
+    .hero-shell {
+      max-width:1280px; margin:0 auto; padding:32px 28px 0;
+    }
+    .announce-wrap { display:flex; justify-content:center; margin-bottom:26px; }
+    .announce {
+      display:inline-flex; align-items:center; gap:10px;
+      border:1px solid #eaeaea; background:#fafafa; border-radius:999px;
+      padding:6px 14px 6px 8px; text-decoration:none; color:#171717; font-size:12.5px;
+      transition:.15s;
+    }
+    .announce:hover { border-color:#cfcfcf; background:#f4f4f5; }
+    .announce .new-tag {
+      background:#e0f2fe; color:#0369a1; font-size:11px; font-weight:700;
+      padding:2px 8px; border-radius:999px;
+    }
+
+    .grid-frame {
+      position:relative;
+      border:1px solid #eaeaea;
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,.04) 1px, transparent 1px);
+      background-size:64px 64px;
+      background-color:#ffffff;
+    }
+    .cross {
+      position:absolute; width:15px; height:15px; pointer-events:none;
+    }
+    .cross::before, .cross::after { content:""; position:absolute; background:#a3a3a3; }
+    .cross::before { left:7px; top:0; width:1px; height:15px; }
+    .cross::after { top:7px; left:0; height:1px; width:15px; }
+    .cross.tl { top:-8px; left:-8px; }
+    .cross.tr { top:-8px; right:-8px; }
+    .cross.bl { bottom:-8px; left:-8px; }
+    .cross.br { bottom:-8px; right:-8px; }
+
+    .hero-grid {
+      display:grid;
+      grid-template-columns:minmax(0, 1fr) minmax(300px, 420px) minmax(0, .92fr);
+      align-items:center;
+      min-height:530px;
+      padding:36px 40px;
+      gap:24px;
+    }
+    .hero-left h1 {
+      font-size:clamp(42px, 4.8vw, 64px); font-weight:600; line-height:1.03;
+      letter-spacing:-.045em; color:#0a0a0a; margin-bottom:24px;
+    }
+    .cta-row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .btn {
+      display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      font-size:14px; font-weight:600; padding:11px 20px; border-radius:999px;
+      text-decoration:none; cursor:pointer; transition:.15s; border:1px solid transparent;
+    }
+    .btn-dark { background:#0a0a0a; color:#fff; }
+    .btn-dark:hover { background:#262626; }
+    .btn-light { background:#fff; color:#0a0a0a; border-color:#e5e5e5; }
+    .btn-light:hover { border-color:#a3a3a3; background:#fafafa; }
+
+    /* Live Three.js Centerpiece Emblem Stage */
+    .hero-center {
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+    }
+    .stage-3d {
+      width:340px; height:340px; max-width:100%; position:relative; cursor:grab;
+      display:flex; align-items:center; justify-content:center;
+    }
+    .stage-3d:active { cursor:grabbing; }
+    #vc-canvas { width:100%; height:100%; display:block; }
+    .totem-sw {
+      display:inline-flex; gap:4px; padding:4px; border-radius:999px;
+      background:rgba(250,250,250,.92); border:1px solid #e5e5e5;
+    }
+    .tbtn {
+      border:0; background:transparent; color:#666;
+      font-size:11px; font-weight:650; padding:5px 10px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .tbtn:hover { color:#0a0a0a; }
+    .tbtn.active { background:#0a0a0a; color:#fff; }
+    .drag-hint { font-size:11px; color:#888; letter-spacing:.08em; text-transform:uppercase; }
+
+    /* Vercel right-aligned crisp 3-line statements */
+    .hero-right {
+      display:flex; flex-direction:column; gap:16px; padding-left:24px;
+      border-left:1px solid #eaeaea;
+    }
+    .cap-line {
+      font-size:18px; font-weight:500; letter-spacing:-.02em; color:#171717;
+      display:flex; align-items:center; gap:10px;
+    }
+    .cap-line span.num {
+      font-size:11px; font-weight:700; color:#737373; border:1px solid #e5e5e5;
+      padding:2px 6px; border-radius:4px; background:#fafafa;
+    }
+
+    /* Bottom World Strip inside frame */
+    .worlds-strip {
+      border-top:1px solid #eaeaea;
+      padding:18px 32px;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+      background:#fafafa;
+    }
+    .worlds-strip span {
+      font-size:12px; font-weight:650; letter-spacing:.14em; color:#737373; text-transform:uppercase;
+    }
+
+    /* What You Can Do */
+    .sec { max-width:1280px; margin:0 auto; padding:92px 28px; }
+    .sec-head {
+      display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+      margin-bottom:40px; flex-wrap:wrap;
+    }
+    .sec-kicker { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#0070f3; margin-bottom:8px; }
+    .sec h2 { font-size:clamp(30px, 3.6vw, 44px); font-weight:650; letter-spacing:-.035em; color:#0a0a0a; }
+    .sec-sub { max-width:460px; font-size:15.5px; line-height:1.62; color:#525252; }
+
+    .cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); border-top:1px solid #eaeaea; border-left:1px solid #eaeaea; }
+    .card {
+      border-right:1px solid #eaeaea; border-bottom:1px solid #eaeaea;
+      background:#fff; display:flex; flex-direction:column; transition:.18s ease;
+    }
+    .card:hover { background:#fafafa; }
+    .card-media { aspect-ratio:16/10; overflow:hidden; background:#111; border-bottom:1px solid #eaeaea; }
+    .card-media img { width:100%; height:100%; object-fit:cover; display:block; }
+    .card-media img.petra-crop { object-position:center bottom; transform:scale(1.18); transform-origin:center bottom; }
+    .card-body { padding:24px; display:flex; flex-direction:column; gap:10px; }
+    .card-body h3 { font-size:20px; font-weight:650; letter-spacing:-.02em; color:#0a0a0a; }
+    .card-body p { font-size:14.5px; line-height:1.62; color:#525252; }
+
+    /* Access Portal */
+    .access-sec { border-top:1px solid #eaeaea; background:#fafafa; padding:92px 28px; }
+    .access-grid {
+      max-width:1280px; margin:0 auto;
+      display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1.15fr); gap:48px; align-items:start;
+    }
+    .access-copy h2 { font-size:clamp(32px, 4vw, 48px); font-weight:650; letter-spacing:-.035em; margin-bottom:14px; }
+    .access-copy p { font-size:15.5px; line-height:1.65; color:#525252; margin-bottom:22px; }
+    .seat-pill {
+      display:inline-flex; align-items:center; gap:8px;
+      border:1px solid #e5e5e5; background:#fff; padding:6px 13px; border-radius:999px;
+      font-size:12px; font-weight:600; color:#171717; margin-bottom:20px;
+    }
+    .seat-pill i { width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block; }
+    .bullets { list-style:none; display:flex; flex-direction:column; gap:10px; color:#525252; font-size:14.5px; }
+
+    .portal { background:#fff; border:1px solid #eaeaea; border-radius:14px; overflow:hidden; box-shadow:0 12px 32px rgba(0,0,0,.04); }
+    .ptabs { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #eaeaea; }
+    .ptab {
+      border:0; background:#fafafa; color:#666; padding:15px 14px;
+      font-size:13.5px; font-weight:650; cursor:pointer; border-bottom:2px solid transparent; transition:.15s;
+    }
+    .ptab.active { background:#fff; color:#0a0a0a; border-bottom-color:#0a0a0a; }
+    .ppane { padding:26px; }
+    .field { display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+    .field label { font-size:12.5px; font-weight:650; color:#262626; }
+    .field input {
+      background:#fff; border:1px solid #d4d4d4; color:#0a0a0a;
+      padding:11px 14px; border-radius:8px; font-size:14.5px; outline:none;
+    }
+    .field input:focus { border-color:#0a0a0a; }
+    .err { color:#dc2626; font-size:12.5px; min-height:18px; margin-bottom:8px; }
+    .status {
+      margin-top:14px; padding:10px 14px; border-radius:8px; font-size:13px;
+      background:#ecfdf5; border:1px solid #a7f3d0; color:#065f46;
+    }
+    .pass-box {
+      margin-top:18px; padding:18px; border-radius:10px;
+      background:#fafafa; border:1px solid #e5e5e5;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .pass-code { font-size:24px; font-weight:750; letter-spacing:.10em; color:#0a0a0a; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; }
+    .sub-btn {
+      border:1px solid #d4d4d4; background:#fff; color:#0a0a0a;
+      padding:8px 14px; border-radius:999px; font-size:12.5px; font-weight:650; cursor:pointer;
+    }
+    .sub-btn:hover { background:#0a0a0a; color:#fff; border-color:#0a0a0a; }
+    .demo-row { display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12.5px; color:#666; flex-wrap:wrap; }
+    .chip {
+      border:1px solid #d4d4d4; background:#fafafa; color:#0a0a0a;
+      padding:4px 10px; border-radius:999px; font-size:12px; cursor:pointer;
+    }
+    .chip:hover { background:#0a0a0a; color:#fff; border-color:#0a0a0a; }
+
+    .ok-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:#ecfdf5; border:1px solid #a7f3d0;
+      padding:14px 16px; border-radius:10px; margin-bottom:16px;
+    }
+    .ok-bar strong { display:block; font-size:14px; color:#065f46; }
+    .ok-bar span { font-size:12.5px; color:#047857; }
+    .link-btn { border:0; background:none; color:#0070f3; font-size:12.5px; font-weight:600; cursor:pointer; }
+
+    .rel-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:16px; }
+    .rcard {
+      background:#fafafa; border:1px solid #eaeaea; border-radius:10px;
+      padding:16px; display:flex; flex-direction:column; gap:8px;
+    }
+    .rcard h4 { font-size:14.5px; color:#0a0a0a; }
+    .rcard .ver { font-size:11.5px; color:#0070f3; }
+    .rcard p { font-size:12px; color:#525252; line-height:1.5; flex:1; }
+    .rcard a {
+      display:inline-block; text-align:center; background:#0a0a0a; color:#fff;
+      text-decoration:none; padding:8px 10px; border-radius:999px; font-size:12px; font-weight:650;
+    }
+    .rcard a:hover { background:#262626; }
+
+    .ref-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:#fafafa; border:1px solid #eaeaea; border-radius:10px;
+      padding:14px 16px; flex-wrap:wrap;
+    }
+    .ref-bar strong { display:block; font-size:13.5px; color:#0a0a0a; }
+    .ref-bar span { font-size:12.5px; color:#525252; }
+
+    footer {
+      border-top:1px solid #eaeaea; padding:24px 28px; text-align:center;
+      font-size:12.5px; color:#737373; background:#fff;
+    }
+
+    @media (max-width: 1020px) {
+      .hero-grid, .cards, .access-grid, .rel-grid { grid-template-columns:1fr; }
+      .hero-right { border-left:0; border-top:1px solid #eaeaea; padding-left:0; padding-top:20px; }
+      .v-links { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="v-nav">
+    <div class="v-nav-in">
+      <a class="v-brand" href="#top">
+        <img src="./logo_studio/dumbar_03_tempo_white.webp" alt="MockLife" />
+        <span>MockLife</span>
+      </a>
+      <nav class="v-links">
+        <a href="#top" data-i18n="Overview|概览">Overview</a>
+        <a href="#do" data-i18n="What You Can Do|你能做什么">What You Can Do</a>
+        <a href="#access" data-i18n="Get Access|获取内测码">Get Access</a>
+      </nav>
+      <div class="v-right">
+        <div class="lang-sw">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="v-pill-sm" href="#access" data-i18n="Get Invite Code|获取内测码">Get Invite Code</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-shell" id="top">
+    <div class="announce-wrap">
+      <a class="announce" href="#access">
+        <span class="new-tag">New</span>
+        <span data-i18n="MockLife Private Beta Cohort 01 · 200 early explorer seats open|MockLife 首期私密内测 · 200 位早期探索者席位开放">MockLife Private Beta Cohort 01 · 200 early explorer seats open</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="grid-frame">
+      <span class="cross tl"></span><span class="cross tr"></span>
+      <span class="cross bl"></span><span class="cross br"></span>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <h1 data-i18n="Real Earth, Live Inside|真实地球，步入其中">Real Earth,<br />Live Inside</h1>
+          <div class="cta-row">
+            <a class="btn btn-dark" href="#access" data-i18n="Get Invite Code|获取内测码">Get Invite Code</a>
+            <a class="btn btn-light" href="#do" data-i18n="What you can do|了解能做什么">What you can do</a>
+          </div>
+        </div>
+
+        <div class="hero-center">
+          <div class="stage-3d" id="stage-3d">
+            <canvas id="vc-canvas"></canvas>
+          </div>
+          <div class="totem-sw mono">
+            <button type="button" class="tbtn active" data-totem="0">D03 Globe</button>
+            <button type="button" class="tbtn" data-totem="1">R01 Planet</button>
+            <button type="button" class="tbtn" data-totem="2">C01-R Orbit</button>
+            <button type="button" class="tbtn" data-totem="3">C03 Prism</button>
+          </div>
+          <div class="drag-hint mono" data-i18n="DRAG 360° TO INSPECT 3D EMBLEM|360° 拖拽旋转交互 3D 标志">DRAG 360° TO INSPECT 3D EMBLEM</div>
+        </div>
+
+        <div class="hero-right">
+          <div class="cap-line"><span class="num mono">01</span><span data-i18n="Climb, ski &amp; glide iconic peaks|真实尺度攀登、滑雪与滑翔">Climb, ski &amp; glide iconic peaks</span></div>
+          <div class="cap-line"><span class="num mono">02</span><span data-i18n="Walk inside real world landmarks|跨出屏幕漫步世界真实古迹">Walk inside real world landmarks</span></div>
+          <div class="cap-line"><span class="num mono">03</span><span data-i18n="Roam open scenic roads with friends|与好友同行漫游全球绝美路线">Roam open scenic roads with friends</span></div>
+        </div>
+      </div>
+
+      <div class="worlds-strip mono">
+        <span>MOUNT EVEREST</span>
+        <span>DOLOMITES</span>
+        <span>PETRA</span>
+        <span>VENICE</span>
+        <span>HONG KONG</span>
+        <span>MALDIVES</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="do">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker mono" data-i18n="WHAT YOU CAN DO|你能做什么">WHAT YOU CAN DO</div>
+        <h2 data-i18n="Step out your door into anywhere.|推开门，走进世界任何角落。">Step out your door into anywhere.</h2>
+      </div>
+      <p class="sec-sub" data-i18n="Live parallel adventures across real places on Earth—alone or alongside friends—right from iPhone, Mac, or Windows.|用 iPhone、Mac 或 Windows 开启真实地球上的平行人生旅程，独自或与好友同行。">Live parallel adventures across real places on Earth—alone or alongside friends—right from iPhone, Mac, or Windows.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-media"><img src="./assets/everest-hero.webp" alt="Climb, Ski & Glide" /></div>
+        <div class="card-body">
+          <h3 data-i18n="Climb, Ski &amp; Glide|攀登、滑雪与滑翔">Climb, Ski &amp; Glide</h3>
+          <p data-i18n="Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.|按真实尺度攀登珠峰、马特洪峰与富士山，在雪脊纵情滑降，或迎风起飞滑翔伞飞越山谷。">Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media"><img class="petra-crop" src="./assets/petra-treasury.jpg" alt="Walk Inside Real Landmarks" /></div>
+        <div class="card-body">
+          <h3 data-i18n="Walk Inside Real Landmarks|漫步真实世界地标">Walk Inside Real Landmarks</h3>
+          <p data-i18n="Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.|跨出屏幕走进佩特拉、威尼斯、香港维港与马尔代夫——真实空间、真实光影，按自己的节奏自由漫游。">Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media"><img src="./assets/dolomites.webp" alt="Roam Scenic Routes" /></div>
+        <div class="card-body">
+          <h3 data-i18n="Roam Scenic Routes|自由漫游绝美路线">Roam Scenic Routes</h3>
+          <p data-i18n="Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.|沿着多洛米蒂与北欧峡湾的绝美路线一路前行，360° 自由环顾，在任何心动的角落随时驻足。">Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="access-sec" id="access">
+    <div class="access-grid">
+      <div class="access-copy">
+        <div class="seat-pill mono"><i></i><span data-i18n="COHORT 01 · 200 SEATS OPEN|第一批内测 · 200 席开放">COHORT 01 · 200 SEATS OPEN</span></div>
+        <h2 data-i18n="Next stop, Earth.|下一站，真实地球。">Next stop, Earth.</h2>
+        <p data-i18n="Claim your personal invite code right here—or redeem an existing code to download MockLife on iPhone, Mac, or Windows.|在此直接领取专属内测码，或输入已有内测码立即下载 iPhone、Mac 或 Windows 测试版。">Claim your personal invite code right here—or redeem an existing code to download MockLife on iPhone, Mac, or Windows.</p>
+        <ul class="bullets">
+          <li data-i18n="→ Enter your email to generate a personal invite code immediately.|→ 输入邮箱立即生成你的专属内测码。">→ Enter your email to generate a personal invite code immediately.</li>
+          <li data-i18n="→ Available on iPhone (TestFlight), Mac, and Windows.|→ 支持 iPhone (TestFlight)、Mac 与 Windows 三端下载。">→ Available on iPhone (TestFlight), Mac, and Windows.</li>
+          <li data-i18n="→ Bring 3 friends along with your personal invite link.|→ 兑换后生成专属链接，可邀 3 位好友同行。">→ Bring 3 friends along with your personal invite link.</li>
+        </ul>
+      </div>
+
+      <div class="portal">
+        <div class="ptabs">
+          <button type="button" class="ptab active" data-tab="claim" data-i18n="Get an Invite Code|领取内测码">Get an Invite Code</button>
+          <button type="button" class="ptab" data-tab="redeem" data-i18n="Redeem Code &amp; Download|兑换并下载">Redeem Code &amp; Download</button>
+        </div>
+
+        <div class="ppane" id="pane-claim">
+          <form id="claim-form" novalidate>
+            <div class="field">
+              <label for="wl-email" data-i18n="Email Address|邮箱地址">Email Address</label>
+              <input id="wl-email" type="email" placeholder="you@domain.com" required />
+            </div>
+            <div class="field">
+              <label for="wl-place" data-i18n="First place you want to visit (optional)|最想先去的地方（选填）">First place you want to visit (optional)</label>
+              <input id="wl-place" type="text" placeholder="Mount Everest, Venice, Dolomites…" />
+            </div>
+            <div class="err" id="claim-error"></div>
+            <button type="submit" class="btn btn-dark" data-i18n="Claim My Invite Code|立即生成我的内测码">Claim My Invite Code</button>
+          </form>
+
+          <div class="pass-box" id="pass-card" hidden>
+            <div class="mono" style="font-size:11px;color:#737373;letter-spacing:.10em;" data-i18n="YOUR PERSONAL INVITE CODE|你的专属内测码">YOUR PERSONAL INVITE CODE</div>
+            <div class="pass-code mono" id="pass-code">EO-2026-XXXX</div>
+            <div class="btn-row">
+              <button type="button" class="sub-btn" id="btn-copy-code" data-i18n="Copy Code|复制内测码">Copy Code</button>
+              <button type="button" class="sub-btn" id="btn-use-code" data-i18n="Redeem Now →|立即兑换下载 →">Redeem Now →</button>
+            </div>
+          </div>
+          <div class="status" id="status-bar" hidden></div>
+        </div>
+
+        <div class="ppane" id="pane-redeem" hidden>
+          <form id="redeem-form" novalidate>
+            <div class="demo-row">
+              <span data-i18n="Quick demo code:|快速体验演示码：">Quick demo code:</span>
+              <button type="button" class="chip mono" data-fill-code="EARTH-2026">EARTH-2026</button>
+              <button type="button" class="chip mono" data-fill-code="MOCK-8888">MOCK-8888</button>
+            </div>
+            <div class="field">
+              <label for="invite-code" data-i18n="Invite Code|输入内测码">Invite Code</label>
+              <input id="invite-code" class="mono" type="text" placeholder="EARTH-2026" autocomplete="off" />
+            </div>
+            <div class="err" id="invite-error"></div>
+            <button type="submit" class="btn btn-dark" data-i18n="Unlock Downloads|验证并解锁下载">Unlock Downloads</button>
+          </form>
+
+          <div id="release-area" hidden>
+            <div class="ok-bar">
+              <div>
+                <strong data-i18n="Welcome to MockLife|欢迎进入 MockLife 寰行">Welcome to MockLife</strong>
+                <span data-i18n="Your invite is verified. Choose your device below.|内测码已验证通过，请选择对应设备下载体验。">Your invite is verified. Choose your device below.</span>
+              </div>
+              <button type="button" class="link-btn" id="btn-reset-unlock" data-i18n="Change code|更换内测码">Change code</button>
+            </div>
+            <div class="rel-grid" id="release-grid"></div>
+            <div class="ref-bar">
+              <div>
+                <strong data-i18n="Invite 3 Friends|邀请 3 位好友同行">Invite 3 Friends</strong>
+                <span data-i18n="Share your personal link so friends can join MockLife.|分享你的专属邀请链接，带好友一起步入真实世界。">Share your personal link so friends can join MockLife.</span>
+              </div>
+              <button type="button" class="sub-btn" id="copy-referral" data-i18n="Copy Invite Link ↗|复制邀请链接 ↗">Copy Invite Link ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">MockLife · Formable Worlds · Private Beta 2026</footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const $ = id => document.getElementById(id);
+    const rStore = k => { try { return JSON.parse(localStorage.getItem('mocklife_vc:' + k)); } catch { return null; } };
+    const wStore = (k, v) => { try { localStorage.setItem('mocklife_vc:' + k, JSON.stringify(v)); } catch {} };
+    const params = new URLSearchParams(location.search);
+    let lang = params.get('lang') === 'zh' ? 'zh' : (params.get('lang') === 'en' ? 'en' : (rStore('language') === 'zh' ? 'zh' : 'en'));
+    const tr = pair => { const p = pair.split('|'); return lang === 'zh' ? (p[1] ?? p[0]) : p[0]; };
+
+    const manifest = {
+      version: 'v0.9.4-beta',
+      files: {
+        ios: { path: './releases/earth-online-ios-testflight-v0.9.4-beta-demo.zip' },
+        mac: { path: './releases/earth-online-macos-arm64-v0.9.4-beta-demo.zip' },
+        win: { path: './releases/earth-online-windows-x64-v0.9.4-beta-demo.zip' }
+      }
+    };
+    const RELS = [
+      ['ios', 'iPhone · TestFlight|iPhone · TestFlight', 'Requires iOS 17 or later via Apple TestFlight.|支持 iOS 17 及以上，通过 TestFlight 安装。'],
+      ['mac', 'Mac|Mac 桌面端', 'For Apple Silicon Macs (macOS 14 or later).|支持 Apple Silicon 芯片 Mac（macOS 14+）。'],
+      ['win', 'Windows|Windows 桌面端', 'For Windows 10 and Windows 11 PCs.|支持 Windows 10 / 11 桌面电脑。']
+    ];
+    const BASE = new Set(['EARTH-2026', 'MOCK-8888']);
+    let pass = rStore('waitlist_v2');
+    let unlocked = rStore('unlocked') === true;
+    let ref = rStore('referral');
+    let statusPair = '';
+
+    const genHex = n => Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(n / 2))), b => b.toString(16).padStart(2, '0')).join('').toUpperCase().slice(0, n);
+    const isValid = c => BASE.has(c) || (pass && pass.code === c) || /^EO-2026-[A-Z0-9]{4}$/.test(c);
+
+    function showStatus(pair) { statusPair = pair; const el = $('status-bar'); el.textContent = tr(pair); el.hidden = !pair; }
+    function setTab(name) {
+      document.querySelectorAll('.ptab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      $('pane-claim').hidden = name !== 'claim';
+      $('pane-redeem').hidden = name !== 'redeem';
+    }
+    document.querySelectorAll('.ptab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    function renderPass() { $('pass-card').hidden = !pass; if (pass) $('pass-code').textContent = pass.code; }
+    function renderRels() {
+      $('release-grid').innerHTML = RELS.map(([k, t, req]) =>
+        `<article class="rcard"><h4>${tr(t)}</h4><div class="ver mono">${manifest.version}</div><p>${tr(req)}</p><a href="${manifest.files[k].path}" download>${tr('Download ↓|下载测试包 ↓')}</a></article>`
+      ).join('');
+    }
+    function renderUnlocked() { $('redeem-form').hidden = unlocked; $('release-area').hidden = !unlocked; if (unlocked) renderRels(); }
+
+    $('claim-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = $('wl-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('claim-error').textContent = tr('Please enter a valid email address.|请输入有效的邮箱地址。'); return; }
+      $('claim-error').textContent = '';
+      pass = { email, code: 'EO-2026-' + genHex(4) };
+      wStore('waitlist_v2', pass); renderPass();
+      showStatus('Invite code generated! Click Redeem Now to unlock downloads.|专属内测码已生成！点击「立即兑换下载」即可体验。');
+    });
+    $('btn-copy-code').addEventListener('click', async () => { if (!pass) return; try { await navigator.clipboard.writeText(pass.code); } catch {} showStatus('Invite code copied.|内测码已复制。'); });
+    $('btn-use-code').addEventListener('click', () => { if (!pass) return; $('invite-code').value = pass.code; setTab('redeem'); });
+    $('redeem-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const c = $('invite-code').value.trim().toUpperCase();
+      if (!isValid(c)) { $('invite-error').textContent = tr('Invalid code. Try EARTH-2026 or claim one first.|内测码无效，请使用 EARTH-2026 或先在左侧领取。'); return; }
+      $('invite-error').textContent = ''; unlocked = true; wStore('unlocked', true); renderUnlocked();
+    });
+    document.querySelectorAll('[data-fill-code]').forEach(el => el.addEventListener('click', () => { $('invite-code').value = el.dataset.fillCode; }));
+    $('btn-reset-unlock').addEventListener('click', () => { unlocked = false; wStore('unlocked', false); renderUnlocked(); });
+    $('copy-referral').addEventListener('click', async () => {
+      if (!ref) { ref = genHex(10); wStore('referral', ref); }
+      const u = new URL(location.href); u.searchParams.set('invite', `EARTH-2026~${ref}`); u.hash = 'access';
+      try { await navigator.clipboard.writeText(u.href); } catch {}
+      $('copy-referral').textContent = tr('Copied ✓|已复制 ✓');
+      setTimeout(() => { $('copy-referral').textContent = tr('Copy Invite Link ↗|复制邀请链接 ↗'); }, 2000);
+    });
+
+    function applyLang(next) {
+      lang = next === 'zh' ? 'zh' : 'en';
+      wStore('language', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+      document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+      renderRels();
+      if (statusPair) showStatus(statusPair);
+    }
+    document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
+    window.addEventListener('message', e => { if (e.data && e.data.type === 'eo-lang') applyLang(e.data.lang); });
+    renderPass(); renderUnlocked(); applyLang(lang);
+
+    // --- Interactive Three.js 3D Centerpiece Emblem Switcher ---
+    const canvas = $('vc-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+    camera.position.set(0, 0.35, 5.2);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 1.35));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(4, 6, 6); scene.add(key);
+    const rim = new THREE.DirectionalLight(0x2563eb, 1.25); rim.position.set(-5, -2, 3); scene.add(rim);
+    const warm = new THREE.DirectionalLight(0xffb454, 0.95); warm.position.set(3, -4, -2); scene.add(warm);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Totem 0: D03 Kinetic Double-Meridian Precision Globe (User's locked D03!)
+    const g0 = new THREE.Group();
+    const matInk = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.25, metalness: 0.65 });
+    const matCobalt = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, emissive: 0x1d4ed8, emissiveIntensity: 0.25, roughness: 0.2, metalness: 0.4 });
+    [
+      [0, 0, 0],
+      [Math.PI / 2, 0, 0],
+      [0, Math.PI / 3, 0],
+      [0, -Math.PI / 3, 0],
+      [Math.PI / 4, Math.PI / 4, 0]
+    ].forEach(([rx, ry, rz]) => {
+      const m = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.022, 16, 96), matInk);
+      m.rotation.set(rx, ry, rz);
+      g0.add(m);
+    });
+    const cobaltRing = new THREE.Mesh(new THREE.TorusGeometry(1.32, 0.036, 18, 96, Math.PI * 1.68), matCobalt);
+    cobaltRing.rotation.set(0.55, 0.35, 0.4);
+    g0.add(cobaltRing);
+    root.add(g0);
+
+    // Totem 1: R01 3D Miniature Alpine Planet (User's Round-3 L302 R/GA pick!)
+    const g1 = new THREE.Group();
+    const pGeo = new THREE.SphereGeometry(1.06, 96, 96);
+    const pos = pGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+      const n = Math.sin(x * 4.2) * Math.cos(y * 4.5) * Math.sin(z * 3.8)
+              + 0.45 * Math.sin(x * 9.5 + z * 8.2) * Math.cos(y * 9.0);
+      const disp = 1 + Math.max(-0.04, n * 0.14);
+      pos.setXYZ(i, x * disp, y * disp, z * disp);
+    }
+    pGeo.computeVertexNormals();
+    const tex = new THREE.TextureLoader().load('./assets/everest-hero.webp');
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const planetMesh = new THREE.Mesh(pGeo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.72, metalness: 0.08 }));
+    g1.add(planetMesh);
+    const eqRing = new THREE.Mesh(new THREE.TorusGeometry(1.42, 0.028, 18, 96), new THREE.MeshStandardMaterial({ color: 0x3b82f6, roughness: 0.25, metalness: 0.75 }));
+    eqRing.rotation.x = Math.PI * 0.42;
+    g1.add(eqRing);
+    g1.visible = false;
+    root.add(g1);
+
+    // Totem 2: C01-R Mobius Optical Crystal Orbit
+    const g2 = new THREE.Group();
+    const mobius = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.86, 0.22, 160, 28, 2, 3),
+      new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, roughness: 0.08, metalness: 0.15, transmission: 0.55, thickness: 1.2, clearcoat: 1 })
+    );
+    g2.add(mobius);
+    g2.visible = false;
+    root.add(g2);
+
+    // Totem 3: C03 Tilted Horizon Prism Sphere
+    const g3 = new THREE.Group();
+    const hemiMat = new THREE.MeshPhysicalMaterial({ color: 0x111827, roughness: 0.12, metalness: 0.35, clearcoat: 1, transparent: true, opacity: 0.86 });
+    const topH = new THREE.Mesh(new THREE.SphereGeometry(1.02, 48, 28, 0, Math.PI * 2, 0, Math.PI * 0.44), hemiMat);
+    topH.position.y = 0.16;
+    const botH = new THREE.Mesh(new THREE.SphereGeometry(1.02, 48, 28, 0, Math.PI * 2, Math.PI * 0.56, Math.PI * 0.44), hemiMat);
+    botH.position.y = -0.16;
+    const disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.18, 1.18, 0.07, 64),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0xf59e0b, emissiveIntensity: 0.35, roughness: 0.2, metalness: 0.5 })
+    );
+    g3.add(topH, botH, disc);
+    g3.rotation.z = -0.38;
+    g3.visible = false;
+    root.add(g3);
+
+    const totems = [g0, g1, g2, g3];
+    document.querySelectorAll('.tbtn').forEach(btn => btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.totem);
+      document.querySelectorAll('.tbtn').forEach(b => b.classList.toggle('active', b === btn));
+      totems.forEach((g, i) => { g.visible = i === idx; });
+    }));
+
+    let dragging = false, lx = 0, ly = 0, ry = 0.4, rx = 0.22;
+    const stageEl = $('stage-3d');
+    stageEl.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; stageEl.setPointerCapture?.(e.pointerId); });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      ry += (e.clientX - lx) * 0.011;
+      rx = Math.max(-0.9, Math.min(0.9, rx + (e.clientY - ly) * 0.011));
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    function resize() {
+      const w = Math.max(1, stageEl.clientWidth), h = Math.max(1, stageEl.clientHeight);
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function animate() {
+      if (!dragging) ry += 0.0065;
+      root.rotation.y += (ry - root.rotation.y) * 0.1;
+      root.rotation.x += (rx - root.rotation.x) * 0.1;
+      cobaltRing.rotation.z += 0.004;
+      renderer.render(scene, camera);
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

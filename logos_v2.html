@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#06080e" />
   <link rel="icon" href="data:," />
-  <title>MockLife · 品牌 Logo 精修迭代与 Studio Dumbar 新提案（14 款）</title>
+  <title>MockLife · 终选保留深化 &amp; R/GA 3D 地形星球 Logo 提案（15 款）</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     :root {
@@ -25,7 +25,7 @@
       margin-bottom:20px; padding-bottom:18px; border-bottom:1px solid var(--line);
     }
     .head h1 { font-size:26px; font-weight:750; letter-spacing:-.02em; margin-bottom:6px; }
-    .head p { font-size:13.5px; color:var(--muted); max-width:780px; line-height:1.6; }
+    .head p { font-size:13.5px; color:var(--muted); max-width:800px; line-height:1.6; }
 
     .name-sw {
       display:flex; align-items:center; gap:6px; flex-wrap:wrap;
@@ -53,6 +53,7 @@
     }
     .card:hover { border-color:rgba(111,220,255,.45); }
     .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.4); }
+    .card.locked { border-color:rgba(250,204,21,.45); }
 
     .stage {
       position:relative; height:270px; padding:26px 32px;
@@ -65,7 +66,7 @@
     .cid {
       position:absolute; top:14px; left:14px;
       font-size:11px; font-weight:750; padding:3px 10px; border-radius:999px;
-      border:1px solid currentColor; opacity:.75;
+      border:1px solid currentColor; opacity:.78;
     }
     .tag {
       position:absolute; top:14px; right:14px;
@@ -75,11 +76,13 @@
     .stage.light .tag { background:rgba(10,12,18,.08); color:#1e293b; }
     .tag.new { background:rgba(52,211,153,.20); color:#6ee7b7; }
     .stage.light .tag.new { background:rgba(16,185,129,.16); color:#047857; }
+    .tag.gold { background:rgba(250,204,21,.18); color:#fde047; }
+    .stage.light .tag.gold { background:rgba(202,138,4,.15); color:#a16207; }
 
     .mark-img {
-      width:132px; height:132px; border-radius:26px; object-fit:cover; display:block; flex:0 0 auto;
+      width:136px; height:136px; border-radius:26px; object-fit:cover; display:block; flex:0 0 auto;
     }
-    .stage.light .mark-img { box-shadow:0 12px 30px rgba(0,0,0,.08); }
+    .stage.light .mark-img { box-shadow:0 12px 30px rgba(0,0,0,.07); }
     .mark-svg {
       width:112px; height:112px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
       border-radius:24px;
@@ -89,7 +92,6 @@
     .wordmark-col { display:flex; flex-direction:column; gap:5px; }
     .wm-main { font-size:32px; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
     .wm-main.wide { font-size:21px; font-weight:600; letter-spacing:.34em; text-transform:uppercase; }
-    .wm-main.serif { font-family:"New York",Georgia,serif; font-size:34px; font-weight:500; }
     .wm-sub { font-size:10.5px; letter-spacing:.22em; opacity:.52; text-transform:uppercase; }
 
     .ios-bar {
@@ -135,8 +137,8 @@
   <div class="wrap">
     <div class="head">
       <div>
-        <h1>MockLife · 品牌 Logo 精修迭代 &amp; Studio Dumbar 新提案（14 款）</h1>
-        <p>结合 <strong>MockLife（寰行）</strong>「个人分身步入真实地球、平行人生漫游世界」的产品定位：保留原 <strong>C01 / C03</strong> 并各自推出精修升级版 <strong>C01-R / C03-R</strong>；彻底推倒重做 <strong>C02-R</strong> 为锐利几何双峰水晶「M」；并按你新选的 <strong>L201 · Studio Dumbar</strong> 动力学经纬球基因打造 3 款全新标（<strong>D01–D03</strong>）。</p>
+        <h1>MockLife · 终选保留深化 &amp; R/GA 3D 地形星球 Logo（15 款）</h1>
+        <p>已完整锁定保留你选中的 <strong>C01-R、C01、C03、D03</strong>，并为其补齐 <strong>暗/白双主题成套深化版（C01-R2 / D03-R）</strong>；同时按你新选的 <strong>L302 · R/GA（Nike ACG 3D 微缩地形星球）</strong> 打造 3 款全新「真实地球 3D 星球」专属标（<strong>R01–R03</strong>）。</p>
       </div>
       <div class="name-sw">
         <span>字标联动预览</span>
@@ -147,120 +149,125 @@
     </div>
 
     <div class="filters" id="filters">
-      <button type="button" class="fbtn active" data-f="all">全部 14 款</button>
-      <button type="button" class="fbtn" data-f="iter">本轮精修 &amp; 重做 (5)</button>
-      <button type="button" class="fbtn" data-f="dumbar">NEW · L201 Studio Dumbar 动力学 (3)</button>
-      <button type="button" class="fbtn" data-f="more">其他保留备选 (6)</button>
+      <button type="button" class="fbtn active" data-f="all">全部 15 款</button>
+      <button type="button" class="fbtn" data-f="rga">NEW · L302 R/GA 3D 星球 (3)</button>
+      <button type="button" class="fbtn" data-f="locked">★ 已锁定保留 &amp; 双主题精修 (6)</button>
+      <button type="button" class="fbtn" data-f="more">其他备选 (6)</button>
     </div>
 
     <div class="grid" id="grid"></div>
   </div>
 
   <div class="tray">
-    <div class="tray-txt" id="tray-txt">点击「★ 选中这款 Logo」挑出你最满意的编号，复制直接发我继续深雕。</div>
+    <div class="tray-txt" id="tray-txt">点击「☆ 选中这款 Logo」继续筛选或锁定最终品牌主标，复制直接发我深化全套 VI。</div>
     <button type="button" class="copy-btn" id="btn-copy">复制已选 Logo</button>
   </div>
 
   <script>
     const LOGOS = [
-      // --- 本轮重点精修与重做 (5) ---
+      // --- NEW · L302 R/GA 3D 地形星球系列 (3) ---
       {
-        id:'C01-R', group:'iter', isNew:true, dna:'NEW · C01 升级精修版', stage:'dark',
-        img:'./logo_studio/c01_refined_orbit.webp', wmStyle:'default',
-        title:'C01-R · Twin-World Mobius Orbit · 平行世界莫比乌斯环',
-        desc:'在 C01 玻璃折射环基础上升级为连续莫比乌斯双环（象征 MockLife「现实自我 × 平行分身」穿梭真实世界），内嵌极细晨曦金光丝与钴蓝冰青色散，36px 图标极具辨识度。'
+        id:'R01', group:'rga', badge:'new', dna:'NEW · L302 R/GA 3D 雪山星球', stage:'dark',
+        img:'./logo_studio/r01_alpine_planet_dark.webp', wmStyle:'default',
+        title:'R01 · Alpine Terrain Planet · 暗场 3D 珠峰微缩星球',
+        desc:'对标 R/GA Nike ACG 3D 星球美学：将雪峰、峡谷冰川与森林直接雕刻成可捧在手中的 3D 微缩地球，外绕极简拉丝钛金属赤道环，暗黑官网与 iOS App 图标极具收藏级质感。'
       },
       {
-        id:'C01', group:'iter', isNew:false, dna:'保留原版 · COLLINS 立体流体', stage:'dark',
-        img:'./logo_studio/collins_01_ribbon.webp', wmStyle:'default',
-        title:'C01 · Orbital Fluid Ribbon · 流体光环（原版保留）',
-        desc:'你认可保留的原版 C01：单根连续折射威尼斯玻璃流体环，深钴蓝、冰青与琥珀内散射光，圆润克制、暗黑官网与 App 图标表现极稳。'
+        id:'R02', group:'rga', badge:'new', dna:'NEW · L302 R/GA 纯白微缩地球', stage:'light',
+        img:'./logo_studio/r02_alpine_planet_white.webp', wmStyle:'wide',
+        title:'R02 · Relief Earth Meridian · 纯白 3D 浮雕地形地球',
+        desc:'纯白美术馆底上的真实 3D 浮雕微缩地球（喜马拉雅山脊清晰可触），外绕双道克莱因蓝精准经纬轨道环——与 Vercel / DeepMind / World Labs 纯白官网绝配。'
       },
       {
-        id:'C03-R', group:'iter', isNew:true, dna:'NEW · C03 升级精修版', stage:'dark',
-        img:'./logo_studio/c03_refined_horizon.webp', wmStyle:'default',
-        title:'C03-R · Axial Meridian Crystal · 银弧地轴星环',
-        desc:'在 C03 23.4° 切面水晶地球基础上新增一笔极细铂银经线轨道弧，切面棱角更锋利、琥珀金至冰青地平线盘折射更通透，高奢珠宝级工艺质感。'
-      },
-      {
-        id:'C03', group:'iter', isNew:false, dna:'保留原版 · COLLINS 立体流体', stage:'dark',
-        img:'./logo_studio/collins_03_horizon.webp', wmStyle:'default',
-        title:'C03 · Horizon Prism Sphere · 地平线星环（原版保留）',
-        desc:'你认可保留的原版 C03：倾斜 23.4° 的透明水晶地球半球，中央悬浮暖金到冰青渐变地平线光盘，简洁大气。'
-      },
-      {
-        id:'C02-R', group:'iter', isNew:true, dna:'NEW · C02 彻底推倒重做', stage:'dark',
-        img:'./logo_studio/c02_mocklife_m.webp', wmStyle:'default',
-        title:'C02-R · Faceted Crystal "M" Twin Peaks · 几何双峰水晶 M',
-        desc:'彻底弃用原 C02 的圆弧拱门，紧扣 MockLife 首字母「M」与攀登雪峰基因，重做为锐利烟熏水晶多面体双峰 M，谷底藏一束晨曦地平线高光，完全零违和、一眼专属 MockLife。'
+        id:'R03', group:'rga', badge:'new', dna:'NEW · R/GA × COLLINS 融合标', stage:'dark',
+        img:'./logo_studio/r03_crystal_micro_earth.webp', wmStyle:'default',
+        title:'R03 · Crystal-Encased Micro Earth · 光学水晶微缩地球',
+        desc:'把你喜欢的 COLLINS 折射水晶与 R/GA 立体雪山星球二合一：多面体光学水晶球内封装着一座沐浴晨光的 3D 雪峰海湾星球，奢华独一无二。'
       },
 
-      // --- NEW · L201 Studio Dumbar 动力学基因 (3) ---
+      // --- ★ 已锁定保留 & 双主题精修 (6) ---
       {
-        id:'D02', group:'dumbar', isNew:true, dna:'NEW · L201 Studio Dumbar 动力学', stage:'dark',
-        img:'./logo_studio/dumbar_02_kinetic_m.webp', wmStyle:'default',
-        title:'D02 · Kinetic 7-Band Spatial "M" · 动力学平行光带 M',
-        desc:'吸收 Studio Dumbar 招牌的平行动力学光带语言，7 条锐利电光钴蓝与冰白立体丝带交织出流动的「M」，直指 MockLife「多重平行人生 × 立体地形等高线」。'
+        id:'C01-R', group:'locked', badge:'gold', dna:'★ 已锁定保留 · 暗场版', stage:'dark',
+        img:'./logo_studio/c01_refined_orbit.webp', wmStyle:'default',
+        title:'C01-R · Twin-World Mobius Orbit · 平行世界莫比乌斯环（暗场）',
+        desc:'你锁定保留的核心主标：连续莫比乌斯玻璃折射双环，内嵌晨曦金光丝，象征 MockLife「现实自我 × 平行分身」穿越真实世界。'
       },
       {
-        id:'D03', group:'dumbar', isNew:true, dna:'NEW · L201 Studio Dumbar / Tempo', stage:'light',
+        id:'C01-R2', group:'locked', badge:'new', dna:'NEW · C01-R 纯白画廊配套版', stage:'light',
+        img:'./logo_studio/c01r2_mobius_daylight.webp', wmStyle:'default',
+        title:'C01-R2 · Twin-World Mobius Orbit · 莫比乌斯环（纯白浅色版）',
+        desc:'专为纯白官网、名片与浅色系统打造的 C01-R 配套昼间版：通透钻蓝与冰青光学折射玻璃，保持与暗场版 100% 一致的品牌基因。'
+      },
+      {
+        id:'D03', group:'locked', badge:'gold', dna:'★ 已锁定保留 · 纯白版', stage:'light',
         img:'./logo_studio/dumbar_03_tempo_white.webp', wmStyle:'wide',
         title:'D03 · Precision Meridian Orbit · 瑞士极细经纬球标（纯白）',
-        desc:'直接致敬你在 L201 中看中的 Tempo 极细双环经纬球美学：纯白画廊底上仅由 4 道极细哑黑轨道弧 + 1 道带动态断点缺口的克莱因蓝赤道环构成，设计圈公认的顶级耐看标。'
+        desc:'你锁定保留的 Studio Dumbar / Tempo 极简耐看标：4 道哑黑极细轨道弧 + 1 道带动态断点缺口的克莱因蓝赤道环。'
       },
       {
-        id:'D01', group:'dumbar', isNew:true, dna:'NEW · L201 Studio Dumbar 动力学', stage:'dark',
-        img:'./logo_studio/dumbar_01_meridian.webp', wmStyle:'default',
-        title:'D01 · Kinetic Sculpted Meridian Globe · 立体动力学经纬球',
-        desc:'将平面经纬线升维为立体错位旋转的铂白与冰青空间轨道切片，自带实时旋转速度感，极具前卫科技实验室辨识度。'
+        id:'D03-R', group:'locked', badge:'new', dna:'NEW · D03 暗场霓虹配套版', stage:'dark',
+        img:'./logo_studio/d03r_tempo_dark.webp', wmStyle:'wide',
+        title:'D03-R · Precision Meridian Orbit · 极细经纬球标（纯黑暗场版）',
+        desc:'为 Apple OLED / Nothing / Koto 暗场官网配套精修的 D03 暗黑版：极细纯白轨道弧 + 电光冰青动态赤道环，锐利如精密光学仪器。'
+      },
+      {
+        id:'C01', group:'locked', badge:'gold', dna:'★ 已锁定保留 · 原版', stage:'dark',
+        img:'./logo_studio/collins_01_ribbon.webp', wmStyle:'default',
+        title:'C01 · Orbital Fluid Ribbon · 流体光环（原版锁定）',
+        desc:'你锁定保留的原版 C01：圆润克制的单环折射威尼斯玻璃流体环，暗黑舞台与 36px 桌面图标极稳。'
+      },
+      {
+        id:'C03', group:'locked', badge:'gold', dna:'★ 已锁定保留 · 原版', stage:'dark',
+        img:'./logo_studio/collins_03_horizon.webp', wmStyle:'default',
+        title:'C03 · Horizon Prism Sphere · 地平线星环（原版锁定）',
+        desc:'你锁定保留的原版 C03：倾斜 23.4° 的透明水晶地球半球，中央悬浮暖金到冰青地平线光盘。'
       },
 
-      // --- 其他保留备选 (6) ---
+      // --- 其他备选 (6) ---
       {
-        id:'C04', group:'more', isNew:false, dna:'保留 · COLLINS 浅色画廊', stage:'light',
-        img:'./logo_studio/collins_04_peak.webp', wmStyle:'default',
-        title:'C04 · Glacial Peak Loop · 冰峰流体结（浅色版）',
-        desc:'专为纯白官网定制的冰青紫光学玻璃雪峰结，清爽通透，与 DeepMind / World Labs 纯白官网绝配。'
+        id:'C03-R', group:'more', badge:'std', dna:'备选 · C03 银弧版', stage:'dark',
+        img:'./logo_studio/c03_refined_horizon.webp', wmStyle:'default',
+        title:'C03-R · Axial Meridian Crystal · 银弧地轴星环',
+        desc:'在 C03 基础上增加一笔极细铂银地轴经线弧，棱角更锋利。'
       },
       {
-        id:'K01', group:'more', isNew:false, dna:'保留 · Koto 消费级符号', stage:'light',
-        img:'./logo_studio/koto_01_pinloop.webp', wmStyle:'default',
-        title:'K01 · Coral Summit Pin · 朱红探索坐标',
-        desc:'把地图坐标针、雪山尖峰与环绕轨道融合成一枚高饱和暖朱红立体图标，极易在消费级 App 市场脱颖而出。'
+        id:'C02-R', group:'more', badge:'std', dna:'备选 · 双峰水晶 M', stage:'dark',
+        img:'./logo_studio/c02_mocklife_m.webp', wmStyle:'default',
+        title:'C02-R · Faceted Crystal "M" · 几何双峰水晶 M',
+        desc:'紧扣 MockLife 首字母 M 与双峰山脊的多面体烟熏水晶标。'
       },
       {
-        id:'K02', group:'more', isNew:false, dna:'保留 · Koto 消费级符号', stage:'light',
-        img:'./logo_studio/koto_02_eo_petal.webp', wmStyle:'default',
-        title:'K02 · Twin Worlds Pebble · 钴蓝双世界玉石',
-        desc:'克莱因蓝与冰川青两枚圆润形态相扣，象征真实地球与数字分身的无缝重合。'
+        id:'D02', group:'more', badge:'std', dna:'备选 · Dumbar 动力学 M', stage:'dark',
+        img:'./logo_studio/dumbar_02_kinetic_m.webp', wmStyle:'default',
+        title:'D02 · Kinetic 7-Band Spatial "M" · 动力学光带 M',
+        desc:'7 条电光钴蓝与冰白平行丝带交织出流动的立体 M。'
       },
       {
-        id:'V01', group:'more', isNew:false, dna:'保留 · Vercel 纯几何图腾', stage:'light',
+        id:'D01', group:'more', badge:'std', dna:'备选 · Dumbar 立体球', stage:'dark',
+        img:'./logo_studio/dumbar_01_meridian.webp', wmStyle:'default',
+        title:'D01 · Kinetic Sculpted Meridian Globe · 立体动力学经纬球',
+        desc:'错位旋转的铂白与冰青空间轨道切片球。'
+      },
+      {
+        id:'V01', group:'more', badge:'std', dna:'备选 · Vercel 纯几何', stage:'light',
         svg:`<svg viewBox="0 0 64 64" width="66" height="66" fill="none"><path d="M32 10L55 52H9L32 10Z" stroke="#0a0c12" stroke-width="5.5" stroke-linejoin="miter"/><path d="M32 28L43 52H21L32 28Z" fill="#0a0c12"/></svg>`,
         wmStyle:'default',
         title:'V01 · Hollow Summit Delta · 中空山巅三角',
-        desc:'不可再减的纯几何图腾：一座可步入的锐利山峰三角，纯黑纯白通吃、永不过时。'
+        desc:'不可再减的纯黑/纯白几何山巅三角图腾。'
       },
       {
-        id:'V02', group:'more', isNew:false, dna:'保留 · Vercel 纯几何图腾', stage:'dark',
-        svg:`<svg viewBox="0 0 64 64" width="66" height="66" fill="none"><path d="M12 36A20 20 0 0 1 52 36H12Z" fill="#ffffff"/><rect x="12" y="42" width="40" height="4.5" fill="#ffffff"/><rect x="20" y="51" width="24" height="4" fill="#ffffff" opacity="0.5"/></svg>`,
-        wmStyle:'default',
-        title:'V02 · Sliced Horizon Sun · 日出地平线',
-        desc:'纯白半圆地平线与两道渐隐等高线，极度克制、一眼看懂「走出门去看世界」。'
-      },
-      {
-        id:'P01', group:'more', isNew:false, dna:'保留 · Porsche / Specs 奢华字标', stage:'dark',
+        id:'P01', group:'more', badge:'std', dna:'备选 · Porsche 宽字标', stage:'dark',
         svg:`<svg viewBox="0 0 64 64" width="58" height="58" fill="none"><rect x="10" y="10" width="44" height="44" rx="2" stroke="#ffffff" stroke-width="2.5"/><path d="M19 42L27 22L32 34L37 22L45 42" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="miter"/></svg>`,
         wmStyle:'wide',
-        title:'P01 · Architectural Monolith Wordmark · 奢华宽字距字标',
-        desc:'保时捷/高奢视觉语言：超宽字距定制字标配极细几何 M 铭牌，适合 Koto / Nothing / Apple 旗舰官网顶栏。'
+        title:'P01 · Architectural Monolith Wordmark · 宽字距奢华字标',
+        desc:'保时捷/高奢视觉语言，超宽字距定制字标配极细几何 M 铭牌。'
       }
     ];
 
     let filter = 'all';
     let brandName = 'MockLife';
     let brandSub = 'FORMABLE WORLDS';
-    const picked = new Set();
+    const picked = new Set(['C01-R', 'C01', 'C03', 'D03']);
 
     const grid = document.getElementById('grid');
     const trayTxt = document.getElementById('tray-txt');
@@ -275,11 +282,12 @@
         const iosInner = l.img
           ? `<img src="${l.img}" alt="" />`
           : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:${l.stage==='dark'?'#000':'#fff'};transform:scale(.52)">${l.svg}</div>`;
+        const tagCls = l.badge === 'new' ? 'tag new' : (l.badge === 'gold' ? 'tag gold' : 'tag');
         return `
-          <article class="card${on ? ' picked' : ''}">
+          <article class="card${on ? ' picked' : ''}${l.group === 'locked' ? ' locked' : ''}">
             <div class="stage ${l.stage}">
               <span class="cid mono">${l.id}</span>
-              <span class="tag${l.isNew ? ' new' : ''}">${l.dna}</span>
+              <span class="${tagCls}">${l.dna}</span>
               ${media}
               <div class="wordmark-col">
                 <div class="wm-main ${l.wmStyle === 'wide' ? 'wide' : ''}">${brandName}</div>
@@ -296,7 +304,7 @@
             <div class="body">
               <h2>${l.title}</h2>
               <p>${l.desc}</p>
-              <button type="button" class="pick-btn${on ? ' on' : ''}" data-pick="${l.id}">${on ? '✓ 已选中这款 Logo' : '☆ 选中这款 Logo'}</button>
+              <button type="button" class="pick-btn${on ? ' on' : ''}" data-pick="${l.id}">${on ? '✓ 已入选清单' : '☆ 加入候选清单'}</button>
             </div>
           </article>
         `;
@@ -312,10 +320,10 @@
 
     function renderTray() {
       if (!picked.size) {
-        trayTxt.innerHTML = '点击「☆ 选中这款 Logo」挑出你最满意的编号，复制直接发我继续深雕。';
+        trayTxt.innerHTML = '点击「☆ 加入候选清单」挑出你最满意的编号，复制直接发我深化全套 VI。';
         return;
       }
-      trayTxt.innerHTML = `已选 ${picked.size} 款 Logo → <strong>${[...picked].join(', ')}</strong>`;
+      trayTxt.innerHTML = `当前保留清单 (${picked.size} 款) → <strong>${[...picked].join(', ')}</strong>`;
     }
 
     document.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
@@ -341,6 +349,7 @@
     });
 
     render();
+    renderTray();
   </script>
 </body>
 </html>

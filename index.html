@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#07090f" />
   <link rel="icon" href="data:," />
-  <title>MockLife · Studio Hub (5 Flagship Websites + 14 Logos + Round-3 Cases)</title>
+  <title>MockLife · Studio Hub (6 Flagship Websites + 15 Logos + Round-4 Cases)</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     html, body {
@@ -63,6 +63,14 @@
     .tab.active .badge { background:rgba(7,10,18,.12); color:#070a12; }
     .sep { width:1px; height:18px; background:rgba(255,255,255,.12); flex:0 0 auto; margin:0 2px; }
 
+    .hist-sel {
+      flex:0 0 auto;
+      background:rgba(255,255,255,.06); color:#cbd5e1;
+      border:1px solid rgba(255,255,255,.15); border-radius:999px;
+      padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; outline:none;
+    }
+    .hist-sel option { background:#0d121d; color:#f4f7fc; }
+
     .actions { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
     .act {
       border:1px solid rgba(255,255,255,.15);
@@ -94,41 +102,45 @@
       </div>
 
       <nav class="tabs" id="tabs" aria-label="Studio Deliverables">
-        <button type="button" class="tab active" data-src="build_nothing.html" data-key="nothing">
-          <span class="badge new">NEW</span>Nothing 金属整案
-        </button>
-        <button type="button" class="tab" data-src="build_ipadpro.html" data-key="oled">
-          <span class="badge new">NEW</span>Apple OLED 整案
+        <button type="button" class="tab active" data-src="build_vercel.html" data-key="vercel">
+          <span class="badge new">NEW</span>Vercel 3D 整案
         </button>
         <button type="button" class="tab" data-src="logos_v2.html" data-key="logos">
-          <span class="badge new">14款</span>MockLife 新 Logo
+          <span class="badge new">15款</span>终选精修 Logo
         </button>
-        <button type="button" class="tab" data-src="cases_r3.html" data-key="r3">
-          <span class="badge new">R3</span>第三轮新案例
+        <button type="button" class="tab" data-src="cases_r4.html" data-key="r4">
+          <span class="badge new">R4</span>第四轮新案例
         </button>
         <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="tab" data-src="build_nothing.html" data-key="nothing">Nothing</button>
+        <button type="button" class="tab" data-src="build_ipadpro.html" data-key="oled">Apple OLED</button>
         <button type="button" class="tab" data-src="build_deepmind.html" data-key="deepmind">DeepMind</button>
-        <button type="button" class="tab" data-src="build_worldlabs.html" data-key="worldlabs">World Labs 3D</button>
-        <button type="button" class="tab" data-src="build_koto.html" data-key="koto">Koto 电影</button>
+        <button type="button" class="tab" data-src="build_worldlabs.html" data-key="worldlabs">World Labs</button>
+        <button type="button" class="tab" data-src="build_koto.html" data-key="koto">Koto</button>
         <span class="sep" aria-hidden="true"></span>
-        <button type="button" class="tab" data-src="cases_r2.html" data-key="r2">R2 案例</button>
-        <button type="button" class="tab" data-src="cases.html" data-key="r1">R1 案例</button>
+        <select class="hist-sel" id="hist-sel" aria-label="往期案例库">
+          <option value="">往期案例库 ▾</option>
+          <option value="cases_r3.html|r3">R3 案例库 (14)</option>
+          <option value="cases_r2.html|r2">R2 案例库 (14)</option>
+          <option value="cases.html|r1">R1 案例库 (34)</option>
+        </select>
       </nav>
 
       <div class="actions">
         <button type="button" class="act lang" id="btn-lang" title="Toggle English / 中文">EN / 中</button>
-        <a class="act" id="btn-open" href="build_nothing.html" target="_blank" rel="noopener">新窗口 ↗</a>
+        <a class="act" id="btn-open" href="build_vercel.html" target="_blank" rel="noopener">新窗口 ↗</a>
         <button type="button" class="act hide-sm" id="btn-fs" title="Fullscreen">⛶</button>
       </div>
     </header>
 
     <main class="stage">
-      <iframe id="frame" src="build_nothing.html" title="MockLife Studio Preview" allow="fullscreen"></iframe>
+      <iframe id="frame" src="build_vercel.html" title="MockLife Studio Preview" allow="fullscreen"></iframe>
     </main>
   </div>
 
   <script>
     const tabs = [...document.querySelectorAll('.tab')];
+    const histSel = document.getElementById('hist-sel');
     const frame = document.getElementById('frame');
     const openBtn = document.getElementById('btn-open');
     const langBtn = document.getElementById('btn-lang');
@@ -139,16 +151,26 @@
     function pushLang() {
       try { frame.contentWindow && frame.contentWindow.postMessage({ type: 'eo-lang', lang }, '*'); } catch {}
     }
+    function loadSrc(src, key, updateHash = true) {
+      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
+      openBtn.href = src;
+      if (updateHash && key) history.replaceState(null, '', '#' + key);
+    }
     function selectTab(btn, updateHash = true) {
       if (!btn) return;
       tabs.forEach(t => t.classList.toggle('active', t === btn));
-      const src = btn.dataset.src;
-      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
-      openBtn.href = src;
-      if (updateHash) history.replaceState(null, '', '#' + btn.dataset.key);
+      histSel.value = '';
+      loadSrc(btn.dataset.src, btn.dataset.key, updateHash);
     }
 
     tabs.forEach(btn => btn.addEventListener('click', () => selectTab(btn, true)));
+    histSel.addEventListener('change', () => {
+      if (!histSel.value) return;
+      const [src, key] = histSel.value.split('|');
+      tabs.forEach(t => t.classList.remove('active'));
+      loadSrc(src, key, true);
+    });
+
     frame.addEventListener('load', () => { setTimeout(pushLang, 60); });
     langBtn.addEventListener('click', () => {
       lang = lang === 'en' ? 'zh' : 'en';
@@ -164,6 +186,14 @@
     if (initialHash) {
       const target = tabs.find(t => t.dataset.key === initialHash);
       if (target) selectTab(target, false);
+      else {
+        const histMap = { r3: 'cases_r3.html', r2: 'cases_r2.html', r1: 'cases.html' };
+        if (histMap[initialHash]) {
+          tabs.forEach(t => t.classList.remove('active'));
+          histSel.value = histMap[initialHash] + '|' + initialHash;
+          loadSrc(histMap[initialHash], initialHash, false);
+        }
+      }
     }
   </script>
 </body>
