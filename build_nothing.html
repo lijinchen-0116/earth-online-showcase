@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0c0d10" />
+  <link rel="icon" href="data:," />
+  <title>MockLife (R) · Real Earth, In Your Hands</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    html { scroll-behavior:smooth; }
+    body {
+      background:#f4f4f2; color:#111214;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; overflow-x:hidden;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .serif { font-family:"New York",Georgia,"Times New Roman","Songti SC",serif; }
+
+    /* Nothing-style floating top hardware bar */
+    .n-header {
+      position:fixed; top:14px; left:50%; transform:translateX(-50%); z-index:40;
+      width:min(calc(100% - 28px), 840px);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .n-strip {
+      background:#ffd500; color:#111214; border-radius:4px;
+      padding:6px 14px; text-align:center;
+      font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .n-strip .rdot { width:7px; height:7px; background:#e11d2a; display:inline-block; }
+
+    .n-nav {
+      background:rgba(245,245,243,.90); backdrop-filter:blur(18px);
+      border:1px solid rgba(17,18,20,.10); border-radius:4px;
+      padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      box-shadow:0 14px 36px rgba(0,0,0,.18);
+    }
+    .n-brand {
+      display:flex; align-items:center; gap:9px; text-decoration:none; color:#111214;
+      font-size:13px; font-weight:750; letter-spacing:.22em; text-transform:uppercase;
+    }
+    .n-brand img { width:22px; height:22px; border-radius:5px; object-fit:cover; }
+    .n-links { display:flex; align-items:center; gap:20px; }
+    .n-links a {
+      text-decoration:none; color:#2b2d32; font-size:11.5px; font-weight:650;
+      letter-spacing:.11em; text-transform:uppercase; transition:.15s;
+    }
+    .n-links a:hover { color:#000; }
+    .n-right { display:flex; align-items:center; gap:8px; }
+    .lang-sw {
+      display:inline-flex; border:1px solid rgba(17,18,20,.18); border-radius:3px; overflow:hidden;
+    }
+    .lang-sw button {
+      border:0; background:transparent; color:#4b4f58; font-size:11px; font-weight:700;
+      padding:5px 9px; cursor:pointer;
+    }
+    .lang-sw button[aria-pressed="true"] { background:#111214; color:#fff; }
+
+    /* Full-bleed metallic industrial hero */
+    .hero {
+      position:relative; min-height:100vh; width:100%; overflow:hidden;
+      background:#101216; color:#fff;
+      display:flex; flex-direction:column; justify-content:flex-end;
+    }
+    #nt-canvas {
+      position:absolute; inset:0; width:100%; height:100%; display:block;
+    }
+    .hero-scrim {
+      position:absolute; inset:0; pointer-events:none;
+      background:
+        linear-gradient(180deg, rgba(12,13,16,.28) 0%, rgba(12,13,16,0) 34%, rgba(10,11,14,.18) 60%, rgba(10,11,14,.78) 100%),
+        radial-gradient(circle at 20% 85%, rgba(0,0,0,.55), transparent 55%);
+    }
+    .hero-inner {
+      position:relative; z-index:5;
+      max-width:1360px; width:100%; margin:0 auto;
+      padding:130px 44px 48px;
+      display:flex; align-items:flex-end; justify-content:space-between; gap:28px; flex-wrap:wrap;
+    }
+    .hero-copy { max-width:620px; }
+    .hero-kicker {
+      font-size:12px; font-weight:650; letter-spacing:.18em; text-transform:uppercase;
+      color:rgba(255,255,255,.88); margin-bottom:14px;
+      display:inline-flex; align-items:center; gap:8px;
+    }
+    .hero-kicker::before { content:""; width:7px; height:7px; background:#e11d2a; display:inline-block; }
+    .hero-copy h1 {
+      font-size:clamp(40px, 5.2vw, 68px); line-height:1.05; font-weight:400;
+      letter-spacing:-.02em; color:#fff; margin-bottom:24px;
+    }
+    .hero-cta-row { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+    .n-btn {
+      display:inline-flex; align-items:center; gap:10px;
+      background:#fff; color:#111214; text-decoration:none;
+      padding:13px 22px; border-radius:4px; border:0; cursor:pointer;
+      font-size:12px; font-weight:750; letter-spacing:.12em; text-transform:uppercase;
+      transition:.16s ease;
+    }
+    .n-btn:hover { background:#e8eaee; transform:translateY(-1px); }
+    .n-btn.ghost {
+      background:rgba(17,18,20,.56); color:#fff; border:1px solid rgba(255,255,255,.28);
+      backdrop-filter:blur(10px);
+    }
+    .n-btn.ghost:hover { background:rgba(17,18,20,.82); }
+
+    /* Hardware Optic Switcher Dock */
+    .optic-dock {
+      display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+    }
+    .optic-meta {
+      font-size:11px; letter-spacing:.14em; color:rgba(255,255,255,.78);
+      text-transform:uppercase;
+    }
+    .optic-pills { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end; }
+    .op-btn {
+      border:1px solid rgba(255,255,255,.28); background:rgba(15,17,22,.56);
+      backdrop-filter:blur(12px); color:#e5e7eb;
+      font-size:11px; font-weight:700; letter-spacing:.10em; text-transform:uppercase;
+      padding:8px 13px; border-radius:4px; cursor:pointer; transition:.15s;
+    }
+    .op-btn:hover { background:rgba(255,255,255,.18); color:#fff; }
+    .op-btn.active { background:#fff; color:#111214; border-color:#fff; }
+
+    /* Clean Consumer Sections */
+    .sec { max-width:1280px; margin:0 auto; padding:96px 36px; }
+    .sec-head { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-bottom:44px; flex-wrap:wrap; }
+    .sec-kicker {
+      font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      color:#6b707c; margin-bottom:10px; display:flex; align-items:center; gap:8px;
+    }
+    .sec-kicker::before { content:""; width:6px; height:6px; background:#e11d2a; display:inline-block; }
+    .sec h2 { font-size:clamp(30px, 3.8vw, 48px); font-weight:400; letter-spacing:-.02em; color:#111214; }
+    .sec-sub { max-width:460px; font-size:15.5px; line-height:1.65; color:#4f5562; }
+
+    .cards { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:20px; }
+    .card {
+      background:#fff; border:1px solid rgba(17,18,20,.10); border-radius:6px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.2s ease;
+    }
+    .card:hover { transform:translateY(-3px); box-shadow:0 20px 44px rgba(0,0,0,.08); }
+    .card-media { aspect-ratio:16/10; overflow:hidden; background:#14161b; position:relative; }
+    .card-media img { width:100%; height:100%; object-fit:cover; display:block; }
+    .card-media img.petra-crop { object-position:center bottom; transform:scale(1.18); transform-origin:center bottom; }
+    .card-idx {
+      position:absolute; top:12px; left:12px;
+      background:rgba(17,18,20,.78); color:#fff; font-size:10.5px; font-weight:700;
+      letter-spacing:.12em; padding:4px 8px; border-radius:3px;
+    }
+    .card-body { padding:22px 22px 24px; display:flex; flex-direction:column; gap:10px; }
+    .card-body h3 { font-size:21px; font-weight:600; color:#111214; letter-spacing:-.01em; }
+    .card-body p { font-size:14.5px; line-height:1.65; color:#525866; }
+
+    /* Access Portal */
+    .access-wrap {
+      background:#111214; color:#f4f4f2;
+      padding:96px 36px;
+    }
+    .access-inner {
+      max-width:1280px; margin:0 auto;
+      display:grid; grid-template-columns:minmax(0, .95fr) minmax(0, 1.15fr); gap:48px; align-items:start;
+    }
+    .access-left h2 { font-size:clamp(34px, 4vw, 52px); font-weight:400; color:#fff; margin-bottom:16px; }
+    .access-left p { font-size:15.5px; line-height:1.7; color:#a1a7b5; margin-bottom:24px; max-width:460px; }
+    .seat-pill {
+      display:inline-flex; align-items:center; gap:9px;
+      border:1px solid rgba(255,255,255,.18); padding:7px 13px; border-radius:4px;
+      font-size:11.5px; letter-spacing:.12em; color:#e5e7eb; margin-bottom:20px;
+    }
+    .seat-pill i { width:7px; height:7px; border-radius:50%; background:#22c55e; display:inline-block; }
+    .bullets { list-style:none; display:flex; flex-direction:column; gap:10px; color:#c6cbd6; font-size:14px; }
+
+    .portal-box {
+      background:#191b20; border:1px solid rgba(255,255,255,.12); border-radius:6px; overflow:hidden;
+    }
+    .p-tabs { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid rgba(255,255,255,.10); }
+    .p-tab {
+      border:0; background:transparent; color:#9aa1b0; padding:15px 14px;
+      font-size:12.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+      cursor:pointer; border-bottom:2px solid transparent; transition:.15s;
+    }
+    .p-tab.active { color:#fff; border-bottom-color:#fff; background:rgba(255,255,255,.04); }
+    .p-pane { padding:26px; }
+    .field { display:flex; flex-direction:column; gap:7px; margin-bottom:16px; }
+    .field label { font-size:11.5px; font-weight:700; letter-spacing:.10em; text-transform:uppercase; color:#b4bac8; }
+    .field input {
+      background:#0e1014; border:1px solid rgba(255,255,255,.16); color:#fff;
+      padding:12px 14px; border-radius:4px; font-size:14.5px; outline:none;
+    }
+    .field input:focus { border-color:#fff; }
+    .err { color:#f87171; font-size:12.5px; min-height:18px; margin-bottom:8px; }
+    .status-bar {
+      background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35); color:#86efac;
+      padding:10px 14px; border-radius:4px; font-size:13px; margin-top:14px;
+    }
+    .pass-card {
+      margin-top:18px; padding:18px; border-radius:4px;
+      background:#0e1014; border:1px solid rgba(255,255,255,.16);
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .pass-code { font-size:24px; font-weight:750; letter-spacing:.12em; color:#fff; }
+    .pass-acts { display:flex; gap:8px; flex-wrap:wrap; }
+    .sm-btn {
+      border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.08); color:#fff;
+      padding:8px 13px; border-radius:4px; font-size:12px; font-weight:650; cursor:pointer;
+    }
+    .sm-btn:hover { background:#fff; color:#111214; }
+    .demo-row { display:flex; align-items:center; gap:8px; margin-bottom:14px; font-size:12.5px; color:#9aa1b0; flex-wrap:wrap; }
+    .chip {
+      border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff;
+      padding:4px 10px; border-radius:4px; font-size:12px; cursor:pointer;
+    }
+    .chip:hover { background:#fff; color:#111214; }
+
+    .ok-banner {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:rgba(34,197,94,.12); border:1px solid rgba(34,197,94,.35);
+      padding:14px 16px; border-radius:4px; margin-bottom:16px;
+    }
+    .ok-banner strong { color:#86efac; display:block; font-size:14px; }
+    .ok-banner span { color:#c6cbd6; font-size:12.5px; }
+    .link-btn { border:0; background:none; color:#93c5fd; font-size:12.5px; cursor:pointer; text-decoration:underline; }
+
+    .rel-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:16px; }
+    .rcard {
+      background:#0e1014; border:1px solid rgba(255,255,255,.12); border-radius:4px;
+      padding:16px; display:flex; flex-direction:column; gap:8px;
+    }
+    .rcard h4 { font-size:14.5px; color:#fff; }
+    .rcard .ver { font-size:11.5px; color:#60a5fa; }
+    .rcard p { font-size:12px; color:#9aa1b0; line-height:1.5; flex:1; }
+    .rcard a {
+      display:inline-block; text-align:center; background:#fff; color:#111214;
+      text-decoration:none; padding:9px 10px; border-radius:4px;
+      font-size:12px; font-weight:750;
+    }
+    .rcard a:hover { background:#e2e8f0; }
+
+    .ref-row {
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      background:#0e1014; border:1px solid rgba(255,255,255,.12); border-radius:4px;
+      padding:14px 16px; flex-wrap:wrap;
+    }
+    .ref-row strong { display:block; font-size:13.5px; color:#fff; }
+    .ref-row span { font-size:12.5px; color:#9aa1b0; }
+
+    footer {
+      background:#0b0c0e; color:#777d8a; border-top:1px solid rgba(255,255,255,.08);
+      padding:26px 36px; font-size:12px;
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;
+    }
+
+    @media (max-width: 960px) {
+      .cards, .access-inner, .rel-grid { grid-template-columns:1fr; }
+      .n-links { display:none; }
+      .hero-inner { padding:120px 22px 36px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="n-header">
+    <div class="n-strip mono">
+      <span class="rdot"></span>
+      <span data-i18n="PRIVATE BETA COHORT 01 · 200 EARLY EXPLORER SEATS OPEN|首期私密内测 COHORT 01 · 开放 200 席早期体验名额">PRIVATE BETA COHORT 01 · 200 EARLY EXPLORER SEATS OPEN</span>
+    </div>
+    <nav class="n-nav">
+      <a class="n-brand mono" href="#top">
+        <img src="./logo_studio/c02_mocklife_m.webp" alt="MockLife" />
+        <span>MOCKLIFE (R)</span>
+      </a>
+      <div class="n-links mono">
+        <a href="#do" data-i18n="WHAT YOU CAN DO|你能做什么">WHAT YOU CAN DO</a>
+        <a href="#access" data-i18n="PRIVATE BETA|内测入口">PRIVATE BETA</a>
+      </div>
+      <div class="n-right">
+        <div class="lang-sw">
+          <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="top">
+    <canvas id="nt-canvas"></canvas>
+    <div class="hero-scrim"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker mono" data-i18n="MOCKLIFE · EARTH ONLINE|MOCKLIFE 寰行 · 真实地球入口">MOCKLIFE · EARTH ONLINE</div>
+        <h1 class="serif" data-i18n="Step inside the real world, crafted like an instrument.|把真实世界，做成触手可及的精密入口。">Step inside the real world, crafted like an instrument.</h1>
+        <div class="hero-cta-row">
+          <a class="n-btn mono" href="#access" data-i18n="GET INVITE CODE &gt;|获取内测码 &gt;">GET INVITE CODE &gt;</a>
+          <a class="n-btn ghost mono" href="#do" data-i18n="EXPLORE CAPABILITIES|了解能做什么">EXPLORE CAPABILITIES</a>
+        </div>
+      </div>
+
+      <div class="optic-dock">
+        <div class="optic-meta mono" id="optic-meta">OPTIC 01 / 04 · TITANIUM SHELL</div>
+        <div class="optic-pills mono">
+          <button type="button" class="op-btn active" data-optic="0">01 · Optics</button>
+          <button type="button" class="op-btn" data-optic="1">02 · Everest</button>
+          <button type="button" class="op-btn" data-optic="2">03 · Dolomites</button>
+          <button type="button" class="op-btn" data-optic="3">04 · Venice</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="do">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker mono" data-i18n="WHAT YOU CAN DO|核心体验">WHAT YOU CAN DO</div>
+        <h2 class="serif" data-i18n="Three ways to step out your door.|三种方式，随时出发。">Three ways to step out your door.</h2>
+      </div>
+      <p class="sec-sub" data-i18n="Enter living places around the world as yourself—alone or with friends—from iconic alpine ridges to timeless cities.|化身个人分身步入世界各地的真实风景——独自或与好友同行，从雪山之巅到千年古迹。">Enter living places around the world as yourself—alone or with friends—from iconic alpine ridges to timeless cities.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="card-media">
+          <img src="./assets/everest-hero.webp" alt="Climb, Ski & Glide" />
+          <span class="card-idx mono">01 · PEAKS</span>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="Climb, Ski &amp; Glide|攀登、滑雪与滑翔">Climb, Ski &amp; Glide</h3>
+          <p data-i18n="Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.|按真实尺度攀登珠峰、马特洪峰与富士山，在雪脊纵情滑降，或迎风起飞滑翔伞飞越山谷。">Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img class="petra-crop" src="./assets/petra-treasury.jpg" alt="Walk Inside Real Landmarks" />
+          <span class="card-idx mono">02 · LANDMARKS</span>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="Walk Inside Real Landmarks|漫步真实世界地标">Walk Inside Real Landmarks</h3>
+          <p data-i18n="Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.|跨出屏幕走进佩特拉、威尼斯、香港维港与马尔代夫——真实空间、真实光影，按自己的节奏自由漫游。">Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-media">
+          <img src="./assets/dolomites.webp" alt="Roam Scenic Routes" />
+          <span class="card-idx mono">03 · ROUTES</span>
+        </div>
+        <div class="card-body">
+          <h3 data-i18n="Roam Scenic Routes|自由漫游绝美路线">Roam Scenic Routes</h3>
+          <p data-i18n="Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.|沿着多洛米蒂与北欧峡湾的绝美路线一路前行，360° 自由环顾，在任何心动的角落随时驻足。">Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="access-wrap" id="access">
+    <div class="access-inner">
+      <div class="access-left">
+        <div class="seat-pill mono"><i></i><span data-i18n="COHORT 01 · 200 SEATS OPEN|第一批内测 · 200 席开放">COHORT 01 · 200 SEATS OPEN</span></div>
+        <h2 class="serif" data-i18n="Next stop, Earth.|下一站，真实地球。">Next stop, Earth.</h2>
+        <p data-i18n="We are welcoming our first 200 early explorers. Claim your invite code right here—or enter an existing code to download MockLife on iPhone, Mac, or Windows.|我们正在招募首批 200 位早期探索者。你可以在此直接领取专属内测码，或输入已有内测码立即下载 iPhone、Mac 或 Windows 测试版。">We are welcoming our first 200 early explorers. Claim your invite code right here—or enter an existing code to download MockLife on iPhone, Mac, or Windows.</p>
+        <ul class="bullets">
+          <li data-i18n="→ Enter your email to receive a personal invite code immediately.|→ 输入邮箱即可立即生成专属内测码。">→ Enter your email to receive a personal invite code immediately.</li>
+          <li data-i18n="→ Available on iPhone (TestFlight), Mac, and Windows.|→ 支持 iPhone (TestFlight)、Mac 与 Windows 三端体验。">→ Available on iPhone (TestFlight), Mac, and Windows.</li>
+          <li data-i18n="→ Bring 3 friends along with your personal referral link.|→ 兑换后生成专属邀请链接，可邀 3 位好友同行。">→ Bring 3 friends along with your personal referral link.</li>
+        </ul>
+      </div>
+
+      <div class="portal-box">
+        <div class="p-tabs mono">
+          <button type="button" class="p-tab active" data-tab="claim" data-i18n="Get an Invite Code|领取内测码">Get an Invite Code</button>
+          <button type="button" class="p-tab" data-tab="redeem" data-i18n="Redeem &amp; Download|兑换并下载">Redeem &amp; Download</button>
+        </div>
+
+        <div class="p-pane" id="pane-claim">
+          <form id="claim-form" novalidate>
+            <div class="field">
+              <label class="mono" for="wl-email" data-i18n="Email Address|邮箱地址">Email Address</label>
+              <input id="wl-email" type="email" placeholder="you@domain.com" required />
+            </div>
+            <div class="field">
+              <label class="mono" for="wl-place" data-i18n="First place you want to visit (optional)|最想先去的地方（选填）">First place you want to visit (optional)</label>
+              <input id="wl-place" type="text" placeholder="Mount Everest, Venice, Dolomites…" />
+            </div>
+            <div class="err" id="claim-error"></div>
+            <button type="submit" class="n-btn mono" data-i18n="CLAIM MY INVITE CODE &gt;|立即生成我的内测码 &gt;">CLAIM MY INVITE CODE &gt;</button>
+          </form>
+
+          <div class="pass-card" id="pass-card" hidden>
+            <div class="mono" style="font-size:11px;color:#9aa1b0;letter-spacing:.12em;" data-i18n="YOUR PERSONAL INVITE CODE|你的专属内测码">YOUR PERSONAL INVITE CODE</div>
+            <div class="pass-code mono" id="pass-code">EO-2026-XXXX</div>
+            <div class="pass-acts">
+              <button type="button" class="sm-btn" id="btn-copy-code" data-i18n="Copy Code|复制内测码">Copy Code</button>
+              <button type="button" class="sm-btn" id="btn-use-code" data-i18n="Redeem Now →|立即兑换下载 →">Redeem Now →</button>
+            </div>
+          </div>
+          <div class="status-bar" id="status-bar" hidden></div>
+        </div>
+
+        <div class="p-pane" id="pane-redeem" hidden>
+          <form id="redeem-form" novalidate>
+            <div class="demo-row">
+              <span data-i18n="Quick demo code:|快速体验演示码：">Quick demo code:</span>
+              <button type="button" class="chip mono" data-fill-code="EARTH-2026">EARTH-2026</button>
+              <button type="button" class="chip mono" data-fill-code="MOCK-8888">MOCK-8888</button>
+            </div>
+            <div class="field">
+              <label class="mono" for="invite-code" data-i18n="Invite Code|输入内测码">Invite Code</label>
+              <input id="invite-code" class="mono" type="text" placeholder="EARTH-2026" autocomplete="off" />
+            </div>
+            <div class="err" id="invite-error"></div>
+            <button type="submit" class="n-btn mono" data-i18n="UNLOCK DOWNLOADS &gt;|验证并解锁下载 &gt;">UNLOCK DOWNLOADS &gt;</button>
+          </form>
+
+          <div id="release-area" hidden>
+            <div class="ok-banner">
+              <div>
+                <strong data-i18n="Welcome to MockLife|欢迎进入 MockLife 寰行">Welcome to MockLife</strong>
+                <span data-i18n="Your invite is verified. Choose your device below.|内测码已验证通过，请选择对应设备下载体验。">Your invite is verified. Choose your device below.</span>
+              </div>
+              <button type="button" class="link-btn" id="btn-reset-unlock" data-i18n="Change code|更换内测码">Change code</button>
+            </div>
+            <div class="rel-grid" id="release-grid"></div>
+            <div class="ref-row">
+              <div>
+                <strong data-i18n="Invite 3 Friends|邀请 3 位好友同行">Invite 3 Friends</strong>
+                <span data-i18n="Share your personal link so friends can join MockLife.|分享你的专属邀请链接，带好友一起步入真实世界。">Share your personal link so friends can join MockLife.</span>
+              </div>
+              <button type="button" class="sm-btn" id="copy-referral" data-i18n="Copy Invite Link ↗|复制邀请链接 ↗">Copy Invite Link ↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="mono">
+    <span>MOCKLIFE (R) · FORMABLE WORLDS</span>
+    <span data-i18n="PRIVATE BETA · 2026|2026 私密内测版">PRIVATE BETA · 2026</span>
+  </footer>
+
+  <script>
+    function initCommon(onLang) {
+      const $ = id => document.getElementById(id);
+      const rStore = k => { try { return JSON.parse(localStorage.getItem('mocklife:' + k)); } catch { return null; } };
+      const wStore = (k, v) => { try { localStorage.setItem('mocklife:' + k, JSON.stringify(v)); } catch {} };
+      const params = new URLSearchParams(location.search);
+      let lang = params.get('lang') === 'zh' ? 'zh' : (params.get('lang') === 'en' ? 'en' : (rStore('language') === 'zh' ? 'zh' : 'en'));
+      const tr = pair => { const p = pair.split('|'); return lang === 'zh' ? (p[1] ?? p[0]) : p[0]; };
+
+      const manifest = {
+        version: 'v0.9.4-beta',
+        files: {
+          ios: { path: './releases/earth-online-ios-testflight-v0.9.4-beta-demo.zip' },
+          mac: { path: './releases/earth-online-macos-arm64-v0.9.4-beta-demo.zip' },
+          win: { path: './releases/earth-online-windows-x64-v0.9.4-beta-demo.zip' }
+        }
+      };
+      const RELS = [
+        ['ios', 'iPhone · TestFlight|iPhone · TestFlight', 'Requires iOS 17 or later via Apple TestFlight.|支持 iOS 17 及以上，通过 TestFlight 安装。'],
+        ['mac', 'Mac|Mac 桌面端', 'For Apple Silicon Macs (macOS 14 or later).|支持 Apple Silicon 芯片 Mac（macOS 14+）。'],
+        ['win', 'Windows|Windows 桌面端', 'For Windows 10 and Windows 11 PCs.|支持 Windows 10 / 11 桌面电脑。']
+      ];
+      const BASE = new Set(['EARTH-2026', 'MOCK-8888']);
+      let pass = rStore('waitlist_v2');
+      let unlocked = rStore('unlocked') === true;
+      let ref = rStore('referral');
+      let statusPair = '';
+
+      const genHex = n => Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(n / 2))), b => b.toString(16).padStart(2, '0')).join('').toUpperCase().slice(0, n);
+      const isValid = c => BASE.has(c) || (pass && pass.code === c) || /^EO-2026-[A-Z0-9]{4}$/.test(c);
+
+      function showStatus(pair) {
+        statusPair = pair;
+        const el = $('status-bar');
+        el.textContent = tr(pair);
+        el.hidden = !pair;
+      }
+      function setTab(name) {
+        document.querySelectorAll('.p-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+        $('pane-claim').hidden = name !== 'claim';
+        $('pane-redeem').hidden = name !== 'redeem';
+      }
+      document.querySelectorAll('.p-tab').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+      function renderPass() {
+        $('pass-card').hidden = !pass;
+        if (pass) $('pass-code').textContent = pass.code;
+      }
+      function renderRels() {
+        $('release-grid').innerHTML = RELS.map(([k, t, req]) =>
+          `<article class="rcard"><h4>${tr(t)}</h4><div class="ver mono">${manifest.version}</div><p>${tr(req)}</p><a href="${manifest.files[k].path}" download>${tr('Download ↓|下载测试包 ↓')}</a></article>`
+        ).join('');
+      }
+      function renderUnlocked() {
+        $('redeem-form').hidden = unlocked;
+        $('release-area').hidden = !unlocked;
+        if (unlocked) renderRels();
+      }
+
+      $('claim-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const email = $('wl-email').value.trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          $('claim-error').textContent = tr('Please enter a valid email address.|请输入有效的邮箱地址。');
+          return;
+        }
+        $('claim-error').textContent = '';
+        pass = { email, code: 'EO-2026-' + genHex(4) };
+        wStore('waitlist_v2', pass);
+        renderPass();
+        showStatus('Invite code generated! Click Redeem Now to unlock downloads.|专属内测码已生成！点击「立即兑换下载」即可体验。');
+      });
+
+      $('btn-copy-code').addEventListener('click', async () => {
+        if (!pass) return;
+        try { await navigator.clipboard.writeText(pass.code); } catch {}
+        showStatus('Invite code copied.|内测码已复制。');
+      });
+      $('btn-use-code').addEventListener('click', () => {
+        if (!pass) return;
+        $('invite-code').value = pass.code;
+        setTab('redeem');
+      });
+
+      $('redeem-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const c = $('invite-code').value.trim().toUpperCase();
+        if (!isValid(c)) {
+          $('invite-error').textContent = tr('Invalid code. Try EARTH-2026 or claim one first.|内测码无效，请使用 EARTH-2026 或先在左侧领取。');
+          return;
+        }
+        $('invite-error').textContent = '';
+        unlocked = true;
+        wStore('unlocked', true);
+        renderUnlocked();
+      });
+      document.querySelectorAll('[data-fill-code]').forEach(el => el.addEventListener('click', () => { $('invite-code').value = el.dataset.fillCode; }));
+      $('btn-reset-unlock').addEventListener('click', () => { unlocked = false; wStore('unlocked', false); renderUnlocked(); });
+      $('copy-referral').addEventListener('click', async () => {
+        if (!ref) { ref = genHex(10); wStore('referral', ref); }
+        const u = new URL(location.href); u.searchParams.set('invite', `EARTH-2026~${ref}`); u.hash = 'access';
+        try { await navigator.clipboard.writeText(u.href); } catch {}
+        $('copy-referral').textContent = tr('Copied ✓|已复制 ✓');
+        setTimeout(() => { $('copy-referral').textContent = tr('Copy Invite Link ↗|复制邀请链接 ↗'); }, 2000);
+      });
+
+      function applyLang(next) {
+        lang = next === 'zh' ? 'zh' : 'en';
+        wStore('language', lang);
+        document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+        document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+        document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+        renderRels();
+        if (statusPair) showStatus(statusPair);
+        onLang?.(lang);
+      }
+      document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
+      window.addEventListener('message', e => { if (e.data && e.data.type === 'eo-lang') applyLang(e.data.lang); });
+
+      renderPass(); renderUnlocked(); applyLang(lang);
+    }
+
+    const OPTICS = [
+      { src: './assets/hero-nothing-chrome.webp', en: 'OPTIC 01 / 04 · TITANIUM SHELL', zh: '光学 01 / 04 · 液态钛金属外壳' },
+      { src: './assets/everest-summit-wide.jpg',  en: 'OPTIC 02 / 04 · MOUNT EVEREST',  zh: '光学 02 / 04 · 珠穆朗玛峰' },
+      { src: './assets/dolomites.webp',           en: 'OPTIC 03 / 04 · DOLOMITES',      zh: '光学 03 / 04 · 多洛米蒂山脉' },
+      { src: './assets/venice.webp',              en: 'OPTIC 04 / 04 · VENICE CANALS',  zh: '光学 04 / 04 · 威尼斯运河' },
+    ];
+    let cur = 0, prev = 0, morph = 1, curLang = 'en';
+    const imgs = new Array(OPTICS.length).fill(null);
+    OPTICS.forEach((o, i) => { const im = new Image(); im.onload = () => { imgs[i] = im; }; im.src = o.src; });
+
+    function syncOptic(l = curLang) {
+      curLang = l;
+      document.getElementById('optic-meta').textContent = l === 'zh' ? OPTICS[cur].zh : OPTICS[cur].en;
+      document.querySelectorAll('.op-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.optic) === cur));
+    }
+    document.querySelectorAll('.op-btn').forEach(b => b.addEventListener('click', () => {
+      const next = Number(b.dataset.optic);
+      if (next === cur) return;
+      prev = cur; cur = next; morph = 0; syncOptic(curLang);
+    }));
+
+    const cvs = document.getElementById('nt-canvas'), ctx = cvs.getContext('2d');
+    let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5;
+    window.addEventListener('pointermove', e => { tx = e.clientX / Math.max(1, innerWidth); ty = e.clientY / Math.max(1, innerHeight); });
+
+    function drawCover(im, x, y, w, h) {
+      if (!im || !im.naturalWidth) return;
+      const ir = im.naturalWidth / im.naturalHeight, tr = w / h;
+      let sw = im.naturalWidth, sh = im.naturalHeight, sx = 0, sy = 0;
+      if (ir > tr) { sw = sh * tr; sx = (im.naturalWidth - sw) * 0.5; }
+      else { sh = sw / tr; sy = (im.naturalHeight - sh) * 0.5; }
+      ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    function tick(now) {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(cvs.clientWidth * dpr));
+      const h = Math.max(1, Math.floor(cvs.clientHeight * dpr));
+      if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; }
+      mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
+      morph = Math.min(1, morph + 0.04);
+      const ease = morph * morph * (3 - 2 * morph);
+      const zoom = 1.06 + Math.sin(now * 0.0004) * 0.015;
+      const dw = w * zoom, dh = h * zoom;
+      const dx = (w - dw) * 0.5 + (mx - 0.5) * -w * 0.032;
+      const dy = (h - dh) * 0.5 + (my - 0.5) * -h * 0.025;
+
+      ctx.fillStyle = '#121418'; ctx.fillRect(0, 0, w, h);
+      if (imgs[prev] && ease < 1) { ctx.globalAlpha = 1; drawCover(imgs[prev], dx, dy, dw, dh); }
+      if (imgs[cur]) { ctx.globalAlpha = ease; drawCover(imgs[cur], dx, dy, dw, dh); }
+      ctx.globalAlpha = 1;
+
+      // Subtle Nothing-style micro-dot calibration matrix
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      const step = Math.round(52 * dpr);
+      for (let gx = step; gx < w; gx += step) {
+        for (let gy = step; gy < h; gy += step) {
+          ctx.fillRect(gx, gy, Math.max(1, Math.round(dpr)), Math.max(1, Math.round(dpr)));
+        }
+      }
+      requestAnimationFrame(tick);
+    }
+
+    initCommon(l => syncOptic(l));
+    syncOptic(curLang);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
