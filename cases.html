@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <link rel="icon" href="data:," />
+  <title>Earth Online · 顶级官网与品牌 Logo 真实标杆案例选型板</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080e; --panel:#0d121d; --card:#101624; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#6fdcff; --ok:#34d399;
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:92px;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+
+    .topbar {
+      position:sticky; top:0; z-index:40;
+      background:rgba(6,8,14,.88); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+      padding:12px 24px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand strong { display:block; font-size:14px; letter-spacing:.08em; }
+    .brand small { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+
+    .main-tabs { display:flex; align-items:center; gap:8px; }
+    .mtab {
+      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:13px; font-weight:650; padding:8px 16px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .mtab:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .mtab.active { background:#fff; border-color:#fff; color:#050810; }
+
+    .wrap { max-width:1400px; margin:0 auto; padding:22px 24px 0; }
+    .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:20px; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted);
+      font-size:12.5px; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .fbtn:hover { color:#fff; border-color:rgba(255,255,255,.26); }
+    .fbtn.active { background:rgba(111,220,255,.18); border-color:rgba(111,220,255,.55); color:#a6ecff; }
+
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
+    .card {
+      background:var(--card); border:1px solid var(--line); border-radius:14px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.18s ease;
+    }
+    .card:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.4); }
+
+    .shot {
+      position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; cursor:zoom-in;
+      border-bottom:1px solid var(--line);
+    }
+    .shot img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .shot:hover img { transform:scale(1.02); }
+    .card.logo-card .shot { aspect-ratio:16/9; background:#0a0d14; }
+    .card.logo-card .shot img { object-fit:contain; background:#0f131c; }
+
+    .cid {
+      position:absolute; top:10px; left:10px;
+      padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;
+      background:rgba(4,7,14,.84); border:1px solid rgba(255,255,255,.20); color:#fff;
+      backdrop-filter:blur(8px);
+    }
+    .ccat {
+      position:absolute; top:10px; right:10px;
+      padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:600;
+      background:rgba(4,7,14,.78); border:1px solid rgba(255,255,255,.16); color:#9adfff;
+      backdrop-filter:blur(8px);
+    }
+
+    .body { padding:15px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .row-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .body h2 { font-size:16px; font-weight:700; color:#fff; }
+    .ext {
+      font-size:11.5px; color:var(--accent); text-decoration:none; white-space:nowrap;
+      padding:3px 8px; border-radius:999px; background:rgba(111,220,255,.10); border:1px solid rgba(111,220,255,.26);
+    }
+    .ext:hover { background:rgba(111,220,255,.22); color:#fff; }
+    .body p { font-size:13px; color:#b5c2d6; line-height:1.55; flex:1; }
+
+    .foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding-top:10px; border-top:1px solid rgba(255,255,255,.07); }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:12.5px; font-weight:650; padding:8px 12px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.20); border-color:var(--ok); color:#a7f3d0; }
+    .zoom-btn {
+      border:1px solid rgba(255,255,255,.14); background:transparent; color:var(--muted);
+      font-size:12px; padding:8px 11px; border-radius:999px; cursor:pointer;
+    }
+    .zoom-btn:hover { color:#fff; border-color:rgba(255,255,255,.32); }
+
+    /* Floating Bottom Selection Tray */
+    .tray {
+      position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:50;
+      width:min(calc(100% - 28px), 980px);
+      padding:12px 18px; border-radius:999px;
+      background:rgba(11,16,28,.94); border:1px solid rgba(111,220,255,.38);
+      backdrop-filter:blur(16px); box-shadow:0 18px 48px rgba(0,0,0,.75);
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .tray-txt { font-size:13px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6fdcff; }
+    .copy-btn {
+      border:0; background:#fff; color:#050810; font-size:12.5px; font-weight:700;
+      padding:8px 16px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .copy-btn:hover { background:#9be7ff; }
+
+    /* Lightbox */
+    .lb {
+      position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(12px);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:14px;
+    }
+    .lb img { max-width:94vw; max-height:78vh; border-radius:12px; border:1px solid rgba(255,255,255,.18); box-shadow:0 24px 64px rgba(0,0,0,.8); }
+    .lb-bar { display:flex; align-items:center; gap:12px; color:#fff; font-size:14px; }
+    .lb-close { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.10); color:#fff; padding:6px 14px; border-radius:999px; cursor:pointer; font-size:12.5px; }
+
+    @media (max-width: 1080px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns:1fr; } .tray { border-radius:16px; flex-direction:column; align-items:stretch; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>EARTH ONLINE · 真实标杆案例选型板</strong>
+      <small>全部为实机访问截取的全球一线真实案例——点图可看大图、点链接可开原站感受真实动效，挑出你喜欢的编号直接告诉我</small>
+    </div>
+    <div class="main-tabs">
+      <button type="button" class="mtab active" data-sec="web">官网标杆案例 (22)</button>
+      <button type="button" class="mtab" data-sec="logo">品牌 Logo / VI 案例 (12)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <div class="tray" id="tray">
+    <div class="tray-txt" id="tray-txt">点击任意案例下的「★ 选中此案例」，选完直接把编号发给我，我按你选中的调性精雕重做。</div>
+    <button type="button" class="copy-btn" id="btn-copy">复制已选编号</button>
+  </div>
+
+  <div class="lb" id="lb" hidden>
+    <img id="lb-img" alt="" />
+    <div class="lb-bar">
+      <strong id="lb-title"></strong>
+      <a class="ext" id="lb-url" target="_blank" rel="noopener">打开原站看真实动效 ↗</a>
+      <button type="button" class="lb-close" id="lb-close">关闭 (Esc)</button>
+    </div>
+  </div>
+
+  <script>
+    const WEB_CASES = [{"id": "A01", "cat": "ai", "catZh": "AI 与大模型", "name": "Anthropic", "url": "https://www.anthropic.com", "note": "暖米白纸感 + 顶级衬线宣言 + 艺术画幅插画云海，克制、有思想深度、完全不像俗套科技模板。", "img": "case_refs/a01_anthropic.webp"}, {"id": "A02", "cat": "ai", "catZh": "AI 与大模型", "name": "Runway", "url": "https://runway.com", "note": "纯白极简导航 + 巨幅圆角电影暗调视频框 + 强对比极简大字，兼具商业信任感与视觉张力。", "img": "case_refs/a02_runway.webp"}, {"id": "A03", "cat": "ai", "catZh": "AI 与大模型", "name": "OpenAI", "url": "https://openai.com", "note": "极简白顶栏 + 全宽纯黑剧场大卡 + 单句重磅发布，极其自信的大厂发布感。", "img": "case_refs/a03_openai.webp"}, {"id": "A04", "cat": "ai", "catZh": "AI 与大模型", "name": "Google DeepMind", "url": "https://deepmind.google", "note": "极致留白纯白舞台 + 居中圆角艺术画幅轮播 + 极简黑白双胶囊按钮，轻盈高级。", "img": "case_refs/a04_deepmind.webp"}, {"id": "A05", "cat": "ai", "catZh": "AI 与大模型", "name": "World Labs", "url": "https://www.worldlabs.ai", "note": "空间智能代表官网：聚焦「走进 3D 真实世界」本身，克制而具有前沿科研说服力。", "img": "case_refs/a05_worldlabs.webp"}, {"id": "A06", "cat": "ai", "catZh": "AI 与大模型", "name": "Odyssey World", "url": "https://odyssey.world", "note": "世界模型先锋官网：电影感实景画面铺满首屏，低干扰排版直击沉浸感。", "img": "case_refs/a06_odyssey.webp"}, {"id": "B01", "cat": "brand", "catZh": "头部大牌", "name": "Apple Vision Pro", "url": "https://www.apple.com/apple-vision-pro/", "note": "空间计算绝对标杆：纯白画廊级打光 + 视觉绝对聚焦核心主体 + 极简左下大字与右下双按钮。", "img": "case_refs/b01_apple_vp.webp"}, {"id": "B02", "cat": "brand", "catZh": "头部大牌", "name": "Leica Camera", "url": "https://leica-camera.com/en-int", "note": "德系光学奢华：暗调材质摄影 + 一抹标志性红点 + 底部极简胶片式切换栏。", "img": "case_refs/b02_leica.webp"}, {"id": "B03", "cat": "brand", "catZh": "头部大牌", "name": "Polestar", "url": "https://www.polestar.com/us/", "note": "北欧冷峻工业奢华：高级浅灰留白 + 细直角描边按钮 + 建筑感克制比例。", "img": "case_refs/b03_polestar.webp"}, {"id": "B04", "cat": "brand", "catZh": "头部大牌", "name": "Porsche", "url": "https://www.porsche.com/usa/", "note": "全屏电影级叙事画面 + 顶栏居中超宽间距品牌字标 + 极简左下大字与单按钮。", "img": "case_refs/b04_porsche.webp"}, {"id": "B05", "cat": "brand", "catZh": "头部大牌", "name": "Daylight Computer", "url": "https://daylightcomputer.com", "note": "温暖人文科技硬件标杆：自然日光色温 + 清爽克制的消费品气质。", "img": "case_refs/b05_daylight.webp"}, {"id": "S01", "cat": "social", "catZh": "头部社交与消费", "name": "Snap Specs", "url": "https://www.specs.com/", "note": "黑白高定时装大片质感 + 镜片一抹冷光折射 + 底部悬浮黑卡片入口，空间产品高级感拉满。", "img": "case_refs/s01_specs.webp"}, {"id": "S02", "cat": "social", "catZh": "头部社交与消费", "name": "Instagram About", "url": "https://about.instagram.com/", "note": "超大亲和力现代字体 + 极简纯白画布 + 亮眼彩色描边按钮，消费级社交品牌典范。", "img": "case_refs/s02_instagram.webp"}, {"id": "S03", "cat": "social", "catZh": "头部社交与消费", "name": "Strava", "url": "https://www.strava.com/", "note": "全球头部户外路线社区：左右真实户外大片夹居中转化入口，清晰直给产品价值。", "img": "case_refs/s03_strava.webp"}, {"id": "S04", "cat": "social", "catZh": "头部社交与消费", "name": "Airbnb Release", "url": "https://news.airbnb.com/airbnb-2026-summer-release", "note": "温暖极简消费产品发布页：纯白编辑排版 + 居中手机实机界面，一秒看懂产品。", "img": "case_refs/s04_airbnb.webp"}, {"id": "S05", "cat": "social", "catZh": "头部社交与消费", "name": "Linear", "url": "https://linear.app/", "note": "硅谷暗黑美学天花板：深炭黑背景 + 极细光边 + 极具说服力的产品界面主视觉。", "img": "case_refs/s05_linear.webp"}, {"id": "D01", "cat": "avant", "catZh": "先锋设计师官网", "name": "Bürocratik (Awwwards SOTY)", "url": "https://burocratik.com/", "note": "全屏俯拍真实自然航拍（森林/河流）+ 衬线斜体与无衬线巨字混排 + 底部悬浮胶囊，极度契合地球主题！", "img": "case_refs/d01_burocratik.webp"}, {"id": "D02", "cat": "avant", "catZh": "先锋设计师官网", "name": "Obys Agency", "url": "https://obys.agency/", "note": "极致纯白瑞士先锋画廊：居中大括号取景框纵轴滚动实景 + 左侧极细项目索引。", "img": "case_refs/d02_obys.webp"}, {"id": "D03", "cat": "avant", "catZh": "先锋设计师官网", "name": "REJOUICE®", "url": "https://www.rejouice.com/", "note": "纯黑极简剧场 + 横跨整屏的巨型定制品牌字标 + 底部留白两列极短宣言。", "img": "case_refs/d03_rejouice.webp"}, {"id": "D04", "cat": "avant", "catZh": "先锋设计师官网", "name": "Cuberto", "url": "https://cuberto.com/", "note": "纯白超大宣言标题 + 下方全宽大圆角电影级动态视频画幅，极简又有视觉冲击力。", "img": "case_refs/d04_cuberto.webp"}, {"id": "D05", "cat": "avant", "catZh": "先锋设计师官网", "name": "Koto Studio", "url": "https://koto.com/", "note": "全屏电影级强情绪特写 + 极简透明顶栏 + 左下双层低饱和大字，高级艺术感十足。", "img": "case_refs/d05_koto.webp"}, {"id": "D06", "cat": "avant", "catZh": "先锋设计师官网", "name": "Awwwards Sites of the Month", "url": "https://www.awwwards.com/websites/sites_of_the_month/", "note": "全球当月最高审美先锋交互合集（Obys / Active Theory / 3D 交互等），可参考其排版与实验气质。", "img": "case_refs/d06_awwwards.webp"}];
+    const LOGO_CASES = [{"id": "LG01", "cat": "studio", "catZh": "顶级品牌规范", "name": "Linear · 极简斜切几何球标", "url": "https://linear.app/brand", "note": "硅谷最具高级感的极简几何图形标 + 无衬线字标组合：纯粹单色、精准负空间斜切、极小尺寸依然锋利。", "img": "case_refs/lg01_linear.webp"}, {"id": "LG02", "cat": "studio", "catZh": "顶级品牌机构", "name": "COLLINS · 立体流体符号与定制字标", "url": "https://wearecollins.com/case-studies/", "note": "Figma / Spotify / Bose / Microsoft Copilot 操盘手：标志性的流体渐变立体图标 + 强识别度力量感字标。", "img": "case_refs/lg02_collins.webp"}, {"id": "LG03", "cat": "studio", "catZh": "顶级品牌机构", "name": "Kurppa Hosk · 北欧冷峻建筑感 VI", "url": "https://www.kurppahosk.com/work", "note": "Polestar / Perplexity 操盘手：极致克制的北欧工业美学、精密建筑感字标与高冷空间排版系统。", "img": "case_refs/lg03_kurppahosk.webp"}, {"id": "LG04", "cat": "studio", "catZh": "顶级品牌机构", "name": "Koto · 消费级高记忆度品牌系统", "url": "https://koto.com/work", "note": "Airbnb / Discord / AWS / Lyft 操盘手：有温度、极具消费级辨识度与当代年轻审美的符号与字标。", "img": "case_refs/lg04_koto.webp"}, {"id": "LG05", "cat": "studio", "catZh": "顶级品牌机构", "name": "Pentagram · 先锋艺术与雕塑字标", "url": "https://www.pentagram.com/brand-identity", "note": "全球第一品牌设计事务所：跳脱常规科技套路，极具文化艺术张力的定制字体与符号语言。", "img": "case_refs/lg05_pentagram.webp"}, {"id": "LG06", "cat": "studio", "catZh": "顶级品牌规范", "name": "Vercel Geist · 极致纯粹几何图腾", "url": "https://vercel.com/geist/brands", "note": "少即是多到极致：一个不可再减的纯几何图形 + 顶级比例的无衬线字标，黑白通吃。", "img": "case_refs/lg06_vercel.webp"}, {"id": "LG07", "cat": "brandmark", "catZh": "头部大牌字标", "name": "Anthropic · 定制字母细节字标 (ANTHROP\\C)", "url": "https://www.anthropic.com", "note": "不画花哨图形，只在一个字母结构上做极克制的几何巧思（斜杠 \\ 代替 I），极高级的前沿 AI 公司范式。", "img": "case_refs/lg07_anthropic_mark.webp"}, {"id": "LG08", "cat": "brandmark", "catZh": "头部大牌字标", "name": "Porsche / Specs · 宽字距奢华字标", "url": "https://www.porsche.com/usa/", "note": "超宽字距 + 定制几何宽扁字形，天生自带奢华大牌与空间探索的宏大电影气场。", "img": "case_refs/lg08_porsche_mark.webp"}, {"id": "LG09", "cat": "brandmark", "catZh": "头部大牌图标", "name": "Leica · 经典圆章 + 手写签名标", "url": "https://leica-camera.com/en-int", "note": "高辨识度单色圆章（如红点/蓝点）配优雅手写或定制徽标，在深色摄影画面上极具点睛效果。", "img": "case_refs/lg09_leica_mark.webp"}, {"id": "LG10", "cat": "brandmark", "catZh": "头部社交图标", "name": "Airbnb · 单线条空间情感符号 (Bélo)", "url": "https://news.airbnb.com", "note": "一根连续柔和曲线同时表达「地点坐标 + 归属感 + 人」，是真实世界旅行/探索类消费产品的天花板标杆。", "img": "case_refs/lg10_airbnb_mark.webp"}, {"id": "LG11", "cat": "brandmark", "catZh": "户外探索图标", "name": "Strava · 锐利双峰折线标", "url": "https://www.strava.com/", "note": "极具力量感的双峰锐角几何折线 + 活力亮橙，一眼传递户外攀登、路线与探索基因。", "img": "case_refs/lg11_strava_mark.webp"}, {"id": "LG12", "cat": "brandmark", "catZh": "AI 模型图标", "name": "Perplexity · 精密星芒对称标", "url": "https://www.perplexity.ai/", "note": "由细线条精密交织而成的八向星芒/坐标符号，传达探索、精准与前沿智能。", "img": "case_refs/lg12_perplexity_mark.webp"}];
+
+    let section = "web"; // web | logo
+    let filter = "all";
+    let picks = (() => { try { return JSON.parse(localStorage.getItem("eo_case_picks_v2") || "{}"); } catch (_) { return {}; } })();
+
+    const WEB_FILTERS = [
+      ["all", "全部官网 (22)"],
+      ["ai", "AI 与大模型 (6)"],
+      ["brand", "头部大牌 (5)"],
+      ["social", "头部社交与消费 (5)"],
+      ["avant", "先锋设计师官网 (6)"],
+      ["picked", "★ 已选中"],
+    ];
+    const LOGO_FILTERS = [
+      ["all", "全部 Logo / VI (12)"],
+      ["studio", "全球顶级品牌机构作品 (6)"],
+      ["brandmark", "一线大牌真实标杆拆解 (6)"],
+      ["picked", "★ 已选中"],
+    ];
+
+    function renderFilters() {
+      const list = section === "web" ? WEB_FILTERS : LOGO_FILTERS;
+      document.getElementById("filters").innerHTML = list.map(([k, label]) =>
+        `<button type="button" class="fbtn ${filter === k ? "active" : ""}" data-f="${k}">${label}</button>`
+      ).join("");
+      document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+        filter = b.dataset.f; renderFilters(); renderGrid();
+      }));
+    }
+
+    function updateTray() {
+      const wPicks = WEB_CASES.filter(x => picks[x.id]).map(x => `${x.id} ${(x.name.split(" ")[0])}`);
+      const lPicks = LOGO_CASES.filter(x => picks[x.id]).map(x => `${x.id} ${(x.name.split("·")[0].trim())}`);
+      const el = document.getElementById("tray-txt");
+      if (!wPicks.length && !lPicks.length) {
+        el.innerHTML = "点击任意案例下的「★ 选中此案例」，选完把编号发给我，我按你挑中的标杆重做 Logo 与官网。";
+      } else {
+        el.innerHTML = `已选官网：<strong>${wPicks.length ? wPicks.join("、") : "未选"}</strong> &nbsp;|&nbsp; 已选 Logo：<strong>${lPicks.length ? lPicks.join("、") : "未选"}</strong>`;
+      }
+    }
+
+    function openLightbox(item) {
+      document.getElementById("lb-img").src = item.img;
+      document.getElementById("lb-title").textContent = `${item.id} · ${item.name}`;
+      document.getElementById("lb-url").href = item.url;
+      document.getElementById("lb").hidden = false;
+    }
+
+    function renderGrid() {
+      const src = section === "web" ? WEB_CASES : LOGO_CASES;
+      const list = src.filter(x => filter === "all" ? true : filter === "picked" ? Boolean(picks[x.id]) : x.cat === filter);
+      const grid = document.getElementById("grid");
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1;color:#94a3b8;padding:40px 0;">当前分类暂无选中项。</p>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => `
+        <article class="card ${section === "logo" ? "logo-card" : ""} ${picks[item.id] ? "picked" : ""}">
+          <div class="shot" data-zoom="${item.id}">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            <span class="cid mono">${item.id}</span>
+            <span class="ccat">${item.catZh}</span>
+          </div>
+          <div class="body">
+            <div class="row-top">
+              <h2>${item.name}</h2>
+              <a class="ext" href="${item.url}" target="_blank" rel="noopener">原站 ↗</a>
+            </div>
+            <p>${item.note}</p>
+            <div class="foot">
+              <button type="button" class="pick-btn ${picks[item.id] ? "on" : ""}" data-pick="${item.id}">
+                ${picks[item.id] ? "★ 已选中此案例" : "☆ 选中此案例"}
+              </button>
+              <button type="button" class="zoom-btn" data-zoom="${item.id}">放大</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+        const id = b.dataset.pick;
+        picks[id] = !picks[id];
+        try { localStorage.setItem("eo_case_picks_v2", JSON.stringify(picks)); } catch (_) {}
+        updateTray(); renderGrid();
+      }));
+      grid.querySelectorAll("[data-zoom]").forEach(el => el.addEventListener("click", () => {
+        const item = src.find(x => x.id === el.dataset.zoom);
+        if (item) openLightbox(item);
+      }));
+    }
+
+    document.querySelectorAll("[data-sec]").forEach(b => b.addEventListener("click", () => {
+      section = b.dataset.sec; filter = "all";
+      document.querySelectorAll("[data-sec]").forEach(x => x.classList.toggle("active", x === b));
+      renderFilters(); renderGrid();
+    }));
+
+    document.getElementById("lb-close").addEventListener("click", () => document.getElementById("lb").hidden = true);
+    document.getElementById("lb").addEventListener("click", e => { if (e.target.id === "lb") document.getElementById("lb").hidden = true; });
+    addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lb").hidden = true; });
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const wPicks = WEB_CASES.filter(x => picks[x.id]).map(x => `${x.id}(${x.name})`);
+      const lPicks = LOGO_CASES.filter(x => picks[x.id]).map(x => `${x.id}(${x.name})`);
+      const txt = `官网参考：${wPicks.join(", ") || "暂无"} | Logo 参考：${lPicks.join(", ") || "暂无"}`;
+      try { await navigator.clipboard.writeText(txt); document.getElementById("btn-copy").textContent = "已复制 ✓"; setTimeout(() => document.getElementById("btn-copy").textContent = "复制已选编号", 1600); } catch (_) { alert(txt); }
+    });
+
+    renderFilters(); renderGrid(); updateTray();
+  </script>
+</body>
+</html>
