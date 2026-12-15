@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Earth Online — Gallery Edition (A04 DeepMind DNA)</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --bg:#ffffff; --surface:#f7f8fa; --card:#ffffff; --line:rgba(15,23,42,.10);
+      --line-strong:rgba(15,23,42,.20); --fg:#0f172a; --muted:#475569; --accent:#2563eb;
+      --btn-bg:#111318; --btn-fg:#ffffff; --input-bg:#ffffff;
+    }
+    html { scroll-behavior:smooth; background:var(--bg); color:var(--fg); }
+    body { font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC",sans-serif; -webkit-font-smoothing:antialiased; background:var(--bg); color:var(--fg); }
+
+    .dm-nav {
+      position:sticky; top:0; z-index:50; height:64px;
+      background:rgba(255,255,255,.88); backdrop-filter:blur(16px);
+      border-bottom:1px solid rgba(15,23,42,.06);
+      padding:0 32px; display:flex; align-items:center; justify-content:space-between; gap:20px;
+    }
+    .dm-brand { display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:#0f172a; font-weight:650; font-size:16px; letter-spacing:-.02em; }
+    .dm-brand img { width:30px; height:30px; border-radius:8px; object-fit:cover; }
+    .dm-links { display:flex; align-items:center; gap:28px; }
+    .dm-links a { text-decoration:none; color:#475569; font-size:14px; font-weight:500; transition:.15s; }
+    .dm-links a:hover { color:#0f172a; }
+    .dm-right { display:flex; align-items:center; gap:10px; }
+    .lang-pill { display:inline-flex; padding:3px; border-radius:999px; border:1px solid var(--line); background:#f8fafc; }
+    .lang-pill button { border:0; background:transparent; color:#64748b; font-size:11.5px; font-weight:600; padding:4px 10px; border-radius:999px; cursor:pointer; }
+    .lang-pill button[aria-pressed="true"] { background:#111318; color:#fff; }
+
+    /* DeepMind Gallery Hero */
+    .dm-hero {
+      padding:52px 0 72px; text-align:center; overflow:hidden;
+    }
+    .dm-hero h1 {
+      font-size:clamp(38px, 5.2vw, 66px); font-weight:550; letter-spacing:-.035em; line-height:1.06;
+      color:#0f172a; max-width:860px; margin:0 auto 14px; padding:0 24px;
+    }
+    .dm-sub { font-size:17px; color:#526072; max-width:560px; margin:0 auto 38px; padding:0 24px; }
+
+    /* Peeking 3-Card Carousel Stage */
+    .dm-stage-wrap {
+      position:relative; width:100%; max-width:1440px; margin:0 auto 34px;
+      display:flex; align-items:center; justify-content:center; gap:22px; padding:0 24px;
+    }
+    .dm-peek {
+      width:180px; height:430px; border-radius:26px; overflow:hidden; flex-shrink:0;
+      opacity:.52; filter:saturate(.85); cursor:pointer; transition:.35s ease;
+      position:relative; border:1px solid rgba(15,23,42,.08);
+    }
+    .dm-peek:hover { opacity:.88; transform:scale(1.02); }
+    .dm-peek img { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .dm-center {
+      position:relative; flex:1; max-width:960px; height:490px;
+      border-radius:28px; overflow:hidden; background:#090c14;
+      box-shadow:0 28px 72px rgba(15,23,42,.16), 0 0 0 1px rgba(15,23,42,.08);
+    }
+    #dm-canvas { width:100%; height:100%; display:block; cursor:grab; }
+    .dm-caption {
+      position:absolute; left:22px; bottom:20px; z-index:4;
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 15px; border-radius:999px;
+      background:rgba(255,255,255,.88); backdrop-filter:blur(12px); color:#0f172a;
+      font-size:12.5px; font-weight:600; box-shadow:0 8px 24px rgba(0,0,0,.18);
+    }
+    .dm-caption span.co { color:#64748b; font-size:11px; }
+    .dm-ctrl {
+      position:absolute; right:20px; bottom:20px; z-index:4;
+      display:flex; align-items:center; gap:8px;
+    }
+    .dm-icon-btn {
+      width:38px; height:38px; border-radius:50%; border:0;
+      background:rgba(255,255,255,.90); backdrop-filter:blur(12px); color:#0f172a;
+      font-size:15px; font-weight:700; cursor:pointer; display:grid; place-items:center;
+      box-shadow:0 6px 18px rgba(0,0,0,.18); transition:.15s;
+    }
+    .dm-icon-btn:hover { background:#fff; transform:scale(1.06); }
+
+    .dm-cta-row { display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; }
+
+    @media (max-width: 1120px) { .dm-peek { display:none; } }
+    @media (max-width: 760px) { .dm-links { display:none; } .dm-center { height:340px; border-radius:20px; } }
+    
+    [hidden] { display:none !important; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .eo-shell { width:100%; max-width:1180px; margin:0 auto; padding:0 28px; }
+    .eo-sec { padding:100px 0; border-top:1px solid var(--line); background:var(--bg); color:var(--fg); }
+    .eo-access-sec { background:var(--surface); }
+    .eo-kicker { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; font-weight:600; }
+    .eo-head { display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:end; margin-bottom:50px; }
+    .eo-head h2, .eo-access-copy h2 { font-size:clamp(32px, 3.8vw, 48px); line-height:1.08; letter-spacing:-.03em; font-weight:650; color:var(--fg); }
+    .eo-lead { font-size:16px; color:var(--muted); line-height:1.65; }
+    .eo-pillars { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:22px; }
+    .eo-pillar { background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; transition:.22s ease; }
+    .eo-pillar:hover { transform:translateY(-3px); border-color:var(--line-strong); }
+    .eo-pimg { aspect-ratio:16/10; background:#000; overflow:hidden; }
+    .eo-pimg img { width:100%; height:100%; object-fit:cover; display:block; }
+    .eo-pbody { padding:24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .eo-pnum { font-size:11px; color:var(--accent); letter-spacing:.12em; }
+    .eo-pbody h3 { font-size:19px; font-weight:650; color:var(--fg); letter-spacing:-.015em; }
+    .eo-pbody p { font-size:14.5px; color:var(--muted); line-height:1.6; }
+
+    .eo-access-grid { display:grid; grid-template-columns:0.9fr 1.3fr; gap:48px; align-items:start; }
+    .eo-access-copy h2 { margin-bottom:16px; }
+    .eo-access-copy .eo-lead { margin-bottom:22px; }
+    .eo-status-pill { display:inline-flex; align-items:center; gap:9px; padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--card); font-size:11.5px; color:var(--fg); margin-bottom:20px; }
+    .eo-dot { width:7px; height:7px; border-radius:50%; background:#10b981; display:inline-block; flex-shrink:0; }
+    .eo-bullets { list-style:none; display:flex; flex-direction:column; gap:10px; }
+    .eo-bullets li { display:flex; gap:10px; font-size:14.5px; color:var(--muted); }
+    .eo-bullets li span:first-child { color:var(--accent); font-weight:700; }
+
+    .eo-portal { background:var(--card); border:1px solid var(--line-strong); border-radius:20px; overflow:hidden; box-shadow:0 20px 54px rgba(0,0,0,.08); }
+    .eo-ptabs { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line); }
+    .eo-ptab { border:0; background:transparent; color:var(--muted); font-size:13.5px; font-weight:600; padding:16px; cursor:pointer; border-bottom:2px solid transparent; transition:.15s; }
+    .eo-ptab[aria-selected="true"] { color:var(--fg); border-bottom-color:var(--fg); }
+    .eo-ppanel { padding:26px; }
+    .eo-lbl { display:block; font-size:12px; font-weight:600; color:var(--muted); margin-bottom:7px; }
+    .eo-inp { width:100%; background:var(--input-bg); color:var(--fg); border:1px solid var(--line-strong); border-radius:12px; padding:11px 14px; font-size:14px; outline:none; }
+    .eo-inp:focus { border-color:var(--fg); }
+    .eo-fgrid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
+    .eo-frow { display:flex; gap:10px; }
+    .eo-frow-end { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:16px; }
+    .eo-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; border-radius:999px; font-size:13.5px; font-weight:600; padding:11px 22px; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:.16s ease; white-space:nowrap; }
+    .eo-btn-primary { background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg); }
+    .eo-btn-primary:hover { opacity:.86; transform:translateY(-1px); }
+    .eo-btn-outline { background:transparent; color:var(--fg); border-color:var(--line-strong); }
+    .eo-btn-outline:hover { background:rgba(128,128,128,.10); }
+    .eo-btn-sm { font-size:12px; padding:8px 15px; }
+    .eo-link { background:none; border:0; color:var(--accent); font-size:12.5px; font-weight:600; cursor:pointer; text-decoration:underline; }
+    .eo-err { font-size:12.5px; color:#e11d48; margin-top:8px; }
+    .eo-note { font-size:12.5px; color:var(--muted); margin-top:10px; }
+    .eo-note code { background:rgba(128,128,128,.14); color:var(--fg); padding:2px 7px; border-radius:6px; cursor:pointer; }
+
+    .eo-pass { border:1px solid var(--line-strong); border-radius:14px; padding:20px; background:var(--surface); }
+    .eo-pass-top { display:flex; justify-content:space-between; margin-bottom:8px; }
+    .eo-pass h3 { font-size:20px; margin-bottom:5px; }
+    .eo-pmeta { font-size:13px; color:var(--muted); margin-bottom:14px; }
+    .eo-codebox { display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border-radius:10px; background:var(--card); border:1px dashed var(--line-strong); margin-bottom:14px; }
+    .eo-codebox strong { font-size:18px; letter-spacing:.08em; }
+
+    .eo-rel-banner { display:flex; align-items:flex-start; gap:12px; padding:14px 16px; border-radius:12px; background:rgba(16,185,129,.10); border:1px solid rgba(16,185,129,.30); margin-bottom:16px; }
+    .eo-rel-banner h3 { font-size:15.5px; margin-bottom:3px; }
+    .eo-rel-banner p { font-size:12.5px; color:var(--muted); }
+    .eo-rel-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; margin-bottom:16px; }
+    .eo-rcard { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:15px; display:flex; flex-direction:column; gap:7px; }
+    .eo-rcard h4 { font-size:14.5px; }
+    .eo-rcard .ver { font-size:11px; color:var(--accent); }
+    .eo-rcard p { font-size:12px; color:var(--muted); line-height:1.45; flex:1; }
+    .eo-ref-card { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px; border-radius:14px; background:var(--surface); border:1px solid var(--line); }
+    .eo-ref-card h4 { font-size:14px; margin-bottom:3px; }
+    .eo-ref-card p { font-size:12px; color:var(--muted); }
+    .eo-pstatus { margin:0 26px 22px; padding:10px 14px; border-radius:10px; background:rgba(128,128,128,.12); font-size:12.5px; }
+
+    .eo-footer { padding:34px 0; border-top:1px solid var(--line); background:var(--bg); color:var(--muted); font-size:12px; }
+    .eo-foot-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .eo-foot-links { display:flex; gap:18px; }
+    .eo-foot-links a { color:var(--muted); text-decoration:none; }
+    .eo-foot-links a:hover { color:var(--fg); }
+
+    @media (max-width: 960px) {
+      .eo-head, .eo-access-grid, .eo-pillars, .eo-rel-grid, .eo-fgrid { grid-template-columns:1fr; }
+      .eo-frow { flex-direction:column; }
+      .eo-ref-card { flex-direction:column; align-items:flex-start; }
+    }
+
+  </style>
+</head>
+<body id="top">
+  <header class="dm-nav">
+    <a class="dm-brand" href="#top"><img src="./logo_studio/collins_04_peak.webp" alt="Earth Online" /><span>Earth Online</span></a>
+    <nav class="dm-links">
+      <a href="#top" data-i18n="Explore|探索">Explore</a>
+      <a href="#what-you-can-do" data-i18n="What You Can Do|能做什么">What You Can Do</a>
+      <a href="#access" data-i18n="Get Access|获取内测码">Get Access</a>
+    </nav>
+    <div class="dm-right">
+      <div class="lang-pill"><button type="button" data-lang-btn="en" aria-pressed="true">EN</button><button type="button" data-lang-btn="zh" aria-pressed="false">中文</button></div>
+      <a class="eo-btn eo-btn-outline eo-btn-sm" href="#access" data-i18n="Get Invite Code|获取内测码">Get Invite Code</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="dm-hero">
+      <h1 data-i18n="Introducing Earth Online|走进地球 Online">Introducing Earth Online</h1>
+      <p class="dm-sub" data-i18n="Step inside real places around the world—climb iconic peaks, walk timeless landmarks, and roam living landscapes.|亲身步入世界各地的真实风景——攀登雪峰、漫步古迹、沿绝美路线自由探索。">Step inside real places around the world—climb iconic peaks, walk timeless landmarks, and roam living landscapes.</p>
+
+      <div class="dm-stage-wrap">
+        <div class="dm-peek" id="peek-prev" title="Previous world"><img id="peek-prev-img" alt="" /></div>
+        <div class="dm-center">
+          <canvas id="dm-canvas"></canvas>
+          <div class="dm-caption"><span id="dm-name">Mount Everest</span><span class="co mono" id="dm-coord">27.98°N · 86.92°E</span></div>
+          <div class="dm-ctrl">
+            <button type="button" class="dm-icon-btn" id="dm-prev" aria-label="Previous">‹</button>
+            <button type="button" class="dm-icon-btn" id="dm-play" aria-label="Toggle motion">❚❚</button>
+            <button type="button" class="dm-icon-btn" id="dm-next" aria-label="Next">›</button>
+          </div>
+        </div>
+        <div class="dm-peek" id="peek-next" title="Next world"><img id="peek-next-img" alt="" /></div>
+      </div>
+
+      <div class="dm-cta-row">
+        <a class="eo-btn eo-btn-primary" href="#access" data-i18n="Get Invite Code|获取内测码">Get Invite Code</a>
+        <a class="eo-btn eo-btn-outline" href="#what-you-can-do" data-i18n="Learn what you can do|了解产品能做什么">Learn what you can do</a>
+      </div>
+    </section>
+
+    
+    <section class="eo-sec" id="what-you-can-do">
+      <div class="eo-shell">
+        <div class="eo-head">
+          <div>
+            <p class="eo-kicker mono" data-i18n="WHAT YOU CAN DO|你可以做什么">WHAT YOU CAN DO</p>
+            <h2 data-i18n="Go anywhere on Earth. Actually be there.|去地球任何角落，真正身临其境。">Go anywhere on Earth. Actually be there.</h2>
+          </div>
+          <p class="eo-lead" data-i18n="Earth Online turns real places around the world into living spaces you can step inside—climb iconic peaks, walk through world wonders, and explore real scenic routes on iPhone and desktop.|地球 Online 把世界各地的真实风景变成你可以亲身走进的活态空间——在手机和电脑上攀登世界名峰、漫步真实古迹、沿绝美路线自由探索。">Earth Online turns real places around the world into living spaces you can step inside—climb iconic peaks, walk through world wonders, and explore real scenic routes on iPhone and desktop.</p>
+        </div>
+
+        <div class="eo-pillars">
+          <article class="eo-pillar">
+            <div class="eo-pimg"><img src="./assets/everest-hero.webp" alt="Climb, Ski & Glide" loading="lazy" /></div>
+            <div class="eo-pbody">
+              <span class="eo-pnum mono">01</span>
+              <h3 data-i18n="Climb, Ski &amp; Glide|攀登、滑雪与滑翔">Climb, Ski &amp; Glide</h3>
+              <p data-i18n="Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.|亲身攀登珠峰、马特洪与富士山，随时换上雪板沿雪脊速降，或在山巅起飞滑翔伞俯瞰群山。">Summit Mount Everest, Matterhorn, and Mt. Fuji at real scale, then ski down snowy ridges or launch a paraglider over the valley.</p>
+            </div>
+          </article>
+          <article class="eo-pillar">
+            <div class="eo-pimg"><img src="./assets/petra-treasury.jpg" alt="Walk Inside Real Landmarks" loading="lazy" style="object-position:center bottom;transform:scale(1.18);transform-origin:center bottom;" /></div>
+            <div class="eo-pbody">
+              <span class="eo-pnum mono">02</span>
+              <h3 data-i18n="Walk Inside Real Landmarks|步入真实世界地标">Walk Inside Real Landmarks</h3>
+              <p data-i18n="Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.|走出屏幕，漫步佩特拉神殿、威尼斯运河、香港夜景与马尔代夫海岛——真实光线与空间，按你的节奏自由探索。">Step off the screen into Petra, Venice, Hong Kong, and the Maldives—real places, real light, ready to wander at your own pace.</p>
+            </div>
+          </article>
+          <article class="eo-pillar">
+            <div class="eo-pimg"><img src="./assets/dolomites.webp" alt="Roam Scenic Routes" loading="lazy" /></div>
+            <div class="eo-pbody">
+              <span class="eo-pnum mono">03</span>
+              <h3 data-i18n="Roam Scenic Routes|沿绝美路线自由漫游">Roam Scenic Routes</h3>
+              <p data-i18n="Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.|沿多洛米蒂山谷与北欧峡湾的真实路线自由环视前行，随时停下脚步，走近细看沿途风景。">Follow breathtaking roads across the Dolomites and Nordic fjords, look around freely, and stop anywhere to step closer.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="eo-sec eo-access-sec" id="access">
+      <div class="eo-shell eo-access-grid">
+        <div class="eo-access-copy">
+          <p class="eo-kicker mono" data-i18n="PRIVATE BETA|封闭内测">PRIVATE BETA</p>
+          <h2 data-i18n="Next stop, Earth.|下一站，地球。">Next stop, Earth.</h2>
+          <p class="eo-lead" data-i18n="We are welcoming our first 200 early explorers. Claim your invite code right here—or enter an existing code to download the beta on iPhone, Mac, or Windows.|首批面向 200 位早期体验官开放。你可以在此直接领取内测码，或输入已有邀请码下载体验 iPhone、Mac 与 Windows 版本。">We are welcoming our first 200 early explorers. Claim your invite code right here—or enter an existing code to download the beta on iPhone, Mac, or Windows.</p>
+          <div class="eo-status-pill mono"><i class="eo-dot"></i><span data-i18n="COHORT 01 · 200 SEATS OPEN|首批内测 · 200 席开放中">COHORT 01 · 200 SEATS OPEN</span></div>
+          <ul class="eo-bullets">
+            <li><span>→</span><span data-i18n="Enter your email to receive a personal invite code immediately.|输入邮箱即可立即领取专属内测码。">Enter your email to receive a personal invite code immediately.</span></li>
+            <li><span>→</span><span data-i18n="Available on iPhone (TestFlight), Mac, and Windows.|支持 iPhone（TestFlight）、Mac 与 Windows 电脑体验。">Available on iPhone (TestFlight), Mac, and Windows.</span></li>
+            <li><span>→</span><span data-i18n="Bring 3 friends along with your personal referral link.|解锁后可生成专属链接，邀请 3 位朋友同行。">Bring 3 friends along with your personal referral link.</span></li>
+          </ul>
+        </div>
+
+        <div class="eo-portal">
+          <div class="eo-ptabs" role="tablist">
+            <button type="button" class="eo-ptab" id="tab-claim" role="tab" aria-selected="true" aria-controls="panel-claim" data-tab="claim" data-i18n="Get an Invite Code|获取内测码">Get an Invite Code</button>
+            <button type="button" class="eo-ptab" id="tab-redeem" role="tab" aria-selected="false" aria-controls="panel-redeem" tabindex="-1" data-tab="redeem" data-i18n="Redeem Code &amp; Download|输入邀请码 / 下载">Redeem Code &amp; Download</button>
+          </div>
+
+          <div class="eo-ppanel" id="panel-claim" role="tabpanel">
+            <form id="claim-form" novalidate>
+              <label class="eo-lbl" for="claim-email" data-i18n="Email address|电子邮箱">Email address</label>
+              <input class="eo-inp" type="email" id="claim-email" placeholder="you@example.com" autocomplete="email" required style="margin-bottom:14px;" />
+              <div class="eo-fgrid">
+                <div>
+                  <label class="eo-lbl" for="claim-platform" data-i18n="Preferred device|常用设备">Preferred device</label>
+                  <select class="eo-inp" id="claim-platform">
+                    <option value="iPhone (TestFlight)">iPhone (TestFlight)</option>
+                    <option value="Mac">Mac</option>
+                    <option value="Windows">Windows</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="eo-lbl" for="claim-role" data-i18n="Joining as|加入身份">Joining as</label>
+                  <select class="eo-inp" id="claim-role">
+                    <option value="Explorer" data-i18n="Early Explorer|早期体验官">Early Explorer</option>
+                    <option value="Creator" data-i18n="Creator|创作者">Creator</option>
+                    <option value="Partner" data-i18n="Partner / Investor|合作伙伴 / 投资人">Partner / Investor</option>
+                  </select>
+                </div>
+              </div>
+              <p class="eo-err" id="claim-error" role="alert" hidden></p>
+              <div class="eo-frow-end">
+                <button type="submit" class="eo-btn eo-btn-primary" data-i18n="Get My Invite Code →|领取我的内测码 →">Get My Invite Code →</button>
+                <button type="button" class="eo-link" id="jump-redeem" data-i18n="Already have a code?|已有邀请码？">Already have a code?</button>
+              </div>
+            </form>
+
+            <div class="eo-pass" id="claim-pass" hidden>
+              <div class="eo-pass-top"><span class="mono" style="font-size:11px;letter-spacing:.12em;opacity:.65;" data-i18n="BETA PASS|内测通行证">BETA PASS</span><span class="mono" id="pass-id" style="font-size:12px;"></span></div>
+              <h3 id="pass-title" data-i18n="Your Invite Code Is Ready|你的内测码已就绪">Your Invite Code Is Ready</h3>
+              <p class="eo-pmeta" id="pass-meta"></p>
+              <div class="eo-codebox"><strong class="mono" id="issued-code"></strong><button type="button" class="eo-btn eo-btn-outline eo-btn-sm" id="btn-copy-issued" data-i18n="Copy|复制">Copy</button></div>
+              <div class="eo-frow-end" style="margin-top:0;">
+                <button type="button" class="eo-btn eo-btn-primary eo-btn-sm" id="btn-use-issued" data-i18n="Redeem &amp; Download Now ↗|立即兑换并下载 ↗">Redeem &amp; Download Now ↗</button>
+                <button type="button" class="eo-link" id="btn-edit-claim" data-i18n="Edit info|修改信息">Edit info</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="eo-ppanel" id="panel-redeem" role="tabpanel" hidden>
+            <form id="redeem-form" novalidate>
+              <label class="eo-lbl" for="invite-code" data-i18n="Enter invite code|输入内测邀请码">Enter invite code</label>
+              <div class="eo-frow">
+                <input id="invite-code" class="eo-inp mono" type="text" placeholder="EARTH-2026" autocomplete="off" spellcheck="false" required />
+                <button class="eo-btn eo-btn-primary" type="submit" data-i18n="Unlock Access ↗|验证解锁 ↗">Unlock Access ↗</button>
+              </div>
+              <p id="invite-error" class="eo-err" role="alert" hidden></p>
+              <p class="eo-note"><span data-i18n="Try demo code:|体验演示码：">Try demo code:</span> <code data-fill-code="EARTH-2026">EARTH-2026</code> · <button type="button" class="eo-link" id="jump-claim" data-i18n="Need a code? Get one here →|没有内测码？点此领取 →">Need a code? Get one here →</button></p>
+            </form>
+
+            <div id="release-area" hidden>
+              <div class="eo-rel-banner">
+                <i class="eo-dot" style="margin-top:6px;"></i>
+                <div style="flex:1;"><h3 id="release-title" data-i18n="Welcome to Earth Online|欢迎加入地球 Online">Welcome to Earth Online</h3><p data-i18n="Your invite is verified. Choose your device below to start exploring.|邀请码已验证通过，选择你的设备即可开始探索。">Your invite is verified. Choose your device below to start exploring.</p></div>
+                <button type="button" class="eo-link" id="btn-reset-unlock" data-i18n="Change code|更换内测码">Change code</button>
+              </div>
+              <div class="eo-rel-grid" id="release-grid"></div>
+              <div class="eo-ref-card">
+                <div><h4 data-i18n="Invite 3 Friends|邀请 3 位朋友同行">Invite 3 Friends</h4><p data-i18n="Share your personal invite link so friends can join you inside Earth Online.|复制你的专属链接，邀请好友一同进入地球 Online。">Share your personal invite link so friends can join you inside Earth Online.</p></div>
+                <button type="button" class="eo-btn eo-btn-outline eo-btn-sm" id="copy-referral" data-i18n="Copy Invite Link ↗|复制邀请链接 ↗">Copy Invite Link ↗</button>
+              </div>
+            </div>
+          </div>
+          <p id="portal-status" class="eo-pstatus" role="status" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="eo-footer">
+      <div class="eo-shell eo-foot-row">
+        <span class="mono">© 2026 FORMABLE WORLDS · EARTH ONLINE</span>
+        <div class="eo-foot-links">
+          <a href="#what-you-can-do" data-i18n="What You Can Do|能做什么">What You Can Do</a>
+          <a href="#access" data-i18n="Get Invite Code|获取内测码">Get Invite Code</a>
+          <a href="#top" data-i18n="Back to Top ↑|返回顶部 ↑">Back to Top ↑</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    
+function initEarthOnlineCommon(onLangExtra) {
+  const $ = id => document.getElementById(id);
+  const rStore = k => { try { return JSON.parse(localStorage.getItem('earth-online:' + k)); } catch (_) { return null; } };
+  const wStore = (k, v) => { try { localStorage.setItem('earth-online:' + k, JSON.stringify(v)); } catch (_) {} };
+  const params = new URLSearchParams(location.search);
+  let lang = (params.get('lang') === 'zh') ? 'zh' : (params.get('lang') === 'en' ? 'en' : (rStore('language') === 'zh' ? 'zh' : 'en'));
+  const tr = pair => { const p = pair.split('|'); return lang === 'zh' ? (p[1] ?? p[0]) : p[0]; };
+
+  const BASE = new Set(['EARTH-2026', 'MOCK-8888']);
+  let pass = rStore('waitlist_v2');
+  let unlocked = rStore('unlocked') === true;
+  let ref = rStore('referral');
+  const manifest = {
+    version: 'v0.9.4-beta',
+    files: {
+      ios: { path: './releases/earth-online-ios-testflight-v0.9.4-beta-demo.zip', bytes: 401471 },
+      mac: { path: './releases/earth-online-macos-arm64-v0.9.4-beta-demo.zip', bytes: 401357 },
+      win: { path: './releases/earth-online-windows-x64-v0.9.4-beta-demo.zip', bytes: 401345 }
+    }
+  };
+  let statusPair = '';
+  const genHex = n => Array.from(crypto.getRandomValues(new Uint8Array(Math.ceil(n / 2))), b => b.toString(16).padStart(2, '0')).join('').toUpperCase().slice(0, n);
+  const isValid = c => BASE.has(c) || (pass && pass.code === c) || /^EO-2026-[A-Z0-9]{4}$/.test(c);
+
+  function showStatus(pair) { statusPair = pair; $('portal-status').textContent = pair ? tr(pair) : ''; $('portal-status').hidden = !pair; }
+  function showErr(errId, pair) { $(errId).textContent = pair ? tr(pair) : ''; $(errId).hidden = !pair; }
+  async function copyTxt(t, ok) { try { await navigator.clipboard.writeText(t); showStatus(ok); } catch (_) { showStatus('Copy: ' + t + '|请复制：' + t); } }
+  function showTab(name) {
+    document.querySelectorAll('[data-tab]').forEach(t => {
+      const s = t.dataset.tab === name; t.setAttribute('aria-selected', s); t.tabIndex = s ? 0 : -1;
+      const p = $(t.getAttribute('aria-controls')); if (p) p.hidden = !s;
+    });
+    showStatus('');
+  }
+  document.querySelectorAll('[data-tab]').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  $('jump-redeem')?.addEventListener('click', () => { showTab('redeem'); $('invite-code').focus(); });
+  $('jump-claim')?.addEventListener('click', () => { showTab('claim'); $('claim-email').focus(); });
+
+  function renderPass() {
+    const has = Boolean(pass);
+    $('claim-form').hidden = has; $('claim-pass').hidden = !has;
+    if (!has) return;
+    $('pass-id').textContent = pass.passId;
+    $('pass-meta').textContent = `${pass.role} · ${pass.platform} · ${pass.email}`;
+    $('issued-code').textContent = pass.code;
+  }
+  $('claim-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const em = $('claim-email').value.trim().toLowerCase();
+    if (!em || !$('claim-email').validity.valid) { showErr('claim-error', 'Please enter a valid email address.|请输入有效的电子邮箱。'); return; }
+    showErr('claim-error', '');
+    const reuse = pass && pass.email === em;
+    pass = { email: em, platform: $('claim-platform').value, role: $('claim-role').value,
+      passId: reuse ? pass.passId : 'EO-' + genHex(8), code: reuse ? pass.code : 'EO-2026-' + genHex(4) };
+    wStore('waitlist_v2', pass); renderPass();
+    showStatus('Your personal invite code is ready!|你的专属内测码已发放！');
+  });
+  $('btn-copy-issued').addEventListener('click', () => pass && copyTxt(pass.code, `Copied ${pass.code}!|已复制内测码 ${pass.code}！`));
+  $('btn-use-issued').addEventListener('click', () => {
+    if (!pass) return;
+    showTab('redeem'); $('invite-code').value = pass.code;
+    unlocked = true; wStore('unlocked', true); renderUnlocked();
+    showStatus(`Invite code ${pass.code} verified!|内测码 ${pass.code} 已验证通过！`);
+  });
+  $('btn-edit-claim').addEventListener('click', () => { $('claim-form').hidden = false; $('claim-pass').hidden = true; });
+
+  const RELS = [
+    ['ios', 'iPhone · TestFlight|iPhone · TestFlight', 'Requires iOS 17 or later via Apple TestFlight.|需 iOS 17 及以上系统，通过 TestFlight 安装。'],
+    ['mac', 'Mac|Mac 电脑版', 'For Apple Silicon Macs (macOS 14 or later).|适用于 Apple 芯片 Mac（macOS 14 及以上）。'],
+    ['win', 'Windows|Windows 电脑版', 'For Windows 10 and Windows 11 PCs.|适用于 Windows 10 / 11 电脑。'],
+  ];
+  let mReq = null;
+  function renderRels() {
+    if (!unlocked) return;
+    const g = $('release-grid');
+    if (!manifest) { g.innerHTML = `<p class="eo-note">${tr('Loading downloads…|正在加载下载入口…')}</p>`; return; }
+    g.innerHTML = RELS.map(([k, t, req]) => {
+      const b = manifest.files[k];
+      return `<article class="eo-rcard"><h4>${tr(t)}</h4><div class="ver mono">${manifest.version}</div><p>${tr(req)}</p><a class="eo-btn eo-btn-primary eo-btn-sm" href="${b.path}" download>${tr('Download ↓|下载测试包 ↓')}</a></article>`;
+    }).join('');
+  }
+  function renderUnlocked() {
+    $('redeem-form').hidden = unlocked; $('release-area').hidden = !unlocked;
+    if (!unlocked) return;
+    renderRels();
+  }
+  $('redeem-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const c = $('invite-code').value.trim().toUpperCase();
+    if (!isValid(c)) { showErr('invite-error', 'Invalid code. Try EARTH-2026 or claim one in the first tab.|内测码无效，请用 EARTH-2026 或在左侧领取。'); return; }
+    showErr('invite-error', ''); unlocked = true; wStore('unlocked', true); renderUnlocked();
+  });
+  document.querySelectorAll('[data-fill-code]').forEach(el => el.addEventListener('click', () => { $('invite-code').value = el.dataset.fillCode; }));
+  $('btn-reset-unlock').addEventListener('click', () => { unlocked = false; wStore('unlocked', false); renderUnlocked(); });
+  $('copy-referral').addEventListener('click', () => {
+    if (!ref) { ref = genHex(10); wStore('referral', ref); }
+    const u = new URL(location.href); u.searchParams.set('invite', `EARTH-2026~${ref}`); u.hash = 'access';
+    copyTxt(u.href, 'Invite link copied (3 friend seats).|专属邀请链接已复制（可邀 3 位好友）。');
+  });
+
+  function applyLang(next) {
+    lang = next === 'zh' ? 'zh' : 'en';
+    wStore('language', lang);
+    document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+    document.querySelectorAll('[data-lang-btn]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.langBtn === lang)));
+    renderRels();
+    if (statusPair) showStatus(statusPair);
+    onLangExtra?.(lang);
+  }
+  document.querySelectorAll('[data-lang-btn]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.langBtn)));
+  window.addEventListener('message', e => { if (e.data && e.data.type === 'eo-lang') applyLang(e.data.lang); });
+
+  renderPass(); renderUnlocked(); applyLang(lang);
+  return { getLang: () => lang };
+}
+
+
+    const SLIDES = [
+      { src: './assets/everest-hero.webp',   en: 'Mount Everest',      zh: '珠穆朗玛峰',     coord: '27.98°N · 86.92°E · 8,848m' },
+      { src: './assets/dolomites.webp',      en: 'Dolomites, Italy',   zh: '意大利多洛米蒂', coord: '46.54°N · 11.87°E · 2,519m' },
+      { src: './assets/venice.webp',         en: 'Venice Grand Canal', zh: '威尼斯大运河',   coord: '45.44°N · 12.31°E · 2m' },
+      { src: './assets/hongkong.webp',       en: 'Hong Kong Harbor',   zh: '香港维多利亚港', coord: '22.27°N · 114.14°E · 552m' },
+      { src: './assets/maldives-villa.webp', en: 'Maldives Lagoon',    zh: '马尔代夫海岛',   coord: '5.11°N · 73.41°E · 1m' },
+    ];
+
+    let cur = 0, playing = true, morph = 1, prevIdx = 0;
+    const imgs = new Array(SLIDES.length).fill(null);
+    SLIDES.forEach((s, i) => { const im = new Image(); im.onload = () => { imgs[i] = im; }; im.src = s.src; });
+
+    let curLang = 'en';
+    function syncLabels(l = curLang) {
+      curLang = l;
+      const s = SLIDES[cur];
+      document.getElementById('dm-name').textContent = l === 'zh' ? s.zh : s.en;
+      document.getElementById('dm-coord').textContent = s.coord;
+      document.getElementById('peek-prev-img').src = SLIDES[(cur - 1 + SLIDES.length) % SLIDES.length].src;
+      document.getElementById('peek-next-img').src = SLIDES[(cur + 1) % SLIDES.length].src;
+    }
+    function go(delta) { prevIdx = cur; cur = (cur + delta + SLIDES.length) % SLIDES.length; morph = 0; syncLabels(); }
+    document.getElementById('dm-prev').onclick = () => go(-1);
+    document.getElementById('dm-next').onclick = () => go(1);
+    document.getElementById('peek-prev').onclick = () => go(-1);
+    document.getElementById('peek-next').onclick = () => go(1);
+    document.getElementById('dm-play').onclick = () => { playing = !playing; document.getElementById('dm-play').textContent = playing ? '❚❚' : '▶'; };
+
+    // Silky depth-parallax + liquid dissolve Canvas renderer inside DeepMind hero stage
+    const cvs = document.getElementById('dm-canvas'), ctx = cvs.getContext('2d');
+    let mx = 0.5, my = 0.5, tx = 0.5, ty = 0.5, lastAuto = performance.now();
+    cvs.addEventListener('pointermove', e => { const r = cvs.getBoundingClientRect(); tx = (e.clientX - r.left)/r.width; ty = (e.clientY - r.top)/r.height; });
+    function drawCover(im, x, y, w, h) {
+      if (!im || !im.naturalWidth) return;
+      const ir = im.naturalWidth/im.naturalHeight, tr = w/h;
+      let sw = im.naturalWidth, sh = im.naturalHeight, sx = 0, sy = 0;
+      if (ir > tr) { sw = sh * tr; sx = (im.naturalWidth - sw) * 0.5; } else { sh = sw / tr; sy = (im.naturalHeight - sh) * 0.5; }
+      ctx.drawImage(im, sx, sy, sw, sh, x, y, w, h);
+    }
+    function tick(now) {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.floor(cvs.clientWidth * dpr)), h = Math.max(1, Math.floor(cvs.clientHeight * dpr));
+      if (cvs.width !== w || cvs.height !== h) { cvs.width = w; cvs.height = h; }
+      mx += (tx - mx) * 0.06; my += (ty - my) * 0.06;
+      if (playing && now - lastAuto > 5200) { lastAuto = now; go(1); }
+      morph = Math.min(1, morph + 0.032);
+      const ease = morph * morph * (3 - 2 * morph);
+      const breathe = playing ? Math.sin(now * 0.0005) * 0.03 : 0;
+      const zoom = 1.08 + breathe;
+      const ox = (mx - 0.5) * -w * 0.045, oy = (my - 0.5) * -h * 0.04;
+      ctx.fillStyle = '#090c14'; ctx.fillRect(0, 0, w, h);
+      const dw = w * zoom, dh = h * zoom, dx = (w - dw) * 0.5 + ox, dy = (h - dh) * 0.5 + oy;
+      if (imgs[prevIdx] && ease < 1) { ctx.globalAlpha = 1; drawCover(imgs[prevIdx], dx, dy, dw, dh); }
+      if (imgs[cur]) { ctx.globalAlpha = ease; drawCover(imgs[cur], dx, dy, dw, dh); }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(tick);
+    }
+    initEarthOnlineCommon(l => syncLabels(l));
+    syncLabels(curLang);
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

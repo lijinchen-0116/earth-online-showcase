@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Earth Online · 12 套精选方向深度施工 Logo 提案（COLLINS / Koto / Vercel / Porsche）</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    :root { --bg:#07090f; --card:#0e131e; --line:rgba(255,255,255,.10); --fg:#f5f7fc; --muted:#94a3b8; --accent:#6fdcff; --ok:#34d399; }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:84px;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+    .wrap { max-width:1340px; margin:0 auto; padding:28px 24px 0; }
+    .head {
+      display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px;
+      padding-bottom:20px; border-bottom:1px solid var(--line); margin-bottom:22px;
+    }
+    .head h1 { font-size:28px; font-weight:720; letter-spacing:-.025em; margin-bottom:6px; }
+    .head p { font-size:14px; color:var(--muted); max-width:740px; line-height:1.55; }
+    .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted);
+      font-size:12.5px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .fbtn:hover { color:#fff; border-color:rgba(255,255,255,.26); }
+    .fbtn.active { background:#fff; color:#050810; border-color:#fff; }
+
+    .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px; }
+    .card {
+      background:var(--card); border:1px solid var(--line); border-radius:18px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.18s;
+    }
+    .card:hover { border-color:rgba(111,220,255,.42); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.4); }
+
+    .plate {
+      height:290px; position:relative; display:flex; align-items:center; justify-content:center;
+      padding:32px; border-bottom:1px solid var(--line);
+    }
+    .plate.dark { background:#000000; color:#ffffff; }
+    .plate.light { background:#faf9f6; color:#0b0e14; }
+    .p-id {
+      position:absolute; top:14px; left:16px; font-size:11px; font-weight:700;
+      padding:3px 10px; border-radius:999px; opacity:.75;
+      border:1px solid currentColor;
+    }
+    .p-dna {
+      position:absolute; top:14px; right:16px; font-size:11px; opacity:.6;
+    }
+
+    .lockup { display:flex; align-items:center; gap:24px; max-width:100%; }
+    .icon-box {
+      width:128px; height:128px; border-radius:28px; overflow:hidden; flex-shrink:0;
+      display:grid; place-items:center;
+    }
+    .plate.dark .icon-box { box-shadow:0 20px 48px rgba(0,0,0,.85); }
+    .plate.light .icon-box { box-shadow:0 16px 38px rgba(15,23,42,.10); }
+    .icon-box img { width:100%; height:100%; object-fit:cover; display:block; }
+    .icon-box svg { width:86px; height:86px; }
+
+    .wm-col strong { display:block; line-height:1.1; }
+    .wm-col small { display:block; font-size:10px; letter-spacing:.22em; opacity:.52; margin-top:7px; }
+
+    /* Mini iOS App Icon + Navbar Preview Strip */
+    .strip {
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:12px 20px; background:rgba(255,255,255,.025); border-bottom:1px solid var(--line);
+      font-size:11.5px; color:var(--muted);
+    }
+    .mini-row { display:flex; align-items:center; gap:12px; }
+    .mini-ios {
+      width:36px; height:36px; border-radius:9px; overflow:hidden;
+      display:grid; place-items:center; border:1px solid rgba(255,255,255,.16);
+    }
+    .mini-ios.dark { background:#000; color:#fff; }
+    .mini-ios.light { background:#fff; color:#0b0e14; border-color:rgba(0,0,0,.14); }
+    .mini-ios img { width:100%; height:100%; object-fit:cover; }
+    .mini-ios svg { width:22px; height:22px; }
+
+    .meta { padding:18px 20px 20px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .meta h2 { font-size:16.5px; font-weight:700; color:#fff; }
+    .meta p { font-size:13.5px; color:#a8b6cb; line-height:1.58; flex:1; }
+    .act { display:flex; align-items:center; gap:10px; margin-top:6px; }
+    .pick {
+      border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#fff;
+      font-size:12.5px; font-weight:650; padding:8px 16px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .pick:hover { background:rgba(255,255,255,.16); }
+    .pick.on { background:rgba(52,211,153,.20); border-color:var(--ok); color:#a7f3d0; }
+
+    @media (max-width: 960px) { .grid { grid-template-columns:1fr; } .lockup { flex-direction:column; text-align:center; gap:14px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Earth Online · 精选方向深度 Logo 提案（12 款）</h1>
+        <p>严格围绕你选中的 4 大顶级品牌基因深度重做：<strong>LG02 COLLINS 立体流体玻璃（实景 3D 渲染）</strong>、<strong>LG04 Koto 消费级强记忆符号</strong>、<strong>LG06 Vercel 纯粹几何图腾</strong>、<strong>LG08 Porsche/Specs 宽字距奢华字标</strong>。每款均附带 iOS App 图标实测缩略。</p>
+      </div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <script>
+    const LOGOS = [{"id": "C01", "dna": "collins", "dnaLabel": "对标 LG02 · COLLINS 立体流体", "bg": "dark", "img": "logo_studio/collins_01_ribbon.webp", "title": "Orbital Fluid Ribbon · 流体光环", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:680;letter-spacing:-0.02em;font-size:28px;", "desc": "单根连续折射威尼斯玻璃流体环，深钴蓝、冰青与晨曦琥珀内散射光，iOS App 图标与暗黑剧场官网极度抢眼。"}, {"id": "C02", "dna": "collins", "dnaLabel": "对标 LG02 · COLLINS 立体流体", "bg": "dark", "img": "logo_studio/collins_02_portal.webp", "title": "Glass Doorway Portal · 液态步入之门", "wordmark": "Earth Online", "sub": "STEP INSIDE", "wmStyle": "font-weight:680;letter-spacing:-0.02em;font-size:28px;", "desc": "两片磨砂光学玻璃圆弧轻启，中央透出一道发光建筑拱门——直指「从看见世界，到走进世界」。"}, {"id": "C03", "dna": "collins", "dnaLabel": "对标 LG02 · COLLINS 立体流体", "bg": "dark", "img": "logo_studio/collins_03_horizon.webp", "title": "23.4° Crystal Horizon · 地轴切面棱镜", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:650;letter-spacing:-0.015em;font-size:28px;", "desc": "以地球真实 23.4° 倾角切开纯净水晶球体，悬浮一道暖金至冰蓝的液态地平棱镜，兼具科技深度与奢华质感。"}, {"id": "C04", "dna": "collins", "dnaLabel": "对标 LG02 · COLLINS 立体流体", "bg": "light", "img": "logo_studio/collins_04_peak.webp", "title": "Glacial Summit Loop · 冰川雪峰无限环", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:680;letter-spacing:-0.02em;font-size:28px;", "desc": "面向纯白画廊官网（DeepMind / World Labs 风格）定制的清透 3D 玻璃峰环，融山岳轮廓与地球弧线于一体。"}, {"id": "K01", "dna": "koto", "dnaLabel": "对标 LG04 · Koto 消费级强记忆符号", "bg": "light", "img": "logo_studio/koto_01_pinloop.webp", "title": "Summit Pin Orbit · 珊瑚橙坐标峰环", "wordmark": "earth online", "sub": "BY FORMABLE WORLDS", "wmStyle": "font-weight:750;letter-spacing:-0.035em;font-size:30px;", "desc": "借鉴 Airbnb × Koto 消费级国民图标逻辑：坐标水滴 + 山峰 + 行星环三合一，高饱和珊瑚橙在手机桌面 1 秒锁定。"}, {"id": "K02", "dna": "koto", "dnaLabel": "对标 LG04 · Koto 消费级强记忆符号", "bg": "light", "img": "logo_studio/koto_02_eo_petal.webp", "title": "Interlocking Worlds · 双界环扣", "wordmark": "earth online", "sub": "REAL PLACES, STEP INSIDE", "wmStyle": "font-weight:750;letter-spacing:-0.03em;font-size:30px;", "desc": "两个温润交叠的几何窗口形成微笑与无限空间意象，克莱因蓝 × 天空青搭配亲和而高级，适合面向大众的消费级品牌。"}, {"id": "K03", "dna": "koto", "dnaLabel": "对标 LG04 · Koto 消费级强记忆符号", "bg": "light", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"6\" y=\"6\" width=\"52\" height=\"52\" rx=\"18\" fill=\"#111318\"/>\n  <path d=\"M18 42C18 28 24.5 18 32 18C39.5 18 46 28 46 42\" stroke=\"#FFFFFF\" stroke-width=\"5.5\" stroke-linecap=\"round\"/>\n  <circle cx=\"32\" cy=\"40\" r=\"5.5\" fill=\"#FF5533\"/>\n</svg>", "title": "Portal Dot Monogram · 拱门红点", "wordmark": "earth online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:760;letter-spacing:-0.035em;font-size:30px;", "desc": "极度克制的单拱门符号配一粒暖朱红坐标原点，黑白主调配点睛单色，兼具 Koto 记忆度与 Leica 经典感。"}, {"id": "V01", "dna": "vercel", "dnaLabel": "对标 LG06 · Vercel 极致纯粹几何图腾", "bg": "light", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M32 6L58 54H6L32 6ZM32 27.5L21 48H43L32 27.5Z\" fill=\"currentColor\"/>\n</svg>", "title": "Hollow Summit Delta · 中空山巅三角", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:700;letter-spacing:-0.035em;font-size:30px;", "desc": "不可再减的纯几何图腾：一座中空可步入的锐利山峰三角，纯黑纯白通吃，极致冷静、绝对不会过时。"}, {"id": "V02", "dna": "vercel", "dnaLabel": "对标 LG06 · Vercel 极致纯粹几何图腾", "bg": "dark", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M8 32A24 24 0 0 1 56 32H8Z\" fill=\"currentColor\"/>\n  <rect x=\"8\" y=\"38\" width=\"48\" height=\"6\" fill=\"currentColor\"/>\n  <rect x=\"18\" y=\"49\" width=\"28\" height=\"5\" fill=\"currentColor\" opacity=\"0.45\"/>\n</svg>", "title": "Monolith Horizon · 地平线纯几何块", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:700;letter-spacing:-0.035em;font-size:30px;", "desc": "纯粹的半圆天穹与两条建筑感水平地平线块构成永恒图腾，任何材质压印、烫银或 16px 图标都锋利如刀。"}, {"id": "V03", "dna": "vercel", "dnaLabel": "对标 LG06 · Vercel 极致纯粹几何图腾", "bg": "light", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M32 8C18.745 8 8 18.745 8 32C8 45.255 18.745 56 32 56C45.255 56 56 45.255 56 32C56 18.745 45.255 8 32 8ZM23 54.3V31C23 26.029 27.029 22 32 22C36.971 22 41 26.029 41 31V54.3C38.18 55.4 35.16 56 32 56C28.84 56 25.82 55.4 23 54.3Z\" fill=\"currentColor\"/>\n</svg>", "title": "Negative Arch Disc · 负空间步入圆盘", "wordmark": "Earth Online", "sub": "FORMABLE WORLDS", "wmStyle": "font-weight:700;letter-spacing:-0.035em;font-size:30px;", "desc": "零多余装饰：一个实心行星圆盘正中切出纯净步入拱门，纯黑白双色即具顶级科技品牌辨识度。"}, {"id": "P01", "dna": "porsche", "dnaLabel": "对标 LG08 · Porsche / Specs 宽字距奢华字标", "bg": "dark", "wordmarkOnly": true, "customHtml": "<div style=\"text-align:center;\">\n  <div style=\"font-size:30px;font-weight:500;letter-spacing:0.46em;text-indent:0.46em;line-height:1.2;\">EARTH ONLINE</div>\n  <div style=\"width:42px;height:1px;background:currentColor;opacity:0.35;margin:14px auto 11px;\"></div>\n  <div class=\"mono\" style=\"font-size:10px;letter-spacing:0.38em;text-indent:0.38em;opacity:0.55;\">FORMABLE WORLDS</div>\n</div>", "title": "Ultra-Tracked Luxury Wordmark · 奢华宽字标", "desc": "致敬 Porsche 与 Snap Specs：完全摒弃多余小图标，以极致精准的 0.46em 宽字距和极细分割线立住大牌气场，在电影大片首屏上最具高级感。"}, {"id": "P02", "dna": "porsche", "dnaLabel": "对标 LG08 · Porsche / Specs 宽字距奢华字标", "bg": "light", "wordmarkOnly": true, "customHtml": "<div style=\"text-align:center;\">\n  <div style=\"font-size:32px;font-weight:600;letter-spacing:0.34em;text-indent:0.34em;display:inline-flex;align-items:center;\">\n    <span>EARTH</span>\n    <span style=\"display:inline-block;width:22px;height:22px;border:2.4px solid currentColor;border-radius:50%;margin:0 18px 0 4px;position:relative;\"><i style=\"position:absolute;inset:6px;border-radius:50%;background:currentColor;display:block;\"></i></span>\n    <span>NLINE</span>\n  </div>\n  <div class=\"mono\" style=\"font-size:10px;letter-spacing:0.34em;text-indent:0.34em;opacity:0.5;margin-top:12px;\">REAL EARTH · STEP INSIDE</div>\n</div>", "title": "Bespoke Optical-O Wordmark · 定制光学 O 字标", "desc": "融合 Anthropic/Porsche 字标巧思：将字母 O 定制为同心光学镜头圆环，既保持纯字标的克制奢华，又天然提取出可单独作为 App 图标的几何核心。"}];
+    let filter = "all";
+    let picks = (() => { try { return JSON.parse(localStorage.getItem("eo_logo_v2_picks") || "{}"); } catch (_) { return {}; } })();
+
+    const FILTERS = [
+      ["all", "全部 12 款"],
+      ["collins", "LG02 · COLLINS 立体流体 (4)"],
+      ["koto", "LG04 · Koto 消费符号 (3)"],
+      ["vercel", "LG06 · Vercel 纯几何 (3)"],
+      ["porsche", "LG08 · Porsche/Specs 宽字标 (2)"],
+    ];
+
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = FILTERS.map(([k, l]) =>
+        `<button type="button" class="fbtn ${filter === k ? "active" : ""}" data-f="${k}">${l}</button>`
+      ).join("");
+      document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { filter = b.dataset.f; renderFilters(); renderGrid(); }));
+    }
+
+    function renderGrid() {
+      const list = LOGOS.filter(x => filter === "all" || x.dna === filter);
+      document.getElementById("grid").innerHTML = list.map(item => {
+        const mainVisual = item.wordmarkOnly ? item.customHtml : `
+          <div class="lockup">
+            <div class="icon-box">${item.img ? `<img src="${item.img}" alt="${item.title}" />` : item.svg}</div>
+            <div class="wm-col">
+              <strong style="${item.wmStyle}">${item.wordmark}</strong>
+              <small class="mono">${item.sub}</small>
+            </div>
+          </div>`;
+        const mini = item.wordmarkOnly
+          ? `<span class="mono" style="letter-spacing:.28em;font-size:10px;color:#fff;">EARTH ONLINE</span>`
+          : `<div class="mini-ios ${item.bg}">${item.img ? `<img src="${item.img}" alt="" />` : item.svg}</div><span>iOS App 图标实测效果</span>`;
+        return `
+          <article class="card ${picks[item.id] ? "picked" : ""}">
+            <div class="plate ${item.bg}">
+              <span class="p-id mono">${item.id}</span>
+              <span class="p-dna">${item.dnaLabel}</span>
+              ${mainVisual}
+            </div>
+            <div class="strip">
+              <div class="mini-row">${mini}</div>
+              <span class="mono">${item.bg === "dark" ? "DARK STAGE" : "DAYLIGHT STAGE"}</span>
+            </div>
+            <div class="meta">
+              <h2>${item.id} · ${item.title}</h2>
+              <p>${item.desc}</p>
+              <div class="act">
+                <button type="button" class="pick ${picks[item.id] ? "on" : ""}" data-p="${item.id}">${picks[item.id] ? "★ 已选入候选" : "☆ 选中这款 Logo"}</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      document.querySelectorAll("[data-p]").forEach(b => b.addEventListener("click", () => {
+        picks[b.dataset.p] = !picks[b.dataset.p];
+        try { localStorage.setItem("eo_logo_v2_picks", JSON.stringify(picks)); } catch (_) {}
+        renderGrid();
+      }));
+    }
+
+    renderFilters(); renderGrid();
+  </script>
+</body>
+</html>
