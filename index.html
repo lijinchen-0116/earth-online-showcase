@@ -4,119 +4,145 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#05070c" />
-  <title>Earth Online · 6 Complete Website Proposals</title>
+  <title>Earth Online · 20 New Website Proposals + 20 New Logo Systems</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='15' fill='none' stroke='%23eaf4ff' stroke-width='2'/%3E%3Cellipse cx='24' cy='24' rx='23' ry='8' transform='rotate(-36 24 24)' fill='none' stroke='%236fdcff' stroke-width='2'/%3E%3C/svg%3E" />
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
     html, body {
-      height:100%; width:100%; overflow:hidden;
-      background:#05070c; color:#f5f7fc;
-      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC","Helvetica Neue",sans-serif;
+      height:100%; width:100%; overflow:hidden; background:#05070c; color:#f5f7fc;
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC",sans-serif;
       -webkit-font-smoothing:antialiased;
     }
     body { display:flex; flex-direction:column; }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
 
-    .review-bar {
-      flex-shrink:0;
-      height:48px;
-      padding:0 14px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:12px;
-      background:linear-gradient(180deg, #0f1522, #090d16);
-      border-bottom:1px solid rgba(255,255,255,.12);
-      z-index:10;
+    /* Top Primary Mode Bar */
+    .top-bar {
+      flex-shrink:0; height:48px; padding:0 14px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      background:linear-gradient(180deg, #101726, #090d16);
+      border-bottom:1px solid rgba(255,255,255,.11);
     }
-    .rb-left {
-      display:flex; align-items:center; gap:8px; flex-shrink:0;
+    .mode-group { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .m-btn {
+      border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#b9c8de;
+      font-size:12px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer;
+      white-space:nowrap; transition:.15s;
     }
-    .rb-badge {
-      font-size:10px; letter-spacing:.10em; text-transform:uppercase;
-      color:#7ee4ff; background:rgba(111,220,255,.12);
-      border:1px solid rgba(111,220,255,.32);
-      padding:3px 8px; border-radius:999px; font-weight:650;
-    }
-    .rb-title { font-size:12px; font-weight:650; color:#e2e8f0; white-space:nowrap; }
+    .m-btn:hover { background:rgba(255,255,255,.10); color:#fff; }
+    .m-btn.active { background:#ffffff; border-color:#ffffff; color:#050810; font-weight:700; }
+    .m-btn.accent { border-color:rgba(111,220,255,.35); color:#8be7ff; }
+    .m-btn.accent.active { background:#6fdcff; border-color:#6fdcff; color:#040810; }
 
-    .rb-tabs {
-      display:flex; align-items:center; gap:5px;
-      overflow-x:auto; scrollbar-width:none; padding:2px 0;
+    .nav-strip {
+      display:flex; align-items:center; gap:5px; overflow-x:auto; scrollbar-width:none; padding:2px 0;
+      flex:1; min-width:0; justify-content:flex-start;
     }
-    .rb-tabs::-webkit-scrollbar { display:none; }
-    .rb-tab {
-      border:1px solid rgba(255,255,255,.10);
-      background:rgba(255,255,255,.035);
-      color:#b9c8de;
-      font-size:11.5px; font-weight:550;
-      padding:5px 11px; border-radius:999px;
-      cursor:pointer; white-space:nowrap;
-      display:inline-flex; align-items:center; gap:6px;
-      transition:.15s ease;
+    .nav-strip::-webkit-scrollbar { display:none; }
+    .p-pill {
+      border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); color:#b8c7dc;
+      font-size:11px; font-weight:550; padding:4px 9px; border-radius:999px; cursor:pointer;
+      white-space:nowrap; display:inline-flex; align-items:center; gap:5px; transition:.14s;
     }
-    .rb-tab:hover { background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.24); }
-    .rb-tab.active { background:#ffffff; border-color:#ffffff; color:#050810; font-weight:680; }
-    .rb-tab i { width:6px; height:6px; border-radius:50%; display:inline-block; }
+    .p-pill:hover { background:rgba(255,255,255,.11); color:#fff; }
+    .p-pill.active { background:#fff; border-color:#fff; color:#050810; font-weight:680; }
+    .p-pill i { width:5px; height:5px; border-radius:50%; display:inline-block; }
 
-    .rb-right { display:flex; align-items:center; gap:7px; flex-shrink:0; }
-    .rb-lang {
-      display:inline-flex; gap:2px; padding:2px; border-radius:999px;
-      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    .right-ctl { display:flex; align-items:center; gap:6px; flex-shrink:0; }
+    .lang { display:inline-flex; gap:2px; padding:2px; border-radius:999px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); }
+    .lang button { border:0; background:transparent; color:#94a3b8; font-size:10.5px; font-weight:650; padding:4px 8px; border-radius:999px; cursor:pointer; }
+    .lang button.active { background:#fff; color:#000; }
+    .sm-btn {
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.06); color:#dce7f8;
+      font-size:11px; font-weight:600; padding:5px 10px; border-radius:999px; cursor:pointer;
+      text-decoration:none; white-space:nowrap; transition:.14s;
     }
-    .rb-lang button {
-      border:0; background:transparent; color:#94a3b8;
-      font-size:10.5px; font-weight:650; padding:4px 8px; border-radius:999px; cursor:pointer;
-    }
-    .rb-lang button.active { background:#fff; color:#000; }
-    .rb-btn {
-      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06);
-      color:#dce7f8; font-size:11px; font-weight:600;
-      padding:5px 10px; border-radius:999px;
-      cursor:pointer; text-decoration:none; white-space:nowrap; transition:.15s;
-    }
-    .rb-btn:hover { background:rgba(255,255,255,.15); color:#fff; }
+    .sm-btn:hover { background:rgba(255,255,255,.16); color:#fff; }
+    .sm-btn.star-on { background:rgba(52,211,153,.20); border-color:#34d399; color:#a7f3d0; }
 
-    .stage {
-      flex:1; min-height:0; width:100%; background:#000; position:relative;
-    }
-    .stage iframe {
-      width:100%; height:100%; border:0; display:block; background:#000;
+    /* Secondary Compact Strip for browsing W01..W20 directly at top */
+    .sub-bar {
+      flex-shrink:0; height:38px; padding:0 14px;
+      display:flex; align-items:center; gap:6px;
+      background:#070a12; border-bottom:1px solid rgba(255,255,255,.08);
     }
 
-    @media (max-width: 980px) {
-      .rb-title { display:none; }
+    .stage { flex:1; min-height:0; position:relative; background:#000; }
+    .stage iframe { width:100%; height:100%; border:0; display:block; background:#000; }
+
+    /* Overview Grid Overlay for All 20 New Websites + Kept */
+    .grid-view {
+      position:absolute; inset:0; overflow-y:auto; padding:22px 24px 48px;
+      background:radial-gradient(ellipse at 50% 0%, rgba(42,96,178,.14), transparent 60%), #05070c;
     }
-    @media (max-width: 680px) {
-      .rb-badge, #btn-fs { display:none; }
+    .gv-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:18px; }
+    .gv-head h1 { font-size:22px; font-weight:700; letter-spacing:-.02em; }
+    .gv-head p { font-size:13px; color:#94a3b8; margin-top:4px; }
+    .gv-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+    .gv-card {
+      background:#0e1422; border:1px solid rgba(255,255,255,.10); border-radius:12px;
+      overflow:hidden; cursor:pointer; display:flex; flex-direction:column; transition:.16s;
     }
+    .gv-card:hover { border-color:rgba(111,220,255,.55); transform:translateY(-2px); }
+    .gv-card.starred { border-color:#34d399; }
+    .gv-thumb { position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; }
+    .gv-thumb img { width:100%; height:100%; object-fit:cover; display:block; opacity:.88; transition:.3s; }
+    .gv-card:hover .gv-thumb img { opacity:1; transform:scale(1.04); }
+    .gv-num {
+      position:absolute; top:8px; left:8px; padding:2px 8px; border-radius:999px;
+      background:rgba(4,7,14,.82); border:1px solid rgba(255,255,255,.16);
+      font-size:10px; color:#fff; display:inline-flex; align-items:center; gap:5px;
+    }
+    .gv-num i { width:5px; height:5px; border-radius:50%; display:inline-block; }
+    .gv-open {
+      position:absolute; right:8px; bottom:8px; padding:3px 9px; border-radius:999px;
+      background:rgba(255,255,255,.92); color:#050810; font-size:10px; font-weight:680;
+    }
+    .gv-meta { padding:11px 12px 12px; display:flex; flex-direction:column; gap:3px; }
+    .gv-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .gv-meta h3 { font-size:13px; font-weight:650; color:#f8fafc; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .gv-meta span.st { font-size:10.5px; color:#7f92ae; }
+
+    @media (max-width: 1120px) { .gv-grid { grid-template-columns:repeat(3, 1fr); } }
+    @media (max-width: 780px) { .gv-grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 520px) { .gv-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
-  <header class="review-bar">
-    <div class="rb-left">
-      <span class="rb-badge mono" id="rb-badge">6 FULL PROPOSALS</span>
-      
+  <header class="top-bar">
+    <div class="mode-group">
+      <button type="button" class="m-btn active" id="mode-web" data-mode="websites">20 New Websites</button>
+      <button type="button" class="m-btn accent" id="mode-logo" data-mode="logos">20 New Logos</button>
+      <button type="button" class="m-btn" id="mode-kept" data-mode="kept">Kept (#1 / #3)</button>
     </div>
 
-    <nav class="rb-tabs" id="rb-tabs" aria-label="Switch full website design proposal"></nav>
-
-    <div class="rb-right">
-      <div class="rb-lang" role="group" aria-label="Language">
+    <div class="right-ctl">
+      <button type="button" class="sm-btn" id="btn-grid-toggle">⊞ All 20 Grid</button>
+      <button type="button" class="sm-btn" id="btn-prev">‹</button>
+      <button type="button" class="sm-btn" id="btn-next">›</button>
+      <button type="button" class="sm-btn" id="btn-star">★ Shortlist</button>
+      <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="active">EN</button>
         <button type="button" data-lang="zh">中文</button>
       </div>
-      <a class="rb-btn" id="btn-standalone" target="_blank" rel="noopener">Standalone ↗</a>
-      <button type="button" class="rb-btn" id="btn-fs">⛶</button>
+      <a class="sm-btn" id="btn-standalone" target="_blank" rel="noopener">Standalone ↗</a>
+      <button type="button" class="sm-btn" id="btn-fs">⛶</button>
     </div>
   </header>
 
+  <div class="sub-bar" id="sub-bar">
+    <nav class="nav-strip" id="nav-strip" aria-label="Proposals"></nav>
+  </div>
+
   <main class="stage">
-    <iframe id="proposal-frame" title="Earth Online Complete Website Proposal"></iframe>
+    <iframe id="main-frame" title="Earth Online Proposal Preview"></iframe>
+    <section class="grid-view" id="grid-view" hidden></section>
   </main>
 
   <script>
-    const PROPOSALS = [{"id": "e5", "num": "01", "code": "E5", "en": "Fluid", "zh": "炽橙吹制玻璃", "accent": "#ff8c2e"}, {"id": "v1", "num": "02", "code": "V1", "en": "Globe", "zh": "地球倾角穹顶", "accent": "#ffd28e"}, {"id": "v2", "num": "03", "code": "V2", "en": "Everest", "zh": "3D 珠峰群山", "accent": "#5ecbff"}, {"id": "e11", "num": "04", "code": "#11", "en": "Contour", "zh": "等高线热区", "accent": "#6ce5ff"}, {"id": "e14", "num": "05", "code": "#14", "en": "Optical", "zh": "光学色散球", "accent": "#a68cff"}, {"id": "g1", "num": "06", "code": "G1", "en": "Particles", "zh": "经纬星环粒子", "accent": "#4ef2c8"}];
+    const NEW_WEBSITES = [{"id": "w01", "num": "01", "en": "Mercury Horizon", "zh": "液态水银", "studio": "Apple × Lusion", "group": "Optical", "accent": "#6fdcff", "img": "assets/everest-hero.webp"}, {"id": "w02", "num": "02", "en": "Glass Louvers", "zh": "折射百叶", "studio": "Obys × Freight", "group": "Optical", "accent": "#7dd3fc", "img": "assets/dolomites.webp"}, {"id": "w03", "num": "03", "en": "Z-Axis Tunnel", "zh": "纵深传送门", "studio": "Active Theory", "group": "Optical", "accent": "#38bdf8", "img": "assets/venice.webp"}, {"id": "w04", "num": "04", "en": "Magnetic Mosaic", "zh": "磁力拼图", "studio": "Cosmos × Rauno", "group": "Optical", "accent": "#93c5fd", "img": "assets/hongkong.webp"}, {"id": "w05", "num": "05", "en": "Water Magnifier", "zh": "暖白水滴镜", "studio": "Daylight × Aesop", "group": "Optical", "accent": "#0284c7", "img": "assets/everest-hero.webp"}, {"id": "w06", "num": "06", "en": "Sea of Clouds", "zh": "云海峰巅", "studio": "Odyssey × NatGeo", "group": "Terrain", "accent": "#fbbf24", "img": "assets/everest-summit-wide.jpg"}, {"id": "w07", "num": "07", "en": "Topo Relief Wave", "zh": "鎏金等高线", "studio": "Leica × Swiss Map", "group": "Terrain", "accent": "#f5d69e", "img": "portal_thumbs/e11.webp"}, {"id": "w08", "num": "08", "en": "Orbital Pass", "zh": "低轨卫星", "studio": "SpaceX × Cesium", "group": "Terrain", "accent": "#60a5fa", "img": "assets/everest-summit-wide.jpg"}, {"id": "w09", "num": "09", "en": "Thermal Scan", "zh": "热成像扫景", "studio": "Teenage × Basement", "group": "Terrain", "accent": "#fb7185", "img": "assets/chamonix.webp"}, {"id": "w10", "num": "10", "en": "Alpine Windfield", "zh": "高山气流场", "studio": "Refik × World Labs", "group": "Terrain", "accent": "#38bdf8", "img": "assets/everest-hero.webp"}, {"id": "w11", "num": "11", "en": "Iridescent Torus", "zh": "虹彩玻璃环", "studio": "Vision Pro × Spline", "group": "Sculpture", "accent": "#c084fc", "img": "assets/venice.webp"}, {"id": "w12", "num": "12", "en": "Kinetic Type Mask", "zh": "巨型字窗", "studio": "Rejouice × Loco", "group": "Sculpture", "accent": "#f8fafc", "img": "assets/dolomites.webp"}, {"id": "w13", "num": "13", "en": "Halftone Globe", "zh": "点阵脉冲球", "studio": "Nothing × Rams", "group": "Sculpture", "accent": "#e2e8f0", "img": "assets/fuji.webp"}, {"id": "w14", "num": "14", "en": "Particle Morph", "zh": "引力粒子场", "studio": "Google Creative Lab", "group": "Sculpture", "accent": "#4ef2c8", "img": "portal_thumbs/g1.webp"}, {"id": "w15", "num": "15", "en": "Five Monoliths", "zh": "五境棱镜柱", "studio": "Koto × Aristide", "group": "Sculpture", "accent": "#7ee4ff", "img": "assets/maldives-villa.webp"}, {"id": "w16", "num": "16", "en": "Editorial Arch", "zh": "暖白拱窗", "studio": "Kinfolk × Aesop", "group": "Editorial", "accent": "#d97706", "img": "assets/petra-treasury.jpg"}, {"id": "w17", "num": "17", "en": "Split Glass Orb", "zh": "双栏行星球", "studio": "Linear × Stripe", "group": "Editorial", "accent": "#6fdcff", "img": "assets/lofoten.webp"}, {"id": "w18", "num": "18", "en": "Star Constellation", "zh": "坐标星图", "studio": "Bakken & Bæck", "group": "Editorial", "accent": "#7ee4ff", "img": "assets/hongkong.webp"}, {"id": "w19", "num": "19", "en": "Mirror Horizon", "zh": "极光水镜", "studio": "Lusion × Monopo", "group": "Editorial", "accent": "#93c5fd", "img": "assets/hongkong.webp"}, {"id": "w20", "num": "20", "en": "Swiss Index", "zh": "瑞士空间目录", "studio": "Studio Dumbar × Zajno", "group": "Editorial", "accent": "#0284c7", "img": "assets/rome-colosseum.jpg"}];
+    const KEPT_SITES = [{"id": "e5", "num": "K1", "en": "Kept #1 · Blown-Glass Fluid", "zh": "保留 #1 · 炽橙吹制玻璃", "accent": "#ff8c2e", "img": "portal_thumbs/e5.webp"}, {"id": "v2", "num": "K3", "en": "Kept #3 · 120km 3D Everest", "zh": "保留 #3 · 120km 3D 珠峰", "accent": "#5ecbff", "img": "portal_thumbs/v2.webp"}, {"id": "v1", "num": "K2", "en": "Classic · Orbital Glass", "zh": "原版 · 地球倾角穹顶", "accent": "#ffd28e", "img": "portal_thumbs/v1.webp"}, {"id": "e11", "num": "K4", "en": "Classic · Contour Heat", "zh": "原版 · 等高线热区", "accent": "#6ce5ff", "img": "portal_thumbs/e11.webp"}, {"id": "e14", "num": "K5", "en": "Classic · Optical Orb", "zh": "原版 · 光学色散球", "accent": "#a68cff", "img": "portal_thumbs/e14.webp"}, {"id": "g1", "num": "K6", "en": "Classic · Meridian Field", "zh": "原版 · 经纬星环粒子", "accent": "#4ef2c8", "img": "portal_thumbs/g1.webp"}];
     const params = new URLSearchParams(location.search);
 
     let lang = (() => {
@@ -125,54 +151,157 @@
       try { return JSON.parse(localStorage.getItem("earth-online:language")) === "zh" ? "zh" : "en"; } catch (_) { return "en"; }
     })();
 
-    let activeId = PROPOSALS.some(p => p.id === params.get("hero")) ? params.get("hero") : "e5";
-    const tabsEl = document.getElementById("rb-tabs");
-    const frame = document.getElementById("proposal-frame");
+    let mode = params.get("mode") || "websites"; // websites | logos | kept
+    let activeWebId = NEW_WEBSITES.some(x => x.id === params.get("id")) ? params.get("id") : "w01";
+    let activeKeptId = KEPT_SITES.some(x => x.id === params.get("hero")) ? params.get("hero") : "e5";
+    let showGrid = false;
+    let stars = (() => { try { return JSON.parse(localStorage.getItem("eo_web20_stars") || "{}"); } catch (_) { return {}; } })();
+
+    const frame = document.getElementById("main-frame");
+    const gridView = document.getElementById("grid-view");
+    const subBar = document.getElementById("sub-bar");
+    const navStrip = document.getElementById("nav-strip");
     const btnStandalone = document.getElementById("btn-standalone");
+    const btnStar = document.getElementById("btn-star");
+    const btnGrid = document.getElementById("btn-grid-toggle");
 
-    function renderBar() {
+    function currentId() { return mode === "kept" ? activeKeptId : activeWebId; }
+    function currentHref() {
+      if (mode === "logos") return `./logos.html?lang=${lang}`;
+      if (mode === "kept") return `./site.html?hero=${activeKeptId}&lang=${lang}`;
+      return `./proposal.html?id=${activeWebId}&lang=${lang}`;
+    }
+
+    function renderChrome() {
       document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
-      document.getElementById("rb-badge").textContent = lang === "zh" ? "6 套官网整案" : "6 FULL PROPOSALS";
+      document.getElementById("mode-web").textContent = lang === "zh" ? "20 套新官网整案" : "20 New Websites";
+      document.getElementById("mode-logo").textContent = lang === "zh" ? "20 套新 Logo" : "20 New Logos";
+      document.getElementById("mode-kept").textContent = lang === "zh" ? "保留原版 (#1/#3)" : "Kept (#1 / #3)";
+      document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
+      document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+
+      const isLogo = mode === "logos";
+      subBar.hidden = isLogo;
+      btnGrid.hidden = isLogo;
+      document.getElementById("btn-prev").hidden = isLogo;
+      document.getElementById("btn-next").hidden = isLogo;
+      btnStar.hidden = isLogo;
+
+      btnGrid.textContent = showGrid ? (lang === "zh" ? "← 返回实时整案" : "← Live Proposal") : (lang === "zh" ? "⊞ 总览全部" : "⊞ All Grid");
       btnStandalone.textContent = lang === "zh" ? "纯净单页 ↗" : "Standalone ↗";
-      document.querySelectorAll(".rb-lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      btnStandalone.href = currentHref();
 
-      tabsEl.innerHTML = PROPOSALS.map(p => `
-        <button type="button" class="rb-tab ${p.id === activeId ? "active" : ""}" data-id="${p.id}">
-          <i style="background:${p.accent}"></i>${p.num} · ${p.code} ${lang === "zh" ? p.zh : p.en}
-        </button>
-      `).join("");
-      tabsEl.querySelectorAll("[data-id]").forEach(b => b.addEventListener("click", () => selectProposal(b.dataset.id)));
+      const cid = currentId();
+      const isStarred = Boolean(stars[cid]);
+      btnStar.classList.toggle("star-on", isStarred);
+      btnStar.textContent = isStarred ? (lang === "zh" ? "★ 已收藏" : "★ Shortlisted") : (lang === "zh" ? "☆ 收藏此版" : "☆ Shortlist");
+
+      if (!isLogo) {
+        const list = mode === "kept" ? KEPT_SITES : NEW_WEBSITES;
+        navStrip.innerHTML = list.map(item => `
+          <button type="button" class="p-pill ${item.id === cid ? "active" : ""}" data-pick="${item.id}">
+            <i style="background:${item.accent}"></i>${item.num} · ${lang === "zh" ? item.zh : item.en}${stars[item.id] ? " ★" : ""}
+          </button>
+        `).join("");
+        navStrip.querySelectorAll("[data-pick]").forEach(b => b.addEventListener("click", () => {
+          showGrid = false;
+          if (mode === "kept") activeKeptId = b.dataset.pick; else activeWebId = b.dataset.pick;
+          loadFrame();
+        }));
+        navStrip.querySelector(".p-pill.active")?.scrollIntoView({ inline: "nearest", block: "nearest" });
+      }
     }
 
-    function selectProposal(id) {
-      activeId = id;
-      const href = `./site.html?hero=${id}&lang=${lang}`;
-      frame.src = href;
-      btnStandalone.href = href;
+    function renderGridOverlay() {
+      gridView.hidden = !showGrid || mode === "logos";
+      if (gridView.hidden) return;
+      const list = mode === "kept" ? KEPT_SITES : NEW_WEBSITES;
+      const title = mode === "kept"
+        ? (lang === "zh" ? "保留的经典官网整案" : "Kept Classic Website Proposals")
+        : (lang === "zh" ? "20 套全新高动效官网整案总览（每套均可独立滚动与领内测码）" : "20 New High-Motion Complete Website Proposals");
+      const sub = lang === "zh" ? "点击任意卡片即刻进入对应的完整 3 段式交互官网整案（实时 WebGL/3D 首屏 + 产品能做什么 + 内测码领取）。"
+        : "Click any card to open its full 3-section live interactive website proposal (60 FPS WebGL/3D hero + What You Can Do + Invite Code portal).";
+      gridView.innerHTML = `
+        <div class="gv-head"><div><h1>${title}</h1><p>${sub}</p></div></div>
+        <div class="gv-grid">
+          ${list.map(item => `
+            <article class="gv-card ${stars[item.id] ? "starred" : ""}" data-open-id="${item.id}">
+              <div class="gv-thumb">
+                <img src="${item.img}" alt="${item.en}" loading="lazy" />
+                <span class="gv-num mono"><i style="background:${item.accent}"></i>${item.num}${stars[item.id] ? " ★" : ""}</span>
+                <span class="gv-open">${lang === "zh" ? "看整案 ↗" : "Open Live ↗"}</span>
+              </div>
+              <div class="gv-meta">
+                <div class="gv-row">
+                  <h3>${lang === "zh" ? item.zh : item.en}</h3>
+                  <span class="st mono">${item.studio || "Kept"}</span>
+                </div>
+              </div>
+            </article>
+          `).join("")}
+        </div>
+      `;
+      gridView.querySelectorAll("[data-open-id]").forEach(el => el.addEventListener("click", () => {
+        showGrid = false;
+        if (mode === "kept") activeKeptId = el.dataset.openId; else activeWebId = el.dataset.openId;
+        loadFrame();
+      }));
+    }
+
+    function loadFrame() {
+      const href = currentHref();
+      if (!showGrid) {
+        frame.src = href;
+      }
       const u = new URL(location.href);
-      u.searchParams.set("hero", id);
+      u.searchParams.set("mode", mode);
       u.searchParams.set("lang", lang);
+      if (mode === "websites") { u.searchParams.set("id", activeWebId); u.searchParams.delete("hero"); }
+      else if (mode === "kept") { u.searchParams.set("hero", activeKeptId); u.searchParams.delete("id"); }
       history.replaceState(null, "", u.pathname + u.search);
-      renderBar();
+      renderChrome();
+      renderGridOverlay();
     }
 
-    document.querySelectorAll(".rb-lang button").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-mode]").forEach(b => b.addEventListener("click", () => {
+      mode = b.dataset.mode; showGrid = false; loadFrame();
+    }));
+    btnGrid.addEventListener("click", () => { showGrid = !showGrid; renderChrome(); renderGridOverlay(); });
+    btnStar.addEventListener("click", () => {
+      const cid = currentId();
+      stars[cid] = !stars[cid];
+      try { localStorage.setItem("eo_web20_stars", JSON.stringify(stars)); } catch (_) {}
+      renderChrome(); renderGridOverlay();
+    });
+    function step(delta) {
+      const list = mode === "kept" ? KEPT_SITES : NEW_WEBSITES;
+      const cid = currentId();
+      const idx = Math.max(0, list.findIndex(x => x.id === cid));
+      const next = list[(idx + delta + list.length) % list.length].id;
+      showGrid = false;
+      if (mode === "kept") activeKeptId = next; else activeWebId = next;
+      loadFrame();
+    }
+    document.getElementById("btn-prev").addEventListener("click", () => step(-1));
+    document.getElementById("btn-next").addEventListener("click", () => step(1));
+
+    document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
       lang = b.dataset.lang;
       try { localStorage.setItem("earth-online:language", JSON.stringify(lang)); } catch (_) {}
-      btnStandalone.href = `./site.html?hero=${activeId}&lang=${lang}`;
-      const u = new URL(location.href);
-      u.searchParams.set("lang", lang);
-      history.replaceState(null, "", u.pathname + u.search);
-      renderBar();
+      renderChrome(); renderGridOverlay();
       try { frame.contentWindow?.postMessage({ type: "eo-lang", lang }, "*"); } catch (_) {}
     }));
-
     document.getElementById("btn-fs").addEventListener("click", () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
     });
+    addEventListener("keydown", e => {
+      if (mode === "logos") return;
+      if (e.key === "ArrowRight") step(1);
+      else if (e.key === "ArrowLeft") step(-1);
+    });
 
-    selectProposal(activeId);
+    loadFrame();
   </script>
 </body>
 </html>
