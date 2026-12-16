@@ -1,75 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#07090f" />
   <link rel="icon" href="data:," />
-  <title>MockLife · 2026 经典商标 &amp; 马斯克/苹果/顶流AI 设计语言总展厅</title>
+  <title>MockLife · 已选官网 × 已选 Logo 原版排列组合总览</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
     html, body {
       width:100%; height:100%; overflow:hidden;
       background:#07090f; color:#f4f7fc;
       font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
       -webkit-font-smoothing:antialiased;
     }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
     .shell { display:flex; flex-direction:column; width:100%; height:100%; }
 
-    .bar {
-      flex:0 0 auto;
-      min-height:54px;
-      padding:8px 14px;
-      background:rgba(9,12,20,.96);
+    /* Compact 2-Row Combination Header */
+    .header {
+      flex:0 0 auto; z-index:30;
+      background:rgba(8,11,18,.97);
       border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .row {
       display:flex; align-items:center; justify-content:space-between; gap:10px;
-      z-index:20;
+      padding:7px 14px;
     }
+    .row-2 {
+      padding:6px 14px 7px;
+      border-top:1px solid rgba(255,255,255,.07);
+      background:rgba(12,16,26,.92);
+    }
+
     .brand {
-      display:flex; align-items:center; gap:8px; flex:0 0 auto;
-      padding-right:10px; border-right:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; gap:7px; flex:0 0 auto;
+      padding-right:10px; border-right:1px solid rgba(255,255,255,.11);
     }
-    .brand img { width:20px; height:20px; border-radius:5px; object-fit:cover; }
-    .brand strong { font-size:12px; letter-spacing:.14em; font-weight:750; color:#fff; white-space:nowrap; }
+    .brand img { width:19px; height:19px; border-radius:5px; object-fit:cover; }
+    .brand strong { font-size:11.5px; letter-spacing:.12em; font-weight:750; color:#fff; white-space:nowrap; }
 
-    .tabs {
-      display:flex; align-items:center; gap:5px;
+    .strip {
+      display:flex; align-items:center; gap:4px;
       overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0;
-      padding:2px 0;
     }
-    .tabs::-webkit-scrollbar { display:none; }
+    .strip::-webkit-scrollbar { display:none; }
 
-    .tab {
+    .grp-lbl {
+      font-size:10px; font-weight:750; letter-spacing:.04em; color:#7dd3fc;
+      white-space:nowrap; padding:0 3px 0 1px; flex:0 0 auto;
+    }
+    .grp-lbl.new { color:#6ee7b7; }
+    .sep { width:1px; height:16px; background:rgba(255,255,255,.14); flex:0 0 auto; margin:0 3px; }
+
+    .pill {
       flex:0 0 auto;
       border:1px solid rgba(255,255,255,.12);
       background:rgba(255,255,255,.04);
       color:#cbd5e1;
-      font-size:11.5px; font-weight:600;
-      padding:6px 11px; border-radius:999px;
-      cursor:pointer; transition:.15s ease; white-space:nowrap;
-      display:inline-flex; align-items:center; gap:5px;
+      font-size:11px; font-weight:600;
+      padding:4px 8px; border-radius:999px;
+      cursor:pointer; transition:.14s ease; white-space:nowrap;
+      display:inline-flex; align-items:center; gap:4px;
     }
-    .tab:hover { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.24); }
-    .tab.active {
-      background:#ffffff; border-color:#ffffff; color:#070a12;
-      box-shadow:0 4px 14px rgba(255,255,255,.16);
+    .pill:hover { background:rgba(255,255,255,.12); color:#fff; border-color:rgba(255,255,255,.26); }
+    .pill.active {
+      background:#ffffff; border-color:#ffffff; color:#060910; font-weight:700;
+      box-shadow:0 3px 12px rgba(255,255,255,.16);
     }
-    .tab .badge {
-      font-size:9.5px; font-weight:750; letter-spacing:.03em;
-      padding:1px 5px; border-radius:999px;
-      background:rgba(111,220,255,.18); color:#8de7ff;
+    .pill .dot { width:6px; height:6px; border-radius:50%; display:inline-block; flex:0 0 auto; }
+    .pill .lthumb {
+      width:16px; height:16px; border-radius:4px; object-fit:cover;
+      border:1px solid rgba(255,255,255,.22); flex:0 0 auto;
     }
-    .tab .badge.new { background:rgba(52,211,153,.24); color:#6ee7b7; }
-    .tab.active .badge { background:rgba(7,10,18,.12); color:#070a12; }
-    .sep { width:1px; height:18px; background:rgba(255,255,255,.12); flex:0 0 auto; margin:0 2px; }
-
-    .hist-sel {
-      flex:0 0 auto;
-      background:rgba(255,255,255,.06); color:#cbd5e1;
-      border:1px solid rgba(255,255,255,.15); border-radius:999px;
-      padding:5px 10px; font-size:11.5px; font-weight:600; cursor:pointer; outline:none;
-    }
-    .hist-sel option { background:#0d121d; color:#f4f7fc; }
+    .pill.active .lthumb { border-color:rgba(0,0,0,.22); }
 
     .actions { display:flex; align-items:center; gap:6px; flex:0 0 auto; }
     .act {
@@ -77,123 +82,487 @@
       background:rgba(255,255,255,.05);
       color:#e2e8f0; text-decoration:none;
       font-size:11.5px; font-weight:650;
-      padding:6px 11px; border-radius:999px;
-      cursor:pointer; transition:.15s; white-space:nowrap;
+      padding:5px 10px; border-radius:999px;
+      cursor:pointer; transition:.14s; white-space:nowrap;
+      display:inline-flex; align-items:center; gap:5px;
     }
     .act:hover { background:rgba(255,255,255,.15); color:#fff; }
-    .act.lang { min-width:54px; text-align:center; }
+    .act.active { background:#38bdf8; border-color:#38bdf8; color:#04101a; font-weight:750; }
+    .act.ok { background:rgba(52,211,153,.20); border-color:#34d399; color:#a7f3d0; }
 
-    .stage { flex:1 1 auto; position:relative; width:100%; height:100%; background:#05070c; }
+    .combo-readout {
+      font-size:11.5px; color:#94a3b8; white-space:nowrap;
+      display:flex; align-items:center; gap:8px; flex:0 0 auto;
+    }
+    .combo-readout strong { color:#e2e8f0; font-weight:650; }
+
+    /* Live Preview Stage + Matrix Overview */
+    .stage { flex:1 1 auto; position:relative; width:100%; height:100%; background:#05070c; overflow:hidden; }
     iframe { width:100%; height:100%; border:0; display:block; background:#05070c; }
 
-    @media (max-width: 960px) {
-      .bar { padding:8px 10px; gap:8px; }
-      .brand { display:none; }
-      .act.hide-sm { display:none; }
+    /* Matrix Overview Overlay (All 4 Locked Logos + All 12 Untouched Websites) */
+    .matrix {
+      position:absolute; inset:0; overflow-y:auto; z-index:15;
+      background:#060911; padding:24px 24px 64px;
+    }
+    .mx-wrap { max-width:1380px; margin:0 auto; display:flex; flex-direction:column; gap:26px; }
+    .mx-sec-head {
+      display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .mx-sec-head h2 { font-size:16px; font-weight:750; color:#fff; }
+    .mx-sec-head span { font-size:12px; color:#94a3b8; }
+
+    /* 4 Locked Original Logos Row */
+    .logo-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
+    .lcard {
+      background:#0e1422; border:1px solid rgba(255,255,255,.10); border-radius:14px;
+      overflow:hidden; cursor:pointer; transition:.16s ease; display:flex; flex-direction:column;
+    }
+    .lcard:hover { border-color:rgba(111,220,255,.55); transform:translateY(-2px); }
+    .lcard.active { border-color:#34d399; box-shadow:0 0 0 1px rgba(52,211,153,.5); }
+    .lcard-vis {
+      display:grid; grid-template-columns:1fr 1fr; height:128px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .lcard-vis.single { grid-template-columns:1fr; }
+    .lcard-half {
+      display:flex; align-items:center; justify-content:center; padding:12px; position:relative;
+    }
+    .lcard-half.dark { background:#05070c; }
+    .lcard-half.light { background:#f8fafc; }
+    .lcard-half img { max-width:86%; max-height:96px; object-fit:contain; border-radius:10px; display:block; }
+    .lcard-meta { padding:11px 13px; display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .lcard-meta strong { font-size:13.5px; color:#fff; display:block; }
+    .lcard-meta small { font-size:11px; color:#94a3b8; }
+    .lcard-badge {
+      font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px;
+      background:rgba(255,255,255,.07); color:#cbd5e1; white-space:nowrap;
+    }
+    .lcard.active .lcard-badge { background:rgba(52,211,153,.20); color:#6ee7b7; }
+
+    /* Websites Grid */
+    .site-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; }
+    .scard {
+      background:#0e1422; border:1px solid rgba(255,255,255,.10); border-radius:14px;
+      overflow:hidden; cursor:pointer; transition:.16s ease; display:flex; flex-direction:column;
+    }
+    .scard:hover { border-color:rgba(111,220,255,.55); transform:translateY(-2px); }
+    .scard.active { border-color:#38bdf8; box-shadow:0 0 0 1px rgba(56,189,248,.5); }
+    .sthumb { position:relative; aspect-ratio:16/10; background:#03050a; overflow:hidden; }
+    .sthumb img.bg { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .scard:hover .sthumb img.bg { transform:scale(1.03); }
+    .s-logo-chip {
+      position:absolute; top:10px; left:10px; z-index:2;
+      display:inline-flex; align-items:center; gap:6px;
+      padding:4px 9px 4px 5px; border-radius:999px;
+      background:rgba(6,9,16,.84); border:1px solid rgba(255,255,255,.22);
+      backdrop-filter:blur(8px); font-size:10.5px; font-weight:700; color:#fff;
+    }
+    .s-logo-chip img { width:18px; height:18px; border-radius:4px; object-fit:cover; display:block; }
+    .s-code {
+      position:absolute; top:10px; right:10px; z-index:2;
+      padding:3px 8px; border-radius:999px; font-size:10px; font-weight:700;
+      background:rgba(6,9,16,.78); border:1px solid rgba(255,255,255,.18); color:#bae6fd;
+    }
+    .smeta { padding:12px 14px 14px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .smeta h3 { font-size:14px; font-weight:700; color:#fff; margin-bottom:2px; }
+    .smeta p { font-size:11.5px; color:#94a3b8; }
+    .s-open {
+      font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px;
+      background:rgba(255,255,255,.08); color:#fff; white-space:nowrap;
+    }
+    .scard:hover .s-open { background:#fff; color:#050810; }
+
+    @media (max-width: 1080px) {
+      .logo-grid { grid-template-columns:repeat(2, 1fr); }
+      .site-grid { grid-template-columns:repeat(2, 1fr); }
+      .combo-readout .hide-md { display:none; }
+    }
+    @media (max-width: 680px) {
+      .logo-grid, .site-grid { grid-template-columns:1fr; }
+      .brand, .hide-sm { display:none; }
     }
   </style>
 </head>
 <body>
   <div class="shell">
-    <header class="bar">
-      <div class="brand">
-        <img src="./logo_studio/classic_m03_slashed_sphere.webp" alt="MockLife" />
-        <strong>MOCKLIFE</strong>
+    <header class="header">
+      <!-- Row 1: All 12 Untouched Selected Website Demos -->
+      <div class="row">
+        <div class="brand">
+          <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+          <strong>MOCKLIFE</strong>
+        </div>
+
+        <nav class="strip" id="site-strip" aria-label="Selected website demos"></nav>
+
+        <div class="actions">
+          <button type="button" class="act" id="btn-matrix">⊞ 排列组合总览</button>
+          <button type="button" class="act" id="btn-lang" title="切换 EN / 中文">EN / 中</button>
+          <a class="act hide-sm" id="btn-standalone" target="_blank" rel="noopener">纯净单页 ↗</a>
+          <button type="button" class="act hide-sm" id="btn-fs" title="全屏">⛶</button>
+        </div>
       </div>
 
-      <nav class="tabs" id="tabs" aria-label="Studio Deliverables">
-        <button type="button" class="tab active" data-src="logos_v2.html" data-key="logos">
-          <span class="badge new">NEW</span>经典商标 M01–M06
-        </button>
-        <button type="button" class="tab" data-src="cases_r5.html" data-key="r5">
-          <span class="badge new">R5</span>马斯克/苹果/顶流AI (25)
-        </button>
-        <span class="sep" aria-hidden="true"></span>
-        <button type="button" class="tab" data-src="build_vercel.html" data-key="vercel">Vercel 3D</button>
-        <button type="button" class="tab" data-src="build_nothing.html" data-key="nothing">Nothing</button>
-        <button type="button" class="tab" data-src="build_ipadpro.html" data-key="oled">Apple OLED</button>
-        <button type="button" class="tab" data-src="build_deepmind.html" data-key="deepmind">DeepMind</button>
-        <button type="button" class="tab" data-src="build_worldlabs.html" data-key="worldlabs">World Labs</button>
-        <button type="button" class="tab" data-src="build_koto.html" data-key="koto">Koto</button>
-        <span class="sep" aria-hidden="true"></span>
-        <select class="hist-sel" id="hist-sel" aria-label="往期案例库">
-          <option value="">往期案例库 ▾</option>
-          <option value="cases_r4.html|r4">R4 案例库 (14)</option>
-          <option value="cases_r3.html|r3">R3 案例库 (14)</option>
-          <option value="cases_r2.html|r2">R2 案例库 (14)</option>
-          <option value="cases.html|r1">R1 案例库 (34)</option>
-        </select>
-      </nav>
+      <!-- Row 2: 4 Locked Original Studio Logos for Live Pairing (Zero Ditto, Zero Redraws) -->
+      <div class="row row-2">
+        <div class="strip" id="logo-strip" aria-label="Locked original logos"></div>
 
-      <div class="actions">
-        <button type="button" class="act lang" id="btn-lang" title="Toggle English / 中文">EN / 中</button>
-        <a class="act" id="btn-open" href="logos_v2.html" target="_blank" rel="noopener">新窗口 ↗</a>
-        <button type="button" class="act hide-sm" id="btn-fs" title="Fullscreen">⛶</button>
+        <div class="combo-readout">
+          <span class="hide-md">当前组合：<strong id="combo-label"></strong></span>
+          <button type="button" class="act" id="btn-fav">☆ 收藏此组合</button>
+          <button type="button" class="act" id="btn-copy">复制组合</button>
+        </div>
       </div>
     </header>
 
     <main class="stage">
-      <iframe id="frame" src="logos_v2.html" title="MockLife Studio Preview" allow="fullscreen"></iframe>
+      <iframe id="frame" title="MockLife Selected Website Preview" allow="fullscreen"></iframe>
+
+      <!-- Eagerly Mounted Matrix Overview (Zero Lazy 403s) -->
+      <section class="matrix" id="matrix" hidden>
+        <div class="mx-wrap">
+          <div>
+            <div class="mx-sec-head">
+              <h2>一、已锁定 4 款原版 Logo（原图直出 · 已移除百变怪 · 无额外新画）</h2>
+              <span>点击任意 Logo 即可实时套用到下方所有官网左上角查看搭配效果</span>
+            </div>
+            <div class="logo-grid" id="mx-logos" style="margin-top:14px;"></div>
+          </div>
+
+          <div>
+            <div class="mx-sec-head">
+              <h2>二、第一批定稿 6 套完整官网（原封不动保留）</h2>
+              <span>点击任意卡片进入全屏实机预览，自动携带当前选中的 Logo</span>
+            </div>
+            <div class="site-grid" id="mx-core" style="margin-top:14px;"></div>
+          </div>
+
+          <div>
+            <div class="mx-sec-head">
+              <h2>三、后续新选 6 套标杆风格官网（原封不动保留）</h2>
+              <span>点击任意卡片进入全屏实机预览，自动携带当前选中的 Logo</span>
+            </div>
+            <div class="site-grid" id="mx-new" style="margin-top:14px;"></div>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
   <script>
-    const tabs = [...document.querySelectorAll('.tab')];
-    const histSel = document.getElementById('hist-sel');
+    const SITES = [
+      // === 第一批原定稿 6 套 ===
+      { id:'e5',  group:'core', code:'E5',  label:'E5 炽橙',   name:'E5 · 炽橙吹制玻璃',   desc:'纯黑剧场 × 炽橙流体玻璃入口',         src:'site.html?hero=e5',    theme:'dark',  accent:'#ff8c2e', thumb:'portal_thumbs/e5.webp' },
+      { id:'v1',  group:'core', code:'V1',  label:'V1 穹顶',   name:'V1 · 地球倾角穹顶',   desc:'-9.5° 行星倾角双向液态画幅',          src:'site.html?hero=v1',    theme:'dark',  accent:'#ffd28e', thumb:'portal_thumbs/v1.webp' },
+      { id:'v2',  group:'core', code:'V2',  label:'V2 珠峰',   name:'V2 · 120km 3D 珠峰',  desc:'360° 可旋转真实珠峰 × 三种天气',      src:'site.html?hero=v2',    theme:'dark',  accent:'#5ecbff', thumb:'portal_thumbs/v2.webp' },
+      { id:'e11', group:'core', code:'#11', label:'#11 等高线', name:'#11 · 等高线热区',    desc:'等高线地形底图 × 鼠标唤醒超清珠峰',   src:'site.html?hero=e11',   theme:'dark',  accent:'#6ce5ff', thumb:'portal_thumbs/e11.webp' },
+      { id:'e14', group:'core', code:'#14', label:'#14 色散球', name:'#14 · 光学色散球',    desc:'极简画廊排版 × 光学色散折射玻璃球',   src:'site.html?hero=e14',   theme:'dark',  accent:'#a68cff', thumb:'portal_thumbs/e14.webp' },
+      { id:'g1',  group:'core', code:'G1',  label:'G1 粒子',   name:'G1 · 经纬星环粒子',   desc:'36,000 活态粒子 × 经纬/山海/极光',    src:'site.html?hero=g1',    theme:'dark',  accent:'#4ef2c8', thumb:'portal_thumbs/g1.webp' },
+      // === 后续新选 6 套 ===
+      { id:'vercel',    group:'new', code:'W306', label:'Vercel',    name:'Vercel 3D · 极简纯白画廊',  desc:'纯白瑞士网格 × 3D 交互徽章',          src:'build_vercel.html',    theme:'light', accent:'#94a3b8', thumb:'case_refs_r3/w306_vercel.webp' },
+      { id:'nothing',   group:'new', code:'W206', label:'Nothing',   name:'Nothing · 工业点阵极简',    desc:'极客机械网格 × 高反差实景',           src:'build_nothing.html',   theme:'light', accent:'#ef4444', thumb:'assets/hero-nothing-chrome.webp' },
+      { id:'oled',      group:'new', code:'W207', label:'OLED',      name:'Apple OLED · 纯黑硬件剧场', desc:'纯黑发光地平线 × 极简大字',           src:'build_ipadpro.html',   theme:'dark',  accent:'#38bdf8', thumb:'assets/hero-oled-monolith.webp' },
+      { id:'deepmind',  group:'new', code:'A04',  label:'DeepMind',  name:'DeepMind · 科学暗场叙事',   desc:'研究机构级沉稳大气首屏',              src:'build_deepmind.html',  theme:'dark',  accent:'#60a5fa', thumb:'assets/everest-summit-wide.jpg' },
+      { id:'worldlabs', group:'new', code:'A05',  label:'WorldLabs', name:'World Labs · 3D 空间沙盘',  desc:'实时 3D 微缩空间场景首屏',            src:'build_worldlabs.html', theme:'dark',  accent:'#818cf8', thumb:'assets/dolomites.webp' },
+      { id:'koto',      group:'new', code:'D05',  label:'Koto',      name:'Koto · 消费级品牌张力',     desc:'大字报视觉冲击 × 丝滑动效',           src:'build_koto.html',      theme:'dark',  accent:'#34d399', thumb:'assets/chamonix.webp' }
+    ];
+
+    const LOGOS = [
+      { id:'orig',  code:'原版默认', name:'官网自带原版 Logo', sub:'不替换任何元素', darkImg:null, lightImg:null },
+      { id:'c01r',  code:'C01-R',   name:'C01-R · 莫比乌斯环', sub:'暗场 + 白底原图', darkImg:'./logo_studio/c01_refined_orbit.webp', lightImg:'./logo_studio/c01r2_mobius_daylight.webp' },
+      { id:'c01',   code:'C01',     name:'C01 · 流体光环',     sub:'COLLINS 锁定原图', darkImg:'./logo_studio/collins_01_ribbon.webp', lightImg:'./logo_studio/collins_01_ribbon.webp' },
+      { id:'c03',   code:'C03',     name:'C03 · 地平线星环',   sub:'COLLINS 锁定原图', darkImg:'./logo_studio/collins_03_horizon.webp', lightImg:'./logo_studio/collins_03_horizon.webp' },
+      { id:'d03',   code:'D03',     name:'D03 · 极细经纬球',   sub:'白底 + 暗场原图', darkImg:'./logo_studio/d03r_tempo_dark.webp', lightImg:'./logo_studio/dumbar_03_tempo_white.webp' }
+    ];
+
+    const params = new URLSearchParams(location.search);
+    let activeSite = SITES.some(s => s.id === params.get('site')) ? params.get('site') : 'e5';
+    let activeLogo = LOGOS.some(l => l.id === params.get('logo')) ? params.get('logo') : 'c01r';
+    let lang = params.get('lang') === 'zh' ? 'zh' : 'en';
+    let matrixOpen = params.get('view') === 'matrix';
+    const favs = new Set();
+
     const frame = document.getElementById('frame');
-    const openBtn = document.getElementById('btn-open');
-    const langBtn = document.getElementById('btn-lang');
-    const fsBtn = document.getElementById('btn-fs');
+    const matrixEl = document.getElementById('matrix');
+    const siteStrip = document.getElementById('site-strip');
+    const logoStrip = document.getElementById('logo-strip');
+    const comboLabel = document.getElementById('combo-label');
+    const btnMatrix = document.getElementById('btn-matrix');
+    const btnLang = document.getElementById('btn-lang');
+    const btnStandalone = document.getElementById('btn-standalone');
+    const btnFav = document.getElementById('btn-fav');
+    const btnCopy = document.getElementById('btn-copy');
 
-    let lang = 'en';
+    function getSiteObj() { return SITES.find(s => s.id === activeSite) || SITES[0]; }
+    function getLogoObj() { return LOGOS.find(l => l.id === activeLogo) || LOGOS[0]; }
+    function comboKey() { return `${activeSite}__${activeLogo}`; }
 
-    function pushLang() {
-      try { frame.contentWindow && frame.contentWindow.postMessage({ type: 'eo-lang', lang }, '*'); } catch {}
+    function buildSiteUrl(site) {
+      const sep = site.src.includes('?') ? '&' : '?';
+      return `${site.src}${sep}lang=${lang}`;
     }
-    function loadSrc(src, key, updateHash = true) {
-      if (frame.getAttribute('src') !== src) frame.setAttribute('src', src);
-      openBtn.href = src;
-      if (updateHash && key) history.replaceState(null, '', '#' + key);
+
+    function syncUrl() {
+      const u = new URL(location.href);
+      u.searchParams.set('site', activeSite);
+      u.searchParams.set('logo', activeLogo);
+      u.searchParams.set('lang', lang);
+      if (matrixOpen) u.searchParams.set('view', 'matrix');
+      else u.searchParams.delete('view');
+      history.replaceState(null, '', u.pathname + u.search);
     }
-    function selectTab(btn, updateHash = true) {
+
+    function renderBars() {
+      const coreSites = SITES.filter(s => s.group === 'core');
+      const newSites = SITES.filter(s => s.group === 'new');
+
+      siteStrip.innerHTML =
+        `<span class="grp-lbl mono">原定稿6套</span>` +
+        coreSites.map(s => `<button type="button" class="pill${s.id === activeSite ? ' active' : ''}" data-site="${s.id}"><i class="dot" style="background:${s.accent}"></i>${s.label}</button>`).join('') +
+        `<span class="sep"></span>` +
+        `<span class="grp-lbl new mono">新选6套</span>` +
+        newSites.map(s => `<button type="button" class="pill${s.id === activeSite ? ' active' : ''}" data-site="${s.id}"><i class="dot" style="background:${s.accent}"></i>${s.label}</button>`).join('');
+
+      logoStrip.innerHTML =
+        `<span class="grp-lbl mono">Logo搭配</span>` +
+        LOGOS.map(l => {
+          const thumb = l.darkImg ? `<img class="lthumb" src="${l.darkImg}" alt="${l.code}" />` : '';
+          return `<button type="button" class="pill${l.id === activeLogo ? ' active' : ''}" data-logo="${l.id}">${thumb}${l.code === '原版默认' ? '官网原版默认' : l.name}</button>`;
+        }).join('');
+
+      const s = getSiteObj();
+      const l = getLogoObj();
+      comboLabel.textContent = `${s.label} × ${l.code}`;
+      btnStandalone.href = buildSiteUrl(s);
+      btnMatrix.classList.toggle('active', matrixOpen);
+      matrixEl.hidden = !matrixOpen;
+
+      const isFav = favs.has(comboKey());
+      btnFav.classList.toggle('ok', isFav);
+      btnFav.textContent = isFav ? `★ 已收藏 (${favs.size})` : (favs.size ? `☆ 收藏此组合 (${favs.size})` : '☆ 收藏此组合');
+      btnLang.textContent = lang === 'en' ? 'EN / 中' : '中 / EN';
+
+      updateMatrixHighlight();
+    }
+
+    // Eagerly build Matrix Overview once at startup so every image loads cleanly (0 lazy 403s)
+    function buildMatrixOnce() {
+      const mxLogos = document.getElementById('mx-logos');
+      mxLogos.innerHTML = LOGOS.filter(l => l.id !== 'orig').map(l => {
+        const hasDual = l.lightImg && l.lightImg !== l.darkImg;
+        return `
+          <article class="lcard" data-mx-logo="${l.id}">
+            <div class="lcard-vis${hasDual ? '' : ' single'}">
+              <div class="lcard-half dark"><img src="${l.darkImg}" alt="${l.code} 暗场" /></div>
+              ${hasDual ? `<div class="lcard-half light"><img src="${l.lightImg}" alt="${l.code} 白底" /></div>` : ''}
+            </div>
+            <div class="lcard-meta">
+              <div><strong>${l.name}</strong><small>${l.sub}</small></div>
+              <span class="lcard-badge" data-badge-logo="${l.id}">点击搭配</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      function siteCardHtml(s) {
+        return `
+          <article class="scard" data-mx-site="${s.id}">
+            <div class="sthumb">
+              <img class="bg" src="${s.thumb}" alt="${s.name}" />
+              <div class="s-logo-chip" data-chip-site="${s.id}">
+                <img src="./logo_studio/c01_refined_orbit.webp" alt="" />
+                <span>C01-R</span>
+              </div>
+              <span class="s-code mono">${s.code}</span>
+            </div>
+            <div class="smeta">
+              <div><h3>${s.name}</h3><p>${s.desc}</p></div>
+              <span class="s-open">预览 ↗</span>
+            </div>
+          </article>
+        `;
+      }
+
+      document.getElementById('mx-core').innerHTML = SITES.filter(s => s.group === 'core').map(siteCardHtml).join('');
+      document.getElementById('mx-new').innerHTML = SITES.filter(s => s.group === 'new').map(siteCardHtml).join('');
+    }
+
+    function updateMatrixHighlight() {
+      const l = getLogoObj();
+      document.querySelectorAll('[data-mx-logo]').forEach(el => {
+        const on = el.dataset.mxLogo === activeLogo;
+        el.classList.toggle('active', on);
+        const b = el.querySelector('[data-badge-logo]');
+        if (b) b.textContent = on ? '✓ 当前搭配中' : '点击搭配';
+      });
+      document.querySelectorAll('[data-mx-site]').forEach(el => {
+        const sid = el.dataset.mxSite;
+        el.classList.toggle('active', sid === activeSite);
+        const site = SITES.find(x => x.id === sid);
+        const chip = el.querySelector('[data-chip-site]');
+        if (!chip || !site) return;
+        if (l.id === 'orig') {
+          chip.hidden = true;
+        } else {
+          chip.hidden = false;
+          const imgSrc = site.theme === 'light' ? (l.lightImg || l.darkImg) : l.darkImg;
+          chip.querySelector('img').src = imgSrc;
+          chip.querySelector('span').textContent = l.code;
+        }
+      });
+    }
+
+    // Non-destructive live same-origin navbar logo swap (zero changes to underlying demo files!)
+    function applyLogoToIframe() {
+      const site = getSiteObj();
+      const logo = getLogoObj();
+      try {
+        const doc = frame.contentDocument || frame.contentWindow?.document;
+        if (!doc) return;
+        const brand = doc.querySelector('a.wordmark, a.v-brand, a.n-brand, a.a-brand, a.dm-brand, a.wl-brand, a.kt-wordmark');
+        if (!brand) return;
+
+        if (!brand.dataset.origHtml) {
+          brand.dataset.origHtml = brand.innerHTML;
+          brand.dataset.origStyle = brand.getAttribute('style') || '';
+        }
+
+        if (logo.id === 'orig') {
+          brand.innerHTML = brand.dataset.origHtml;
+          brand.setAttribute('style', brand.dataset.origStyle);
+          return;
+        }
+
+        const imgUrl = site.theme === 'light' ? (logo.lightImg || logo.darkImg) : logo.darkImg;
+        brand.innerHTML = brand.dataset.origHtml;
+        brand.setAttribute('style', brand.dataset.origStyle);
+
+        const existingImg = brand.querySelector('img');
+        if (existingImg) {
+          existingImg.src = imgUrl;
+          existingImg.style.borderRadius = '6px';
+          existingImg.style.objectFit = 'cover';
+          return;
+        }
+
+        const existingSvg = brand.querySelector('svg');
+        const img = doc.createElement('img');
+        img.src = imgUrl;
+        img.alt = 'MockLife';
+        img.style.cssText = 'width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);';
+
+        if (existingSvg) {
+          existingSvg.replaceWith(img);
+        } else {
+          // e.g. Koto text-only wordmark
+          brand.style.display = 'inline-flex';
+          brand.style.alignItems = 'center';
+          brand.style.gap = '10px';
+          brand.prepend(img);
+        }
+      } catch (_) {}
+    }
+
+    function loadActiveSite() {
+      const s = getSiteObj();
+      frame.src = buildSiteUrl(s);
+      syncUrl();
+      renderBars();
+    }
+
+    frame.addEventListener('load', () => {
+      applyLogoToIframe();
+      setTimeout(applyLogoToIframe, 180);
+    });
+
+    siteStrip.addEventListener('click', e => {
+      const btn = e.target.closest('[data-site]');
       if (!btn) return;
-      tabs.forEach(t => t.classList.toggle('active', t === btn));
-      histSel.value = '';
-      loadSrc(btn.dataset.src, btn.dataset.key, updateHash);
-    }
-
-    tabs.forEach(btn => btn.addEventListener('click', () => selectTab(btn, true)));
-    histSel.addEventListener('change', () => {
-      if (!histSel.value) return;
-      const [src, key] = histSel.value.split('|');
-      tabs.forEach(t => t.classList.remove('active'));
-      loadSrc(src, key, true);
+      activeSite = btn.dataset.site;
+      matrixOpen = false;
+      loadActiveSite();
     });
 
-    frame.addEventListener('load', () => { setTimeout(pushLang, 60); });
-    langBtn.addEventListener('click', () => {
+    logoStrip.addEventListener('click', e => {
+      const btn = e.target.closest('[data-logo]');
+      if (!btn) return;
+      activeLogo = btn.dataset.logo;
+      syncUrl();
+      renderBars();
+      applyLogoToIframe();
+    });
+
+    matrixEl.addEventListener('click', e => {
+      const lc = e.target.closest('[data-mx-logo]');
+      if (lc) {
+        activeLogo = lc.dataset.mxLogo;
+        syncUrl();
+        renderBars();
+        applyLogoToIframe();
+        return;
+      }
+      const sc = e.target.closest('[data-mx-site]');
+      if (sc) {
+        activeSite = sc.dataset.mxSite;
+        matrixOpen = false;
+        loadActiveSite();
+      }
+    });
+
+    btnMatrix.addEventListener('click', () => {
+      matrixOpen = !matrixOpen;
+      syncUrl();
+      renderBars();
+    });
+
+    btnLang.addEventListener('click', () => {
       lang = lang === 'en' ? 'zh' : 'en';
-      langBtn.textContent = lang === 'en' ? 'EN / 中' : '中 / EN';
-      pushLang();
+      syncUrl();
+      renderBars();
+      try {
+        frame.contentWindow?.postMessage({ type: 'eo-lang', lang }, '*');
+        const d = frame.contentDocument;
+        const b = d?.getElementById('lang-btn') || d?.querySelector('[data-lang-toggle]');
+        if (b) b.click();
+      } catch (_) {}
     });
-    fsBtn.addEventListener('click', () => {
+
+    btnFav.addEventListener('click', () => {
+      const k = comboKey();
+      if (favs.has(k)) favs.delete(k);
+      else favs.add(k);
+      renderBars();
+    });
+
+    btnCopy.addEventListener('click', async () => {
+      let text = '';
+      if (favs.size > 0) {
+        const list = [...favs].map(k => {
+          const [sid, lid] = k.split('__');
+          const s = SITES.find(x => x.id === sid);
+          const l = LOGOS.find(x => x.id === lid);
+          return `${s?.name || sid} × ${l?.name || lid}`;
+        });
+        text = `我选中的官网 × Logo 组合（${list.length} 组）：\n- ` + list.join('\n- ');
+      } else {
+        const s = getSiteObj();
+        const l = getLogoObj();
+        text = `我选中的组合：${s.name} × ${l.name}`;
+      }
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      btnCopy.textContent = '✓ 已复制';
+      setTimeout(() => { btnCopy.textContent = '复制组合'; }, 1600);
+    });
+
+    document.getElementById('btn-fs').addEventListener('click', () => {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
       else document.exitFullscreen?.().catch(() => {});
     });
 
-    const initialHash = (location.hash || '').replace(/^#/, '');
-    if (initialHash) {
-      const target = tabs.find(t => t.dataset.key === initialHash);
-      if (target) selectTab(target, false);
-      else {
-        const histMap = { r4: 'cases_r4.html', r3: 'cases_r3.html', r2: 'cases_r2.html', r1: 'cases.html' };
-        if (histMap[initialHash]) {
-          tabs.forEach(t => t.classList.remove('active'));
-          histSel.value = histMap[initialHash] + '|' + initialHash;
-          loadSrc(histMap[initialHash], initialHash, false);
-        }
-      }
-    }
+    buildMatrixOnce();
+    loadActiveSite();
   </script>
 </body>
 </html>
