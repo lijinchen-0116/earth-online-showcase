@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <link rel="icon" href="data:," />
+  <title>MockLife · 第五轮 2026 马斯克系 × 苹果最新 × 顶流 AI × 先锋设计语言与经典商标解剖</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080e; --card:#101624; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#6fdcff; --ok:#34d399;
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:92px;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+
+    .topbar {
+      position:sticky; top:0; z-index:40;
+      background:rgba(6,8,14,.90); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line);
+      padding:12px 24px;
+      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
+    }
+    .brand strong { display:block; font-size:14px; letter-spacing:.06em; }
+    .brand small { display:block; font-size:11px; color:var(--muted); margin-top:2px; }
+
+    .main-tabs { display:flex; align-items:center; gap:8px; }
+    .mtab {
+      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:13px; font-weight:650; padding:8px 16px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .mtab:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .mtab.active { background:#fff; border-color:#fff; color:#050810; }
+
+    .wrap { max-width:1400px; margin:0 auto; padding:22px 24px 0; }
+    .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:20px; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted);
+      font-size:12.5px; font-weight:600; padding:6px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .fbtn:hover { color:#fff; border-color:rgba(255,255,255,.26); }
+    .fbtn.active { background:rgba(111,220,255,.18); border-color:rgba(111,220,255,.55); color:#a6ecff; }
+
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
+    .card {
+      background:var(--card); border:1px solid var(--line); border-radius:14px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.18s ease;
+    }
+    .card:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.4); }
+
+    .shot {
+      position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; cursor:zoom-in;
+      border-bottom:1px solid var(--line);
+    }
+    .shot img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .shot:hover img { transform:scale(1.02); }
+
+    /* Classic Logo Anatomy Visual Stage */
+    .logo-stage {
+      position:relative; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center;
+      gap:22px; padding:20px; border-bottom:1px solid var(--line);
+    }
+    .logo-stage.dark { background:#000000; color:#fff; }
+    .logo-stage.light { background:#ffffff; color:#0a0a0a; }
+    .logo-stage.warm { background:#faf8f4; color:#0a0a0a; }
+    .logo-word { font-size:26px; font-weight:750; letter-spacing:-.02em; }
+    .logo-word.wide { font-size:18px; letter-spacing:.34em; font-weight:650; text-transform:uppercase; }
+
+    .cid {
+      position:absolute; top:10px; left:10px;
+      padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700;
+      background:rgba(4,7,14,.84); border:1px solid rgba(255,255,255,.20); color:#fff;
+      backdrop-filter:blur(8px);
+    }
+    .ccat {
+      position:absolute; top:10px; right:10px;
+      padding:3px 9px; border-radius:999px; font-size:10.5px; font-weight:600;
+      background:rgba(4,7,14,.78); border:1px solid rgba(255,255,255,.16); color:#9adfff;
+      backdrop-filter:blur(8px);
+    }
+
+    .body { padding:15px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .row-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .body h2 { font-size:15.5px; font-weight:700; color:#fff; }
+    .ext {
+      font-size:11.5px; color:var(--accent); text-decoration:none; white-space:nowrap;
+      padding:3px 8px; border-radius:999px; background:rgba(111,220,255,.10); border:1px solid rgba(111,220,255,.26);
+    }
+    .ext:hover { background:rgba(111,220,255,.22); color:#fff; }
+    .body p { font-size:12.8px; color:#b5c2d6; line-height:1.58; flex:1; }
+    .law-pill {
+      display:inline-block; align-self:flex-start;
+      font-size:11px; color:#6ee7b7; background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.28);
+      padding:3px 9px; border-radius:999px;
+    }
+
+    .foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding-top:10px; border-top:1px solid rgba(255,255,255,.07); }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:12.5px; font-weight:650; padding:8px 12px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.20); border-color:var(--ok); color:#a7f3d0; }
+    .zoom-btn {
+      border:1px solid rgba(255,255,255,.14); background:transparent; color:var(--muted);
+      font-size:12px; padding:8px 11px; border-radius:999px; cursor:pointer;
+    }
+    .zoom-btn:hover { color:#fff; border-color:rgba(255,255,255,.32); }
+
+    .tray {
+      position:fixed; left:50%; bottom:16px; transform:translateX(-50%); z-index:50;
+      width:min(calc(100% - 28px), 980px);
+      padding:12px 18px; border-radius:999px;
+      background:rgba(11,16,28,.94); border:1px solid rgba(111,220,255,.38);
+      backdrop-filter:blur(16px); box-shadow:0 18px 48px rgba(0,0,0,.75);
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+    }
+    .tray-txt { font-size:13px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6fdcff; }
+    .copy-btn {
+      border:0; background:#fff; color:#050810; font-size:12.5px; font-weight:700;
+      padding:8px 16px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .copy-btn:hover { background:#9be7ff; }
+
+    .lb {
+      position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(12px);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:14px;
+    }
+    .lb img { max-width:94vw; max-height:78vh; border-radius:12px; border:1px solid rgba(255,255,255,.18); box-shadow:0 24px 64px rgba(0,0,0,.8); }
+    .lb-bar { display:flex; align-items:center; gap:12px; color:#fff; font-size:14px; }
+    .lb-close { border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.10); color:#fff; padding:6px 14px; border-radius:999px; cursor:pointer; font-size:12.5px; }
+
+    @media (max-width: 1080px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns:1fr; } .tray { border-radius:16px; flex-direction:column; align-items:stretch; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>MOCKLIFE · 2026 马斯克系 × 苹果最新 × 顶流 AI × 先锋设计语言研报板</strong>
+      <small>左栏看 16 家全球一线最新官网实机截图；右栏深度解剖马斯克 / 苹果 / 顶流 AI 的 9 枚经典超级商标设计法则（附对应 MockLife 新标映射）</small>
+    </div>
+    <div class="main-tabs">
+      <button type="button" class="mtab active" data-sec="web">2026 顶流官网语言 (16)</button>
+      <button type="button" class="mtab" data-sec="logo">马斯克/苹果/AI 经典商标解剖 (9)</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid-web"></div>
+    <div class="grid" id="grid-logo" hidden></div>
+  </main>
+
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt">点击「★ 选中此方向」挑出你最中意的官网语言或经典商标法则，发我直接进入深度精雕。</div>
+    <button type="button" class="copy-btn" id="btn-copy">复制已选编号</button>
+  </div>
+
+  <div class="lb" id="lb" hidden>
+    <img id="lb-img" alt="" />
+    <div class="lb-bar">
+      <strong id="lb-title"></strong>
+      <a class="ext" id="lb-url" target="_blank" rel="noopener">打开原站看真实动效 ↗</a>
+      <button type="button" class="lb-close" id="lb-close">关闭 (Esc)</button>
+    </div>
+  </div>
+
+  <script>
+    const WEB_CASES = [
+      {
+        id:'W501', cat:'ai', catLabel:'具身 AI 天花板', name:'Figure AI (F.03) · 织物压印与极简大画幅',
+        url:'https://www.figure.ai/', img:'case_refs_r5/w501_figure.webp',
+        desc:'2026 硬件与 AI 官网最高审美：全屏微距材质 + 压印 4 格几何标志 + 左下角克制大写宣言 + 右下角透明线框视频钮。极度高级。'
+      },
+      {
+        id:'W502', cat:'musk', catLabel:'马斯克系 · 宇航', name:'SpaceX · 极致暗黑与发射倒计时',
+        url:'https://www.spacex.com/', img:'case_refs_r5/w502_spacex.webp',
+        desc:'完全拒绝装饰：纯黑舞台 + 宽字距大写顶栏 + 左下角等宽倒计时 + 凌厉直角白按钮。自带人类探索边疆的史诗感。'
+      },
+      {
+        id:'W503', cat:'musk', catLabel:'马斯克系 · 太空', name:'Starlink 星链 · 宇宙星空与双实景卡',
+        url:'https://starlink.com/', img:'case_refs_r5/w503_starlink.webp',
+        desc:'深邃星海背景 + 左侧大号宣言 + 右侧两张极细描边高清实景卡（雪山木屋 / 冰封湖面），把硬核科技翻译成大众一眼懂的生活方式。'
+      },
+      {
+        id:'W504', cat:'musk', catLabel:'马斯克系 · 脑机', name:'Neuralink · 电影纪实暗场 × 单笔 N 标',
+        url:'https://neuralink.com/', img:'case_refs_r5/w504_neuralink.webp',
+        desc:'左上角仅一枚单笔折线 N，全屏温暖暗调实景画面配左下角极简无衬线大标题与纯白药丸按钮——克制、真实、有温度。'
+      },
+      {
+        id:'W505', cat:'musk', catLabel:'马斯克系 · AI', name:'Grok (xAI) · 极致暖白直达交互框',
+        url:'https://grok.com/', img:'case_refs_r5/w505_grok.webp',
+        desc:'2026 大众 AI 终极范式：左上角斜切奇点球标，全屏只保留一句话和一个悬浮输入胶囊——适合做成「想去哪里，直接输入出发」。'
+      },
+      {
+        id:'W506', cat:'apple', catLabel:'苹果 2026 最新', name:'Apple Intelligence · 液态玻璃胶囊 × 扇形实景',
+        url:'https://www.apple.com/apple-intelligence/', img:'case_refs_r5/w506_apple_intel.webp',
+        desc:'苹果最新 2026 Liquid Glass 语言：顶部悬浮磨砂药丸切换条 + 纯白极简大字 + 居中手机与四周扇形展开的 5 张真实场景卡。'
+      },
+      {
+        id:'W507', cat:'apple', catLabel:'苹果 2026 最新', name:'AirPods Pro 3 · 巨幅雕塑 + 右下悬浮胶囊',
+        url:'https://www.apple.com/airpods-pro/', img:'case_refs_r5/w507_apple_airpods.webp',
+        desc:'纯白渐变摄影棚只放一枚震撼巨幅 3D 主视觉，左下角重磅粗黑标题，右下角极简磨砂双段胶囊按钮，视觉压迫感拉满。'
+      },
+      {
+        id:'W508', cat:'apple', catLabel:'苹果 2026 最新', name:'Mac Studio M5 · 纯白绝对居中金属图腾',
+        url:'https://www.apple.com/mac-studio/', img:'case_refs_r5/w508_apple_macstudio.webp',
+        desc:'极度克制的对称美学：一句话标题、正中精密工业级主体、下方两行清晰说明——零多余元素，靠材质本身赢下信任。'
+      },
+      {
+        id:'W509', cat:'apple', catLabel:'苹果 2026 最新', name:'Apple Watch · 图标阵列条 + 局部微距卡',
+        url:'https://www.apple.com/watch/', img:'case_refs_r5/w509_apple_watch.webp',
+        desc:'上方一排清晰目的地/产品图标导航，下方三张高质感局部大特写圆角卡片，非常适合展示「珠峰 / 佩特拉 / 威尼斯 / 维港」世界阵容。'
+      },
+      {
+        id:'W510', cat:'ai', catLabel:'顶流 AI · 音频', name:'ElevenLabs · 瑞士暖白 × 颗粒感 3D 球体',
+        url:'https://elevenlabs.io/', img:'case_refs_r5/w510_elevenlabs.webp',
+        desc:'极简双竖线 II 标志 + 暖白瑞士排版 + 居中一整排可直接点击试听/交互的颗粒感炫彩 3D 球体（可换成全球真实地点光球）。'
+      },
+      {
+        id:'W511', cat:'ai', catLabel:'顶流 AI · 法国', name:'Mistral AI · 暖白瑞士细线 × 像素暖色块',
+        url:'https://mistral.ai/', img:'case_refs_r5/w511_mistral.webp',
+        desc:'欧洲第一 AI 独角兽：极其干净的暖白建筑网格配高饱和暖橘像素色块与定制像素 M，打破千篇一律的深黑赛博风。'
+      },
+      {
+        id:'W512', cat:'ai', catLabel:'顶流 AI · 视频/3D', name:'Luma AI · 多人空间画布 + 底部悬浮毛玻璃',
+        url:'https://lumalabs.ai/', img:'case_refs_r5/w512_luma.webp',
+        desc:'直接把真实产品工作台作为暗化背景、居中纯白主标题与白药丸按钮、底部探出一块毛玻璃交互入口，产品即官网。'
+      },
+      {
+        id:'W513', cat:'ai', catLabel:'顶流 AI · 消费级', name:'Suno AI · 暗琥珀颗粒大气 + 两侧悬浮卡片',
+        url:'https://suno.com/', img:'case_refs_r5/w513_suno.webp',
+        desc:'极具情绪感染力的暖金紫颗粒渐变背景 + 动态打字机大标题 + 左右微倾悬浮作品卡 + 居中渐变行动框，消费级破圈教科书。'
+      },
+      {
+        id:'W514', cat:'ai', catLabel:'前沿 AI 实验室', name:'Thinking Machines · 极致纯粹学术宣言体',
+        url:'https://thinkingmachines.ai/', img:'case_refs_r5/w514_thinkingmachines.webp',
+        desc:'Mira Murati 创立的前沿 AI 实验室：全白纸面 + 居中精密等宽叠字标 + 经典杂志衬线长文宣言，用反营销的克制树立最高权威感。'
+      },
+      {
+        id:'W515', cat:'avant', catLabel:'先锋互动设计', name:'Studio Freight · 瑞士粗野稀疏马赛克画廊',
+        url:'https://studiofreight.com/', img:'case_refs_r5/w515_studiofreight.webp',
+        desc:'纽约顶级先锋工作室：纯白画布上错落留白的 7 列真实影像缩略图矩阵，正中留白托起一句经典衬线体宣言，艺术感炸裂。'
+      },
+      {
+        id:'W516', cat:'avant', catLabel:'AI 创意工作台', name:'Krea AI · 暗黑专业级分栏创意画布',
+        url:'https://www.krea.ai/', img:'case_refs_r5/w516_krea.webp',
+        desc:'左侧极简暗黑侧边栏 + 右侧超大圆角实时画布与 3×2 模块化工具卡片，一进入网站就像直接打开了专业软件本体。'
+      }
+    ];
+
+    // 9 Classic Big-Tech / Musk / Apple / AI Trademark Anatomy Cards
+    const LOGO_ANATOMY = [
+      {
+        id:'L501', cat:'musk', catLabel:'马斯克系 · 轨线', name:'SpaceX · 单笔轨道抛物线法则',
+        url:'https://www.spacex.com/', stage:'dark', wmStyle:'wide', word:'SPACEX',
+        svg:`<svg viewBox="0 0 80 48" width="96" height="58" fill="none"><path d="M10 38L44 14M20 14L50 38" stroke="#ffffff" stroke-width="4" stroke-linecap="square"/><path d="M26 36C38 22 54 12 74 8" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/></svg>`,
+        law:'对应 MockLife 新标 → M01 宇航轨道飞弧 M',
+        desc:'核心法则：不画火箭、不画星球，只用一笔向上加速的「入轨抛物线」改造字标最后一笔。单色、极锐、50 年不过时。'
+      },
+      {
+        id:'L502', cat:'musk', catLabel:'马斯克系 · 奇点', name:'Grok (xAI) · 23.4° 破界斜切法则',
+        url:'https://grok.com/', stage:'light', wmStyle:'default', word:'Grok',
+        svg:`<svg viewBox="0 0 64 64" width="76" height="76" fill="none"><circle cx="32" cy="32" r="20" stroke="#0a0a0a" stroke-width="6"/><path d="M10 52L54 12" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round"/></svg>`,
+        law:'对应 MockLife 新标 → M03 23.4° 地轴破界球',
+        desc:'核心法则：一个最基础的圆 + 一刀果断斜劈穿出边界的射线。在 16px 浏览器标签页里识别度吊打一切复杂 3D 图标。'
+      },
+      {
+        id:'L503', cat:'musk', catLabel:'马斯克系 · 单笔', name:'Neuralink · 外科手术级单笔折线',
+        url:'https://neuralink.com/', stage:'dark', wmStyle:'wide', word:'NEURALINK',
+        svg:`<svg viewBox="0 0 80 56" width="92" height="64" fill="none"><path d="M12 44L34 12L46 44L56 28H70" stroke="#ffffff" stroke-width="4.2" stroke-linejoin="miter" stroke-linecap="square"/></svg>`,
+        law:'对应 MockLife 新标 → M04 极简交错双峰 M',
+        desc:'核心法则：只用一根等宽连续几何折线勾勒出首字母与神经脉冲双重意象。纯白/纯黑零色差，印刷、芯片丝印、App 图标通吃。'
+      },
+      {
+        id:'L504', cat:'apple', catLabel:'苹果 2026 法则', name:'Apple · 绝对剪影 + 材质随场景呼吸',
+        url:'https://www.apple.com/apple-intelligence/', stage:'light', wmStyle:'default', word:'Apple',
+        svg:`<svg viewBox="0 0 64 64" width="72" height="72" fill="none"><circle cx="32" cy="34" r="19" fill="#0a0a0a"/><circle cx="46" cy="30" r="8.5" fill="#ffffff"/><path d="M32 13C33 7 38 5 41 5C41 10 37 14 32 14Z" fill="#0a0a0a"/></svg>`,
+        law:'对应 MockLife 新标 → M02 错位地平线实心球 / M05 星蚀',
+        desc:'核心法则：主商标永远是绝对不可再减的「纯实心剪影 + 一笔负空间缺口」，而把光影、液态玻璃、彩虹流光留给动态界面与发布会材质。'
+      },
+      {
+        id:'L505', cat:'ai', catLabel:'具身 AI 标杆', name:'Figure AI · 4 格阶梯方块压印标',
+        url:'https://www.figure.ai/', stage:'dark', wmStyle:'wide', word:'FIGURE',
+        svg:`<svg viewBox="0 0 64 64" width="72" height="72" fill="none"><rect x="30" y="8" width="14" height="14" rx="2.5" fill="#ffffff"/><rect x="18" y="22" width="14" height="14" rx="2.5" fill="#ffffff"/><rect x="30" y="36" width="14" height="14" rx="2.5" fill="#ffffff"/><rect x="18" y="50" width="14" height="10" rx="2" fill="#ffffff"/></svg>`,
+        law:'对应 MockLife 新标 → M06 模块化山脊图腾',
+        desc:'核心法则：用 4 枚微圆角几何块错位叠成首字母，既像数字像素又像机器人关节，压印在哑光织物或金属上极具未来工业感。'
+      },
+      {
+        id:'L506', cat:'ai', catLabel:'顶流 AI 极简', name:'ElevenLabs · 双竖线不可再减图腾',
+        url:'https://elevenlabs.io/', stage:'warm', wmStyle:'default', word:'ElevenLabs',
+        svg:`<svg viewBox="0 0 64 64" width="72" height="72" fill="none"><rect x="19" y="12" width="9" height="40" rx="1.5" fill="#0a0a0a"/><rect x="36" y="12" width="9" height="40" rx="1.5" fill="#0a0a0a"/></svg>`,
+        law:'对应 MockLife 新标 → M04 / M06 纯黑白极简几何',
+        desc:'核心法则：两条垂直平行柱就是全部图形——去掉一切多余笔画，把所有视觉记忆集中在绝对比例与克制的排版节奏上。'
+      },
+      {
+        id:'L507', cat:'ai', catLabel:'欧洲第一 AI', name:'Mistral AI · 暖光谱像素积木 M',
+        url:'https://mistral.ai/', stage:'warm', wmStyle:'default', word:'Mistral',
+        svg:`<svg viewBox="0 0 64 64" width="74" height="74" fill="none"><rect x="10" y="14" width="10" height="8" fill="#fbbf24"/><rect x="44" y="14" width="10" height="8" fill="#fbbf24"/><rect x="10" y="22" width="18" height="8" fill="#f97316"/><rect x="36" y="22" width="18" height="8" fill="#f97316"/><rect x="10" y="30" width="44" height="8" fill="#ea580c"/><rect x="10" y="38" width="12" height="10" fill="#dc2626"/><rect x="26" y="38" width="12" height="10" fill="#dc2626"/><rect x="42" y="38" width="12" height="10" fill="#dc2626"/></svg>`,
+        law:'对应 MockLife 新标 → M06 模块化山脊 / M01',
+        desc:'核心法则：用极具辨识度的色阶积木重构首字母 M，在清一色冷蓝科技圈里靠温暖光谱与强几何记忆度杀出重围。'
+      },
+      {
+        id:'L508', cat:'ai', catLabel:'空间 AI 棱镜', name:'Luma AI · 极简多面空间棱镜',
+        url:'https://lumalabs.ai/', stage:'dark', wmStyle:'default', word:'Luma',
+        svg:`<svg viewBox="0 0 64 64" width="74" height="74" fill="none"><polygon points="32,8 54,22 32,36 10,22" fill="#ffffff" opacity="0.95"/><polygon points="10,22 32,36 32,56 10,42" fill="#94a3b8"/><polygon points="54,22 54,42 32,56 32,36" fill="#475569"/></svg>`,
+        law:'对应 MockLife 新标 → C01-R / C03 空间光学体系',
+        desc:'核心法则：仅用 3 个明暗阶梯几何面表达 3D 空间光影，既保留三维世界纵深感，又能在 20px 顶栏里保持绝对清晰。'
+      },
+      {
+        id:'L509', cat:'musk', catLabel:'宇航经典法则', name:'NASA Artemis · 尖峰轨道 + 星球地平线',
+        url:'https://www.designbridge.com/work', stage:'dark', wmStyle:'wide', word:'ARTEMIS',
+        svg:`<svg viewBox="0 0 64 64" width="76" height="76" fill="none"><circle cx="32" cy="36" r="16" stroke="#60a5fa" stroke-width="2.2" opacity="0.85"/><path d="M16 52L32 10L48 52" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="miter"/><path d="M14 44C28 34 42 26 56 22" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/></svg>`,
+        law:'对应 MockLife 新标 → M01 宇航飞弧 M / M05 星蚀',
+        desc:'核心法则：把字母尖峰（A/M）、星球圆弧与一道穿越轨迹叠合成三笔几何——人类探索精神最经典的永恒公式。'
+      }
+    ];
+
+    const WEB_FILTERS = [
+      ['all', '全部 2026 顶流官网 (16)'],
+      ['musk', '马斯克系 (4)'],
+      ['apple', '苹果最新 2026 产品线 (4)'],
+      ['ai', '全球顶流 AI / 机器人 (6)'],
+      ['avant', '先锋互动 / 创意工作台 (2)']
+    ];
+    const LOGO_FILTERS = [
+      ['all', '全部经典商标法则 (9)'],
+      ['musk', '马斯克 & 宇航法则 (4)'],
+      ['apple', '苹果法则 (1)'],
+      ['ai', '顶流 AI 超级标 (4)']
+    ];
+
+    let section = 'web';
+    let filter = 'all';
+    const picked = new Set();
+
+    const filtersEl = document.getElementById('filters');
+    const gridWeb = document.getElementById('grid-web');
+    const gridLogo = document.getElementById('grid-logo');
+    const trayTxt = document.getElementById('tray-txt');
+    const lb = document.getElementById('lb');
+    const lbImg = document.getElementById('lb-img');
+    const lbTitle = document.getElementById('lb-title');
+    const lbUrl = document.getElementById('lb-url');
+
+    function webCardHtml(c) {
+      return `
+        <article class="card" data-cat="${c.cat}" data-id="${c.id}">
+          <div class="shot" data-zoom="${c.id}">
+            <img src="${c.img}" alt="${c.name}" />
+            <span class="cid mono">${c.id}</span>
+            <span class="ccat">${c.catLabel}</span>
+          </div>
+          <div class="body">
+            <div class="row-top">
+              <h2>${c.name}</h2>
+              <a class="ext" href="${c.url}" target="_blank" rel="noopener">原站 ↗</a>
+            </div>
+            <p>${c.desc}</p>
+            <div class="foot">
+              <button type="button" class="pick-btn" data-pick="${c.id}">★ 选中此官网语言</button>
+              <button type="button" class="zoom-btn" data-zoom="${c.id}">看大图</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function logoCardHtml(c) {
+      return `
+        <article class="card" data-cat="${c.cat}" data-id="${c.id}">
+          <div class="logo-stage ${c.stage}">
+            <span class="cid mono">${c.id}</span>
+            <span class="ccat">${c.catLabel}</span>
+            ${c.svg}
+            <div class="logo-word ${c.wmStyle === 'wide' ? 'wide' : ''}">${c.word}</div>
+          </div>
+          <div class="body">
+            <div class="row-top">
+              <h2>${c.name}</h2>
+              <a class="ext" href="${c.url}" target="_blank" rel="noopener">原站 ↗</a>
+            </div>
+            <span class="law-pill">${c.law}</span>
+            <p>${c.desc}</p>
+            <div class="foot">
+              <button type="button" class="pick-btn" data-pick="${c.id}">★ 选中此商标法则</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function mountAll() {
+      gridWeb.innerHTML = WEB_CASES.map(webCardHtml).join('');
+      gridLogo.innerHTML = LOGO_ANATOMY.map(logoCardHtml).join('');
+      [gridWeb, gridLogo].forEach(container => {
+        container.addEventListener('click', e => {
+          const pBtn = e.target.closest('[data-pick]');
+          if (pBtn) {
+            const id = pBtn.dataset.pick;
+            if (picked.has(id)) picked.delete(id); else picked.add(id);
+            const card = pBtn.closest('.card');
+            const isOn = picked.has(id);
+            card.classList.toggle('picked', isOn);
+            pBtn.classList.toggle('on', isOn);
+            pBtn.textContent = isOn ? '✓ 已选中' : (id.startsWith('W') ? '★ 选中此官网语言' : '★ 选中此商标法则');
+            renderTray();
+            return;
+          }
+          const zEl = e.target.closest('[data-zoom]');
+          if (zEl) {
+            const c = WEB_CASES.find(x => x.id === zEl.dataset.zoom);
+            if (!c) return;
+            lbImg.src = c.img;
+            lbTitle.textContent = `${c.id} · ${c.name}`;
+            lbUrl.href = c.url;
+            lb.hidden = false;
+          }
+        });
+      });
+    }
+
+    function renderFilters() {
+      const list = section === 'web' ? WEB_FILTERS : LOGO_FILTERS;
+      filtersEl.innerHTML = list.map(([k, label]) =>
+        `<button type="button" class="fbtn${filter === k ? ' active' : ''}" data-f="${k}">${label}</button>`
+      ).join('');
+      filtersEl.querySelectorAll('.fbtn').forEach(b => b.addEventListener('click', () => {
+        filter = b.dataset.f;
+        renderFilters();
+        renderGrid();
+      }));
+    }
+
+    function renderGrid() {
+      gridWeb.hidden = section !== 'web';
+      gridLogo.hidden = section !== 'logo';
+      const active = section === 'web' ? gridWeb : gridLogo;
+      active.querySelectorAll('.card').forEach(card => {
+        card.hidden = filter !== 'all' && card.dataset.cat !== filter;
+      });
+    }
+
+    function renderTray() {
+      if (!picked.size) {
+        trayTxt.innerHTML = '点击「★ 选中此方向」挑出你最中意的官网语言或经典商标法则，发我直接进入深度精雕。';
+        return;
+      }
+      const arr = [...picked];
+      const w = arr.filter(x => x.startsWith('W')).map(id => `${id}(${WEB_CASES.find(i=>i.id===id)?.name.split(' · ')[0]||id})`);
+      const l = arr.filter(x => x.startsWith('L')).map(id => `${id}(${LOGO_ANATOMY.find(i=>i.id===id)?.name.split(' · ')[0]||id})`);
+      const parts = [];
+      if (w.length) parts.push(`第五轮官网：<strong>${w.join(', ')}</strong>`);
+      if (l.length) parts.push(`第五轮商标法则：<strong>${l.join(', ')}</strong>`);
+      trayTxt.innerHTML = `已选 ${arr.length} 项 → ` + parts.join(' &nbsp;|&nbsp; ');
+    }
+
+    document.querySelectorAll('.mtab').forEach(t => t.addEventListener('click', () => {
+      section = t.dataset.sec;
+      filter = 'all';
+      document.querySelectorAll('.mtab').forEach(x => x.classList.toggle('active', x === t));
+      renderFilters();
+      renderGrid();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      if (!picked.size) return;
+      const arr = [...picked];
+      const w = arr.filter(x => x.startsWith('W')).map(id => `${id}(${WEB_CASES.find(i=>i.id===id)?.name.split(' · ')[0]||''})`);
+      const l = arr.filter(x => x.startsWith('L')).map(id => `${id}(${LOGO_ANATOMY.find(i=>i.id===id)?.name.split(' · ')[0]||''})`);
+      const text = [w.length ? '第五轮官网参考：' + w.join(', ') : '', l.length ? '第五轮商标法则参考：' + l.join(', ') : ''].filter(Boolean).join(' | ');
+      try { await navigator.clipboard.writeText(text); } catch {}
+      const btn = document.getElementById('btn-copy');
+      btn.textContent = '已复制，直接粘贴发我 ✓';
+      setTimeout(() => btn.textContent = '复制已选编号', 2200);
+    });
+
+    const closeLb = () => { lb.hidden = true; };
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+    mountAll();
+    renderFilters();
+    renderGrid();
+  </script>
+</body>
+</html>

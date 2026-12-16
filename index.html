@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#07090f" />
   <link rel="icon" href="data:," />
-  <title>MockLife · Studio Hub (6 Flagship Websites + 15 Logos + Round-4 Cases)</title>
+  <title>MockLife · 2026 经典商标 &amp; 马斯克/苹果/顶流AI 设计语言总展厅</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     html, body {
@@ -97,21 +97,19 @@
   <div class="shell">
     <header class="bar">
       <div class="brand">
-        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <img src="./logo_studio/classic_m03_slashed_sphere.webp" alt="MockLife" />
         <strong>MOCKLIFE</strong>
       </div>
 
       <nav class="tabs" id="tabs" aria-label="Studio Deliverables">
-        <button type="button" class="tab active" data-src="build_vercel.html" data-key="vercel">
-          <span class="badge new">NEW</span>Vercel 3D 整案
+        <button type="button" class="tab active" data-src="logos_v2.html" data-key="logos">
+          <span class="badge new">NEW</span>经典商标 M01–M06
         </button>
-        <button type="button" class="tab" data-src="logos_v2.html" data-key="logos">
-          <span class="badge new">15款</span>终选精修 Logo
-        </button>
-        <button type="button" class="tab" data-src="cases_r4.html" data-key="r4">
-          <span class="badge new">R4</span>第四轮新案例
+        <button type="button" class="tab" data-src="cases_r5.html" data-key="r5">
+          <span class="badge new">R5</span>马斯克/苹果/顶流AI (25)
         </button>
         <span class="sep" aria-hidden="true"></span>
+        <button type="button" class="tab" data-src="build_vercel.html" data-key="vercel">Vercel 3D</button>
         <button type="button" class="tab" data-src="build_nothing.html" data-key="nothing">Nothing</button>
         <button type="button" class="tab" data-src="build_ipadpro.html" data-key="oled">Apple OLED</button>
         <button type="button" class="tab" data-src="build_deepmind.html" data-key="deepmind">DeepMind</button>
@@ -120,6 +118,7 @@
         <span class="sep" aria-hidden="true"></span>
         <select class="hist-sel" id="hist-sel" aria-label="往期案例库">
           <option value="">往期案例库 ▾</option>
+          <option value="cases_r4.html|r4">R4 案例库 (14)</option>
           <option value="cases_r3.html|r3">R3 案例库 (14)</option>
           <option value="cases_r2.html|r2">R2 案例库 (14)</option>
           <option value="cases.html|r1">R1 案例库 (34)</option>
@@ -128,13 +127,13 @@
 
       <div class="actions">
         <button type="button" class="act lang" id="btn-lang" title="Toggle English / 中文">EN / 中</button>
-        <a class="act" id="btn-open" href="build_vercel.html" target="_blank" rel="noopener">新窗口 ↗</a>
+        <a class="act" id="btn-open" href="logos_v2.html" target="_blank" rel="noopener">新窗口 ↗</a>
         <button type="button" class="act hide-sm" id="btn-fs" title="Fullscreen">⛶</button>
       </div>
     </header>
 
     <main class="stage">
-      <iframe id="frame" src="build_vercel.html" title="MockLife Studio Preview" allow="fullscreen"></iframe>
+      <iframe id="frame" src="logos_v2.html" title="MockLife Studio Preview" allow="fullscreen"></iframe>
     </main>
   </div>
 
@@ -187,7 +186,7 @@
       const target = tabs.find(t => t.dataset.key === initialHash);
       if (target) selectTab(target, false);
       else {
-        const histMap = { r3: 'cases_r3.html', r2: 'cases_r2.html', r1: 'cases.html' };
+        const histMap = { r4: 'cases_r4.html', r3: 'cases_r3.html', r2: 'cases_r2.html', r1: 'cases.html' };
         if (histMap[initialHash]) {
           tabs.forEach(t => t.classList.remove('active'));
           histSel.value = histMap[initialHash] + '|' + initialHash;
