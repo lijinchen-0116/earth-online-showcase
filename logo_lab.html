@@ -1,0 +1,944 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <link rel="icon" href="data:," />
+  <title>MockLife · 交互式 Logo 材质 × 颜色实验室（含百变怪 / 掀角 / 锁选精修 / 太空 Lab 进化）</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080e; --panel:#0d121d; --card:#101624; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#6fdcff; --ok:#34d399;
+      --c1:#f8fafc; --c2:#38bdf8; --c3:#2563eb;
+      --stage-bg:#05070c; --stage-fg:#ffffff; --stage-sub:rgba(255,255,255,.52);
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:96px;
+    }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+
+    /* Top Header & Section Switcher */
+    .topbar {
+      position:sticky; top:0; z-index:50;
+      background:rgba(7,10,17,.94); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+      padding:12px 22px 10px;
+    }
+    .top-row {
+      max-width:1420px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    }
+    .title-box h1 { font-size:17px; font-weight:750; letter-spacing:-.015em; }
+    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+
+    .sec-tabs { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .stab {
+      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:12.5px; font-weight:650; padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+      text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+    }
+    .stab:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .stab.active { background:#fff; border-color:#fff; color:#050810; }
+
+    /* Master Material & Color Control Console */
+    .console {
+      max-width:1420px; margin:12px auto 0;
+      padding-top:10px; border-top:1px solid rgba(255,255,255,.08);
+      display:flex; flex-direction:column; gap:8px;
+    }
+    .ctrl-line {
+      display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    }
+    .ctrl-lbl {
+      font-size:11px; font-weight:700; letter-spacing:.08em; color:#7dd3fc;
+      text-transform:uppercase; min-width:52px;
+    }
+    .pill-row { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .cbtn {
+      border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:11.5px; font-weight:600; padding:5px 11px; border-radius:999px;
+      cursor:pointer; transition:.14s; display:inline-flex; align-items:center; gap:6px;
+    }
+    .cbtn:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .cbtn.active { background:#fff; border-color:#fff; color:#06080e; font-weight:700; }
+    .sw-dot { width:11px; height:11px; border-radius:50%; border:1px solid rgba(255,255,255,.35); display:inline-block; }
+    .color-pick {
+      width:24px; height:24px; border-radius:50%; border:1px solid rgba(255,255,255,.3);
+      background:transparent; cursor:pointer; padding:0; overflow:hidden;
+    }
+    .v-sep { width:1px; height:18px; background:rgba(255,255,255,.12); margin:0 4px; }
+
+    /* Main Content Wrap */
+    .wrap { max-width:1420px; margin:0 auto; padding:20px 22px 0; }
+    .cat-filters { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:18px; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.03); color:var(--muted);
+      font-size:12px; font-weight:650; padding:6px 13px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .fbtn:hover { color:#fff; border-color:rgba(255,255,255,.26); }
+    .fbtn.active { background:rgba(111,220,255,.18); border-color:rgba(111,220,255,.55); color:#a6ecff; }
+
+    /* Logo Grid */
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:18px; }
+    .card {
+      background:var(--card); border:1px solid var(--line); border-radius:16px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.18s ease;
+    }
+    .card:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.45); }
+
+    /* Interactive Stage */
+    .stage {
+      position:relative; height:236px; padding:24px;
+      background:var(--stage-bg); color:var(--stage-fg);
+      display:flex; align-items:center; justify-content:center; gap:20px;
+      border-bottom:1px solid var(--line); overflow:hidden; cursor:pointer;
+      transition:background .25s ease, color .25s ease;
+    }
+    .stage.photo-bg {
+      background-image:linear-gradient(rgba(5,8,15,.46), rgba(5,8,15,.56)), url('./assets/everest-summit-wide.jpg');
+      background-size:cover; background-position:center; color:#ffffff;
+    }
+    .stage.ios-bg {
+      background:radial-gradient(circle at 25% 20%, #1e3a8a, #0f172a 55%, #020617);
+      color:#ffffff;
+    }
+    .stage-grid-bg {
+      position:absolute; inset:0; pointer-events:none; opacity:.14;
+      background-image:linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px);
+      background-size:32px 32px;
+      display:none;
+    }
+    body.mat-titanium .stage-grid-bg, body.mat-emboss .stage-grid-bg { display:block; opacity:.06; }
+
+    .cid {
+      position:absolute; top:12px; left:12px; z-index:3;
+      font-size:10.5px; font-weight:750; padding:3px 9px; border-radius:999px;
+      background:rgba(0,0,0,.55); border:1px solid rgba(255,255,255,.22); color:#fff;
+      backdrop-filter:blur(8px);
+    }
+    .ctag {
+      position:absolute; top:12px; right:12px; z-index:3;
+      font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px;
+      background:rgba(111,220,255,.18); border:1px solid rgba(111,220,255,.32); color:#bae6fd;
+      backdrop-filter:blur(8px);
+    }
+    .ctag.new { background:rgba(52,211,153,.22); border-color:rgba(52,211,153,.4); color:#a7f3d0; }
+    .ctag.gold { background:rgba(250,204,21,.22); border-color:rgba(250,204,21,.4); color:#fef08a; }
+    body.bg-light .ctag { background:rgba(10,14,24,.84); border-color:rgba(10,14,24,.2); color:#e2e8f0; }
+    body.bg-light .ctag.new { background:rgba(6,78,59,.90); border-color:rgba(16,185,129,.45); color:#a7f3d0; }
+    body.bg-light .ctag.gold { background:rgba(24,20,8,.88); border-color:rgba(250,204,21,.45); color:#fde047; }
+
+    /* Live Vector Mark Wrapper + Material Finishes */
+    .mark-wrap {
+      width:104px; height:104px; flex:0 0 auto;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; z-index:2; transition:transform .3s ease, filter .25s ease;
+    }
+    .mark-wrap svg { width:92px; height:92px; overflow:visible; }
+    .stage:hover .mark-wrap { transform:scale(1.05); }
+
+    /* App Icon Squircle Mode */
+    .stage.ios-bg .mark-wrap {
+      width:86px; height:86px; border-radius:21px;
+      background:linear-gradient(150deg, rgba(255,255,255,.16), rgba(10,14,24,.88));
+      border:1px solid rgba(255,255,255,.24);
+      box-shadow:0 18px 36px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+    .stage.ios-bg .mark-wrap svg { width:58px; height:58px; }
+
+    /* Material CSS Enhancements (paired with SVG dynamic filters/gradients!) */
+    body.mat-glass .mark-wrap { filter:drop-shadow(0 12px 22px rgba(56,189,248,.34)) drop-shadow(0 0 1px rgba(255,255,255,.8)); }
+    body.mat-chrome .mark-wrap { filter:drop-shadow(0 14px 20px rgba(0,0,0,.48)) contrast(1.22) saturate(0.25); }
+    body.mat-titanium .mark-wrap { filter:drop-shadow(0 10px 18px rgba(0,0,0,.42)) contrast(1.08); }
+    body.mat-neon .mark-wrap { filter:drop-shadow(0 0 12px var(--c2)) drop-shadow(0 0 28px var(--c3)); }
+    body.mat-emboss .mark-wrap { filter:drop-shadow(0 2px 1px rgba(255,255,255,.25)) drop-shadow(0 -2px 2px rgba(0,0,0,.65)); opacity:.92; }
+    body.mat-holo .mark-wrap { filter:drop-shadow(0 10px 24px rgba(192,132,252,.38)) saturate(1.35); }
+
+    /* Kinetic Live Animations */
+    @keyframes floatBreathe { 0%,100% { transform:translateY(0) scale(1); } 50% { transform:translateY(-4px) scale(1.04); } }
+    @keyframes slowOrbit { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+    @keyframes dittoPulse {
+      0%,100% { transform:scale(1, 1) rotate(0deg); }
+      33% { transform:scale(1.06, 0.94) rotate(-2deg); }
+      66% { transform:scale(0.95, 1.06) rotate(2deg); }
+    }
+    @keyframes peelWave {
+      0%,100% { transform:perspective(260px) rotateX(0deg) rotateY(0deg); }
+      50% { transform:perspective(260px) rotateX(8deg) rotateY(-10deg); }
+    }
+    body.mat-kinetic .mark-wrap { animation:floatBreathe 3.2s ease-in-out infinite; }
+    body.mat-kinetic .anim-ditto { animation:dittoPulse 3.6s ease-in-out infinite; }
+    body.mat-kinetic .anim-peel { animation:peelWave 3.2s ease-in-out infinite; }
+    body.mat-kinetic .anim-spin { transform-origin:50px 50px; animation:slowOrbit 14s linear infinite; }
+
+    .wm-col { display:flex; flex-direction:column; gap:4px; z-index:2; }
+    .wm-col[hidden] { display:none; }
+    .wm-main { font-size:24px; font-weight:700; letter-spacing:-.025em; line-height:1.05; }
+    .wm-main.wide { font-size:15.5px; font-weight:650; letter-spacing:.30em; text-transform:uppercase; }
+    .wm-sub { font-size:9.5px; letter-spacing:.20em; opacity:.55; text-transform:uppercase; }
+
+    /* Micro Stress Test Bar */
+    .micro-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      padding:8px 16px; background:rgba(255,255,255,.025); border-bottom:1px solid rgba(255,255,255,.06);
+      font-size:11px; color:var(--muted);
+    }
+    .micro-icons { display:flex; align-items:center; gap:8px; }
+    .m-ios {
+      width:32px; height:32px; border-radius:8px; background:var(--stage-bg);
+      border:1px solid rgba(255,255,255,.16); display:grid; place-items:center; overflow:hidden;
+    }
+    .m-ios svg { width:22px; height:22px; }
+    .m-fav {
+      width:18px; height:18px; border-radius:4px; background:var(--stage-bg);
+      border:1px solid rgba(255,255,255,.16); display:grid; place-items:center; overflow:hidden;
+    }
+    .m-fav svg { width:13px; height:13px; }
+
+    .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .body h2 { font-size:15px; font-weight:700; color:#fff; }
+    .body p { font-size:12.5px; color:#b3c0d4; line-height:1.55; flex:1; }
+    .foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:4px; }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:12px; font-weight:650; padding:7px 12px; border-radius:999px; cursor:pointer; transition:.15s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.20); border-color:var(--ok); color:#a7f3d0; }
+    .inspect-btn {
+      border:1px solid rgba(255,255,255,.15); background:transparent; color:var(--muted);
+      font-size:11.5px; padding:7px 11px; border-radius:999px; cursor:pointer;
+    }
+    .inspect-btn:hover { color:#fff; border-color:rgba(255,255,255,.34); }
+
+    /* Space-Tech & Frontier Lab Benchmark Cards */
+    .lab-shot { position:relative; aspect-ratio:16/10; background:#000; overflow:hidden; cursor:zoom-in; border-bottom:1px solid var(--line); }
+    .lab-shot img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .3s ease; }
+    .lab-shot:hover img { transform:scale(1.02); }
+    .ext {
+      font-size:11px; color:var(--accent); text-decoration:none; white-space:nowrap;
+      padding:3px 8px; border-radius:999px; background:rgba(111,220,255,.10); border:1px solid rgba(111,220,255,.26);
+    }
+    .row-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .dna-pill {
+      display:inline-block; align-self:flex-start; font-size:11px;
+      color:#fde047; background:rgba(250,204,21,.12); border:1px solid rgba(250,204,21,.28);
+      padding:3px 9px; border-radius:999px;
+    }
+
+    /* Bottom Selection Tray */
+    .tray {
+      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
+      width:min(calc(100% - 28px), 960px);
+      background:rgba(10,15,26,.95); border:1px solid rgba(111,220,255,.38); backdrop-filter:blur(16px);
+      border-radius:999px; padding:11px 18px;
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      box-shadow:0 18px 46px rgba(0,0,0,.78);
+    }
+    .tray-txt { font-size:13px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6fdcff; }
+    .copy-btn { border:0; background:#fff; color:#050810; font-size:12.5px; font-weight:750; padding:7px 16px; border-radius:999px; cursor:pointer; white-space:nowrap; }
+
+    /* Focus Inspector Modal */
+    .modal {
+      position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .modal-box {
+      width:min(100%, 860px); background:#0d121d; border:1px solid rgba(255,255,255,.16);
+      border-radius:20px; overflow:hidden; box-shadow:0 28px 72px rgba(0,0,0,.85);
+    }
+    .modal-stage {
+      height:340px; background:var(--stage-bg); color:var(--stage-fg);
+      display:flex; align-items:center; justify-content:center; gap:34px; padding:32px;
+      border-bottom:1px solid var(--line); position:relative;
+    }
+    .modal-stage.photo-bg {
+      background-image:linear-gradient(rgba(5,8,15,.46), rgba(5,8,15,.56)), url('./assets/everest-summit-wide.jpg');
+      background-size:cover; background-position:center; color:#ffffff;
+    }
+    .modal-stage .mark-wrap { width:168px; height:168px; }
+    .modal-stage .mark-wrap svg { width:152px; height:152px; }
+    .modal-stage .wm-main { font-size:40px; }
+    .modal-stage .wm-main.wide { font-size:24px; }
+    .modal-foot {
+      padding:20px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+    }
+    .modal-foot h3 { font-size:17px; margin-bottom:4px; }
+    .modal-foot p { font-size:13px; color:var(--muted); max-width:520px; }
+    .modal-acts { display:flex; gap:8px; }
+
+    /* Lightbox for Space Lab Images */
+    .lb {
+      position:fixed; inset:0; z-index:110; background:rgba(2,4,9,.92); backdrop-filter:blur(12px);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; gap:14px;
+    }
+    .lb img { max-width:94vw; max-height:78vh; border-radius:12px; border:1px solid rgba(255,255,255,.18); }
+    .lb-bar { display:flex; align-items:center; gap:12px; color:#fff; font-size:14px; }
+
+    @media (max-width: 1080px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body class="mat-glass">
+  <img src="./assets/everest-summit-wide.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <!-- Shared Dynamic SVG Shader Defs (updated live by Material + Color Console!) -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+    <defs id="shared-defs">
+      <linearGradient id="ml-grad-main" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop id="stop-1" offset="0%" stop-color="#f8fafc" />
+        <stop id="stop-2" offset="52%" stop-color="#38bdf8" />
+        <stop id="stop-3" offset="100%" stop-color="#2563eb" />
+      </linearGradient>
+      <linearGradient id="ml-grad-accent" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop id="astop-1" offset="0%" stop-color="#38bdf8" />
+        <stop id="astop-2" offset="100%" stop-color="#f8fafc" />
+      </linearGradient>
+      <linearGradient id="ml-grad-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="28%" stop-color="#94a3b8" />
+        <stop offset="48%" stop-color="#0f172a" />
+        <stop offset="68%" stop-color="#e2e8f0" />
+        <stop offset="100%" stop-color="#475569" />
+      </linearGradient>
+      <linearGradient id="ml-grad-holo" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#67e8f9" />
+        <stop offset="35%" stop-color="#818cf8" />
+        <stop offset="68%" stop-color="#f472b6" />
+        <stop offset="100%" stop-color="#fbbf24" />
+      </linearGradient>
+      <linearGradient id="ml-grad-titan" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e5e7eb" />
+        <stop offset="45%" stop-color="#9ca3af" />
+        <stop offset="55%" stop-color="#6b7280" />
+        <stop offset="100%" stop-color="#d1d5db" />
+      </linearGradient>
+      <filter id="ml-glass-fx" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="blur" />
+        <feSpecularLighting in="blur" surfaceScale="5" specularConstant="0.85" specularExponent="22" lighting-color="#ffffff" result="spec">
+          <fePointLight x="-40" y="-60" z="120" />
+        </feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn" />
+        <feComposite in="SourceGraphic" in2="specIn" operator="arithmetic" k1="0" k2="1" k3="0.65" k4="0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="top-row">
+      <div class="title-box">
+        <h1>MockLife · 交互式 Logo 材质 × 颜色实验室</h1>
+        <small>全部 14 款核心 Logo（含找回重制的「百变怪」&amp;「第三版微掀一角」、锁选 C01-R/C01/C03/D03 及太空 Lab 先锋进化）实时一键换质感、换颜色、换背景</small>
+      </div>
+      <div class="sec-tabs">
+        <button type="button" class="stab active" data-view="lab">实时材质 × 颜色实验室 (14)</button>
+        <button type="button" class="stab" data-view="space">太空公司 &amp; 前沿 Lab 商标图鉴 (8)</button>
+        <a class="stab" href="logos_v2.html">工作室 3D 渲染终稿库 ↗</a>
+      </div>
+    </div>
+
+    <div class="console" id="console">
+      <div class="ctrl-line">
+        <span class="ctrl-lbl mono">01 质感</span>
+        <div class="pill-row" id="mat-row">
+          <button type="button" class="cbtn" data-mat="flat">纯平经典 Flat</button>
+          <button type="button" class="cbtn active" data-mat="glass">液态玻璃 Glass</button>
+          <button type="button" class="cbtn" data-mat="chrome">液态水银 Chrome</button>
+          <button type="button" class="cbtn" data-mat="titanium">拉丝钛金属 Titanium</button>
+          <button type="button" class="cbtn" data-mat="holo">极光镭射 Holo</button>
+          <button type="button" class="cbtn" data-mat="neon">微光霓虹 Neon</button>
+          <button type="button" class="cbtn" data-mat="emboss">热压浮雕 Emboss</button>
+          <button type="button" class="cbtn" data-mat="kinetic">动态呼吸 Kinetic</button>
+        </div>
+      </div>
+
+      <div class="ctrl-line">
+        <span class="ctrl-lbl mono">02 颜色</span>
+        <div class="pill-row" id="pal-row">
+          <button type="button" class="cbtn active" data-pal="cyan"><span class="sw-dot" style="background:linear-gradient(135deg,#f8fafc,#38bdf8,#2563eb)"></span>冰川电光蓝</button>
+          <button type="button" class="cbtn" data-pal="mono"><span class="sw-dot" style="background:linear-gradient(135deg,#ffffff,#64748b)"></span>极简纯黑白</button>
+          <button type="button" class="cbtn" data-pal="crimson"><span class="sw-dot" style="background:linear-gradient(135deg,#ffffff,#ff3b30,#ea580c)"></span>火箭朱红</button>
+          <button type="button" class="cbtn" data-pal="amber"><span class="sw-dot" style="background:linear-gradient(135deg,#fef08a,#f59e0b,#ea580c)"></span>日出晨曦金</button>
+          <button type="button" class="cbtn" data-pal="violet"><span class="sw-dot" style="background:linear-gradient(135deg,#e9d5ff,#a855f7,#4f46e5)"></span>百变幻紫</button>
+          <button type="button" class="cbtn" data-pal="emerald"><span class="sw-dot" style="background:linear-gradient(135deg,#a7f3d0,#10b981,#047857)"></span>雪松翡翠</button>
+          <button type="button" class="cbtn" data-pal="cobalt"><span class="sw-dot" style="background:linear-gradient(135deg,#bfdbfe,#2563eb,#1e3a8a)"></span>克莱因深蓝</button>
+          <input type="color" class="color-pick" id="custom-c2" value="#38bdf8" title="自定义主色调" />
+        </div>
+      </div>
+
+      <div class="ctrl-line">
+        <span class="ctrl-lbl mono">03 舞台</span>
+        <div class="pill-row" id="bg-row">
+          <button type="button" class="cbtn active" data-bg="dark">纯黑剧场</button>
+          <button type="button" class="cbtn" data-bg="white">纯白画廊</button>
+          <button type="button" class="cbtn" data-bg="warm">暖灰纸感</button>
+          <button type="button" class="cbtn" data-bg="photo">珠峰实景</button>
+          <button type="button" class="cbtn" data-bg="ios">iOS 桌面图标</button>
+        </div>
+        <span class="v-sep"></span>
+        <span class="ctrl-lbl mono" style="min-width:44px;">字标</span>
+        <div class="pill-row" id="wm-row">
+          <button type="button" class="cbtn active" data-wm="MockLife|FORMABLE WORLDS|std">MockLife</button>
+          <button type="button" class="cbtn" data-wm="MOCKLIFE|SPACE × EARTH|wide">宽字距 MOCKLIFE</button>
+          <button type="button" class="cbtn" data-wm="MockLife 寰行|REAL EARTH|std">MockLife 寰行</button>
+          <button type="button" class="cbtn" data-wm="Earth Online|BY MOCKLIFE|std">Earth Online</button>
+          <button type="button" class="cbtn" data-wm="NONE||std">仅看图形</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="view-lab">
+    <div class="cat-filters" id="cat-filters">
+      <button type="button" class="fbtn active" data-cat="all">全部 14 款交互 Logo</button>
+      <button type="button" class="fbtn" data-cat="ditto">★ 百变怪系列（复现 + 进化 3 款）</button>
+      <button type="button" class="fbtn" data-cat="peel">★ 第三版微掀一角（复现 + 进化 3 款）</button>
+      <button type="button" class="fbtn" data-cat="locked">★ 锁选四款深化（C01-R/C01/C03/D03 + Lab 进化 6 款）</button>
+      <button type="button" class="fbtn" data-cat="space">NEW · 太空公司 / 先锋 Lab 基因 (2 款)</button>
+    </div>
+    <div class="grid" id="logo-grid"></div>
+  </main>
+
+  <main class="wrap" id="view-space" hidden>
+    <div class="grid" id="space-grid"></div>
+  </main>
+
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt">实时切换上方质感/颜色，点击任意 Logo 可放大精调或下载 SVG；挑中编号直接复制发我锁定终稿。</div>
+    <button type="button" class="copy-btn" id="btn-copy">复制已选 Logo + 质感</button>
+  </div>
+
+  <!-- Focus Inspector Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-stage" id="modal-stage">
+        <div class="mark-wrap" id="modal-mark"></div>
+        <div class="wm-col" id="modal-wm">
+          <div class="wm-main" id="modal-wm-main">MockLife</div>
+          <div class="wm-sub mono" id="modal-wm-sub">FORMABLE WORLDS</div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <div>
+          <h3 id="modal-title"></h3>
+          <p id="modal-desc"></p>
+        </div>
+        <div class="modal-acts">
+          <button type="button" class="cbtn active" id="btn-dl-svg">下载当前矢量 SVG ↓</button>
+          <button type="button" class="cbtn" id="btn-close-modal">关闭 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox for Space Lab References -->
+  <div class="lb" id="lb" hidden>
+    <img id="lb-img" alt="" />
+    <div class="lb-bar">
+      <strong id="lb-title"></strong>
+      <a class="ext" id="lb-url" target="_blank" rel="noopener">打开原站看真实动效 ↗</a>
+      <button type="button" class="cbtn" id="lb-close">关闭 (Esc)</button>
+    </div>
+  </div>
+
+  <script>
+    const PALETTES = {
+      cyan:    ['#f8fafc', '#38bdf8', '#2563eb'],
+      mono:    ['#ffffff', '#cbd5e1', '#64748b'],
+      crimson: ['#ffffff', '#ff3b30', '#ea580c'],
+      amber:   ['#fef9c3', '#f59e0b', '#dc2626'],
+      violet:  ['#f3e8ff', '#a855f7', '#4f46e5'],
+      emerald: ['#d1fae5', '#10b981', '#047857'],
+      cobalt:  ['#dbeafe', '#3b82f6', '#1d4ed8']
+    };
+
+    // 14 True-Vector Interactive MockLife Marks (using fill="url(#ml-fill)" / stroke="url(#ml-fill)" dynamically!)
+    const LOGOS = [
+      // === 1. 百变怪系列 (3) ===
+      {
+        id:'DITTO-01', cat:'ditto', badge:'gold', tag:'★ 找回复现 · 百变怪',
+        anim:'anim-ditto',
+        title:'DITTO-01 · 经典「百变怪」液态共生体',
+        desc:'复现你早期认可的「百变怪」灵动构型：柔软却极克制的液态有机轮廓 + 一对极简唤醒微点，呼应 MockLife「化身万物分身、步入任意世界」的灵魂。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M23 35C21 20 35 13 46 21C53 26 57 16 69 18C82 20 87 33 82 46C78 56 89 67 80 77C72 86 58 83 50 84C40 85 25 87 19 76C13 65 21 56 17 47C14 40 24 41 23 35Z" fill="${f}"/>
+          <circle cx="39" cy="49" r="3.4" fill="var(--stage-bg)"/>
+          <circle cx="61" cy="49" r="3.4" fill="var(--stage-bg)"/>
+          <path d="M41 60C45 64 55 64 59 60" stroke="var(--stage-bg)" stroke-width="3.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id:'DITTO-02', cat:'ditto', badge:'new', tag:'NEW · 百变怪先锋抽象进化',
+        anim:'anim-ditto',
+        title:'DITTO-02 · Fluid Metaball "M" · 先锋水银百变体',
+        desc:'把「百变怪」去卡通化、升维成顶级先锋设计语言：两颗融汇拉丝的液态水银球体勾勒出抽象双峰 M 与无限共生形态，切到「液态水银 / 液态玻璃」质感极度惊艳。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M14 68C12 42 25 22 39 24C47 25 48 39 50 39C52 39 53 25 61 24C75 22 88 42 86 68C84 80 73 84 65 76C59 70 55 58 50 58C45 58 41 70 35 76C27 84 16 80 14 68Z" fill="${f}"/>
+          <path d="M22 57C34 49 45 52 50 50C55 48 66 51 78 43" stroke="var(--stage-bg)" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="34" cy="37" r="4.2" fill="${a}" opacity="0.92"/>
+          <circle cx="68" cy="36" r="2.8" fill="${a}" opacity="0.85"/>
+        </svg>`
+      },
+      {
+        id:'DITTO-03', cat:'ditto', badge:'new', tag:'NEW · 太空微重力液滴进化',
+        anim:'anim-ditto',
+        title:'DITTO-03 · Zero-G Morphing Orb · 微重力轨道百变滴',
+        desc:'结合 Varda 太空微重力实验室灵感：失重悬浮的液态地球微滴正变形长出雪山波峰，外绕一道极细太空监测轨道环——把百变怪变成硬核先锋 Lab 商标。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <ellipse cx="50" cy="52" rx="42" ry="15" transform="rotate(-18 50 52)" stroke="${a}" stroke-width="2.4" opacity="0.85"/>
+          <path d="M27 54C26 35 37 22 49 28C56 31 61 23 70 30C79 38 78 58 70 69C61 80 42 81 33 71C28 65 27 60 27 54Z" fill="${f}"/>
+          <path d="M10 62C28 53 72 44 90 39" stroke="${a}" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      // === 2. 第三版「微掀一角」系列 (3) ===
+      {
+        id:'PEEL-01', cat:'peel', badge:'gold', tag:'★ 找回复现 · 第三版掀角',
+        anim:'anim-peel',
+        title:'PEEL-01 · 经典「微掀一角」现实折叠门',
+        desc:'复现你认可的第三版核心创意：把屏幕一角轻轻掀起，露出底下隐藏的真实世界入口——极简、有巧思、一眼读懂「撕开屏幕走进真实地球」。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M22 14H72C79.7 14 86 20.3 86 28V56L56 86H22C14.3 86 14 79.7 14 72V28C14 20.3 14.3 14 22 14Z" fill="${f}"/>
+          <path d="M56 86V64C56 59.6 59.6 56 64 56H86L56 86Z" fill="${a}"/>
+          <path d="M62 84L84 62" stroke="var(--stage-bg)" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+        </svg>`
+      },
+      {
+        id:'PEEL-02', cat:'peel', badge:'new', tag:'NEW · 先锋折角露星环',
+        anim:'anim-peel',
+        title:'PEEL-02 · Lifted World Corner · 掀角露地球地平线',
+        desc:'在第三版微掀一角基础上升级空间叙事：右上角优雅向内卷折，露出的三角空间里藏着一颗发光微缩行星/地平线圆点，兼顾 App 图标厚重感与故事性。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <rect x="14" y="14" width="72" height="72" rx="18" stroke="${f}" stroke-width="4" opacity="0.28"/>
+          <path d="M32 14H52L86 48V68C86 78 78 86 68 86H32C22 86 14 78 14 68V32C14 22 22 14 32 14Z" fill="${f}"/>
+          <path d="M52 14V38C52 43.5 56.5 48 62 48H86L52 14Z" fill="${a}"/>
+          <circle cx="75" cy="25" r="5.5" fill="${a}"/>
+        </svg>`
+      },
+      {
+        id:'PEEL-03', cat:'peel', badge:'new', tag:'NEW · 宇航锐角双层门',
+        anim:'anim-peel',
+        title:'PEEL-03 · Architectural Fold Portal · 先锋建筑折叠门',
+        desc:'吸收 Black Forest Labs 与 Anduril 的凌厉几何切面：把掀角抽象为两片锐利错位的平行空间薄片，右下角凌厉掀起一道 45° 光缝，极具前沿 Lab 酷感。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M18 18H82V52L52 82H18V18Z" stroke="${f}" stroke-width="6.5" stroke-linejoin="miter"/>
+          <path d="M52 82V52H82" stroke="${a}" stroke-width="6.5" stroke-linejoin="miter"/>
+          <path d="M30 62L46 38L56 52L64 42" stroke="${f}" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+        </svg>`
+      },
+
+      // === 3. 锁选四款 + 太空/Lab 深化进化 (6) ===
+      {
+        id:'C01-R', cat:'locked', badge:'gold', tag:'★ 已锁选 · 莫比乌斯环',
+        anim:'anim-spin',
+        title:'C01-R · Twin-World Mobius Orbit · 平行莫比乌斯环',
+        desc:'你锁定保留的核心主标矢量交互版：连续无尽双环象征「现实自我 × 平行分身」穿越世界，切换液态玻璃 / 水银 / 镭射质感效果极强。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M27 33C17 33 11 41 11 50C11 59 17 67 27 67C39 67 45 56 50 50C55 44 61 33 73 33C83 33 89 41 89 50C89 59 83 67 73 67C61 67 55 56 50 50C45 44 39 33 27 33Z" stroke="${f}" stroke-width="10.5" stroke-linecap="round"/>
+          <path d="M43 58C48 53 52 47 57 42" stroke="${a}" stroke-width="4.2" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id:'C01-LAB', cat:'locked', badge:'new', tag:'NEW · Varda 太空六角环进化',
+        anim:'anim-spin',
+        title:'C01-LAB · Varda Hexagonal Orbital Knot · 太空六角交错环',
+        desc:'把 C01-R 的柔软双环注入 Varda Space 的航天工业几何：升级为精密六边形双轨交错结，保留平行世界语义的同时大幅提升硬核科技感与锐度。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <polygon points="50,11 84,30 84,70 50,89 16,70 16,30" stroke="${f}" stroke-width="6.5" stroke-linejoin="miter"/>
+          <path d="M31 41L50 30L69 41V59L50 70L31 59V41Z" stroke="${a}" stroke-width="5.5" stroke-linejoin="miter"/>
+          <path d="M50 11V30M84 70L69 59M16 70L31 59" stroke="${f}" stroke-width="4.5"/>
+        </svg>`
+      },
+      {
+        id:'C01', cat:'locked', badge:'gold', tag:'★ 已锁选 · 流体光环',
+        anim:'anim-spin',
+        title:'C01 · Orbital Fluid Ribbon · 经典单环流体',
+        desc:'你锁定保留的原版 C01 交互版：三段交织的连续轨道圆环，稳重耐看，在所有配色与材质下均零破绽。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="34" stroke="${f}" stroke-width="11" opacity="0.28"/>
+          <path d="M50 16A34 34 0 0 1 83 58" stroke="${f}" stroke-width="11" stroke-linecap="round"/>
+          <path d="M80 65A34 34 0 0 1 20 65" stroke="${a}" stroke-width="10" stroke-linecap="round"/>
+          <path d="M17 58A34 34 0 0 1 44 17" stroke="${f}" stroke-width="11" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id:'C03', cat:'locked', badge:'gold', tag:'★ 已锁选 · 地平线星环',
+        anim:'',
+        title:'C03 · 23.4° Horizon Prism Sphere · 地平线切面球',
+        desc:'你锁定保留的原版 C03 交互版：23.4° 倾斜行星上下半球，中央悬浮一道锐利发光地平线棱镜。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <g transform="rotate(-23.4 50 50)">
+            <path d="M18 43A32 32 0 0 1 82 43H18Z" fill="${f}"/>
+            <path d="M82 57A32 32 0 0 1 18 57H82Z" fill="${f}" opacity="0.55"/>
+            <rect x="8" y="47" width="84" height="6" rx="3" fill="${a}"/>
+          </g>
+        </svg>`
+      },
+      {
+        id:'D03', cat:'locked', badge:'gold', tag:'★ 已锁选 · Tempo 经纬球',
+        anim:'anim-spin',
+        title:'D03 · Precision Meridian Orbit · 瑞士极细经纬球',
+        desc:'你锁定保留的 Studio Dumbar / Tempo 经纬球交互版：4 道精密轨道弧 + 1 道动态断点彩色赤道环，换任何颜色都极高级。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="50" r="36" stroke="${f}" stroke-width="2.4"/>
+          <ellipse cx="50" cy="50" rx="18" ry="36" stroke="${f}" stroke-width="2.2"/>
+          <ellipse cx="50" cy="50" rx="36" ry="16" stroke="${f}" stroke-width="2.2"/>
+          <ellipse cx="50" cy="50" rx="38" ry="15" transform="rotate(-38 50 50)" stroke="${a}" stroke-width="3.8" stroke-dasharray="58 10 34 10"/>
+        </svg>`
+      },
+      {
+        id:'D03-LAB', cat:'locked', badge:'new', tag:'NEW · Palantir × Planet 星轨进化',
+        anim:'',
+        title:'D03-LAB · Palantir Planetary Cradle · 宇航星轨托球',
+        desc:'将 D03 与 Palantir / Planet Labs 顶级极简美学融合：一颗纯净核心星球悬浮于一道刚劲的半圆宇航轨道托弧之中，16px 识别度翻倍。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <circle cx="50" cy="40" r="22" stroke="${f}" stroke-width="7"/>
+          <circle cx="50" cy="40" r="7" fill="${a}"/>
+          <path d="M18 60A36 36 0 0 0 82 60" stroke="${f}" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="28" y1="86" x2="72" y2="86" stroke="${a}" stroke-width="4.5" stroke-linecap="round"/>
+        </svg>`
+      },
+
+      // === 4. NEW · 太空公司 & 先锋 Lab 基因新标 (2) ===
+      {
+        id:'LAB-01', cat:'space', badge:'new', tag:'NEW · Anduril × BFL 三棱山峰',
+        anim:'',
+        title:'LAB-01 · Tri-Blade Alpine Delta · 先锋三棱雪峰标',
+        desc:'结合 Anduril 三叶片工业三角与 Black Forest Labs 平行斜切山峰：极简三道锐利斜切构成高山与向前冲刺的空间箭头，硬核科技 Lab 气场拉满。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M50 12L86 78H14L50 12Z" stroke="${f}" stroke-width="6.5" stroke-linejoin="miter"/>
+          <path d="M34 78L57 38M50 78L66 50" stroke="${a}" stroke-width="6.5" stroke-linecap="square"/>
+        </svg>`
+      },
+      {
+        id:'LAB-02', cat:'space', badge:'new', tag:'NEW · Rocket Lab × SpaceX 穿刺 M',
+        anim:'',
+        title:'LAB-02 · Thrust Trajectory "M" · 火箭穿刺轨道 M',
+        desc:'致敬 Rocket Lab 红色尾焰穿刺 R 与 SpaceX 入轨弧：极简几何 MockLife 首字母 M 被一道凌厉的彩色轨道推力射线横向刺穿，极富爆发力与太空史诗感。',
+        render: (f, a) => `<svg viewBox="0 0 100 100" fill="none">
+          <path d="M18 78V24L50 56L82 24V78" stroke="${f}" stroke-width="8.5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M8 58L94 34" stroke="${a}" stroke-width="5.5" stroke-linecap="round"/>
+          <polygon points="94,34 80,31 84,43" fill="${a}"/>
+        </svg>`
+      }
+    ];
+
+    const SPACE_REFS = [
+      {
+        id:'SP01', name:'Rocket Lab · 红色火箭尾焰穿刺 R', cat:'太空发射巨头',
+        url:'https://rocketlabcorp.com/', img:'case_refs_labs/lab01_rocketlab.webp',
+        dna:'单色几何字母 + 一道高饱和色尾焰穿刺 → 对应 LAB-02',
+        desc:'全球第二大商业火箭公司：锋利白色火箭机身 R 字标被一笔猩红推力尾焰横向刺穿，配超宽字距 ROCKET LAB，霸气且零废话。'
+      },
+      {
+        id:'SP02', name:'Varda Space · 六角轨道结 × 太空地球网格', cat:'太空在轨制造',
+        url:'https://www.varda.com/', img:'case_refs_labs/lab02_varda.webp',
+        dna:'六边形双环交错结 + 地球微重力 → 对应 C01-LAB / DITTO-03',
+        desc:'全网设计圈公认最帅的太空创业公司：左上角六角双环结标极度耐看，官网用 1px 瑞士白线网格直接压在轨道地球地貌图上，高级感炸裂。'
+      },
+      {
+        id:'SP03', name:'Anduril · 三叶勒洛三角图腾', cat:'前沿国防科技 Lab',
+        url:'https://www.anduril.com/', img:'case_refs_labs/lab03_anduril.webp',
+        dna:'不可再减三叶交错三角 → 对应 LAB-01',
+        desc:'硅谷最酷的硬核科技独角兽之一：三片弧形几何带汇成字母 A 与倒 Y 负空间，纯黑白工业宣言排版极具压迫感与经典度。'
+      },
+      {
+        id:'SP04', name:'Black Forest Labs · 平行斜切雪峰标', cat:'顶流生成式 AI Lab',
+        url:'https://bfl.ai/', img:'case_refs_labs/lab04_bfl.webp',
+        dna:'锐利山峰轮廓 + 双平行斜切线 → 对应 LAB-01 / PEEL-03',
+        desc:'FLUX 缔造者：左上角三角形山峰被两道平行斜线切开，与 MockLife 的雪峰攀登主题简直异曲同工；暗场电影感官网也是 2026 顶流范本。'
+      },
+      {
+        id:'SP05', name:'Planet Labs · 极细青色星轨环 + 卫星地砖', cat:'全球卫星地球观测',
+        url:'https://www.planet.com/', img:'case_refs_labs/lab05_planet.webp',
+        dna:'极细单色轨道环 + 真实地球切片 → 对应 D03 / D03-LAB',
+        desc:'每天给全地球拍高清照的太空公司：极细青绿轨道圆环套住小写 planet.，克制科学，官网底部甚至有「Search. Explore. Act.」实景地球探索条。'
+      },
+      {
+        id:'SP06', name:'Relativity Space · 3D 打印点阵 V 字标', cat:'3D 打印火箭公司',
+        url:'https://www.relativityspace.com/', img:'case_refs_labs/lab06_relativity.webp',
+        dna:'单字母点阵替换法（把 V 换成 3D 点阵倒三角）',
+        desc:'用 3D 打印造火箭的公司：在无衬线字标 Relativity 中，只把字母 v 替换成由圆点组成的点阵三角，四两拨千斤讲清技术本质。'
+      },
+      {
+        id:'SP07', name:'Palantir · 极简球体 + 托月轨道弧', cat:'前沿数据与空间 AI',
+        url:'https://www.palantir.com/', img:'case_refs_labs/lab07_palantir.webp',
+        dna:'正圆 + 托弧（2 笔极简永恒符号）→ 对应 D03-LAB',
+        desc:'20 年未过时的顶级科技标：只用「一枚圆 + 一道承托弯弧」就建立起极高的神秘感与权威感。'
+      },
+      {
+        id:'SP08', name:'Cartesia · 6 射线分裂棱镜 + 瑞士白底', cat:'前沿实时语音 AI Lab',
+        url:'https://www.cartesia.ai/', img:'case_refs_labs/lab08_cartesia.webp',
+        dna:'6 射线非对称星芒 + 权威衬线大写字标',
+        desc:'2026 最受设计师追捧的 AI Lab 之一：高饱和翡翠绿分裂星芒标搭配高反差古典大写衬线体，在纸感瑞士网格上清新又具学术权威。'
+      }
+    ];
+
+    // State
+    let mat = 'glass';
+    let pal = 'cyan';
+    let customColor = null;
+    let bg = 'dark';
+    let wmText = 'MockLife', wmSub = 'FORMABLE WORLDS', wmStyle = 'std';
+    let catFilter = 'all';
+    const picked = new Set(['DITTO-01', 'PEEL-01', 'C01-R', 'D03']);
+    let currentModalId = null;
+
+    function getFillAndAccent() {
+      const [c1, c2, c3] = customColor ? ['#ffffff', customColor, customColor] : PALETTES[pal];
+      document.documentElement.style.setProperty('--c1', c1);
+      document.documentElement.style.setProperty('--c2', c2);
+      document.documentElement.style.setProperty('--c3', c3);
+
+      document.getElementById('stop-1').setAttribute('stop-color', c1);
+      document.getElementById('stop-2').setAttribute('stop-color', c2);
+      document.getElementById('stop-3').setAttribute('stop-color', c3);
+      document.getElementById('astop-1').setAttribute('stop-color', c2);
+      document.getElementById('astop-2').setAttribute('stop-color', c1);
+
+      const isLightBg = bg === 'white' || bg === 'warm';
+      if (mat === 'flat') {
+        const solid = pal === 'mono' && !customColor ? (isLightBg ? '#0a0c12' : '#ffffff') : c2;
+        const acc = pal === 'mono' && !customColor ? (isLightBg ? '#2563eb' : '#38bdf8') : (isLightBg ? '#0a0c12' : '#ffffff');
+        return { fill: solid, accent: acc, filterAttr: '' };
+      }
+      if (mat === 'chrome') return { fill: 'url(#ml-grad-chrome)', accent: c2, filterAttr: 'filter="url(#ml-glass-fx)"' };
+      if (mat === 'titanium') return { fill: 'url(#ml-grad-titan)', accent: c2, filterAttr: '' };
+      if (mat === 'holo') return { fill: 'url(#ml-grad-holo)', accent: 'url(#ml-grad-holo)', filterAttr: 'filter="url(#ml-glass-fx)"' };
+      if (mat === 'glass') return { fill: 'url(#ml-grad-main)', accent: 'url(#ml-grad-accent)', filterAttr: 'filter="url(#ml-glass-fx)"' };
+      if (mat === 'neon') return { fill: c2, accent: c1, filterAttr: '' };
+      if (mat === 'emboss') return { fill: isLightBg ? '#cbd5e1' : '#334155', accent: isLightBg ? '#94a3b8' : '#64748b', filterAttr: '' };
+      // kinetic
+      return { fill: 'url(#ml-grad-main)', accent: 'url(#ml-grad-accent)', filterAttr: 'filter="url(#ml-glass-fx)"' };
+    }
+
+    function applyStageTheme() {
+      const root = document.documentElement;
+      if (bg === 'dark') { root.style.setProperty('--stage-bg', '#05070c'); root.style.setProperty('--stage-fg', '#ffffff'); }
+      else if (bg === 'white') { root.style.setProperty('--stage-bg', '#ffffff'); root.style.setProperty('--stage-fg', '#0a0c12'); }
+      else if (bg === 'warm') { root.style.setProperty('--stage-bg', '#f3f1eb'); root.style.setProperty('--stage-fg', '#111214'); }
+      else { root.style.setProperty('--stage-bg', '#05070c'); root.style.setProperty('--stage-fg', '#ffffff'); }
+      document.body.className = 'mat-' + mat + ((bg === 'white' || bg === 'warm') ? ' bg-light' : '');
+    }
+
+    function buildSvg(logo) {
+      const { fill, accent, filterAttr } = getFillAndAccent();
+      let raw = logo.render(fill, accent);
+      if (filterAttr) raw = raw.replace('<svg ', `<svg ${filterAttr} `);
+      if (logo.anim && mat === 'kinetic') raw = raw.replace('<svg ', `<svg class="${logo.anim}" `);
+      return raw;
+    }
+
+    function renderLogos() {
+      applyStageTheme();
+      const stageExtra = bg === 'photo' ? ' photo-bg' : (bg === 'ios' ? ' ios-bg' : '');
+      const items = catFilter === 'all' ? LOGOS : LOGOS.filter(l => l.cat === catFilter);
+      const grid = document.getElementById('logo-grid');
+
+      grid.innerHTML = items.map(l => {
+        const on = picked.has(l.id);
+        const svg = buildSvg(l);
+        const tagCls = l.badge === 'new' ? 'ctag new' : (l.badge === 'gold' ? 'ctag gold' : 'ctag');
+        const hideWm = wmText === 'NONE' || bg === 'ios';
+        return `
+          <article class="card${on ? ' picked' : ''}">
+            <div class="stage${stageExtra}" data-inspect="${l.id}">
+              <div class="stage-grid-bg"></div>
+              <span class="cid mono">${l.id}</span>
+              <span class="${tagCls}">${l.tag}</span>
+              <div class="mark-wrap">${svg}</div>
+              <div class="wm-col"${hideWm ? ' hidden' : ''}>
+                <div class="wm-main${wmStyle === 'wide' ? ' wide' : ''}">${wmText}</div>
+                <div class="wm-sub mono">${wmSub}</div>
+              </div>
+            </div>
+            <div class="micro-bar">
+              <div class="micro-icons">
+                <div class="m-ios" title="32px iOS App Icon">${svg}</div>
+                <div class="m-fav" title="18px Browser Favicon">${svg}</div>
+                <span>App 图标 &amp; 极小标签实测</span>
+              </div>
+              <span class="mono" style="opacity:.75">${mat.toUpperCase()}</span>
+            </div>
+            <div class="body">
+              <h2>${l.title}</h2>
+              <p>${l.desc}</p>
+              <div class="foot">
+                <button type="button" class="pick-btn${on ? ' on' : ''}" data-pick="${l.id}">${on ? '✓ 已入选清单' : '☆ 加入候选'}</button>
+                <button type="button" class="inspect-btn" data-inspect="${l.id}">放大 / 导出 SVG</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (currentModalId) openModal(currentModalId);
+      renderTray();
+    }
+
+    function renderSpace() {
+      const grid = document.getElementById('space-grid');
+      grid.innerHTML = SPACE_REFS.map(s => `
+        <article class="card">
+          <div class="lab-shot" data-zoom="${s.id}">
+            <img src="${s.img}" alt="${s.name}" />
+            <span class="cid mono">${s.id}</span>
+            <span class="ctag">${s.cat}</span>
+          </div>
+          <div class="body">
+            <div class="row-top">
+              <h2>${s.name}</h2>
+              <a class="ext" href="${s.url}" target="_blank" rel="noopener">原站 ↗</a>
+            </div>
+            <span class="dna-pill">${s.dna}</span>
+            <p>${s.desc}</p>
+            <div class="foot">
+              <button type="button" class="pick-btn${picked.has(s.id) ? ' on' : ''}" data-pick="${s.id}">${picked.has(s.id) ? '✓ 已选中灵感' : '★ 选中此太空/Lab 基因'}</button>
+              <button type="button" class="inspect-btn" data-zoom="${s.id}">看大图</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const l = LOGOS.find(x => x.id === id);
+      if (!l) return;
+      currentModalId = id;
+      const ms = document.getElementById('modal-stage');
+      ms.className = 'modal-stage' + (bg === 'photo' ? ' photo-bg' : '');
+      document.getElementById('modal-mark').innerHTML = buildSvg(l);
+      const wmEl = document.getElementById('modal-wm');
+      wmEl.hidden = wmText === 'NONE';
+      const mainEl = document.getElementById('modal-wm-main');
+      mainEl.textContent = wmText;
+      mainEl.className = 'wm-main' + (wmStyle === 'wide' ? ' wide' : '');
+      document.getElementById('modal-wm-sub').textContent = wmSub;
+      document.getElementById('modal-title').textContent = `${l.id} · ${l.title}`;
+      document.getElementById('modal-desc').textContent = l.desc;
+      document.getElementById('modal').hidden = false;
+    }
+
+    function renderTray() {
+      const txt = document.getElementById('tray-txt');
+      if (!picked.size) {
+        txt.innerHTML = '点击「☆ 加入候选」挑出你最中意的 Logo，搭配上方质感/颜色，一键复制发我！';
+        return;
+      }
+      txt.innerHTML = `当前质感 <strong>${mat.toUpperCase()}</strong> · 配色 <strong>${customColor || pal}</strong> · 已选 (${picked.size}) → <strong>${[...picked].join(', ')}</strong>`;
+    }
+
+    // Event Delegation
+    document.getElementById('logo-grid').addEventListener('click', e => {
+      const pBtn = e.target.closest('[data-pick]');
+      if (pBtn) {
+        const id = pBtn.dataset.pick;
+        if (picked.has(id)) picked.delete(id); else picked.add(id);
+        renderLogos();
+        return;
+      }
+      const ins = e.target.closest('[data-inspect]');
+      if (ins) openModal(ins.dataset.inspect);
+    });
+
+    document.getElementById('space-grid').addEventListener('click', e => {
+      const pBtn = e.target.closest('[data-pick]');
+      if (pBtn) {
+        const id = pBtn.dataset.pick;
+        if (picked.has(id)) picked.delete(id); else picked.add(id);
+        renderSpace(); renderTray();
+        return;
+      }
+      const z = e.target.closest('[data-zoom]');
+      if (z) {
+        const s = SPACE_REFS.find(x => x.id === z.dataset.zoom);
+        if (!s) return;
+        document.getElementById('lb-img').src = s.img;
+        document.getElementById('lb-title').textContent = `${s.id} · ${s.name}`;
+        document.getElementById('lb-url').href = s.url;
+        document.getElementById('lb').hidden = false;
+      }
+    });
+
+    document.getElementById('mat-row').addEventListener('click', e => {
+      const b = e.target.closest('[data-mat]'); if (!b) return;
+      mat = b.dataset.mat;
+      document.querySelectorAll('#mat-row .cbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderLogos();
+    });
+    document.getElementById('pal-row').addEventListener('click', e => {
+      const b = e.target.closest('[data-pal]'); if (!b) return;
+      pal = b.dataset.pal; customColor = null;
+      document.querySelectorAll('#pal-row .cbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderLogos();
+    });
+    document.getElementById('custom-c2').addEventListener('input', e => {
+      customColor = e.target.value;
+      document.querySelectorAll('#pal-row .cbtn').forEach(x => x.classList.remove('active'));
+      renderLogos();
+    });
+    document.getElementById('bg-row').addEventListener('click', e => {
+      const b = e.target.closest('[data-bg]'); if (!b) return;
+      bg = b.dataset.bg;
+      document.querySelectorAll('#bg-row .cbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderLogos();
+    });
+    document.getElementById('wm-row').addEventListener('click', e => {
+      const b = e.target.closest('[data-wm]'); if (!b) return;
+      [wmText, wmSub, wmStyle] = b.dataset.wm.split('|');
+      document.querySelectorAll('#wm-row .cbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderLogos();
+    });
+    document.getElementById('cat-filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-cat]'); if (!b) return;
+      catFilter = b.dataset.cat;
+      document.querySelectorAll('#cat-filters .fbtn').forEach(x => x.classList.toggle('active', x === b));
+      renderLogos();
+    });
+
+    document.querySelectorAll('[data-view]').forEach(t => t.addEventListener('click', () => {
+      const v = t.dataset.view;
+      document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x === t));
+      document.getElementById('view-lab').hidden = v !== 'lab';
+      document.getElementById('view-space').hidden = v !== 'space';
+      document.getElementById('console').hidden = v !== 'lab';
+    }));
+
+    document.getElementById('btn-dl-svg').addEventListener('click', () => {
+      const l = LOGOS.find(x => x.id === currentModalId); if (!l) return;
+      const defs = document.getElementById('shared-defs').outerHTML;
+      const svgInner = buildSvg(l).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace('>', `>${defs}`);
+      const blob = new Blob([svgInner], { type: 'image/svg+xml' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `MockLife_${l.id}_${mat}_${pal}.svg`;
+      a.click();
+    });
+
+    const closeModal = () => { document.getElementById('modal').hidden = true; currentModalId = null; };
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    document.getElementById('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+    const closeLb = () => { document.getElementById('lb').hidden = true; };
+    document.getElementById('lb-close').addEventListener('click', closeLb);
+    document.getElementById('lb').addEventListener('click', e => { if (e.target.id === 'lb') closeLb(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeLb(); } });
+
+    document.getElementById('btn-copy').addEventListener('click', async () => {
+      const txt = `MockLife Logo 选型：${[...picked].join(', ')} | 偏好质感：${mat} | 配色：${customColor || pal} | 舞台：${bg}`;
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      const btn = document.getElementById('btn-copy');
+      btn.textContent = '已复制，直接粘贴发我 ✓';
+      setTimeout(() => btn.textContent = '复制已选 Logo + 质感', 2200);
+    });
+
+    renderSpace();
+    renderLogos();
+  </script>
+</body>
+</html>
