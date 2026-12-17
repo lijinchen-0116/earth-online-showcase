@@ -5,78 +5,146 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#06080f" />
   <link rel="icon" href="data:," />
-  <title>MockLife · 全部 54 款历史 Logo 一页总览筛选库</title>
+  <title>MockLife · 全部 61 款 Logo 总览筛选库（含原始 FINAL 5 百变怪/掀角/双曲薄片 × 5色3材质 + 全部新标）</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     [hidden] { display:none !important; }
     :root {
       --bg:#06080f; --panel:#0d121d; --card:#101624; --line:rgba(255,255,255,.10);
-      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399;
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --gold:#e5b776;
     }
     body {
       background:var(--bg); color:var(--fg);
       font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
-      -webkit-font-smoothing:antialiased; padding-bottom:100px;
+      -webkit-font-smoothing:antialiased; padding-bottom:104px;
     }
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .squircle { border-radius:22.5%; overflow:hidden; }
 
-    /* Sticky Top Control Bar */
+    /* Sticky Header */
     .topbar {
-      position:sticky; top:0; z-index:40;
-      background:rgba(7,10,17,.95); backdrop-filter:blur(16px);
-      border-bottom:1px solid var(--line);
-      padding:12px 22px;
+      position:sticky; top:0; z-index:45;
+      background:rgba(7,10,17,.96); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line); padding:11px 20px;
     }
-    .top-in { max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
-    .top-row { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
-    .title-box h1 { font-size:17px; font-weight:750; letter-spacing:-.015em; }
-    .title-box small { display:block; font-size:12px; color:var(--muted); margin-top:2px; }
+    .top-in { max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:9px; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .title-box h1 { font-size:16.5px; font-weight:750; letter-spacing:-.015em; }
+    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
 
-    .right-ctl { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .right-ctl { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
     .seg {
       display:inline-flex; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.12);
       border-radius:999px; padding:2px; gap:2px;
     }
     .seg button {
       border:0; background:transparent; color:#94a3b8; font-size:11.5px; font-weight:650;
-      padding:5px 10px; border-radius:999px; cursor:pointer; transition:.14s;
+      padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s;
     }
     .seg button.active { background:#fff; color:#050810; }
     .nav-link {
       border:1px solid rgba(111,220,255,.35); background:rgba(56,189,248,.12); color:#bae6fd;
-      text-decoration:none; font-size:11.5px; font-weight:650; padding:6px 12px; border-radius:999px;
+      text-decoration:none; font-size:11.5px; font-weight:650; padding:5px 11px; border-radius:999px;
       white-space:nowrap;
     }
     .nav-link:hover { background:rgba(56,189,248,.24); color:#fff; }
 
-    /* Filter Pills Row */
     .filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
     .fbtn {
       border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cbd5e1;
-      font-size:12px; font-weight:600; padding:5px 12px; border-radius:999px;
+      font-size:11.5px; font-weight:650; padding:5px 11px; border-radius:999px;
       cursor:pointer; transition:.14s; display:inline-flex; align-items:center; gap:5px;
     }
     .fbtn:hover { background:rgba(255,255,255,.10); color:#fff; }
     .fbtn.active { background:#fff; border-color:#fff; color:#060910; font-weight:750; }
-    .fbtn.kept-tab { border-color:rgba(52,211,153,.42); color:#a7f3d0; background:rgba(52,211,153,.10); }
+    .fbtn.gold-tab { border-color:rgba(229,183,118,.45); color:#f3d29e; background:rgba(229,183,118,.10); }
+    .fbtn.gold-tab.active { background:#e5b776; border-color:#e5b776; color:#1a1206; }
+    .fbtn.kept-tab { border-color:rgba(52,211,153,.45); color:#a7f3d0; background:rgba(52,211,153,.10); }
     .fbtn.kept-tab.active { background:#34d399; border-color:#34d399; color:#032016; }
 
-    /* Grid */
-    .wrap { max-width:1440px; margin:0 auto; padding:20px 22px 0; }
-    .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+    .wrap { max-width:1440px; margin:0 auto; padding:20px 20px 0; display:flex; flex-direction:column; gap:28px; }
+
+    /* FINAL 5 Original Studio Section */
+    .f5-panel {
+      background:linear-gradient(180deg, rgba(229,183,118,.07), rgba(16,22,36,.92) 32%);
+      border:1px solid rgba(229,183,118,.28); border-radius:20px; padding:18px;
+    }
+    .sec-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .sec-bar h2 { font-size:15.5px; font-weight:750; color:#fff; }
+    .sec-bar small { display:block; font-size:11.5px; color:#94a3b8; margin-top:2px; }
+
+    .f5-ctl { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .sw-btn {
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04); color:#e2e8f0;
+      font-size:11px; font-weight:600; padding:4px 9px; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:5px; transition:.14s;
+    }
+    .sw-btn:hover { border-color:rgba(255,255,255,.35); }
+    .sw-btn.active { border-color:var(--gold); background:rgba(229,183,118,.18); color:#fff; }
+    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid rgba(255,255,255,.35); }
+
+    .f5-grid { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; }
+    .f5-card {
+      background:#0e131e; border:1.5px solid rgba(255,255,255,.11); border-radius:16px;
+      padding:14px; display:flex; flex-direction:column; gap:11px; transition:.16s;
+    }
+    .f5-card:hover { border-color:rgba(229,183,118,.55); transform:translateY(-2px); }
+    .f5-card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.5); }
+
+    .f5-head { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+    .f5-num { font-size:10.5px; font-weight:750; color:#f3d29e; }
+    .f5-name { font-size:14px; font-weight:750; color:#fff; margin-top:2px; }
+    .risk-pill {
+      font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap;
+      background:rgba(255,255,255,.07); color:#cbd5e1;
+    }
+    .risk-pill.safe { background:rgba(52,211,153,.16); color:#6ee7b7; }
+    .risk-pill.warn { background:rgba(251,191,36,.16); color:#fde047; }
+    .risk-pill.danger { background:rgba(239,68,68,.20); color:#fca5a5; }
+
+    .f5-stage {
+      border-radius:13px; padding:14px 10px;
+      background:#f7f6f2; border:1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:center; gap:14px; cursor:pointer;
+    }
+    body.f5-dark .f5-stage { background:#090b10; }
+    .f5-hero { width:108px; height:108px; flex:0 0 auto; box-shadow:0 10px 24px rgba(0,0,0,.28); }
+    .f5-hero img, .f5-hero svg { width:100%; height:100%; display:block; object-fit:cover; }
+    .f5-micro { display:flex; flex-direction:column; align-items:center; gap:6px; }
+    .f5-m42 { width:42px; height:42px; box-shadow:0 4px 10px rgba(0,0,0,.22); }
+    .f5-m26 { width:26px; height:26px; box-shadow:0 3px 8px rgba(0,0,0,.22); }
+    .f5-m42 img, .f5-m42 svg, .f5-m26 img, .f5-m26 svg { width:100%; height:100%; display:block; object-fit:cover; }
+
+    .f5-mats { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+    .f5-mt {
+      border:1px solid rgba(255,255,255,.10); border-radius:10px; padding:5px 4px;
+      background:rgba(255,255,255,.03); cursor:pointer;
+      display:flex; flex-direction:column; align-items:center; gap:4px;
+    }
+    .f5-mt.active { border-color:var(--gold); background:rgba(229,183,118,.14); }
+    .f5-mt .mt-pic { width:38px; height:38px; }
+    .f5-mt .mt-pic img, .f5-mt .mt-pic svg { width:100%; height:100%; display:block; object-fit:cover; }
+    .f5-mt span { font-size:9.5px; color:#94a3b8; }
+    .f5-mt.active span { color:#fff; font-weight:650; }
+
+    .f5-desc { font-size:11px; color:#9fb0c7; line-height:1.5; flex:1; }
+
+    /* Standard 56-Logo Grid */
+    .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:15px; }
     .card {
       background:var(--card); border:1.5px solid var(--line); border-radius:15px;
       overflow:hidden; display:flex; flex-direction:column; transition:.16s ease;
-      position:relative;
     }
     .card:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
     .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.45); }
 
     .stage {
-      position:relative; height:186px; padding:20px 16px;
+      position:relative; height:180px; padding:18px 14px;
       display:flex; align-items:center; justify-content:center; gap:14px;
       cursor:pointer; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.08);
-      transition:background .2s ease, color .2s ease;
     }
     .stage.st-dark { background:#05070c; color:#ffffff; }
     .stage.st-light { background:#f8fafc; color:#0a0c12; }
@@ -85,58 +153,54 @@
 
     .cid {
       position:absolute; top:10px; left:10px; z-index:2;
-      font-size:10.5px; font-weight:750; padding:3px 8px; border-radius:999px;
-      background:rgba(6,9,16,.78); border:1px solid rgba(255,255,255,.20); color:#fff;
+      font-size:10px; font-weight:750; padding:3px 8px; border-radius:999px;
+      background:rgba(6,9,16,.80); border:1px solid rgba(255,255,255,.20); color:#fff;
     }
     .ctag {
       position:absolute; top:10px; right:10px; z-index:2;
       font-size:10px; font-weight:700; padding:3px 8px; border-radius:999px;
-      background:rgba(6,9,16,.76); border:1px solid rgba(255,255,255,.16); color:#cbd5e1;
+      background:rgba(6,9,16,.78); border:1px solid rgba(255,255,255,.16); color:#cbd5e1;
     }
     .ctag.gold { color:#fde047; border-color:rgba(250,204,21,.4); }
 
-    .mark {
-      width:84px; height:84px; flex:0 0 auto;
-      display:flex; align-items:center; justify-content:center;
-      transition:transform .25s ease;
-    }
+    .mark { width:82px; height:82px; flex:0 0 auto; display:flex; align-items:center; justify-content:center; transition:transform .25s ease; }
     .stage:hover .mark { transform:scale(1.05); }
-    .mark img { width:84px; height:84px; object-fit:contain; border-radius:14px; display:block; }
-    .mark svg { width:72px; height:72px; display:block; }
+    .mark img { width:82px; height:82px; object-fit:contain; border-radius:14px; display:block; }
+    .mark svg { width:70px; height:70px; display:block; }
 
     .wm { display:flex; flex-direction:column; gap:3px; min-width:0; }
     body.hide-wm .wm { display:none; }
-    body.hide-wm .mark { width:112px; height:112px; }
-    body.hide-wm .mark img { width:112px; height:112px; }
-    body.hide-wm .mark svg { width:94px; height:94px; }
-    .wm strong { font-size:19px; font-weight:700; letter-spacing:-.02em; line-height:1.05; white-space:nowrap; }
-    .wm strong.wide { font-size:13px; letter-spacing:.26em; text-transform:uppercase; }
+    body.hide-wm .mark { width:110px; height:110px; }
+    body.hide-wm .mark img { width:110px; height:110px; }
+    body.hide-wm .mark svg { width:92px; height:92px; }
+    .wm strong { font-size:18.5px; font-weight:700; letter-spacing:-.02em; line-height:1.05; white-space:nowrap; }
+    .wm strong.wide { font-size:12.5px; letter-spacing:.26em; text-transform:uppercase; }
     .wm small { font-size:8.5px; letter-spacing:.18em; opacity:.55; text-transform:uppercase; white-space:nowrap; }
 
     .body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
     .body h2 { font-size:13.5px; font-weight:700; color:#fff; line-height:1.35; }
     .body p { font-size:11.5px; color:#9fb0c7; line-height:1.5; flex:1; }
-    .acts { display:flex; align-items:center; gap:7px; margin-top:6px; }
+    .acts { display:flex; align-items:center; gap:7px; margin-top:4px; }
     .pick-btn {
       flex:1; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#e2e8f0;
-      font-size:12px; font-weight:650; padding:7px 10px; border-radius:999px; cursor:pointer; transition:.14s;
+      font-size:12px; font-weight:650; padding:6px 10px; border-radius:999px; cursor:pointer; transition:.14s;
     }
     .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
     .pick-btn.on { background:rgba(52,211,153,.22); border-color:var(--ok); color:#a7f3d0; }
     .zoom-btn {
       border:1px solid rgba(255,255,255,.14); background:transparent; color:#94a3b8;
-      font-size:11.5px; padding:7px 10px; border-radius:999px; cursor:pointer;
+      font-size:11px; padding:6px 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
     }
     .zoom-btn:hover { color:#fff; border-color:rgba(255,255,255,.35); }
 
-    /* Floating Bottom Selection Tray */
+    /* Bottom Floating Selection Tray */
     .tray {
       position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
-      width:min(calc(100% - 28px), 1060px);
+      width:min(calc(100% - 28px), 1120px);
       background:rgba(10,15,26,.96); border:1px solid rgba(52,211,153,.45); backdrop-filter:blur(16px);
       border-radius:999px; padding:10px 16px;
       display:flex; align-items:center; justify-content:space-between; gap:12px;
-      box-shadow:0 18px 46px rgba(0,0,0,.82);
+      box-shadow:0 18px 46px rgba(0,0,0,.84);
     }
     .tray-txt { font-size:12.5px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
     .tray-txt strong { color:#6ee7b7; }
@@ -148,7 +212,7 @@
     .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
     .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
 
-    /* Lightbox Modal */
+    /* Zoom Lightbox */
     .modal {
       position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(14px);
       display:flex; align-items:center; justify-content:center; padding:24px;
@@ -163,27 +227,43 @@
     }
     .mstage.st-dark { background:#05070c; color:#ffffff; }
     .mstage.st-light { background:#f8fafc; color:#0a0c12; }
-    .mstage img { width:170px; height:170px; object-fit:contain; border-radius:24px; }
-    .mstage svg { width:146px; height:146px; }
-    .mstage .mwm strong { font-size:36px; display:block; line-height:1.05; }
-    .mstage .mwm strong.wide { font-size:22px; letter-spacing:.28em; text-transform:uppercase; }
+    .mstage img { width:178px; height:178px; object-fit:contain; border-radius:26px; }
+    .mstage svg { width:150px; height:150px; }
+    .mstage .mwm strong { font-size:34px; display:block; line-height:1.05; }
+    .mstage .mwm strong.wide { font-size:21px; letter-spacing:.28em; text-transform:uppercase; }
     .mstage .mwm small { font-size:11px; letter-spacing:.22em; opacity:.55; }
     .mfoot { padding:18px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
     .mfoot h3 { font-size:16px; margin-bottom:4px; }
     .mfoot p { font-size:12.5px; color:#94a3b8; max-width:460px; }
 
-    @media (max-width: 1220px) { .grid { grid-template-columns:repeat(3, 1fr); } }
-    @media (max-width: 860px) { .grid { grid-template-columns:repeat(2, 1fr); } }
-    @media (max-width: 560px) { .grid { grid-template-columns:1fr; } }
+    @media (max-width: 1320px) { .f5-grid { grid-template-columns:repeat(3, 1fr); } }
+    @media (max-width: 1180px) { .grid { grid-template-columns:repeat(3, 1fr); } }
+    @media (max-width: 820px) { .f5-grid, .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 540px) { .f5-grid, .grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
+  <!-- Eagerly preload all 13 original FINAL 5 renders for zero-error instant Canvas color grading -->
+  <img id="pre-s01_matte" src="./logo_final5/s01_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-s01_metal" src="./logo_final5/s01_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-s01_glass" src="./logo_final5/s01_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-s01_dark" src="./logo_final5/s01_dark.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-n03_matte" src="./logo_final5/n03_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-n03_metal" src="./logo_final5/n03_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-n03_glass" src="./logo_final5/n03_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-p09_matte" src="./logo_final5/p09_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-p09_metal" src="./logo_final5/p09_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-p09_glass" src="./logo_final5/p09_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-b00_matte" src="./logo_final5/b00_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-b00_metal" src="./logo_final5/b00_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-b00_glass" src="./logo_final5/b00_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+
   <header class="topbar">
     <div class="top-in">
       <div class="top-row">
         <div class="title-box">
-          <h1>MockLife · 全部 54 款已做 Logo 一页总览筛选库</h1>
-          <small>汇总历次创作的全部 Logo（已剔除有版权风险的百变怪）。直接点击卡片勾选「保留」→ 底部一键复制发我，我们留下一批后再集中精修！</small>
+          <h1>MockLife · 全部 61 款已做 Logo 完整总览筛选库（已同步原始 FINAL 5 全量原图）</h1>
+          <small>已完整接入你刚才发的 <code>design-preview/logos</code> 原始 5 大定稿（含 00A/00B 百变怪、S01-B 42% 黄金掀角、N03 香槟钛莫比乌斯环、P09-1 悬浮双曲薄片 × 5 色系 3 材质），与后续 56 款放在同一页统一勾选保留！</small>
         </div>
         <div class="right-ctl">
           <div class="seg" id="bg-seg">
@@ -200,20 +280,53 @@
       </div>
 
       <div class="filters" id="filters">
-        <button type="button" class="fbtn active" data-cat="all">全部 (54)</button>
-        <button type="button" class="fbtn" data-cat="locked">★ 已锁选核心 (6)</button>
-        <button type="button" class="fbtn" data-cat="classic">经典单色大厂基因 (6)</button>
+        <button type="button" class="fbtn active" data-cat="all">全部 (61)</button>
+        <button type="button" class="fbtn gold-tab" data-cat="final5">★ 原始 FINAL 5 · 百变怪/掀角/莫比乌斯/双曲 (5)</button>
+        <button type="button" class="fbtn" data-cat="locked">新轮锁选核心 (6)</button>
+        <button type="button" class="fbtn" data-cat="classic">经典单色大厂基因 (7)</button>
         <button type="button" class="fbtn" data-cat="rga">R/GA 3D 微缩星球 (3)</button>
-        <button type="button" class="fbtn" data-cat="studio">工作室精修 &amp; 历史版 (12)</button>
-        <button type="button" class="fbtn" data-cat="peel">微掀一角 &amp; 太空 Lab (7)</button>
-        <button type="button" class="fbtn" data-cat="vec20">早期 20 款矢量全集 (20)</button>
-        <button type="button" class="fbtn kept-tab" data-cat="picked" id="tab-picked">✓ 只看已保留 (4)</button>
+        <button type="button" class="fbtn" data-cat="studio">工作室历史版 (13)</button>
+        <button type="button" class="fbtn" data-cat="peel">掀角 &amp; 太空 Lab (7)</button>
+        <button type="button" class="fbtn" data-cat="vec20">早期 20 款矢量 (20)</button>
+        <button type="button" class="fbtn kept-tab" data-cat="picked" id="tab-picked">✓ 只看已保留</button>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <div class="grid" id="grid"></div>
+    <!-- SECTION 1: Original FINAL 5 Brand Configurator (100% authentic 5 colors × 3 materials) -->
+    <section class="f5-panel" id="sec-final5">
+      <div class="sec-bar">
+        <div>
+          <h2>一、原始 FINAL 5 品牌选配工作台（来自 MockLife/design-preview/logos 原版 13 张精修图）</h2>
+          <small>支持实时切换原版 5 大保时捷/V10 高定色系 × 3 种材质（哑光 / 车漆金属 / 液态玻璃）· 点击卡片或「保留此款」直接加入统一保留清单</small>
+        </div>
+        <div class="f5-ctl">
+          <div class="f5-ctl" id="f5-colors"></div>
+          <div class="seg" id="f5-mats">
+            <button type="button" data-mat="matte" class="active">哑光 Matte</button>
+            <button type="button" data-mat="metallic">金属 Metallic</button>
+            <button type="button" data-mat="glass">玻璃 Glass</button>
+          </div>
+          <div class="seg" id="f5-stage">
+            <button type="button" data-st="paper" class="active">暖白纸</button>
+            <button type="button" data-st="dark">碳黑台</button>
+          </div>
+        </div>
+      </div>
+      <div class="f5-grid" id="f5-grid"></div>
+    </section>
+
+    <!-- SECTION 2: All 56 Newer Studio & Vector Logos -->
+    <section id="sec-others">
+      <div class="sec-bar" style="margin-bottom:16px;">
+        <div>
+          <h2>二、后续各轮全部 56 款 Logo（新轮锁选 + 经典单色标 + 3D 星球 + 工作室历史版 + 太空 Lab + 早期 20 款矢量）</h2>
+          <small>与上方原始 FINAL 5 共用同一份保留清单；点任意卡片即可勾选保留</small>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
   </main>
 
   <div class="tray">
@@ -242,34 +355,220 @@
   </div>
 
   <script>
-    const ALL_LOGOS = [{"id": "C01-R", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/c01_refined_orbit.webp", "wm": "std", "title": "C01-R · 平行世界莫比乌斯环（暗场）", "desc": "之前锁定保留核心款：无尽流体莫比乌斯双环，象征现实自我 × 平行世界。"}, {"id": "C01-R2", "cat": "locked", "catZh": "已锁选核心", "stage": "light", "kind": "img", "img": "./logo_studio/c01r2_mobius_daylight.webp", "wm": "std", "title": "C01-R2 · 莫比乌斯环（纯白昼间版）", "desc": "C01-R 配套纯白底精修版，适配浅色画廊官网与浅色 App 图标。"}, {"id": "D03", "cat": "locked", "catZh": "已锁选核心", "stage": "light", "kind": "img", "img": "./logo_studio/dumbar_03_tempo_white.webp", "wm": "wide", "title": "D03 · 瑞士极细经纬球标（纯白）", "desc": "之前锁定保留核心款：Studio Dumbar / Tempo 极细几何经纬轨道球。"}, {"id": "D03-R", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/d03r_tempo_dark.webp", "wm": "wide", "title": "D03-R · 极细经纬球标（纯黑暗场版）", "desc": "D03 配套纯黑暗场精修版，霓虹青色赤道线在黑底极具呼吸感。"}, {"id": "C01", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_01_ribbon.webp", "wm": "std", "title": "C01 · 流体光环（原版锁定）", "desc": "之前锁定保留原版：COLLINS 立体折光单环流体。"}, {"id": "C03", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_03_horizon.webp", "wm": "std", "title": "C03 · 地平线星环（原版锁定）", "desc": "之前锁定保留原版：倾斜行星切面与发光地平线棱镜。"}, {"id": "M01", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m01_orbital_m.webp", "wm": "wide", "title": "M01 · 宇航轨道飞弧 M（SpaceX 基因）", "desc": "单色钛金属 MockLife 几何 M 字母，右翼化为冲向轨道的飞弧。"}, {"id": "M02", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "img", "img": "./logo_studio/classic_m02_horizon_circle.webp", "wm": "std", "title": "M02 · 错位地平线实心球（Apple 基因）", "desc": "极简黑白纯圆被一道微错位的锐利地平线切分，16px 识别度满分。"}, {"id": "M03", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m03_slashed_sphere.webp", "wm": "wide", "title": "M03 · 23.4° 地轴破界球（Grok × NASA 基因）", "desc": "纯黑金属实心圆被地球 23.4° 倾斜白光轨道一刀破界。"}, {"id": "M04", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "img", "img": "./logo_studio/classic_m04_neuralink_m.webp", "wm": "std", "title": "M04 · 极简交错双峰 M（Neuralink 基因）", "desc": "极致收敛的几何交错双峰 M，纯黑白一笔成型、工业经典。"}, {"id": "M05", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m05_eclipse_portal.webp", "wm": "wide", "title": "M05 · 阿尔忒弥斯星蚀（Apple × NASA）", "desc": "暗黑行星剪影后透出一弯精准星蚀光弧，神秘克制。"}, {"id": "M06", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><rect x=\"8\" y=\"20\" width=\"12\" height=\"32\" rx=\"2\" fill=\"currentColor\"/><rect x=\"26\" y=\"10\" width=\"12\" height=\"42\" rx=\"2\" fill=\"currentColor\"/><rect x=\"44\" y=\"20\" width=\"12\" height=\"32\" rx=\"2\" fill=\"currentColor\"/><rect x=\"26\" y=\"10\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#2563eb\"/></svg>", "wm": "std", "title": "M06 · 模块化山脊图腾（Figure × Mistral 矢量）", "desc": "三根等宽几何柱勾勒出雪山峰顶与字母 M，顶部一抹克莱因蓝点睛。"}, {"id": "R01", "cat": "rga", "catZh": "3D 微缩星球", "stage": "dark", "kind": "img", "img": "./logo_studio/r01_alpine_planet_dark.webp", "wm": "std", "title": "R01 · 暗场 3D 珠峰微缩星球", "desc": "R/GA 3D 风格：微缩立体真实雪峰地貌包裹成一颗悬浮暗场行星。"}, {"id": "R02", "cat": "rga", "catZh": "3D 微缩星球", "stage": "light", "kind": "img", "img": "./logo_studio/r02_alpine_planet_white.webp", "wm": "wide", "title": "R02 · 纯白 3D 浮雕地形地球", "desc": "纯白石膏雕塑感 3D 地球地形浮雕，极简画廊与硬件感拉满。"}, {"id": "R03", "cat": "rga", "catZh": "3D 微缩星球", "stage": "dark", "kind": "img", "img": "./logo_studio/r03_crystal_micro_earth.webp", "wm": "std", "title": "R03 · 光学水晶微缩地球", "desc": "R/GA × COLLINS 融合：透明玻璃球体内部封装真实山海地貌。"}, {"id": "C03-R", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/c03_refined_horizon.webp", "wm": "std", "title": "C03-R · 银弧地轴星环（精修版）", "desc": "C03 的精修版本：银蓝冷光星环与更锐利的行星切面。"}, {"id": "C02-R", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/c02_mocklife_m.webp", "wm": "std", "title": "C02-R · 几何双峰水晶 M", "desc": "重做后的多面体水晶双峰 M，呼应 MockLife 首字母与雪山。"}, {"id": "D01", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/dumbar_01_meridian.webp", "wm": "std", "title": "D01 · 立体动力学经纬球", "desc": "Studio Dumbar 动力学风格立体折射经纬球体。"}, {"id": "D02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/dumbar_02_kinetic_m.webp", "wm": "std", "title": "D02 · 动力学平行光带 M", "desc": "7 道平行流体光带组成的动感字母 M。"}, {"id": "C02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_02_portal.webp", "wm": "std", "title": "C02 · 空间拱门光环（原版）", "desc": "第一轮 COLLINS 方向的空间传送拱门立体标。"}, {"id": "C04", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/collins_04_peak.webp", "wm": "std", "title": "C04 · 冰峰流体结（浅色版）", "desc": "浅色背景下的冰川雪峰流体扭结符号。"}, {"id": "K01", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/koto_01_pinloop.webp", "wm": "std", "title": "K01 · 朱红探索坐标（Koto 风格）", "desc": "消费级高饱和朱红地标环，亲和力与记忆度强。"}, {"id": "K02", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/koto_02_eo_petal.webp", "wm": "std", "title": "K02 · 钴蓝双世界玉石（Koto 风格）", "desc": "圆润钴蓝双片交叠符号，适合消费级社交 App 图标。"}, {"id": "V01", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M32 10L55 52H9L32 10Z\" stroke=\"currentColor\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/><path d=\"M32 28L43 52H21L32 28Z\" fill=\"currentColor\"/></svg>", "wm": "std", "title": "V01 · 中空山巅三角（Vercel 基因）", "desc": "不可再减的纯几何双层三角，代表可步入的山峰与门户。"}, {"id": "V02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M12 36A20 20 0 0 1 52 36H12Z\" fill=\"currentColor\"/><rect x=\"12\" y=\"42\" width=\"40\" height=\"4.5\" fill=\"currentColor\"/><rect x=\"20\" y=\"51\" width=\"24\" height=\"4\" fill=\"currentColor\" opacity=\"0.5\"/></svg>", "wm": "std", "title": "V02 · 日出地平线（Vercel 基因）", "desc": "极简半圆地平线与两道渐隐等高线。"}, {"id": "P01", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><rect x=\"10\" y=\"10\" width=\"44\" height=\"44\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M19 42L27 22L32 34L37 22L45 42\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"miter\"/></svg>", "wm": "wide", "title": "P01 · 奢华宽字距铭牌 M（Porsche 基因）", "desc": "极细方框几何 M 铭牌配超宽字距大写字标。"}, {"id": "BASE-0", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 40 40\" fill=\"none\"><circle cx=\"20\" cy=\"20\" r=\"13\" stroke=\"currentColor\" stroke-width=\"1.8\"/><ellipse cx=\"20\" cy=\"20\" rx=\"18.5\" ry=\"6.2\" transform=\"rotate(-34 20 20)\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/></svg>", "wm": "std", "title": "BASE-0 · 早期原版行星轨道环", "desc": "最早官网左上角使用的经典单圆 + 34° 斜轨道环基线标。"}, {"id": "PEEL-01", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M22 14H72C79.7 14 86 20.3 86 28V56L56 86H22C14.3 86 14 79.7 14 72V28C14 20.3 14.3 14 22 14Z\" fill=\"currentColor\"/><path d=\"M56 86V64C56 59.6 59.6 56 64 56H86L56 86Z\" fill=\"#38bdf8\"/><path d=\"M62 84L84 62\" stroke=\"#05070c\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.55\"/></svg>", "wm": "std", "title": "PEEL-01 · 第三版「微掀一角」现实折叠门", "desc": "掀起屏幕一角露出真实世界入口，简洁有巧思。"}, {"id": "PEEL-02", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"18\" stroke=\"currentColor\" stroke-width=\"4\" opacity=\"0.28\"/><path d=\"M32 14H52L86 48V68C86 78 78 86 68 86H32C22 86 14 78 14 68V32C14 22 22 14 32 14Z\" fill=\"currentColor\"/><path d=\"M52 14V38C52 43.5 56.5 48 62 48H86L52 14Z\" fill=\"#38bdf8\"/><circle cx=\"75\" cy=\"25\" r=\"5.5\" fill=\"#38bdf8\"/></svg>", "wm": "std", "title": "PEEL-02 · 掀角露地球星点", "desc": "右上角折开露出隐藏行星圆点，兼顾 App 图标完整外框。"}, {"id": "PEEL-03", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M18 18H82V52L52 82H18V18Z\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M52 82V52H82\" stroke=\"#38bdf8\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M30 62L46 38L56 52L64 42\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"/></svg>", "wm": "wide", "title": "PEEL-03 · 先锋建筑折叠门", "desc": "凌厉几何折角配内部雪峰折线，前沿 Lab 硬核气质。"}, {"id": "C01-LAB", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><polygon points=\"50,11 84,30 84,70 50,89 16,70 16,30\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M31 41L50 30L69 41V59L50 70L31 59V41Z\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/><path d=\"M50 11V30M84 70L69 59M16 70L31 59\" stroke=\"currentColor\" stroke-width=\"4.5\"/></svg>", "wm": "wide", "title": "C01-LAB · Varda 太空六角交错环", "desc": "借鉴 Varda Space 的航天六角双轨交错结。"}, {"id": "D03-LAB", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><circle cx=\"50\" cy=\"40\" r=\"22\" stroke=\"currentColor\" stroke-width=\"7\"/><circle cx=\"50\" cy=\"40\" r=\"7\" fill=\"#38bdf8\"/><path d=\"M18 60A36 36 0 0 0 82 60\" stroke=\"currentColor\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"86\" x2=\"72\" y2=\"86\" stroke=\"#38bdf8\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></svg>", "wm": "wide", "title": "D03-LAB · Palantir × Planet 宇航星轨托球", "desc": "极简核心星球悬浮于刚劲的半圆宇航轨道托弧之上。"}, {"id": "LAB-01", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M50 12L86 78H14L50 12Z\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M34 78L57 38M50 78L66 50\" stroke=\"#38bdf8\" stroke-width=\"6.5\" stroke-linecap=\"square\"/></svg>", "wm": "wide", "title": "LAB-01 · Anduril × BFL 三棱雪峰标", "desc": "三道锐利斜切构成高山与向前冲刺的空间箭头。"}, {"id": "LAB-02", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M18 78V24L50 56L82 24V78\" stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"/><path d=\"M8 58L94 34\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><polygon points=\"94,34 80,31 84,43\" fill=\"#38bdf8\"/></svg>", "wm": "wide", "title": "LAB-02 · Rocket Lab 火箭穿刺轨道 M", "desc": "几何 M 被一道凌厉推力轨道射线横向刺穿。"}, {"id": "L01", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M9.2 20.5A15.5 15.5 0 0 1 38.8 20.5\" stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\n  <path d=\"M38.8 27.5A15.5 15.5 0 0 1 9.2 27.5\" stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\n  <line x1=\"6\" y1=\"24\" x2=\"42\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L01 · 视界光圈（Horizon Aperture）", "desc": "厚重几何圆环被一道水平视界光缝切开，16px 极小尺寸下依然极具辨识度。（风格：Apple × Leica）"}, {"id": "L02", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M24 6C14.059 6 6 14.059 6 24C6 33.941 14.059 42 24 42C33.941 42 42 33.941 42 24C42 14.059 33.941 6 24 6ZM18 39.2V23C18 19.686 20.686 17 24 17C27.314 17 30 19.686 30 23V39.2C28.12 39.72 26.1 40 24 40C21.9 40 19.88 39.72 18 39.2Z\" fill=\"currentColor\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"2.6\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L02 · 步入之门（Step-Inside Arch）", "desc": "在纯粹的行星圆盘中雕出一道向内步入的建筑拱门，直指「走进世界」。（风格：Architectural Luxury）"}, {"id": "L03", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M20.5 8.2A16.2 16.2 0 0 0 20.5 39.8V8.2Z\" fill=\"currentColor\"/>\n  <path d=\"M27.5 8.2A16.2 16.2 0 0 1 27.5 39.8V8.2Z\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n  <line x1=\"24\" y1=\"6\" x2=\"24\" y2=\"42\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L03 · 经线裂门（Meridian Threshold）", "desc": "左右两半行星沿本初子午线克制分离，透出一道纯粹的维度光缝。（风格：World Labs × Monopo）"}, {"id": "L04", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M13 24C13 16.5 18.5 11 26 11C33.5 11 39 16.5 39 24C39 31.5 33.5 37 26 37H14C10.7 37 8 34.3 8 31C8 27.7 10.7 25 14 25H31\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"31\" cy=\"25\" r=\"2.8\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L04 · 莫比乌斯环（Mobius Spatial Loop）", "desc": "一根连续折叠的空间丝带，象征可无限漫游的真实地球维度。（风格：Continuous Space）"}, {"id": "L05", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M7 33C7 20 14 9 25 9C35.5 9 41 16.5 41 26.5C41 35 33.5 40 23 40C13.5 40 7 38 7 33Z\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <path d=\"M13 31C13 22 18 14.5 25.5 14.5C32.5 14.5 36 19.5 36 26C36 31.8 31 35 23.5 35C17 35 13 34 13 31Z\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <path d=\"M19.5 28.5C19.5 23.8 22.5 20 26.5 20C30 20 31.5 22.6 31.5 25.8C31.5 28.8 29 30.5 24.8 30.5C21.5 30.5 19.5 30 19.5 28.5Z\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L05 · 等高线山峰（Contour Summit）", "desc": "三层平滑等高线自然汇聚于珠峰主峰点，极具户外与空间品牌气质。（风格：Swiss Cartography）"}, {"id": "L06", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"24\" cy=\"24\" r=\"14.5\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <line x1=\"24\" y1=\"4.5\" x2=\"24\" y2=\"14\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"24\" y1=\"34\" x2=\"24\" y2=\"43.5\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"4.5\" y1=\"24\" x2=\"14\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"34\" y1=\"24\" x2=\"43.5\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"3.4\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L06 · 光学准星地球（Optical Reticle）", "desc": "借鉴徕卡光学测距仪的极细准星与圆环，传达真实坐标级的空间精度。（风格：Leica × Anduril）"}, {"id": "L07", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g transform=\"rotate(-23.4 24 24)\">\n    <path d=\"M8 21.5A16 16 0 0 1 40 21.5H8Z\" fill=\"currentColor\"/>\n    <path d=\"M40 26.5A16 16 0 0 1 8 26.5H40Z\" fill=\"currentColor\" opacity=\"0.32\"/>\n    <line x1=\"6\" y1=\"24\" x2=\"42\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  </g>\n</svg>", "wm": "std", "title": "L07 · 23.4° 地轴切面（Axial 23.4° Slice）", "desc": "以地球真实的 23.4° 黄赤交角利落切开纯圆，冷静、高级、充满力量感。（风格：Sculptural Minimal）"}, {"id": "L08", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"16\" y=\"8\" width=\"16\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"10\" y=\"15\" width=\"28\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"7\" y=\"22\" width=\"34\" height=\"4.2\" rx=\"2.1\" fill=\"#38bdf8\"/>\n  <rect x=\"10\" y=\"29\" width=\"28\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"16\" y=\"36\" width=\"16\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L08 · 纬线切片球（Latitude Bands）", "desc": "五条长短精确渐变的水平纬带构成视觉球体，致敬经典科技巨头徽标美学。（风格：IBM × Swiss Classic）"}, {"id": "L09", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"19\" cy=\"24\" r=\"13\" fill=\"currentColor\"/>\n  <circle cx=\"29\" cy=\"24\" r=\"13\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n  <path d=\"M24 12.1A13 13 0 0 1 24 35.9A13 13 0 0 1 24 12.1Z\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L09 · 双界日食（Dual-World Eclipse）", "desc": "两个交叠的行星圆面，隐喻真实物理世界与可步入数字空间的精准重合。（风格：Luxury Frontier Tech）"}, {"id": "L10", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"22.5\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"2.2\" opacity=\"0.38\"/>\n  <circle cx=\"25.5\" cy=\"24\" r=\"13.5\" stroke=\"#38bdf8\" stroke-width=\"2.2\" opacity=\"0.82\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n</svg>", "wm": "std", "title": "L10 · 色散棱镜环（Prism Dispersion Ring）", "desc": "三道微偏移的精密弧线营造光学玻璃色散韵律，极度轻盈前卫。（风格：Monopo × Optical）"}, {"id": "L11", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M5 24C10 14.5 16.8 10.5 24 10.5C31.2 10.5 38 14.5 43 24C38 33.5 31.2 37.5 24 37.5C16.8 37.5 10 33.5 5 24Z\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"6.8\" fill=\"currentColor\"/>\n  <circle cx=\"26.2\" cy=\"21.8\" r=\"2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L11 · 凝视视窗（Vision Lens Portal）", "desc": "极简几何透镜包裹悬浮行星内核，克制而具有艺术画廊般的记忆点。（风格：Editorial Avant-Garde）"}, {"id": "L12", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"11\" stroke=\"currentColor\" stroke-width=\"3\"/>\n  <path d=\"M8.5 28.5C15 22 22 22 27.5 26C32.5 29.6 36.5 27.5 39.5 24\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L12 · 液态地平窗（Liquid Window Pill）", "desc": "圆润通透的液态视窗内置一条舒展的地平线曲面，天生适合 iOS 图标。（风格：Apple-Native Warmth）"}, {"id": "L13", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M37.5 16.5A15.5 15.5 0 1 0 37.5 31.5\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n  <line x1=\"16\" y1=\"24\" x2=\"39\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L13 · EO 几何连字（EO Circular Ligature）", "desc": "将几何 E 与行星外圆 O 合二为一，一眼读出 Earth Online 品牌缩写。（风格：Pentagram Identity）"}, {"id": "L14", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"24\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"4\"/>\n  <line x1=\"9\" y1=\"39\" x2=\"39\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <circle cx=\"38.5\" cy=\"9.5\" r=\"3.2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L14 · 行星斜切 Ø（Orbital Ø Slash）", "desc": "极简大圆环配一道锐利行星轨道斜线与卫星节点，兼具北欧极简与先锋科技感。（风格：Nordic × xAI）"}, {"id": "L15", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M24 6C14.059 6 6 14.059 6 24C6 33.941 14.059 42 24 42C33.941 42 42 33.941 42 24C42 14.059 33.941 6 24 6ZM18 17H40.4V21.2H18V17ZM18 26.8H40.4V31H18V26.8Z\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L15 · 负空间 E 球（Carved Sphere E）", "desc": "浑厚实心圆球用两道锐利负空间切出抽象字母 E，极具旗舰消费品牌气场。（风格：Bold Monolith）"}, {"id": "L16", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"8\" y=\"9\" width=\"32\" height=\"7\" rx=\"3.5\" fill=\"currentColor\"/>\n  <rect x=\"8\" y=\"20.5\" width=\"23\" height=\"7\" rx=\"3.5\" fill=\"#38bdf8\"/>\n  <rect x=\"8\" y=\"32\" width=\"14\" height=\"7\" rx=\"3.5\" fill=\"currentColor\"/>\n  <circle cx=\"35.5\" cy=\"35.5\" r=\"3.5\" fill=\"currentColor\" opacity=\"0.45\"/>\n</svg>", "wm": "std", "title": "L16 · 可塑层叠地形（Formable Terraces）", "desc": "阶梯状可塑地形层叠构成抽象 F/E，同时承载母公司 Formable Worlds 与地形意象。（风格：Formable Worlds）"}, {"id": "L17", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"24\" cy=\"24\" rx=\"18\" ry=\"8\" transform=\"rotate(-32 24 24)\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <ellipse cx=\"24\" cy=\"24\" rx=\"18\" ry=\"8\" transform=\"rotate(32 24 24)\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.45\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"4\" fill=\"currentColor\"/>\n  <circle cx=\"38.2\" cy=\"15.2\" r=\"2.6\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L17 · 引力双星轨（Twin Orbit Nodes）", "desc": "两条错落倾角椭圆轨道环绕核心交汇，既有科学理性又不失生命张力。（风格：DeepMind × OpenAI）"}, {"id": "L18", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"17\" cy=\"11\" r=\"2.1\" fill=\"currentColor\" opacity=\"0.55\"/>\n  <circle cx=\"24\" cy=\"10\" r=\"2.6\" fill=\"currentColor\" opacity=\"0.8\"/>\n  <circle cx=\"31\" cy=\"11\" r=\"2.1\" fill=\"currentColor\" opacity=\"0.55\"/>\n  <circle cx=\"11\" cy=\"17.5\" r=\"2.4\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"19\" cy=\"17.5\" r=\"3.4\" fill=\"currentColor\"/>\n  <circle cx=\"29\" cy=\"17.5\" r=\"3.4\" fill=\"currentColor\"/>\n  <circle cx=\"37\" cy=\"17.5\" r=\"2.4\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"9.5\" cy=\"25\" r=\"2.6\" fill=\"currentColor\" opacity=\"0.75\"/>\n  <circle cx=\"18\" cy=\"25\" r=\"3.8\" fill=\"currentColor\"/>\n  <circle cx=\"27.5\" cy=\"25\" r=\"4.1\" fill=\"#38bdf8\"/>\n  <circle cx=\"37.5\" cy=\"25\" r=\"2.8\" fill=\"currentColor\" opacity=\"0.8\"/>\n  <circle cx=\"13\" cy=\"32.5\" r=\"2.5\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"21.5\" cy=\"32.5\" r=\"3.3\" fill=\"currentColor\"/>\n  <circle cx=\"31\" cy=\"32.5\" r=\"3.1\" fill=\"currentColor\"/>\n  <circle cx=\"24\" cy=\"38.5\" r=\"2.3\" fill=\"currentColor\" opacity=\"0.6\"/>\n</svg>", "wm": "std", "title": "L18 · 点阵矩阵地球（Halftone Dot Globe）", "desc": "以大小渐变的极简圆点阵列构成光学球体，极具工业设计大师气质。（风格：Nothing × Dieter Rams）"}, {"id": "L19", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M10 29A14 14 0 0 1 38 29H10Z\" fill=\"currentColor\"/>\n  <line x1=\"6\" y1=\"33.5\" x2=\"42\" y2=\"33.5\" stroke=\"#38bdf8\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n  <line x1=\"13\" y1=\"39\" x2=\"35\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.4\"/>\n</svg>", "wm": "std", "title": "L19 · 地平线晨弧（Rising Horizon Arc）", "desc": "一轮从极细地平线升起的纯粹半圆，象征探索真实世界的新开端。（风格：Daylight × Timeless）"}, {"id": "L20", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M7 15H20.5M7 24H18.5M7 33H20.5M7 15V33\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"square\"/>\n  <circle cx=\"32.5\" cy=\"24\" r=\"9.2\" stroke=\"currentColor\" stroke-width=\"3.2\"/>\n  <circle cx=\"32.5\" cy=\"24\" r=\"2.2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L20 · 纯粹定制字标（Pure Orbital Wordmark）", "desc": "极致自信的纯字标体系：无需多余图形，仅凭定制 EO 几何比例立住高端品牌感。（风格：Aesop × xAI）"}];
-    const STORE_KEY = "mocklife_logo_keep_v1";
+    const F5_COLORS = [
+      { id:'glacier', name:'冰川蓝', dot:'#6FA8C8', main:'#6FA8C8', hi:'#B9DDF0', deep:'#497B9B', accent:'#E5B776' },
+      { id:'forest',  name:'森林绿', dot:'#275D53', main:'#2F6F62', hi:'#7AB8A8', deep:'#1B433B', accent:'#DFB97C', targetHue:162, satMul:1.05, lightMul:0.88, tintRGB:[47,111,98], tintStrength:0.34 },
+      { id:'gentian', name:'龙胆蓝', dot:'#284E8A', main:'#335E9E', hi:'#8EB2E6', deep:'#1C3661', accent:'#C6D8EC', targetHue:218, satMul:1.25, lightMul:0.88, tintRGB:[44,86,152], tintStrength:0.36 },
+      { id:'chalk',   name:'粉笔灰钛', dot:'#B9B5AC', main:'#9BA0A8', hi:'#E2E4E8', deep:'#646A73', accent:'#D9CBB6', targetHue:210, satMul:0.14, lightMul:1.04, tintRGB:[182,180,174], tintStrength:0.28 },
+      { id:'carmine', name:'胭脂酒红', dot:'#8C2F3B', main:'#9E3A47', hi:'#DE8E98', deep:'#631D27', accent:'#E3BA7D', targetHue:350, satMul:1.12, lightMul:0.90, tintRGB:[152,52,66], tintStrength:0.35 }
+    ];
+    const F5_MATS = [
+      { id:'matte', short:'哑光 Matte' },
+      { id:'metallic', short:'金属 Metallic' },
+      { id:'glass', short:'玻璃 Glass' }
+    ];
+    const FINAL5 = [
+      {
+        id:'00A', num:'01 · 00A', name:'圆润山丘百变怪', risk:'warn', riskTxt:'🟠 商用须去宝可梦化',
+        desc:'原版纯矢量圆润山丘轮廓与微笑五官，无缝支持 5 色系 × 3 材质切换。',
+        type:'svg00a'
+      },
+      {
+        id:'00B', num:'02 · 00B', name:'松弛波浪百变怪', risk:'danger', riskTxt:'🔴 版权高风险 · 参考',
+        desc:'原版松弛 6 瓣波浪轮廓（哑光 / 金属车漆 / 液态玻璃三态）；宝可梦异色同色，商用须彻底重构。',
+        type:'img', keys:{ matte:'b00_matte', metallic:'b00_metal', glass:'b00_glass' }, colorMode:'chromatic'
+      },
+      {
+        id:'S01-B', num:'03 · S01-B', name:'42% 黄金掀角', risk:'safe', riskTxt:'🟢 低风险',
+        desc:'原版第三版黄金 42% 掀角，露出底层碳黑香槟金 3D 网格；支持暖纸/碳黑/金属/玻璃 4 态。',
+        type:'img', keys:{ matte:'s01_matte', metallic:'s01_metal', glass:'s01_glass', matte_dark:'s01_dark' }, hasDarkMatte:true, colorMode:'subtle'
+      },
+      {
+        id:'N03', num:'04 · N03 (M-03)', name:'喷砂香槟钛莫比乌斯环', risk:'warn', riskTxt:'🟡 零抄袭 · 须查重',
+        desc:'原版优雅开放式单圈大弧度：哑光暖陶 / 喷砂香槟钛金 / 液态玻璃三态 × 精密 3D 坐标网格。',
+        type:'img', keys:{ matte:'n03_matte', metallic:'n03_metal', glass:'n03_glass' }, colorMode:'subtle'
+      },
+      {
+        id:'P09-1', num:'05 · P09-1', name:'悬浮双曲薄片雕塑', risk:'safe', riskTxt:'🟢 最安全 · 极推荐',
+        desc:'原版扎哈建筑级悬浮双曲马鞍薄片：暖白陶瓷×冰蓝底 / 全拉丝银钛 / 焦散液态玻璃三态。',
+        type:'img', keys:{ matte:'p09_matte', metallic:'p09_metal', glass:'p09_glass' }, colorMode:'subtle'
+      }
+    ];
+
+    const OTHER_LOGOS = [{"id": "C01-R", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/c01_refined_orbit.webp", "wm": "std", "title": "C01-R · 平行世界莫比乌斯环（暗场）", "desc": "之前锁定保留核心款：无尽流体莫比乌斯双环，象征现实自我 × 平行世界。"}, {"id": "C01-R2", "cat": "locked", "catZh": "已锁选核心", "stage": "light", "kind": "img", "img": "./logo_studio/c01r2_mobius_daylight.webp", "wm": "std", "title": "C01-R2 · 莫比乌斯环（纯白昼间版）", "desc": "C01-R 配套纯白底精修版，适配浅色画廊官网与浅色 App 图标。"}, {"id": "D03", "cat": "locked", "catZh": "已锁选核心", "stage": "light", "kind": "img", "img": "./logo_studio/dumbar_03_tempo_white.webp", "wm": "wide", "title": "D03 · 瑞士极细经纬球标（纯白）", "desc": "之前锁定保留核心款：Studio Dumbar / Tempo 极细几何经纬轨道球。"}, {"id": "D03-R", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/d03r_tempo_dark.webp", "wm": "wide", "title": "D03-R · 极细经纬球标（纯黑暗场版）", "desc": "D03 配套纯黑暗场精修版，霓虹青色赤道线在黑底极具呼吸感。"}, {"id": "C01", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_01_ribbon.webp", "wm": "std", "title": "C01 · 流体光环（原版锁定）", "desc": "之前锁定保留原版：COLLINS 立体折光单环流体。"}, {"id": "C03", "cat": "locked", "catZh": "已锁选核心", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_03_horizon.webp", "wm": "std", "title": "C03 · 地平线星环（原版锁定）", "desc": "之前锁定保留原版：倾斜行星切面与发光地平线棱镜。"}, {"id": "M01", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m01_orbital_m.webp", "wm": "wide", "title": "M01 · 宇航轨道飞弧 M（SpaceX 基因）", "desc": "单色钛金属 MockLife 几何 M 字母，右翼化为冲向轨道的飞弧。"}, {"id": "M02", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "img", "img": "./logo_studio/classic_m02_horizon_circle.webp", "wm": "std", "title": "M02 · 错位地平线实心球（Apple 基因）", "desc": "极简黑白纯圆被一道微错位的锐利地平线切分，16px 识别度满分。"}, {"id": "M03", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m03_slashed_sphere.webp", "wm": "wide", "title": "M03 · 23.4° 地轴破界球（Grok × NASA 基因）", "desc": "纯黑金属实心圆被地球 23.4° 倾斜白光轨道一刀破界。"}, {"id": "M04", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "img", "img": "./logo_studio/classic_m04_neuralink_m.webp", "wm": "std", "title": "M04 · 极简交错双峰 M（Neuralink 基因）", "desc": "极致收敛的几何交错双峰 M，纯黑白一笔成型、工业经典。"}, {"id": "M04-B", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "img", "img": "./logo_studio/classic_m04b_inf_m.webp", "wm": "std", "title": "M04-B · 深蓝钛金属无限环 M（补齐原图）", "desc": "单根深海蓝钛金属带一笔扭转成上方 M 双峰与下方 ∞ 无限环。"}, {"id": "M05", "cat": "classic", "catZh": "经典单色标", "stage": "dark", "kind": "img", "img": "./logo_studio/classic_m05_eclipse_portal.webp", "wm": "wide", "title": "M05 · 阿尔忒弥斯星蚀（Apple × NASA）", "desc": "暗黑行星剪影后透出一弯精准星蚀光弧，神秘克制。"}, {"id": "M06", "cat": "classic", "catZh": "经典单色标", "stage": "light", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><rect x=\"8\" y=\"20\" width=\"12\" height=\"32\" rx=\"2\" fill=\"currentColor\"/><rect x=\"26\" y=\"10\" width=\"12\" height=\"42\" rx=\"2\" fill=\"currentColor\"/><rect x=\"44\" y=\"20\" width=\"12\" height=\"32\" rx=\"2\" fill=\"currentColor\"/><rect x=\"26\" y=\"10\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#2563eb\"/></svg>", "wm": "std", "title": "M06 · 模块化山脊图腾（Figure × Mistral 矢量）", "desc": "三根等宽几何柱勾勒出雪山峰顶与字母 M，顶部一抹克莱因蓝点睛。"}, {"id": "R01", "cat": "rga", "catZh": "3D 微缩星球", "stage": "dark", "kind": "img", "img": "./logo_studio/r01_alpine_planet_dark.webp", "wm": "std", "title": "R01 · 暗场 3D 珠峰微缩星球", "desc": "R/GA 3D 风格：微缩立体真实雪峰地貌包裹成一颗悬浮暗场行星。"}, {"id": "R02", "cat": "rga", "catZh": "3D 微缩星球", "stage": "light", "kind": "img", "img": "./logo_studio/r02_alpine_planet_white.webp", "wm": "wide", "title": "R02 · 纯白 3D 浮雕地形地球", "desc": "纯白石膏雕塑感 3D 地球地形浮雕，极简画廊与硬件感拉满。"}, {"id": "R03", "cat": "rga", "catZh": "3D 微缩星球", "stage": "dark", "kind": "img", "img": "./logo_studio/r03_crystal_micro_earth.webp", "wm": "std", "title": "R03 · 光学水晶微缩地球", "desc": "R/GA × COLLINS 融合：透明玻璃球体内部封装真实山海地貌。"}, {"id": "C03-R", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/c03_refined_horizon.webp", "wm": "std", "title": "C03-R · 银弧地轴星环（精修版）", "desc": "C03 的精修版本：银蓝冷光星环与更锐利的行星切面。"}, {"id": "C02-R", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/c02_mocklife_m.webp", "wm": "std", "title": "C02-R · 几何双峰水晶 M", "desc": "重做后的多面体水晶双峰 M，呼应 MockLife 首字母与雪山。"}, {"id": "D01", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/dumbar_01_meridian.webp", "wm": "std", "title": "D01 · 立体动力学经纬球", "desc": "Studio Dumbar 动力学风格立体折射经纬球体。"}, {"id": "D02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/dumbar_02_kinetic_m.webp", "wm": "std", "title": "D02 · 动力学平行光带 M", "desc": "7 道平行流体光带组成的动感字母 M。"}, {"id": "D03-M", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/dumbar_03m_peak_globe.webp", "wm": "std", "title": "D03-M · 蓝环雪峰经纬球（补齐原图）", "desc": "白底极细经纬球内藏双峰雪山轮廓，外绕克莱因蓝卫星轨道环。"}, {"id": "C02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "img", "img": "./logo_studio/collins_02_portal.webp", "wm": "std", "title": "C02 · 空间拱门光环（原版）", "desc": "第一轮 COLLINS 方向的空间传送拱门立体标。"}, {"id": "C04", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/collins_04_peak.webp", "wm": "std", "title": "C04 · 冰峰流体结（浅色版）", "desc": "浅色背景下的冰川雪峰流体扭结符号。"}, {"id": "K01", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/koto_01_pinloop.webp", "wm": "std", "title": "K01 · 朱红探索坐标（Koto 风格）", "desc": "消费级高饱和朱红地标环，亲和力与记忆度强。"}, {"id": "K02", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "img", "img": "./logo_studio/koto_02_eo_petal.webp", "wm": "std", "title": "K02 · 钴蓝双世界玉石（Koto 风格）", "desc": "圆润钴蓝双片交叠符号，适合消费级社交 App 图标。"}, {"id": "V01", "cat": "studio", "catZh": "工作室历史版", "stage": "light", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M32 10L55 52H9L32 10Z\" stroke=\"currentColor\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/><path d=\"M32 28L43 52H21L32 28Z\" fill=\"currentColor\"/></svg>", "wm": "std", "title": "V01 · 中空山巅三角（Vercel 基因）", "desc": "不可再减的纯几何双层三角，代表可步入的山峰与门户。"}, {"id": "V02", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><path d=\"M12 36A20 20 0 0 1 52 36H12Z\" fill=\"currentColor\"/><rect x=\"12\" y=\"42\" width=\"40\" height=\"4.5\" fill=\"currentColor\"/><rect x=\"20\" y=\"51\" width=\"24\" height=\"4\" fill=\"currentColor\" opacity=\"0.5\"/></svg>", "wm": "std", "title": "V02 · 日出地平线（Vercel 基因）", "desc": "极简半圆地平线与两道渐隐等高线。"}, {"id": "P01", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 64 64\" fill=\"none\"><rect x=\"10\" y=\"10\" width=\"44\" height=\"44\" rx=\"2\" stroke=\"currentColor\" stroke-width=\"2.5\"/><path d=\"M19 42L27 22L32 34L37 22L45 42\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linejoin=\"miter\"/></svg>", "wm": "wide", "title": "P01 · 奢华宽字距铭牌 M（Porsche 基因）", "desc": "极细方框几何 M 铭牌配超宽字距大写字标。"}, {"id": "BASE-0", "cat": "studio", "catZh": "工作室历史版", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 40 40\" fill=\"none\"><circle cx=\"20\" cy=\"20\" r=\"13\" stroke=\"currentColor\" stroke-width=\"1.8\"/><ellipse cx=\"20\" cy=\"20\" rx=\"18.5\" ry=\"6.2\" transform=\"rotate(-34 20 20)\" stroke=\"#38bdf8\" stroke-width=\"1.8\"/></svg>", "wm": "std", "title": "BASE-0 · 早期原版行星轨道环", "desc": "最早官网左上角使用的经典单圆 + 34° 斜轨道环基线标。"}, {"id": "PEEL-01", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M22 14H72C79.7 14 86 20.3 86 28V56L56 86H22C14.3 86 14 79.7 14 72V28C14 20.3 14.3 14 22 14Z\" fill=\"currentColor\"/><path d=\"M56 86V64C56 59.6 59.6 56 64 56H86L56 86Z\" fill=\"#38bdf8\"/><path d=\"M62 84L84 62\" stroke=\"#05070c\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.55\"/></svg>", "wm": "std", "title": "PEEL-01 · 矢量简化版掀角门", "desc": "纯平矢量版折角（上方原始 FINAL 5 中 S01-B 为原版 4 态实拍）。"}, {"id": "PEEL-02", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><rect x=\"14\" y=\"14\" width=\"72\" height=\"72\" rx=\"18\" stroke=\"currentColor\" stroke-width=\"4\" opacity=\"0.28\"/><path d=\"M32 14H52L86 48V68C86 78 78 86 68 86H32C22 86 14 78 14 68V32C14 22 22 14 32 14Z\" fill=\"currentColor\"/><path d=\"M52 14V38C52 43.5 56.5 48 62 48H86L52 14Z\" fill=\"#38bdf8\"/><circle cx=\"75\" cy=\"25\" r=\"5.5\" fill=\"#38bdf8\"/></svg>", "wm": "std", "title": "PEEL-02 · 掀角露地球星点", "desc": "右上角折开露出隐藏行星圆点，兼顾 App 图标完整外框。"}, {"id": "PEEL-03", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M18 18H82V52L52 82H18V18Z\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M52 82V52H82\" stroke=\"#38bdf8\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M30 62L46 38L56 52L64 42\" stroke=\"currentColor\" stroke-width=\"4.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"/></svg>", "wm": "wide", "title": "PEEL-03 · 先锋建筑折叠门", "desc": "凌厉几何折角配内部雪峰折线，前沿 Lab 硬核气质。"}, {"id": "C01-LAB", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><polygon points=\"50,11 84,30 84,70 50,89 16,70 16,30\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M31 41L50 30L69 41V59L50 70L31 59V41Z\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linejoin=\"miter\"/><path d=\"M50 11V30M84 70L69 59M16 70L31 59\" stroke=\"currentColor\" stroke-width=\"4.5\"/></svg>", "wm": "wide", "title": "C01-LAB · Varda 太空六角交错环", "desc": "借鉴 Varda Space 的航天六角双轨交错结。"}, {"id": "D03-LAB", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><circle cx=\"50\" cy=\"40\" r=\"22\" stroke=\"currentColor\" stroke-width=\"7\"/><circle cx=\"50\" cy=\"40\" r=\"7\" fill=\"#38bdf8\"/><path d=\"M18 60A36 36 0 0 0 82 60\" stroke=\"currentColor\" stroke-width=\"7.5\" stroke-linecap=\"round\"/><line x1=\"28\" y1=\"86\" x2=\"72\" y2=\"86\" stroke=\"#38bdf8\" stroke-width=\"4.5\" stroke-linecap=\"round\"/></svg>", "wm": "wide", "title": "D03-LAB · Palantir × Planet 宇航星轨托球", "desc": "极简核心星球悬浮于刚劲的半圆宇航轨道托弧之上。"}, {"id": "LAB-01", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M50 12L86 78H14L50 12Z\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linejoin=\"miter\"/><path d=\"M34 78L57 38M50 78L66 50\" stroke=\"#38bdf8\" stroke-width=\"6.5\" stroke-linecap=\"square\"/></svg>", "wm": "wide", "title": "LAB-01 · Anduril × BFL 三棱雪峰标", "desc": "三道锐利斜切构成高山与向前冲刺的空间箭头。"}, {"id": "LAB-02", "cat": "peel", "catZh": "掀角 & 太空Lab", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 100 100\" fill=\"none\"><path d=\"M18 78V24L50 56L82 24V78\" stroke=\"currentColor\" stroke-width=\"8.5\" stroke-linecap=\"square\" stroke-linejoin=\"miter\"/><path d=\"M8 58L94 34\" stroke=\"#38bdf8\" stroke-width=\"5.5\" stroke-linecap=\"round\"/><polygon points=\"94,34 80,31 84,43\" fill=\"#38bdf8\"/></svg>", "wm": "wide", "title": "LAB-02 · Rocket Lab 火箭穿刺轨道 M", "desc": "几何 M 被一道凌厉推力轨道射线横向刺穿。"}, {"id": "L01", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M9.2 20.5A15.5 15.5 0 0 1 38.8 20.5\" stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\n  <path d=\"M38.8 27.5A15.5 15.5 0 0 1 9.2 27.5\" stroke=\"currentColor\" stroke-width=\"4.2\" stroke-linecap=\"round\"/>\n  <line x1=\"6\" y1=\"24\" x2=\"42\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L01 · 视界光圈（Horizon Aperture）", "desc": "厚重几何圆环被一道水平视界光缝切开，16px 极小尺寸下依然极具辨识度。（风格：Apple × Leica）"}, {"id": "L02", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M24 6C14.059 6 6 14.059 6 24C6 33.941 14.059 42 24 42C33.941 42 42 33.941 42 24C42 14.059 33.941 6 24 6ZM18 39.2V23C18 19.686 20.686 17 24 17C27.314 17 30 19.686 30 23V39.2C28.12 39.72 26.1 40 24 40C21.9 40 19.88 39.72 18 39.2Z\" fill=\"currentColor\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"2.6\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L02 · 步入之门（Step-Inside Arch）", "desc": "在纯粹的行星圆盘中雕出一道向内步入的建筑拱门，直指「走进世界」。（风格：Architectural Luxury）"}, {"id": "L03", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M20.5 8.2A16.2 16.2 0 0 0 20.5 39.8V8.2Z\" fill=\"currentColor\"/>\n  <path d=\"M27.5 8.2A16.2 16.2 0 0 1 27.5 39.8V8.2Z\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n  <line x1=\"24\" y1=\"6\" x2=\"24\" y2=\"42\" stroke=\"#38bdf8\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L03 · 经线裂门（Meridian Threshold）", "desc": "左右两半行星沿本初子午线克制分离，透出一道纯粹的维度光缝。（风格：World Labs × Monopo）"}, {"id": "L04", "cat": "vec20", "catZh": "早期矢量 · 空间传送门", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M13 24C13 16.5 18.5 11 26 11C33.5 11 39 16.5 39 24C39 31.5 33.5 37 26 37H14C10.7 37 8 34.3 8 31C8 27.7 10.7 25 14 25H31\" stroke=\"currentColor\" stroke-width=\"3.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n  <circle cx=\"31\" cy=\"25\" r=\"2.8\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L04 · 莫比乌斯环（Mobius Spatial Loop）", "desc": "一根连续折叠的空间丝带，象征可无限漫游的真实地球维度。（风格：Continuous Space）"}, {"id": "L05", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M7 33C7 20 14 9 25 9C35.5 9 41 16.5 41 26.5C41 35 33.5 40 23 40C13.5 40 7 38 7 33Z\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <path d=\"M13 31C13 22 18 14.5 25.5 14.5C32.5 14.5 36 19.5 36 26C36 31.8 31 35 23.5 35C17 35 13 34 13 31Z\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <path d=\"M19.5 28.5C19.5 23.8 22.5 20 26.5 20C30 20 31.5 22.6 31.5 25.8C31.5 28.8 29 30.5 24.8 30.5C21.5 30.5 19.5 30 19.5 28.5Z\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L05 · 等高线山峰（Contour Summit）", "desc": "三层平滑等高线自然汇聚于珠峰主峰点，极具户外与空间品牌气质。（风格：Swiss Cartography）"}, {"id": "L06", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"24\" cy=\"24\" r=\"14.5\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <line x1=\"24\" y1=\"4.5\" x2=\"24\" y2=\"14\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"24\" y1=\"34\" x2=\"24\" y2=\"43.5\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"4.5\" y1=\"24\" x2=\"14\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <line x1=\"34\" y1=\"24\" x2=\"43.5\" y2=\"24\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"3.4\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L06 · 光学准星地球（Optical Reticle）", "desc": "借鉴徕卡光学测距仪的极细准星与圆环，传达真实坐标级的空间精度。（风格：Leica × Anduril）"}, {"id": "L07", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <g transform=\"rotate(-23.4 24 24)\">\n    <path d=\"M8 21.5A16 16 0 0 1 40 21.5H8Z\" fill=\"currentColor\"/>\n    <path d=\"M40 26.5A16 16 0 0 1 8 26.5H40Z\" fill=\"currentColor\" opacity=\"0.32\"/>\n    <line x1=\"6\" y1=\"24\" x2=\"42\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>\n  </g>\n</svg>", "wm": "std", "title": "L07 · 23.4° 地轴切面（Axial 23.4° Slice）", "desc": "以地球真实的 23.4° 黄赤交角利落切开纯圆，冷静、高级、充满力量感。（风格：Sculptural Minimal）"}, {"id": "L08", "cat": "vec20", "catZh": "早期矢量 · 山岳与测绘", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"16\" y=\"8\" width=\"16\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"10\" y=\"15\" width=\"28\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"7\" y=\"22\" width=\"34\" height=\"4.2\" rx=\"2.1\" fill=\"#38bdf8\"/>\n  <rect x=\"10\" y=\"29\" width=\"28\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n  <rect x=\"16\" y=\"36\" width=\"16\" height=\"4.2\" rx=\"2.1\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L08 · 纬线切片球（Latitude Bands）", "desc": "五条长短精确渐变的水平纬带构成视觉球体，致敬经典科技巨头徽标美学。（风格：IBM × Swiss Classic）"}, {"id": "L09", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"19\" cy=\"24\" r=\"13\" fill=\"currentColor\"/>\n  <circle cx=\"29\" cy=\"24\" r=\"13\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n  <path d=\"M24 12.1A13 13 0 0 1 24 35.9A13 13 0 0 1 24 12.1Z\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L09 · 双界日食（Dual-World Eclipse）", "desc": "两个交叠的行星圆面，隐喻真实物理世界与可步入数字空间的精准重合。（风格：Luxury Frontier Tech）"}, {"id": "L10", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"22.5\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"2.2\" opacity=\"0.38\"/>\n  <circle cx=\"25.5\" cy=\"24\" r=\"13.5\" stroke=\"#38bdf8\" stroke-width=\"2.2\" opacity=\"0.82\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"2.6\"/>\n</svg>", "wm": "std", "title": "L10 · 色散棱镜环（Prism Dispersion Ring）", "desc": "三道微偏移的精密弧线营造光学玻璃色散韵律，极度轻盈前卫。（风格：Monopo × Optical）"}, {"id": "L11", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M5 24C10 14.5 16.8 10.5 24 10.5C31.2 10.5 38 14.5 43 24C38 33.5 31.2 37.5 24 37.5C16.8 37.5 10 33.5 5 24Z\" stroke=\"currentColor\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"6.8\" fill=\"currentColor\"/>\n  <circle cx=\"26.2\" cy=\"21.8\" r=\"2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L11 · 凝视视窗（Vision Lens Portal）", "desc": "极简几何透镜包裹悬浮行星内核，克制而具有艺术画廊般的记忆点。（风格：Editorial Avant-Garde）"}, {"id": "L12", "cat": "vec20", "catZh": "早期矢量 · 光学与折光", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"7\" y=\"7\" width=\"34\" height=\"34\" rx=\"11\" stroke=\"currentColor\" stroke-width=\"3\"/>\n  <path d=\"M8.5 28.5C15 22 22 22 27.5 26C32.5 29.6 36.5 27.5 39.5 24\" stroke=\"#38bdf8\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n  <circle cx=\"18.5\" cy=\"17.5\" r=\"3\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L12 · 液态地平窗（Liquid Window Pill）", "desc": "圆润通透的液态视窗内置一条舒展的地平线曲面，天生适合 iOS 图标。（风格：Apple-Native Warmth）"}, {"id": "L13", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M37.5 16.5A15.5 15.5 0 1 0 37.5 31.5\" stroke=\"currentColor\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n  <line x1=\"16\" y1=\"24\" x2=\"39\" y2=\"24\" stroke=\"#38bdf8\" stroke-width=\"4.4\" stroke-linecap=\"round\"/>\n</svg>", "wm": "std", "title": "L13 · EO 几何连字（EO Circular Ligature）", "desc": "将几何 E 与行星外圆 O 合二为一，一眼读出 Earth Online 品牌缩写。（风格：Pentagram Identity）"}, {"id": "L14", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"24\" cy=\"24\" r=\"13.5\" stroke=\"currentColor\" stroke-width=\"4\"/>\n  <line x1=\"9\" y1=\"39\" x2=\"39\" y2=\"9\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"round\"/>\n  <circle cx=\"38.5\" cy=\"9.5\" r=\"3.2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L14 · 行星斜切 Ø（Orbital Ø Slash）", "desc": "极简大圆环配一道锐利行星轨道斜线与卫星节点，兼具北欧极简与先锋科技感。（风格：Nordic × xAI）"}, {"id": "L15", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path fill-rule=\"evenodd\" clip-rule=\"evenodd\" d=\"M24 6C14.059 6 6 14.059 6 24C6 33.941 14.059 42 24 42C33.941 42 42 33.941 42 24C42 14.059 33.941 6 24 6ZM18 17H40.4V21.2H18V17ZM18 26.8H40.4V31H18V26.8Z\" fill=\"currentColor\"/>\n</svg>", "wm": "std", "title": "L15 · 负空间 E 球（Carved Sphere E）", "desc": "浑厚实心圆球用两道锐利负空间切出抽象字母 E，极具旗舰消费品牌气场。（风格：Bold Monolith）"}, {"id": "L16", "cat": "vec20", "catZh": "早期矢量 · 极简字母徽标", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"8\" y=\"9\" width=\"32\" height=\"7\" rx=\"3.5\" fill=\"currentColor\"/>\n  <rect x=\"8\" y=\"20.5\" width=\"23\" height=\"7\" rx=\"3.5\" fill=\"#38bdf8\"/>\n  <rect x=\"8\" y=\"32\" width=\"14\" height=\"7\" rx=\"3.5\" fill=\"currentColor\"/>\n  <circle cx=\"35.5\" cy=\"35.5\" r=\"3.5\" fill=\"currentColor\" opacity=\"0.45\"/>\n</svg>", "wm": "std", "title": "L16 · 可塑层叠地形（Formable Terraces）", "desc": "阶梯状可塑地形层叠构成抽象 F/E，同时承载母公司 Formable Worlds 与地形意象。（风格：Formable Worlds）"}, {"id": "L17", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <ellipse cx=\"24\" cy=\"24\" rx=\"18\" ry=\"8\" transform=\"rotate(-32 24 24)\" stroke=\"currentColor\" stroke-width=\"2.4\"/>\n  <ellipse cx=\"24\" cy=\"24\" rx=\"18\" ry=\"8\" transform=\"rotate(32 24 24)\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.45\"/>\n  <circle cx=\"24\" cy=\"24\" r=\"4\" fill=\"currentColor\"/>\n  <circle cx=\"38.2\" cy=\"15.2\" r=\"2.6\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L17 · 引力双星轨（Twin Orbit Nodes）", "desc": "两条错落倾角椭圆轨道环绕核心交汇，既有科学理性又不失生命张力。（风格：DeepMind × OpenAI）"}, {"id": "L18", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <circle cx=\"17\" cy=\"11\" r=\"2.1\" fill=\"currentColor\" opacity=\"0.55\"/>\n  <circle cx=\"24\" cy=\"10\" r=\"2.6\" fill=\"currentColor\" opacity=\"0.8\"/>\n  <circle cx=\"31\" cy=\"11\" r=\"2.1\" fill=\"currentColor\" opacity=\"0.55\"/>\n  <circle cx=\"11\" cy=\"17.5\" r=\"2.4\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"19\" cy=\"17.5\" r=\"3.4\" fill=\"currentColor\"/>\n  <circle cx=\"29\" cy=\"17.5\" r=\"3.4\" fill=\"currentColor\"/>\n  <circle cx=\"37\" cy=\"17.5\" r=\"2.4\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"9.5\" cy=\"25\" r=\"2.6\" fill=\"currentColor\" opacity=\"0.75\"/>\n  <circle cx=\"18\" cy=\"25\" r=\"3.8\" fill=\"currentColor\"/>\n  <circle cx=\"27.5\" cy=\"25\" r=\"4.1\" fill=\"#38bdf8\"/>\n  <circle cx=\"37.5\" cy=\"25\" r=\"2.8\" fill=\"currentColor\" opacity=\"0.8\"/>\n  <circle cx=\"13\" cy=\"32.5\" r=\"2.5\" fill=\"currentColor\" opacity=\"0.7\"/>\n  <circle cx=\"21.5\" cy=\"32.5\" r=\"3.3\" fill=\"currentColor\"/>\n  <circle cx=\"31\" cy=\"32.5\" r=\"3.1\" fill=\"currentColor\"/>\n  <circle cx=\"24\" cy=\"38.5\" r=\"2.3\" fill=\"currentColor\" opacity=\"0.6\"/>\n</svg>", "wm": "std", "title": "L18 · 点阵矩阵地球（Halftone Dot Globe）", "desc": "以大小渐变的极简圆点阵列构成光学球体，极具工业设计大师气质。（风格：Nothing × Dieter Rams）"}, {"id": "L19", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M10 29A14 14 0 0 1 38 29H10Z\" fill=\"currentColor\"/>\n  <line x1=\"6\" y1=\"33.5\" x2=\"42\" y2=\"33.5\" stroke=\"#38bdf8\" stroke-width=\"2.8\" stroke-linecap=\"round\"/>\n  <line x1=\"13\" y1=\"39\" x2=\"35\" y2=\"39\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\"0.4\"/>\n</svg>", "wm": "std", "title": "L19 · 地平线晨弧（Rising Horizon Arc）", "desc": "一轮从极细地平线升起的纯粹半圆，象征探索真实世界的新开端。（风格：Daylight × Timeless）"}, {"id": "L20", "cat": "vec20", "catZh": "早期矢量 · 前沿实验室", "stage": "dark", "kind": "svg", "svg": "<svg viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\">\n  <path d=\"M7 15H20.5M7 24H18.5M7 33H20.5M7 15V33\" stroke=\"currentColor\" stroke-width=\"3.2\" stroke-linecap=\"square\"/>\n  <circle cx=\"32.5\" cy=\"24\" r=\"9.2\" stroke=\"currentColor\" stroke-width=\"3.2\"/>\n  <circle cx=\"32.5\" cy=\"24\" r=\"2.2\" fill=\"#38bdf8\"/>\n</svg>", "wm": "std", "title": "L20 · 纯粹定制字标（Pure Orbital Wordmark）", "desc": "极致自信的纯字标体系：无需多余图形，仅凭定制 EO 几何比例立住高端品牌感。（风格：Aesop × xAI）"}];
+    const ALL_IDS = [...FINAL5.map(x => x.id), ...OTHER_LOGOS.map(x => x.id)];
+    const STORE_KEY = "mocklife_all61_keep_v2";
 
     let picked = new Set((() => {
       try {
         const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
         if (Array.isArray(saved)) return saved;
       } catch (_) {}
-      return ["C01-R", "C01", "C03", "D03"];
+      return ["S01-B", "N03", "P09-1", "C01-R", "D03", "C01", "C03"];
     })());
 
+    let f5Color = "glacier";
+    let f5Mat = "matte";
+    let f5Stage = "paper";
+    let s01Dark = false;
     let activeCat = "all";
     let modalId = null;
+    const gradedCache = {};
 
-    const grid = document.getElementById("grid");
-    const trayTxt = document.getElementById("tray-txt");
-    const tabPicked = document.getElementById("tab-picked");
-
-    function savePicked() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify([...picked])); } catch (_) {}
+    function rgbToHsl(r, g, b) {
+      r /= 255; g /= 255; b /= 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      let h = 0, s = 0, l = (max + min) / 2;
+      if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+        else if (max === g) h = ((b - r) / d + 2) / 6;
+        else h = ((r - g) / d + 4) / 6;
+      }
+      return [h * 360, s, l];
+    }
+    function hslToRgb(h, s, l) {
+      h = ((h % 360) + 360) % 360 / 360;
+      let r, g, b;
+      if (s === 0) { r = g = b = l; }
+      else {
+        const h2r = (p, q, t) => {
+          if (t < 0) t += 1; if (t > 1) t -= 1;
+          if (t < 1/6) return p + (q - p) * 6 * t;
+          if (t < 1/2) return q;
+          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+          return p;
+        };
+        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+        const p = 2 * l - q;
+        r = h2r(p, q, h + 1/3); g = h2r(p, q, h); b = h2r(p, q, h - 1/3);
+      }
+      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
     }
 
-    // Eagerly mount ALL 54 cards once at startup (zero lazy-load 403s!)
-    function mountAll() {
-      grid.innerHTML = ALL_LOGOS.map(l => {
-        const vis = l.kind === "img"
-          ? `<img src="${l.img}" alt="${l.id}" />`
-          : l.svg;
+    function getGradedUrl(imgKey, colorId, colorMode) {
+      const nativeSrc = `./logo_final5/${imgKey}.jpg`;
+      if (colorId === "glacier") return nativeSrc;
+      const ck = `${imgKey}__${colorId}__${colorMode}`;
+      if (gradedCache[ck]) return gradedCache[ck];
+      const im = document.getElementById("pre-" + imgKey);
+      if (!im || !im.complete || im.naturalWidth === 0) return nativeSrc;
+      const col = F5_COLORS.find(c => c.id === colorId);
+      const c = document.createElement("canvas");
+      c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const ctx = c.getContext("2d");
+      ctx.drawImage(im, 0, 0);
+      const idata = ctx.getImageData(0, 0, c.width, c.height);
+      const d = idata.data;
+      const [tr, tg, tb] = col.tintRGB;
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i+1], b = d[i+2];
+        const [h, s, l] = rgbToHsl(r, g, b);
+        const isBlueish = (h >= 170 && h <= 245 && s > 0.10);
+        const isMid = (l > 0.13 && l < 0.90);
+        if (isBlueish) {
+          const [nr, ng, nb] = hslToRgb(col.targetHue, Math.min(1, s * col.satMul), Math.min(0.96, Math.max(0.05, l * col.lightMul)));
+          d[i] = nr; d[i+1] = ng; d[i+2] = nb;
+        } else if (colorMode === "subtle" && isMid) {
+          const w = Math.sin(Math.min(1, Math.max(0, (l - 0.13) / 0.77)) * Math.PI);
+          const amt = col.tintStrength * w * (colorId === "chalk" ? 0.55 : 0.75);
+          if (colorId === "chalk") {
+            const gr = Math.round(r * 0.3 + g * 0.59 + b * 0.11);
+            d[i] = Math.round(r * (1 - amt) + gr * 0.98 * amt);
+            d[i+1] = Math.round(g * (1 - amt) + gr * 0.97 * amt);
+            d[i+2] = Math.round(b * (1 - amt) + gr * 0.94 * amt);
+          } else {
+            d[i] = Math.min(255, Math.round(r * (1 - amt) + (r * tr / 180) * amt));
+            d[i+1] = Math.min(255, Math.round(g * (1 - amt) + (g * tg / 180) * amt));
+            d[i+2] = Math.min(255, Math.round(b * (1 - amt) + (b * tb / 180) * amt));
+          }
+        }
+      }
+      ctx.putImageData(idata, 0, 0);
+      const out = c.toDataURL("image/png");
+      gradedCache[ck] = out;
+      return out;
+    }
+
+    function build00ASVG(colorId, matId, stageMode, uid) {
+      const col = F5_COLORS.find(c => c.id === colorId) || F5_COLORS[0];
+      const useDark = stageMode === "dark";
+      const face = (useDark || matId === "metallic") ? "#0B0E13" : "#141619";
+      const d = "M60 22 C72 22 79 30 83 39 C89 44 99 50 98 62 C97 73 90 79 92 86 C94 94 84 100 73 98 C66 96 63 93 60 93 C56 93 52 98 43 98 C32 98 24 91 25 82 C26 75 20 69 22 59 C24 48 34 45 40 38 C45 30 50 22 60 22 Z";
+      if (matId === "matte") {
+        const b1 = useDark ? "#12161E" : "#FBF9F4", b2 = useDark ? "#080A0E" : "#F1EEE6";
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/></linearGradient><linearGradient id="${uid}-fl" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="${col.hi}"/><stop offset="48%" stop-color="${col.main}"/><stop offset="100%" stop-color="${col.deep}"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-fl)"/><circle cx="49" cy="56" r="2.6" fill="${face}" opacity="0.86"/><circle cx="71" cy="56" r="2.6" fill="${face}" opacity="0.86"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="${face}" stroke-width="2.5" stroke-linecap="round" opacity="0.86"/></svg>`;
+      }
+      if (matId === "metallic") {
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}-mt" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="22%" stop-color="${col.hi}"/><stop offset="58%" stop-color="${col.main}"/><stop offset="88%" stop-color="${col.deep}"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-mt)" stroke="${col.hi}" stroke-opacity="0.55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/></svg>`;
+      }
+      return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}-gl" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="40%" stop-color="${col.hi}" stop-opacity="0.42"/><stop offset="78%" stop-color="${col.main}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col.accent}" stop-opacity="0.45"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-gl)" stroke="${col.hi}" stroke-width="2"/><ellipse cx="52" cy="36" rx="12" ry="5" transform="rotate(-14 52 36)" fill="#FFFFFF" opacity="0.34"/><circle cx="49" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><circle cx="71" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity="0.88"/></svg>`;
+    }
+
+    function renderF5Visual(logo, matId, uid) {
+      if (logo.type === "svg00a") return build00ASVG(f5Color, matId, f5Stage, uid);
+      const key = (logo.id === "S01-B" && matId === "matte" && s01Dark) ? logo.keys.matte_dark : logo.keys[matId];
+      return `<img src="${getGradedUrl(key, f5Color, logo.colorMode)}" alt="${logo.name}" />`;
+    }
+
+    function renderF5Controls() {
+      document.getElementById("f5-colors").innerHTML = F5_COLORS.map(c =>
+        `<button type="button" class="sw-btn${f5Color === c.id ? " active" : ""}" data-f5c="${c.id}"><span class="dot" style="background:${c.dot}"></span>${c.name}</button>`
+      ).join("");
+      document.querySelectorAll("#f5-mats button").forEach(b => b.classList.toggle("active", b.dataset.mat === f5Mat));
+      document.querySelectorAll("#f5-stage button").forEach(b => b.classList.toggle("active", b.dataset.st === f5Stage));
+      document.body.classList.toggle("f5-dark", f5Stage === "dark");
+    }
+
+    function renderF5Grid() {
+      const root = document.getElementById("f5-grid");
+      root.innerHTML = FINAL5.map((l, i) => {
+        const on = picked.has(l.id);
+        const show = activeCat === "all" || activeCat === "final5" || (activeCat === "picked" && on);
+        const mats = F5_MATS.map(m => `
+          <div class="f5-mt${f5Mat === m.id ? " active" : ""}" data-f5m="${m.id}">
+            <div class="mt-pic squircle">${renderF5Visual(l, m.id, `t-${i}-${m.id}`)}</div>
+            <span>${m.short.split(" ")[0]}</span>
+          </div>
+        `).join("");
+        const darkBtn = (l.hasDarkMatte && f5Mat === "matte")
+          ? `<button type="button" class="zoom-btn" data-s01dark="1">${s01Dark ? "切暖白纸" : "切碳黑版"}</button>`
+          : "";
+        return `
+          <article class="f5-card${on ? " picked" : ""}" data-f5id="${l.id}"${show ? "" : " hidden"}>
+            <div class="f5-head">
+              <div>
+                <div class="f5-num mono">${l.num}</div>
+                <div class="f5-name">${l.name}</div>
+              </div>
+              <span class="risk-pill ${l.risk}">${l.riskTxt}</span>
+            </div>
+            <div class="f5-stage" data-toggle="${l.id}" title="点击直接勾选/取消保留">
+              <div class="f5-hero squircle">${renderF5Visual(l, f5Mat, `h-${i}`)}</div>
+              <div class="f5-micro">
+                <div class="f5-m42 squircle">${renderF5Visual(l, f5Mat, `m4-${i}`)}</div>
+                <div class="f5-m26 squircle">${renderF5Visual(l, f5Mat, `m2-${i}`)}</div>
+              </div>
+            </div>
+            <div class="f5-mats">${mats}</div>
+            <p class="f5-desc">${l.desc}</p>
+            <div class="acts">
+              <button type="button" class="pick-btn${on ? " on" : ""}" data-toggle="${l.id}">${on ? "✓ 已保留" : "☆ 保留此款"}</button>
+              ${darkBtn}
+              <button type="button" class="zoom-btn" data-zoom="${l.id}">放大</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      const anyF5Visible = FINAL5.some(l => activeCat === "all" || activeCat === "final5" || (activeCat === "picked" && picked.has(l.id)));
+      document.getElementById("sec-final5").hidden = !anyF5Visible;
+    }
+
+    function mountOthersOnce() {
+      document.getElementById("grid").innerHTML = OTHER_LOGOS.map(l => {
+        const vis = l.kind === "img" ? `<img src="${l.img}" alt="${l.id}" />` : l.svg;
         const wmCls = l.wm === "wide" ? "wide" : "";
         const tagCls = l.cat === "locked" ? "ctag gold" : "ctag";
         return `
@@ -296,8 +595,16 @@
       }).join("");
     }
 
-    function syncUI() {
-      document.querySelectorAll(".card").forEach(card => {
+    function savePicked() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify([...picked])); } catch (_) {}
+    }
+
+    function syncAll() {
+      renderF5Controls();
+      renderF5Grid();
+
+      let othersVisible = 0;
+      document.querySelectorAll("#grid .card").forEach(card => {
         const id = card.dataset.id;
         const cat = card.dataset.cat;
         const on = picked.has(id);
@@ -307,43 +614,54 @@
         btn.textContent = on ? "✓ 已保留" : "☆ 保留此款";
         const show = activeCat === "all" ? true : (activeCat === "picked" ? on : cat === activeCat);
         card.hidden = !show;
+        if (show) othersVisible++;
       });
+      document.getElementById("sec-others").hidden = (othersVisible === 0);
 
-      tabPicked.textContent = `✓ 只看已保留 (${picked.size})`;
+      document.getElementById("tab-picked").textContent = `✓ 只看已保留 (${picked.size})`;
       document.querySelectorAll("#filters .fbtn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
 
+      const trayTxt = document.getElementById("tray-txt");
       if (picked.size === 0) {
-        trayTxt.innerHTML = "尚未勾选保留的 Logo — 点击任意卡片即可勾选，选好后一键复制发我。";
+        trayTxt.innerHTML = "尚未勾选保留的 Logo — 点击任意卡片勾选，选完点右侧「复制已保留清单」发给我。";
       } else {
-        const list = ALL_LOGOS.filter(l => picked.has(l.id)).map(l => l.id).join("、");
-        trayTxt.innerHTML = `已保留 <strong>${picked.size}</strong> 款 → <strong>${list}</strong>`;
+        const ordered = ALL_IDS.filter(id => picked.has(id)).join("、");
+        trayTxt.innerHTML = `已保留 <strong>${picked.size}</strong> 款 → <strong>${ordered}</strong>`;
       }
 
-      if (modalId) updateModalPickBtn();
+      if (modalId) updateModalPick();
     }
 
     function togglePick(id) {
       if (picked.has(id)) picked.delete(id);
       else picked.add(id);
       savePicked();
-      syncUI();
+      syncAll();
     }
 
     function openModal(id) {
-      const l = ALL_LOGOS.find(x => x.id === id);
-      if (!l) return;
       modalId = id;
       const mstage = document.getElementById("mstage");
-      mstage.className = "mstage st-" + l.stage;
-      const vis = l.kind === "img" ? `<img src="${l.img}" alt="${l.id}" />` : l.svg;
-      mstage.innerHTML = `${vis}<div class="mwm"><strong class="${l.wm === "wide" ? "wide" : ""}">${l.wm === "wide" ? "MOCKLIFE" : "MockLife"}</strong><small class="mono">FORMABLE WORLDS</small></div>`;
-      document.getElementById("mtitle").textContent = l.title;
-      document.getElementById("mdesc").textContent = l.desc;
-      updateModalPickBtn();
+      const f5 = FINAL5.find(x => x.id === id);
+      if (f5) {
+        mstage.className = "mstage " + (f5Stage === "dark" ? "st-dark" : "st-light");
+        mstage.innerHTML = `<div class="squircle" style="width:210px;height:210px;box-shadow:0 18px 36px rgba(0,0,0,.35);">${renderF5Visual(f5, f5Mat, "modal-f5")}</div><div class="mwm"><strong>MockLife</strong><small class="mono">FORMABLE WORLDS</small></div>`;
+        document.getElementById("mtitle").textContent = `${f5.num} · ${f5.name}（${f5.riskTxt}）`;
+        document.getElementById("mdesc").textContent = f5.desc;
+      } else {
+        const l = OTHER_LOGOS.find(x => x.id === id);
+        if (!l) return;
+        mstage.className = "mstage st-" + l.stage;
+        const vis = l.kind === "img" ? `<img src="${l.img}" alt="${l.id}" />` : l.svg;
+        mstage.innerHTML = `${vis}<div class="mwm"><strong class="${l.wm === "wide" ? "wide" : ""}">${l.wm === "wide" ? "MOCKLIFE" : "MockLife"}</strong><small class="mono">FORMABLE WORLDS</small></div>`;
+        document.getElementById("mtitle").textContent = l.title;
+        document.getElementById("mdesc").textContent = l.desc;
+      }
+      updateModalPick();
       document.getElementById("modal").hidden = false;
     }
 
-    function updateModalPickBtn() {
+    function updateModalPick() {
       const btn = document.getElementById("mpick");
       const on = picked.has(modalId);
       btn.textContent = on ? "✓ 已保留（点击取消）" : "☆ 保留此款";
@@ -351,20 +669,30 @@
       btn.style.color = on ? "#a7f3d0" : "";
     }
 
-    grid.addEventListener("click", e => {
+    document.addEventListener("click", e => {
+      const cbtn = e.target.closest("[data-f5c]");
+      if (cbtn) { f5Color = cbtn.dataset.f5c; syncAll(); return; }
+      const mbtn = e.target.closest("[data-f5m]");
+      if (mbtn) { f5Mat = mbtn.dataset.f5m; syncAll(); return; }
+      if (e.target.closest("[data-s01dark]")) { s01Dark = !s01Dark; syncAll(); return; }
       const z = e.target.closest("[data-zoom]");
       if (z) { openModal(z.dataset.zoom); return; }
       const t = e.target.closest("[data-toggle]");
-      if (t) { togglePick(t.dataset.toggle); }
+      if (t) { togglePick(t.dataset.toggle); return; }
     });
 
+    document.getElementById("f5-mats").addEventListener("click", e => {
+      const b = e.target.closest("[data-mat]");
+      if (b) { f5Mat = b.dataset.mat; syncAll(); }
+    });
+    document.getElementById("f5-stage").addEventListener("click", e => {
+      const b = e.target.closest("[data-st]");
+      if (b) { f5Stage = b.dataset.st; syncAll(); }
+    });
     document.getElementById("filters").addEventListener("click", e => {
       const b = e.target.closest("[data-cat]");
-      if (!b) return;
-      activeCat = b.dataset.cat;
-      syncUI();
+      if (b) { activeCat = b.dataset.cat; syncAll(); }
     });
-
     document.getElementById("bg-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-bg]");
       if (!b) return;
@@ -373,45 +701,39 @@
       if (b.dataset.bg === "dark") document.body.classList.add("force-dark");
       if (b.dataset.bg === "light") document.body.classList.add("force-light");
     });
-
     document.getElementById("wm-seg").addEventListener("click", e => {
       const b = e.target.closest("[data-wm]");
       if (!b) return;
       document.querySelectorAll("#wm-seg button").forEach(x => x.classList.toggle("active", x === b));
       document.body.classList.toggle("hide-wm", b.dataset.wm === "hide");
     });
-
     document.getElementById("btn-only-picked").addEventListener("click", () => {
       activeCat = activeCat === "picked" ? "all" : "picked";
-      syncUI();
+      syncAll();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
     document.getElementById("btn-clear").addEventListener("click", () => {
-      picked.clear();
-      savePicked();
+      picked.clear(); savePicked();
       if (activeCat === "picked") activeCat = "all";
-      syncUI();
+      syncAll();
     });
-
     document.getElementById("btn-copy").addEventListener("click", async () => {
-      const items = ALL_LOGOS.filter(l => picked.has(l.id));
-      const text = items.length
-        ? `这一轮我保留的 MockLife Logo（共 ${items.length} 款）：` + items.map(l => l.id).join(", ")
+      const ordered = ALL_IDS.filter(id => picked.has(id));
+      const text = ordered.length
+        ? `这一轮我保留的 MockLife Logo（共 ${ordered.length} 款）：` + ordered.join(", ")
         : "暂未选择 Logo";
       try { await navigator.clipboard.writeText(text); } catch (_) {}
       const btn = document.getElementById("btn-copy");
       btn.textContent = "✓ 已复制";
       setTimeout(() => { btn.textContent = "复制已保留清单"; }, 1600);
     });
-
     document.getElementById("mpick").addEventListener("click", () => { if (modalId) togglePick(modalId); });
     document.getElementById("mclose").addEventListener("click", () => { document.getElementById("modal").hidden = true; modalId = null; });
     document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") { e.target.hidden = true; modalId = null; } });
     window.addEventListener("keydown", e => { if (e.key === "Escape") { document.getElementById("modal").hidden = true; modalId = null; } });
 
-    mountAll();
-    syncUI();
+    mountOthersOnce();
+    syncAll();
   </script>
 </body>
 </html>
