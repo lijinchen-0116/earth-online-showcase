@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#06080f" />
   <link rel="icon" href="data:," />
-  <title>MockLife · 41 款先锋工作室级 Logo 终选库（11 保留入围 + 30 全新 AI/潮流/艺术/空间探索）</title>
+  <title>MockLife · 41 款全风格跨界 Logo 探索库（11 保留 + 30 全新 6 大迥异流派）</title>
   <style>
     * { box-sizing:border-box; margin:0; padding:0; }
     [hidden] { display:none !important; }
@@ -21,7 +21,6 @@
     .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
     .squircle { border-radius:22.5%; overflow:hidden; }
 
-    /* Sticky Top Studio Bar */
     .topbar {
       position:sticky; top:0; z-index:45;
       background:rgba(7,10,17,.96); backdrop-filter:blur(16px);
@@ -62,16 +61,6 @@
     .fbtn.gold-tab.active { background:#e5b776; border-color:#e5b776; color:#1a1206; }
     .fbtn.kept-tab { border-color:rgba(52,211,153,.45); color:#a7f3d0; background:rgba(52,211,153,.10); }
     .fbtn.kept-tab.active { background:#34d399; border-color:#34d399; color:#032016; }
-
-    .color-row { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
-    .sw-btn {
-      border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#e2e8f0;
-      font-size:11px; font-weight:600; padding:4px 8px; border-radius:999px; cursor:pointer;
-      display:inline-flex; align-items:center; gap:5px; transition:.14s;
-    }
-    .sw-btn:hover { border-color:rgba(255,255,255,.35); }
-    .sw-btn.active { border-color:var(--gold); background:rgba(229,183,118,.18); color:#fff; }
-    .dot { width:10px; height:10px; border-radius:50%; display:inline-block; border:1px solid rgba(255,255,255,.35); }
 
     .wrap { max-width:1460px; margin:0 auto; padding:22px 20px 0; display:flex; flex-direction:column; gap:30px; }
 
@@ -131,7 +120,6 @@
     .f5-mt.active span { color:#fff; font-weight:650; }
     .f5-desc { font-size:11px; color:#9fb0c7; line-height:1.5; flex:1; }
 
-    /* Studio Card Grids */
     .grid-5 { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:14px; }
     .grid-4 { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px; }
     .card {
@@ -152,19 +140,19 @@
     .cid {
       position:absolute; top:10px; left:10px; z-index:2;
       font-size:10px; font-weight:750; padding:3px 8px; border-radius:999px;
-      background:rgba(6,9,16,.82); border:1px solid rgba(255,255,255,.20); color:#fff;
+      background:rgba(6,9,16,.84); border:1px solid rgba(255,255,255,.22); color:#fff;
     }
     .ctag {
       position:absolute; top:10px; right:10px; z-index:2;
       font-size:9.5px; font-weight:700; padding:3px 8px; border-radius:999px;
-      background:rgba(6,9,16,.80); border:1px solid rgba(255,255,255,.16); color:#bae6fd;
+      background:rgba(6,9,16,.82); border:1px solid rgba(255,255,255,.18); color:#bae6fd;
       max-width:68%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
     }
     .ctag.gold { color:#fde047; border-color:rgba(250,204,21,.4); }
 
     .hero-sq {
-      width:110px; height:110px; flex:0 0 auto;
-      box-shadow:0 12px 26px rgba(0,0,0,.34); transition:transform .25s ease;
+      width:112px; height:112px; flex:0 0 auto;
+      box-shadow:0 12px 26px rgba(0,0,0,.32); transition:transform .25s ease;
     }
     .grid-4 .hero-sq { width:126px; height:126px; }
     .stage:hover .hero-sq { transform:scale(1.05); }
@@ -176,8 +164,8 @@
     .wm-box strong.wide { font-size:11.5px; letter-spacing:.26em; text-transform:uppercase; }
     .wm-box small { font-size:8px; letter-spacing:.18em; opacity:.55; display:block; margin-top:2px; }
     .mini-row { display:flex; align-items:center; gap:7px; }
-    .m-sq { width:32px; height:32px; box-shadow:0 4px 10px rgba(0,0,0,.26); }
-    .m-sq2 { width:19px; height:19px; border-radius:5px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.24); }
+    .m-sq { width:32px; height:32px; box-shadow:0 4px 10px rgba(0,0,0,.24); }
+    .m-sq2 { width:19px; height:19px; border-radius:5px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.22); }
     .m-sq img, .m-sq2 img { width:100%; height:100%; object-fit:cover; display:block; }
 
     .body { padding:12px 14px 14px; display:flex; flex-direction:column; gap:6px; flex:1; }
@@ -205,7 +193,6 @@
     .terr-title strong { font-size:14.5px; color:#fff; }
     .terr-title span { font-size:11.5px; color:#94a3b8; }
 
-    /* Floating Bottom Selection Tray */
     .tray {
       position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
       width:min(calc(100% - 28px), 1160px);
@@ -224,7 +211,6 @@
     .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
     .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
 
-    /* Zoom Lightbox */
     .modal {
       position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(14px);
       display:flex; align-items:center; justify-content:center; padding:24px;
@@ -254,7 +240,6 @@
   </style>
 </head>
 <body>
-  <!-- Preload all Studio & FINAL4 images for zero-error instant Canvas color grading -->
   <img id="pre-f5-s01_matte" src="./logo_final5/s01_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
   <img id="pre-f5-s01_metal" src="./logo_final5/s01_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
   <img id="pre-f5-s01_glass" src="./logo_final5/s01_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
@@ -272,43 +257,43 @@
   <img id="pre-st-M03" src="./logo_studio/classic_m03_slashed_sphere.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
   <img id="pre-st-NS03" src="./logo_v3/ns03_twin_levitating_shells.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
   <img id="pre-st-NG05" src="./logo_v3/ng05_eclipse_prism_ring.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T01" src="./logo_v4/t01_ai_bloom_prism.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T02" src="./logo_v4/t02_spatial_aperture_cube.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T03" src="./logo_v4/t03_neural_rosette_knot.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T04" src="./logo_v4/t04_kinetic_steps_peak.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T05" src="./logo_v4/t05_twin_arc_singularity.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T06" src="./logo_v4/t06_translucent_twin_arch.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T07" src="./logo_v4/t07_industrial_dial_knob.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T08" src="./logo_v4/t08_holographic_prism_torus.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T09" src="./logo_v4/t09_magnetic_spatial_tiles.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T10" src="./logo_v4/t10_mirror_capsule_lens.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T11" src="./logo_v4/t11_kinetic_sliced_disc.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T12" src="./logo_v4/t12_optical_parallax_rings.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T13" src="./logo_v4/t13_swiss_crosshair_orbit.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T14" src="./logo_v4/t14_twisted_square_mobius.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T15" src="./logo_v4/t15_negative_lunar_cut.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T16" src="./logo_v4/t16_turrell_skyspace_portal.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T17" src="./logo_v4/t17_kapoor_concave_mirror.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T18" src="./logo_v4/t18_noguchi_balanced_stones.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T19" src="./logo_v4/t19_eliasson_dichroic_disc.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T20" src="./logo_v4/t20_brancusi_totem_loop.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T21" src="./logo_v4/t21_levitating_contour_terraces.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T22" src="./logo_v4/t22_glass_dome_alpine_peak.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T23" src="./logo_v4/t23_twin_world_mirror_horizon.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T24" src="./logo_v4/t24_glider_spatial_wing.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T25" src="./logo_v4/t25_meridian_archway_portal.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T26" src="./logo_v4/t26_ns03_obsidian_shells.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T27" src="./logo_v4/t27_ns03_triple_shells.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T28" src="./logo_v4/t28_ng05_daylight_planet.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T29" src="./logo_v4/t29_ng05_twin_orbit_planet.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
-  <img id="pre-st-T30" src="./logo_v4/t30_ng05_peeling_planet.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S01" src="./logo_v5/s01_swiss_monolith_m.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S02" src="./logo_v5/s02_fluid_glyph_loop.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S03" src="./logo_v5/s03_razor_star_slash.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S04" src="./logo_v5/s04_modernist_eclipse_duo.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S05" src="./logo_v5/s05_hidden_arrow_peak.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S06" src="./logo_v5/s06_acid_chrome_star.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S07" src="./logo_v5/s07_magma_chrome_m.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S08" src="./logo_v5/s08_acid_lime_pulse.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S09" src="./logo_v5/s09_cyber_wing_sigil.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S10" src="./logo_v5/s10_thermal_aura_orb.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S11" src="./logo_v5/s11_raycast_coral_ribbon.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S12" src="./logo_v5/s12_cobalt_tangerine_globe.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S13" src="./logo_v5/s13_violet_aurora_portal.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S14" src="./logo_v5/s14_emerald_alpine_badge.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S15" src="./logo_v5/s15_soft_clay_cloud_peak.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S16" src="./logo_v5/s16_retro_space_worm.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S17" src="./logo_v5/s17_polaroid_spectrum_sphere.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S18" src="./logo_v5/s18_swiss_1968_grid_mark.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S19" src="./logo_v5/s19_crt_phosphor_globe.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S20" src="./logo_v5/s20_kodak_viewfinder_horizon.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S21" src="./logo_v5/s21_zen_enso_mountain.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S22" src="./logo_v5/s22_modern_vermilion_seal.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S23" src="./logo_v5/s23_celadon_mist_waves.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S24" src="./logo_v5/s24_kintsugi_black_sphere.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S25" src="./logo_v5/s25_karesansui_zen_rings.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S26" src="./logo_v5/s26_escher_impossible_arch.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S27" src="./logo_v5/s27_vasarely_op_globe.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S28" src="./logo_v5/s28_penrose_infinite_peak.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S29" src="./logo_v5/s29_moire_interference_orbs.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img id="pre-st-S30" src="./logo_v5/s30_gestalt_mountain_portal.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
 
   <header class="topbar">
     <div class="top-in">
       <div class="top-row">
         <div class="title-box">
-          <h1>MockLife · 41 款先锋工作室级 Logo 终选库（11 保留入围 + 30 全新探索）</h1>
-          <small>置顶完整保留你选中的 11 款（含新晋 NS03 &amp; NG05），全新推出 30 款前沿 AI Lab / 潮流新锐互联网 / 先锋动力学 / 美术馆当代艺术 / 空间地球 / NS03×NG05 深度进化方案。</small>
+          <h1>MockLife · 全风格跨界 30 新标探索库（跳出白瓷冰蓝 · 6 大迥异美学流派 + 保留 11 款）</h1>
+          <small>彻底跳出上一轮「白瓷+钛金+冰蓝 3D 摆件」单一套路！一次性端出 6 大截然不同的真实商标流派：极简瑞士纯平面 / Y2K 酸性镀铬 / 爆款多巴胺 App 标 / 70s 复古航天 / 东方水墨金缮 / Op-Art 错视奇观。</small>
         </div>
         <div class="right-ctl">
           <div class="seg" id="wm-seg">
@@ -322,28 +307,37 @@
       <div class="ctrl-strip">
         <div class="filters" id="filters">
           <button type="button" class="fbtn active" data-cat="all">全部 (41)</button>
-          <button type="button" class="fbtn gold-tab" data-cat="kept">★ 保留 11 款</button>
-          <button type="button" class="fbtn" data-cat="ailab">NEW · 前沿 AI Lab (5)</button>
-          <button type="button" class="fbtn" data-cat="trendy">NEW · 潮流互联网 (5)</button>
-          <button type="button" class="fbtn" data-cat="avant">NEW · 先锋设计 (5)</button>
-          <button type="button" class="fbtn" data-cat="art">NEW · 当代艺术 (5)</button>
-          <button type="button" class="fbtn" data-cat="earth">NEW · 贴合地球/分身 (5)</button>
-          <button type="button" class="fbtn" data-cat="hero">NEW · NS03×NG05 进化 (5)</button>
+          <button type="button" class="fbtn" data-cat="swiss">NEW · 1.极简纯平面 (5)</button>
+          <button type="button" class="fbtn" data-cat="y2k">NEW · 2.Y2K酸性镀铬 (5)</button>
+          <button type="button" class="fbtn" data-cat="vibrant">NEW · 3.多巴胺爆款色 (5)</button>
+          <button type="button" class="fbtn" data-cat="retro">NEW · 4.70s复古航天 (5)</button>
+          <button type="button" class="fbtn" data-cat="zen">NEW · 5.东方水墨金缮 (5)</button>
+          <button type="button" class="fbtn" data-cat="opart">NEW · 6.错视艺术奇观 (5)</button>
+          <button type="button" class="fbtn gold-tab" data-cat="kept">★ 已保留 11 款</button>
           <button type="button" class="fbtn kept-tab" data-cat="picked" id="tab-picked">✓ 只看已保留</button>
         </div>
-
-        <div class="color-row" id="global-colors"></div>
       </div>
     </div>
   </header>
 
   <main class="wrap">
-    <!-- SECTION 1: 11 Kept Winners -->
+    <!-- SECTION 1 (PUT NEW 30 RIGHT ON TOP SO USER SEES THE 6 FRESH STYLES IMMEDIATELY!) -->
+    <section id="sec-new30" style="display:flex;flex-direction:column;gap:26px;">
+      <div class="sec-head" style="margin-bottom:0;">
+        <div>
+          <h2>一、全新 6 大迥异风格 · 30 款跨界商标探索（S01–S30，直接置顶展示）</h2>
+          <small>每行一种彻底不同的品牌视觉流派，不再重复白瓷/冰蓝 3D 质感 · 看中哪款直接点卡片勾选保留</small>
+        </div>
+      </div>
+      <div id="new30-root" style="display:flex;flex-direction:column;gap:26px;"></div>
+    </section>
+
+    <!-- SECTION 2: 11 Kept Winners Preserved Cleanly Below -->
     <section class="kept-panel" id="sec-kept">
       <div class="sec-head" style="margin-bottom:0;">
         <div>
-          <h2>一、你上轮锁选保留的 11 款入围原版（4 款 FINAL 5 精选 + 7 款工作室标含 NS03 &amp; NG05）</h2>
-          <small>前 4 款支持原版「哑光 / 金属 / 玻璃」三态实时切换；全部 11 款与下方 30 款新方案共用同一套保留清单</small>
+          <h2>二、之前已保留的 11 款入围原版（00A / S01-B / N03 / P09-1 / C01-R / D03 / C01 / C03 / M03 / NS03 / NG05）</h2>
+          <small>全部原封不动保留并默认处于已保留状态；点顶部「✓ 只看已保留」可把新选中的款式和这 11 款并排对比</small>
         </div>
         <div class="right-ctl">
           <div class="seg" id="f5-mats">
@@ -360,17 +354,6 @@
 
       <div class="f4-grid" id="f4-grid"></div>
       <div class="grid-4" id="kept-studio-grid"></div>
-    </section>
-
-    <!-- SECTION 2: 30 Brand-New Frontier Studio Proposals -->
-    <section id="sec-new30" style="display:flex;flex-direction:column;gap:26px;">
-      <div class="sec-head" style="margin-bottom:0;">
-        <div>
-          <h2>二、全新 30 款跨界高审美工作室方案（前沿 AI / 潮流创业 / 先锋设计 / 当代艺术 / 空间地球 / NS03×NG05 进化）</h2>
-          <small>全部实拍级 3D 雕塑与光学玻璃工艺 · 支持顶部保时捷 5 色系全站实时调色、点击放大与统一勾选</small>
-        </div>
-      </div>
-      <div id="new30-root" style="display:flex;flex-direction:column;gap:26px;"></div>
     </section>
   </main>
 
@@ -400,14 +383,6 @@
   </div>
 
   <script>
-    const COLORS = [
-      { id:'glacier', name:'原生配色', dot:'#6FA8C8', main:'#6FA8C8', hi:'#B9DDF0', deep:'#497B9B', accent:'#E5B776' },
-      { id:'forest',  name:'森林绿',   dot:'#275D53', main:'#2F6F62', hi:'#7AB8A8', deep:'#1B433B', accent:'#DFB97C', targetHue:162, satMul:1.05, lightMul:0.88, tintRGB:[47,111,98], tintStrength:0.34 },
-      { id:'gentian', name:'龙胆蓝',   dot:'#284E8A', main:'#335E9E', hi:'#8EB2E6', deep:'#1C3661', accent:'#C6D8EC', targetHue:218, satMul:1.25, lightMul:0.88, tintRGB:[44,86,152], tintStrength:0.36 },
-      { id:'chalk',   name:'粉笔灰钛', dot:'#B9B5AC', main:'#9BA0A8', hi:'#E2E4E8', deep:'#646A73', accent:'#D9CBB6', targetHue:210, satMul:0.14, lightMul:1.04, tintRGB:[182,180,174], tintStrength:0.28 },
-      { id:'carmine', name:'胭脂酒红', dot:'#8C2F3B', main:'#9E3A47', hi:'#DE8E98', deep:'#631D27', accent:'#E3BA7D', targetHue:350, satMul:1.12, lightMul:0.90, tintRGB:[152,52,66], tintStrength:0.35 }
-    ];
-
     const F5_MATS = [
       { id:'matte', short:'哑光' },
       { id:'metallic', short:'金属' },
@@ -417,39 +392,39 @@
     const FINAL4 = [
       {
         id:'00A', num:'★ 00A', name:'圆润山丘百变怪', risk:'warn', riskTxt:'🟠 商用须去宝可梦化',
-        desc:'原版纯矢量圆润山丘轮廓（支持 5 色系 × 3 材质）。',
+        desc:'原版纯矢量圆润山丘轮廓（支持 3 材质切换）。',
         type:'svg00a'
       },
       {
         id:'S01-B', num:'★ S01-B', name:'42% 黄金掀角', risk:'safe', riskTxt:'🟢 低风险',
         desc:'原版 42% 掀角露出碳黑香槟金 3D 网格；支持暖纸/碳黑/金属/玻璃 4 态。',
-        type:'img', keys:{ matte:'s01_matte', metallic:'s01_metal', glass:'s01_glass', matte_dark:'s01_dark' }, hasDarkMatte:true, colorMode:'subtle'
+        type:'img', keys:{ matte:'s01_matte', metallic:'s01_metal', glass:'s01_glass', matte_dark:'s01_dark' }, hasDarkMatte:true
       },
       {
         id:'N03', num:'★ N03 (M-03)', name:'喷砂香槟钛莫比乌斯环', risk:'warn', riskTxt:'🟡 零抄袭',
         desc:'原版优雅开放式单圈大弧度：哑光暖陶 / 喷砂香槟钛金 / 液态玻璃三态。',
-        type:'img', keys:{ matte:'n03_matte', metallic:'n03_metal', glass:'n03_glass' }, colorMode:'subtle'
+        type:'img', keys:{ matte:'n03_matte', metallic:'n03_metal', glass:'n03_glass' }
       },
       {
         id:'P09-1', num:'★ P09-1', name:'悬浮双曲薄片雕塑', risk:'safe', riskTxt:'🟢 最安全',
         desc:'原版扎哈建筑级悬浮双曲马鞍薄片：暖白陶瓷 / 拉丝银钛 / 液态玻璃三态。',
-        type:'img', keys:{ matte:'p09_matte', metallic:'p09_metal', glass:'p09_glass' }, colorMode:'subtle'
+        type:'img', keys:{ matte:'p09_matte', metallic:'p09_metal', glass:'p09_glass' }
       }
     ];
 
-    const KEPT_STUDIO = [{"id": "C01-R", "cat": "kept", "catZh": "★ 保留 · 莫比乌斯", "stage": "dark", "img": "./logo_studio/c01_refined_orbit.webp", "wm": "std", "title": "C01-R · 平行世界莫比乌斯环", "desc": "保留核心款：无尽流体折光莫比乌斯双环。"}, {"id": "D03", "cat": "kept", "catZh": "★ 保留 · 极细经纬", "stage": "light", "img": "./logo_studio/dumbar_03_tempo_white.webp", "wm": "wide", "title": "D03 · 瑞士极细经纬球标", "desc": "保留核心款：Studio Dumbar / Tempo 瑞士极细经纬轨道球。"}, {"id": "C01", "cat": "kept", "catZh": "★ 保留 · 流体光环", "stage": "dark", "img": "./logo_studio/collins_01_ribbon.webp", "wm": "std", "title": "C01 · 流体光环（原版）", "desc": "保留原版：COLLINS 立体折光连续单环。"}, {"id": "C03", "cat": "kept", "catZh": "★ 保留 · 地平线球", "stage": "dark", "img": "./logo_studio/collins_03_horizon.webp", "wm": "std", "title": "C03 · 地平线星环（原版）", "desc": "保留原版：倾斜行星切面与发光地平线棱镜。"}, {"id": "M03", "cat": "kept", "catZh": "★ 保留 · 破界球", "stage": "dark", "img": "./logo_studio/classic_m03_slashed_sphere.webp", "wm": "wide", "title": "M03 · 23.4° 地轴破界球", "desc": "保留经典款：纯黑金属球体被 23.4° 白光轨道一刀破界。"}, {"id": "NS03", "cat": "kept", "catZh": "★ 新晋保留 · 双曲壳", "stage": "light", "img": "./logo_v3/ns03_twin_levitating_shells.webp", "wm": "wide", "title": "NS03 · 双层悬浮陶瓷 × 冰蓝钛双曲壳", "desc": "上轮新晋保留：暖白陶瓷与冰蓝钛金属双曲薄片上下悬浮对映。"}, {"id": "NG05", "cat": "kept", "catZh": "★ 新晋保留 · 光环行星", "stage": "dark", "img": "./logo_v3/ng05_eclipse_prism_ring.webp", "wm": "wide", "title": "NG05 · 暗黑行星 × 钛转冰晶光环", "desc": "上轮新晋保留：碳黑行星外绕香槟钛斜环，掠过正面化为发光冰晶棱镜。"}];
-    const NEW_30 = [{"id": "T01", "cat": "ailab", "catZh": "NEW · 前沿 AI Lab", "stage": "light", "img": "./logo_v4/t01_ai_bloom_prism.webp", "wm": "std", "colorMode": "chromatic", "title": "T01 · 呼吸六瓣光学星芒（AI Bloom）", "desc": "顶流 AI Lab 对称星芒升维版：暖白陶瓷与清透冰川蓝光学晶体交替拼合，极度纯净有灵气。"}, {"id": "T02", "cat": "ailab", "catZh": "NEW · 前沿 AI Lab", "stage": "dark", "img": "./logo_v4/t02_spatial_aperture_cube.webp", "wm": "wide", "colorMode": "subtle", "title": "T02 · 光学魔方视界（Spatial Cube）", "desc": "借鉴 Linear / Cursor / World Labs 气质：纯黑场悬浮光学玻璃立方体，内部切出香槟金→冰蓝地平光面。"}, {"id": "T03", "cat": "ailab", "catZh": "NEW · 前沿 AI Lab", "stage": "light", "img": "./logo_v4/t03_neural_rosette_knot.webp", "wm": "wide", "colorMode": "subtle", "title": "T03 · 钛金六叶拓扑结（Neural Rosette）", "desc": "顶级 AI 实验室级 6 重对称连续金属丝带结，拉丝航空钛质感+内侧微蓝反光，沉稳权威。"}, {"id": "T04", "cat": "ailab", "catZh": "NEW · 前沿 AI Lab", "stage": "dark", "img": "./logo_v4/t04_kinetic_steps_peak.webp", "wm": "wide", "colorMode": "chromatic", "title": "T04 · 三阶光栅山峰（BFL × Mistral 基因）", "desc": "阳极黑钛薄片错落夹起一块发光冰川蓝玻璃主峰，硬核科技 Lab 与雪山意象完美统一。"}, {"id": "T05", "cat": "ailab", "catZh": "NEW · 前沿 AI Lab", "stage": "dark", "img": "./logo_v4/t05_twin_arc_singularity.webp", "wm": "std", "colorMode": "subtle", "title": "T05 · 双弧奇点星芒（Thinking Lab 基因）", "desc": "哑光黑曜石与拉丝香槟钛两道月弧反向嵌套，中央负空间绽放一颗锐利微光四芒星。"}, {"id": "T06", "cat": "trendy", "catZh": "NEW · 潮流互联网", "stage": "light", "img": "./logo_v4/t06_translucent_twin_arch.webp", "wm": "std", "colorMode": "subtle", "title": "T06 · 磨砂双拱门（Arc × Opal 潮流风）", "desc": "半透明冰蓝磨砂玻璃与暖琥珀拱门交叠出温暖光门，极具爆款消费级 iOS App 图标辨识度。"}, {"id": "T07", "cat": "trendy", "catZh": "NEW · 潮流极客硬件", "stage": "light", "img": "./logo_v4/t07_industrial_dial_knob.webp", "wm": "wide", "colorMode": "subtle", "title": "T07 · 极客精密旋钮（TE × Nothing 基因）", "desc": "暖白工业实体旋钮 + 碳黑凹环 + 一粒签名朱红定位点，潮玩硬件圈最受追捧的设计语言。"}, {"id": "T08", "cat": "trendy", "catZh": "NEW · 潮流创意社区", "stage": "light", "img": "./logo_v4/t08_holographic_prism_torus.webp", "wm": "std", "colorMode": "subtle", "title": "T08 · 全息光学玻璃环（Cosmos × Figma 基因）", "desc": "白底上极其通透饱满的光学甜甜圈玻璃环，克制折射冰蓝/丁香/晨曦金三色焦散。"}, {"id": "T09", "cat": "trendy", "catZh": "NEW · 空间新锐创业", "stage": "dark", "img": "./logo_v4/t09_magnetic_spatial_tiles.webp", "wm": "std", "colorMode": "chromatic", "title": "T09 · 磁吸叠层空间卡（Daylight × VisionOS）", "desc": "暖白陶瓷底卡与冰川蓝磨砂玻璃前卡微错位磁吸悬浮，高级且极易记住的现代产品标。"}, {"id": "T10", "cat": "trendy", "catZh": "NEW · 前沿消费 AI", "stage": "dark", "img": "./logo_v4/t10_mirror_capsule_lens.webp", "wm": "std", "colorMode": "chromatic", "title": "T10 · 镜面液银双镜胶囊（Luma × Opal 基因）", "desc": "悬浮镜面液态银胶囊内嵌两枚倾斜冰川蓝光学透镜，宛如通往平行世界的未来穿戴视野。"}, {"id": "T11", "cat": "avant", "catZh": "NEW · 先锋动力学", "stage": "light", "img": "./logo_v4/t11_kinetic_sliced_disc.webp", "wm": "wide", "colorMode": "chromatic", "title": "T11 · 动力学 7 叶扭转圆盘（Dia × Dumbar）", "desc": "正圆被 7 道拉丝银钛与白瓷扭转薄片切出动态波浪错视，中轴一道冰蓝叶片点睛。"}, {"id": "T12", "cat": "avant", "catZh": "NEW · 先锋视差设计", "stage": "dark", "img": "./logo_v4/t12_optical_parallax_rings.webp", "wm": "wide", "colorMode": "chromatic", "title": "T12 · 双环光学视差（Optical Parallax）", "desc": "哑光黑曜石与镜面冷银双环微错位悬浮，内缘一圈发光冰蓝丝线，极致克制的先锋标。"}, {"id": "T13", "cat": "avant", "catZh": "NEW · 瑞士先锋结构", "stage": "light", "img": "./logo_v4/t13_swiss_crosshair_orbit.webp", "wm": "wide", "colorMode": "chromatic", "title": "T13 · 瑞士三维十字星轨仪", "desc": "极细阳极黑三维坐标十字精准锁定一道倾斜钴蓝光学玻璃环，精密仪器感与设计感拉满。"}, {"id": "T14", "cat": "avant", "catZh": "NEW · 先锋几何雕塑", "stage": "dark", "img": "./logo_v4/t14_twisted_square_mobius.webp", "wm": "wide", "colorMode": "subtle", "title": "T14 · 180° 扭转方环莫比乌斯", "desc": "方中带圆的先锋钛金方框丝带在四边优雅扭转，天生契合 iOS 圆角方框图标比例！"}, {"id": "T15", "cat": "avant", "catZh": "NEW · 极简负空间", "stage": "light", "img": "./logo_v4/t15_negative_lunar_cut.webp", "wm": "std", "colorMode": "chromatic", "title": "T15 · 陶瓷月蚀负空间（Kenya Hara 基因）", "desc": "纯暖白哑光圆盘一刀切出月蚀内凹，透出底层拉丝冰川蓝钛金属，极简耐看到十年不过时。"}, {"id": "T16", "cat": "art", "catZh": "NEW · 当代光影艺术", "stage": "light", "img": "./logo_v4/t16_turrell_skyspace_portal.webp", "wm": "std", "colorMode": "chromatic", "title": "T16 · 特瑞尔天窗光洞（Skyspace Portal）", "desc": "致敬光影大师 James Turrell：暖白石膏天窗中央直望深邃冰川蓝天空与一缕晨曦金边，神级 iOS 图标！"}, {"id": "T17", "cat": "art", "catZh": "NEW · 当代雕塑艺术", "stage": "dark", "img": "./logo_v4/t17_kapoor_concave_mirror.webp", "wm": "wide", "colorMode": "subtle", "title": "T17 · 卡普尔镜面凹碗（Concave Horizon）", "desc": "致敬 Anish Kapoor：深凹液态镜面钛圆盘倒映出一弯冷蓝与暖金交汇的扭曲地平线。"}, {"id": "T18", "cat": "art", "catZh": "NEW · 美术馆雕塑", "stage": "light", "img": "./logo_v4/t18_noguchi_balanced_stones.webp", "wm": "std", "colorMode": "chromatic", "title": "T18 · 野口勇平衡双石（Balanced Worlds）", "desc": "致敬 Isamu Noguchi：温润暖白洞石卵石上轻盈平衡着一弯清透冰蓝玻璃新月——现实与虚境的诗意平衡。"}, {"id": "T19", "cat": "art", "catZh": "NEW · 光学装置艺术", "stage": "light", "img": "./logo_v4/t19_eliasson_dichroic_disc.webp", "wm": "std", "colorMode": "subtle", "title": "T19 · 埃利亚松二向色玻璃盘（Dichroic Disc）", "desc": "致敬 Olafur Eliasson：纯白画廊中一枚悬浮二向色镜片，正面清透冰蓝，地面投下温暖香槟金光影。"}, {"id": "T20", "cat": "art", "catZh": "NEW · 现代主义雕塑", "stage": "dark", "img": "./logo_v4/t20_brancusi_totem_loop.webp", "wm": "wide", "colorMode": "subtle", "title": "T20 · 布朗库西流线无尽环（Totem Loop）", "desc": "致敬 Constantin Brancusi：香槟金镜面铜与黑曜玄武岩无缝过渡的极简水滴流线图腾，高奢艺术气息拉满。"}, {"id": "T21", "cat": "earth", "catZh": "NEW · 贴合地球等高线", "stage": "light", "img": "./logo_v4/t21_levitating_contour_terraces.webp", "wm": "std", "colorMode": "chromatic", "title": "T21 · 四层悬浮等高线雪峰（Contour Terraces）", "desc": "呼应 NS03 的悬浮语言：暖白陶瓷与透明冰川蓝玻璃四层等高线薄片悬空叠成极简雪山，美到窒息！"}, {"id": "T22", "cat": "earth", "catZh": "NEW · 贴合实景雪山", "stage": "dark", "img": "./logo_v4/t22_glass_dome_alpine_peak.webp", "wm": "wide", "colorMode": "subtle", "title": "T22 · 徕卡光学穹顶雪峰（Alpine Lens Dome）", "desc": "精密钛金刻度镜头框 + 液态玻璃凸镜，内部封存极简白瓷双峰珠峰与一道发光金色海拔环。"}, {"id": "T23", "cat": "earth", "catZh": "NEW · 贴合平行世界", "stage": "dark", "img": "./logo_v4/t23_twin_world_mirror_horizon.webp", "wm": "wide", "colorMode": "subtle", "title": "T23 · 双界镜像地平线（Mirror Worlds）", "desc": "冰蓝水平光线上方是真实暖白雪峰，下方倒映出暗金 3D 坐标网格镜像——一图讲清 MockLife 平行世界！"}, {"id": "T24", "cat": "earth", "catZh": "NEW · 贴合滑翔探索", "stage": "light", "img": "./logo_v4/t24_glider_spatial_wing.webp", "wm": "std", "colorMode": "chromatic", "title": "T24 · 双曲悬浮滑翔双翼（Spatial Wing）", "desc": "暖白陶瓷与冰蓝拉丝钛两片双曲薄翼腾空交汇，抽象呈现飞跃群山、自由寰行的动势。"}, {"id": "T25", "cat": "earth", "catZh": "NEW · 贴合步入世界", "stage": "dark", "img": "./logo_v4/t25_meridian_archway_portal.webp", "wm": "wide", "colorMode": "subtle", "title": "T25 · 经纬透视传送拱门（Meridian Archway）", "desc": "碳黑拉丝圆环内立起一道金蓝 3D 经纬透视光门直通地平线——直指「推门步入真实地球」。"}, {"id": "T26", "cat": "hero", "catZh": "NEW · NS03 暗黑进化", "stage": "dark", "img": "./logo_v4/t26_ns03_obsidian_shells.webp", "wm": "wide", "colorMode": "chromatic", "title": "T26 · NS03 影院碳黑 × 液态冰蓝双曲壳", "desc": "把你刚选中的 NS03 升维为纯黑剧场版：上壳丝绒黑钛镶香槟金边，下壳通透液态玻璃投射真实水波焦散！"}, {"id": "T27", "cat": "hero", "catZh": "NEW · NS03 三层进化", "stage": "light", "img": "./logo_v4/t27_ns03_triple_shells.webp", "wm": "std", "colorMode": "subtle", "title": "T27 · NS03 三重悬浮浪壳（瓷 × 钛 × 玻）", "desc": "把 NS03 双壳扩充为暖白陶瓷 / 拉丝香槟钛 / 冰蓝玻璃三层悬浮波浪，空间层次感封神。"}, {"id": "T28", "cat": "hero", "catZh": "NEW · NG05 昼间进化", "stage": "light", "img": "./logo_v4/t28_ng05_daylight_planet.webp", "wm": "std", "colorMode": "chromatic", "title": "T28 · NG05 纯白画廊昼间版（瓷球 × 钛转蓝玻环）", "desc": "为你刚选中的 NG05 定制昼间高定版：暖白陶瓷行星外绕香槟钛无缝转为清透钴蓝玻璃斜环！"}, {"id": "T29", "cat": "hero", "catZh": "NEW · NG05 双轨进化", "stage": "dark", "img": "./logo_v4/t29_ng05_twin_orbit_planet.webp", "wm": "wide", "colorMode": "chromatic", "title": "T29 · NG05 双轨交叉星环行星（钛金 × 冰晶）", "desc": "暗黑钛金属行星外绕两道垂直交错的香槟钛与冰蓝水晶星环，精密宇宙仪器气场拉满。"}, {"id": "T30", "cat": "hero", "catZh": "NEW · NG05 × S01-B 合体", "stage": "dark", "img": "./logo_v4/t30_ng05_peeling_planet.webp", "wm": "wide", "colorMode": "chromatic", "title": "T30 · NG05 × S01-B 掀角经纬光环行星", "desc": "把你最爱的两款概念王炸合体：暗黑行星表层优雅掀开露出金蓝 3D 经纬球核，外绕冰蓝玻璃星环！"}];
+    const KEPT_STUDIO = [{"id": "C01-R", "cat": "kept", "catZh": "★ 保留 · 莫比乌斯", "stage": "dark", "img": "./logo_studio/c01_refined_orbit.webp", "wm": "std", "title": "C01-R · 平行世界莫比乌斯环", "desc": "保留核心款：无尽流体折光莫比乌斯双环。"}, {"id": "D03", "cat": "kept", "catZh": "★ 保留 · 极细经纬", "stage": "light", "img": "./logo_studio/dumbar_03_tempo_white.webp", "wm": "wide", "title": "D03 · 瑞士极细经纬球标", "desc": "保留核心款：Studio Dumbar / Tempo 瑞士极细经纬轨道球。"}, {"id": "C01", "cat": "kept", "catZh": "★ 保留 · 流体光环", "stage": "dark", "img": "./logo_studio/collins_01_ribbon.webp", "wm": "std", "title": "C01 · 流体光环（原版）", "desc": "保留原版：COLLINS 立体折光连续单环。"}, {"id": "C03", "cat": "kept", "catZh": "★ 保留 · 地平线球", "stage": "dark", "img": "./logo_studio/collins_03_horizon.webp", "wm": "std", "title": "C03 · 地平线星环（原版）", "desc": "保留原版：倾斜行星切面与发光地平线棱镜。"}, {"id": "M03", "cat": "kept", "catZh": "★ 保留 · 破界球", "stage": "dark", "img": "./logo_studio/classic_m03_slashed_sphere.webp", "wm": "wide", "title": "M03 · 23.4° 地轴破界球", "desc": "保留经典款：纯黑金属球体被 23.4° 白光轨道一刀破界。"}, {"id": "NS03", "cat": "kept", "catZh": "★ 保留 · 双曲壳", "stage": "light", "img": "./logo_v3/ns03_twin_levitating_shells.webp", "wm": "wide", "title": "NS03 · 双层悬浮陶瓷 × 冰蓝钛双曲壳", "desc": "保留入围：暖白陶瓷与冰蓝钛金属双曲薄片上下悬浮对映。"}, {"id": "NG05", "cat": "kept", "catZh": "★ 保留 · 光环行星", "stage": "dark", "img": "./logo_v3/ng05_eclipse_prism_ring.webp", "wm": "wide", "title": "NG05 · 暗黑行星 × 钛转冰晶光环", "desc": "保留入围：碳黑行星外绕香槟钛斜环，掠过正面化为发光冰晶棱镜。"}];
+    const NEW_30 = [{"id": "S01", "cat": "swiss", "catZh": "NEW · 极简纯平面", "stage": "dark", "img": "./logo_v5/s01_swiss_monolith_m.webp", "wm": "wide", "title": "S01 · 瑞士双拱门极简 M（Pentagram 基因）", "desc": "零 3D、零多余特效：纯黑纯白高反差双拱门 M，16px 极小尺寸也像国际巨头一样稳。"}, {"id": "S02", "cat": "swiss", "catZh": "NEW · 极简纯平面", "stage": "light", "img": "./logo_v5/s02_fluid_glyph_loop.webp", "wm": "std", "title": "S02 · 一笔无限地球环（Airbnb 基因）", "desc": "单根纯黑线条一笔勾勒无限 ∞ 与地球外环，天生超级消费符号、全球零障碍识别。"}, {"id": "S03", "cat": "swiss", "catZh": "NEW · 极简纯平面", "stage": "dark", "img": "./logo_v5/s03_razor_star_slash.webp", "wm": "wide", "title": "S03 · 锐利斜切星芒（Polestar × xAI）", "desc": "纯白锐利罗盘星芒被一道锋利斜切负空间破开，极具凌厉科技感与先锋攻击性。"}, {"id": "S04", "cat": "swiss", "catZh": "NEW · 极简纯平面", "stage": "light", "img": "./logo_v5/s04_modernist_eclipse_duo.webp", "wm": "std", "title": "S04 · 现代主义朱红日蚀（瑞士平面大师）", "desc": "纯黑正圆与高饱和国际朱红新月干净交错，50 年不会过时的经典平面比例。"}, {"id": "S05", "cat": "swiss", "catZh": "NEW · 极简纯平面", "stage": "light", "img": "./logo_v5/s05_hidden_arrow_peak.webp", "wm": "wide", "title": "S05 · 负空间跃迁火箭山（FedEx 巧思）", "desc": "双峰雪山剪影中央的纯白负空间，暗藏一枚冲向太空的火箭/指南针箭头。"}, {"id": "S06", "cat": "y2k", "catZh": "NEW · Y2K 酸性镀铬", "stage": "dark", "img": "./logo_v5/s06_acid_chrome_star.webp", "wm": "wide", "title": "S06 · 液态镀铬尖刺星环（Gentle Monster 风）", "desc": "纯黑底锋利镜面液态铬银尖刺星轨图腾，顶流潮牌与亚文化先锋视觉炸裂感。"}, {"id": "S07", "cat": "y2k", "catZh": "NEW · Y2K 酸性镀铬", "stage": "dark", "img": "./logo_v5/s07_magma_chrome_m.webp", "wm": "wide", "title": "S07 · 熔岩霓虹液态金属 M", "desc": "暗银熔融镀铬金属 M 内侧燃起高饱和霓虹熔岩红光，极度张扬、辨识度拉满。"}, {"id": "S08", "cat": "y2k", "catZh": "NEW · 新粗野酸性荧光", "stage": "dark", "img": "./logo_v5/s08_acid_lime_pulse.webp", "wm": "wide", "title": "S08 · 酸性荧光绿地形切面球（#CCFF00）", "desc": "高电压酸性荧光青绿（Acid Lime）在纯黑底上画出锐利等高线切面地球，年轻潮流感拉满。"}, {"id": "S09", "cat": "y2k", "catZh": "NEW · 赛博未来图腾", "stage": "dark", "img": "./logo_v5/s09_cyber_wing_sigil.webp", "wm": "wide", "title": "S09 · 液态钛金双翼山巅徽章", "desc": "Rick Owens × 未来主义锐利对称机械双翼与山峰图腾，极具开放世界游戏/潮牌气场。"}, {"id": "S10", "cat": "y2k", "catZh": "NEW · 红外热成像美学", "stage": "dark", "img": "./logo_v5/s10_thermal_aura_orb.webp", "wm": "wide", "title": "S10 · 红外热成像地球光瞳", "desc": "靛紫→电光洋红→炽橙→白热裂隙的热成像光球，当下先锋平面与音乐厂牌最火美学。"}, {"id": "S11", "cat": "vibrant", "catZh": "NEW · 消费级爆款色", "stage": "dark", "img": "./logo_v5/s11_raycast_coral_ribbon.webp", "wm": "std", "title": "S11 · 电光珊瑚红折叠 M（Raycast 基因）", "desc": "深炭黑方标内一条明快珊瑚红→日落橙渐变折带 M，放进手机桌面第一眼就想点开。"}, {"id": "S12", "cat": "vibrant", "catZh": "NEW · 消费级爆款色", "stage": "light", "img": "./logo_v5/s12_cobalt_tangerine_globe.webp", "wm": "std", "title": "S12 · 克莱因蓝 × 炽橙双界旋转球", "desc": "高饱和克莱因钴蓝与明快日落橙阴阳咬合成旋转地球，像 Spotify/Airbnb 般明快好记。"}, {"id": "S13", "cat": "vibrant", "catZh": "NEW · 消费级爆款色", "stage": "dark", "img": "./logo_v5/s13_violet_aurora_portal.webp", "wm": "std", "title": "S13 · 紫罗兰晨曦光晕传送门（Arc × IG 风）", "desc": "深午夜紫玻璃方标内透出电光紫→桃粉→暖阳晨光的立体拱门，温暖有召唤力。"}, {"id": "S14", "cat": "vibrant", "catZh": "NEW · 户外探索活力", "stage": "light", "img": "./logo_v5/s14_emerald_alpine_badge.webp", "wm": "std", "title": "S14 · 翡翠绿雪山日出标（Spotify × 户外）", "desc": "高饱和清新翡翠绿铺满底色 + 纯白双峰与圆日，直接唤起户外登山探索的畅快感。"}, {"id": "S15", "cat": "vibrant", "catZh": "NEW · 柔焦潮玩粘土", "stage": "light", "img": "./logo_v5/s15_soft_clay_cloud_peak.webp", "wm": "std", "title": "S15 · 柔触磨砂膨化双丘与暖阳（零侵权）", "desc": "明快长春花蓝 + 奶油黄柔触哑光 3D 膨化双丘符号，亲切可爱又零宝可梦版权风险。"}, {"id": "S16", "cat": "retro", "catZh": "NEW · 70s 复古航天", "stage": "light", "img": "./logo_v5/s16_retro_space_worm.webp", "wm": "wide", "title": "S16 · 70s NASA 三色彩带地球环", "desc": "暖米复古纸底上朱红/焦橙/芥末金三道平行弯带缠绕成行星轨道，复古航天腔调爆棚。"}, {"id": "S17", "cat": "retro", "catZh": "NEW · 复古拍立得", "stage": "dark", "img": "./logo_v5/s17_polaroid_spectrum_sphere.webp", "wm": "wide", "title": "S17 · 拍立得五彩光栅地球", "desc": "纯黑底白描地球仪被五道复古胶片虹彩条纹干脆切过，自带电影感与经典辨识度。"}, {"id": "S18", "cat": "retro", "catZh": "NEW · 1968 瑞士红", "stage": "light", "img": "./logo_v5/s18_swiss_1968_grid_mark.webp", "wm": "wide", "title": "S18 · 1968 瑞士信号红双界格栅", "desc": "致敬 Vignelli 与经典瑞航美学：满版瑞士信号红 + 极致工整的纯白对称经纬切面标。"}, {"id": "S19", "cat": "retro", "catZh": "NEW · CRT 示波器", "stage": "dark", "img": "./logo_v5/s19_crt_phosphor_globe.webp", "wm": "wide", "title": "S19 · 复古示波器荧光绿地球波", "desc": "80s 电子示波器屏幕质感 + 荧光绿经纬球与起伏山脉波形，极客硬件圈一眼沦陷。"}, {"id": "S20", "cat": "retro", "catZh": "NEW · 胶片取景框", "stage": "dark", "img": "./logo_v5/s20_kodak_viewfinder_horizon.webp", "wm": "wide", "title": "S20 · 柯达暖金取景框地平线", "desc": "纯黑底柯达琥珀金四角取景框定格纯白日出地平线，精准传达「定格真实世界」。"}, {"id": "S21", "cat": "zen", "catZh": "NEW · 东方水墨留白", "stage": "light", "img": "./logo_v5/s21_zen_enso_mountain.webp", "wm": "std", "title": "S21 · 一笔禅意圆相雪山（朱砂印点睛）", "desc": "暖宣纸底上一笔当代焦墨圆相自然化作远山脊线，右下角一枚微缩朱砂方印收尾。"}, {"id": "S22", "cat": "zen", "catZh": "NEW · 现代朱砂印章", "stage": "light", "img": "./logo_v5/s22_modern_vermilion_seal.webp", "wm": "std", "title": "S22 · 现代建筑朱砂山门印", "desc": "用当代极简建筑几何重构中国朱砂红方印，纯白线条勾出推门见山的「寰行」意境。"}, {"id": "S23", "cat": "zen", "catZh": "NEW · 宋代天青瓷美学", "stage": "light", "img": "./logo_v5/s23_celadon_mist_waves.webp", "wm": "std", "title": "S23 · 宋代天青瓷山水云波圆标", "desc": "温润克制的宋代汝窑天青釉色与留白交织出三叠云山圆标，高级东方极简天花板。"}, {"id": "S24", "cat": "zen", "catZh": "NEW · 黑漆金缮艺术", "stage": "dark", "img": "./logo_v5/s24_kintsugi_black_sphere.webp", "wm": "wide", "title": "S24 · 日本黑漆 24K 金缮破界球", "desc": "哑光日本黑漆正圆球面被一道纯金「金缮」斜裂脉络劈开，诗意、克制、过目难忘！"}, {"id": "S25", "cat": "zen", "catZh": "NEW · 枯山水等高线", "stage": "light", "img": "./logo_v5/s25_karesansui_zen_rings.webp", "wm": "std", "title": "S25 · 枯山水同心白砂与玄武岩", "desc": "白砂细纹勾出同心等高线涟漪环绕中心一枚黑曜山石，极致宁静的高奢酒店级审美。"}, {"id": "S26", "cat": "opart", "catZh": "NEW · 埃舍尔错视几何", "stage": "dark", "img": "./logo_v5/s26_escher_impossible_arch.webp", "wm": "wide", "title": "S26 · 埃舍尔不可能几何传送门", "desc": "黑白灰 + 一面电光钴蓝构成的视觉悖论空间拱门，看一眼就忍不住盯着研究三秒！"}, {"id": "S27", "cat": "opart", "catZh": "NEW · 瓦萨雷利 Op-Art", "stage": "light", "img": "./logo_v5/s27_vasarely_op_globe.webp", "wm": "wide", "title": "S27 · 黑白条纹错视膨胀地球（Op-Art）", "desc": "100% 扁平黑白线条经数学变形在视觉中央鼓起一颗 3D 球体，纯平面炸出强烈空间感。"}, {"id": "S28", "cat": "opart", "catZh": "NEW · 彭罗斯不可能三角", "stage": "light", "img": "./logo_v5/s28_penrose_infinite_peak.webp", "wm": "wide", "title": "S28 · 彭罗斯无限攀登雪山三角", "desc": "将彭罗斯不可能三角雕琢成首尾相连、永无止境的几何山脊，契合攀登与无限世界。"}, {"id": "S29", "cat": "opart", "catZh": "NEW · 莫尔条纹干涉", "stage": "light", "img": "./logo_v5/s29_moire_interference_orbs.webp", "wm": "wide", "title": "S29 · 光学莫尔干涉双界圆（Moiré）", "desc": "两套极细黑白同心圆微错位重叠自然激发出迷幻动力学莫尔波纹，双界共振视觉奇观。"}, {"id": "S30", "cat": "opart", "catZh": "NEW · 格式塔图底反转", "stage": "light", "img": "./logo_v5/s30_gestalt_mountain_portal.webp", "wm": "wide", "title": "S30 · 图底双义：雪山 × 通往光门之路", "desc": "看黑色是两座险峻雪峰，看白色负空间是一条直通远方门户的公路——高智商平面巧思！"}];
     const TERRITORIES = [
-      { key:'ailab',  title:'方向 1 · 前沿 AI & 顶尖 New Lab（T01–T05）', sub:'汲取 OpenAI / Linear / Cursor / World Labs / Black Forest Labs 视觉精神，升维为实体光学与钛金雕塑' },
-      { key:'trendy', title:'方向 2 · 潮流互联网 & 新锐爆款创业公司（T06–T10）', sub:'对标 Arc / Opal / Teenage Engineering / Nothing / Cosmos / Daylight / Luma，天生爆款 iOS 桌面图标感' },
-      { key:'avant',  title:'方向 3 · 先锋平面 & 动力学设计工作室（T11–T15）', sub:'对标 Studio Dumbar / Dia Studio / Pentagram / 瑞士动力学，极强视觉错视、视差与几何雕塑张力' },
-      { key:'art',    title:'方向 4 · 当代艺术 & 美术馆大师雕塑（T16–T20）', sub:'致敬 James Turrell / Anish Kapoor / 野口勇 / 埃利亚松 / 布朗库西，过目不忘的艺术馆级品牌符号' },
-      { key:'earth',  title:'方向 5 · 最贴合 MockLife「真实地球 × 平行分身」（T21–T25）', sub:'四层悬浮等高线雪峰、徕卡光学穹顶珠峰、双界镜像地平线、悬浮滑翔双翼与经纬传送拱门' },
-      { key:'hero',   title:'方向 6 · NS03 × NG05 专属深度进化（T26–T30）', sub:'围绕你刚选中的两匹黑马 NS03（双曲悬浮壳）与 NG05（光环行星）做昼夜、三层、双轨及掀角合体进化' }
+      { key:'swiss',   title:'流派 1 · 极致扁平瑞士大师纯平面（S01–S05）', sub:'零 3D、零多余材质！像 Nike / Airbnb / Polestar / xAI / Pentagram 那样 16px 一眼封神' },
+      { key:'y2k',     title:'流派 2 · Y2K 酸性镀铬 × 潮牌亚文化（S06–S10）', sub:'Gentle Monster 尖刺铬银、熔岩金属、酸性荧光绿 #CCFF00 与红外热成像光瞳' },
+      { key:'vibrant', title:'流派 3 · 高饱和多巴胺消费级 App 图标（S11–S15）', sub:'Raycast 珊瑚红、克莱因蓝×炽橙、紫罗兰晨曦门、Spotify 翡翠绿与柔触膨化粘土' },
+      { key:'retro',   title:'流派 4 · 70s 复古未来 × NASA / 拍立得 / CRT 示波器（S16–S20）', sub:'70s NASA 三色彩带、拍立得五彩地球、1968 瑞士信号红、示波器荧光绿与柯达取景框' },
+      { key:'zen',     title:'流派 5 · 东方当代禅意 × 黑漆金缮 × 宋代天青 × 朱砂印（S21–S25）', sub:'一笔圆相雪山、现代建筑朱砂印、汝窑天青云波、黑漆 24K 金缮破界球与枯山水白砂' },
+      { key:'opart',   title:'流派 6 · 错视艺术 Op-Art × 埃舍尔悖论 × 格式塔双义（S26–S30）', sub:'埃舍尔不可能几何门、瓦萨雷利膨胀条纹球、彭罗斯无限雪山、莫尔干涉波与图底反转' }
     ];
 
-    const ALL_IDS = [...FINAL4.map(x => x.id), ...KEPT_STUDIO.map(x => x.id), ...NEW_30.map(x => x.id)];
-    const STORE_KEY = "mocklife_elite41_keep_v4";
+    const ALL_IDS = [...NEW_30.map(x => x.id), ...FINAL4.map(x => x.id), ...KEPT_STUDIO.map(x => x.id)];
+    const STORE_KEY = "mocklife_styles6_keep_v5";
 
     let picked = new Set((() => {
       try {
@@ -459,116 +434,33 @@
       return ["00A", "S01-B", "N03", "P09-1", "C01-R", "D03", "C01", "C03", "M03", "NS03", "NG05"];
     })());
 
-    let activeColor = "glacier";
     let f5Mat = "matte";
     let f5Stage = "paper";
     let s01Dark = false;
     let activeCat = "all";
     let modalId = null;
-    const gradedCache = {};
 
-    function rgbToHsl(r, g, b) {
-      r /= 255; g /= 255; b /= 255;
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      let h = 0, s = 0, l = (max + min) / 2;
-      if (max !== min) {
-        const d = max - min;
-        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
-        if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
-        else if (max === g) h = ((b - r) / d + 2) / 6;
-        else h = ((r - g) / d + 4) / 6;
-      }
-      return [h * 360, s, l];
-    }
-    function hslToRgb(h, s, l) {
-      h = ((h % 360) + 360) % 360 / 360;
-      let r, g, b;
-      if (s === 0) { r = g = b = l; }
-      else {
-        const h2r = (p, q, t) => {
-          if (t < 0) t += 1; if (t > 1) t -= 1;
-          if (t < 1/6) return p + (q - p) * 6 * t;
-          if (t < 1/2) return q;
-          if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
-          return p;
-        };
-        const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
-        const p = 2 * l - q;
-        r = h2r(p, q, h + 1/3); g = h2r(p, q, h); b = h2r(p, q, h - 1/3);
-      }
-      return [Math.round(r * 255), Math.round(g * 255), Math.round(b * 255)];
-    }
-
-    function getGradedFromPreId(preId, nativeSrc, colorId, colorMode) {
-      if (colorId === "glacier") return nativeSrc;
-      const ck = `${preId}__${colorId}__${colorMode}`;
-      if (gradedCache[ck]) return gradedCache[ck];
-      const im = document.getElementById(preId);
-      if (!im || !im.complete || im.naturalWidth === 0) return nativeSrc;
-      const col = COLORS.find(c => c.id === colorId);
-      const c = document.createElement("canvas");
-      const maxDim = 420;
-      const sc = Math.min(1, maxDim / Math.max(im.naturalWidth, im.naturalHeight));
-      c.width = Math.round(im.naturalWidth * sc);
-      c.height = Math.round(im.naturalHeight * sc);
-      const ctx = c.getContext("2d");
-      ctx.drawImage(im, 0, 0, c.width, c.height);
-      const idata = ctx.getImageData(0, 0, c.width, c.height);
-      const d = idata.data;
-      const [tr, tg, tb] = col.tintRGB;
-      for (let i = 0; i < d.length; i += 4) {
-        const r = d[i], g = d[i+1], b = d[i+2];
-        const [h, s, l] = rgbToHsl(r, g, b);
-        const isBlueish = (h >= 170 && h <= 248 && s > 0.10);
-        const isMid = (l > 0.13 && l < 0.90);
-        if (isBlueish) {
-          const [nr, ng, nb] = hslToRgb(col.targetHue, Math.min(1, s * col.satMul), Math.min(0.96, Math.max(0.05, l * col.lightMul)));
-          d[i] = nr; d[i+1] = ng; d[i+2] = nb;
-        } else if (colorMode === "subtle" && isMid) {
-          const w = Math.sin(Math.min(1, Math.max(0, (l - 0.13) / 0.77)) * Math.PI);
-          const amt = col.tintStrength * w * (colorId === "chalk" ? 0.55 : 0.72);
-          if (colorId === "chalk") {
-            const gr = Math.round(r * 0.3 + g * 0.59 + b * 0.11);
-            d[i] = Math.round(r * (1 - amt) + gr * 0.98 * amt);
-            d[i+1] = Math.round(g * (1 - amt) + gr * 0.97 * amt);
-            d[i+2] = Math.round(b * (1 - amt) + gr * 0.94 * amt);
-          } else {
-            d[i] = Math.min(255, Math.round(r * (1 - amt) + (r * tr / 180) * amt));
-            d[i+1] = Math.min(255, Math.round(g * (1 - amt) + (g * tg / 180) * amt));
-            d[i+2] = Math.min(255, Math.round(b * (1 - amt) + (b * tb / 180) * amt));
-          }
-        }
-      }
-      ctx.putImageData(idata, 0, 0);
-      const out = c.toDataURL("image/jpeg", 0.90);
-      gradedCache[ck] = out;
-      return out;
-    }
-
-    function build00ASVG(colorId, matId, stageMode, uid) {
-      const col = COLORS.find(c => c.id === colorId) || COLORS[0];
+    function build00ASVG(matId, stageMode, uid) {
       const useDark = stageMode === "dark";
       const face = (useDark || matId === "metallic") ? "#0B0E13" : "#141619";
       const d = "M60 22 C72 22 79 30 83 39 C89 44 99 50 98 62 C97 73 90 79 92 86 C94 94 84 100 73 98 C66 96 63 93 60 93 C56 93 52 98 43 98 C32 98 24 91 25 82 C26 75 20 69 22 59 C24 48 34 45 40 38 C45 30 50 22 60 22 Z";
       if (matId === "matte") {
         const b1 = useDark ? "#12161E" : "#FBF9F4", b2 = useDark ? "#080A0E" : "#F1EEE6";
-        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/></linearGradient><linearGradient id="${uid}-fl" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="${col.hi}"/><stop offset="48%" stop-color="${col.main}"/><stop offset="100%" stop-color="${col.deep}"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-fl)"/><circle cx="49" cy="56" r="2.6" fill="${face}" opacity="0.86"/><circle cx="71" cy="56" r="2.6" fill="${face}" opacity="0.86"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="${face}" stroke-width="2.5" stroke-linecap="round" opacity="0.86"/></svg>`;
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/></linearGradient><linearGradient id="${uid}-fl" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#B9DDF0"/><stop offset="48%" stop-color="#6FA8C8"/><stop offset="100%" stop-color="#497B9B"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-fl)"/><circle cx="49" cy="56" r="2.6" fill="${face}" opacity="0.86"/><circle cx="71" cy="56" r="2.6" fill="${face}" opacity="0.86"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="${face}" stroke-width="2.5" stroke-linecap="round" opacity="0.86"/></svg>`;
       }
       if (matId === "metallic") {
-        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}-mt" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="22%" stop-color="${col.hi}"/><stop offset="58%" stop-color="${col.main}"/><stop offset="88%" stop-color="${col.deep}"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-mt)" stroke="${col.hi}" stroke-opacity="0.55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/></svg>`;
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}-mt" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="22%" stop-color="#B9DDF0"/><stop offset="58%" stop-color="#6FA8C8"/><stop offset="88%" stop-color="#497B9B"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-mt)" stroke="#B9DDF0" stroke-opacity="0.55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/></svg>`;
       }
-      return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}-gl" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="40%" stop-color="${col.hi}" stop-opacity="0.42"/><stop offset="78%" stop-color="${col.main}" stop-opacity="0.34"/><stop offset="100%" stop-color="${col.accent}" stop-opacity="0.45"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-gl)" stroke="${col.hi}" stroke-width="2"/><ellipse cx="52" cy="36" rx="12" ry="5" transform="rotate(-14 52 36)" fill="#FFFFFF" opacity="0.34"/><circle cx="49" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><circle cx="71" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity="0.88"/></svg>`;
+      return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}-gl" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/><stop offset="40%" stop-color="#B9DDF0" stop-opacity="0.42"/><stop offset="78%" stop-color="#6FA8C8" stop-opacity="0.34"/><stop offset="100%" stop-color="#E5B776" stop-opacity="0.45"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-gl)" stroke="#B9DDF0" stroke-width="2"/><ellipse cx="52" cy="36" rx="12" ry="5" transform="rotate(-14 52 36)" fill="#FFFFFF" opacity="0.34"/><circle cx="49" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><circle cx="71" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity="0.88"/></svg>`;
     }
 
     function renderF4Visual(logo, matId, uid) {
-      if (logo.type === "svg00a") return build00ASVG(activeColor, matId, f5Stage, uid);
+      if (logo.type === "svg00a") return build00ASVG(matId, f5Stage, uid);
       const key = (logo.id === "S01-B" && matId === "matte" && s01Dark) ? logo.keys.matte_dark : logo.keys[matId];
-      const url = getGradedFromPreId("pre-f5-" + key, `./logo_final5/${key}.jpg`, activeColor, logo.colorMode);
-      return `<img src="${url}" alt="${logo.name}" />`;
+      return `<img src="./logo_final5/${key}.jpg" alt="${logo.name}" />`;
     }
 
     function studioCardHtml(l, isKept) {
-      const url = getGradedFromPreId("pre-st-" + l.id, l.img, activeColor, l.colorMode || "subtle");
       const on = picked.has(l.id);
       const wmCls = l.wm === "wide" ? "wide" : "";
       const tagCls = isKept ? "ctag gold" : "ctag";
@@ -577,15 +469,15 @@
           <div class="stage st-${l.stage}" data-toggle="${l.id}" title="点击直接勾选/取消保留">
             <span class="cid mono">${l.id}</span>
             <span class="${tagCls}">${l.catZh}</span>
-            <div class="hero-sq squircle"><img src="${url}" alt="${l.id}" /></div>
+            <div class="hero-sq squircle"><img src="${l.img}" alt="${l.id}" /></div>
             <div class="side-col">
               <div class="wm-box">
                 <strong class="${wmCls}">${l.wm === "wide" ? "MOCKLIFE" : "MockLife"}</strong>
                 <small class="mono">FORMABLE WORLDS</small>
               </div>
               <div class="mini-row">
-                <div class="m-sq squircle"><img src="${url}" alt="" /></div>
-                <div class="m-sq2"><img src="${url}" alt="" /></div>
+                <div class="m-sq squircle"><img src="${l.img}" alt="" /></div>
+                <div class="m-sq2"><img src="${l.img}" alt="" /></div>
               </div>
             </div>
           </div>
@@ -602,13 +494,27 @@
     }
 
     function renderAll() {
-      document.getElementById("global-colors").innerHTML =
-        `<span style="font-size:11px;color:#94a3b8;margin-right:2px;">全站调色：</span>` +
-        COLORS.map(c => `<button type="button" class="sw-btn${activeColor === c.id ? " active" : ""}" data-col="${c.id}"><span class="dot" style="background:${c.dot}"></span>${c.name}</button>`).join("");
-
       document.querySelectorAll("#f5-mats button").forEach(b => b.classList.toggle("active", b.dataset.mat === f5Mat));
       document.querySelectorAll("#f5-stage button").forEach(b => b.classList.toggle("active", b.dataset.st === f5Stage));
       document.body.classList.toggle("f5-dark", f5Stage === "dark");
+
+      let newVisible = 0;
+      const newRoot = document.getElementById("new30-root");
+      newRoot.innerHTML = TERRITORIES.map(t => {
+        const items = NEW_30.filter(l => l.cat === t.key && (activeCat === "all" || activeCat === t.key || (activeCat === "picked" && picked.has(l.id))));
+        if (!items.length) return "";
+        newVisible += items.length;
+        return `
+          <div class="terr-block">
+            <div class="terr-title">
+              <strong>${t.title}</strong>
+              <span>${t.sub}</span>
+            </div>
+            <div class="grid-5">${items.map(l => studioCardHtml(l, false)).join("")}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("sec-new30").hidden = (newVisible === 0);
 
       let keptVisible = 0;
       document.getElementById("f4-grid").innerHTML = FINAL4.map((l, i) => {
@@ -657,24 +563,6 @@
       ksGrid.hidden = (ksFiltered.length === 0);
       document.getElementById("sec-kept").hidden = (keptVisible === 0);
 
-      let newVisible = 0;
-      const newRoot = document.getElementById("new30-root");
-      newRoot.innerHTML = TERRITORIES.map(t => {
-        const items = NEW_30.filter(l => l.cat === t.key && (activeCat === "all" || activeCat === t.key || (activeCat === "picked" && picked.has(l.id))));
-        if (!items.length) return "";
-        newVisible += items.length;
-        return `
-          <div class="terr-block">
-            <div class="terr-title">
-              <strong>${t.title}</strong>
-              <span>${t.sub}</span>
-            </div>
-            <div class="grid-5">${items.map(l => studioCardHtml(l, false)).join("")}</div>
-          </div>
-        `;
-      }).join("");
-      document.getElementById("sec-new30").hidden = (newVisible === 0);
-
       document.getElementById("tab-picked").textContent = `✓ 只看已保留 (${picked.size})`;
       document.querySelectorAll("#filters .fbtn").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
 
@@ -710,11 +598,10 @@
         document.getElementById("mtitle").textContent = `${f4.num} · ${f4.name}`;
         document.getElementById("mdesc").textContent = f4.desc;
       } else {
-        const l = [...KEPT_STUDIO, ...NEW_30].find(x => x.id === id);
+        const l = [...NEW_30, ...KEPT_STUDIO].find(x => x.id === id);
         if (!l) return;
-        const url = getGradedFromPreId("pre-st-" + l.id, l.img, activeColor, l.colorMode || "subtle");
         mstage.className = "mstage st-" + l.stage;
-        mstage.innerHTML = `<div class="m-big squircle"><img src="${url}" alt="${l.id}" /></div><div class="mwm"><strong class="${l.wm === "wide" ? "wide" : ""}">${l.wm === "wide" ? "MOCKLIFE" : "MockLife"}</strong><small class="mono">FORMABLE WORLDS</small></div>`;
+        mstage.innerHTML = `<div class="m-big squircle"><img src="${l.img}" alt="${l.id}" /></div><div class="mwm"><strong class="${l.wm === "wide" ? "wide" : ""}">${l.wm === "wide" ? "MOCKLIFE" : "MockLife"}</strong><small class="mono">FORMABLE WORLDS</small></div>`;
         document.getElementById("mtitle").textContent = l.title;
         document.getElementById("mdesc").textContent = l.desc;
       }
@@ -727,8 +614,6 @@
     }
 
     document.addEventListener("click", e => {
-      const col = e.target.closest("[data-col]");
-      if (col) { activeColor = col.dataset.col; renderAll(); return; }
       const f5m = e.target.closest("[data-f5m]");
       if (f5m) { f5Mat = f5m.dataset.f5m; renderAll(); return; }
       if (e.target.closest("[data-s01dark]")) { s01Dark = !s01Dark; renderAll(); return; }
