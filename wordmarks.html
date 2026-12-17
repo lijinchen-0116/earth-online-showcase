@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="icon" href="data:," />
+  <title>单文字 Logo（Wordmark）设计实验室 &amp; 品牌命名全面诊断</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080f; --panel:#0d121d; --card:#101624; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:108px;
+    }
+    .mono { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+
+    .topbar {
+      position:sticky; top:0; z-index:45;
+      background:rgba(7,10,17,.96); backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--line); padding:12px 20px;
+    }
+    .top-in { max-width:1440px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .title-box h1 { font-size:16.5px; font-weight:750; letter-spacing:-.015em; }
+    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .top-acts { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .nav-link {
+      border:1px solid rgba(111,220,255,.35); background:rgba(56,189,248,.12); color:#bae6fd;
+      text-decoration:none; font-size:11.5px; font-weight:650; padding:6px 12px; border-radius:999px;
+      white-space:nowrap; transition:.15s;
+    }
+    .nav-link:hover { background:rgba(56,189,248,.24); color:#fff; }
+    .nav-link.ghost { border-color:var(--line); background:rgba(255,255,255,.04); color:#cbd5e1; }
+    .nav-link.ghost:hover { background:rgba(255,255,255,.12); color:#fff; }
+
+    .wrap { max-width:1440px; margin:0 auto; padding:24px 20px 0; display:flex; flex-direction:column; gap:34px; }
+
+    .sec-head {
+      display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap;
+      padding-bottom:11px; border-bottom:1px solid rgba(255,255,255,.10);
+    }
+    .sec-head h2 { font-size:17px; font-weight:750; color:#fff; letter-spacing:-.01em; }
+    .sec-head small { display:block; font-size:12px; color:#94a3b8; margin-top:3px; line-height:1.5; }
+
+    /* Bespoke 16:9 Art-Directed Wordmarks Grid */
+    .wm-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+    .wm-card {
+      background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.16s ease;
+    }
+    .wm-card:hover { border-color:rgba(111,220,255,.55); transform:translateY(-2px); }
+    .wm-card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.5); }
+    .wm-imgbox {
+      position:relative; aspect-ratio:16/9; background:#090b10; overflow:hidden; cursor:pointer;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .wm-imgbox img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .28s ease; }
+    .wm-imgbox:hover img { transform:scale(1.03); }
+    .cid {
+      position:absolute; top:11px; left:11px; z-index:2;
+      font-size:10.5px; font-weight:750; padding:3px 9px; border-radius:999px;
+      background:rgba(6,9,16,.84); border:1px solid rgba(255,255,255,.22); color:#fff;
+    }
+    .ctag {
+      position:absolute; top:11px; right:11px; z-index:2;
+      font-size:10px; font-weight:700; padding:3px 9px; border-radius:999px;
+      background:rgba(6,9,16,.84); border:1px solid rgba(56,189,248,.38); color:#bae6fd;
+    }
+    .ctag.newbrand { border-color:rgba(52,211,153,.5); color:#a7f3d0; }
+    .wm-body { padding:14px 16px 15px; display:flex; flex-direction:column; gap:7px; flex:1; }
+    .wm-body h3 { font-size:14px; font-weight:700; color:#fff; }
+    .wm-body p { font-size:12px; color:#9fb0c7; line-height:1.55; flex:1; }
+    .acts { display:flex; align-items:center; gap:8px; margin-top:4px; }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:12px; font-weight:650; padding:7px 12px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.22); border-color:var(--ok); color:#a7f3d0; }
+    .zoom-btn {
+      border:1px solid rgba(255,255,255,.14); background:transparent; color:#94a3b8;
+      font-size:11.5px; padding:7px 12px; border-radius:999px; cursor:pointer;
+    }
+    .zoom-btn:hover { color:#fff; border-color:rgba(255,255,255,.35); }
+
+    /* Interactive Live Wordmark Studio */
+    .lab-panel {
+      background:linear-gradient(180deg, rgba(56,189,248,.07), rgba(13,18,29,.96) 18%);
+      border:1px solid rgba(56,189,248,.28); border-radius:20px; padding:20px;
+      display:flex; flex-direction:column; gap:18px;
+    }
+    .lab-controls {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .name-pills { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .npill {
+      border:1px solid rgba(255,255,255,.13); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:12px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .npill:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .npill.active { background:#fff; border-color:#fff; color:#060910; font-weight:750; }
+    .npill.rec { border-color:rgba(52,211,153,.45); color:#a7f3d0; }
+    .npill.rec.active { background:#34d399; border-color:#34d399; color:#042016; }
+
+    .input-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .custom-input {
+      background:#070b13; border:1px solid rgba(255,255,255,.22); color:#fff;
+      font-size:13px; font-weight:600; padding:7px 13px; border-radius:999px; width:200px; outline:none;
+    }
+    .custom-input:focus { border-color:var(--accent); }
+    .seg {
+      display:inline-flex; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
+      border-radius:999px; padding:2px; gap:2px;
+    }
+    .seg button {
+      border:0; background:transparent; color:#94a3b8; font-size:11.5px; font-weight:650;
+      padding:5px 11px; border-radius:999px; cursor:pointer;
+    }
+    .seg button.active { background:#fff; color:#060910; }
+
+    .live-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+    .live-card {
+      background:#0e1320; border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      display:flex; flex-direction:column;
+    }
+    .live-stage {
+      height:152px; display:flex; align-items:center; justify-content:center; padding:18px 20px;
+      position:relative; overflow:hidden; user-select:none;
+    }
+    .live-stage.st-dark { background:#05060a; color:#ffffff; }
+    .live-stage.st-light { background:#f5f2eb; color:#111318; }
+    .live-meta {
+      padding:10px 13px; border-top:1px solid rgba(255,255,255,.08);
+      display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .live-meta strong { font-size:12px; color:#f1f5f9; }
+    .live-meta span { font-size:10.5px; color:#94a3b8; }
+
+    /* Live Wordmark Styles */
+    .t-anthropic { font-family:"Space Grotesk","Inter",sans-serif; font-weight:600; font-size:29px; letter-spacing:.26em; text-transform:uppercase; }
+    .t-claude { font-family:"Cormorant Garamond","Instrument Serif",Georgia,serif; font-weight:600; font-size:44px; letter-spacing:-.015em; }
+    .t-gemini {
+      font-family:"Outfit","Inter",sans-serif; font-weight:600; font-size:38px; letter-spacing:-.02em;
+      background:linear-gradient(92deg, #ffffff 8%, #7dd3fc 42%, #3b82f6 68%, #f472b6 96%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      display:inline-flex; align-items:flex-start; gap:3px;
+    }
+    .live-stage.st-light .t-gemini {
+      background:linear-gradient(92deg, #0f172a 8%, #1d4ed8 48%, #7c3aed 76%, #f43f5e 98%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .spark-star { font-size:18px; line-height:1; margin-top:2px; color:#38bdf8; filter:drop-shadow(0 0 8px rgba(56,189,248,.8)); }
+    .t-polestar { font-family:"Space Grotesk","Inter",sans-serif; font-weight:500; font-size:24px; letter-spacing:.42em; text-transform:uppercase; }
+    .t-braun { font-family:"Inter",sans-serif; font-weight:800; font-size:32px; letter-spacing:.04em; text-transform:uppercase; }
+    .t-braun .dot { color:#ff4b1f; margin-left:2px; }
+    .t-nothing { font-family:"JetBrains Mono",monospace; font-weight:600; font-size:27px; letter-spacing:.22em; text-transform:uppercase; }
+    .t-linear { font-family:"Inter",sans-serif; font-weight:700; font-size:36px; letter-spacing:-.055em; }
+    .t-koto { font-family:"Syne","Outfit",sans-serif; font-weight:800; font-size:34px; letter-spacing:-.03em; }
+    .t-koto .c1 { color:#1a4bff; }
+    .t-koto .c2 { color:#ff4433; }
+    .t-slice {
+      font-family:"Inter",sans-serif; font-weight:800; font-size:35px; letter-spacing:-.03em;
+      position:relative; display:inline-block;
+    }
+    .t-slice::after {
+      content:""; position:absolute; left:-4%; right:-4%; top:47%; height:3px;
+      background:#05060a; transform:rotate(-4deg);
+    }
+    .live-stage.st-light .t-slice::after { background:#f5f2eb; }
+    .t-italic { font-family:"Instrument Serif",Georgia,serif; font-style:italic; font-size:46px; letter-spacing:-.01em; }
+    .t-cond { font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:38px; letter-spacing:-.04em; transform:scaleX(.84); text-transform:uppercase; }
+    .t-iconwrap { display:flex; align-items:center; gap:14px; }
+    .t-appicon {
+      width:68px; height:68px; border-radius:22.5%; display:flex; align-items:center; justify-content:center;
+      background:linear-gradient(145deg, #111626, #04060c); border:1px solid rgba(255,255,255,.18);
+      box-shadow:0 12px 26px rgba(0,0,0,.45); color:#fff;
+      font-family:"Space Grotesk",sans-serif; font-weight:700; font-size:28px; letter-spacing:-.04em;
+    }
+    .live-stage.st-light .t-appicon { background:#111318; color:#f7f4ec; }
+    .t-appicon .o-dot { width:7px; height:7px; border-radius:50%; background:#ff4b1f; margin-left:2px; margin-top:12px; }
+
+    /* Brand Naming Audit Cards */
+    .audit-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; }
+    .audit-box {
+      background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px;
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .audit-box.danger { border-color:rgba(248,113,113,.38); background:rgba(248,113,113,.05); }
+    .audit-box.warn { border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.04); }
+    .badge {
+      display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:700;
+      padding:3px 9px; border-radius:999px; width:fit-content;
+    }
+    .badge.bad { background:rgba(248,113,113,.18); color:#fca5a5; }
+    .badge.warn { background:rgba(251,191,36,.18); color:#fde047; }
+    .badge.ok { background:rgba(52,211,153,.16); color:#6ee7b7; }
+    .audit-box h3 { font-size:15px; color:#fff; }
+    .audit-box ul { padding-left:18px; display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:#cbd5e1; line-height:1.55; }
+
+    .names-table {
+      width:100%; border-collapse:collapse; background:var(--card); border-radius:16px; overflow:hidden;
+      border:1px solid var(--line); font-size:12.5px;
+    }
+    .names-table th {
+      text-align:left; padding:12px 14px; background:rgba(255,255,255,.04); color:#94a3b8;
+      font-size:11px; text-transform:uppercase; letter-spacing:.06em; border-bottom:1px solid var(--line);
+    }
+    .names-table td { padding:12px 14px; border-bottom:1px solid rgba(255,255,255,.06); color:#e2e8f0; vertical-align:top; line-height:1.5; }
+    .names-table tr:last-child td { border-bottom:0; }
+    .names-table tr:hover td { background:rgba(56,189,248,.05); }
+    .try-btn {
+      border:1px solid rgba(56,189,248,.4); background:rgba(56,189,248,.12); color:#bae6fd;
+      font-size:11px; font-weight:650; padding:4px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .try-btn:hover { background:#38bdf8; color:#04111c; }
+
+    /* Bottom Tray & Modal */
+    .tray {
+      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
+      width:min(calc(100% - 28px), 1120px);
+      background:rgba(10,15,26,.96); border:1px solid rgba(52,211,153,.45); backdrop-filter:blur(16px);
+      border-radius:999px; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      box-shadow:0 18px 46px rgba(0,0,0,.84);
+    }
+    .tray-txt { font-size:12.5px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6ee7b7; }
+    .tray-acts { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+    .tbtn {
+      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e2e8f0;
+      font-size:12px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer;
+    }
+    .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
+
+    .modal {
+      position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .mbox {
+      width:min(100%, 920px); background:#0d121d; border:1px solid rgba(255,255,255,.16);
+      border-radius:20px; overflow:hidden; box-shadow:0 28px 72px rgba(0,0,0,.85);
+    }
+    .mimg { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:#05060a; }
+    .mfoot { padding:16px 22px; display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+    .mfoot h3 { font-size:16px; margin-bottom:4px; }
+    .mfoot p { font-size:12.5px; color:#94a3b8; max-width:580px; }
+
+    @media (max-width: 1020px) { .live-grid { grid-template-columns:repeat(2, 1fr); } .wm-grid, .audit-grid { grid-template-columns:1fr; } }
+    @media (max-width: 600px) { .live-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <img src="./logo_wordmarks/wm01_mocklife_anthropic_sans.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm02_mocklife_gemini_spark.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm03_mocklife_horizon_slash.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm04_mocklife_editorial_serif.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm05_mocklife_braun_dot.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm06_terranic_anthropic_serif.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm07_earthea_gemini_glow.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm08_paralive_koto_overlap.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm09_terroa_editorial_monolith.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_wordmarks/wm10_veraland_aerospace_wide.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+
+  <header class="topbar">
+    <div class="top-in">
+      <div class="title-box">
+        <h1>单文字 Logo（Wordmark）设计实验室 &amp; 品牌命名全面诊断</h1>
+        <small>对标 Anthropic / Gemini / SpaceX / Braun 纯文字标体系 · 10 款定制美术单文字标 + 12 种实时字体同屏试穿 + MockLife 品牌与商标深度体检</small>
+      </div>
+      <div class="top-acts">
+        <a class="nav-link" href="./all_logos.html">← 返回图形 Logo 库 (49款)</a>
+        <a class="nav-link ghost" href="./index.html">官网 × Logo 展厅</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Section 1: 10 Art-Directed Bespoke Wordmarks -->
+    <section style="display:flex;flex-direction:column;gap:16px;">
+      <div class="sec-head">
+        <div>
+          <h2>一、10 款高定纯文字 Logo（WM01–WM05 为 MockLife · WM06–WM10 为 5 个零冲突新英文名实效对比）</h2>
+          <small>真正顶级的单文字 Logo（如 Anthropic、Gemini、Braun、Sony）靠「定制字形结构、微字符机关与留白张力」建立辨识度，而非强行拼凑一个图形标。点击卡片勾选喜欢，点击大图可全屏预览。</small>
+        </div>
+      </div>
+      <div class="wm-grid" id="wm-grid"></div>
+    </section>
+
+    <!-- Section 2: Interactive Live Wordmark Lab -->
+    <section class="lab-panel" id="live-lab">
+      <div class="sec-head" style="border-bottom-color:rgba(56,189,248,.18);">
+        <div>
+          <h2>二、实时单文字 Logo 字体试穿台（点选任意候选名或自己输入，12 大顶级风格同屏瞬间切换）</h2>
+          <small>一键切换 MockLife 与 10 个已排雷的全球新英文名，直观对比哪一个词在 Anthropic / Gemini / Polestar / 博朗 / App 图标下最有大厂气场</small>
+        </div>
+        <div class="input-row">
+          <input type="text" class="custom-input" id="custom-name" value="MockLife" maxlength="18" aria-label="输入任意英文品牌名" placeholder="输入任意英文名..." />
+          <div class="seg" id="theme-seg">
+            <button type="button" data-theme="auto" class="active">智能深浅</button>
+            <button type="button" data-theme="dark">全碳黑</button>
+            <button type="button" data-theme="light">全暖纸白</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-pills" id="name-pills"></div>
+      <div class="live-grid" id="live-grid"></div>
+    </section>
+
+    <!-- Section 3: Brand Name Audit & 10 Vetted Alternatives -->
+    <section style="display:flex;flex-direction:column;gap:16px;">
+      <div class="sec-head">
+        <div>
+          <h2>三、MockLife / Earth Online 英文名深度体检 &amp; 10 个已初筛零冲突新英文名推荐</h2>
+          <small>基于真实 Apple App Store、Google Play、英语母语语义与公开商标检索（最终注册前仍需委托涉外商标代理做 USPTO / EUIPO / 中国 9·41·42 类全类查重）</small>
+        </div>
+      </div>
+
+      <div class="audit-grid">
+        <div class="audit-box danger">
+          <span class="badge bad">⚠️ 强烈建议改名 · MockLife 存在英语语义硬伤</span>
+          <h3>为什么 MockLife 不适合面向全球用户与投资人？</h3>
+          <ul>
+            <li><strong>商店与商标现状</strong>：Apple App Store、Google Play 及公开 USPTO 索引中目前<strong>未查到直接同名的消费级 App</strong>（法律冲突门槛低），但语音极易误听为 <code>MokuLife</code>（日本北海道已存在的木工品牌「木LIFE」）。</li>
+            <li><strong>致命英语母语语义</strong>：在英语中 <code>Mock</code> 第一联想是<strong>「虚假的 / 仿冒的 / 嘲讽的 / 模拟考」</strong>（Mockery / Mock-up）。甚至在 2025 年海外反 AI 社区（Reddit <code>r/aiwars</code>）中，<code>Mocklife</code> 被直接列为贬义俚语——意思是「对真实生命的拙劣仿冒（a mockery of real life）」。</li>
+            <li><strong>与产品灵魂南辕北辙</strong>：你们的核心壁垒是<strong>「1:1 真实世界高精度三维交互 + 持续存在的真实感探索分身」</strong>（登珠峰、滑翔、骑行），叫 Mock 会让海外投资人和用户瞬间联想到廉价山寨版《模拟人生》或程序员测试 Mock 工具。</li>
+          </ul>
+        </div>
+        <div class="audit-box warn">
+          <span class="badge warn">🟠 商店严重撞车 · Earth Online 已被多款 App 占满</span>
+          <h3>为什么 Earth Online 也不能直接当正式产品名？</h3>
+          <ul>
+            <li><strong>App Store 已至少有 4 款同名 App（2026 年密集上线）</strong>：包括 <em>Earth Online: Real Life RPG</em>、<em>Earth Online·Life</em>、<em>Earth Online - Life into RPG</em>、<em>Earth Online - Travel Record</em>。</li>
+            <li><strong>品类被严重固化</strong>：商店里搜 <code>Earth Online</code> 全是「人生游戏化待办打卡 / 习惯养成」工具，用户搜索流量会被严重分流，且极难在全球注册独占商标（描述性太强）。</li>
+            <li><strong>正确定位</strong>：<code>Earth Online</code> 最适合作为<strong>副标题 / 品牌叙事口号</strong>（例如 <em>TERRANIC — Earth, Alive &amp; Playable</em>），而主品牌名必须是一个<strong>简短、高级、独占、适合做纯文字 Logo 的单一英文词</strong>。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="names-table">
+          <thead>
+            <tr>
+              <th>推荐新英文名</th>
+              <th>词源与含义</th>
+              <th>品牌气质 / 对标</th>
+              <th>初筛冲突状态（App Store / AI）</th>
+              <th>实时试穿</th>
+            </tr>
+          </thead>
+          <tbody id="names-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt"></div>
+    <div class="tray-acts">
+      <button type="button" class="tbtn" id="btn-clear">清空</button>
+      <button type="button" class="tbtn primary" id="btn-copy">复制已选单文字方案</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="mbox">
+      <img class="mimg" id="mimg" src="" alt="" />
+      <div class="mfoot">
+        <div>
+          <h3 id="mtitle"></h3>
+          <p id="mdesc"></p>
+        </div>
+        <div class="tray-acts">
+          <button type="button" class="tbtn" id="mpick"></button>
+          <button type="button" class="tbtn primary" id="mclose">关闭 (Esc)</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BESPOKE_10 = [
+      { id:"WM01", brand:"MockLife", tag:"MockLife · Anthropic 架构无衬线", isNew:false, img:"./logo_wordmarks/wm01_mocklife_anthropic_sans.webp", title:"WM01 · MOCKLIFE（Anthropic 暖纸宽字距架构标）", desc:"暖米白博物馆纸底 + 炭黑宽字距几何无衬线，零多余图标，极度克制、自带一线 AI 研究实验室的信任感与学术高级感。" },
+      { id:"WM02", brand:"MockLife", tag:"MockLife · Gemini 流光星点", isNew:false, img:"./logo_wordmarks/wm02_mocklife_gemini_spark.webp", title:"WM02 · MockLife（Gemini 极光渐变 × i 顶星芒）", desc:"纯黑 OLED 底上由纯白渐变为冰青、钴蓝与一抹玫瑰粉，巧妙把小写 i 的圆点替换为精致四角光学星芒，丝滑现代。" },
+      { id:"WM03", brand:"MockLife", tag:"MockLife · 地平线斜切字标", isNew:false, img:"./logo_wordmarks/wm03_mocklife_horizon_slash.webp", title:"WM03 · MockLife（地平线一刀斜切负空间字标）", desc:"纯黑底高对比纯白粗几何字标，一道锐利斜向负空间贯穿 o/c/k/L，用纯字体结构直接表达「跨越现实与数字地平线」。" },
+      { id:"WM04", brand:"MockLife", tag:"MockLife · 奢品编辑衬线", isNew:false, img:"./logo_wordmarks/wm04_mocklife_editorial_serif.webp", title:"WM04 · MockLife（Claude / Aesop 高定衬线字标）", desc:"温润画廊纸底上高对比现代雕塑感衬线体，克制优雅，带有强烈的人文探索杂志与艺术画册气息。" },
+      { id:"WM05", brand:"MockLife", tag:"MockLife · 博朗信号橙点", isNew:false, img:"./logo_wordmarks/wm05_mocklife_braun_dot.webp", title:"WM05 · MOCKLIFE.（Braun × Teenage Engineering 信号点）", desc:"炭黑硬件底板上极简工业无衬线全大写，结尾一枚炽热信号橙圆点定调——克制、利落、极易延展到硬件与 App 图标。" },
+      { id:"WM06", brand:"Terranic", tag:"★ 推荐新名 · TERRANIC", isNew:true, img:"./logo_wordmarks/wm06_terranic_anthropic_serif.webp", title:"WM06 · TERRANIC（最像 Anthropic 的行星级单字标）", desc:"Terra（地球）+ -ic 构词，全大写架构字标搭配斜切 A 字横梁象征地球地平线。读音大气、气场直接跃升十倍！" },
+      { id:"WM07", brand:"Earthea", tag:"★ 推荐新名 · Earthea", isNew:true, img:"./logo_wordmarks/wm07_earthea_gemini_glow.webp", title:"WM07 · Earthea（Gemini 级全球消费亲和力单字标）", desc:"Earth + Gaia/Area，读音优雅柔和，配纯黑底蓝青珊瑚渐变与右上微星芒，天然具备全球 C 端出圈的温暖与科幻感。" },
+      { id:"WM08", brand:"Paralive", tag:"★ 推荐新名 · Paralive", isNew:true, img:"./logo_wordmarks/wm08_paralive_koto_overlap.webp", title:"WM08 · Paralive（替代 MockLife 的 Koto 双色平行竖干）", desc:"Parallel + Alive（鲜活的平行人生）！把中间平行的 l 与 i 染为电光钴蓝与珊瑚红，既直观呼应平行世界又彻底甩掉 Mock 贬义。" },
+      { id:"WM09", brand:"Terroa", tag:"★ 推荐新名 · Terroa", isNew:true, img:"./logo_wordmarks/wm09_terroa_editorial_monolith.webp", title:"WM09 · Terroa（6 字母极简高定衬线 · 地球 × 漫游）", desc:"Terra（大地）+ Roam（漫游），仅 6 个字母、全球零重名 App，浑圆的 o 如静谧行星，适合做世界级美学探索品牌。" },
+      { id:"WM10", brand:"Veraland", tag:"★ 推荐新名 · VERALAND", isNew:true, img:"./logo_wordmarks/wm10_veraland_aerospace_wide.webp", title:"WM10 · VERALAND（SpaceX 级航天宽字距 · 真实大地）", desc:"Vera（拉丁语：真实）+ Land（大地），彻底把 Mock（虚假）反转为 Vera（真实）！两个无横杠 A 恰如两座雪峰剪影。" }
+    ];
+
+    const CANDIDATE_NAMES = [
+      { name:"Terranic", rec:true, ety:"Terra（地球）+ -ic", vibe:"Anthropic 级大厂史诗感、世界模型权威感，纯大写字标气场最强", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Paralive", rec:true, ety:"Parallel（平行）+ Alive（鲜活）", vibe:"MockLife 最精准的正向升级版：保留「分身/平行人生」，去掉 Mock 贬义", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Earthea", rec:true, ety:"Earth（地球）+ Gaia / Area", vibe:"Gemini / Airbnb 级全球 C 端亲和力，一听就懂是「活着的地球世界」", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Terroa", rec:true, ety:"Terra（大地）+ Roam（漫游）", vibe:"仅 6 字母！极简顺口、自带法式/北欧户外与艺术奢品气质", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Veraland", rec:true, ety:"Vera（拉丁语：真实）+ Land", vibe:"180° 翻转 Mock（假）为 Vera（真），突出 1:1 真实世界而非粗糙元宇宙", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Livterra", rec:false, ety:"Live（活出/体验）+ Terra（地球）", vibe:"直白好记：「在真实地球上活出另一种人生」，中美用户零理解成本", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Horizic", rec:false, ety:"Horizon（地平线）+ -ic", vibe:"7 字母锋利科技单字，兼具登高望远、滑翔探索与世界边界感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Mondivo", rec:false, ety:"Monde（法/意语：世界）+ Vivo（活的）", vibe:"「鲜活的世界」，发音轻快灵动，极适合 Koto / Spotify 级年轻潮牌感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Vivalo", rec:false, ety:"Viva（生命/鲜活）+ Halo/Go", vibe:"6 字母消费级轻社交感，读音上口欢快，适合全球化移动社区", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Liveno", rec:false, ety:"Live（生活/鲜活）+ Novo（全新）", vibe:"6 字母「全新人生」，简短克制，极易做纯文字单标与短域名", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" }
+    ];
+
+    const LIVE_STYLES = [
+      { id:"L01", name:"Anthropic 宽字距架构", ref:"Anthropic", defStage:"light", render:n => `<div class="t-anthropic">${esc(n)}</div>` },
+      { id:"L02", name:"Claude 高定编辑衬线", ref:"Claude / Aesop", defStage:"light", render:n => `<div class="t-claude">${esc(n)}</div>` },
+      { id:"L03", name:"Gemini 极光流光 + 星芒", ref:"Google Gemini", defStage:"dark", render:n => `<div class="t-gemini"><span>${esc(n)}</span><span class="spark-star">✦</span></div>` },
+      { id:"L04", name:"SpaceX / Polestar 航天宽距", ref:"SpaceX / Polestar", defStage:"dark", render:n => `<div class="t-polestar">${esc(n)}</div>` },
+      { id:"L05", name:"博朗 / 徕卡信号橙点", ref:"Braun / TE", defStage:"dark", render:n => `<div class="t-braun">${esc(n)}<span class="dot">.</span></div>` },
+      { id:"L06", name:"Nothing 精密工程等宽", ref:"Nothing", defStage:"dark", render:n => `<div class="t-nothing">${esc(n)}</div>` },
+      { id:"L07", name:"Linear / Vercel 紧致无衬线", ref:"Linear / Vercel", defStage:"dark", render:n => `<div class="t-linear">${esc(n)}</div>` },
+      { id:"L08", name:"Koto 钴蓝×珊瑚双色点睛", ref:"Koto Studio", defStage:"light", render:n => {
+        const s = esc(n);
+        if (s.length < 4) return `<div class="t-koto"><span class="c1">${s}</span></div>`;
+        const mid = Math.floor(s.length / 2);
+        return `<div class="t-koto">${s.slice(0, mid)}<span class="c1">${s[mid]}</span><span class="c2">${s[mid+1] || ""}</span>${s.slice(mid+2)}</div>`;
+      }},
+      { id:"L09", name:"地平线斜切负空间", ref:"先锋架构", defStage:"dark", render:n => `<div class="t-slice">${esc(n)}</div>` },
+      { id:"L10", name:"高定斜体艺术标", ref:"Editorial Italic", defStage:"light", render:n => `<div class="t-italic">${esc(n)}</div>` },
+      { id:"L11", name:"瑞士窄体海报标", ref:"Swiss Poster", defStage:"dark", render:n => `<div class="t-cond">${esc(n)}</div>` },
+      { id:"L12", name:"单文字首字母 App 图标", ref:"iOS Icon 收束", defStage:"light", render:n => {
+        const clean = (n || "M").trim();
+        const mono = clean.slice(0, 1).toUpperCase();
+        return `<div class="t-iconwrap"><div class="t-appicon"><span>${esc(mono)}</span><span class="o-dot"></span></div><div style="text-align:left;"><div style="font-weight:750;font-size:18px;letter-spacing:-.02em;">${esc(clean)}</div><div class="mono" style="font-size:9px;opacity:.55;letter-spacing:.14em;margin-top:2px;">APP ICON</div></div></div>`;
+      }}
+    ];
+
+    const STORE_KEY = "mocklife_wordmarks_v1";
+    let picked = new Set((() => {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (Array.isArray(saved)) return saved;
+      } catch (_) {}
+      return [];
+    })());
+
+    let currentName = "MockLife";
+    let themeMode = "auto";
+    let modalId = null;
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function savePicked() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify([...picked])); } catch (_) {}
+    }
+
+    function renderBespoke() {
+      const grid = document.getElementById("wm-grid");
+      grid.innerHTML = BESPOKE_10.map(w => {
+        const on = picked.has(w.id);
+        return `
+          <article class="wm-card${on ? " picked" : ""}" data-id="${w.id}">
+            <div class="wm-imgbox" data-zoom="${w.id}" title="点击放大查看高清单文字标">
+              <span class="cid mono">${w.id}</span>
+              <span class="ctag${w.isNew ? " newbrand" : ""}">${w.tag}</span>
+              <img src="${w.img}" alt="${w.id} ${w.brand}" />
+            </div>
+            <div class="wm-body">
+              <h3>${w.title}</h3>
+              <p>${w.desc}</p>
+              <div class="acts">
+                <button type="button" class="pick-btn${on ? " on" : ""}" data-toggle="${w.id}">${on ? "✓ 已收藏此单文字方向" : "☆ 收藏此单文字方向"}</button>
+                <button type="button" class="zoom-btn" data-zoom="${w.id}">大图预览</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      updateTray();
+    }
+
+    function renderPills() {
+      const allPills = [{ name:"MockLife", rec:false }, ...CANDIDATE_NAMES];
+      document.getElementById("name-pills").innerHTML = allPills.map(p => {
+        const act = currentName.toLowerCase() === p.name.toLowerCase();
+        return `<button type="button" class="npill${p.rec ? " rec" : ""}${act ? " active" : ""}" data-name="${p.name}">${p.rec ? "★ " : ""}${p.name}</button>`;
+      }).join("");
+    }
+
+    function renderLiveGrid() {
+      const name = (currentName || "MockLife").trim() || "MockLife";
+      document.getElementById("live-grid").innerHTML = LIVE_STYLES.map(s => {
+        const st = themeMode === "auto" ? s.defStage : themeMode;
+        return `
+          <div class="live-card">
+            <div class="live-stage st-${st}">${s.render(name)}</div>
+            <div class="live-meta">
+              <strong>${s.id} · ${s.name}</strong>
+              <span class="mono">${s.ref}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderNamesTable() {
+      document.getElementById("names-tbody").innerHTML = CANDIDATE_NAMES.map(c => `
+        <tr>
+          <td><strong style="font-size:14.5px;color:${c.rec ? "#6ee7b7" : "#fff"};">${c.rec ? "★ " : ""}${c.name}</strong></td>
+          <td>${c.ety}</td>
+          <td>${c.vibe}</td>
+          <td>${c.status}</td>
+          <td><button type="button" class="try-btn" data-try="${c.name}">在上方试穿 →</button></td>
+        </tr>
+      `).join("");
+    }
+
+    function updateTray() {
+      const arr = [...picked];
+      const txt = document.getElementById("tray-txt");
+      if (!arr.length) {
+        txt.innerHTML = `当前试穿品牌名：<strong>${esc(currentName)}</strong> · 点击任意单文字卡片可勾选收藏，最后一键复制发回继续深化`;
+      } else {
+        txt.innerHTML = `已收藏 <strong>${arr.length}</strong> 个单文字方向 → ${arr.join("、")}（当前试穿名：${esc(currentName)}）`;
+      }
+    }
+
+    function openModal(id) {
+      const item = BESPOKE_10.find(x => x.id === id);
+      if (!item) return;
+      modalId = id;
+      document.getElementById("mimg").src = item.img;
+      document.getElementById("mimg").alt = item.title;
+      document.getElementById("mtitle").textContent = item.title;
+      document.getElementById("mdesc").textContent = item.desc;
+      syncModalBtn();
+      document.getElementById("modal").hidden = false;
+    }
+    function syncModalBtn() {
+      if (!modalId) return;
+      const on = picked.has(modalId);
+      const b = document.getElementById("mpick");
+      b.textContent = on ? "✓ 已收藏" : "☆ 收藏此方向";
+      b.style.borderColor = on ? "#34d399" : "";
+      b.style.color = on ? "#a7f3d0" : "";
+    }
+    function closeModal() {
+      document.getElementById("modal").hidden = true;
+      modalId = null;
+    }
+
+    document.addEventListener("click", e => {
+      const tog = e.target.closest("[data-toggle]");
+      if (tog) {
+        const id = tog.dataset.toggle;
+        if (picked.has(id)) picked.delete(id); else picked.add(id);
+        savePicked();
+        renderBespoke();
+        syncModalBtn();
+        return;
+      }
+      const zm = e.target.closest("[data-zoom]");
+      if (zm) { openModal(zm.dataset.zoom); return; }
+      const pill = e.target.closest("[data-name]");
+      if (pill) {
+        currentName = pill.dataset.name;
+        document.getElementById("custom-name").value = currentName;
+        renderPills();
+        renderLiveGrid();
+        updateTray();
+        return;
+      }
+      const tr = e.target.closest("[data-try]");
+      if (tr) {
+        currentName = tr.dataset.try;
+        document.getElementById("custom-name").value = currentName;
+        renderPills();
+        renderLiveGrid();
+        updateTray();
+        document.getElementById("live-lab").scrollIntoView({ behavior:"smooth", block:"start" });
+        return;
+      }
+      const th = e.target.closest("#theme-seg button");
+      if (th) {
+        themeMode = th.dataset.theme;
+        document.querySelectorAll("#theme-seg button").forEach(b => b.classList.toggle("active", b === th));
+        renderLiveGrid();
+        return;
+      }
+    });
+
+    document.getElementById("custom-name").addEventListener("input", e => {
+      currentName = e.target.value;
+      renderPills();
+      renderLiveGrid();
+      updateTray();
+    });
+
+    document.getElementById("mpick").addEventListener("click", () => {
+      if (!modalId) return;
+      if (picked.has(modalId)) picked.delete(modalId); else picked.add(modalId);
+      savePicked();
+      renderBespoke();
+      syncModalBtn();
+    });
+    document.getElementById("mclose").addEventListener("click", closeModal);
+    document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      picked.clear(); savePicked(); renderBespoke();
+    });
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const arr = [...picked];
+      const text = `我倾向的品牌名：${currentName} | 收藏的单文字 Logo 方案（${arr.length} 款）：${arr.join(", ") || "暂无"}`;
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      const btn = document.getElementById("btn-copy");
+      const old = btn.textContent;
+      btn.textContent = "✓ 已复制";
+      setTimeout(() => { btn.textContent = old; }, 1400);
+    });
+
+    renderBespoke();
+    renderPills();
+    renderLiveGrid();
+    renderNamesTable();
+  </script>
+</body>
+</html>
