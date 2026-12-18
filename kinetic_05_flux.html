@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#030305" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — K5 · Living Earth GPU Flux</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #030305;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.66);
+      --dim: rgba(245, 245, 241, 0.40);
+      --hair: rgba(245, 245, 241, 0.14);
+      --gold: #ebd09c;
+      --ice: #9ad8ff;
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .stage {
+      position: relative; width: 100%; height: 100svh; overflow: hidden;
+      background: radial-gradient(ellipse 72% 65% at 54% 48%, #0b0f18 0%, #030305 74%);
+    }
+    #flux-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; }
+    #flux-gl:active { cursor: grabbing; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 64px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      pointer-events: none;
+    }
+    .nav > * { pointer-events: auto; }
+    .brand { text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.26em; }
+    .nav-r { display: flex; align-items: center; gap: 16px; }
+    .lang-btn { background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+    .morph-pill {
+      background: #f5f5f1; color: #030305; border: 0; padding: 8px 18px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer;
+    }
+
+    /* Editorial Overlay Left */
+    .left-panel {
+      position: absolute; left: clamp(16px, 4vw, 52px); top: 88px; z-index: 10;
+      max-width: 460px; pointer-events: none;
+    }
+    .lp-k {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 0.22em; color: var(--gold); margin-bottom: 12px;
+    }
+    .lp-k i { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 12px var(--gold); }
+    .left-panel h1 {
+      font-size: clamp(32px, 4.4vw, 64px); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em;
+      text-shadow: 0 10px 44px rgba(0, 0, 0, 0.9);
+    }
+    .left-panel h1 em { font-style: italic; color: var(--gold); }
+    .left-panel p {
+      margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.66; max-width: 380px;
+    }
+
+    /* Floating Compact Real-World Plate Preview */
+    .world-card {
+      position: absolute; right: clamp(16px, 4vw, 52px); bottom: 88px; z-index: 12;
+      width: 248px; background: rgba(8, 10, 14, 0.72); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16); padding: 8px; border-radius: 3px;
+      cursor: pointer; transition: transform .25s ease, border-color .25s ease;
+    }
+    .world-card:hover { transform: translateY(-3px); border-color: rgba(235, 208, 156, 0.55); }
+    .wc-img { width: 100%; aspect-ratio: 16/10; overflow: hidden; margin-bottom: 8px; }
+    .wc-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .world-card small { display: block; font-size: 9.5px; letter-spacing: 0.16em; color: var(--gold); }
+    .world-card strong { display: block; font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+    /* Bottom Morph Mode & World Bar */
+    .bot-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 14;
+      padding: 16px clamp(16px, 4vw, 52px) 22px;
+      border-top: 1px solid var(--hair);
+      background: linear-gradient(180deg, rgba(3,3,5,0) 0%, rgba(3,3,5,0.92) 70%);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .mode-group {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .mode-group::-webkit-scrollbar { display: none; }
+    .mbtn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.20); background: rgba(255,255,255,0.04); color: var(--muted);
+      padding: 7px 14px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+      backdrop-filter: blur(10px); transition: .2s;
+    }
+    .mbtn:hover { color: #fff; border-color: rgba(255,255,255,0.48); }
+    .mbtn.active { background: #f5f5f1; color: #030305; border-color: #f5f5f1; font-weight: 600; }
+
+    .bot-meta { font-size: 10.5px; letter-spacing: 0.14em; color: var(--dim); flex-shrink: 0; }
+    .bot-meta strong { color: var(--ice); font-weight: 500; }
+
+    @media (max-width: 900px) {
+      .bot-meta { display: none; }
+      .world-card { width: 176px; bottom: 80px; }
+    }
+    @media (max-width: 600px) {
+      .left-panel { top: 72px; right: 16px; max-width: none; }
+      .left-panel h1 { font-size: 30px; }
+      .left-panel p { font-size: 12px; margin-top: 8px; }
+      .world-card { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#stage">MOCKLIFE</a>
+    <div class="nav-r">
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+      <button type="button" class="morph-pill mono" id="btn-next-morph" data-i18n="MORPH FORM ✦|切换流体形态 ✦">切换流体形态 ✦</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="flux-gl"></canvas>
+
+    <div class="left-panel">
+      <div class="lp-k mono"><i></i>36,000 GPU PARTICLES · LIVE SPATIAL FLUX</div>
+      <h1 class="serif" data-i18n="A living planet<br /><em>rebuilt in real time.</em>|实时呼吸的<br /><em>活体数字地球。</em>">实时呼吸的<br /><em>活体数字地球。</em></h1>
+      <p data-i18n="Drag to orbit 360° or switch state below—watch 36,000 luminous particles morph from orbital Earth into Himalayan ridges and a spatial vortex.|自由 360° 拖拽星体或切换下方形态，感受 3.6 万枚 GPU 粒子在行星轨道、喜马拉雅山脊波浪与空间漩涡间实时奔涌形变。">自由 360° 拖拽星体或切换下方形态，感受 3.6 万枚 GPU 粒子在行星轨道、喜马拉雅山脊波浪与空间漩涡间实时奔涌形变。</p>
+    </div>
+
+    <div class="world-card" id="world-card">
+      <div class="wc-img"><img id="wc-img" src="./assets_r3/everest_obsidian.webp" alt="Active World" /></div>
+      <small class="mono" id="wc-meta">LIVE NODE 01 / 52 · +8,848M</small>
+      <strong id="wc-name">珠穆朗玛峰 · Mount Everest</strong>
+    </div>
+
+    <div class="bot-bar">
+      <div class="mode-group mono" id="mode-group">
+        <button type="button" class="mbtn active" data-s="0">01 · ORBITAL EARTH</button>
+        <button type="button" class="mbtn" data-s="1">02 · ALPINE RIDGE WAVE</button>
+        <button type="button" class="mbtn" data-s="2">03 · SPATIAL VORTEX</button>
+      </div>
+      <div class="bot-meta mono">
+        <strong>52+ WORLDS LIVE</strong> · WEBGPU + SPARK 3DGS · DRAG TO ORBIT
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const NODES = [
+      { meta: 'LIVE NODE 01 / 52 · +8,848M', zh: '珠穆朗玛峰 · Mount Everest', en: 'Mount Everest · +8,848m', img: './assets_r3/everest_obsidian.webp' },
+      { meta: 'LIVE NODE 02 / 52 · -18M', zh: '西巴丹珊瑚浅滩 · Coral Shoals', en: 'Sipadan Coral Shoals · -18m', img: './assets_r3/aerial_coral.webp' },
+      { meta: 'LIVE NODE 03 / 52 · +4M', zh: '南极尼科港 · Neko Harbour', en: 'Neko Harbour Antarctica · +4m', img: './assets_r3/glacier_monolith.webp' },
+      { meta: 'LIVE NODE 04 / 52 · +810M', zh: '约旦佩特拉 · Petra Canyon', en: 'Petra Siq Canyon · +810m', img: './assets_r3/petra_prism.webp' },
+      { meta: 'LIVE NODE 05 / 52 · -3,800M', zh: '泰坦尼克深海 · Atlantic Abyss', en: 'North Atlantic Abyss · -3,800m', img: './assets_r3/abyss_beam.webp' },
+    ];
+
+    const canvas = document.getElementById('flux-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
+    camera.position.set(0, 0.3, 6.2);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Procedural continent density function on unit sphere so the particle Earth looks unmistakably planetary!
+    function continentVal(x, y, z) {
+      const n1 = Math.sin(x * 3.1 + 0.6) * Math.cos(z * 2.8 - 0.4) + Math.sin(y * 3.5 + x * 2.2) * 0.55;
+      const n2 = Math.cos(z * 5.8 + y * 4.4) * 0.32 + Math.sin((x - z) * 7.2) * 0.18;
+      return n1 + n2;
+    }
+
+    const COUNT = 36000;
+    const posEarth = new Float32Array(COUNT * 3);
+    const posRidge = new Float32Array(COUNT * 3);
+    const posVortex = new Float32Array(COUNT * 3);
+    const aSeed = new Float32Array(COUNT);
+    const aTone = new Float32Array(COUNT);
+
+    for (let i = 0; i < COUNT; i++) {
+      // 1) Earth distribution: 72% clustered on golden continents & poles, 28% atmospheric shell & ocean meridians
+      let ex, ey, ez, tone = 0.0;
+      const isAtmos = i > COUNT * 0.88;
+      if (isAtmos) {
+        const u = Math.random() * 2 - 1;
+        const th = Math.random() * Math.PI * 2;
+        const r = 2.18 + Math.random() * 0.24;
+        const sr = Math.sqrt(1 - u * u);
+        ex = Math.cos(th) * sr * r; ey = u * r; ez = Math.sin(th) * sr * r;
+        tone = 1.0; // icy sapphire atmosphere
+      } else {
+        let bestX = 0, bestY = 0, bestZ = 0, bestV = -9;
+        for (let k = 0; k < 4; k++) {
+          const u = Math.random() * 2 - 1;
+          const th = Math.random() * Math.PI * 2;
+          const sr = Math.sqrt(1 - u * u);
+          const tx = Math.cos(th) * sr, ty = u, tz = Math.sin(th) * sr;
+          const v = continentVal(tx, ty, tz);
+          if (v > bestV) { bestV = v; bestX = tx; bestY = ty; bestZ = tz; }
+        }
+        const elev = Math.max(0, bestV - 0.2) * 0.11;
+        const r = 2.0 + elev;
+        ex = bestX * r; ey = bestY * r; ez = bestZ * r;
+        tone = Math.abs(bestY) > 0.78 ? 0.75 : (bestV > 0.45 ? 0.0 : 0.6); // 0=champagne gold land, 0.6=deep sapphire ocean, 0.75=polar ice
+      }
+      posEarth[i * 3] = ex; posEarth[i * 3 + 1] = ey; posEarth[i * 3 + 2] = ez;
+
+      // 2) Topographic Himalayan Alpine Ridge Wave (Refik Anadol flowing data terrain)
+      const gx = (Math.random() - 0.5) * 6.8;
+      const gz = (Math.random() - 0.5) * 4.4;
+      const ridge1 = Math.exp(-((gx * 0.55) ** 2 + (gz * 0.7) ** 2)) * 2.15;
+      const ridge2 = Math.exp(-(((gx - 1.5) * 0.75) ** 2 + ((gz + 0.5) * 0.85) ** 2)) * 1.35;
+      const ridge3 = Math.exp(-(((gx + 1.7) * 0.8) ** 2 + ((gz - 0.4) * 0.8) ** 2)) * 1.25;
+      const detail = Math.sin(gx * 2.8 + gz * 1.4) * 0.18 + Math.cos(gz * 3.6 - gx * 1.9) * 0.12;
+      posRidge[i * 3] = gx;
+      posRidge[i * 3 + 1] = (ridge1 + ridge2 + ridge3 + detail) - 0.85;
+      posRidge[i * 3 + 2] = gz;
+
+      // 3) Spatial Dimensional Vortex Torus Spiral
+      const uT = Math.random() * Math.PI * 2;
+      const vT = Math.random() * Math.PI * 2;
+      const R = 1.95 + Math.sin(uT * 3.0) * 0.24;
+      const rT = 0.48 + Math.random() * 0.34;
+      posVortex[i * 3] = (R + rT * Math.cos(vT)) * Math.cos(uT);
+      posVortex[i * 3 + 1] = (R + rT * Math.cos(vT)) * Math.sin(uT);
+      posVortex[i * 3 + 2] = rT * Math.sin(vT) * 1.35;
+
+      aSeed[i] = Math.random();
+      aTone[i] = tone;
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(posEarth, 3));
+    geo.setAttribute('aEarth', new THREE.BufferAttribute(posEarth, 3));
+    geo.setAttribute('aRidge', new THREE.BufferAttribute(posRidge, 3));
+    geo.setAttribute('aVortex', new THREE.BufferAttribute(posVortex, 3));
+    geo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 1));
+    geo.setAttribute('aTone', new THREE.BufferAttribute(aTone, 1));
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uW0: { value: 1.0 },
+      uW1: { value: 0.0 },
+      uW2: { value: 0.0 },
+      uSwirl: { value: 0.0 },
+      uMouse3D: { value: new THREE.Vector3(10, 10, 10) },
+      uPR: { value: Math.min(window.devicePixelRatio || 1, 2) },
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      vertexShader: `
+        attribute vec3 aEarth;
+        attribute vec3 aRidge;
+        attribute vec3 aVortex;
+        attribute float aSeed;
+        attribute float aTone;
+
+        uniform float uTime, uW0, uW1, uW2, uSwirl, uPR;
+        uniform vec3 uMouse3D;
+
+        varying float vTone;
+        varying float vAlpha;
+
+        void main() {
+          vec3 p = aEarth * uW0 + aRidge * uW1 + aVortex * uW2;
+
+          // Continuous subtle breathing curl flow across every particle
+          float t = uTime * 0.85 + aSeed * 6.28318;
+          vec3 flow = vec3(
+            sin(p.y * 1.8 + t) * 0.055,
+            cos(p.x * 1.6 - t * 0.9) * 0.055,
+            sin(p.z * 1.7 + t * 0.7) * 0.055
+          );
+          // Dynamic wave ripple when in Ridge state
+          flow.y += sin(p.x * 1.4 - uTime * 1.6 + p.z * 0.9) * 0.14 * uW1;
+
+          // Explosive curl-vortex twist during morph transitions!
+          float ang = uSwirl * (1.8 + aSeed * 1.6);
+          float cs = cos(ang), sn = sin(ang);
+          p.xz = mat2(cs, -sn, sn, cs) * p.xz;
+          p += normalize(p + 0.001) * uSwirl * (0.45 + aSeed * 0.65);
+
+          p += flow;
+
+          // Real-time 3D cursor magnetic swirl & repulsion field
+          vec3 dM = p - uMouse3D;
+          float dist = length(dM);
+          float rep = exp(-dist * dist * 1.25) * 0.52;
+          p += normalize(dM + 0.001) * rep;
+
+          vec4 mv = modelViewMatrix * vec4(p, 1.0);
+          gl_Position = projectionMatrix * mv;
+
+          float depthScale = clamp(7.4 / max(-mv.z, 1.0), 0.6, 2.8);
+          gl_PointSize = (2.1 + aSeed * 2.4) * depthScale * uPR;
+
+          vTone = aTone;
+          vAlpha = clamp(0.40 + aSeed * 0.58, 0.35, 1.0) * smoothstep(-10.0, -2.5, mv.z);
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        varying float vTone;
+        varying float vAlpha;
+
+        void main() {
+          float d = length(gl_PointCoord - 0.5);
+          if (d > 0.5) discard;
+          float core = exp(-d * d * 12.0);
+
+          vec3 gold = vec3(1.00, 0.85, 0.58);
+          vec3 ice  = vec3(0.56, 0.84, 1.00);
+          vec3 ivory = vec3(1.00, 0.99, 0.96);
+
+          vec3 col = mix(gold, ice, smoothstep(0.15, 0.85, vTone));
+          col = mix(col, ivory, core * 0.58);
+
+          gl_FragColor = vec4(col, core * vAlpha);
+        }
+      `
+    });
+
+    const points = new THREE.Points(geo, mat);
+    root.add(points);
+
+    // Subtle glowing Fresnel sapphire atmospheric limb inside the particle Earth
+    const haloMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      uniforms: { uVis: { value: 1.0 } },
+      vertexShader: `varying vec3 vN, vV; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vN=normalize(mat3(modelMatrix)*normal); vV=normalize(cameraPosition-wp.xyz); gl_Position=projectionMatrix*viewMatrix*wp; }`,
+      fragmentShader: `uniform float uVis; varying vec3 vN, vV; void main(){ float f=pow(1.0-clamp(dot(normalize(vN),normalize(vV)),0.0,1.0),3.4); gl_FragColor=vec4(0.42,0.72,1.0,f*0.42*uVis); }`
+    });
+    const haloMesh = new THREE.Mesh(new THREE.SphereGeometry(2.04, 48, 48), haloMat);
+    root.add(haloMesh);
+
+    // Glowing golden orbital flight arcs linking major MockLife destinations around Earth
+    const arcGroup = new THREE.Group();
+    root.add(arcGroup);
+    const arcPairs = [
+      [[0.4, 0.9, 1.78], [-1.2, 0.6, 1.5]],
+      [[0.4, 0.9, 1.78], [1.65, -0.35, 1.08]],
+      [[-1.2, 0.6, 1.5], [0.2, -1.78, 0.88]],
+      [[1.65, -0.35, 1.08], [0.2, -1.78, 0.88]],
+      [[-1.5, -0.5, -1.2], [0.4, 0.9, 1.78]],
+    ];
+    arcPairs.forEach(([a, b]) => {
+      const va = new THREE.Vector3(...a).normalize().multiplyScalar(2.03);
+      const vb = new THREE.Vector3(...b).normalize().multiplyScalar(2.03);
+      const mid = va.clone().add(vb).multiplyScalar(0.5).normalize().multiplyScalar(2.68);
+      const curve = new THREE.QuadraticBezierCurve3(va, mid, vb);
+      const line = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints(curve.getPoints(48)),
+        new THREE.LineBasicMaterial({ color: 0xebd09c, transparent: true, opacity: 0.36 })
+      );
+      arcGroup.add(line);
+    });
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.position.z = w < 640 ? 8.2 : 6.0;
+      root.position.x = w < 640 ? 0.0 : 0.72;
+      root.position.y = w < 640 ? -0.35 : 0.0;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let state = 0;
+    const weights = [1, 0, 0];
+    let swirl = 0;
+    let dragging = false, lx = 0, ly = 0;
+    const rot = { x: 0.22, y: 0.0 };
+    const mouse = new THREE.Vector2(9, 9);
+    const raycaster = new THREE.Raycaster();
+    const hitPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+    const hitPt = new THREE.Vector3();
+
+    function setState(idx) {
+      if (idx === state) return;
+      state = idx;
+      swirl = 1.0;
+      document.querySelectorAll('#mode-group .mbtn').forEach(b => b.classList.toggle('active', Number(b.dataset.s) === idx));
+    }
+
+    document.querySelectorAll('#mode-group .mbtn').forEach(b => b.addEventListener('click', () => setState(Number(b.dataset.s))));
+    document.getElementById('btn-next-morph').addEventListener('click', () => setState((state + 1) % 3));
+
+    // Cycle featured live world card smoothly
+    let nodeIdx = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    function showNode(i) {
+      nodeIdx = i % NODES.length;
+      const n = NODES[nodeIdx];
+      document.getElementById('wc-img').src = n.img;
+      document.getElementById('wc-meta').textContent = n.meta;
+      document.getElementById('wc-name').textContent = lang === 'en' ? n.en : n.zh;
+    }
+    document.getElementById('world-card').addEventListener('click', () => {
+      showNode(nodeIdx + 1);
+      swirl = 0.65;
+    });
+    setInterval(() => showNode(nodeIdx + 1), 5500);
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (dragging) {
+        rot.y += (e.clientX - lx) * 0.008;
+        rot.x = THREE.MathUtils.clamp(rot.x + (e.clientY - ly) * 0.008, -1.1, 1.1);
+        lx = e.clientX; ly = e.clientY;
+      }
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+
+      for (let i = 0; i < 3; i++) {
+        weights[i] += ((i === state ? 1 : 0) - weights[i]) * 0.06;
+      }
+      swirl *= 0.93;
+      uniforms.uW0.value = weights[0];
+      uniforms.uW1.value = weights[1];
+      uniforms.uW2.value = weights[2];
+      uniforms.uSwirl.value = swirl;
+
+      arcGroup.visible = weights[0] > 0.12;
+      arcGroup.children.forEach(l => { l.material.opacity = 0.38 * weights[0]; });
+      haloMesh.visible = weights[0] > 0.05;
+      haloMat.uniforms.uVis.value = weights[0];
+
+      if (!dragging) rot.y += dt * (state === 2 ? 0.32 : 0.16);
+      root.rotation.y = rot.y;
+      root.rotation.x += ((state === 1 ? 0.42 : rot.x) - root.rotation.x) * 0.05;
+
+      // Project cursor into local root 3D space for live magnetic swirl
+      if (Math.abs(mouse.x) <= 1 && Math.abs(mouse.y) <= 1) {
+        raycaster.setFromCamera(mouse, camera);
+        if (raycaster.ray.intersectPlane(hitPlane, hitPt)) {
+          const localPt = root.worldToLocal(hitPt.clone());
+          uniforms.uMouse3D.value.lerp(localPt, 0.14);
+        }
+      }
+
+      renderer.render(scene, camera);
+    }
+    showNode(0);
+    tick();
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      showNode(nodeIdx);
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>

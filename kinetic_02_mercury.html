@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f3f2ed" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — K2 · Liquid Mercury Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f3f2ed;
+      --ink: #0f0f12;
+      --muted: #585963;
+      --dim: #8f919c;
+      --hair: rgba(15, 15, 18, 0.10);
+      --hair-s: rgba(15, 15, 18, 0.24);
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 62px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: rgba(243, 242, 237, 0.84); backdrop-filter: blur(16px);
+    }
+    .brand { text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 0.22em; }
+    .nav-r { display: flex; align-items: center; gap: 18px; }
+    .lang-btn { border: 0; background: none; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+    .nav-r a.enter-btn {
+      text-decoration: none; background: var(--ink); color: #f3f2ed;
+      padding: 8px 16px; border-radius: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
+    }
+
+    .stage {
+      position: relative; width: 100%; height: 100svh; min-height: 680px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 78px clamp(16px, 4vw, 48px) 22px;
+      background: radial-gradient(ellipse 70% 60% at 50% 48%, #fbfaf7 0%, #efeee8 100%);
+    }
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 0 clamp(16px, 4vw, 48px);
+    }
+    .grid-bg span { border-right: 1px solid rgba(15,15,18,0.055); }
+    .grid-bg span:first-child { border-left: 1px solid rgba(15,15,18,0.055); }
+
+    /* Giant kinetic backdrop typography */
+    .kinetic-type {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 16px; gap: 8px;
+    }
+    .kt-main {
+      font-size: clamp(46px, 13vw, 200px); font-weight: 700; line-height: 0.85;
+      letter-spacing: -0.055em; color: rgba(15, 15, 18, 0.92); user-select: none; white-space: nowrap;
+    }
+    .kt-sub {
+      font-size: clamp(12px, 1.3vw, 18px); letter-spacing: 0.24em; color: rgba(15, 15, 18, 0.72);
+      font-weight: 500; user-select: none;
+    }
+
+    #mercury-gl {
+      position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; display: block;
+      cursor: grab;
+    }
+    #mercury-gl:active { cursor: grabbing; }
+
+    /* Rotating Orbital Stamp Top-Right */
+    .top-row {
+      position: relative; z-index: 8; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    }
+    .tr-l { max-width: 320px; }
+    .tr-l small { display: block; font-size: 10px; letter-spacing: 0.18em; color: var(--dim); margin-bottom: 6px; }
+    .tr-l p { font-size: 13px; color: var(--muted); line-height: 1.56; }
+    .tr-r { text-align: right; flex-shrink: 0; }
+    .tr-r small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--dim); }
+    .tr-r strong { font-size: 12.5px; color: var(--ink); letter-spacing: 0.1em; }
+
+    /* Bottom Controls */
+    .bot-row {
+      position: relative; z-index: 8;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding-top: 14px; border-top: 1px solid var(--hair);
+    }
+    .worlds {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; padding-right: 16px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    }
+    .worlds::-webkit-scrollbar { display: none; }
+    .wbtn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: rgba(255,255,255,0.78); color: var(--muted);
+      padding: 6px 12px; border-radius: 2px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: .18s;
+    }
+    .wbtn:hover { border-color: var(--ink); color: var(--ink); }
+    .wbtn.active { background: var(--ink); border-color: var(--ink); color: #f3f2ed; }
+
+    .modes { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .mbtn {
+      border: 0; background: none; color: var(--dim); font-size: 10.5px; letter-spacing: 0.14em;
+      cursor: pointer; padding: 4px; border-bottom: 1.5px solid transparent; white-space: nowrap;
+    }
+    .mbtn.active, .mbtn:hover { color: var(--ink); border-bottom-color: var(--ink); }
+    .pulse-btn {
+      border: 1px solid var(--ink); background: transparent; color: var(--ink);
+      padding: 5px 12px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.12em; cursor: pointer;
+    }
+    .pulse-btn:hover { background: var(--ink); color: #f3f2ed; }
+
+    @media (max-width: 640px) {
+      .kt-main { font-size: 14.2vw; }
+      .kt-sub { font-size: 10.5px; letter-spacing: 0.16em; }
+      .tr-l p { font-size: 12px; }
+      .tr-r small { display: none; }
+      .bot-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .modes { justify-content: center; gap: 12px; }
+      .pulse-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#stage">MOCKLIFE®</a>
+    <div class="nav-r">
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+      <a class="enter-btn" href="#stage" id="btn-pulse-top" data-i18n="Pulse Morph ✦|触发形态脉动 ✦">触发形态脉动 ✦</a>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="grid-bg"><span></span><span></span><span></span><span></span></div>
+
+    <div class="kinetic-type">
+      <div class="kt-main syne">MOCKLIFE</div>
+      <div class="kt-sub serif" data-i18n="LIQUID SPATIAL EARTH · 52 LIVING WORLDS|液态空间地球 · 五十二座可步行世界">液态空间地球 · 五十二座可步行世界</div>
+    </div>
+
+    <canvas id="mercury-gl"></canvas>
+
+    <div class="top-row">
+      <div class="tr-l">
+        <small class="mono" id="k-tag">KINETIC SCULPTURE 01 / 52</small>
+        <p data-i18n="Live curl-morphing liquid mercury &amp; sapphire glass reflecting real Earth—drag to orbit or tap Pulse.|实时流体形变的液态铬与蓝宝石玻璃雕塑，表面流动折射真实地球——拖拽旋转或点击触发谐波脉动。">实时流体形变的液态铬与蓝宝石玻璃雕塑，表面流动折射真实地球——拖拽旋转或点击触发谐波脉动。</p>
+      </div>
+      <div class="tr-r mono">
+        <small id="k-coord">04.1149°N · 118.6288°E</small>
+        <strong id="k-elev">CORAL SHOALS · -18M</strong>
+      </div>
+    </div>
+
+    <div class="bot-row">
+      <div class="worlds mono" id="worlds">
+        <button type="button" class="wbtn active" data-w="0">01 CORAL REEF</button>
+        <button type="button" class="wbtn" data-w="1">02 EVEREST</button>
+        <button type="button" class="wbtn" data-w="2">03 ANTARCTICA</button>
+        <button type="button" class="wbtn" data-w="3">04 PETRA</button>
+        <button type="button" class="wbtn" data-w="4">05 ABYSS</button>
+      </div>
+      <div class="modes mono" id="modes">
+        <button type="button" class="mbtn active" data-m="0">I · LIQUID ORB</button>
+        <button type="button" class="mbtn" data-m="1">II · GYRO RING</button>
+        <button type="button" class="mbtn" data-m="2">III · RIBBON</button>
+        <button type="button" class="pulse-btn" id="btn-pulse">PULSE ✦</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const WORLDS = [
+      { tag: 'KINETIC SCULPTURE 01 / 52', coord: '04.1149°N · 118.6288°E', elev: 'CORAL SHOALS · -18M', img: './assets_r3/aerial_coral.webp' },
+      { tag: 'KINETIC SCULPTURE 02 / 52', coord: '27.9881°N · 86.9250°E', elev: 'MOUNT EVEREST · +8,848M', img: './assets_r3/everest_obsidian.webp' },
+      { tag: 'KINETIC SCULPTURE 03 / 52', coord: '64.8414°S · 62.5326°W', elev: 'NEKO HARBOUR · +4M', img: './assets_r3/glacier_monolith.webp' },
+      { tag: 'KINETIC SCULPTURE 04 / 52', coord: '30.3285°N · 35.4444°E', elev: 'PETRA CANYON · +810M', img: './assets_r3/petra_prism.webp' },
+      { tag: 'KINETIC SCULPTURE 05 / 52', coord: '41.7269°N · 49.9482°W', elev: 'TITANIC ABYSS · -3,800M', img: './assets_r3/abyss_beam.webp' },
+    ];
+
+    const canvas = document.getElementById('mercury-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+    camera.position.set(0, 0, 6.4);
+
+    const loader = new THREE.TextureLoader();
+    const textures = WORLDS.map(w => {
+      const t = loader.load(w.img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.MirroredRepeatWrapping;
+      t.wrapT = THREE.MirroredRepeatWrapping;
+      return t;
+    });
+
+    const geos = [
+      new THREE.IcosahedronGeometry(1.12, 64),
+      new THREE.TorusGeometry(0.96, 0.34, 64, 160),
+      new THREE.TorusKnotGeometry(0.76, 0.24, 200, 44, 2, 3),
+    ];
+
+    const uniforms = {
+      uTexA: { value: textures[0] },
+      uTexB: { value: textures[0] },
+      uMix: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uPulse: { value: 0.0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+    };
+
+    // High-energy living liquid-chrome & sapphire refractive shader
+    const liquidMat = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      vertexShader: `
+        uniform float uTime;
+        uniform float uPulse;
+        uniform vec2 uMouse;
+        varying vec3 vN;
+        varying vec3 vV;
+        varying float vDisp;
+
+        // Smooth 3D harmonic curl-like displacement
+        float waveField(vec3 p, float t) {
+          float w1 = sin(p.x * 2.6 + t * 1.45) * cos(p.y * 2.4 - t * 1.15) * sin(p.z * 2.2 + t * 0.9);
+          float w2 = sin((p.x + p.y) * 4.2 - t * 2.1) * 0.35;
+          float w3 = cos((p.y - p.z) * 5.8 + t * 2.7) * 0.15;
+          return w1 + w2 + w3;
+        }
+
+        void main() {
+          float amp = 0.16 + uPulse * 0.24;
+          float d = waveField(position, uTime);
+          vec3 p = position + normal * (d * amp);
+
+          // Analytical perturbed normal via finite difference for crisp liquid-metal specular!
+          float eps = 0.025;
+          vec3 tangent = normalize(cross(normal, abs(normal.y) < 0.9 ? vec3(0,1,0) : vec3(1,0,0)));
+          vec3 bitan = normalize(cross(normal, tangent));
+          float dt = waveField(position + tangent * eps, uTime) - d;
+          float db = waveField(position + bitan * eps, uTime) - d;
+          vec3 nLocal = normalize(normal - (tangent * dt + bitan * db) * (amp / eps) * 0.65);
+
+          vDisp = d;
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          vN = normalize(mat3(modelMatrix) * nLocal);
+          vV = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTexA, uTexB;
+        uniform float uMix, uTime, uPulse;
+        uniform vec2 uMouse;
+        varying vec3 vN;
+        varying vec3 vV;
+        varying float vDisp;
+
+        vec3 envSample(vec2 uv) {
+          vec3 a = texture2D(uTexA, uv).rgb;
+          vec3 b = texture2D(uTexB, uv).rgb;
+          return mix(a, b, smoothstep(0.0, 1.0, uMix));
+        }
+
+        void main() {
+          vec3 N = normalize(vN);
+          vec3 V = normalize(vV);
+          float ndv = clamp(dot(N, V), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndv, 2.4);
+
+          // Liquid chrome reflection + sapphire chromatic refraction
+          vec3 R = reflect(-V, N);
+          vec2 uvRefl = vec2(atan(R.z, R.x) / 6.28318 + 0.5, asin(clamp(R.y, -1.0, 1.0)) / 3.14159 + 0.5);
+          uvRefl += vec2(uTime * 0.035, 0.0);
+
+          vec3 refrR = refract(-V, N, 1.0 / 1.46);
+          vec3 refrG = refract(-V, N, 1.0 / 1.50);
+          vec3 refrB = refract(-V, N, 1.0 / 1.54);
+          vec2 uvBase = vec2(0.5) + N.xy * 0.36 + uMouse * 0.06;
+
+          vec3 refrCol = vec3(
+            envSample(uvBase + refrR.xy * 0.25).r,
+            envSample(uvBase + refrG.xy * 0.25).g,
+            envSample(uvBase + refrB.xy * 0.25).b
+          );
+          vec3 chromeCol = envSample(uvRefl) * 1.18;
+
+          // Iridescent thin-film soap/titanium shimmer on liquid crests
+          vec3 irid = 0.52 + 0.48 * cos(6.28318 * (fresnel * 0.85 + vDisp * 0.28 + uTime * 0.08 + vec3(0.0, 0.33, 0.67)));
+
+          vec3 col = mix(refrCol * 1.12, chromeCol, 0.46 + fresnel * 0.38);
+          col = mix(col, irid * 0.96, fresnel * 0.42 + uPulse * 0.16);
+
+          // Twin Hasselblad studio softbox keylights
+          vec3 L1 = normalize(vec3(-0.65, 0.85, 0.72));
+          vec3 L2 = normalize(vec3(0.85, -0.40, 0.65));
+          float s1 = pow(max(dot(reflect(-L1, N), V), 0.0), 130.0);
+          float s2 = pow(max(dot(reflect(-L2, N), V), 0.0), 42.0);
+          col += vec3(1.0, 0.995, 0.98) * s1 * 1.55;
+          col += vec3(0.84, 0.95, 1.0) * s2 * 0.45;
+
+          float alpha = clamp(0.54 + fresnel * 0.44 + s1 * 0.45, 0.54, 0.98);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+
+    const coreMesh = new THREE.Mesh(geos[0], liquidMat);
+    scene.add(coreMesh);
+
+    // Twin counter-rotating brushed titanium gyro orbital rings + orbiting crystal satellites
+    const gyroGroup = new THREE.Group();
+    scene.add(gyroGroup);
+
+    const ringMat = new THREE.MeshBasicMaterial({ color: 0x16171c, transparent: true, opacity: 0.26 });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.0085, 16, 160), ringMat);
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(2.08, 0.006, 16, 160), new THREE.MeshBasicMaterial({ color: 0x16171c, transparent: true, opacity: 0.15 }));
+    ring1.rotation.x = Math.PI * 0.38;
+    ring2.rotation.y = Math.PI * 0.32;
+    gyroGroup.add(ring1, ring2);
+
+    // Orbiting miniature mercury droplets along the gyro rings
+    const droplets = [];
+    for (let i = 0; i < 4; i++) {
+      const d = new THREE.Mesh(new THREE.SphereGeometry(i % 2 === 0 ? 0.075 : 0.048, 28, 28), liquidMat);
+      gyroGroup.add(d);
+      droplets.push({ mesh: d, r: i % 2 === 0 ? 1.78 : 2.08, speed: (i % 2 === 0 ? 0.85 : -0.62), phase: i * 1.57 });
+    }
+
+    // Floating gallery shadow
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.2, 0.9),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `varying vec2 vUv; void main(){ float d=length((vUv-0.5)*vec2(2.0,2.2)); gl_FragColor=vec4(0.06,0.06,0.08,exp(-d*d*3.8)*0.13); }`
+      })
+    );
+    sh.position.set(0, -1.9, -0.5);
+    scene.add(sh);
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.position.z = w < 640 ? 11.8 : 6.4;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activeW = 0, mixing = false, mixV = 0, pulseV = 0;
+    const tMouse = new THREE.Vector2(0, 0), cMouse = new THREE.Vector2(0, 0);
+    let dragging = false, lx = 0, ly = 0;
+    const rot = { x: 0.12, y: 0.0 };
+
+    function setWorld(idx) {
+      if (idx === activeW && !mixing) return;
+      uniforms.uTexA.value = textures[activeW];
+      uniforms.uTexB.value = textures[idx];
+      activeW = idx; mixV = 0; mixing = true; pulseV = 1.0;
+      document.getElementById('k-tag').textContent = WORLDS[idx].tag;
+      document.getElementById('k-coord').textContent = WORLDS[idx].coord;
+      document.getElementById('k-elev').textContent = WORLDS[idx].elev;
+      document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('active', Number(b.dataset.w) === idx));
+    }
+
+    document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => setWorld(Number(b.dataset.w))));
+    document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+      const m = Number(b.dataset.m);
+      coreMesh.geometry = geos[m];
+      pulseV = 1.0;
+      document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', Number(x.dataset.m) === m));
+    }));
+    const triggerPulse = e => {
+      if (e) e.preventDefault();
+      pulseV = 1.15;
+      setWorld((activeW + 1) % WORLDS.length);
+    };
+    document.getElementById('btn-pulse').addEventListener('click', triggerPulse);
+    document.getElementById('btn-pulse-top').addEventListener('click', triggerPulse);
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      tMouse.set((e.clientX / window.innerWidth) * 2 - 1, -(e.clientY / window.innerHeight) * 2 + 1);
+      if (dragging) {
+        rot.y += (e.clientX - lx) * 0.009;
+        rot.x += (e.clientY - ly) * 0.009;
+        lx = e.clientX; ly = e.clientY;
+      }
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+      pulseV *= 0.94;
+      uniforms.uPulse.value = pulseV;
+      cMouse.lerp(tMouse, 0.07);
+      uniforms.uMouse.value.copy(cMouse);
+
+      if (!dragging) rot.y += dt * 0.34;
+      coreMesh.rotation.set(rot.x + cMouse.y * 0.45, rot.y + cMouse.x * 0.5, Math.sin(uniforms.uTime.value * 0.6) * 0.12);
+      coreMesh.position.y = Math.sin(uniforms.uTime.value * 1.15) * 0.085;
+
+      // Dynamic counter-rotating gyroscopic orbital rings
+      ring1.rotation.z += dt * 0.55;
+      ring1.rotation.y += dt * 0.28;
+      ring2.rotation.x -= dt * 0.42;
+      ring2.rotation.z -= dt * 0.24;
+      gyroGroup.rotation.x += (cMouse.y * 0.35 - gyroGroup.rotation.x) * 0.05;
+      gyroGroup.rotation.y += (cMouse.x * 0.35 - gyroGroup.rotation.y) * 0.05;
+
+      const t = uniforms.uTime.value;
+      droplets.forEach(d => {
+        const a = t * d.speed + d.phase;
+        d.mesh.position.set(Math.cos(a) * d.r, Math.sin(a * 1.3) * 0.65, Math.sin(a) * d.r);
+      });
+
+      if (mixing) {
+        mixV = Math.min(1.0, mixV + dt * 1.9);
+        uniforms.uMix.value = mixV;
+        if (mixV >= 1.0) { uniforms.uTexA.value = textures[activeW]; uniforms.uMix.value = 0; mixing = false; }
+      }
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>

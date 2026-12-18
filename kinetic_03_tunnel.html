@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#030305" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — K3 · Warp Tunnel · Orbit to Ground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #030305;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.66);
+      --dim: rgba(245, 245, 241, 0.42);
+      --gold: #e7c68c;
+      --cyan: #94d3ff;
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .stage { position: relative; width: 100%; height: 100svh; overflow: hidden; background: var(--bg); }
+    #tunnel-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none; z-index: 4;
+      background:
+        radial-gradient(ellipse 75% 75% at 50% 50%, rgba(3,3,5,0) 45%, rgba(3,3,5,0.78) 100%),
+        linear-gradient(180deg, rgba(3,3,5,0.62) 0%, rgba(3,3,5,0) 22%, rgba(3,3,5,0) 72%, rgba(3,3,5,0.88) 100%);
+    }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 30; height: 62px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.26em; }
+    .nav-mid { font-size: 10.5px; letter-spacing: 0.20em; color: var(--gold); }
+    .nav-r { display: flex; align-items: center; gap: 16px; }
+    .lang-btn { background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+    .boost-pill {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+      padding: 7px 16px; border-radius: 999px; font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+      backdrop-filter: blur(12px); transition: .18s; user-select: none;
+    }
+    .boost-pill:hover, .boost-pill.active { background: #fff; color: #030305; border-color: #fff; }
+
+    /* Center subtle crosshair & passing world title */
+    .center-reticle {
+      position: absolute; left: 50%; top: 47%; transform: translate(-50%, -50%);
+      z-index: 8; pointer-events: none; text-align: center; width: min(680px, 90vw);
+    }
+    .center-reticle small {
+      display: inline-block; font-size: 10px; letter-spacing: 0.24em; color: var(--gold);
+      margin-bottom: 10px; padding: 4px 10px; background: rgba(3,3,5,0.52); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .center-reticle h1 {
+      font-size: clamp(32px, 4.8vw, 68px); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em;
+      text-shadow: 0 12px 48px rgba(0, 0, 0, 0.92);
+    }
+
+    /* Bottom Telemetry Bar */
+    .hud-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 18px clamp(16px, 4vw, 48px) 24px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .tele-l small { display: block; font-size: 10px; letter-spacing: 0.2em; color: var(--dim); margin-bottom: 5px; }
+    .tele-l strong { font-size: clamp(22px, 2.6vw, 34px); font-weight: 400; display: block; line-height: 1.1; }
+    .tele-l span { font-size: 11px; letter-spacing: 0.14em; color: var(--cyan); }
+
+    .tele-r { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .tbtn {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.22); color: var(--ink);
+      padding: 9px 16px; border-radius: 2px; font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+      backdrop-filter: blur(10px); transition: .18s;
+    }
+    .tbtn:hover { border-color: #fff; background: rgba(255,255,255,0.15); }
+    .tbtn.pri { background: #f5f5f1; color: #030305; border-color: #f5f5f1; font-weight: 600; }
+
+    /* Dive Modal */
+    .dive {
+      position: fixed; inset: 0; z-index: 60; background: rgba(3,3,5,0.94); backdrop-filter: blur(24px);
+      display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 48px);
+    }
+    .dive-in { width: 100%; max-width: 1040px; display: grid; grid-template-columns: 1.4fr 0.8fr; gap: 30px; align-items: center; }
+    .dive-pic { aspect-ratio: 16/10; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); }
+    .dive-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-txt small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 10px; }
+    .dive-txt h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 400; margin-bottom: 12px; }
+    .dive-txt p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+
+    @media (max-width: 860px) {
+      .nav-mid { display: none; }
+      .dive-in { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .center-reticle h1 { font-size: 28px; }
+      .tele-r { width: 100%; }
+      .tbtn { flex: 1; text-align: center; padding: 9px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#top">MOCKLIFE</a>
+    <span class="nav-mid mono" id="nav-alt">ALTITUDE · +8,848M → -3,800M · LIVE FLIGHT</span>
+    <div class="nav-r">
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+      <button type="button" class="boost-pill mono" id="btn-boost" data-i18n="HOLD WARP 4×|按住 4× 跃迁">按住 4× 跃迁</button>
+    </div>
+  </header>
+
+  <main class="stage" id="top">
+    <canvas id="tunnel-gl"></canvas>
+    <div class="vignette"></div>
+
+    <div class="center-reticle">
+      <small class="mono" id="r-badge">LIVE SPATIAL FLIGHT · 52 WORLDS</small>
+      <h1 class="serif" data-i18n="Fly straight through<br /><em>the living Earth.</em>|穿越时空隧道，<br /><em>直抵真实地球现场。</em>">穿越时空隧道，<br /><em>直抵真实地球现场。</em></h1>
+    </div>
+
+    <div class="hud-bot">
+      <div class="tele-l">
+        <small class="mono" id="t-coord">APPROACHING PORTAL 01 / 08</small>
+        <strong class="serif" id="t-name">珠穆朗玛峰 · 平流层刃脊</strong>
+        <span class="mono" id="t-elev">ELEVATION +8,848M · SPEED 1.0×</span>
+      </div>
+      <div class="tele-r mono">
+        <button type="button" class="tbtn" id="btn-pause" data-i18n="PAUSE FLIGHT|暂停巡航">暂停巡航</button>
+        <button type="button" class="tbtn pri" id="btn-enter" data-i18n="LOCK &amp; ENTER ↗|锁定步入 ↗">锁定步入 ↗</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="dive" id="dive" hidden>
+    <div class="dive-in">
+      <div class="dive-pic"><img id="d-img" src="./assets_r3/everest_obsidian.webp" alt="" /></div>
+      <div class="dive-txt">
+        <small class="mono" id="d-coord"></small>
+        <h2 class="serif" id="d-title"></h2>
+        <p id="d-desc"></p>
+        <button type="button" class="tbtn pri mono" id="d-close">RESUME FLIGHT [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const GATES_DATA = [
+      { zh: '珠穆朗玛峰 · 平流层刃脊', en: 'Mount Everest · Obsidian Ridge', elev: '+8,848M', coord: '27.988°N · 86.925°E', dZh: '从昆布冰瀑一路攀登至 8,848 米绝顶，感受真实平流层暮光。', dEn: 'Climb from Khumbu Icefall to the 8,848m Himalayan summit crest.', img: './assets_r3/everest_obsidian.webp', side: -1 },
+      { zh: '约旦佩特拉 · 玫瑰砂岩光柱', en: 'Petra Siq · Carved Sunlight', elev: '+810M', coord: '30.328°N · 35.444°E', dZh: '百米玫瑰砂岩峭壁被斜射日光切开，手记锚定于真实岩壁。', dEn: 'Rose sandstone monoliths sliced by golden amber desert sunlight.', img: './assets_r3/petra_prism.webp', side: 1 },
+      { zh: '意大利多洛米蒂 · 白云石峰林', en: 'Dolomites · Seceda Massif', elev: '+2,519M', coord: '46.599°N · 11.725°E', dZh: '阿尔卑斯锯齿白云石岩壁与草甸山脊，自由穿行其间。', dEn: 'Jagged Alpine limestone walls soaring above Tyrol meadows.', img: './assets_mocklife/dolomites.webp', side: -1 },
+      { zh: '南极尼科港 · 镜面冰川', en: 'Neko Harbour · Mirror Glacier', elev: '+4M', coord: '64.841°S · 62.532°W', dZh: '玄武岩峡湾倒映巨型冰山，随时零门槛抵达极地现场。', dEn: 'Sculpted Antarctic ice shelves mirrored on obsidian fjord water.', img: './assets_r3/glacier_monolith.webp', side: 1 },
+      { zh: '西巴丹与塔布汉 · 珊瑚浅滩', en: 'Tabuhan & Sipadan · Coral Shoals', elev: '-18M', coord: '04.114°N · 118.628°E', dZh: '翡翠浅滩直落深蓝海崖，阳光穿透水下活体珊瑚峡谷。', dEn: 'Emerald sandbars dropping into luminous sunlit coral reefs.', img: './assets_r3/aerial_coral.webp', side: -1 },
+      { zh: '挪威罗弗敦 · 北极峡湾', en: 'Lofoten · Arctic Granite Fjord', elev: '+12M', coord: '67.932°N · 13.089°E', dZh: '北极圈内深蓝海峡与陡峭花岗岩山脉交织的渔村海岸。', dEn: 'Arctic granite peaks plunging directly into sapphire fjords.', img: './assets_mocklife/lofoten.webp', side: 1 },
+      { zh: '北大西洋 · 泰坦尼克深海', en: 'North Atlantic · Titanic Abyss', elev: '-3,800M', coord: '41.726°N · 49.948°W', dZh: '超越阳光可达极限，在深海探照灯与漂浮微粒间静默巡航。', dEn: '3,800m beneath the ocean surface under volumetric searchlights.', img: './assets_r3/abyss_beam.webp', side: -1 },
+      { zh: '近地轨道 · 活体地球日蚀', en: 'Low Earth Orbit · Eclipse Horizon', elev: '408 KM', coord: 'LEO · 52 WORLDS LIVE', dZh: '升入太空俯瞰整颗活体地球，锁定任意经纬度一镜俯冲。', dEn: 'Observe the living Earth from orbit before diving to any coordinate.', img: './assets_r3/orbital_eclipse.webp', side: 1 },
+    ];
+
+    const canvas = document.getElementById('tunnel-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x030305, 0.036);
+    const camera = new THREE.PerspectiveCamera(54, 1, 0.1, 120);
+    camera.position.set(0, 0, 0);
+
+    const loader = new THREE.TextureLoader();
+    const SPACING = 9.0;
+    const TOTAL_LEN = GATES_DATA.length * SPACING;
+
+    // 1. Luminous architectural wireframe tunnel frames flying continuously toward camera
+    const frames = [];
+    const frameGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(10.8, 6.4, 0.04));
+    for (let i = 0; i < 16; i++) {
+      const m = new THREE.LineSegments(
+        frameGeo,
+        new THREE.LineBasicMaterial({ color: i % 2 === 0 ? 0xe7c68c : 0x8cc8ff, transparent: true, opacity: 0.24 })
+      );
+      m.position.z = -i * (TOTAL_LEN / 16);
+      scene.add(m);
+      frames.push(m);
+    }
+
+    // 2. Floating 3D Earth Portal Monoliths alternating left & right along flight path
+    const portals = [];
+    const pGeo = new THREE.PlaneGeometry(4.4, 2.75);
+    const borderGeo = new THREE.EdgesGeometry(new THREE.PlaneGeometry(4.48, 2.83));
+
+    GATES_DATA.forEach((g, idx) => {
+      const tex = loader.load(g.img);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const grp = new THREE.Group();
+      const mesh = new THREE.Mesh(pGeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.96, side: THREE.DoubleSide }));
+      const edge = new THREE.LineSegments(borderGeo, new THREE.LineBasicMaterial({ color: 0xf4ead8, transparent: true, opacity: 0.45 }));
+      grp.add(mesh, edge);
+      grp.position.set(g.side * 2.55, (idx % 3 - 1) * 0.45, -idx * SPACING - 8.5);
+      grp.rotation.y = -g.side * 0.26;
+      grp.userData = { idx, mesh };
+      scene.add(grp);
+      portals.push(grp);
+    });
+
+    // 3. 1,600 streaking starlight / warp-speed velocity lines
+    const sCount = 1600;
+    const sPos = new Float32Array(sCount * 3);
+    for (let i = 0; i < sCount; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 3.6 + Math.random() * 14.0;
+      sPos[i * 3] = Math.cos(a) * r;
+      sPos[i * 3 + 1] = Math.sin(a) * r * 0.65;
+      sPos[i * 3 + 2] = -Math.random() * TOTAL_LEN;
+    }
+    const sGeo = new THREE.BufferGeometry();
+    sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+    const starPoints = new THREE.Points(sGeo, new THREE.PointsMaterial({ color: 0xf0e8d8, size: 0.065, transparent: true, opacity: 0.72 }));
+    scene.add(starPoints);
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let boosting = false, paused = false;
+    let speed = 5.4;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    let curGate = 0;
+    const mouse = new THREE.Vector2(0, 0);
+    const camOff = new THREE.Vector2(0, 0);
+    const raycaster = new THREE.Raycaster();
+
+    const dive = document.getElementById('dive');
+    function openDive(idx) {
+      const g = GATES_DATA[idx];
+      document.getElementById('d-img').src = g.img;
+      document.getElementById('d-coord').textContent = `${String(idx + 1).padStart(2, '0')} / 52 · ${g.coord} · ${g.elev}`;
+      document.getElementById('d-title').textContent = lang === 'en' ? g.en : g.zh;
+      document.getElementById('d-desc').textContent = lang === 'en' ? g.dEn : g.dZh;
+      dive.hidden = false;
+    }
+    function closeDive() { dive.hidden = true; }
+
+    function updateHud(idx) {
+      curGate = idx;
+      const g = GATES_DATA[idx];
+      document.getElementById('t-coord').textContent = `APPROACHING PORTAL ${String(idx + 1).padStart(2, '0')} / ${String(GATES_DATA.length).padStart(2, '0')} · ${g.coord}`;
+      document.getElementById('t-name').textContent = lang === 'en' ? g.en : g.zh;
+      document.getElementById('t-elev').textContent = `ELEVATION ${g.elev} · SPEED ${boosting ? '4.0× WARP' : (paused ? '0.0× HOLD' : '1.0× CRUISE')}`;
+    }
+
+    const boostBtn = document.getElementById('btn-boost');
+    const setBoost = on => { boosting = on; boostBtn.classList.toggle('active', on); updateHud(curGate); };
+    boostBtn.addEventListener('pointerdown', () => setBoost(true));
+    window.addEventListener('pointerup', () => setBoost(false));
+    window.addEventListener('keydown', e => {
+      if (e.code === 'Space' && dive.hidden) { e.preventDefault(); setBoost(true); }
+      if (e.key === 'Escape' && !dive.hidden) closeDive();
+    });
+    window.addEventListener('keyup', e => { if (e.code === 'Space') setBoost(false); });
+
+    document.getElementById('btn-pause').addEventListener('click', () => {
+      paused = !paused;
+      document.getElementById('btn-pause').textContent = paused ? (lang === 'en' ? 'RESUME FLIGHT' : '继续巡航') : (lang === 'en' ? 'PAUSE FLIGHT' : '暂停巡航');
+      updateHud(curGate);
+    });
+    document.getElementById('btn-enter').addEventListener('click', () => openDive(curGate));
+    document.getElementById('d-close').addEventListener('click', closeDive);
+    dive.addEventListener('click', e => { if (e.target === dive) closeDive(); });
+
+    window.addEventListener('pointermove', e => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    });
+    canvas.addEventListener('click', () => {
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(portals.map(p => p.userData.mesh));
+      if (hits.length) openDive(hits[0].object.parent.userData.idx);
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      const targetSpd = (!dive.hidden || paused) ? 0.0 : (boosting ? 24.0 : 5.8);
+      speed += (targetSpd - speed) * 0.08;
+
+      const targetFov = boosting ? 76 : 54;
+      if (Math.abs(camera.fov - targetFov) > 0.05) {
+        camera.fov += (targetFov - camera.fov) * 0.08;
+        camera.updateProjectionMatrix();
+      }
+
+      // Smooth flight steering & banking
+      camOff.x += (mouse.x * 1.15 - camOff.x) * 0.05;
+      camOff.y += (mouse.y * 0.65 - camOff.y) * 0.05;
+      camera.position.x = camOff.x;
+      camera.position.y = camOff.y;
+      camera.rotation.z = -camOff.x * 0.065;
+      camera.rotation.y = -camOff.x * 0.04;
+      camera.rotation.x = camOff.y * 0.04;
+
+      const dz = speed * dt;
+      frames.forEach(f => {
+        f.position.z += dz;
+        if (f.position.z > 2.0) f.position.z -= TOTAL_LEN;
+      });
+
+      let nearestIdx = curGate, nearestDist = 999;
+      portals.forEach(p => {
+        p.position.z += dz;
+        if (p.position.z > 3.5) p.position.z -= TOTAL_LEN;
+        const dist = -p.position.z;
+        if (dist > 0.5 && dist < nearestDist) {
+          nearestDist = dist;
+          nearestIdx = p.userData.idx;
+        }
+      });
+      if (nearestIdx !== curGate) updateHud(nearestIdx);
+
+      const arr = sGeo.attributes.position.array;
+      for (let i = 0; i < sCount; i++) {
+        arr[i * 3 + 2] += dz * 1.65;
+        if (arr[i * 3 + 2] > 2.0) arr[i * 3 + 2] -= TOTAL_LEN;
+      }
+      sGeo.attributes.position.needsUpdate = true;
+
+      renderer.render(scene, camera);
+    }
+    updateHud(0);
+    tick();
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      updateHud(curGate);
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>
