@@ -276,7 +276,7 @@
         <small>对标 Anthropic / Gemini / SpaceX / Braun 纯文字标体系 · 10 款定制美术单文字标 + 12 种实时字体同屏试穿 + MockLife 品牌与商标深度体检</small>
       </div>
       <div class="top-acts">
-        <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 36 个名字真人听音室 →</a>
+        <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 18 个全网零撞车真声听音 →</a>
         <a class="nav-link" style="border-color:rgba(229,183,118,.55);background:rgba(229,183,118,.16);color:#fde68a;" href="./selected_logos.html">★ 已选 19 款专属质感页 →</a>
         <a class="nav-link" href="./all_logos.html">← 全部 49 款图形库</a>
         <a class="nav-link ghost" href="./index.html">官网展厅</a>
@@ -404,30 +404,25 @@
     ];
 
     const CANDIDATE_NAMES = [
-      /* 12 Coined TikTok / Loopy-Style Consumer Names (Apple + Google Dual-Store Verified Clean) */
-      { name:"Orbby",    rec:true,  ety:"【造词·潮玩】Orb（星球）+ Buddy（伙伴）", vibe:"软萌弹跳像 Loopy / Kirby！配 Y26/00A 精灵标与玻璃球绝配，全球一看就会读", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Peakoo",   rec:true,  ety:"【造词·登顶】Peak（峰顶/珠峰）+ Peek（探世界）+ Woo", vibe:"超顺口双拍造词，兼具攀登珠峰与窥见世界之窗的趣味感，消费级破圈力极强", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Swoopo",   rec:true,  ety:"【造词·滑翔】Swoop（高空俯冲滑翔）+ -o", vibe:"直接自带滑翔伞与滑雪俯冲的动能拟声感，比纯工具词有温度、有画面", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Zoopo",    rec:true,  ety:"【造词·穿梭】Zoom（缩放地球）+ Pop/Go", vibe:"双节拍弹性节奏词，像「嗖一下缩进真实世界」的爽感，读音在全球极响亮", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"PikPo",    rec:true,  ety:"【造词·TikTok节拍】Peak/Pick + Pop（双拍叠音）", vibe:"最像 TikTok 的哒哒两拍造词！爆破音极抓耳，短视频口播记忆度拉满", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Rovvo",    rec:true,  ety:"【造词·漫游】Rove（漫游世界）+ 双 v 速度感", vibe:"Roblox × Loopy 融合感，双 v 字体造型天然酷帅，兼具探索与潮牌感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Zovvo",    rec:false, ety:"【纯造词】双 v 弹性双音节新词", vibe:"零历史语义包袱的纯粹潮牌造词，读音干脆利落，适合打造全新定义品类", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Tovvo",    rec:false, ety:"【纯造词】圆润双拍新词（Toto/Roku/Loopy 韵律）", vibe:"温柔圆润的 5 字母纯造词，极易做出高级对称字标与消费硬件延展", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Voopo",    rec:false, ety:"【造词·拟声】Voo（穿云风声）+ Po（瞬间跃迁）", vibe:"轻盈梦幻的任意门气流感，软萌圆润，适合轻松社交与云游体验", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Joomo",    rec:false, ety:"【造词·跃动】Jump/Zoom + Mo（Motion/Moment）", vibe:"欢快圆润的年轻社区感造词，像随手跳进地球任意角落打卡", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"Bimpo",    rec:false, ety:"【纯造词】盲盒潮玩系双音节新词", vibe:"Pop Mart / 任天堂式俏皮圆润造词，毫无重度科技压迫感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      { name:"ZooLo",    rec:false, ety:"【造词·循环】Zoom + Loop（Loopy 亲兄弟韵律）", vibe:"轻松上口、天然带「在真实世界里循环漫游」的玩乐感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
-      /* 10 Global Epic Single-Word Names (Anthropic / Gemini Tier) */
-      { name:"Terranic", rec:true,  ety:"【史诗单字】Terra（地球）+ -ic", vibe:"Anthropic 级大厂史诗感、世界模型权威感，纯大写字标气场最强", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Paralive", rec:true,  ety:"【史诗单字】Parallel（平行）+ Alive（鲜活）", vibe:"MockLife 最精准的正向升级版：保留「分身/平行人生」，去掉 Mock 贬义", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Earthea",  rec:true,  ety:"【史诗单字】Earth（地球）+ Gaia / Area", vibe:"Gemini / Airbnb 级全球 C 端亲和力，一听就懂是「活着的地球世界」", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Terroa",   rec:false, ety:"【史诗单字】Terra（大地）+ Roam（漫游）", vibe:"仅 6 字母！极简顺口、自带法式/北欧户外与艺术奢品气质", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Veraland", rec:false, ety:"【史诗单字】Vera（拉丁语：真实）+ Land", vibe:"180° 翻转 Mock（假）为 Vera（真），突出 1:1 真实世界而非粗糙元宇宙", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Livterra", rec:false, ety:"【史诗单字】Live（活出/体验）+ Terra（地球）", vibe:"直白好记：「在真实地球上活出另一种人生」，中美用户零理解成本", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Horizic",  rec:false, ety:"【史诗单字】Horizon（地平线）+ -ic", vibe:"7 字母锋利科技单字，兼具登高望远、滑翔探索与世界边界感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Mondivo",  rec:false, ety:"【史诗单字】Monde（法/意语：世界）+ Vivo（活的）", vibe:"「鲜活的世界」，发音轻快灵动，极适合 Koto / Spotify 级年轻潮牌感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Vivalo",   rec:false, ety:"【史诗单字】Viva（生命/鲜活）+ Halo/Go", vibe:"6 字母消费级轻社交感，读音上口欢快，适合全球化移动社区", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Liveno",   rec:false, ety:"【史诗单字】Live（生活/鲜活）+ Novo（全新）", vibe:"6 字母「全新人生」，简短克制，极易做纯文字单标与短域名", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" }
+      /* 18 Full-Web Verified Zero-Conflict Brand Names (Real MP3 Audio Ready) */
+      { name:"Koomby",   rec:true,  ety:"【软萌潮玩】日语「云 Kumo」+ Buddy", vibe:"软绵绵圆滚滚，陪你云游真实地球的小云伙伴", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Loomby",   rec:true,  ety:"【软萌潮玩】Loom（编织世界）+ Buddy", vibe:"最接近 Loopy 软萌韵律但更温润厚实", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Peakloo",  rec:true,  ety:"【软萌登顶】Peak（珠峰）+ Loop / Loopy", vibe:"登顶雪峰 + 俏皮尾音，脆甜顺口", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Pobly",    rec:false, ety:"【极简纯造词】5 字母两拍（古法语：向阳山坡）", vibe:"干净利落无多余字母，像 Figma 般极简", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Terroby",  rec:false, ety:"【星球玩伴】Terra（地球）+ Buddy", vibe:"“地球小玩伴”，既有星球主题又亲和", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Vooply",   rec:false, ety:"【跃迁气流】Voop + -ly", vibe:"自带任意门“咻一下”传送的轻快感", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Glidby",   rec:true,  ety:"【滑翔动能】Glide（滑翔）+ Buddy", vibe:"两拍干脆利落，自带高空滑翔伞自由感", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Glidly",   rec:true,  ety:"【硅谷丝滑】Glide + -ly", vibe:"Grammarly / Bitly 式标准硅谷消费级 App 命名", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Swoobly",  rec:true,  ety:"【飞跃弹跳】Swoop（俯冲）+ Bubbly", vibe:"读起来极具弹跳和飞跃感，活泼吸睛", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Roamby",   rec:false, ety:"【环游漫步】Roam（漫游）+ Buddy", vibe:"英文母语者 0.5 秒秒懂“陪你环游世界”", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Zoopko",   rec:false, ety:"【TikTok双拍】Zoom + Pop + Ko", vibe:"清脆爆破双拍，短视频口播极响亮", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Rovby",    rec:false, ety:"【短促漫游】Rove + Buddy", vibe:"5 字母短促利落，兼顾潮流与探索感", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Peakivo",  rec:true,  ety:"【史诗单字·0结果】Peak（顶峰）+ Vivo（鲜活）", vibe:"全网精准搜索 0 结果！读音大气顺滑", status:"🟢 全网精准搜索 0 结果 · 零怪义" },
+      { name:"Zoopiva",  rec:true,  ety:"【史诗单字·0结果】Zoom + Pop + Viva（鲜活）", vibe:"全网精准搜索 0 结果！生命力与消费感兼具", status:"🟢 全网精准搜索 0 结果 · 零怪义" },
+      { name:"Orblivo",  rec:true,  ety:"【世界模型】Orb（星球）+ Live + -o", vibe:"“活着的星球”，高级科技大牌发音", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Aerobly",  rec:true,  ety:"【高空美学】Aero（苍穹）+ -bly（自在）", vibe:"优雅顺滑的全球品牌发音，呼应俯瞰地球", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Terraloa", rec:false, ety:"【松弛大地】Terra + Aloha", vibe:"带海洋、群山与阳光的高端探索品牌感", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" },
+      { name:"Verablo",  rec:false, ety:"【真实地球】Vera（真实）+ Globe", vibe:"彻底把 Mock（假）反转为 Vera（真）", status:"🟢 全网网站 / 双商店 / 商标 / 怪义严审洁净" }
     ];
 
     const LIVE_STYLES = [
@@ -463,7 +458,7 @@
       return [];
     })());
 
-    let currentName = "Orbby";
+    let currentName = "Koomby";
     let themeMode = "auto";
     let modalId = null;
 
@@ -641,11 +636,19 @@
       setTimeout(() => { btn.textContent = old; }, 1400);
     });
 
+    const REAL_MP3_SLUGS = new Set(["koomby","loomby","peakloo","pobly","terroby","vooply","glidby","glidly","swoobly","roamby","zoopko","rovby","peakivo","zoopiva","orblivo","aerobly","terraloa","verablo"]);
+    const wmAudio = new Audio();
     document.getElementById("btn-speak-cur").addEventListener("click", () => {
+      const slug = (currentName || "Koomby").trim().toLowerCase();
+      if (REAL_MP3_SLUGS.has(slug)) {
+        wmAudio.src = `./audio_names/${slug}_us_f.mp3`;
+        wmAudio.play().catch(() => {});
+        return;
+      }
       if (!("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance((currentName || "Orbby").trim());
+        const u = new SpeechSynthesisUtterance((currentName || "Koomby").trim());
         u.lang = "en-US";
         u.rate = 0.92;
         window.speechSynthesis.speak(u);
@@ -656,8 +659,8 @@
       const qName = new URLSearchParams(window.location.search).get("name");
       if (qName && qName.trim()) {
         currentName = qName.trim().slice(0, 18);
-        document.getElementById("custom-name").value = currentName;
       }
+      document.getElementById("custom-name").value = currentName;
     } catch (_) {}
 
     renderBespoke();

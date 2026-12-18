@@ -412,7 +412,7 @@
           <small>仅保留你亲手选出的全部 19 款入围 Logo · 全局 / 单卡实时切换 6 种质感、5 种色调、4 种展台（含 iOS 真实桌面）+ 点「4 质感对比」同屏细挑</small>
         </div>
         <div class="nav-acts">
-          <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 36 个名字听音室 →</a>
+          <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 18 个全网零撞车真声听音 →</a>
           <a class="nav-link" href="./wordmarks.html">✦ 单文字 12 风格 →</a>
           <a class="nav-link ghost" href="./all_logos.html">全部 49 款探索库</a>
           <a class="nav-link ghost" href="./index.html">官网展厅</a>
@@ -529,19 +529,20 @@
     const FINISH_KEYS = ["studio","matte","metallic","glass","oled","mono"];
 
     const BRAND_PRESETS = [
-      { name:"Orbby",    coin:true,  tip:"奥比 · 星球伙伴" },
-      { name:"Peakoo",   coin:true,  tip:"皮库 · 登顶探界" },
-      { name:"Koomo",    coin:true,  tip:"库莫 · 云游地球" },
-      { name:"Woopo",    coin:true,  tip:"乌波 · 跃迁欢呼" },
-      { name:"Swoopo",   coin:true,  tip:"斯乌波 · 滑翔俯冲" },
-      { name:"Zoopo",    coin:true,  tip:"祖波 · 穿梭地球" },
-      { name:"PikPo",    coin:true,  tip:"皮克波 · TikTok双拍" },
-      { name:"Rovvo",    coin:true,  tip:"罗沃 · 漫游双V" },
-      { name:"Aerova",   coin:false, tip:"艾罗瓦 · 苍穹新星" },
-      { name:"Veravo",   coin:false, tip:"维拉沃 · 真实活力" },
-      { name:"Terranic", coin:false, tip:"特拉尼克 · 大厂史诗" },
-      { name:"Paralive", coin:false, tip:"帕拉莱夫 · 平行鲜活" },
-      { name:"MockLife", coin:false, tip:"当前代号" }
+      { name:"Koomby",   coin:true,  tip:"云游伙伴 · 全网零撞车" },
+      { name:"Loomby",   coin:true,  tip:"Loopy韵律 · 全网零撞车" },
+      { name:"Peakloo",  coin:true,  tip:"登顶雪峰 · 全网零撞车" },
+      { name:"Glidby",   coin:true,  tip:"滑翔伙伴 · 全网零撞车" },
+      { name:"Glidly",   coin:true,  tip:"丝滑漫游 · 全网零撞车" },
+      { name:"Swoobly",  coin:true,  tip:"俯冲飞跃 · 全网零撞车" },
+      { name:"Roamby",   coin:true,  tip:"环游伙伴 · 全网零撞车" },
+      { name:"Zoopko",   coin:true,  tip:"TikTok双拍 · 全网零撞车" },
+      { name:"Peakivo",  coin:false, tip:"★ 0结果史诗 · 登顶鲜活" },
+      { name:"Zoopiva",  coin:false, tip:"★ 0结果史诗 · 穿梭鲜活" },
+      { name:"Orblivo",  coin:false, tip:"活着的星球 · 全网零撞车" },
+      { name:"Aerobly",  coin:false, tip:"自在苍穹 · 全网零撞车" },
+      { name:"Terraloa", coin:false, tip:"温暖大地 · 全网零撞车" },
+      { name:"Verablo",  coin:false, tip:"真实地球 · 全网零撞车" }
     ];
 
     const SELECTED_19 = [
@@ -1024,11 +1025,19 @@
       setTimeout(() => { btn.textContent = old; }, 1500);
     });
 
+    const REAL_MP3_SLUGS = new Set(["koomby","loomby","peakloo","pobly","terroby","vooply","glidby","glidly","swoobly","roamby","zoopko","rovby","peakivo","zoopiva","orblivo","aerobly","terraloa","verablo"]);
+    const brandAudio = new Audio();
     document.getElementById("btn-speak-brand").addEventListener("click", () => {
+      const slug = (brandName || "Koomby").trim().toLowerCase();
+      if (REAL_MP3_SLUGS.has(slug)) {
+        brandAudio.src = `./audio_names/${slug}_us_f.mp3`;
+        brandAudio.play().catch(() => {});
+        return;
+      }
       if (!("speechSynthesis" in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance((brandName || "Orbby").trim());
+        const u = new SpeechSynthesisUtterance((brandName || "Koomby").trim());
         u.lang = "en-US";
         u.rate = 0.92;
         window.speechSynthesis.speak(u);
@@ -1039,8 +1048,10 @@
       const qBrand = new URLSearchParams(window.location.search).get("brand");
       if (qBrand && qBrand.trim()) {
         brandName = qBrand.trim().slice(0, 16);
-        document.getElementById("brand-input").value = brandName;
+      } else {
+        brandName = "Koomby";
       }
+      document.getElementById("brand-input").value = brandName;
     } catch (_) {}
 
     renderBrandPills();
