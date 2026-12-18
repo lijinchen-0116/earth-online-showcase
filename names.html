@@ -1,574 +1,617 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="theme-color" content="#06080f" />
-  <link rel="icon" href="data:," />
-  <title>🔊 18 个全网零撞车品牌 · 真人真声即点即听选名室</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    * { box-sizing:border-box; margin:0; padding:0; }
-    [hidden] { display:none !important; }
-    :root {
-      --bg:#06080f; --panel:#0d121d; --card:#101625; --line:rgba(255,255,255,.10);
-      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --gold:#e5b776;
-    }
-    body {
-      background:var(--bg); color:var(--fg);
-      font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
-      -webkit-font-smoothing:antialiased; padding-bottom:112px;
-    }
-    .mono { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+<meta charset="utf-8" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔊</text></svg>" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<title>🔊 中英双品牌 76 极短净词 · 真人实录即点即听选名官网</title>
+<style>
+  :root {
+    --bg: #07090e;
+    --panel: rgba(17, 21, 32, 0.88);
+    --card: #101522;
+    --card-hi: #161e31;
+    --border: rgba(255,255,255,0.09);
+    --text: #f3f6fc;
+    --muted: #9aa7bd;
+    --accent: #38bdf8;
+    --accent2: #34d399;
+    --gold: #fbbf24;
+    --pink: #f472b6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
 
-    .topbar {
-      position:sticky; top:0; z-index:45;
-      background:rgba(7,10,17,.96); backdrop-filter:blur(18px);
-      border-bottom:1px solid var(--line); padding:12px 20px;
-    }
-    .top-in { max-width:1440px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
-    .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .title-box h1 { font-size:17px; font-weight:750; letter-spacing:-.015em; }
-    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
-    .nav-acts { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .nav-link {
-      border:1px solid rgba(111,220,255,.35); background:rgba(56,189,248,.12); color:#bae6fd;
-      text-decoration:none; font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px;
-      white-space:nowrap; transition:.15s;
-    }
-    .nav-link:hover { background:rgba(56,189,248,.24); color:#fff; }
-    .nav-link.gold { border-color:rgba(229,183,118,.55); background:rgba(229,183,118,.16); color:#fde68a; }
-    .nav-link.ghost { border-color:var(--line); background:rgba(255,255,255,.04); color:#cbd5e1; }
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(7, 9, 14, 0.92); backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px 12px;
+  }
+  .top-row { max-width: 1380px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand-title { display: flex; flex-direction: column; gap: 3px; }
+  .brand-title h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .brand-title .sub { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-btn {
+    padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #dce4f5; transition: .15s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.22); }
+  .nav-btn.gold { border-color: rgba(251,191,36,0.45); color: #fde68a; background: rgba(251,191,36,0.1); }
 
-    .ctrl-bar {
-      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
-      padding-top:8px; border-top:1px solid rgba(255,255,255,.07);
-    }
-    .ctrl-group { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
-    .clabel { font-size:10.5px; font-weight:700; color:#94a3b8; }
-    .seg {
-      display:inline-flex; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
-      border-radius:999px; padding:2px; gap:2px;
-    }
-    .seg button {
-      border:0; background:transparent; color:#94a3b8; font-size:11.2px; font-weight:650;
-      padding:4px 11px; border-radius:999px; cursor:pointer; transition:.14s; white-space:nowrap;
-    }
-    .seg button:hover { color:#fff; }
-    .seg button.active { background:#fff; color:#050810; font-weight:750; }
+  .controls {
+    max-width: 1380px; margin: 10px auto 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .ctrl-group { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 999px; padding: 3px 6px; }
+  .ctrl-lbl { font-size: 11px; color: var(--muted); padding: 0 5px; }
+  .pill {
+    border: none; background: transparent; color: #cbd5e1; font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: .15s;
+  }
+  .pill:hover { background: rgba(255,255,255,0.08); color: #fff; }
+  .pill.active { background: #fff; color: #07090e; }
+  .play-all {
+    border: none; cursor: pointer; border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 700;
+    background: linear-gradient(135deg, #38bdf8, #34d399); color: #041019; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .play-all.playing { background: linear-gradient(135deg, #fb7185, #f59e0b); color: #fff; }
 
-    .play-all-btn {
-      border:0; background:linear-gradient(135deg,#38bdf8,#34d399); color:#04151f;
-      font-size:12.2px; font-weight:800; padding:7px 16px; border-radius:999px; cursor:pointer;
-      display:inline-flex; align-items:center; gap:6px; box-shadow:0 6px 20px rgba(56,189,248,.30);
-      transition:.15s;
-    }
-    .play-all-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
-    .play-all-btn.playing { background:linear-gradient(135deg,#fb7185,#f59e0b); color:#1a0608; }
+  .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 110px; }
 
-    .wrap { max-width:1440px; margin:0 auto; padding:20px 20px 0; display:flex; flex-direction:column; gap:24px; }
-    .sub-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
-    .filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .fbtn {
-      border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cbd5e1;
-      font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px; cursor:pointer; transition:.14s;
-    }
-    .fbtn:hover { background:rgba(255,255,255,.10); color:#fff; }
-    .fbtn.active { background:#fff; border-color:#fff; color:#050810; font-weight:750; }
-    .fbtn.ok { border-color:rgba(52,211,153,.42); color:#a7f3d0; }
-    .fbtn.ok.active { background:var(--ok); border-color:var(--ok); color:#042016; }
+  .story-banner {
+    background: linear-gradient(135deg, rgba(56,189,248,0.10), rgba(52,211,153,0.08), rgba(168,85,247,0.08));
+    border: 1px solid rgba(56,189,248,0.22); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px;
+  }
+  .story-item { display: flex; flex-direction: column; gap: 3px; }
+  .story-k { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+  .story-v { font-size: 12.5px; color: #dce6f7; line-height: 1.5; }
 
-    .cat-block { display:flex; flex-direction:column; gap:13px; }
-    .cat-head {
-      display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
-      padding:10px 16px; border-radius:14px;
-      background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.22);
-    }
-    .cat-head.cute { background:rgba(244,114,182,.08); border-color:rgba(244,114,182,.26); }
-    .cat-head.kinetic { background:rgba(52,211,153,.08); border-color:rgba(52,211,153,.26); }
-    .cat-head.epic { background:rgba(229,183,118,.08); border-color:rgba(229,183,118,.28); }
-    .cat-head h2 { font-size:15px; font-weight:750; color:#fff; }
-    .cat-head span { font-size:11.5px; color:#94a3b8; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .tab {
+    padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #cbd5e1; transition: .15s;
+  }
+  .tab:hover { background: rgba(255,255,255,0.09); color: #fff; }
+  .tab.active { background: #f8fafc; color: #07090e; border-color: #f8fafc; }
+  .tab.gold-tab.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; border-color: transparent; }
+  .tab.fav-tab.active { background: #34d399; color: #04130e; border-color: #34d399; }
 
-    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:15px; }
+  .subtabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; align-items: center; }
+  .subtab {
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: var(--muted); transition: .15s;
+  }
+  .subtab:hover { color: #fff; border-color: rgba(255,255,255,0.2); }
+  .subtab.active { background: rgba(56,189,248,0.18); color: #bae6fd; border-color: rgba(56,189,248,0.45); }
 
-    .ncard {
-      background:var(--card); border:1.5px solid var(--line); border-radius:18px;
-      padding:16px; display:flex; flex-direction:column; gap:11px;
-      transition:.16s ease; cursor:pointer; user-select:none;
-    }
-    .ncard:hover { border-color:rgba(111,220,255,.55); transform:translateY(-2px); background:#131b2d; }
-    .ncard.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.52); }
-    .ncard.speaking {
-      border-color:#38bdf8;
-      box-shadow:0 0 0 2px rgba(56,189,248,.55), 0 14px 36px rgba(56,189,248,.26);
-      background:linear-gradient(155deg, rgba(56,189,248,.16), #101625 65%);
-    }
+  .sec-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin: 24px 0 12px; padding: 10px 14px; border-radius: 12px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+    border: 1px solid var(--border);
+  }
+  .sec-head.cn-head { border-left: 3px solid #f472b6; }
+  .sec-head.en-head { border-left: 3px solid #38bdf8; }
+  .sec-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #dbeafe; font-weight: 600; }
+  .sec-sub { font-size: 12px; color: var(--muted); }
 
-    .nc-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .brand-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-    .brand-word {
-      font-family:"Space Grotesk","Inter",sans-serif;
-      font-size:30px; font-weight:700; letter-spacing:-.025em; color:#fff; line-height:1.05;
-    }
-    .badge-star {
-      font-size:9.5px; font-weight:750; padding:2px 8px; border-radius:999px;
-      background:rgba(229,183,118,.18); color:#fde68a; border:1px solid rgba(229,183,118,.42);
-    }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
 
-    .play-pill {
-      flex:0 0 auto; border:0;
-      background:linear-gradient(135deg,#38bdf8,#2563eb); color:#fff;
-      font-size:12.5px; font-weight:800; padding:9px 15px; border-radius:999px;
-      cursor:pointer; display:inline-flex; align-items:center; gap:6px;
-      box-shadow:0 6px 16px rgba(37,99,235,.32); transition:.14s;
-    }
-    .play-pill:hover { filter:brightness(1.12); transform:scale(1.04); }
-    .ncard.speaking .play-pill {
-      background:linear-gradient(135deg,#34d399,#059669); color:#041e15;
-    }
+  .ncard {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 14px 15px; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+    display: flex; flex-direction: column; gap: 9px; position: relative;
+  }
+  .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.42); background: var(--card-hi); }
+  .ncard.speaking {
+    border-color: #34d399 !important;
+    box-shadow: 0 0 0 2px rgba(52,211,153,0.28), 0 12px 30px rgba(52,211,153,0.16);
+    background: linear-gradient(160deg, rgba(16,185,129,0.12), #101522);
+  }
+  .ncard.fav { border-color: rgba(52,211,153,0.55); }
 
-    /* Animated Equalizer Bars */
-    .eq { display:inline-flex; align-items:flex-end; gap:2px; height:12px; width:14px; }
-    .eq i { display:block; width:3px; height:4px; background:currentColor; border-radius:2px; }
-    .ncard.speaking .eq i:nth-child(1) { animation:eq .45s ease-in-out infinite alternate; }
-    .ncard.speaking .eq i:nth-child(2) { animation:eq .32s .1s ease-in-out infinite alternate; }
-    .ncard.speaking .eq i:nth-child(3) { animation:eq .52s .05s ease-in-out infinite alternate; }
-    @keyframes eq { from { height:3px; } to { height:12px; } }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .name-wrap { display: flex; flex-direction: column; gap: 4px; }
+  .name-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .word { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: #fff; }
+  .word.cn-word { font-size: 28px; letter-spacing: 0.04em; }
+  .tag-star { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.35); }
+  .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
+  .mpill { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
+  .mpill.beat1 { background: rgba(168,85,247,0.2); color: #e9d5ff; }
+  .mpill.cn { background: rgba(244,114,182,0.15); color: #fbcfe8; }
 
-    .nc-meta { font-size:12px; color:#cbd5e1; line-height:1.58; flex:1; }
-    .nc-meta strong { color:#fff; }
-    .audit-ok {
-      font-size:10.8px; color:#6ee7b7;
-      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
-      padding:7px 10px; border-radius:10px; background:rgba(52,211,153,.08); border:1px solid rgba(52,211,153,.20);
-    }
-    .audit-ok span.fit { color:#94a3b8; }
+  .btn-play {
+    border: none; cursor: pointer; border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 700;
+    background: linear-gradient(135deg, #2563eb, #0284c7); color: #fff; flex-shrink: 0;
+    display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 4px 12px rgba(2,132,199,0.28);
+  }
+  .ncard.speaking .btn-play { background: linear-gradient(135deg, #10b981, #059669); }
 
-    .nc-acts { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px; }
-    .abtn {
-      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:#e2e8f0;
-      font-size:11.2px; font-weight:650; padding:6px 10px; border-radius:999px; cursor:pointer;
-      text-decoration:none; transition:.14s; display:inline-flex; align-items:center; gap:4px;
-    }
-    .abtn:hover { background:rgba(255,255,255,.14); color:#fff; }
-    .abtn.fav { flex:1; justify-content:center; }
-    .abtn.fav.on { background:rgba(52,211,153,.22); border-color:var(--ok); color:#a7f3d0; }
-    .abtn.link { border-color:rgba(56,189,248,.32); color:#bae6fd; background:rgba(56,189,248,.09); }
-    .abtn.link:hover { background:rgba(56,189,248,.24); color:#fff; }
+  .meaning { font-size: 12.5px; color: #cfd9ea; line-height: 1.52; }
+  .audit-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 9px; padding: 6px 9px; font-size: 11.5px;
+  }
+  .audit-ok { color: #6ee7b7; font-weight: 600; }
+  .match-txt { color: #93c5fd; font-size: 11px; }
 
-    /* Eliminated Audit Log Box */
-    .elim-box {
-      background:rgba(248,113,113,.06); border:1px solid rgba(248,113,113,.24);
-      border-radius:16px; padding:16px 18px;
-    }
-    .elim-box summary {
-      cursor:pointer; font-size:13.5px; font-weight:750; color:#fca5a5; list-style:none;
-      display:flex; align-items:center; justify-content:space-between;
-    }
-    .elim-grid {
-      margin-top:12px; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;
-      font-size:11.2px; color:#cbd5e1;
-    }
-    .elim-item {
-      background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.07); border-radius:10px; padding:8px 10px;
-    }
-    .elim-item strong { color:#fda4af; }
+  .card-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
+  .mini-btn {
+    border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: #cbd5e1;
+    border-radius: 999px; padding: 5px 10px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: .15s;
+  }
+  .mini-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  .mini-btn.fav-on { background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.55); color: #6ee7b7; }
+  .mini-btn.link { color: #93c5fd; }
 
-    .tray {
-      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
-      width:min(calc(100% - 28px), 1200px);
-      background:rgba(10,15,26,.96); border:1px solid rgba(52,211,153,.45); backdrop-filter:blur(16px);
-      border-radius:999px; padding:10px 16px;
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      box-shadow:0 18px 46px rgba(0,0,0,.84);
-    }
-    .tray-txt { font-size:12.2px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .tray-txt strong { color:#6ee7b7; }
-    .tray-acts { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
-    .tbtn {
-      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e2e8f0;
-      font-size:11.8px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
-    }
-    .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
-    .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
+  /* Golden Pairs */
+  .pair-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 14px; }
+  .pcard {
+    background: linear-gradient(155deg, rgba(251,191,36,0.07), rgba(16,21,34,0.96) 45%);
+    border: 1px solid rgba(251,191,36,0.25); border-radius: 16px; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .ptag { font-size: 11.5px; font-weight: 700; color: #fde68a; }
+  .pnames { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pname-btn {
+    border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.05); color: #fff;
+    border-radius: 12px; padding: 8px 14px; font-size: 20px; font-weight: 800; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px; transition: .15s;
+  }
+  .pname-btn:hover { border-color: #38bdf8; background: rgba(56,189,248,0.14); }
+  .pname-btn span { font-size: 11.5px; font-weight: 600; color: #7dd3fc; }
+  .px { color: var(--muted); font-weight: 700; }
+  .pmeta { font-size: 12px; color: #93c5fd; }
 
-    @media (max-width: 1100px) { .grid, .elim-grid { grid-template-columns:repeat(2, 1fr); } }
-    @media (max-width: 660px) { .grid, .elim-grid { grid-template-columns:1fr; } }
-  </style>
+  .dock {
+    position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
+    width: min(960px, calc(100vw - 24px));
+    background: rgba(12, 16, 26, 0.94); backdrop-filter: blur(18px);
+    border: 1px solid rgba(52,211,153,0.35); border-radius: 999px;
+    padding: 9px 14px 9px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    box-shadow: 0 18px 42px rgba(0,0,0,0.55);
+  }
+  .dock.hidden { display: none; }
+  .dock-info { font-size: 12.5px; color: #e2e8f0; flex: 1; min-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .dock-btns { display: flex; gap: 7px; flex-wrap: wrap; }
+  .dock-btn {
+    border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff;
+    border-radius: 999px; padding: 7px 13px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .dock-btn.primary { background: #f8fafc; color: #07090e; border-color: #f8fafc; }
+
+  .toast {
+    position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 60;
+    background: #10b981; color: #03150e; font-weight: 700; font-size: 13px;
+    padding: 8px 16px; border-radius: 999px; box-shadow: 0 10px 28px rgba(0,0,0,0.4);
+    opacity: 0; pointer-events: none; transition: opacity .2s;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 720px) {
+    .grid, .pair-grid { grid-template-columns: 1fr; }
+    .dock { border-radius: 18px; }
+    .dock-info { white-space: normal; }
+  }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="top-in">
-      <div class="top-row">
-        <div class="title-box">
-          <h1>🔊 18 个全网零撞车新词 · 真人实录 MP3 即点即听</h1>
-          <small>已逐词完成「全网网站 + App Store + Google Play + 商标 + 多语种俚语怪义」排雷 · 每个词均配 3 套真人级神经网络录音 MP3，点任意卡片立刻出声</small>
-        </div>
-        <div class="nav-acts">
-          <a class="nav-link gold" href="./selected_logos.html">★ 已选 19 款专属质感页 →</a>
-          <a class="nav-link" href="./wordmarks.html">✦ 单文字 12 风格试穿 →</a>
-          <a class="nav-link ghost" href="./all_logos.html">全部 49 款图形库</a>
-        </div>
-      </div>
-
-      <div class="ctrl-bar">
-        <div class="ctrl-group">
-          <button type="button" class="play-all-btn" id="btn-play-all">▶ 一键连播全部 18 个真声（盲听试音）</button>
-          <span class="clabel" style="margin-left:6px;">真人声线</span>
-          <div class="seg" id="voice-seg">
-            <button type="button" data-voice="us_f" class="active">美式女声 Ava</button>
-            <button type="button" data-voice="us_m">美式男声 Andrew</button>
-            <button type="button" data-voice="uk">英式女声 Sonia</button>
-          </div>
-          <span class="clabel" style="margin-left:4px;">语速</span>
-          <div class="seg" id="rate-seg">
-            <button type="button" data-rate="0.80">慢听 0.8x</button>
-            <button type="button" data-rate="1.0" class="active">原声 1.0x</button>
-            <button type="button" data-rate="1.15">轻快 1.15x</button>
-          </div>
-        </div>
-      </div>
+<header class="topbar">
+  <div class="top-row">
+    <div class="brand-title">
+      <h1>🔊 中英双品牌 76 极短净词 · 真人实录即点即听选名室</h1>
+      <div class="sub">国内 36 个（33 个 2 字 + 3 个 3 字 · 避开“环行”重名）+ 海外 40 个（100% 严格 1-2 音节 · 对标 Muse / Pico / Loopy / TikTok）· 全网零同名科技 App · 192 条真人神经语音 MP3</div>
     </div>
-  </header>
-
-  <main class="wrap">
-    <div class="sub-bar">
-      <div class="filters" id="cat-filters">
-        <button type="button" class="fbtn active" data-cat="all">全部全网洁净词 (18)</button>
-        <button type="button" class="fbtn" data-cat="cute">1. 潮玩软萌 / Loopy 亲和系 (6)</button>
-        <button type="button" class="fbtn" data-cat="kinetic">2. 滑翔飞跃 / TikTok 节奏系 (6)</button>
-        <button type="button" class="fbtn" data-cat="epic">3. 全球大牌 / 世界模型史诗系 (6)</button>
-        <button type="button" class="fbtn ok" data-cat="picked" id="tab-picked">♥ 只看我听中的 (0)</button>
-      </div>
-      <div style="font-size:11.5px;color:#94a3b8;">直接点任意卡片空白处或蓝色 <strong style="color:#7dd3fc;">▶ 播放真声</strong> 即可试听（iPhone / 电脑 / 微信全兼容）</div>
+    <nav class="nav-links">
+      <a class="nav-btn gold" href="./selected_logos.html">★ 已选 19 款专属质感台 →</a>
+      <a class="nav-btn" href="./wordmarks.html">✦ 单文字 12 风格试穿 →</a>
+      <a class="nav-btn" href="./all_logos.html">全部 49 款图库</a>
+    </nav>
+  </div>
+  <div class="controls">
+    <button id="playAllBtn" class="play-all">▶ 一键连播当前列表</button>
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">中文声线</span>
+      <button class="pill active" data-cn-voice="cn_f">甜润女声 晓晓</button>
+      <button class="pill" data-cn-voice="cn_m">清朗男声 云希</button>
     </div>
-
-    <div id="sections-root" style="display:flex;flex-direction:column;gap:26px;"></div>
-
-    <details class="elim-box">
-      <summary>
-        <span>🛡️ 严选排雷记录：为什么本轮主动淘汰了 Orbby / Peakoo / Skibby / Paralive / Swoopo / Terranic 等 22 个旧候选？（点击展开）</span>
-        <span class="mono" style="font-size:11px;">FULL-WEB AUDIT</span>
-      </summary>
-      <div class="elim-grid">
-        <div class="elim-item"><strong>Skibby（必杀怪义）</strong>：韦氏词典含冒犯性俚语/内衣俗称，全网严查一票否决。</div>
-        <div class="elim-item"><strong>Bimpo（怪义）</strong>：菲律宾/闽南借词，字面意思是“擦汗毛巾/面布”。</div>
-        <div class="elim-item"><strong>Paralive（侵权雷）</strong>：与 2026 年 Steam 爆款人生模拟游戏 <em>Paralives</em> 同赛道高度撞名。</div>
-        <div class="elim-item"><strong>Orbby（已占）</strong>：已有 <code>orbby.co</code> 与 2026 年上架的 Google Play 创作者 App。</div>
-        <div class="elim-item"><strong>Peakoo（已占）</strong>：已有 <code>peakoo.agency</code> 及 PeakMind 旗下 AI 聊天机器人。</div>
-        <div class="elim-item"><strong>Swoopo（负面史）</strong>：曾是维基百科记载的臭名昭著竞拍网站（常与 scam 关联）。</div>
-        <div class="elim-item"><strong>Koomo / Woopo（已占）</strong>：分别为 <code>buddy.koomo.in</code> 与 <code>woopo.app</code> 音频插件平台。</div>
-        <div class="elim-item"><strong>Voopo（侵权雷）</strong>：与全球知名电子烟大牌 <em>VOOPOO</em> 高度近似。</div>
-        <div class="elim-item"><strong>PikPo / Tovvo / Kovvo（已占）</strong>：分别为新加坡公司 <code>pikpo.com</code>、<code>tovvo.app</code>、<code>kovvo.io</code>。</div>
-        <div class="elim-item"><strong>Glidio / Zoopo / Zooply（已占）</strong>：分别为 <code>glidio.io</code> SaaS、<code>zoopowaste.com</code> 垃圾处理、欧洲宠物粮。</div>
-        <div class="elim-item"><strong>Terranic / Aerova / Veravo（已占）</strong>：分别为美国工程公司、加拿大航空物流、服装/金融公司。</div>
-        <div class="elim-item"><strong>Earthea / Terroa / Orblix（已占）</strong>：分别为箱包品牌、巴西香水/生物质平台、2026 USPTO 商标申请。</div>
-      </div>
-    </details>
-  </main>
-
-  <div class="tray">
-    <div class="tray-txt" id="tray-txt"></div>
-    <div class="tray-acts">
-      <button type="button" class="tbtn" id="btn-play-picked">▶ 只连播我听中的</button>
-      <button type="button" class="tbtn" id="btn-clear">清空</button>
-      <button type="button" class="tbtn primary" id="btn-copy">复制我听中的名字清单</button>
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">英文声线</span>
+      <button class="pill active" data-en-voice="us_f">美式女声 Ava</button>
+      <button class="pill" data-en-voice="us_m">美式男声 Andrew</button>
+      <button class="pill" data-en-voice="uk">英式女声 Sonia</button>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-lbl">语速</span>
+      <button class="pill" data-rate="0.8">慢听 0.8x</button>
+      <button class="pill active" data-rate="1">原声 1.0x</button>
+      <button class="pill" data-rate="1.15">轻快 1.15x</button>
     </div>
   </div>
+</header>
 
-  <audio id="player" preload="auto"></audio>
-  <script src="./audio_names/bundle.js"></script>
+<main class="wrap">
+  <section class="story-banner">
+    <div class="story-item">
+      <div class="story-k">产品本质 · 空间互动内容平台</div>
+      <div class="story-v">不是被动刷视频，而是「从看见世界，到走进世界」——带着持续存在的个人分身，推门进入 1:1 真实地球攀登、滑翔、漫游互动。</div>
+    </div>
+    <div class="story-item">
+      <div class="story-k">双端命名策略 · 极短易记</div>
+      <div class="story-v">国内锁定 <b>2 字极简</b>（避开“环行/寰行”高撞车），海外锁定 <b>1-2 音节</b>（像 Muse / Pico / Loopy / TikTok 一听就记住，彻底砍掉 3-4 音节长词）。</div>
+    </div>
+    <div class="story-item">
+      <div class="story-k">全案串联 · Logo × 官网 × 命名</div>
+      <div class="story-v">每张卡片都标注了最契合的 <b>已选 Logo</b>（S01-B 掀角 / Y26 小云精灵 / 00A / C01-R / NG05）与 <b>锁定官网</b>（液态地球 / 珠峰半真半码），一键直达试配。</div>
+    </div>
+  </section>
 
-  <script>
-    const CATEGORIES = [
-      { key:"cute",    cls:"cute",    title:"一、潮玩软萌 / Loopy 亲和系（6 个 · 零怪义、中英文一听就记住）", sub:"最配 Y26 小云精灵、00A、Z08 与液态玻璃质感" },
-      { key:"kinetic", cls:"kinetic", title:"二、滑翔飞跃 / TikTok 节奏动能系（6 个 · 轻快上扬、自带起飞感）", sub:"最配 S01-B 掀角、C01-R、S03、NG05" },
-      { key:"epic",    cls:"epic",    title:"三、全球大牌 / 世界模型史诗系（6 个 · 高级大气、适合全球融资）", sub:"最配纯文字 Wordmark、N03、P09-1、M03 与官网首屏" }
-    ];
+  <div class="tabs" id="mainTabs">
+    <button class="tab active" data-mode="all">🌍 全部 76 个短名</button>
+    <button class="tab" data-mode="cn">🇨🇳 国内中文名 (36 · 2字为主)</button>
+    <button class="tab" data-mode="en">🇺🇸 海外英文名 (40 · 1-2拍)</button>
+    <button class="tab gold-tab" data-mode="pairs">✨ 8 组中英 + Logo 黄金配对</button>
+    <button class="tab fav-tab" data-mode="fav" id="favTabBtn">♥ 只看我选中的 (0)</button>
+  </div>
 
-    const NAMES = [
-      /* 1. Cute / Loopy (6) */
-      { slug:"koomby",  name:"Koomby",  cat:"cute", star:true,  ety:"日语「云 Kumo」+ Buddy（伙伴）", vibe:"软绵绵、圆滚滚，像一朵陪你云游真实地球的小云伙伴，全网零品牌零怪义。", fit:"配 Y26 / 00A / Z08" },
-      { slug:"loomby",  name:"Loomby",  cat:"cute", star:true,  ety:"Loom（编织世界）+ Buddy（伙伴）", vibe:"最接近 Loopy 软萌韵律但更温润厚实，全网无同名 App、无公司、无怪义。", fit:"配 Y26 / 00A / Y03" },
-      { slug:"peakloo", name:"Peakloo", cat:"cute", star:true,  ety:"Peak（登顶珠峰）+ Loop / Loopy", vibe:"把攀登雪峰和 Loopy 式的俏皮尾音合体，脆甜好念，全网零商业占用。", fit:"配 Y26 / S01-B / Z08" },
-      { slug:"pobly",   name:"Pobly",   cat:"cute", star:false, ety:"5 字母纯造词（古法语词源意为「向阳山坡」）", vibe:"极简两拍、干净利落，几乎像 Airbnb / Figma 一样毫无多余字母。", fit:"配 00A / S02 / 纯文字" },
-      { slug:"terroby", name:"Terroby", cat:"cute", star:false, ety:"Terra（地球）+ Buddy（玩伴）", vibe:"字面就是“地球小玩伴”，既有星球主题又保持轻松愉悦的消费亲和力。", fit:"配 Y26 / C01-R / Z08" },
-      { slug:"vooply",  name:"Vooply",  cat:"cute", star:false, ety:"Voop（穿云跃迁气流声）+ -ly", vibe:"自带任意门“咻一下”传送的轻快气流感，全网零产品、零公司冲突。", fit:"配 C01 / Y05 / Y26" },
+  <div class="subtabs" id="subTabs"></div>
+  <div id="content"></div>
+</main>
 
-      /* 2. Kinetic / Flight / TikTok (6) */
-      { slug:"glidby",  name:"Glidby",  cat:"kinetic", star:true,  ety:"Glide（滑翔）+ Buddy（伙伴）", vibe:"全网零同名产品！两拍干脆、自带高空滑翔伞的自由感与亲切感。", fit:"配 NS03 / Y26 / S02" },
-      { slug:"glidly",  name:"Glidly",  cat:"kinetic", star:true,  ety:"Glide（滑翔/丝滑漫游）+ -ly", vibe:"像 Grammarly / Bitly 般标准的硅谷丝滑消费级产品命名，全网洁净！", fit:"配 C01-R / S03 / 纯文字" },
-      { slug:"swoobly", name:"Swoobly", cat:"kinetic", star:true,  ety:"Swoop（高空俯冲）+ Bubbly（轻快活力）", vibe:"读起来极具弹跳和飞跃感，活泼吸睛，全网无公司、无 App、无怪义。", fit:"配 Z08 / S16 / Y05" },
-      { slug:"roamby",  name:"Roamby",  cat:"kinetic", star:false, ety:"Roam（全球漫游）+ Buddy", vibe:"英文母语者 0.5 秒秒懂“陪你环游世界”，读音饱满自然，全网洁净。", fit:"配 S01-B / D03 / Y26" },
-      { slug:"zoopko",  name:"Zoopko",  cat:"kinetic", star:false, ety:"Zoom（缩进地球）+ Pop + Ko", vibe:"TikTok 式清脆爆破双拍！口播极响亮，全网零商业品牌占用。", fit:"配 Z08 / S03 / S19" },
-      { slug:"rovby",   name:"Rovby",   cat:"kinetic", star:false, ety:"Rove（自由漫游）+ Buddy", vibe:"仅 5 字母短促利落，兼顾 Roblox 的潮流感与探索感，全网零同名产品。", fit:"配 M03 / S03 / 纯文字" },
+<div id="dock" class="dock hidden">
+  <div class="dock-info" id="dockInfo">已收藏 0 个</div>
+  <div class="dock-btns">
+    <button class="dock-btn" id="playFavBtn">▶ 只连播我选中的</button>
+    <button class="dock-btn" id="clearFavBtn">清空</button>
+    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的中英清单</button>
+  </div>
+</div>
+<div id="toast" class="toast">已复制</div>
+<audio id="player" preload="none"></audio>
 
-      /* 3. Global Epic / World Engine (6) */
-      { slug:"peakivo",  name:"Peakivo",  cat:"epic", star:true,  ety:"Peak（顶峰）+ Vivo（鲜活生命）", vibe:"★ 全网精准搜索 0 结果！读音大气顺滑，兼具登顶珠峰与“活的世界”格局。", fit:"配 纯文字 / S01-B / M03" },
-      { slug:"zoopiva",  name:"Zoopiva",  cat:"epic", star:true,  ety:"Zoom（穿梭地球）+ Pop + Viva（鲜活）", vibe:"★ 全网精准搜索 0 结果！三音节充满生命力与消费破圈感，极易全球注册。", fit:"配 Z08 / Y03 / 纯文字" },
-      { slug:"orblivo",  name:"Orblivo",  cat:"epic", star:true,  ety:"Orb（星球）+ Live + -o（活着的星球）", vibe:"高级科技大牌发音！一听就像新一代世界模型/实时地球平台，全网零品牌。", fit:"配 C01-R / NG05 / 纯文字" },
-      { slug:"aerobly",  name:"Aerobly",  cat:"epic", star:true,  ety:"Aero（高空苍穹）+ -bly（自在轻盈）", vibe:"极度优雅顺滑的全球品牌发音，直接呼应俯瞰地球与高空滑翔体验。", fit:"配 NS03 / P09-1 / 纯文字" },
-      { slug:"terraloa", name:"Terraloa", cat:"epic", star:false, ety:"Terra（大地）+ Aloha（温暖自由）", vibe:"带海洋、群山与阳光的史诗松弛感，全网零产品、零公司、零怪义。", fit:"配 N03 / D03 / 纯文字" },
-      { slug:"verablo",  name:"Verablo",  cat:"epic", star:false, ety:"Vera（拉丁语：真实）+ Globe（地球）", vibe:"彻底反转 Mock（假）为 Vera（真）！读音浑厚高级，全网零同名产品。", fit:"配 M03 / S01-B / 纯文字" }
-    ];
+<script src="./audio_names/bundle_primary.js"></script>
+<script src="./audio_names/bundle_alt.js" defer></script>
+<script>
+const ITEMS = [{"id": "cn_sujing", "lang": "cn", "cat": "c1", "name": "塑境", "len": "2字", "beats": "2拍", "star": true, "meaning": "「塑」直承母公司可塑性（Formable Worlds），「境」即 1:1 真实可走进的空间现场——“塑造真实世界之境”。", "audit": "全网零同名科技/消费 App · 品牌壁垒极高", "match": "S01-B 掀角 / NG05 · 珠峰 & 地球双官网"}, {"id": "cn_suye", "lang": "cn", "cat": "c1", "name": "塑野", "len": "2字", "beats": "2拍", "star": true, "meaning": "塑造真实旷野：雪山、冰川、高山草原都能随时走进亲身探索，户外质感与科技感兼具。", "audit": "全网零同名 App / 零公司冲突", "match": "S03 凌厉星芒 / 珠峰全景官网"}, {"id": "cn_suyu", "lang": "cn", "cat": "c1", "name": "塑屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "把地球上的每一个真实地标塑造成一座可登陆互动的空间岛屿。", "audit": "全网零同名产品 · 零怪义", "match": "液态玻璃地球 / 00A 水滴"}, {"id": "cn_suyou", "lang": "cn", "cat": "c1", "name": "塑游", "len": "2字", "beats": "2拍", "star": false, "meaning": "在可塑真实世界里自由漫游互动，自带“空间互动内容 + 可玩性”基因。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "C01-R 莫比乌斯 / 地球官网"}, {"id": "cn_sujie", "lang": "cn", "cat": "c1", "name": "塑界", "len": "2字", "beats": "2拍", "star": false, "meaning": "可塑新世界，格局宏大，有世界模型与空间计算大厂气场，极利好融资叙事。", "audit": "全网零同名科技 App / 公司", "match": "D03 / C01-R / 纯文字高定标"}, {"id": "cn_xianjing", "lang": "cn", "cat": "c2", "name": "掀境", "len": "2字", "beats": "2拍", "star": true, "meaning": "「掀开屏幕一角，跨进真实世界」——与你最爱的 S01-B 掀角传送门 Logo 100% 灵魂绑定！", "audit": "全网零同名科技产品 · 辨识度拉满", "match": "S01-B 掀角传送门（天作之合）"}, {"id": "cn_shenjing", "lang": "cn", "cat": "c2", "name": "身境", "len": "2字", "beats": "2拍", "star": true, "meaning": "「身临其境」极简 2 字提炼！强调不是用眼刷视频，而是带着身体与分身亲临现场。", "audit": "全网零同名科技 App · 一听就懂", "match": "C01-R / NG05 / 珠峰全景"}, {"id": "cn_huojing", "lang": "cn", "cat": "c2", "name": "活境", "len": "2字", "beats": "2拍", "star": true, "meaning": "活着的真实空间：有风雪、光影、物理与生命力，一眼区隔于死板的 360 全景照片。", "audit": "全网零同名产品 · 传达“活世界”", "match": "液态玻璃地球 / 00A / Y03"}, {"id": "cn_luejing", "lang": "cn", "cat": "c2", "name": "掠境", "len": "2字", "beats": "2拍", "star": false, "meaning": "如风掠过真实山海之境，兼具滑翔伞御风感与空间穿梭的速度美学。", "audit": "全网零同名 App / 零公司", "match": "NS03 悬浮双壳 / 珠峰官网"}, {"id": "cn_shuangjing", "lang": "cn", "cat": "c2", "name": "双境", "len": "2字", "beats": "2拍", "star": false, "meaning": "现实世界与数字实景双境并行，精准呼应“半真半码”珠峰官网与平行体验。", "audit": "全网零同名科技 App", "match": "珠峰半真半码官网 / C01-R"}, {"id": "cn_fujing", "lang": "cn", "cat": "c2", "name": "复境", "len": "2字", "beats": "2拍", "star": false, "meaning": "1:1 复刻真实地球现场，直观体现 3D 高斯与真实世界空间重建硬实力。", "audit": "全网零同名 App / 零品牌", "match": "NG05 / S03 / 珠峰官网"}, {"id": "cn_tajing", "lang": "cn", "cat": "c2", "name": "他境", "len": "2字", "beats": "2拍", "star": false, "meaning": "Other Land——去往此刻不在身边的另一个真实远方，极简先锋、设计感极强。", "audit": "全网零同名科技产品", "match": "极简单文字 / S01-B / NS03"}, {"id": "cn_jingbu", "lang": "cn", "cat": "c2", "name": "境步", "len": "2字", "beats": "2拍", "star": false, "meaning": "迈步走进真实之境（Step Inside 的中文凝练），强调亲身行动与探索。", "audit": "全网零同名 App / 品牌", "match": "S01-B / D03"}, {"id": "cn_huanyu", "lang": "cn", "cat": "c3", "name": "寰屿", "len": "2字", "beats": "2拍", "star": true, "meaning": "「寰」无缝承接原“寰行”的全球大格局，「屿」代表每一座可登陆互动的真实空间岛屿。", "audit": "全网精确检索 0 结果 · 完美替代寰行", "match": "液态玻璃地球 / D03 / NG05"}, {"id": "cn_kuangyu", "lang": "cn", "cat": "c3", "name": "旷屿", "len": "2字", "beats": "2拍", "star": true, "meaning": "旷野与岛屿的诗意合体：既有《塞尔达》般的探索浪漫，又有现代科技品牌的高级留白。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "珠峰官网 / NS03 / Y05"}, {"id": "cn_huayu", "lang": "cn", "cat": "c3", "name": "滑屿", "len": "2字", "beats": "2拍", "star": true, "meaning": "直击珠峰滑雪与滑翔伞核心体验——“每一座都是可以滑翔登陆的真实岛屿”。", "audit": "全网精确检索 0 结果 · 零撞车", "match": "Y26 小云精灵 / 珠峰滑翔 Demo"}, {"id": "cn_zhouyu", "lang": "cn", "cat": "c3", "name": "洲屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "五大洲与世界群岛，直接呼应液态玻璃地球上 124 块世界各地标实景窗格。", "audit": "全网零同名科技 App / 品牌", "match": "液态玻璃地球官网 / D03"}, {"id": "cn_chuanyu", "lang": "cn", "cat": "c3", "name": "川屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "山川与岛屿，发音清朗柔和、极耐看，偏东方现代生活美学调性。", "audit": "全网零同名 App / 公司", "match": "Y03 / 00A / 液态玻璃"}, {"id": "cn_zhenlu", "lang": "cn", "cat": "c3", "name": "真陆", "len": "2字", "beats": "2拍", "star": false, "meaning": "1:1 真实大陆，旗帜鲜明区别于虚拟卡通元宇宙——一听就懂我们做的是真实地球。", "audit": "全网零同名产品 · 零公司", "match": "珠峰全景官网 / D03"}, {"id": "cn_qinglu", "lang": "cn", "cat": "c3", "name": "轻陆", "len": "2字", "beats": "2拍", "star": false, "meaning": "轻盈登陆真实地球：不用买机票办签证，打开手机零门槛瞬间抵达。", "audit": "全网零同名 App / 品牌", "match": "00A / 液态玻璃地球"}, {"id": "cn_buyu", "lang": "cn", "cat": "c3", "name": "步屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "一步登岛：每个 3D 真实场景都是一座等你迈步探索的岛屿。", "audit": "全网零同名产品", "match": "S01-B / 液态玻璃地球"}, {"id": "cn_yueyu", "lang": "cn", "cat": "c3", "name": "跃屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "一跃穿入世界另一端的真实岛屿，动感十足、读音响亮利落。", "audit": "全网零同名 App / 品牌", "match": "S03 / C01-R / Z08"}, {"id": "cn_luefeng", "lang": "cn", "cat": "c4", "name": "掠峰", "len": "2字", "beats": "2拍", "star": true, "meaning": "翼装与滑翔伞掠过珠峰雪脊的震撼瞬间，画面感极强，核心户外内容一眼入魂。", "audit": "全网零同名 App / 品牌", "match": "珠峰全景官网 / NS03 / S03"}, {"id": "cn_lueyun", "lang": "cn", "cat": "c4", "name": "掠云", "len": "2字", "beats": "2拍", "star": false, "meaning": "穿云掠海、漫游云端地球，与 Y26 戴护目镜的小云精灵 Logo 高度契合。", "audit": "全网零同名 App / 公司", "match": "Y26 小云精灵 / Z08"}, {"id": "cn_chuanfeng", "lang": "cn", "cat": "c4", "name": "穿峰", "len": "2字", "beats": "2拍", "star": false, "meaning": "在雪峰云海之间自由穿梭，干脆凌厉，极具动作互动感。", "audit": "全网零同名 App / 品牌", "match": "珠峰全景官网 / S03"}, {"id": "cn_tafeng", "lang": "cn", "cat": "c4", "name": "踏峰", "len": "2字", "beats": "2拍", "star": false, "meaning": "亲脚踏上世界群峰之巅，传达攀登挑战与登顶成就感。", "audit": "全网零同名 App / 公司", "match": "珠峰全景 / S01-B"}, {"id": "cn_luoye", "lang": "cn", "cat": "c4", "name": "落野", "len": "2字", "beats": "2拍", "star": false, "meaning": "从高空降落到真实旷野之中，像滑翔伞落地雪山草甸，极富电影呼吸感。", "audit": "全网零同名 App / 品牌", "match": "NS03 / 单文字衬线标"}, {"id": "cn_huoye", "lang": "cn", "cat": "c4", "name": "活野", "len": "2字", "beats": "2拍", "star": false, "meaning": "活生生的真实旷野，突出可互动、有天气生态的活态世界。", "audit": "全网零同名 App / 品牌", "match": "Y05 / 00A / 液态地球"}, {"id": "cn_moye", "lang": "cn", "cat": "c5", "name": "摹野", "len": "2字", "beats": "2拍", "star": true, "meaning": "「摹」承接 MockLife 的高保真仿真与个人分身基因，「野」即真实世界旷野。", "audit": "全网精确检索 0 结果 · MockLife 最佳中文转译", "match": "C01-R / S01-B / 珠峰官网"}, {"id": "cn_niyu", "lang": "cn", "cat": "c5", "name": "拟屿", "len": "2字", "beats": "2拍", "star": false, "meaning": "带着你的个人分身（MySim）登陆每一座真实模拟的空间岛屿。", "audit": "全网精确检索 0 结果 · 零撞车", "match": "Y26 / 00A / 液态玻璃地球"}, {"id": "cn_zhuye", "lang": "cn", "cat": "c5", "name": "驻野", "len": "2字", "beats": "2拍", "star": false, "meaning": "让持续存在的个人分身长驻在真实旷野之中，随时上线接着探索。", "audit": "全网精确检索 0 结果 · 贴合持续分身", "match": "珠峰全景 / NS03"}, {"id": "cn_fenglu", "lang": "cn", "cat": "c5", "name": "峰噜", "len": "2字", "beats": "2拍", "star": true, "meaning": "「雪峰 + Loopy 软萌感」——与英文名 Peakloo 音义双绝配，极易做成潮玩大 IP！", "audit": "全网精确检索 0 结果 · 潮玩破圈首选", "match": "Y26 小云精灵 / 00A（绝配）"}, {"id": "cn_yunbo", "lang": "cn", "cat": "c5", "name": "云啵", "len": "2字", "beats": "2拍", "star": false, "meaning": "像泡泡弹跳一样轻盈可爱的 2 字软萌词，配小云精灵和液态玻璃地球极讨喜。", "audit": "全网零同名 App / 品牌", "match": "Y26 / 00A / Z08"}, {"id": "cn_diqiuhe", "lang": "cn", "cat": "c5", "name": "地球盒", "len": "3字", "beats": "3拍", "star": true, "meaning": "消费级一秒秒懂！「把整个真实地球装进你的互动魔盒」，C 端传播与盲盒周边延展力极强。", "audit": "全网零同名科技 App · 传播力天花板", "match": "液态玻璃地球 / 00A / Y26"}, {"id": "cn_koudaifeng", "lang": "cn", "cat": "c5", "name": "口袋峰", "len": "3字", "beats": "3拍", "star": false, "meaning": "把珠峰与世界群山装进口袋，小红书 / 抖音天然自带话题与爆款传播感。", "audit": "全网精确检索 0 结果 · 极强画面感", "match": "珠峰全景官网 / Y26"}, {"id": "cn_shanhaihe", "lang": "cn", "cat": "c5", "name": "山海盒", "len": "3字", "beats": "3拍", "star": false, "meaning": "东方浪漫版空间内容盒子：打开盒子就是一片 1:1 真实可玩的山海世界。", "audit": "全网零同名 App / 品牌", "match": "液态玻璃地球 / Y03"}, {"id": "vlyre", "lang": "en", "cat": "e1", "name": "Vlyre", "len": "5字母", "beats": "1音节", "star": true, "meaning": "V(iew/Virtual) + Lyre（诗意共鸣），像 Muse 一样极简 1 拍大牌气场，过目不忘。", "audit": "全网零同名 App / 公司 / 怪义（1音节极稀缺）", "match": "极简单文字 / NG05 / NS03"}, {"id": "glael", "lang": "en", "cat": "e1", "name": "Glael", "len": "5字母", "beats": "1音节", "star": false, "meaning": "Gl(ide 滑翔) + Ael（清风/光），冰川与高空滑翔的 1 拍冷冽美学。", "audit": "全网零产品 / 零公司 / 零怪义", "match": "珠峰全景官网 / S03"}, {"id": "vloob", "lang": "en", "cat": "e1", "name": "Vloob", "len": "5字母", "beats": "1音节", "star": false, "meaning": "V(iew) + Loom/Orb，圆润饱满的 1 拍水滴球体感，天生适配液态玻璃地球。", "audit": "全网零 App / 零公司 / 零怪义", "match": "液态玻璃地球 / 00A / Y26"}, {"id": "zroam", "lang": "en", "cat": "e1", "name": "Zroam", "len": "5字母", "beats": "1音节", "star": false, "meaning": "Z(oom 瞬移) + Roam（漫游），1 拍干脆表达“极速飞抵并漫游真实地球”。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "S03 / D03 / 珠峰官网"}, {"id": "pobly", "lang": "en", "cat": "e2", "name": "Pobly", "len": "5字母", "beats": "2拍", "star": true, "meaning": "5 字母极简双拍（古法语词源意为「向阳山坡」），像 Pico/Figma 一样圆润零冗余。", "audit": "全网零产品 / 零公司 / 零怪义", "match": "00A / S02 / 极简单文字"}, {"id": "alplo", "lang": "en", "cat": "e2", "name": "Alplo", "len": "5字母", "beats": "2拍", "star": true, "meaning": "Alp（雪山/阿尔卑斯）+ Lo（Loop/Loopy），5 字母脆甜 2 拍直指雪山探索世界。", "audit": "全网零产品 / 零 App / 零怪义", "match": "珠峰全景 / Y26 / S01-B"}, {"id": "koomby", "lang": "en", "cat": "e2", "name": "Koomby", "len": "6字母", "beats": "2拍", "star": true, "meaning": "日语「云 Kumo」+ Buddy（伙伴），像一朵陪你云游真实地球的软萌小云伙伴。", "audit": "全网零品牌 / 零 App / 零怪义", "match": "Y26 小云精灵 / 00A / Z08"}, {"id": "loomby", "lang": "en", "cat": "e2", "name": "Loomby", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Loom（编织真实世界）+ Buddy（伙伴），最接近 Loopy 软萌韵律但更温润厚实。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "Y26 / 00A / Y03"}, {"id": "loomlo", "lang": "en", "cat": "e2", "name": "Loomlo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Loom（编织空间）+ Loop（沉浸循环），双 L 声母极顺滑，自带高级设计感。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "C01-R 莫比乌斯 / 00A"}, {"id": "peakloo", "lang": "en", "cat": "e2", "name": "Peakloo", "len": "7字母", "beats": "2拍", "star": true, "meaning": "Peak（登顶珠峰）+ Loopy 俏皮尾音，脆甜 2 拍，与中文名「峰噜」音义双绝配。", "audit": "全网零商业占用 / 零怪义", "match": "Y26 / S01-B / 珠峰官网"}, {"id": "peekbo", "lang": "en", "cat": "e2", "name": "Peekbo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Peek（推窗窥见世界）+ Bo（弹跳尾音），像 Peek-a-boo 般充满打开新世界的惊喜感。", "audit": "全网零产品 / 零 App / 零怪义", "match": "S01-B 掀角 / 液态地球"}, {"id": "puvly", "lang": "en", "cat": "e2", "name": "Puvly", "len": "5字母", "beats": "2拍", "star": false, "meaning": "Puff（云朵轻盈）+ Lovely 软萌极简变体，5 字母超短，潮玩亲和度极高。", "audit": "全网零产品 / 零 App / 零怪义", "match": "Y26 / 00A"}, {"id": "vooply", "lang": "en", "cat": "e3", "name": "Vooply", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Voop（穿云瞬移“咻”一声气流声）+ -ly，自带任意门传送的轻快空间感。", "audit": "全网零产品 / 零公司 / 零怪义", "match": "S01-B 掀角 / C01 / Y26"}, {"id": "vooplo", "lang": "en", "cat": "e3", "name": "Vooplo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Voop（瞬移）+ Loop（无限空间探索），比 Vooply 更偏圆润潮流的 o 尾音。", "audit": "全网零产品 / 零 App / 零怪义", "match": "液态玻璃地球 / 00A"}, {"id": "voopko", "lang": "en", "cat": "e3", "name": "Voopko", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Voop（瞬移）+ Ko（伙伴/出发），类似 Pico 的清脆收尾，中日英三语极好念。", "audit": "全网零产品 / 零 App / 零怪义", "match": "Y26 / Z08 / S01-B"}, {"id": "zoopko", "lang": "en", "cat": "e3", "name": "Zoopko", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Zoop（极速穿梭）+ Ko，带 Z 字母的先锋潮流锐度，干脆两拍过耳不忘。", "audit": "全网零同名 App / 零品牌 / 零怪义", "match": "S03 / S16 / 极简单文字"}, {"id": "leapby", "lang": "en", "cat": "e3", "name": "Leapby", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Leap（一跃跨入真实世界）+ By（就在身边），完美诠释“零距离步入现场”。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "S01-B 掀角 / 珠峰官网"}, {"id": "orbpo", "lang": "en", "cat": "e3", "name": "Orbpo", "len": "5字母", "beats": "2拍", "star": true, "meaning": "Orb（地球星球）+ Po（Portal 任意门），仅 5 字母 2 拍，直指“地球任意门”。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "液态玻璃地球 / D03 / NG05"}, {"id": "roampo", "lang": "en", "cat": "e3", "name": "Roampo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Roam（漫游）+ Po（Portal 任意门），推开任意门即刻漫游全球真实地标。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "S01-B / 液态地球"}, {"id": "rovpo", "lang": "en", "cat": "e3", "name": "Rovpo", "len": "5字母", "beats": "2拍", "star": false, "meaning": "Rove（自由远游）+ Po（Portal），仅 5 字母超紧凑，像 Pico 一样干净短促。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "D03 / S03 / 单文字"}, {"id": "glidby", "lang": "en", "cat": "e4", "name": "Glidby", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Glide（高空滑翔）+ Buddy（伙伴），一听就有在雪山峡谷御风滑翔的沉浸体感。", "audit": "全网零同名产品 / 零怪义", "match": "NS03 / Y26 / 珠峰全景"}, {"id": "glidly", "lang": "en", "cat": "e4", "name": "Glidly", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Glide（丝滑漫游世界）+ -ly，极简现代消费级软件感（类似 Spotify/Bitly 构词）。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "C01-R / S03 / 单文字"}, {"id": "glidlo", "lang": "en", "cat": "e4", "name": "Glidlo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Glide（滑翔）+ Loop（循环探索），柔顺的双 L 收尾，带一点 Loopy 亲和力。", "audit": "全网零产品 / 零 App / 零怪义", "match": "00A / NS03 / 珠峰官网"}, {"id": "glidbo", "lang": "en", "cat": "e4", "name": "Glidbo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Glide（滑翔）+ Bo（轻快节奏拍），发音响亮有弹性，适合年轻户外探索者。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "Z08 / Y26 / 珠峰官网"}, {"id": "glidpo", "lang": "en", "cat": "e4", "name": "Glidpo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Glide（滑翔）+ Po（Portal 任意门），一推门就起飞滑翔的爽感。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "S01-B / NS03"}, {"id": "glidko", "lang": "en", "cat": "e4", "name": "Glidko", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Glide（滑翔）+ Ko（伙伴/出行），干脆利落，类似 Pico 的 k-o 脆爽收尾。", "audit": "全网零产品 / 零 App / 零怪义", "match": "S03 / D03"}, {"id": "swoolo", "lang": "en", "cat": "e4", "name": "Swoolo", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Swoop（翼装俯冲飞跃）+ Loop（循环沉浸），2 拍极顺口且有起飞呼吸感。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "NS03 / Y05 / 珠峰滑翔"}, {"id": "swoobly", "lang": "en", "cat": "e4", "name": "Swoobly", "len": "7字母", "beats": "2拍", "star": false, "meaning": "Swoop（高空俯冲）+ Bubbly（轻快气泡感），和液态水弹玻璃地球气质高度统一。", "audit": "全网零产品 / 零 App / 零怪义", "match": "液态玻璃地球 / Z08 / Y05"}, {"id": "swooko", "lang": "en", "cat": "e4", "name": "Swooko", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Swoop（飞跃）+ Ko，短促干脆的 2 拍拟声词，自带起飞风声。", "audit": "全网零产品 / 零 App / 零怪义", "match": "S03 / Z08"}, {"id": "skimlo", "lang": "en", "cat": "e4", "name": "Skimlo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Skim（贴地低空掠过山谷）+ Loop，与中文名「掠峰 / 掠境」意境完全呼应。", "audit": "全网零产品 / 零 App / 零怪义", "match": "珠峰全景官网 / NS03"}, {"id": "rovby", "lang": "en", "cat": "e5", "name": "Rovby", "len": "5字母", "beats": "2拍", "star": true, "meaning": "Rove（自由远游）+ Buddy（分身伙伴），仅 5 字母超紧凑，带着分身逛遍地球。", "audit": "全网零同名 App / 零品牌 / 零怪义", "match": "S01-B / D03 / 极简单文字"}, {"id": "orbko", "lang": "en", "cat": "e5", "name": "Orbko", "len": "5字母", "beats": "2拍", "star": true, "meaning": "Orb（地球星球）+ Ko（同行/探索），5 字母像 Pico 一样极简干脆，大厂气质十足。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "D03 / NG05 / 液态玻璃地球"}, {"id": "orbmo", "lang": "en", "cat": "e5", "name": "Orbmo", "len": "5字母", "beats": "2拍", "star": false, "meaning": "Orb（地球）+ Moment/Motion（活态瞬间），5 字母诠释“活的地球现场内容”。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "液态玻璃地球 / 00A"}, {"id": "roamby", "lang": "en", "cat": "e5", "name": "Roamby", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Roam（漫游真实世界）+ Buddy（同行伙伴），温暖好念，和朋友同场逛地球。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "C01-R / Y26 / 地球官网"}, {"id": "roambo", "lang": "en", "cat": "e5", "name": "Roambo", "len": "6字母", "beats": "2拍", "star": false, "meaning": "Roam（漫游）+ Bo，比 Roamby 更浑厚有律动，适合户外探险与全球地标。", "audit": "全网零 App / 零品牌 / 零怪义", "match": "D03 / 珠峰官网"}, {"id": "lifby", "lang": "en", "cat": "e5", "name": "Lifby", "len": "5字母", "beats": "2拍", "star": true, "meaning": "Life（平行人生）+ Buddy（个人分身），仅 5 字母完美承接 MockLife 基因且极简无贬义！", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "C01-R / S01-B / 全系通用"}, {"id": "scenlo", "lang": "en", "cat": "e5", "name": "Scenlo", "len": "6字母", "beats": "2拍", "star": true, "meaning": "Scene（真实空间场景）+ Loop（互动内容流），最直击“空间互动内容平台”本质！", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "S01-B / NG05 / 双官网"}, {"id": "driftlo", "lang": "en", "cat": "e5", "name": "Driftlo", "len": "7字母", "beats": "2拍", "star": false, "meaning": "Drift（随心漂游地球）+ Loop，松弛治愈感极强，适合随时打开逛 5 分钟真实世界。", "audit": "全网零同名 App / 零品牌 / 零怪义", "match": "液态玻璃地球 / Y03"}, {"id": "glidpop", "lang": "en", "cat": "e5", "name": "Glidpop", "len": "7字母", "beats": "2拍", "star": false, "meaning": "Glide（滑翔）+ Pop（弹出），TikTok 式弹性双拍，一键弹出进入真实滑翔现场。", "audit": "全网精确检索 0 结果 · 纯净白纸", "match": "Y26 / Z08 / 潮玩传播"}, {"id": "zooppop", "lang": "en", "cat": "e5", "name": "Zooppop", "len": "7字母", "beats": "2拍", "star": false, "meaning": "Zoop（瞬移）+ Pop（弹跳），像 TikTok 一样的拟声节奏双拍，听一遍就能复述。", "audit": "全网零同名 App / 零公司 / 零怪义", "match": "00A / Y26 / Z08"}];
+const CATS = [{"id": "c1", "lang": "cn", "title": "一、可塑基因 · 呼应母公司「可塑性」", "sub": "Formable Worlds 一脉相承，B/C 端与融资叙事质感拉满", "badge": "全部 2 字"}, {"id": "c2", "lang": "cn", "title": "二、推门入境 · 「从看见到走进」空间任意门", "sub": "直击核心价值“身临其境走进真实现场”，与 S01-B 掀角 Logo 绝配", "badge": "全部 2 字"}, {"id": "c3", "lang": "cn", "title": "三、真实地球 · 1:1 山海岛屿与大陆现场", "sub": "承接“寰行 / 地球 Online”格局但全网零撞车，把地球装进互动岛屿", "badge": "全部 2 字"}, {"id": "c4", "lang": "cn", "title": "四、御风登峰 · 攀登滑翔与旷野在场感", "sub": "直击珠峰攀登、滑雪、滑翔伞核心爽点，强动作与电影呼吸感", "badge": "全部 2 字"}, {"id": "c5", "lang": "cn", "title": "五、平行分身 & 潮玩破圈 · MockLife 延续与消费级爆款", "sub": "5 个 2 字 + 3 个强画面感 3 字，适合 C 端社交裂变与 IP 化", "badge": "2-3 字"}, {"id": "e1", "lang": "en", "title": "一、极简 1 音节 · Muse / Loom 级先锋大牌", "sub": "像 Muse 一样一口气 1 拍读完，极罕见的全网零撞车单音节净词", "badge": "严格 1 音节"}, {"id": "e2", "lang": "en", "title": "二、5-6 字母软萌双拍 · Pico / Loopy 消费级亲和系", "sub": "脆甜上口、中英文一听就记住，最配 Y26 小云精灵与 00A 液态玻璃", "badge": "严格 2 拍"}, {"id": "e3", "lang": "en", "title": "三、任意门瞬移双拍 · Step Inside 空间穿越入口", "sub": "Voop / Leap / Portal 词根，听觉自带“咻一下进入真实世界”的爽感", "badge": "严格 2 拍"}, {"id": "e4", "lang": "en", "title": "四、滑翔飞跃动能双拍 · 攀登滑翔互动体感", "sub": "Glide / Swoop / Skim 词根，精准对应珠峰攀登、滑雪、滑翔伞互动", "badge": "严格 2 拍"}, {"id": "e5", "lang": "en", "title": "五、地球分身 & TikTok 弹跳双拍 · 活态世界平台", "sub": "Orb / Roam / Life / Scene + TikTok 式弹性尾拍，贴合个人分身漫游地球", "badge": "严格 2 拍"}];
+const PAIRS = [{"tag": "方案 A · 任意门旗舰", "cn": "掀境", "cn_id": "cn_xianjing", "en": "Vooply", "en_id": "vooply", "logo": "S01-B 掀角传送门", "web": "珠峰半真半码 + 液态玻璃地球", "why": "中英文与 S01-B 掀角 Logo 100% 灵魂一体：掀开屏幕一角「咻(Voop)」一声跨进真实世界，品牌故事一气呵成。"}, {"tag": "方案 B · 母公司一脉相承", "cn": "塑境", "cn_id": "cn_sujing", "en": "Scenlo", "en_id": "scenlo", "logo": "NG05 极光星 / C01-R 莫比乌斯", "web": "珠峰半真半码官网", "why": "国内直承母公司「可塑性」打造真实空间之境，海外 Scenlo（Scene+Loop）直指空间互动内容平台，投资人最买账。"}, {"tag": "方案 C · 升级替代「寰行」", "cn": "寰屿", "cn_id": "cn_huanyu", "en": "Orbko", "en_id": "orbko", "logo": "D03 动感星球 / NG05", "web": "液态玻璃地球官网", "why": "「寰屿」全网 0 结果完美承接原“寰行”且零撞车；海外 5 字母 2 拍 Orbko 像 Pico 一样极简干脆，双端都围绕真实地球。"}, {"tag": "方案 D · 潮玩破圈 / Loopy 路线", "cn": "峰噜", "cn_id": "cn_fenglu", "en": "Peakloo", "en_id": "peakloo", "logo": "Y26 小云精灵 / 00A 水滴", "web": "液态玻璃地球 + 珠峰", "why": "中英文音义双绝配！把登顶珠峰做成潮玩级的轻松破圈品牌，能直接围绕 Y26 小云精灵做盲盒与社区 IP。"}, {"tag": "方案 E · 极简大牌 / Muse 路线", "cn": "身境", "cn_id": "cn_shenjing", "en": "Vlyre", "en_id": "vlyre", "logo": "单文字高定标 / NS03 悬浮壳", "web": "珠峰半真半码官网", "why": "国内「身境」2 字秒懂身临其境，海外「Vlyre」仅 1 音节自带 Muse/Apple 级先锋艺术调性。"}, {"tag": "方案 F · 滑翔爽感 / 户外爆款", "cn": "掠峰", "cn_id": "cn_luefeng", "en": "Swoolo", "en_id": "swoolo", "logo": "NS03 悬浮双壳 / S03 星芒", "web": "珠峰全景滑翔官网", "why": "「掠峰」与全网 0 结果的「Swoolo」都充满翼装滑翔与穿云飞跃的肾上腺素画面，极度契合珠峰核心 Demo。"}, {"tag": "方案 G · 延续 MockLife 分身基因", "cn": "摹野", "cn_id": "cn_moye", "en": "Lifby", "en_id": "lifby", "logo": "C01-R 莫比乌斯 / S01-B", "web": "双官网通吃", "why": "保留 MockLife「真实仿真 + 第二人生分身」内核，同时彻底去掉 Mock 的贬义歧义——2 字 + 5 字母，干净极简。"}, {"tag": "方案 H · C端极速传播 / 软萌伴游", "cn": "云啵", "cn_id": "cn_yunbo", "en": "Pobly", "en_id": "pobly", "logo": "00A 鹅卵石 / Y26 / Z08", "web": "液态玻璃地球官网", "why": "Pobly 仅 5 字母 2 拍（词源“向阳山坡”），云啵软萌轻快，和液态水弹玻璃质感天生一对，年轻人一听就记住。"}];
 
-    const STORE_KEY = "mocklife_real_audio_18_v2";
-    let picked = new Set((() => {
-      try {
-        const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-        if (Array.isArray(s)) return s;
-      } catch (_) {}
-      return [];
-    })());
+const state = {
+  mode: 'all',
+  sub: 'all',
+  cnVoice: 'cn_f',
+  enVoice: 'us_f',
+  rate: 1,
+  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_names_v3') || '[]')),
+  playingId: null,
+  queue: [],
+  queueIdx: -1,
+};
 
-    let activeCat = "all";
-    let voiceKey = "us_f";
-    let playRate = 1.0;
-    let playingSlug = null;
-    let autoPlaying = false;
-    let autoTimer = null;
+const player = document.getElementById('player');
+const contentEl = document.getElementById('content');
+const subTabsEl = document.getElementById('subTabs');
+const playAllBtn = document.getElementById('playAllBtn');
 
-    const player = document.getElementById("player");
+function saveFavs() {
+  localStorage.setItem('ml_fav_names_v3', JSON.stringify([...state.favs]));
+  updateDock();
+}
 
-    function stopAutoPlay() {
-      autoPlaying = false;
-      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
-      try { player.pause(); player.currentTime = 0; } catch (_) {}
-      setPlayingCard(null);
-      const btn = document.getElementById("btn-play-all");
-      btn.classList.remove("playing");
-      btn.textContent = "▶ 一键连播全部 18 个真声（盲听试音）";
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tid);
+  showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+function getAudioKey(item) {
+  return item.id + '_' + (item.lang === 'cn' ? state.cnVoice : state.enVoice);
+}
+
+function resolveSrc(key) {
+  if (window.AUDIO_BUNDLE && window.AUDIO_BUNDLE[key]) return window.AUDIO_BUNDLE[key];
+  return './audio_names/' + key + '.mp3';
+}
+
+function stopQueue() {
+  state.queue = [];
+  state.queueIdx = -1;
+  playAllBtn.classList.remove('playing');
+  playAllBtn.textContent = '▶ 一键连播当前列表';
+}
+
+function clearSpeaking() {
+  state.playingId = null;
+  document.querySelectorAll('.ncard.speaking').forEach(el => el.classList.remove('speaking'));
+}
+
+function playItem(item, customRate, fromQueue) {
+  if (!fromQueue) stopQueue();
+  clearSpeaking();
+  state.playingId = item.id;
+  const card = document.querySelector(`.ncard[data-id="${item.id}"]`);
+  if (card) {
+    card.classList.add('speaking');
+    if (fromQueue) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  const key = getAudioKey(item);
+  player.pause();
+  player.src = resolveSrc(key);
+  player.playbackRate = customRate || state.rate;
+  player.currentTime = 0;
+  const p = player.play();
+  if (p && p.catch) p.catch(() => {});
+}
+
+player.addEventListener('ended', () => {
+  clearSpeaking();
+  if (state.queue.length && state.queueIdx >= 0) {
+    state.queueIdx++;
+    if (state.queueIdx < state.queue.length) {
+      setTimeout(() => playItem(state.queue[state.queueIdx], state.rate, true), 420);
+    } else {
+      stopQueue();
     }
+  }
+});
 
-    function setPlayingCard(slug) {
-      playingSlug = slug;
-      document.querySelectorAll(".ncard").forEach(el => {
-        el.classList.toggle("speaking", Boolean(slug && el.dataset.slug === slug));
-      });
-    }
+function getVisibleItems() {
+  if (state.mode === 'pairs') return [];
+  return ITEMS.filter(it => {
+    if (state.mode === 'cn' && it.lang !== 'cn') return false;
+    if (state.mode === 'en' && it.lang !== 'en') return false;
+    if (state.mode === 'fav' && !state.favs.has(it.id)) return false;
+    if (state.sub !== 'all' && it.cat !== state.sub) return false;
+    return true;
+  });
+}
 
-    function playSlug(slug, rateOverride, onEnded) {
-      try { player.pause(); } catch (_) {}
-      setPlayingCard(slug);
-      player.onended = null;
-      player.onerror = null;
+function renderSubTabs() {
+  if (state.mode === 'pairs' || state.mode === 'fav') {
+    subTabsEl.innerHTML = '';
+    return;
+  }
+  const relevantCats = CATS.filter(c => state.mode === 'all' || c.lang === state.mode);
+  const pills = [`<button class="subtab ${state.sub === 'all' ? 'active' : ''}" data-sub="all">全部分类</button>`];
+  relevantCats.forEach(c => {
+    const cnt = ITEMS.filter(i => i.cat === c.id).length;
+    const shortTitle = c.title.replace(/^[一二三四五]、/, '');
+    pills.push(`<button class="subtab ${state.sub === c.id ? 'active' : ''}" data-sub="${c.id}">${c.lang === 'cn' ? '🇨🇳' : '🌍'} ${shortTitle} (${cnt})</button>`);
+  });
+  subTabsEl.innerHTML = pills.join('');
+}
 
-      let finished = false;
-      const done = () => {
-        if (finished) return;
-        finished = true;
-        if (playingSlug === slug) setPlayingCard(null);
-        if (onEnded) onEnded();
-      };
-
-      const key = `${slug}_${voiceKey}`;
-      player.src = (window.AUDIO_BUNDLE && window.AUDIO_BUNDLE[key]) ? window.AUDIO_BUNDLE[key] : `./audio_names/${key}.mp3`;
-      player.playbackRate = rateOverride || playRate;
-      player.onended = done;
-      player.onerror = done;
-
-      const p = player.play();
-      if (p && typeof p.catch === "function") {
-        p.catch(() => done());
-      }
-    }
-
-    function startQueue(list) {
-      stopAutoPlay();
-      if (!list.length) return;
-      autoPlaying = true;
-      const btn = document.getElementById("btn-play-all");
-      btn.classList.add("playing");
-      btn.textContent = `■ 停止连播（共 ${list.length} 个）`;
-
-      let idx = 0;
-      const next = () => {
-        if (!autoPlaying || idx >= list.length) { stopAutoPlay(); return; }
-        const item = list[idx++];
-        const card = document.querySelector(`.ncard[data-slug="${item.slug}"]`);
-        if (card) card.scrollIntoView({ behavior:"smooth", block:"nearest" });
-        playSlug(item.slug, playRate, () => {
-          if (!autoPlaying) return;
-          autoTimer = setTimeout(next, 520);
-        });
-      };
-      next();
-    }
-
-    function savePicked() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify([...picked])); } catch (_) {}
-    }
-
-    function getVisibleNames() {
-      return NAMES.filter(n => {
-        if (activeCat === "all") return true;
-        if (activeCat === "picked") return picked.has(n.name);
-        return n.cat === activeCat;
-      });
-    }
-
-    function cardHtml(item) {
-      const on = picked.has(item.name);
-      const spk = playingSlug === item.slug;
-      return `
-        <article class="ncard${on ? " picked" : ""}${spk ? " speaking" : ""}" data-slug="${item.slug}" data-playcard="${item.slug}">
-          <div class="nc-top">
-            <div class="brand-title">
-              <span class="brand-word">${item.name}</span>
-              ${item.star ? `<span class="badge-star">★ 主推</span>` : ""}
-            </div>
-            <button type="button" class="play-pill" data-play="${item.slug}" aria-label="播放 ${item.name} 真人发音">
-              <span class="eq"><i></i><i></i><i></i></span>
-              <span>${spk ? "播放中" : "▶ 听真声"}</span>
-            </button>
+function renderCard(it) {
+  const isFav = state.favs.has(it.id);
+  const logoUrl = `./selected_logos.html?brand=${encodeURIComponent(it.name)}`;
+  const wmUrl = `./wordmarks.html?brand=${encodeURIComponent(it.name)}`;
+  const beatCls = it.beats === '1音节' ? 'beat1' : (it.lang === 'cn' ? 'cn' : '');
+  return `
+    <article class="ncard ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
+      <div class="card-top">
+        <div class="name-wrap">
+          <div class="name-main">
+            <span class="word ${it.lang === 'cn' ? 'cn-word' : ''}">${it.name}</span>
+            ${it.star ? '<span class="tag-star">★ 主推</span>' : ''}
           </div>
-
-          <div class="nc-meta">
-            <strong>造词逻辑：</strong>${item.ety}<br />
-            ${item.vibe}
+          <div class="meta-pills">
+            <span class="mpill ${beatCls}">${it.len} · ${it.beats}</span>
+            <span class="mpill">${it.lang === 'cn' ? '国内中文' : '海外英文'}</span>
           </div>
+        </div>
+        <button class="btn-play" data-action="play">▶ 听真声</button>
+      </div>
+      <div class="meaning">${it.meaning}</div>
+      <div class="audit-row">
+        <span class="audit-ok">● ${it.audit}</span>
+        <span class="match-txt">配：${it.match}</span>
+      </div>
+      <div class="card-foot">
+        <button class="mini-btn" data-action="slow">🐢 慢听</button>
+        <button class="mini-btn ${isFav ? 'fav-on' : ''}" data-action="fav">${isFav ? '♥ 已听中' : '♡ 听着不错'}</button>
+        <a class="mini-btn link" href="${logoUrl}" data-action="link">配19款Logo →</a>
+        <a class="mini-btn link" href="${wmUrl}" data-action="link">单文字 →</a>
+      </div>
+    </article>`;
+}
 
-          <div class="audit-ok">
-            <span>🟢 全网零产品 · 零怪义</span>
-            <span class="fit">${item.fit}</span>
+function renderPairs() {
+  return `
+    <div class="sec-head cn-head">
+      <div class="sec-title">✨ 8 组「中文 2 字 × 英文 1-2 拍 × 已选 Logo × 锁定官网」黄金整案配对</div>
+      <div class="sec-sub">点蓝色/白色名字按钮即可直接听中英文真声对比</div>
+    </div>
+    <div class="pair-grid">
+      ${PAIRS.map(p => `
+        <div class="pcard">
+          <div class="ptag">${p.tag}</div>
+          <div class="pnames">
+            <button class="pname-btn" data-play-id="${p.cn_id}">${p.cn} <span>▶ 听中文</span></button>
+            <span class="px">×</span>
+            <button class="pname-btn" data-play-id="${p.en_id}">${p.en} <span>▶ 听英文</span></button>
           </div>
-
-          <div class="nc-acts">
-            <button type="button" class="abtn" data-slow="${item.slug}">🐢 慢听</button>
-            <button type="button" class="abtn fav${on ? " on" : ""}" data-toggle="${item.name}">${on ? "♥ 已听中" : "♡ 听着不错"}</button>
-            <a class="abtn link" href="./selected_logos.html?brand=${encodeURIComponent(item.name)}">配19款Logo →</a>
-            <a class="abtn link" href="./wordmarks.html?name=${encodeURIComponent(item.name)}">单文字 →</a>
+          <div class="meaning">${p.why}</div>
+          <div class="pmeta">适配 Logo：<b>${p.logo}</b> · 适配官网：<b>${p.web}</b></div>
+          <div class="card-foot">
+            <a class="mini-btn link" href="./selected_logos.html?brand=${encodeURIComponent(p.en)}">用 ${p.en} 试配 19 款 Logo →</a>
+            <a class="mini-btn link" href="./wordmarks.html?brand=${encodeURIComponent(p.en)}">看 ${p.en} 单文字标 →</a>
           </div>
-        </article>
-      `;
-    }
+        </div>
+      `).join('')}
+    </div>`;
+}
 
-    function renderAll() {
-      document.getElementById("tab-picked").textContent = `♥ 只看我听中的 (${picked.size})`;
-      const root = document.getElementById("sections-root");
+function render() {
+  renderSubTabs();
+  if (state.mode === 'pairs') {
+    contentEl.innerHTML = renderPairs();
+    return;
+  }
+  const vis = getVisibleItems();
+  if (!vis.length) {
+    contentEl.innerHTML = `<div style="padding:50px 20px;text-align:center;color:var(--muted);">当前列表暂无名字，点击任意卡片上的「♡ 听着不错」即可加入心水清单。</div>`;
+    return;
+  }
+  const grouped = new Map();
+  vis.forEach(it => {
+    if (!grouped.has(it.cat)) grouped.set(it.cat, []);
+    grouped.get(it.cat).push(it);
+  });
+  let html = '';
+  CATS.forEach(c => {
+    const list = grouped.get(c.id);
+    if (!list || !list.length) return;
+    html += `
+      <div class="sec-head ${c.lang === 'cn' ? 'cn-head' : 'en-head'}">
+        <div class="sec-title">${c.lang === 'cn' ? '🇨🇳' : '🌍'} ${c.title} <span class="sec-badge">${c.badge} · ${list.length} 个</span></div>
+        <div class="sec-sub">${c.sub}</div>
+      </div>
+      <div class="grid">${list.map(renderCard).join('')}</div>`;
+  });
+  contentEl.innerHTML = html;
+}
 
-      if (activeCat === "picked" && picked.size === 0) {
-        root.innerHTML = `<div style="padding:56px 20px;text-align:center;color:#94a3b8;background:#0d121d;border:1px dashed rgba(255,255,255,.16);border-radius:18px;">还没有收藏听中的名字。直接点击任意卡片即可听到真人真声，喜欢的点「♡ 听着不错」！</div>`;
-        updateTray();
-        return;
-      }
+function updateDock() {
+  const favItems = ITEMS.filter(i => state.favs.has(i.id));
+  document.getElementById('favTabBtn').textContent = `♥ 只看我选中的 (${favItems.length})`;
+  const dock = document.getElementById('dock');
+  if (!favItems.length) {
+    dock.classList.add('hidden');
+    return;
+  }
+  dock.classList.remove('hidden');
+  const cns = favItems.filter(i => i.lang === 'cn').map(i => i.name);
+  const ens = favItems.filter(i => i.lang === 'en').map(i => i.name);
+  const parts = [];
+  if (cns.length) parts.push('中文：' + cns.join('、'));
+  if (ens.length) parts.push('英文：' + ens.join(' / '));
+  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个 → ` + parts.join('  |  ');
+}
 
-      root.innerHTML = CATEGORIES.map(c => {
-        const items = NAMES.filter(n => {
-          if (n.cat !== c.key) return false;
-          if (activeCat === "all") return true;
-          if (activeCat === "picked") return picked.has(n.name);
-          return activeCat === c.key;
-        });
-        if (!items.length) return "";
-        return `
-          <section class="cat-block">
-            <div class="cat-head ${c.cls}">
-              <h2>${c.title}</h2>
-              <span>${c.sub}</span>
-            </div>
-            <div class="grid">${items.map(cardHtml).join("")}</div>
-          </section>
-        `;
-      }).join("");
+document.getElementById('mainTabs').addEventListener('click', e => {
+  const btn = e.target.closest('.tab');
+  if (!btn) return;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  state.mode = btn.dataset.mode;
+  state.sub = 'all';
+  stopQueue();
+  render();
+});
 
-      updateTray();
-    }
+subTabsEl.addEventListener('click', e => {
+  const btn = e.target.closest('.subtab');
+  if (!btn) return;
+  state.sub = btn.dataset.sub;
+  stopQueue();
+  render();
+});
 
-    function updateTray() {
-      const arr = [...picked];
-      const txt = document.getElementById("tray-txt");
-      if (!arr.length) {
-        txt.innerHTML = `共 <strong>18</strong> 个全网严审零撞车新词 · 直接点卡片即出真人 MP3 原声，或点「▶ 一键连播」盲听`;
-      } else {
-        txt.innerHTML = `已听中收藏 <strong>${arr.length}</strong> 个名字 → ${arr.join("、")}`;
-      }
-    }
+document.querySelectorAll('[data-cn-voice]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-cn-voice]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.cnVoice = btn.dataset.cnVoice;
+  });
+});
 
-    document.addEventListener("click", e => {
-      if (e.target.closest("a")) return;
+document.querySelectorAll('[data-en-voice]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-en-voice]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.enVoice = btn.dataset.enVoice;
+  });
+});
 
-      const slw = e.target.closest("[data-slow]");
-      if (slw) {
-        e.stopPropagation();
-        stopAutoPlay();
-        playSlug(slw.dataset.slow, 0.78);
-        return;
-      }
-      const tog = e.target.closest("[data-toggle]");
-      if (tog) {
-        e.stopPropagation();
-        const name = tog.dataset.toggle;
-        if (picked.has(name)) picked.delete(name); else picked.add(name);
-        savePicked();
-        renderAll();
-        return;
-      }
-      const ply = e.target.closest("[data-play]");
-      if (ply) {
-        e.stopPropagation();
-        stopAutoPlay();
-        playSlug(ply.dataset.play, playRate);
-        return;
-      }
-      const card = e.target.closest("[data-playcard]");
-      if (card) {
-        stopAutoPlay();
-        playSlug(card.dataset.playcard, playRate);
-        return;
-      }
-      const catBtn = e.target.closest("#cat-filters button");
-      if (catBtn) {
-        stopAutoPlay();
-        activeCat = catBtn.dataset.cat;
-        document.querySelectorAll("#cat-filters button").forEach(b => b.classList.toggle("active", b === catBtn));
-        renderAll();
-        return;
-      }
-      const vBtn = e.target.closest("#voice-seg button");
-      if (vBtn) {
-        voiceKey = vBtn.dataset.voice;
-        document.querySelectorAll("#voice-seg button").forEach(b => b.classList.toggle("active", b === vBtn));
-        return;
-      }
-      const rBtn = e.target.closest("#rate-seg button");
-      if (rBtn) {
-        playRate = parseFloat(rBtn.dataset.rate) || 1.0;
-        document.querySelectorAll("#rate-seg button").forEach(b => b.classList.toggle("active", b === rBtn));
-        return;
-      }
-    });
+document.querySelectorAll('[data-rate]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-rate]').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    state.rate = parseFloat(btn.dataset.rate);
+  });
+});
 
-    document.getElementById("btn-play-all").addEventListener("click", () => {
-      if (autoPlaying) { stopAutoPlay(); return; }
-      startQueue(getVisibleNames());
-    });
+playAllBtn.addEventListener('click', () => {
+  if (state.queue.length) {
+    player.pause();
+    clearSpeaking();
+    stopQueue();
+    return;
+  }
+  const vis = state.mode === 'pairs' ? ITEMS : getVisibleItems();
+  if (!vis.length) return;
+  state.queue = vis;
+  state.queueIdx = 0;
+  playAllBtn.classList.add('playing');
+  playAllBtn.textContent = '⏹ 停止连播';
+  playItem(state.queue[0], state.rate, true);
+});
 
-    document.getElementById("btn-play-picked").addEventListener("click", () => {
-      const list = NAMES.filter(n => picked.has(n.name));
-      startQueue(list.length ? list : NAMES.filter(n => n.star));
-    });
+contentEl.addEventListener('click', e => {
+  const pairBtn = e.target.closest('[data-play-id]');
+  if (pairBtn) {
+    const item = ITEMS.find(i => i.id === pairBtn.dataset.playId);
+    if (item) playItem(item, state.rate, false);
+    return;
+  }
+  if (e.target.closest('[data-action="link"]')) return;
+  const card = e.target.closest('.ncard');
+  if (!card) return;
+  const item = ITEMS.find(i => i.id === card.dataset.id);
+  if (!item) return;
+  const actEl = e.target.closest('[data-action]');
+  const act = actEl ? actEl.dataset.action : 'play';
+  if (act === 'fav') {
+    if (state.favs.has(item.id)) state.favs.delete(item.id);
+    else state.favs.add(item.id);
+    saveFavs();
+    render();
+  } else if (act === 'slow') {
+    playItem(item, 0.78, false);
+  } else {
+    playItem(item, state.rate, false);
+  }
+});
 
-    document.getElementById("btn-clear").addEventListener("click", () => {
-      picked.clear(); savePicked(); renderAll();
-    });
+document.getElementById('playFavBtn').addEventListener('click', () => {
+  const favItems = ITEMS.filter(i => state.favs.has(i.id));
+  if (!favItems.length) return;
+  state.queue = favItems;
+  state.queueIdx = 0;
+  playAllBtn.classList.add('playing');
+  playAllBtn.textContent = '⏹ 停止连播';
+  playItem(state.queue[0], state.rate, true);
+});
 
-    document.getElementById("btn-copy").addEventListener("click", async () => {
-      const arr = [...picked];
-      const text = arr.length
-        ? `我听中收藏的全网零撞车品牌名（${arr.length} 个）：${arr.join(", ")}`
-        : "暂未勾选，请先点击卡片试听并收藏";
-      try { await navigator.clipboard.writeText(text); } catch (_) {}
-      const btn = document.getElementById("btn-copy");
-      const old = btn.textContent;
-      btn.textContent = "✓ 已复制名字清单";
-      setTimeout(() => { btn.textContent = old; }, 1500);
-    });
+document.getElementById('clearFavBtn').addEventListener('click', () => {
+  state.favs.clear();
+  saveFavs();
+  render();
+});
 
-    renderAll();
-  </script>
+document.getElementById('copyFavBtn').addEventListener('click', () => {
+  const favItems = ITEMS.filter(i => state.favs.has(i.id));
+  const cns = favItems.filter(i => i.lang === 'cn').map(i => i.name);
+  const ens = favItems.filter(i => i.lang === 'en').map(i => i.name);
+  const txt = `我听中的双语品牌名（共 ${favItems.length} 个）\n中文：${cns.join('、') || '暂无'}\n英文：${ens.join('、') || '暂无'}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast('已复制中英选名清单，可直接发回给我！'));
+  } else {
+    showToast(txt);
+  }
+});
+
+updateDock();
+render();
+</script>
 </body>
 </html>
