@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpolygon points='28,23 44,32 28,41' fill='%2334d399'/%3E%3C/svg%3E" />
-<title>🔊 40 个中美大厂命名法高记忆简词 · 真人真声选名室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fbbf24' stroke-width='5'/%3E%3Cpolygon points='28,23 44,32 28,41' fill='%2334d399'/%3E%3C/svg%3E" />
+<title>🏆 14 Agent 赛马 × 8 角色盲评投票榜 · 28 个 4–6 字母零否决短词真声室</title>
 <style>
   :root {
     --bg: #07090e;
@@ -16,7 +16,7 @@
     --accent: #38bdf8;
     --accent2: #34d399;
     --gold: #fbbf24;
-    --purple: #c084fc;
+    --rose: #fb7185;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -54,7 +54,7 @@
   .pill.active { background: #fff; color: #07090e; }
   .play-all {
     border: none; cursor: pointer; border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 700;
-    background: linear-gradient(135deg, #38bdf8, #34d399); color: #041019; display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #fbbf24, #34d399); color: #041019; display: inline-flex; align-items: center; gap: 6px;
   }
   .play-all.playing { background: linear-gradient(135deg, #fb7185, #f59e0b); color: #fff; }
   .test-btn {
@@ -72,20 +72,16 @@
 
   .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 110px; }
 
-  .research-box {
-    background: linear-gradient(135deg, rgba(56,189,248,0.09), rgba(16,185,129,0.08), rgba(192,132,252,0.07));
-    border: 1px solid rgba(56,189,248,0.25); border-radius: 16px; padding: 15px 18px; margin-bottom: 16px;
+  .jury-banner {
+    background: linear-gradient(135deg, rgba(251,191,36,0.10), rgba(56,189,248,0.08), rgba(52,211,153,0.08));
+    border: 1px solid rgba(251,191,36,0.28); border-radius: 16px; padding: 15px 18px; margin-bottom: 16px;
   }
-  .r-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
-  .r-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
-  .r-tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
-  .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
-  .r-card { background: rgba(7,9,14,0.52); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; }
-  .r-k { font-size: 11.5px; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
-  .r-k.g { color: #6ee7b7; }
-  .r-k.y { color: #fde68a; }
-  .r-k.p { color: #d8b4fe; }
-  .r-v { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+  .jb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .jb-title { font-size: 14.5px; font-weight: 800; color: #fef3c7; }
+  .jb-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+  .role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .rchip { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(7,9,14,0.62); border: 1px solid rgba(255,255,255,0.11); color: #e2e8f0; }
+  .jb-note { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab {
@@ -94,29 +90,31 @@
   }
   .tab:hover { background: rgba(255,255,255,0.09); color: #fff; }
   .tab.active { background: #f8fafc; color: #07090e; border-color: #f8fafc; }
-  .tab.star-tab.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; border-color: transparent; }
+  .tab.gold-tab.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; border-color: transparent; }
   .tab.fav-tab.active { background: #34d399; color: #04130e; border-color: #34d399; }
 
   .sec-head {
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
     margin: 22px 0 12px; padding: 10px 14px; border-radius: 12px;
     background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
-    border: 1px solid var(--border); border-left: 3px solid #38bdf8;
+    border: 1px solid var(--border); border-left: 3px solid #fbbf24;
   }
-  .sec-head.g2-head { border-left-color: #34d399; }
-  .sec-head.g3-head { border-left-color: #c084fc; }
+  .sec-head.s2 { border-left-color: #38bdf8; }
+  .sec-head.s3 { border-left-color: #94a3b8; }
+  .sec-head.veto { border-left-color: #fb7185; background: rgba(244,63,94,0.06); }
   .sec-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #dbeafe; font-weight: 600; }
+  .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #fde68a; font-weight: 600; }
   .sec-sub { font-size: 12px; color: var(--muted); }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(315px, 1fr)); gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(325px, 1fr)); gap: 12px; }
 
   .ncard {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 14px 15px; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
     display: flex; flex-direction: column; gap: 9px; position: relative;
   }
-  .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.42); background: var(--card-hi); }
+  .ncard.top3 { border-color: rgba(251,191,36,0.38); background: linear-gradient(160deg, rgba(251,191,36,0.07), #101522 55%); }
+  .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.45); background: var(--card-hi); }
   .ncard.speaking {
     border-color: #34d399 !important;
     box-shadow: 0 0 0 2px rgba(52,211,153,0.28), 0 12px 30px rgba(52,211,153,0.16);
@@ -126,14 +124,17 @@
 
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .name-wrap { display: flex; flex-direction: column; gap: 5px; }
-  .name-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .word { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: #fff; }
-  .syll { font-size: 12.5px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 7px; letter-spacing: 0.01em; }
+  .name-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .rank-pill { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #e2e8f0; }
+  .rank-pill.r1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; }
+  .rank-pill.r2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
+  .rank-pill.r3 { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
+  .word { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; color: #fff; }
+  .syll { font-size: 12px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 7px; border-radius: 7px; }
   .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
-  .mpill { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
-  .mpill.bench { background: rgba(192,132,252,0.16); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.32); }
-  .mpill.zero { background: rgba(16,185,129,0.20); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
-  .mpill.star { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.34); }
+  .mpill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
+  .mpill.score { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.34); }
+  .mpill.zero { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.32); }
 
   .btn-play {
     border: none; cursor: pointer; border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 700;
@@ -142,14 +143,17 @@
   }
   .ncard.speaking .btn-play { background: linear-gradient(135deg, #10b981, #059669); }
 
-  .meaning { font-size: 12.5px; color: #cfd9ea; line-height: 1.52; }
+  .voters-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .vtag { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(56,189,248,0.11); color: #bae6fd; border: 1px solid rgba(56,189,248,0.22); }
+  .meaning { font-size: 12.3px; color: #dce6f5; line-height: 1.5; }
+  .quote { font-size: 11.8px; color: #fef08a; background: rgba(251,191,36,0.07); border-left: 2px solid #fbbf24; padding: 6px 9px; border-radius: 0 8px 8px 0; line-height: 1.48; }
   .audit-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.22);
-    border-radius: 9px; padding: 6px 9px; font-size: 11.5px;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
+    border-radius: 9px; padding: 5px 9px; font-size: 11px;
   }
   .audit-ok { color: #6ee7b7; font-weight: 600; }
-  .match-txt { color: #93c5fd; font-size: 11px; }
+  .match-txt { color: #93c5fd; }
 
   .card-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
   .mini-btn {
@@ -159,6 +163,13 @@
   .mini-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
   .mini-btn.fav-on { background: rgba(52,211,153,0.18); border-color: rgba(52,211,153,0.55); color: #6ee7b7; }
   .mini-btn.link { color: #93c5fd; }
+
+  .veto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; margin-top: 10px; }
+  .vcard { background: rgba(244,63,94,0.06); border: 1px solid rgba(244,63,94,0.26); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+  .vtop { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .vname { font-size: 17px; font-weight: 800; color: #fda4af; text-decoration: line-through; }
+  .vkiller { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: rgba(244,63,94,0.2); color: #fecdd3; }
+  .vdesc { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
 
   .dock {
     position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 50;
@@ -197,8 +208,8 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand-title">
-      <h1>🔊 40 个中美大厂命名法高记忆简词 · 真人真声选名室</h1>
-      <div class="sub">3 路调研 Agent 拆解 Google / Apple / OpenAI / 腾讯 / 字节 50+ 旗舰命名规律 · 彻底禁用 V/Z/Q/X 怪字母 · 100% 逐词实测 0 同名科技/App · 120 条神经真声直出</div>
+      <h1>🏆 14 Agent 赛马 × 8 角色盲评投票总榜 · 28 个 4–6 字母零否决短词</h1>
+      <div class="sub">6 路命名工坊从 400+ 实时查重中筛出 64 个 4–6 字母短词 → 8 位不同角色独立匿名盲评打分 → 淘汰全部跨文化雷词，仅留 28 个「0 否决 · 0 同名 App」真声直出</div>
     </div>
     <nav class="nav-links">
       <a class="nav-btn gold" href="./selected_logos.html">★ 已选 19 款专属质感台 →</a>
@@ -207,7 +218,7 @@
     </nav>
   </div>
   <div class="controls">
-    <button id="playAllBtn" class="play-all">▶ 一键连播当前列表</button>
+    <button id="playAllBtn" class="play-all">▶ 按票数榜连播当前列表</button>
     <button id="testSoundBtn" class="test-btn">🔔 试音测试</button>
     <div class="ctrl-group">
       <span class="ctrl-lbl">英文声线</span>
@@ -226,41 +237,41 @@
 </header>
 
 <main class="wrap">
-  <section class="research-box">
-    <div class="r-head">
-      <div class="r-title">🧭 中美互联网大厂怎么起名？3 路调研 Agent 提炼的 4 条铁律（彻底告别无意义怪词）</div>
-      <div class="r-tag">全池 40 词 · 0 个 V/Z/Q/X 生僻字母 · 逐词实测 0 同名 App</div>
+  <section class="jury-banner">
+    <div class="jb-top">
+      <div class="jb-title">🗳️ 8 位独立角色大陪审团（完全盲评 · 每人排 Top 12 计 12→1 分 + 一票否决 5 个雷词）</div>
+      <div class="jb-badge">全部严格 4–6 字母 · 0 一票否决 · 0 同名科技/App</div>
     </div>
-    <div class="r-grid">
-      <div class="r-card">
-        <div class="r-k">① 双简词直白组合（WeChat / CapCut / Airbnb / Minecraft）</div>
-        <div class="r-v">零认知税！直接用 2 个小学英文词拼出核心动作与画面，读一遍立刻懂还能避开单字红海。代表提案：<b>StepReal / EarthHop / RealRoam / WalkEarth / WeTerra / LandHop</b></div>
-      </div>
-      <div class="r-card">
-        <div class="r-k g">② 熟悉母词 1–2 字母微调（Google / Canva / Waymo / Temu / Dreame）</div>
-        <div class="r-v">保留 80% 真实词的瞬间记忆钩子，只改 1–2 个温润元音拿到独立商标。代表提案：<b>Terama / Aerama / Atlamo / Gaiamo / Cieloa / Stepu / Soare</b></div>
-      </div>
-      <div class="r-card">
-        <div class="r-k p">③ 温润自然/跨语种真词（Gemini / Neo / Sora / Kimi / Pico / Claude）</div>
-        <div class="r-v">只用温和日常字母（M/N/L/R/S/P/T/C + A/E/I/O/U），借用天空/山峰/日月/晨光等自带画面的短词。代表提案：<b>Cieli / Solua / Terua / Romal / Naulu</b></div>
-      </div>
-      <div class="r-card">
-        <div class="r-k y">④ 叠韵节拍洗脑（TikTok / KitKat / Miniso）</div>
-        <div class="r-v">利用押韵与轻脆爆破音制造口腔肌肉记忆，短视频口播听一遍就能复述。代表提案：<b>HopTop / TipHop</b>（全网零同名消费科技 App）</div>
-      </div>
+    <div class="role-chips">
+      <span class="rchip">💼 硅谷顶级 VC 合伙人</span>
+      <span class="rchip">📱 中国 00 后小红书用户</span>
+      <span class="rchip">🎮 欧美 Gen-Z 社交玩家</span>
+      <span class="rchip">🍎 苹果 / 字节级品牌总监</span>
+      <span class="rchip">🚀 亿级增长与传播专家</span>
+      <span class="rchip">🏔️ 硬核登山滑翔户外玩家</span>
+      <span class="rchip">✒️ Koto / COLLINS 字体设计师</span>
+      <span class="rchip">😈 魔鬼挑刺官 / 路人秒记测试</span>
+    </div>
+    <div class="jb-note">
+      <b>跨角色盲评立大功：</b>不仅票选出 <b>Solua（54分·5/8票）</b>、<b>Soare（34分）</b>、<b>Karso（33分）</b>、4 字母黑马 <b>Woru（30分·VC#1）</b>、<b>Visten（29分）</b>、<b>Atlor（25分）</b>、<b>Skylis（23分）</b>、<b>HopTop（22分·路人#1）</b>，还精准揪出了单视角极易漏掉的致命跨文化社死雷词（如 <s>Nyima</s> 中文谐音“尼玛”、<s>Kummo</s> 英语 NSFW 俚语、<s>Pikmu</s> 贬义词 “pick-me”、<s>Glayd</s> 美国除臭剂等，详见文末避雷榜）。
     </div>
   </section>
 
   <div class="tabs" id="mainTabs">
-    <button class="tab active" data-mode="all">🌍 全部 40 个大厂公式名</button>
-    <button class="tab" data-mode="g1">💬 WeChat / CapCut 双词直白 (16)</button>
-    <button class="tab" data-mode="g2">✨ Google / Waymo / Canva 微调 (13)</button>
-    <button class="tab" data-mode="g3">🌙 Gemini / Sora / TikTok 简词 (11)</button>
-    <button class="tab star-tab" data-mode="star">★ 三路调研 Top 20 主推</button>
+    <button class="tab active" data-mode="all">🏆 全部 28 个零否决上榜短词</button>
+    <button class="tab gold-tab" data-mode="top10">🥇 共识十强殿堂 (#1–#10)</button>
+    <button class="tab" data-mode="short5">⚡ 极短 4–5 字母精选 (16)</button>
+    <button class="tab" data-mode="viral">🚀 增长 &amp; 路人秒记榜 (6)</button>
     <button class="tab fav-tab" data-mode="fav" id="favTabBtn">♥ 只看我选中的 (0)</button>
   </div>
 
   <div id="content"></div>
+
+  <div class="sec-head veto">
+    <div class="sec-title">⚠️ 大陪审团「一票否决」避雷警示榜 <span class="sec-badge" style="color:#fecdd3;background:rgba(244,63,94,0.2);">已自动淘汰 · 透明复盘</span></div>
+    <div class="sec-sub">以下名字虽有部分创意分，但被特定角色一票否决（跨文化社死 / 搜不到 / 撞大品牌），坚决不放进推荐池</div>
+  </div>
+  <div class="veto-grid" id="vetoGrid"></div>
 </main>
 
 <div id="dock" class="dock hidden">
@@ -268,7 +279,7 @@
   <div class="dock-btns">
     <button class="dock-btn" id="playFavBtn">▶ 只连播我选中的</button>
     <button class="dock-btn" id="clearFavBtn">清空</button>
-    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的品牌名</button>
+    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的终选短词</button>
   </div>
 </div>
 <div id="toast" class="toast">已复制</div>
@@ -276,14 +287,15 @@
 <script src="./audio_names/bundle_primary.js"></script>
 <script src="./audio_names/bundle_alt.js" defer></script>
 <script>
-const ITEMS = [{"id": "stepreal", "cat": "g1", "name": "StepReal", "syll": "Step · Real", "len": "8字母", "beats": "2拍", "bench": "对标 WeChat / BeReal", "zero": true, "star": true, "meaning": "Step（迈步踏入）+ Real（1:1 真实世界）。逐字对应产品 Slogan「Don't just look. Step inside.」，两个小学词汇 0.5 秒记住。", "audit": "逐词实测：0 同名 App · 0 科技公司（美中双路 Agent 共同第一推荐）", "match": "S01-B 掀角 / 极简单文字 / 全系"}, {"id": "earthhop", "cat": "g1", "name": "EarthHop", "syll": "Earth · Hop", "len": "8字母", "beats": "2拍", "bench": "对标 AirDrop / Minecraft", "zero": true, "star": true, "meaning": "Earth（地球）+ Hop（轻盈跃迁）。一秒脑补画面：「今天跳去珠峰，明天跳去富士山」，破圈传播力最强。", "audit": "逐词实测：Google 0 命中 · 0 同名 App · 0 公司（全网空白）", "match": "液态玻璃地球 / 00A / Y26"}, {"id": "realroam", "cat": "g1", "name": "RealRoam", "syll": "Real · Roam", "len": "8字母", "beats": "2拍", "bench": "对标 CapCut / RedNote", "zero": true, "star": true, "meaning": "Real（真实）+ Roam（漫游）。双 R 押头韵，读起来像 CapCut 一样干脆上口，精准传达「真实地球开放漫游」。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "D03 / C01-R / 单文字"}, {"id": "walkearth", "cat": "g1", "name": "WalkEarth", "syll": "Walk · Earth", "len": "9字母", "beats": "2拍", "bench": "对标 Google Earth / WeChat", "zero": false, "star": true, "meaning": "Walk（行走）+ Earth（地球）。小学一年级词汇，天然借势 Google Earth 心智但强调「用双脚真正走进地球」。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 零理解门槛", "match": "珠峰全景官网 / D03 / 单文字"}, {"id": "weterra", "cat": "g1", "name": "WeTerra", "syll": "We · Ter · ra", "len": "7字母", "beats": "3拍", "bench": "对标 WeChat / WeTV", "zero": false, "star": true, "meaning": "We（我们，复刻 WeChat 社交陪伴感）+ Terra（真实大地）。表达「和好友化身一起逛 1:1 真实地球」。", "audit": "逐词实测：0 同名 App · 0 科技公司（仅德国遮阳棚厂商异业）", "match": "C01-R / 00A / 液态地球"}, {"id": "landhop", "cat": "g1", "name": "LandHop", "syll": "Land · Hop", "len": "7字母", "beats": "2拍", "bench": "对标 AirDrop / GoPro", "zero": false, "star": true, "meaning": "仅 7 字母比 EarthHop 更短促利落，双关「跃迁大地 + 滑翔伞空降着陆」，App 图标排版极醒目。", "audit": "逐词实测：0 同名 App · 0 互联网/科技产品", "match": "S01-B / NS03 / Y26"}, {"id": "stephere", "cat": "g1", "name": "StepHere", "syll": "Step · Here", "len": "8字母", "beats": "2拍", "bench": "对标 WeChat / FaceTime", "zero": false, "star": true, "meaning": "Step（踏入）+ Here（此刻此地）。传送门临场感拉满——「点一下，踏足此处」，毫无技术距离感。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B 掀角 / 极简单文字"}, {"id": "hereroam", "cat": "g1", "name": "HereRoam", "syll": "Here · Roam", "len": "8字母", "beats": "2拍", "bench": "对标 Airbnb / RedNote", "zero": true, "star": true, "meaning": "Here（在场感）+ Roam（自由漫游）。有温度、有画面，全网精确搜索连一条网页都没有。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "00A / Y03 / 液态地球"}, {"id": "walkreal", "cat": "g1", "name": "WalkReal", "syll": "Walk · Real", "len": "8字母", "beats": "2拍", "bench": "对标 BeReal / CapCut", "zero": false, "star": false, "meaning": "Walk（漫步）+ Real（实景世界）。告别隔屏看视频/划地图，一读即懂「用脚步逛真实世界」。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰官网 / D03"}, {"id": "roamearth", "cat": "g1", "name": "RoamEarth", "syll": "Roam · Earth", "len": "9字母", "beats": "2拍", "bench": "对标 Minecraft / DeepSeek", "zero": false, "star": false, "meaning": "Roam（漫游）+ Earth（地球）。大气直白如 Minecraft，天然覆盖登山、滑雪、滑翔与逛全球城市。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "D03 / NG05 / 双官网"}, {"id": "roamhere", "cat": "g1", "name": "RoamHere", "syll": "Roam · Here", "len": "8字母", "beats": "2拍", "bench": "对标 YouTube / FaceTime", "zero": false, "star": false, "meaning": "Roam（漫游）+ Here（这里）。「就在这里开逛」，叠加在任意地标分享卡片（RoamHere: Everest）都极自然。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B / 液态玻璃地球"}, {"id": "walkpeak", "cat": "g1", "name": "WalkPeak", "syll": "Walk · Peak", "len": "8字母", "beats": "2拍", "bench": "对标 CapCut / GoPro", "zero": false, "star": false, "meaning": "4+4 黄金对称音节，直接描绘步履登顶珠峰/马特洪峰/太平山的核心旗舰体验。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰全景官网 / S03"}, {"id": "hereland", "cat": "g1", "name": "HereLand", "syll": "Here · Land", "len": "8字母", "beats": "2拍", "bench": "对标 Airbnb / Freeform", "zero": false, "star": false, "meaning": "Here（身在此处）+ Land（大地），直击空间沉浸最核心的情绪价值——不再远观，身在此地。", "audit": "逐词实测：0 同名 App · 0 活跃网站或科技公司", "match": "00A / C01-R / 单文字"}, {"id": "stepwide", "cat": "g1", "name": "StepWide", "syll": "Step · Wide", "len": "8字母", "beats": "2拍", "bench": "对标 Freeform / DeepSeek", "zero": false, "star": false, "meaning": "Step（迈出一步）+ Wide（广袤天地），推门踏入辽阔真实世界的户外呼吸感极强。", "audit": "逐词实测：0 同名 App · 0 科技软件冲突", "match": "NS03 / 珠峰官网"}, {"id": "roamfar", "cat": "g1", "name": "RoamFar", "syll": "Roam · Far", "len": "7字母", "beats": "2拍", "bench": "对标 GoPro / AirDrop", "zero": false, "star": false, "meaning": "仅 7 字母超简双词，「漫游远方」，自带自由探索的浪漫号召力与极简品牌张力。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "D03 / S03 / 单文字"}, {"id": "peaksoar", "cat": "g1", "name": "PeakSoar", "syll": "Peak · Soar", "len": "8字母", "beats": "2拍", "bench": "对标 DeepSeek / CapCut", "zero": true, "star": false, "meaning": "4+4 对称短词，画面感极强——先登峰（Peak），再从山巅御风翱翔（Soar）。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司", "match": "珠峰滑翔官网 / NS03"}, {"id": "terama", "cat": "g2", "name": "Terama", "syll": "Te · ra · ma", "len": "6字母", "beats": "3拍", "bench": "对标 Gemini / Canva", "zero": false, "star": true, "meaning": "Terra（真实大地）+ Panorama / Diorama（全景立体世界）。三音节丝滑如 Gemini / Cinema，美国大厂组第一首推！", "audit": "逐词实测：0 同名科技/App 冲突（仅澳洲残障照护机构异业）", "match": "C01-R / NG05 / 单文字衬线"}, {"id": "aerama", "cat": "g2", "name": "Aerama", "syll": "Ai · ra · ma", "len": "6字母", "beats": "3拍", "bench": "对标 Gemini / Luma", "zero": false, "star": true, "meaning": "Aero / Air（长空、滑翔）+ Panorama（全景）。专为「登山 + 滑翔 + 俯瞰真实山川」而生的丝滑大厂旗舰名。", "audit": "逐词实测：0 同名科技/App 冲突 · 零怪字母", "match": "NS03 悬浮壳 / 珠峰滑翔官网"}, {"id": "atlamo", "cat": "g2", "name": "Atlamo", "syll": "At · la · mo", "len": "6字母", "beats": "3拍", "bench": "对标 Google Waymo", "zero": false, "star": true, "meaning": "Atlas（全球地图集）+ Mo（Motion 行动，100% 复刻 Google Waymo 构词法）——「会动的活体地球图集」！", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "液态玻璃地球 / D03 / 单文字"}, {"id": "gaiamo", "cat": "g2", "name": "Gaiamo", "syll": "Gai · a · mo", "len": "6字母", "beats": "3拍", "bench": "对标 Google Waymo", "zero": false, "star": true, "meaning": "Gaia（盖亚活地球）+ Mo（同 Waymo）。「让活地球动起来，身临其境穿行其中」，兼具史诗感与科技亲和力。", "audit": "逐词实测：0 同名 App · 0 软件/互联网公司", "match": "液态地球 / 00A / NG05"}, {"id": "cieloa", "cat": "g2", "name": "Cieloa", "syll": "Cie · lo · a", "len": "6字母", "beats": "3拍", "bench": "对标 Canva / Sora", "zero": true, "star": true, "meaning": "Cielo（意/西语「天空」）+ 温暖 `-a` 收尾（复刻 Canva / Luma）。轻盈开阔，且全网精确检索 0 结果！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "00A / Y03 / 极简单文字"}, {"id": "terino", "cat": "g2", "name": "Terino", "syll": "Te · ri · no", "len": "6字母", "beats": "3拍", "bench": "对标 Pico / Duolingo", "zero": false, "star": false, "meaning": "Terra（大地）+ 亲切温暖 `-ino` 后缀，既有地球的厚重感又有掌中探索的轻盈亲和力。", "audit": "逐词实测：0 同名 App · 0 科技/软件公司", "match": "00A / Y26 / D03"}, {"id": "panolia", "cat": "g2", "name": "Panolia", "syll": "Pa · no · lia", "len": "7字母", "beats": "3拍", "bench": "对标 Expedia / Canva", "zero": false, "star": false, "meaning": "Panorama（实景全景）+ 地名感 `-lia`（如 Expedia / Arcadia），听起来像一个真实存在又令人向往的壮丽国度。", "audit": "逐词实测：0 同名 App · 0 科技产品", "match": "C01-R / 单文字 / 珠峰官网"}, {"id": "peakoa", "cat": "g2", "name": "Peakoa", "syll": "Pea · ko · a", "len": "6字母", "beats": "3拍", "bench": "对标 Canva / Luma", "zero": false, "star": true, "meaning": "Peak（山峰）+ 温润太平洋感 `-oa` 尾音，一眼看懂「登峰」，比硬核英文多了一份治愈高级感。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司（.com 闲置）", "match": "珠峰全景官网 / Y26 / S01-B"}, {"id": "wandlo", "cat": "g2", "name": "Wandlo", "syll": "Wand · lo", "len": "6字母", "beats": "2拍", "bench": "对标 Trello / Strava", "zero": false, "star": true, "meaning": "源自 Wander（漫游）+ `-lo`，仅 6 字母干脆双拍（古撒克逊语词源恰为「漫游行走」），现代消费软件味十足。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B / D03 / 单文字"}, {"id": "alpinoa", "cat": "g2", "name": "Alpinoa", "syll": "Al · pi · noa", "len": "7字母", "beats": "3拍", "bench": "对标 Patagonia / Canva", "zero": false, "star": false, "meaning": "Alpine（高山雪峰）+ `-oa`，同时也是巴斯克语真实词汇「高山的」，户外雪山质感极纯正。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰官网 / NS03 / S03"}, {"id": "stepu", "cat": "g2", "name": "Stepu", "syll": "Ste · pu", "len": "5字母", "beats": "2拍", "bench": "对标 Temu / Bambu", "zero": false, "star": true, "meaning": "Step（迈步）+ `-u`。精准复刻 Temu / Bambu（拓竹）5 字母圆润收尾，100% 保留 Step 锚点，中英开口即会。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "S01-B / Y26 / 00A"}, {"id": "earthu", "cat": "g2", "name": "Earthu", "syll": "Earth · u", "len": "6字母", "beats": "2拍", "bench": "对标 Bambu / Temu", "zero": false, "star": false, "meaning": "Earth（地球）+ `-u`（复刻拓竹 Bambu 微调法），完整保留 Earth 零门槛认知，又具独立品牌亲和度。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "液态玻璃地球 / 00A / D03"}, {"id": "soare", "cat": "g2", "name": "Soare", "syll": "Soar", "len": "5字母", "beats": "1拍", "bench": "对标 Dreame（追觅）", "zero": false, "star": true, "meaning": "Soar（御风翱翔）+ `e`。100% 复刻追觅 Dream → Dreame 公式！1 拍干脆，读音与 Soar 一致，专为滑翔探索而生。", "audit": "逐词实测：0 同名 App · 0 软件/互联网公司", "match": "NS03 / S03 / 极简单文字"}, {"id": "cieli", "cat": "g3", "name": "Cieli", "syll": "Cie · li", "len": "5字母", "beats": "2拍", "bench": "对标 Gemini / Sora / Pico", "zero": false, "star": true, "meaning": "意大利语真实词汇「苍穹 / 群天」（cielo 复数）。仅 5 字母、清澈温暖如 Sora / Kimi / Pico，四重查重零冲突！", "audit": "四重逐词实测：0 同名 App · 0 科技公司（仅天空词典词）", "match": "00A / C01-R / 极简单文字"}, {"id": "solua", "cat": "g3", "name": "Solua", "syll": "So · lu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Luma / Kimi", "zero": false, "star": true, "meaning": "拉丁 Sol（太阳）+ 葡语 Lua（月亮）。5 字母包罗「日月同辉、昼夜真实地球」，完美贴合实时昼夜光照系统。", "audit": "逐词实测：0 同名 App · 0 消费科技公司", "match": "NG05 / 00A / 单文字"}, {"id": "terua", "cat": "g3", "name": "Terua", "syll": "Te · ru · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Bambu / Neo", "zero": false, "star": true, "meaning": "源自拉丁 Terra（真实大地）极简 5 字母化，圆润温柔如 Sora / Bambu，中英直读均优雅大气。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "D03 / C01-R / 珠峰官网"}, {"id": "romal", "cat": "g3", "name": "Romal", "syll": "Ro · mal", "len": "5字母", "beats": "2拍", "bench": "对标 Kimi / Claude / Lark", "zero": false, "star": true, "meaning": "源自 Roam（漫游），像 Coral（珊瑚）般温润顺口，带点朋友昵称亲和感（如 Kimi / Claude），去机器感极佳。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "Y26 / 00A / 单文字"}, {"id": "aeral", "cat": "g3", "name": "Aeral", "syll": "Ae · ral", "len": "5字母", "beats": "2拍", "bench": "对标 Muse / Lark / Arc", "zero": false, "star": false, "meaning": "Air / Aerial（天空与高空视角）5 字母极简版，轻盈通透、一眼会念，直连滑翔伞翱翔与高空俯瞰。", "audit": "逐词实测：0 同名 App · 0 商业科技公司", "match": "NS03 / S03 / 珠峰官网"}, {"id": "cimal", "cat": "g3", "name": "Cimal", "syll": "Ci · mal", "len": "5字母", "beats": "2拍", "bench": "对标 Pico / Lark", "zero": false, "star": false, "meaning": "源自意/西语 Cima（山峰巅峰，与 Pico 同为拉丁语系「峰顶」词源），5 字母干净利落，雪山大牌质感。", "audit": "逐词实测：0 同名 App · 0 科技产品", "match": "珠峰官网 / D03 / 单文字"}, {"id": "lomua", "cat": "g3", "name": "Lomua", "syll": "Lo · mu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Luma", "zero": true, "star": false, "meaning": "源自西语 Loma（山丘高地）与芬兰语 Loma（假期），读音治愈松弛，传递「随时逃离工位去地球度假」。", "audit": "逐词实测：0 同名 App · 0 科技公司（全网极净）", "match": "00A / Y03 / 液态地球"}, {"id": "naulu", "cat": "g3", "name": "Naulu", "syll": "Nau · lu", "len": "5字母", "beats": "2拍", "bench": "对标 Hulu / Roku / Sora", "zero": false, "star": true, "meaning": "夏威夷语真实自然词「山间雨云 / 午后凉风」，夏威夷国家公园有真实 Naulu Trail，5 字母温润好念如 Hulu。", "audit": "四重逐词实测：0 同名 App · 0 科技公司", "match": "Y26 小云精灵 / 00A / 液态地球"}, {"id": "aamua", "cat": "g3", "name": "Aamua", "syll": "Aa · mu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Aura / Luma / Sora", "zero": false, "star": false, "meaning": "芬兰语真实词「晨光 / 清晨」，5 字母全柔和元音流动，像清晨第一缕照亮雪山顶的光线，极度治愈。", "audit": "四重逐词实测：0 同名 App · 0 科技公司", "match": "NG05 / Y03 / 单文字"}, {"id": "hoptop", "cat": "g3", "name": "HopTop", "syll": "Hop · Top", "len": "6字母", "beats": "2拍", "bench": "对标 TikTok（叠韵爆破）", "zero": false, "star": true, "meaning": "Hop（轻跃）+ Top（巅峰）。纯正 TikTok 式 `-op / -op` 双押节拍——「一跳上山顶」，听一遍就洗脑记住！", "audit": "逐词实测：0 同名 App · 0 消费科技公司", "match": "Y26 / Z08 / S01-B"}, {"id": "tiphop", "cat": "g3", "name": "TipHop", "syll": "Tip · Hop", "len": "6字母", "beats": "2拍", "bench": "对标 TikTok（节奏记忆）", "zero": true, "star": false, "meaning": "Tip（指尖轻点 / 山尖）+ Hop（一跃进入）。近似 TikTok / HipHop 的口腔肌肉节奏，「指尖轻点，跃入真实地球」。", "audit": "逐词实测：0 同名 App · 0 科技公司（全网洁净）", "match": "S01-B / Y26 / 液态地球"}];
-const CATS = [{"id": "g1", "title": "一、WeChat / CapCut / Airbnb 式「小学双词直白组合」", "sub": "零认知税、0.5 秒看懂含义、读一遍即刻拼出；彻底不用生造字母，100% 逐词实测 0 同名 App/科技公司", "badge": "最直白 · 零门槛"}, {"id": "g2", "title": "二、Google / Canva / Waymo / Temu 式「熟悉真词轻裁微调」", "sub": "借壳全球高频熟词（Terra / Atlas / Cielo / Peak / Step / Soar）做 1–2 字母柔和微调，兼具 1 秒联想与独立大厂护城河", "badge": "大厂最爱 · 强辨识"}, {"id": "g3", "title": "三、Gemini / Neo / Sora / Kimi / Pico / TikTok 式「5–6 字母温润自然词 & 叠韵节奏词」", "sub": "全部选用温暖高频字母（彻底禁用 V/Z/Q/X 杂音），涵盖意大利语/芬兰语/夏威夷语自然诗意真词与 TikTok 式双押节奏词", "badge": "极简高级 · 过耳不忘"}];
+const ITEMS = [{"rank": 1, "id": "solua", "tier": "top10", "name": "Solua", "syll": "So · lu · a", "len": "5字母", "pts": 54, "votes": 5, "voters": ["品牌总监#1", "字体设计师#1", "中国00后#2", "欧美Gen-Z#3", "硅谷VC#4"], "meaning": "拉丁 Sol（太阳）+ 葡语 Lua（月亮 / 谐音 Soul），5 字母承载真实地球的昼夜交替与灵魂温度，Sora/Muse 同梯队殿堂感。", "quote": "「中轴 l 将左右流动的 So 与 ua 完美对分，零下行部，纯黑屏上的教科书级旗舰字标；放在 App Store 图标下与 Sora 同级。」— 品牌总监 & 字体设计师双料 #1", "audit": "逐词实测：0 同名 App · 0 消费科技公司 · 8 角色 0 否决", "match": "NG05 / 00A / 单文字"}, {"rank": 2, "id": "soare", "tier": "top10", "name": "Soare", "syll": "Soar", "len": "5字母", "pts": 34, "votes": 5, "voters": ["品牌总监#3", "户外玩家#5", "字体设计师#5", "中国00后#8", "欧美Gen-Z#10"], "meaning": "Soar（御风翱翔）+ e（复刻追觅 Dream→Dreame），1 拍干脆兼具日照与滑翔自由张力，纯等高小写字形极具杂志高级感。", "quote": "「既有英语 Soar 翱翔的空气动力学张力，又像杂志级极简字标，山顶滑翔起飞的自由感扑面而来。」— 品牌总监 #3 & 户外玩家 #5", "audit": "逐词实测：0 同名 App · 0 互联网/软件公司 · 0 否决", "match": "NS03 / S03 / 极简单文字"}, {"rank": 3, "id": "karso", "tier": "top10", "name": "Karso", "syll": "Kar · so", "len": "5字母", "pts": 33, "votes": 5, "voters": ["户外玩家#3", "欧美Gen-Z#5", "品牌总监#6", "硅谷VC#8", "中国00后#10"], "meaning": "源自 Karst（喀斯特地貌奇峰峡谷）+ O（地球/透镜），5 字母干脆硬朗，如 Koto 雕塑极简与阿尔卑斯户外潮牌的结合。", "quote": "「5 字母干脆利落零歧义，有户外潮牌加游戏平台的酷劲，喊朋友上线完全不尬。」— 户外玩家 #3 & 欧美 Gen-Z #5", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "D03 / S03 / 珠峰官网"}, {"rank": 4, "id": "woru", "tier": "top10", "name": "Woru", "syll": "Wo · ru", "len": "4字母", "pts": 30, "votes": 5, "voters": ["硅谷VC#1", "中国00后#6", "品牌总监#7", "字体设计师#9", "欧美Gen-Z#12"], "meaning": "全场唯一 4 字母超级黑马！英文暗含 World + You，中文神契合「我入（Step inside）」，对标 Pico / Sora / Temu 极简四字格局。", "quote": "「全场最接近 Sora/Pico 的 4 字母现象级潜质——英文 World+You、中文“我入”，放投决会和手机首屏都极具统治力！」— 硅谷 VC 合伙人 #1", "audit": "逐词实测：0 同名 App · 0 科技/软件品牌 · 0 否决", "match": "全系 19 款 Logo / S01-B 掀角"}, {"rank": 5, "id": "visten", "tier": "top10", "name": "Visten", "syll": "Vis · ten", "len": "6字母", "pts": 29, "votes": 5, "voters": ["欧美Gen-Z#4", "品牌总监#4", "硅谷VC#7", "路人秒记官#10", "户外玩家#11"], "meaning": "Vista（壮阔实景视野）+ Enter（步入其中），同时也是挪威绝美 Lomsdal–Visten 国家公园真名，苹果级克制大牌感。", "quote": "「把 Vista 提炼为克制高级的 6 字母旗舰词，发音拼写零门槛，拥有苹果级生态平台的信任感。」— 欧美 Gen-Z #4 & 品牌总监 #4", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / 珠峰官网 / 单文字"}, {"rank": 6, "id": "atlor", "tier": "top10", "name": "Atlor", "syll": "At · lor", "len": "5字母", "pts": 25, "votes": 4, "voters": ["硅谷VC#3", "欧美Gen-Z#7", "字体设计师#7", "品牌总监#10"], "meaning": "Atlas（全球地图集）+ Explore（探索）凝练为 5 字母品类定义词，不锁死在雪山，直接认领整个 1:1 真实地球。", "quote": "「一听就是 Atlas+Explore 的品类定义者气场，路演 Deck 上极具说服力和全球扩张性。」— 硅谷 VC 合伙人 #3", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "D03 / NG05 / 液态地球"}, {"rank": 7, "id": "skylis", "tier": "top10", "name": "Skylis", "syll": "Sky · lis", "len": "6字母", "pts": 23, "votes": 4, "voters": ["路人秒记官#2", "中国00后#4", "硅谷VC#11", "增长专家#12"], "meaning": "Sky（蓝天长空）+ Iris（天空之瞳）/ Atlas，一眼秒认 Sky、读音清透顺滑，同时讨好普通路人、小红书审美党与增长口播。", "quote": "「一眼看见 Sky 就秒认，既有 Sora 级大牌顺耳感，又完全不用猜怎么发音，山系户外和拍照党都会爱！」— 路人秒记官 #2 & 中国 00 后 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 00A / 珠峰滑翔"}, {"rank": 8, "id": "hoptop", "tier": "top10", "name": "HopTop", "syll": "Hop · Top", "len": "6字母", "pts": 22, "votes": 3, "voters": ["路人秒记官#1", "增长专家#5", "中国00后#11"], "meaning": "Hop（轻跃）+ Top（巅峰），纯正 TikTok 式 `-op/-op` 双押节拍——「一跳登顶」，小学生一秒念对、听一遍洗脑半小时！", "quote": "「全场最魔性的双押王炸！100% 首试拼写准确率，跟 TikTok 一样自带节拍器，天生适合短视频裂变！」— 路人秒记官 #1 & 增长专家 #5", "audit": "逐词实测：0 同名 App · 0 消费科技公司 · 0 否决", "match": "Y26 / Z08 / S01-B"}, {"rank": 9, "id": "hopfar", "tier": "top10", "name": "HopFar", "syll": "Hop · Far", "len": "6字母", "pts": 21, "votes": 2, "voters": ["增长专家#1", "路人秒记官#4"], "meaning": "Hop（轻轻一跳）+ Far（抵达远方）——极简 6 字母反差幽默，从沙发一跳直达珠峰或涩谷，播客 1.2x 倍速听写准确率 95%+！", "quote": "「两个小学三字母词零同音坑，听一遍几乎 100% 搜中且天然动词化（HopFar to Tokyo），是裂变短链的终极形态。」— 亿级增长专家 #1", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B 掀角 / 液态地球"}, {"rank": 10, "id": "cieli", "tier": "top10", "name": "Cieli", "syll": "Cie · li", "len": "5字母", "pts": 19, "votes": 3, "voters": ["字体设计师#2", "品牌总监#8", "户外玩家#10"], "meaning": "意大利语真实诗意词「苍穹 / 群天」（cielo 复数），5 字母空灵通透，小写 `cieli` 负空间宛如 Anthropic/Apple 级编辑美学。", "quote": "「开口 C 暗合剥开传送门意象，小写双 i 圆点对称托举 el，负空间空灵通透，极简编辑诗意拉满。」— Koto/COLLINS 字体设计师 #2", "audit": "四重逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / C01-R / 单文字衬线"}, {"rank": 11, "id": "cloumi", "tier": "mid", "name": "Cloumi", "syll": "Clou · mi", "len": "6字母", "pts": 18, "votes": 4, "voters": ["中国00后#3", "路人秒记官#8", "欧美Gen-Z#11", "字体设计师#12"], "meaning": "Cloud（云朵）+ Kimi/Homie（亲密伙伴），把 Y26 小云精灵直接做成软萌又洋气的 6 字母社交平台名，4 位评委同时青睐。", "quote": "「云端+mi 太戳 00 后了，带点库洛米和 Kimi 的轻盈软萌感，带小分身逛地球一听就想拉闺蜜一起下！」— 中国 00 后小红书用户 #3", "audit": "逐词实测：0 同名 App · 0 AI/科技品牌 · 0 否决", "match": "Y26 小云精灵 / 00A"}, {"rank": 12, "id": "koidu", "tier": "mid", "name": "Koidu", "syll": "Koy · du", "len": "5字母", "pts": 18, "votes": 3, "voters": ["户外玩家#4", "字体设计师#6", "品牌总监#11"], "meaning": "爱沙尼亚语真实诗意词「破晓 / 第一缕晨光」，5 字母双音节如 Kimi/Sora 般温润明亮，精准击中凌晨冲顶雪脊迎来曙光的震撼。", "quote": "「北欧语境里的破晓，精准击中凌晨顶着头灯冲顶、在雪脊迎来第一缕冷冽晨光时燃爆肾上腺素的瞬间。」— 硬核户外玩家 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NG05 / 珠峰全景官网"}, {"rank": 13, "id": "foven", "tier": "mid", "name": "Foven", "syll": "Fo · ven", "len": "5字母", "pts": 18, "votes": 3, "voters": ["硅谷VC#2", "品牌总监#9", "字体设计师#10"], "meaning": "Fovea（人眼视网膜中心凹 / 3D 注视点渲染词根）+ Haven（可步入的栖息地），5 字母拥有 Figma / Notion 级建筑雕塑感。", "quote": "「顶级空间计算品牌的教科书级命名，暗藏 fovea 光学深度与 haven 社交归属，格局直逼百亿美金平台。」— 硅谷 VC 合伙人 #2", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / 单文字 / 液态地球"}, {"rank": 14, "id": "nollu", "tier": "mid", "name": "Nollu", "syll": "Nol · lu", "len": "5字母", "pts": 18, "votes": 2, "voters": ["字体设计师#3", "中国00后#5"], "meaning": "5 字母韩系/北欧极简潮牌美学，首尾 `n` 与 `u` 呈 180° 旋转镜像，中间双 `ll` 雕塑感极强，且 `nollu.com` 待售可购！", "quote": "「首尾 n 与 u 构成 180° 镜像呼应，极简潮牌味太正了，图标放手机桌面看着就很有品味！」— 字体设计师 #3 & 中国 00 后 #5", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "00A / Y26 / 极简单文字"}, {"rank": 15, "id": "archop", "tier": "mid", "name": "ArcHop", "syll": "Arc · Hop", "len": "6字母", "pts": 16, "votes": 4, "voters": ["增长专家#7", "欧美Gen-Z#8", "硅谷VC#10", "路人秒记官#11"], "meaning": "Arc（划过地球的弧线 / 滑翔伞翼弧）+ Hop（轻跃抵达），仅 6 字母同时拿到 4 个不同角色投票，动作画面干净利落。", "quote": "「两个短音节干脆利落，没有奇怪拼写，既有飞跃地球的弧线画面感，又完全好搜好记。」— 4 位跨界评委共同入围", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B / NS03 / 液态地球"}, {"rank": 16, "id": "romlo", "tier": "mid", "name": "Romlo", "syll": "Rom · lo", "len": "5字母", "pts": 13, "votes": 3, "voters": ["欧美Gen-Z#6", "硅谷VC#9", "字体设计师#11"], "meaning": "Roam（漫游）+ Globe/Halo 凝练为 5 字母，双 `o` 视觉对称温润，带着 Miro / Loom / Pico 同款消费软件松弛高级感。", "quote": "「5 字母双拍平衡顺耳，欧美原生语感自然流畅，同时兼具硅谷消费科技字标的高级轮廓。」— 欧美 Gen-Z #6 & 硅谷 VC #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / D03 / 单文字"}, {"rank": 17, "id": "firnel", "tier": "mid", "name": "Firnel", "syll": "Fir · nel", "len": "6字母", "pts": 12, "votes": 1, "voters": ["户外玩家#1"], "meaning": "神级双关：Firn（阿尔卑斯高海拔冰川粒雪）+ Fresnel（3D 光学菲涅尔反射方程），硬核登山滑雪玩家全场 #1，且全网 0 结果！", "quote": "「直击滑雪登山圈核心词 Firn（冰川粒雪），冷冽专业自带阿尔卑斯硬核装备质感，瞬间想起冰爪咬雪的爽感！」— 硬核户外玩家 #1", "audit": "逐词实测：Google 0 精确结果 · 0 App · 0 公司（纯白纸）", "match": "珠峰全景官网 / S03 / 单文字"}, {"rank": 18, "id": "tuule", "tier": "mid", "name": "Tuule", "syll": "Too · le", "len": "5字母", "pts": 11, "votes": 2, "voters": ["户外玩家#7", "字体设计师#8"], "meaning": "爱沙尼亚语真实诗意词「山风 / 阿尔卑斯清风」，5 字母轻盈通透，精准传递滑翔伞御风起飞与雪山清风体感。", "quote": "「小写 tuule 排版极简摩登，一读就有高海拔御风滑翔的通透呼吸感。」— 户外玩家 #7 & 字体设计师 #8", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "NS03 悬浮壳 / 珠峰官网"}, {"rank": 19, "id": "atmir", "tier": "mid", "name": "Atmir", "syll": "At · mir", "len": "5字母", "pts": 9, "votes": 2, "voters": ["品牌总监#5", "户外玩家#12"], "meaning": "Atlas（地球）+ Mirar（西/拉丁语“惊叹凝视”，同 miracle / Miro），暗藏大气层与世界之镜韵味，极克制凌厉。", "quote": "「暗藏 Atmosphere、Admire 与世界之镜的精密韵味，具备顶尖空间计算硬件与影像品牌的永恒高级感。」— 品牌总监 #5", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "NG05 / S03 / 单文字"}, {"rank": 20, "id": "peblu", "tier": "mid", "name": "Peblu", "syll": "Peb · lu", "len": "5字母", "pts": 9, "votes": 2, "voters": ["硅谷VC#5", "中国00后#12"], "meaning": "Pebble（山石）+ Blue（暗淡蓝点地球）+ Lulu，对标 World Labs 的 Marble（弹珠），温暖好捏且 `peblu.com` 待售可购！", "quote": "「最具爆款黑马潜质的 C 端品牌（对标 World Labs 的 Marble），暗合暗淡蓝点又兼具亲和力。」— 硅谷 VC 合伙人 #5", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "液态玻璃地球 / 00A / Y26"}, {"rank": 21, "id": "toroam", "tier": "more", "name": "ToRoam", "syll": "To · Roam", "len": "6字母", "pts": 9, "votes": 1, "voters": ["增长专家#4"], "meaning": "动词即品牌（Ready ToRoam?），邀请链接 `toroam.app/everest` 天然像一句旅行邀请函，增长专家力荐 #4。", "quote": "「自然英文短语零理解门槛，邀请短链天然像一句探索邀请，非常适合旅行与生活方式博主扩散。」— 亿级增长专家 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B / D03"}, {"rank": 22, "id": "sormo", "tier": "more", "name": "Sormo", "syll": "Sor · mo", "len": "5字母", "pts": 6, "votes": 1, "voters": ["中国00后#7"], "meaning": "Soar（翱翔）+ Motion（自由移动），5 字母顺口呼应 Sora，中英双语零拼写偏差。", "quote": "「5 个字母好读好拼，既有 Sora 的空灵感，又带一点跃动的活力。」— 中国 00 后小红书用户 #7", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 00A"}, {"rank": 23, "id": "maunga", "tier": "more", "name": "Maunga", "syll": "Maun · ga", "len": "6字母", "pts": 5, "votes": 1, "voters": ["户外玩家#8"], "meaning": "毛利语真实词「圣山 / 巍峨群峰」，厚重温暖、充满对真实自然山峰的敬意。", "quote": "「真实地理文化词根，厚重有尺度感，与 1:1 真实雪山探索高度共鸣。」— 硬核户外玩家 #8", "audit": "四重逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "珠峰全景官网 / D03"}, {"rank": 24, "id": "airlen", "tier": "more", "name": "Airlen", "syll": "Air · len", "len": "6字母", "pts": 4, "votes": 1, "voters": ["路人秒记官#9"], "meaning": "Air（空气/长空）+ Lens（透镜）——「一面由空气构成的透镜，推开直接走进实景」。", "quote": "「Air 开头毫无门槛，后面接 len 清爽利落，听着像正经大厂出品，完全不怪。」— 路人秒记官 #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / C01-R / 单文字"}, {"rank": 25, "id": "picolu", "tier": "more", "name": "Picolu", "syll": "Pi · co · lu", "len": "6字母", "pts": 4, "votes": 1, "voters": ["中国00后#9"], "meaning": "Pico（微小/山峰）+ Lulu，像把微缩活地球揣进口袋的日系潮玩风，`picolu.com` 待售可购。", "quote": "「俏皮又顺口，有任天堂加东京潮玩的可爱高级感。」— 中国 00 后小红书用户 #9", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "Y26 / 00A / Z08"}, {"rank": 26, "id": "monru", "tier": "more", "name": "Monru", "syll": "Mon · ru", "len": "5字母", "pts": 4, "votes": 1, "voters": ["欧美Gen-Z#9"], "meaning": "Mont（阿尔卑斯山峰）+ ru（中文谐音“入”），5 字母欧陆质感兼具中文“一步入山”。", "quote": "「短促有型，5 字母欧美语感不尬，很有现代户外探索 App 味儿。」— 欧美 Gen-Z #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "D03 / S01-B"}, {"rank": 27, "id": "hopgeo", "tier": "more", "name": "HopGeo", "syll": "Hop · Geo", "len": "6字母", "pts": 3, "votes": 1, "voters": ["增长专家#10"], "meaning": "Hop（轻跃进入）+ Geo（真实地球），6 字母直白传递“跃入真实地理世界”，拼写无歧义。", "quote": "「6 字母实词组合，听写准确率高，一眼传递全球实景跳点探索。」— 亿级增长专家 #10", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "液态地球 / D03"}, {"rank": 28, "id": "soarto", "tier": "more", "name": "SoarTo", "syll": "Soar · To", "len": "6字母", "pts": 2, "votes": 1, "voters": ["增长专家#11"], "meaning": "Soar（翱翔）+ To（直达某地），如 “SoarTo Everest”，天然适合作为行动口号与分享水印。", "quote": "「兼具飞翔画面感与目的地直达语境，适合视频水印传播。」— 亿级增长专家 #11", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 珠峰官网"}];
+const VETOED = [{"name": "Kummo", "votes": "原得 27 分 (3/8票)", "killer": "欧美 Gen-Z 一票否决", "reason": "在中国 00 后和 VC 眼中很可爱，但欧美大学生指出发音致命撞车英语 NSFW 俚语「cum-」，Discord 语音里根本没法正经念！"}, {"name": "Nyima", "votes": "原得 16 分 (3/8票)", "killer": "中国 00 后 + 路人官双否决", "reason": "藏语本意「太阳」，但中文互联网第一眼必读成「尼玛」，发小红书评论区瞬间笑到社死！"}, {"name": "PeakYo", "votes": "原得 7 分 (1/8票)", "killer": "5 位评委集体一票否决", "reason": "VC / 欧美 Gen-Z / 品牌总监 / 户外 / 设计师 5 路齐批“中年强行玩梗、把品牌锁死在廉价潮牌”。"}, {"name": "Rylm / Wyrp", "votes": "仅 0–1 票", "killer": "4–6 位评委集体一票否决", "reason": "强行删元音装酷，路人盯 3 秒张不开嘴，播客口播听完 95% 去搜 Realm / Warp，帮别人白引流！"}, {"name": "PopZip / Boppu", "votes": "0–2 票", "killer": "品牌总监 + 户外 + 设计师否决", "reason": "PopZip 像压缩软件/碳酸汽水，Boppu 英文尾音直出 “poo” 且过于幼童塑料感。"}, {"name": "Pikmu / Glayd / Guzto", "votes": "0 票", "killer": "硅谷 VC 合伙人一票否决", "reason": "Pikmu 撞英语贬义热词 “pick-me”；Glayd 撞美国除臭剂 Glade；Guzto 撞硅谷百亿独角兽 Gusto。"}];
+const VIRAL_IDS = new Set(['hoptop', 'hopfar', 'skylis', 'archop', 'toroam', 'hopgeo', 'soarto', 'cloumi']);
 
 const state = {
   mode: 'all',
   voice: 'us_f',
   rate: 1,
-  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_bigtech40_v1') || '[]')),
+  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_jury28_v1') || '[]')),
   playingId: null,
   queue: [],
   queueIdx: -1,
@@ -310,18 +322,12 @@ function setStatus(msg, isErr) {
 
 function ensureAudioCtx() {
   if (!AudioCtx) return null;
-  if (!audioCtx) {
-    audioCtx = new AudioCtx();
-  }
-  if (audioCtx.state === 'suspended') {
-    try { audioCtx.resume(); } catch (_) {}
-  }
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (_) {} }
   try {
     const b = audioCtx.createBuffer(1, 1, 22050);
     const s = audioCtx.createBufferSource();
-    s.buffer = b;
-    s.connect(audioCtx.destination);
-    s.start(0);
+    s.buffer = b; s.connect(audioCtx.destination); s.start(0);
   } catch (_) {}
   return audioCtx;
 }
@@ -329,9 +335,8 @@ function ensureAudioCtx() {
 function b64ToBytes(b64) {
   const clean = b64.includes(',') ? b64.split(',')[1] : b64;
   const bin = atob(clean);
-  const len = bin.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
 }
 
@@ -340,9 +345,7 @@ function decodeBufferCompat(ctx, arrayBuf) {
     try {
       const res = ctx.decodeAudioData(arrayBuf.slice(0), resolve, reject);
       if (res && typeof res.then === 'function') res.then(resolve, reject);
-    } catch (e) {
-      reject(e);
-    }
+    } catch (e) { reject(e); }
   });
 }
 
@@ -391,10 +394,8 @@ function playChime(ctx) {
     gain.gain.setValueAtTime(0.001, now + idx * 0.09);
     gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.14);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(now + idx * 0.09);
-    osc.stop(now + idx * 0.09 + 0.15);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 0.15);
   });
 }
 
@@ -429,13 +430,9 @@ function playHtmlFallback(key, label, rate, token) {
     a.onerror = () => reject(new Error('HTML5 Audio error'));
     const p = a.play();
     if (p && p.then) {
-      p.then(() => {
-        setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false);
-        resolve();
-      }).catch(reject);
+      p.then(() => { setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve(); }).catch(reject);
     } else {
-      setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false);
-      resolve();
+      setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve();
     }
   });
 }
@@ -468,62 +465,43 @@ async function playItem(item, customRate, fromQueue) {
     src.playbackRate.value = rate;
     const gain = ctx.createGain();
     gain.gain.value = 1.0;
-    src.connect(gain);
-    gain.connect(ctx.destination);
+    src.connect(gain); gain.connect(ctx.destination);
     currentSource = src;
     src.onended = () => handlePlaybackDone(token);
     src.start(0);
     const pct = Math.round(entry.peak * 100);
-    setStatus(`🔊 正在播放 ${item.name} (${item.syll}) · WebAudio · ${entry.duration.toFixed(2)}s · 峰值 ${pct}%`, false);
+    setStatus(`🔊 正在播放 #${item.rank} ${item.name} (${item.syll}) · WebAudio · ${entry.duration.toFixed(2)}s · 峰值 ${pct}%`, false);
     window.__LAST_PLAY__ = { id: item.id, name: item.name, key, engine: 'WebAudio', duration: entry.duration, peak: entry.peak, ctxState: ctx.state };
     return;
   } catch (err) {
     if (token !== state.playToken) return;
     try {
       await playHtmlFallback(key, item.name, rate, token);
-      window.__LAST_PLAY__ = { id: item.id, name: item.name, key, engine: 'HTMLAudio', duration: 0.7, peak: 1 };
       return;
     } catch (err2) {
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(item.name);
-          u.lang = 'en-US';
-          u.rate = rate;
-          u.onend = () => handlePlaybackDone(token);
-          window.speechSynthesis.speak(u);
-          setStatus(`🔊 正在播放 ${item.name} · 系统朗读兜底`, false);
-          return;
-        } catch (_) {}
-      }
       clearSpeaking();
-      setStatus(`⚠ 播放被浏览器拦截，请确认设备未静音并再点一次 (${err2.message || err.message})`, true);
+      setStatus(`⚠ 播放被浏览器拦截，请确认设备未静音并再点一次`, true);
     }
   }
 }
 
 /* ============ UI Rendering & State ============ */
 function saveFavs() {
-  localStorage.setItem('ml_fav_bigtech40_v1', JSON.stringify([...state.favs]));
+  localStorage.setItem('ml_fav_jury28_v1', JSON.stringify([...state.favs]));
   updateDock();
 }
-
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
+  t.textContent = msg; t.classList.add('show');
   clearTimeout(showToast._tid);
   showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
 }
-
 function stopQueue() {
   clearTimeout(queueTimer);
-  state.queue = [];
-  state.queueIdx = -1;
+  state.queue = []; state.queueIdx = -1;
   playAllBtn.classList.remove('playing');
-  playAllBtn.textContent = '▶ 一键连播当前列表';
+  playAllBtn.textContent = '▶ 按票数榜连播当前列表';
 }
-
 function clearSpeaking() {
   state.playingId = null;
   document.querySelectorAll('.ncard.speaking').forEach(el => el.classList.remove('speaking'));
@@ -531,10 +509,9 @@ function clearSpeaking() {
 
 function getVisibleItems() {
   return ITEMS.filter(it => {
-    if (state.mode === 'g1' && it.cat !== 'g1') return false;
-    if (state.mode === 'g2' && it.cat !== 'g2') return false;
-    if (state.mode === 'g3' && it.cat !== 'g3') return false;
-    if (state.mode === 'star' && !it.star) return false;
+    if (state.mode === 'top10' && it.rank > 10) return false;
+    if (state.mode === 'short5' && it.name.length > 5) return false;
+    if (state.mode === 'viral' && !VIRAL_IDS.has(it.id)) return false;
     if (state.mode === 'fav' && !state.favs.has(it.id)) return false;
     return true;
   });
@@ -544,24 +521,28 @@ function renderCard(it) {
   const isFav = state.favs.has(it.id);
   const logoUrl = `./selected_logos.html?brand=${encodeURIComponent(it.name)}`;
   const wmUrl = `./wordmarks.html?brand=${encodeURIComponent(it.name)}`;
+  const rCls = it.rank === 1 ? 'r1' : (it.rank === 2 ? 'r2' : (it.rank === 3 ? 'r3' : ''));
+  const medal = it.rank === 1 ? '🥇 #1' : (it.rank === 2 ? '🥈 #2' : (it.rank === 3 ? '🥉 #3' : '#' + it.rank));
   return `
-    <article class="ncard ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
+    <article class="ncard ${it.rank <= 3 ? 'top3' : ''} ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
       <div class="card-top">
         <div class="name-wrap">
           <div class="name-main">
+            <span class="rank-pill ${rCls}">${medal}</span>
             <span class="word">${it.name}</span>
             <span class="syll">${it.syll}</span>
           </div>
           <div class="meta-pills">
-            <span class="mpill">${it.len} · ${it.beats}</span>
-            <span class="mpill bench">${it.bench}</span>
-            ${it.zero ? '<span class="mpill zero">★ 0结果白纸</span>' : ''}
-            ${it.star ? '<span class="mpill star">★ 主推</span>' : ''}
+            <span class="mpill score">${it.pts} 分 · ${it.votes}/8 评委投票</span>
+            <span class="mpill">${it.len}</span>
+            <span class="mpill zero">✓ 0 否决</span>
           </div>
         </div>
         <button class="btn-play" data-action="play">▶ 听真声</button>
       </div>
+      <div class="voters-row">${it.voters.map(v => `<span class="vtag">👍 ${v}</span>`).join('')}</div>
       <div class="meaning">${it.meaning}</div>
+      <div class="quote">${it.quote}</div>
       <div class="audit-row">
         <span class="audit-ok">● ${it.audit}</span>
         <span class="match-txt">配：${it.match}</span>
@@ -581,134 +562,87 @@ function render() {
     contentEl.innerHTML = `<div style="padding:50px 20px;text-align:center;color:var(--muted);">当前列表暂无名字，点击任意卡片上的「♡ 听着不错」即可加入心水清单。</div>`;
     return;
   }
-  const grouped = new Map();
-  vis.forEach(it => {
-    if (!grouped.has(it.cat)) grouped.set(it.cat, []);
-    grouped.get(it.cat).push(it);
-  });
+  if (state.mode !== 'all') {
+    contentEl.innerHTML = `<div class="grid">${vis.map(renderCard).join('')}</div>`;
+    return;
+  }
+  const t1 = vis.filter(i => i.tier === 'top10');
+  const t2 = vis.filter(i => i.tier === 'mid');
+  const t3 = vis.filter(i => i.tier === 'more');
   let html = '';
-  CATS.forEach(c => {
-    const list = grouped.get(c.id);
-    if (!list || !list.length) return;
-    const hCls = c.id === 'g2' ? 'g2-head' : (c.id === 'g3' ? 'g3-head' : '');
-    html += `
-      <div class="sec-head ${hCls}">
-        <div class="sec-title">${c.title} <span class="sec-badge">${c.badge} · ${list.length} 个</span></div>
-        <div class="sec-sub">${c.sub}</div>
-      </div>
-      <div class="grid">${list.map(renderCard).join('')}</div>`;
-  });
+  if (t1.length) html += `<div class="sec-head"><div class="sec-title">🥇 第一梯队 · 跨角色共识十强殿堂 (#1–#10) <span class="sec-badge">最高共识 · 0 否决</span></div><div class="sec-sub">同时赢得投资人、品牌总监、年轻玩家、设计师或增长专家跨界认可的 4–6 字母核心候选</div></div><div class="grid">${t1.map(renderCard).join('')}</div>`;
+  if (t2.length) html += `<div class="sec-head s2"><div class="sec-title">✨ 第二梯队 · 细分王牌与高辨识黑马 (#11–#20) <span class="sec-badge">特色鲜明 · 0 否决</span></div><div class="sec-sub">在潮玩亲和（Cloumi/Nollu/Peblu）、硬核雪山光学（Firnel/Koidu/Tuule）或深科技（Foven/Atmir）维度表现炸裂</div></div><div class="grid">${t2.map(renderCard).join('')}</div>`;
+  if (t3.length) html += `<div class="sec-head s3"><div class="sec-title">🧭 第三梯队 · 其余零否决入围短词 (#21–#28) <span class="sec-badge">4–6 字母 · 0 撞车</span></div><div class="sec-sub">均获得至少 1 位专业评委 Top 12 投票且全员 0 否决的洁净备选</div></div><div class="grid">${t3.map(renderCard).join('')}</div>`;
   contentEl.innerHTML = html;
 }
+
+document.getElementById('vetoGrid').innerHTML = VETOED.map(v => `
+  <div class="vcard">
+    <div class="vtop"><span class="vname">${v.name}</span><span class="vkiller">${v.killer}</span></div>
+    <div style="font-size:11px;color:#fda4af;font-weight:600;">${v.votes}</div>
+    <div class="vdesc">${v.reason}</div>
+  </div>`).join('');
 
 function updateDock() {
   const favItems = ITEMS.filter(i => state.favs.has(i.id));
   document.getElementById('favTabBtn').textContent = `♥ 只看我选中的 (${favItems.length})`;
   const dock = document.getElementById('dock');
-  if (!favItems.length) {
-    dock.classList.add('hidden');
-    return;
-  }
+  if (!favItems.length) { dock.classList.add('hidden'); return; }
   dock.classList.remove('hidden');
-  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个大厂公式名 → ` + favItems.map(i => i.name).join(' / ');
+  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个短词 → ` + favItems.map(i => `#${i.rank} ${i.name}`).join(' / ');
 }
 
 document.getElementById('testSoundBtn').addEventListener('click', () => {
-  const ctx = ensureAudioCtx();
-  playChime(ctx);
-  const sample = ITEMS.find(i => i.id === 'stepreal') || ITEMS[0];
-  setTimeout(() => playItem(sample, 1.0, false), 220);
+  const ctx = ensureAudioCtx(); playChime(ctx);
+  setTimeout(() => playItem(ITEMS[0], 1.0, false), 220);
 });
-
 document.getElementById('mainTabs').addEventListener('click', e => {
-  const btn = e.target.closest('.tab');
-  if (!btn) return;
+  const btn = e.target.closest('.tab'); if (!btn) return;
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  state.mode = btn.dataset.mode;
-  stopActiveAudio();
-  stopQueue();
-  render();
+  btn.classList.add('active'); state.mode = btn.dataset.mode;
+  stopActiveAudio(); stopQueue(); render();
 });
-
-document.querySelectorAll('[data-voice]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-voice]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    state.voice = btn.dataset.voice;
-    setStatus(`🎙 已切换声线：${btn.textContent.trim()} · 点任意名字试听`, false);
-  });
-});
-
-document.querySelectorAll('[data-rate]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('[data-rate]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    state.rate = parseFloat(btn.dataset.rate);
-  });
-});
-
+document.querySelectorAll('[data-voice]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-voice]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); state.voice = btn.dataset.voice;
+  setStatus(`🎙 已切换声线：${btn.textContent.trim()} · 点任意名字试听`, false);
+}));
+document.querySelectorAll('[data-rate]').forEach(btn => btn.addEventListener('click', () => {
+  document.querySelectorAll('[data-rate]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active'); state.rate = parseFloat(btn.dataset.rate);
+}));
 playAllBtn.addEventListener('click', () => {
-  if (state.queue.length) {
-    stopActiveAudio();
-    clearSpeaking();
-    stopQueue();
-    setStatus('⏹ 已停止连播', false);
-    return;
-  }
-  const vis = getVisibleItems();
-  if (!vis.length) return;
-  state.queue = vis;
-  state.queueIdx = 0;
-  playAllBtn.classList.add('playing');
-  playAllBtn.textContent = '⏹ 停止连播';
+  if (state.queue.length) { stopActiveAudio(); clearSpeaking(); stopQueue(); setStatus('⏹ 已停止连播', false); return; }
+  const vis = getVisibleItems(); if (!vis.length) return;
+  state.queue = vis; state.queueIdx = 0;
+  playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
   playItem(state.queue[0], state.rate, true);
 });
-
 contentEl.addEventListener('click', e => {
   if (e.target.closest('[data-action="link"]')) return;
-  const card = e.target.closest('.ncard');
-  if (!card) return;
-  const item = ITEMS.find(i => i.id === card.dataset.id);
-  if (!item) return;
+  const card = e.target.closest('.ncard'); if (!card) return;
+  const item = ITEMS.find(i => i.id === card.dataset.id); if (!item) return;
   const actEl = e.target.closest('[data-action]');
   const act = actEl ? actEl.dataset.action : 'play';
   if (act === 'fav') {
-    if (state.favs.has(item.id)) state.favs.delete(item.id);
-    else state.favs.add(item.id);
-    saveFavs();
-    render();
-  } else if (act === 'slow') {
-    playItem(item, 0.78, false);
-  } else {
-    playItem(item, state.rate, false);
-  }
+    if (state.favs.has(item.id)) state.favs.delete(item.id); else state.favs.add(item.id);
+    saveFavs(); render();
+  } else if (act === 'slow') { playItem(item, 0.78, false); }
+  else { playItem(item, state.rate, false); }
 });
-
 document.getElementById('playFavBtn').addEventListener('click', () => {
-  const favItems = ITEMS.filter(i => state.favs.has(i.id));
-  if (!favItems.length) return;
-  state.queue = favItems;
-  state.queueIdx = 0;
-  playAllBtn.classList.add('playing');
-  playAllBtn.textContent = '⏹ 停止连播';
+  const favItems = ITEMS.filter(i => state.favs.has(i.id)); if (!favItems.length) return;
+  state.queue = favItems; state.queueIdx = 0;
+  playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
   playItem(state.queue[0], state.rate, true);
 });
-
-document.getElementById('clearFavBtn').addEventListener('click', () => {
-  state.favs.clear();
-  saveFavs();
-  render();
-});
-
+document.getElementById('clearFavBtn').addEventListener('click', () => { state.favs.clear(); saveFavs(); render(); });
 document.getElementById('copyFavBtn').addEventListener('click', () => {
   const favItems = ITEMS.filter(i => state.favs.has(i.id));
-  const txt = `我听中的大厂公式品牌名（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
+  const txt = `我从 8 角色大陪审团票选榜中选定的 4–6 字母短词（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('已复制品牌名清单，可直接发回给我！'));
-  } else {
-    showToast(txt);
-  }
+    navigator.clipboard.writeText(txt).then(() => showToast('已复制终选清单，可直接发回给我！'));
+  } else { showToast(txt); }
 });
 
 updateDock();
