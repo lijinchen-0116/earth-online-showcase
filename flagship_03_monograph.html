@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — The Living Spatial Layer of Earth</title>
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --ivory: #f7f6f2;
+      --limestone: #efece6;
+      --ink: #141413;
+      --graphite: #5a5853;
+      --slate: #8c8981;
+      --hair: #dcd9d0;
+      --vermilion: #c84b31;
+      --shell: 1260px;
+    }
+    html { scroll-behavior: smooth; background: var(--ivory); color: var(--ink); }
+    body {
+      background: var(--ivory); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Text", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: hidden; line-height: 1.66;
+    }
+    .serif { font-family: "Iowan Old Style", "Newsreader", Georgia, "Songti SC", "Noto Serif SC", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "IBM Plex Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(24px, 4vw, 56px); }
+
+    /* Single-Hairline Institutional Header (Thinking Machines x Anthropic) */
+    .rm-nav {
+      position: sticky; top: 0; z-index: 50; height: 60px;
+      background: rgba(247,246,242,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hair);
+    }
+    .rm-nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .rm-brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 16px; letter-spacing: 0.02em; font-weight: 500;
+    }
+    .rm-brand img { width: 20px; height: 20px; border-radius: 3px; object-fit: cover; }
+    .rm-right { display: flex; align-items: center; gap: 26px; font-size: 13px; }
+    .rm-right a { text-decoration: none; color: var(--graphite); transition: color .15s; }
+    .rm-right a:hover { color: var(--ink); }
+    .rm-lang { background: none; border: 0; color: var(--slate); font-size: 11.5px; letter-spacing: 0.08em; cursor: pointer; }
+    .rm-lang:hover { color: var(--ink); }
+    .rm-enter {
+      text-decoration: none; background: var(--ink); color: var(--ivory);
+      padding: 7px 15px; border-radius: 2px; font-size: 12px; font-weight: 500; letter-spacing: 0.04em;
+    }
+    .rm-enter:hover { opacity: 0.85; }
+
+    /* SEC 01: QUIET MANIFESTO + UNFRAMED FLOATING 3D SPECIMEN ON IVORY PAPER */
+    .hero { padding: 56px 0 64px; border-bottom: 1px solid var(--hair); }
+    .hero-top {
+      display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start;
+      margin-bottom: 24px;
+    }
+    .hero-status {
+      font-size: 11px; letter-spacing: 0.12em; color: var(--slate); text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px; padding-top: 10px;
+    }
+    .hero-status i { width: 5px; height: 5px; border-radius: 50%; background: var(--vermilion); display: inline-block; }
+    .hero-h1 {
+      font-size: clamp(42px, 5.2vw, 72px); line-height: 1.06; letter-spacing: -0.025em;
+      font-weight: 400; color: var(--ink); margin-bottom: 18px; max-width: 780px;
+    }
+    .hero-lead { font-size: 16px; color: var(--graphite); max-width: 720px; line-height: 1.68; margin-bottom: 24px; }
+    .hero-acts { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .btn-ink {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--ivory);
+      text-decoration: none; padding: 11px 22px; border-radius: 2px; font-size: 13px; font-weight: 500;
+    }
+    .btn-ink:hover { opacity: 0.86; }
+    .link-sub {
+      color: var(--ink); text-decoration: none; font-size: 13px;
+      border-bottom: 1px solid var(--hair); padding-bottom: 3px;
+    }
+    .link-sub:hover { border-color: var(--ink); }
+
+    /* Unframed Transparent-Bg Three.js Specimen floating directly on Ivory Paper (World Labs DNA) */
+    .specimen-stage {
+      position: relative; width: 100%; height: 470px; margin-top: 14px;
+      background: var(--ivory);
+    }
+    #specimen-gl { width: 100%; height: 100%; display: block; cursor: grab; }
+    #specimen-gl:active { cursor: grabbing; }
+    .spec-foot {
+      margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--hair);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--slate);
+    }
+    .spec-tabs { display: flex; gap: 20px; }
+    .spec-tabs button {
+      background: none; border: 0; border-bottom: 1px solid transparent; padding-bottom: 3px;
+      font-size: 11.5px; letter-spacing: 0.08em; color: var(--slate); cursor: pointer;
+    }
+    .spec-tabs button.active { color: var(--ink); border-bottom-color: var(--vermilion); }
+
+    /* SEC 02: THINKING MACHINES NARROW MONOGRAPH ESSAY (62ch) */
+    .sec-essay { padding: 132px 0; border-bottom: 1px solid var(--hair); }
+    .essay-wrap { max-width: 740px; margin: 0 auto; }
+    .essay-row {
+      display: grid; grid-template-columns: 72px 1fr; gap: 24px; align-items: baseline;
+      margin-bottom: 42px;
+    }
+    .essay-row:last-child { margin-bottom: 0; }
+    .essay-row span { font-size: 11px; letter-spacing: 0.12em; color: var(--slate); }
+    .essay-row p.big { font-size: clamp(22px, 2.5vw, 31px); line-height: 1.42; color: var(--ink); font-weight: 400; }
+    .essay-row p.body { font-size: 16.5px; line-height: 1.82; color: var(--graphite); }
+
+    /* SEC 03: SURVEY INDEX (52 WORLDS TABLE + STICKY RIGHT SPECIMEN PLATE) */
+    .sec-survey { padding: 132px 0; border-bottom: 1px solid var(--hair); }
+    .survey-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 44px; }
+    .survey-h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.12; font-weight: 400; letter-spacing: -0.02em; max-width: 640px; }
+    .cat-tabs { display: flex; gap: 18px; flex-wrap: wrap; }
+    .cat-tabs button {
+      background: none; border: 0; border-bottom: 1px solid transparent; padding-bottom: 4px;
+      font-size: 12px; letter-spacing: 0.08em; color: var(--slate); cursor: pointer;
+    }
+    .cat-tabs button.active { color: var(--ink); border-bottom-color: var(--vermilion); }
+
+    .survey-grid { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 56px; align-items: start; }
+    .survey-table { border-top: 1px solid var(--hair); }
+    .srow {
+      width: 100%; background: none; border: 0; border-bottom: 1px solid var(--hair);
+      padding: 15px 6px; display: grid; grid-template-columns: 38px 1.2fr 1.1fr 82px 24px;
+      gap: 10px; align-items: baseline; text-align: left; cursor: pointer;
+      color: var(--graphite); transition: background .15s, color .15s;
+    }
+    .srow:hover, .srow.active { background: var(--limestone); color: var(--ink); }
+    .srow.active .sn { color: var(--vermilion); }
+    .srow .sn { font-size: 11px; color: var(--slate); }
+    .srow strong { font-weight: 500; font-size: 14.5px; }
+    .srow .sc { font-size: 11.5px; color: var(--slate); }
+    .srow .se { font-size: 12px; text-align: right; }
+
+    .survey-plate { position: sticky; top: 96px; }
+    .survey-plate img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; margin-bottom: 16px; }
+    .sp-meta { font-size: 11px; letter-spacing: 0.12em; color: var(--vermilion); display: block; margin-bottom: 8px; }
+    .survey-plate h3 { font-size: 24px; font-weight: 400; margin-bottom: 8px; }
+    .survey-plate p { font-size: 14.5px; color: var(--graphite); line-height: 1.72; }
+
+    /* SEC 04: THREE PRIMITIVES OF A LIVING WORLD (HAIRLINE EDITORIAL ROWS) */
+    .sec-prim { padding: 132px 0; border-bottom: 1px solid var(--hair); }
+    .prim-quote { font-size: clamp(26px, 3vw, 40px); line-height: 1.24; font-weight: 400; max-width: 780px; margin-bottom: 64px; }
+    .prim-row {
+      border-top: 1px solid var(--hair); padding: 38px 0;
+      display: grid; grid-template-columns: 90px 0.9fr 1.1fr; gap: 32px; align-items: start;
+    }
+    .prim-row span { font-size: 11px; color: var(--slate); letter-spacing: 0.12em; padding-top: 6px; }
+    .prim-row h3 { font-size: 22px; font-weight: 400; line-height: 1.26; }
+    .prim-row p { font-size: 15px; color: var(--graphite); line-height: 1.75; }
+
+    /* SEC 05: FIELD NOTES BOUND TO COORDINATES */
+    .sec-notes { padding: 132px 0; border-bottom: 1px solid var(--hair); }
+    .notes-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 48px; }
+    .ncard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: 16px; }
+    .ncard span { display: block; font-size: 10.5px; letter-spacing: 0.12em; color: var(--slate); margin-bottom: 8px; }
+    .ncard h3 { font-size: 20px; font-weight: 400; margin-bottom: 8px; }
+    .ncard p { font-size: 14px; color: var(--graphite); line-height: 1.68; }
+
+    /* SEC 06: COLOPHON */
+    .sec-colo { padding: 120px 0 56px; text-align: center; }
+    .sec-colo h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; max-width: 680px; margin: 0 auto 30px; line-height: 1.26; }
+    .colo-acts { display: inline-flex; gap: 18px; flex-wrap: wrap; justify-content: center; margin-bottom: 96px; }
+    .btn-line {
+      text-decoration: none; color: var(--ink); border: 1px solid var(--hair); padding: 11px 22px; border-radius: 2px; font-size: 13px;
+    }
+    .btn-line:hover { border-color: var(--ink); }
+    footer {
+      border-top: 1px solid var(--hair); padding-top: 24px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--slate);
+    }
+
+    @media (max-width: 960px) {
+      .rm-right a:not(.rm-enter) { display: none; }
+      .hero-top, .survey-grid, .prim-row, .notes-3 { grid-template-columns: 1fr; }
+      .srow { grid-template-columns: 34px 1fr 72px; }
+      .srow .sc, .srow .sa { display: none; }
+      .specimen-stage { height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="rm-nav">
+    <div class="shell rm-nav-in">
+      <a class="rm-brand serif" href="#top">
+        <img src="./assets_mocklife/logo_light.webp" alt="MockLife" />
+        <span data-i18n="MockLife|MockLife · 寰行">MockLife · 寰行</span>
+      </a>
+      <div class="rm-right">
+        <a href="#essay" data-i18n="Manifesto|宣言">宣言</a>
+        <a href="#survey" data-i18n="Atlas (52)|图谱 (52)">图谱 (52)</a>
+        <a href="#primitives" data-i18n="Architecture|架构">架构</a>
+        <a href="#notes" data-i18n="Field Notes|手记">手记</a>
+        <button type="button" class="rm-lang mono" id="lang-btn">EN / 中</button>
+        <a class="rm-enter" href="#colophon" data-i18n="Enter Earth ↗|步入地球 ↗">步入地球 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- SEC 01: QUIET MANIFESTO + UNFRAMED FLOATING 3D SPECIMEN -->
+  <section class="hero" id="top">
+    <div class="shell">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-h1 serif" id="rm-h1">地球的活体空间层。</h1>
+          <p class="hero-lead" data-i18n="MockLife is a spatial research and world-building company turning real places across Earth into persistent, walkable 3D spaces—where stories are anchored to coordinates and personal presence endures.|MockLife（寰行）是一家空间计算与世界构建公司。我们将地球上的真实地点重建为持久、可自由步行的三维活体空间——让故事锚定于坐标，让个人分身与世界长久共在。">MockLife（寰行）是一家空间计算与世界构建公司。我们将地球上的真实地点重建为持久、可自由步行的三维活体空间——让故事锚定于坐标，让个人分身与世界长久共在。</p>
+          <div class="hero-acts">
+            <a class="btn-ink" href="#survey" data-i18n="Inspect 52 Surveyed Worlds ↗|检视 52 座已构建世界 ↗">检视 52 座已构建世界 ↗</a>
+            <a class="link-sub" href="#essay" data-i18n="Read the Monograph ↓|阅读空间专著 ↓">阅读空间专著 ↓</a>
+          </div>
+        </div>
+        <span class="hero-status mono"><i></i>52 WORLDS LIVE · +8,848M TO -3,800M</span>
+      </div>
+
+      <div class="specimen-stage">
+        <canvas id="specimen-gl"></canvas>
+      </div>
+
+      <div class="spec-foot mono">
+        <span id="spec-caption">FIG. 01 / 52 — MOUNT EVEREST · 27.9881°N, 86.9250°E · ELEV +8,848M · DRAG TO INSPECT</span>
+        <div class="spec-tabs" id="spec-tabs">
+          <button type="button" class="active" data-st="everest">FIG. 01 EVEREST</button>
+          <button type="button" data-st="contour">FIG. 02 TOPOGRAPHY</button>
+          <button type="button" data-st="globe">FIG. 03 ORBITAL EARTH</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 02: NARROW RESEARCH MONOGRAPH ESSAY -->
+  <section class="sec-essay" id="essay">
+    <div class="shell essay-wrap">
+      <div class="essay-row">
+        <span class="mono">§ 01</span>
+        <p class="big serif" data-i18n="For thirty years, the internet compressed our relationship with Earth into flat rectangles, scrolling feeds, and isolated pins. We are rebuilding the missing dimension: place itself.|过去三十年，互联网把人类与地球的关系压缩成了二维矩形、滚动信息流和孤立的地图钉。我们正在重建缺失的那一个维度：真实空间本身。">过去三十年，互联网把人类与地球的关系压缩成了二维矩形、滚动信息流和孤立的地图钉。我们正在重建缺失的那一个维度：真实空间本身。</p>
+      </div>
+      <div class="essay-row">
+        <span class="mono">§ 02</span>
+        <p class="body" data-i18n="Two-dimensional maps index where places sit; photographs freeze a single angle in time. Neither allows a person—or two friends across an ocean—to physically stand inside a Himalayan glacier, walk through Petra at dawn, or descend 3,800 meters to the North Atlantic seafloor.|二维地图只索引坐标的位置，照片只凝固了瞬间的单向切片。两者都无法让一个人——或者隔海相望的两位朋友——真正站进喜马拉雅冰川、在拂晓走过佩特拉蛇道，或下潜 3,800 米抵达北大西洋海床。">二维地图只索引坐标的位置，照片只凝固了瞬间的单向切片。两者都无法让一个人——或者隔海相望的两位朋友——真正站进喜马拉雅冰川、在拂晓走过佩特拉蛇道，或下潜 3,800 米抵达北大西洋海床。</p>
+      </div>
+      <div class="essay-row">
+        <span class="mono">§ 03</span>
+        <p class="body" data-i18n="MockLife combines surveyed 1:1 terrain, 3D Gaussian Splatting, coordinate-anchored editorial stories, and a persistent personal presence inside one continuous runtime shared by Web browsers and iPhone. Fifty-two worlds are live today; every new coordinate compounds the whole.|MockLife 将 1:1 实测地形、3D 高斯泼溅重建、坐标锚定手记与永续个人分身融进同一套跨越桌面浏览器与 iPhone 的连续空间运行时。今天已有 52 个活体世界在线运行，而每一颗新坐标都在让这颗数字地球更加完整。">MockLife 将 1:1 实测地形、3D 高斯泼溅重建、坐标锚定手记与永续个人分身融进同一套跨越桌面浏览器与 iPhone 的连续空间运行时。今天已有 52 个活体世界在线运行，而每一颗新坐标都在让这颗数字地球更加完整。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 03: SURVEY INDEX (52 WORLDS) -->
+  <section class="sec-survey" id="survey">
+    <div class="shell">
+      <div class="survey-head">
+        <div>
+          <p class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--slate);margin-bottom:12px;" data-i18n="THE LIVING ATLAS · SURVEY INDEX|活体地球图谱 · 测绘年鉴索引">活体地球图谱 · 测绘年鉴索引</p>
+          <h2 class="survey-h2 serif" data-i18n="Fifty-two surveyed worlds, from +8,848 meters to -3,800 meters.|52 座已构建并在线运行的世界，纵贯 +8,848 米至 -3,800 米。">52 座已构建并在线运行的世界，纵贯 +8,848 米至 -3,800 米。</h2>
+        </div>
+        <div class="cat-tabs mono" id="cat-tabs"></div>
+      </div>
+
+      <div class="survey-grid">
+        <div class="survey-table" id="survey-table"></div>
+        <aside class="survey-plate">
+          <img id="sp-img" src="./assets_mocklife/everest.webp" alt="World specimen" />
+          <span class="sp-meta mono" id="sp-meta">FIG. 01 · 27.9881°N, 86.9250°E · +8,848M</span>
+          <h3 class="serif" id="sp-title">珠穆朗玛峰 · Mount Everest</h3>
+          <p id="sp-desc">基于 1:1 实测喜马拉雅高程数据与真实正射影像重建，支持从昆布冰瀑至顶峰雪脊的连续攀登、滑翔与沿途坐标手记阅读。</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 04: THREE PRIMITIVES -->
+  <section class="sec-prim" id="primitives">
+    <div class="shell">
+      <p class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--slate);margin-bottom:16px;" data-i18n="ARCHITECTURE · THREE PRIMITIVES|空间底层哲学 · 三大原语">空间底层哲学 · 三大原语</p>
+      <p class="prim-quote serif" data-i18n="Stories belong to coordinates, not feeds. Presence belongs to places, not profiles.|故事应当属于坐标，而非信息流；存在应当属于现场，而非个人主页。">故事应当属于坐标，而非信息流；存在应当属于现场，而非个人主页。</p>
+
+      <div class="prim-row">
+        <span class="mono">01 / SPACE</span>
+        <h3 class="serif" data-i18n="True-Scale Spatial Reconstruction|真实尺度空间重建">真实尺度空间重建</h3>
+        <p data-i18n="Seamless transition from orbital globe to 1:1 ground elevation and walkable 3DGS architecture—built on a single Three.js (WebGPU-first) + Spark codebase serving Web and iOS 17+.|从轨道地球一镜俯冲至 1:1 实测地表与可步行 3DGS 建筑，基于单一 Three.js（WebGPU 优先）与 Spark 真源同步驱动桌面与 iOS 17+。">从轨道地球一镜俯冲至 1:1 实测地表与可步行 3DGS 建筑，基于单一 Three.js（WebGPU 优先）与 Spark 真源同步驱动桌面与 iOS 17+。</p>
+      </div>
+      <div class="prim-row">
+        <span class="mono">02 / MEMORY</span>
+        <h3 class="serif" data-i18n="Coordinate-Anchored Editorial Stories|坐标锚定空间图文">坐标锚定空间图文</h3>
+        <p data-i18n="Field notes, historical archives, and community event photographs attach permanently to physical coordinates—turning each world into a living spatial publication.|田野手记、历史文献与用户实拍留影永久锚定在三维地理坐标上，让每一个真实世界成为可读、可留存的活体空间出版物。">田野手记、历史文献与用户实拍留影永久锚定在三维地理坐标上，让每一个真实世界成为可读、可留存的活体空间出版物。</p>
+      </div>
+      <div class="prim-row">
+        <span class="mono">03 / PRESENCE</span>
+        <h3 class="serif" data-i18n="Persistent Personal Avatar &amp; Shared Rooms|持久个人分身与实时同行">持久个人分身与实时同行</h3>
+        <p data-i18n="A continuous personal digital presence that travels across all 52+ worlds, meets friends in real-time multiplayer rooms, and collects polaroids and arrival stamps in one travelogue.|可携带的个人分身跨 52+ 世界持续在场，支持与好友进入同一实时联机房间并肩探索，将每一次抵达沉淀进个人旅行册。">可携带的个人分身跨 52+ 世界持续在场，支持与好友进入同一实时联机房间并肩探索，将每一次抵达沉淀进个人旅行册。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 05: FIELD NOTES -->
+  <section class="sec-notes" id="notes">
+    <div class="shell">
+      <p class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--slate);margin-bottom:12px;" data-i18n="FIELD MONOGRAPH · BOUND TO COORDINATES|田野手记 · 永久绑定于真实坐标">田野手记 · 永久绑定于真实坐标</p>
+      <h2 class="survey-h2 serif" data-i18n="Every note lives on the exact rock, ridge, or seafloor where it was written.|每一则手记，都永久锁定在它被写下的那块岩壁、山脊或海床之上。">每一则手记，都永久锁定在它被写下的那块岩壁、山脊或海床之上。</h2>
+
+      <div class="notes-3">
+        <article class="ncard">
+          <img src="./assets_mocklife/neko.webp" alt="Antarctica field note" />
+          <span class="mono">64.8400°S, 62.5333°W · +4M · ANTARCTICA</span>
+          <h3 class="serif" data-i18n="Icefall Silence at Neko Harbour|尼科港冰川崩解前的寂静">尼科港冰川崩解前的寂静</h3>
+          <p data-i18n="Low Antarctic light turns floating brash ice pale blue as gentoo penguins file along the rocky point.|低垂的南极光把浮冰染成淡蓝，巴布亚企鹅列队走过裸露的砾石滩角。">低垂的南极光把浮冰染成淡蓝，巴布亚企鹅列队走过裸露的砾石滩角。</p>
+        </article>
+        <article class="ncard">
+          <img src="./assets_mocklife/petra.webp" alt="Petra field note" />
+          <span class="mono">30.3285°N, 35.4444°E · +810M · JORDAN</span>
+          <h3 class="serif" data-i18n="Carved Top-Down in Rose Sandstone|从上而下凿刻于玫瑰砂岩">从上而下凿刻于玫瑰砂岩</h3>
+          <p data-i18n="Two millennia ago Nabataean masons began at the pediment and worked forty meters downward into solid canyon cliff.|两千年前的纳巴泰石匠从山顶檐口起凿，整整向下开掘四十米玫瑰色岩壁。">两千年前的纳巴泰石匠从山顶檐口起凿，整整向下开掘四十米玫瑰色岩壁。</p>
+        </article>
+        <article class="ncard">
+          <img src="./assets_mocklife/inapp_avatar.webp" alt="Yosemite avatar capture" />
+          <span class="mono">37.7341°N, 119.6377°W · +1,200M · YOSEMITE</span>
+          <h3 class="serif" data-i18n="Standing beneath El Capitan’s Granite Wall|停驻在酋长岩花岗岩绝壁之下">停驻在酋长岩花岗岩绝壁之下</h3>
+          <p data-i18n="Dismounting along the valley loop with a personal avatar to frame the three-thousand-foot vertical face.|沿优胜美地山谷环线停下车，以个人分身仰望三千英尺垂直花岗岩壁。">沿优胜美地山谷环线停下车，以个人分身仰望三千英尺垂直花岗岩壁。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEC 06: COLOPHON -->
+  <section class="sec-colo" id="colophon">
+    <div class="shell">
+      <h2 class="serif" data-i18n="Fifty-two worlds are live across seven continents and the abyss. Earth is just beginning.|横跨七大洲与深海的 52 个活体世界已在线运行。而这颗星球的重建，才刚刚开始。">横跨七大洲与深海的 52 个活体世界已在线运行。而这颗星球的重建，才刚刚开始。</h2>
+      <div class="colo-acts">
+        <a class="btn-ink" href="#survey" data-i18n="Explore All 52 Worlds ↗|探索全部 52 个世界 ↗">探索全部 52 个世界 ↗</a>
+        <a class="btn-line" href="mailto:founders@mocklife.earth" data-i18n="Research &amp; Partnerships|研究合作与创作者接入">研究合作与创作者接入</a>
+      </div>
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · WEB &amp; iOS 17+ · 2026</span>
+        <span>CONCEPT C · WORLD RESEARCH MONOGRAPH (THINKING MACHINES × ANTHROPIC × WORLD LABS × POLESTAR)</span>
+      </footer>
+    </div>
+  </section>
+
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    import { loadEverestAssets, buildEverestGeometry } from './assets_3d/everest-dem.js';
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    const tr = s => { const p = s.split('|'); return lang === 'zh' ? (p[1] ?? p[0]) : p[0]; };
+
+    // === UNFRAMED FLOATING 3D SPECIMEN ON IVORY PAPER ===
+    const canvas = document.getElementById('specimen-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.04;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 100);
+    camera.position.set(0, 6.9, 11.8);
+    camera.lookAt(0, 0.08, 0);
+
+    let mesh = null, uniforms = null;
+    let targetMorph = 0, curMorph = 0, targetTopo = 0, curTopo = 0;
+    let rotY = 0.45, targetRotY = 0.45, drag = false, lx = 0;
+
+    function resize() {
+      const r = canvas.parentElement.getBoundingClientRect();
+      const w = r.width || 1100, h = r.height || 470;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    loadEverestAssets('./assets_3d').then(assets => {
+      const geo = buildEverestGeometry(assets, {
+        span: 11.8, heightScale: 2.95, seg: 192,
+        featherInner: 0.34, featherOuter: 0.495,
+        sphereRadius: 2.85, sphereRelief: 0.46
+      });
+      uniforms = {
+        uOrtho: { value: assets.orthoTex },
+        uMorph: { value: 0 },
+        uTopo: { value: 0 },
+      };
+      const mat = new THREE.ShaderMaterial({
+        uniforms,
+        transparent: true,
+        vertexShader: `
+          attribute vec3 aSpherePos;
+          attribute float aElev;
+          attribute float aMask;
+          uniform float uMorph;
+          varying vec2 vUv;
+          varying vec3 vN;
+          varying float vElev;
+          varying float vMask;
+          void main() {
+            vUv = uv;
+            vElev = aElev;
+            vMask = aMask;
+            vec3 p = mix(position, aSpherePos, uMorph);
+            vec3 n = normalize(mix(normal, normalize(aSpherePos), uMorph * 0.75));
+            vN = normalize(mat3(modelMatrix) * n);
+            gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(p, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform sampler2D uOrtho;
+          uniform float uMorph;
+          uniform float uTopo;
+          varying vec2 vUv;
+          varying vec3 vN;
+          varying float vElev;
+          varying float vMask;
+          void main() {
+            vec3 N = normalize(vN);
+            vec3 sun = normalize(vec3(0.66, 0.74, 0.48));
+            float diff = max(dot(N, sun), 0.0);
+            vec3 realCol = texture2D(uOrtho, vUv).rgb * (0.48 + diff * 0.74);
+
+            // Archival paper topography specimen view
+            float f = fract(vElev * 30.0);
+            float fw = max(fwidth(vElev * 30.0), 0.015);
+            float line = 1.0 - smoothstep(0.0, fw * 1.15, min(f, 1.0 - f));
+            vec3 paperShade = mix(vec3(0.84, 0.82, 0.78), vec3(0.95, 0.94, 0.91), diff * 0.8 + 0.2);
+            vec3 topoCol = mix(paperShade, vec3(0.11, 0.11, 0.10), line * 0.48);
+            // Vermilion summit contour accent
+            float summitBand = smoothstep(0.82, 0.88, vElev) * line;
+            topoCol = mix(topoCol, vec3(0.784, 0.294, 0.192), summitBand * 0.85);
+
+            vec3 col = mix(realCol, topoCol, uTopo);
+            // Subtle ink contours on real view too at 10%
+            col = mix(col, vec3(0.08), line * 0.10 * (1.0 - uTopo));
+
+            float alpha = mix(smoothstep(0.0, 0.30, vMask), 1.0, uMorph);
+            gl_FragColor = vec4(col, alpha);
+          }
+        `,
+        extensions: { derivatives: true }
+      });
+      mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+    });
+
+    canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; });
+    window.addEventListener('pointerup', () => { drag = false; });
+    window.addEventListener('pointermove', e => { if (drag) { targetRotY += (e.clientX - lx) * 0.006; lx = e.clientX; } });
+
+    document.getElementById('spec-tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-st]');
+      if (!b) return;
+      document.querySelectorAll('#spec-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      const k = b.dataset.st;
+      targetMorph = k === 'globe' ? 1 : 0;
+      targetTopo = k === 'contour' ? 1 : 0;
+      const cap = document.getElementById('spec-caption');
+      if (k === 'everest') cap.textContent = 'FIG. 01 / 52 — MOUNT EVEREST · 27.9881°N, 86.9250°E · ELEV +8,848M · DRAG TO INSPECT';
+      else if (k === 'contour') cap.textContent = 'FIG. 02 / 52 — 1:1 SURVEYED TOPOGRAPHY · 16-BIT ELEVATION CONTOURS · DRAG TO INSPECT';
+      else cap.textContent = 'FIG. 03 / 52 — CONTINUOUS ORBITAL EARTH SPECIMEN · 52 AUTONOMOUS WORLDS · DRAG TO INSPECT';
+    });
+
+    function tick() {
+      if (!drag) targetRotY += (curMorph > 0.3 ? 0.003 : 0.0009);
+      rotY += (targetRotY - rotY) * 0.06;
+      curMorph += (targetMorph - curMorph) * 0.07;
+      curTopo += (targetTopo - curTopo) * 0.08;
+      if (mesh && uniforms) {
+        mesh.rotation.y = rotY;
+        uniforms.uMorph.value = curMorph;
+        uniforms.uTopo.value = curTopo;
+        camera.position.y = 6.2 - curMorph * 4.5;
+        camera.lookAt(0, 0.75 - curMorph * 0.65, 0);
+      }
+      renderer.render(scene, camera);
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+
+    // Survey Index Data
+    const SURVEY = [
+      { n:'01', cat:'peaks', zh:'珠穆朗玛峰', en:'Mount Everest', coord:'27.9881°N, 86.9250°E', elev:'+8,848m', img:'./assets_mocklife/everest.webp',
+        descZh:'基于 1:1 实测喜马拉雅高程数据与真实正射影像重建，支持从昆布冰瀑至顶峰雪脊的连续攀登、滑翔与沿途坐标手记阅读。',
+        descEn:'Surveyed 1:1 Himalayan relief and orthophoto supporting continuous ridge ascents, gliding, and coordinate-anchored expedition notes.' },
+      { n:'02', cat:'peaks', zh:'多洛米蒂山谷', en:'Dolomites Valley', coord:'46.5405°N, 11.8768°E', elev:'+2,519m', img:'./assets_mocklife/dolomites.webp',
+        descZh:'意大利多洛米蒂高山公路 360° 真实骑行路线，沿途无缝停靠并步入 3DGS 山间教堂与草甸。',
+        descEn:'Real 360° Italian Alpine valley roads seamlessly connected to walkable 3DGS mountainside landmarks.' },
+      { n:'03', cat:'civ', zh:'佩特拉卡兹尼神殿', en:'Petra Treasury', coord:'30.3285°N, 35.4444°E', elev:'+810m', img:'./assets_mocklife/petra.webp',
+        descZh:'穿过两百米高玫瑰砂岩蛇道步入神殿广场，以真实人体尺度端详两千年前凿刻的建筑立面。',
+        descEn:'Walk out of the narrow rose-sandstone Siq to stand at human scale before Nabataean rock-cut architecture.' },
+      { n:'04', cat:'cities', zh:'箱根 · 第三新东京市', en:'Hakone · Tokyo-3', coord:'35.2323°N, 139.1069°E', elev:'+725m', img:'./assets_mocklife/tokyo3.webp',
+        descZh:'建立在真实箱根火山地形之上的标志性文化想象空间，拓展现实地球的表达边界。',
+        descEn:'An iconic cultural-architectural realm grounded on real Hakone volcanic terrain.' },
+      { n:'05', cat:'cities', zh:'香港太平山顶', en:'Victoria Peak, HK', coord:'22.2759°N, 114.1455°E', elev:'+552m', img:'./assets_mocklife/hongkong.webp',
+        descZh:'俯瞰维多利亚港夜色与双岸天际线，支持好友实时联机共赏港湾灯火。',
+        descEn:'Overlook Victoria Harbour’s night skyline together with friends in real-time multiplayer presence.' },
+      { n:'06', cat:'civ', zh:'京都鸭川与宇治', en:'Kyoto Kamogawa', coord:'35.0116°N, 135.7681°E', elev:'+52m', img:'./assets_mocklife/kyoto.webp',
+        descZh:'暮色细雨下的京都河岸与木质街巷，每处转角都锚定着当地人的生活手记与历史留影。',
+        descEn:'Lantern-lit Kyoto riverside paths where local notes and historical photographs live in physical space.' },
+      { n:'07', cat:'abyss', zh:'南极半岛 · 尼科港', en:'Neko Harbour', coord:'64.8400°S, 62.5333°W', elev:'+4m', img:'./assets_mocklife/neko.webp',
+        descZh:'南纬 64.8° 冰川入海湾，在极地微光与企鹅栖息地之间与挚友并肩漫步。',
+        descEn:'Stand along an Antarctic glacial bay at 64.8°S beside calving ice walls and gentoo penguins.' },
+      { n:'08', cat:'abyss', zh:'挪威谢尔沃伊虎鲸', en:'Skjervøy Orcas', coord:'70.0311°N, 20.9714°E', elev:'-18m', img:'./assets_mocklife/orcas.webp',
+        descZh:'北极圈极夜冰海潜游，在真实水下声场中与迁徙的虎鲸群擦肩而过。',
+        descEn:'Slip beneath Arctic fjord waters to encounter migrating orca pods in spatial ocean acoustics.' },
+      { n:'09', cat:'abyss', zh:'泰坦尼克号深海遗址', en:'RMS Titanic Abyss', coord:'41.7269°N, 49.9483°W', elev:'-3,800m', img:'./assets_mocklife/titanic.webp',
+        descZh:'北大西洋水下 3,800 米深海遥潜，声呐光束照亮沉船船首与锚定在海床上的百年历史记录。',
+        descEn:'Descend 3,800 meters beneath the North Atlantic past the wreck bow with pinned century-old records.' },
+    ];
+    const CATS = [
+      { id:'all', zh:'全部 52', en:'All 52' },
+      { id:'peaks', zh:'雪峰', en:'Peaks' },
+      { id:'abyss', zh:'极地与深海', en:'Polar & Abyss' },
+      { id:'civ', zh:'文明古迹', en:'Civilizations' },
+      { id:'cities', zh:'都市与奇观', en:'Cities & Realms' },
+    ];
+    let curCat = 'all', selN = '01';
+
+    function renderSurvey() {
+      document.getElementById('cat-tabs').innerHTML = CATS.map(c =>
+        `<button type="button" class="${c.id===curCat?'active':''}" data-c="${c.id}">${lang==='zh'?c.zh:c.en}</button>`
+      ).join('');
+      const rows = curCat === 'all' ? SURVEY : SURVEY.filter(x => x.cat === curCat);
+      document.getElementById('survey-table').innerHTML = rows.map(r => `
+        <button type="button" class="srow${r.n===selN?' active':''}" data-n="${r.n}">
+          <span class="sn mono">${r.n}</span>
+          <strong>${lang==='zh'?r.zh:r.en}</strong>
+          <span class="sc mono">${r.coord}</span>
+          <span class="se mono">${r.elev}</span>
+          <span class="sa mono">↗</span>
+        </button>
+      `).join('');
+      const act = SURVEY.find(x => x.n === selN) || rows[0];
+      if (act) {
+        document.getElementById('sp-img').src = act.img;
+        document.getElementById('sp-meta').textContent = `FIG. ${act.n} · ${act.coord} · ${act.elev.toUpperCase()}`;
+        document.getElementById('sp-title').textContent = `${act.zh} · ${act.en}`;
+        document.getElementById('sp-desc').textContent = lang==='zh' ? act.descZh : act.descEn;
+      }
+    }
+    document.getElementById('cat-tabs').addEventListener('click', e => {
+      const b = e.target.closest('[data-c]');
+      if (!b) return;
+      curCat = b.dataset.c; renderSurvey();
+    });
+    document.getElementById('survey-table').addEventListener('mouseover', e => {
+      const b = e.target.closest('[data-n]');
+      if (b && b.dataset.n !== selN) { selN = b.dataset.n; renderSurvey(); }
+    });
+    document.getElementById('survey-table').addEventListener('click', e => {
+      const b = e.target.closest('[data-n]');
+      if (b) { selN = b.dataset.n; renderSurvey(); }
+    });
+
+    function applyLang(next) {
+      lang = next === 'en' ? 'en' : 'zh';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = tr(el.dataset.i18n); });
+      document.getElementById('rm-h1').textContent = lang==='zh' ? '地球的活体空间层。' : 'The living spatial layer of Earth.';
+      renderSurvey();
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang==='zh'?'en':'zh'));
+    window.addEventListener('message', e => { if (e.data && e.data.type === 'ml-lang') applyLang(e.data.lang); });
+    applyLang(lang);
+  </script>
+</body>
+</html>
