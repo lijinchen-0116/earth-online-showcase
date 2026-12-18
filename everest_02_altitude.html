@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050810" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — E2 · 珠峰日照金山 × 垂直极境海拔标尺 (+8,848m → -18m)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #050810;
+      --surface: #0a0f1a;
+      --ink: #f5f7fa;
+      --muted: rgba(245, 247, 250, 0.72);
+      --dim: rgba(245, 247, 250, 0.44);
+      --hair: rgba(255, 255, 255, 0.13);
+      --hair-s: rgba(255, 255, 255, 0.26);
+      --amber: #f5a623;
+      --cyan: #22d3ee;
+      --shell: 1320px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: clip;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 60px;
+      border-bottom: 1px solid var(--hair); background: rgba(5, 8, 16, 0.72); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .alt-live {
+      font-size: 11px; letter-spacing: 0.16em; color: var(--amber);
+      padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(245, 166, 35, 0.35);
+      background: rgba(5, 8, 16, 0.72);
+    }
+    .alt-live.uw { color: var(--cyan); border-color: rgba(34, 211, 238, 0.42); }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nbtn {
+      border: 1px solid var(--hair-s); background: transparent; color: #fff;
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; cursor: pointer; text-decoration: none;
+    }
+    .nbtn.pri { background: #fff; color: #050810; border-color: #fff; font-weight: 650; }
+
+    /* HERO: FULL-BLEED MAX-HD 4K DEPTH-PARALLAX + SWISS ALTITUDE SCRUB RAIL (+8848M -> -18M) */
+    .hero {
+      position: relative; width: 100%; height: 100dvh; min-height: 660px; overflow: hidden;
+      border-bottom: 1px solid var(--hair); background: #050810;
+    }
+    #cinema-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; cursor: move; }
+    .scrim {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(5, 8, 16, 0.82) 0%, rgba(5, 8, 16, 0.25) 38%, transparent 65%),
+        linear-gradient(180deg, rgba(5, 8, 16, 0.45) 0%, transparent 25%, transparent 62%, rgba(5, 8, 16, 0.88) 100%);
+    }
+
+    /* Swiss Left Vertical Altitude Rail (+8,848M -> -18M) */
+    .alt-rail {
+      position: absolute; left: clamp(16px, 3vw, 44px); top: 50%; transform: translateY(-50%); z-index: 12;
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 12px 10px; border-radius: 8px;
+      background: rgba(5, 8, 16, 0.72); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .ar-title { font-size: 9px; letter-spacing: 0.18em; color: var(--dim); padding: 0 6px 6px; border-bottom: 1px solid var(--hair); margin-bottom: 2px; }
+    .ar-stop {
+      border: 0; background: transparent; color: rgba(245, 247, 250, 0.68);
+      text-align: left; padding: 7px 10px; border-radius: 4px; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: .16s; white-space: nowrap;
+    }
+    .ar-stop:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .ar-stop.active { background: #fff; color: #050810; font-weight: 650; }
+    .ar-stop.uw.active { background: var(--cyan); color: #04121d; }
+    .ar-stop .alt { font-size: 10.5px; min-width: 58px; opacity: 0.85; }
+    .ar-stop .lbl { font-size: 12px; }
+    .ar-zero {
+      margin: 3px 6px; border-top: 1px dashed rgba(34, 211, 238, 0.45);
+      font-size: 9px; letter-spacing: 0.14em; color: var(--cyan); padding-top: 4px;
+    }
+
+    /* Bottom Hero Overlay */
+    .hero-bot {
+      position: absolute; left: clamp(230px, 24vw, 310px); right: clamp(16px, 4vw, 52px);
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px)); z-index: 10;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hero-bot > * { pointer-events: auto; }
+    .hc { max-width: 560px; }
+    .hc small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--amber); margin-bottom: 8px; }
+    .hc small.uw { color: var(--cyan); }
+    .hc h1 { font-size: clamp(28px, 3.6vw, 52px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+    .hc p { margin-top: 10px; font-size: 13.5px; color: rgba(245, 247, 250, 0.82); line-height: 1.62; max-width: 470px; }
+
+    .hc-tools { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .tbtn {
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(5, 8, 16, 0.76); backdrop-filter: blur(14px);
+      color: #fff; padding: 10px 15px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: .18s;
+    }
+    .tbtn:hover { border-color: #fff; }
+    .tbtn.active { background: var(--amber); color: #050810; border-color: var(--amber); }
+    .tbtn.dive { background: var(--cyan); color: #04121d; border-color: var(--cyan); }
+
+    /* SECTION 2: LIVE 3D V2 EVEREST ALPENGLOW MASSIF INTERACTIVE STAGE */
+    .sec { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: end; margin-bottom: 34px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--amber); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    .dem-stage {
+      position: relative; width: 100%; aspect-ratio: 16/9; max-height: 620px;
+      border-radius: 8px; overflow: hidden; border: 1px solid var(--hair-s);
+      background: linear-gradient(180deg, #271f36 0%, #9e6563 48%, #e4b596 100%);
+    }
+    #dem-gl { width: 100%; height: 100%; display: block; cursor: grab; }
+    #dem-gl:active { cursor: grabbing; }
+    .dem-bar {
+      position: absolute; left: 16px; right: 16px; bottom: 16px; z-index: 5;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .dem-pills {
+      display: flex; gap: 6px; padding: 4px; border-radius: 999px;
+      background: rgba(5, 8, 16, 0.78); backdrop-filter: blur(14px); border: 1px solid var(--hair);
+    }
+    .dpill {
+      border: 0; background: transparent; color: rgba(255,255,255,0.75);
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; cursor: pointer;
+    }
+    .dpill.active { background: #fff; color: #050810; font-weight: 650; }
+
+    /* Beta */
+    .beta-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: var(--surface); border: 1px solid var(--hair-s); border-radius: 6px; padding: clamp(24px, 4vw, 44px);
+    }
+    .beta-box h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .beta-box p { font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: #050810; border: 1px solid var(--hair-s); color: #fff;
+      padding: 11px 14px; border-radius: 4px; font-size: 13.5px; outline: none;
+    }
+    .pass-out {
+      margin-top: 14px; padding: 13px 15px; border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08); border-radius: 4px; font-size: 12.5px; color: #d1fae5;
+    }
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 960px) {
+      .alt-live { display: none; }
+      .sec-head, .beta-box { grid-template-columns: 1fr; }
+      .alt-rail {
+        left: 14px; right: 14px; top: auto; bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        transform: none; flex-direction: row; overflow-x: auto; scrollbar-width: none; padding: 5px;
+        -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+        mask-image: linear-gradient(90deg, #000 0%, #000 90%, transparent 100%);
+      }
+      .alt-rail::-webkit-scrollbar { display: none; }
+      .ar-title, .ar-zero { display: none; }
+      .ar-stop { flex: 0 0 auto; padding: 7px 10px; min-height: 36px; gap: 6px; }
+      .ar-stop .alt { min-width: auto; font-size: 10px; }
+      .ar-stop .lbl { font-size: 11px; }
+      .hero-bot { left: 16px; right: 16px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); }
+    }
+    @media (max-width: 640px) {
+      .scrim {
+        background: linear-gradient(180deg, rgba(5,8,16,0.42) 0%, transparent 25%, transparent 45%, rgba(5,8,16,0.94) 100%);
+      }
+      .hc small { display: inline-block; background: rgba(5,8,16,0.74); padding: 3px 8px; border-radius: 4px; font-size: 9.5px; }
+      .hc h1 { font-size: 24px; letter-spacing: 0.01em; }
+      .hc p { display: block; font-size: 12px; margin-top: 6px; line-height: 1.5; max-width: 100%; }
+      .hc-tools { width: 100%; margin-top: 4px; }
+      .tbtn { flex: 1; text-align: center; padding: 9px 10px; font-size: 11px; min-height: 38px; }
+      .f-row { flex-direction: column; }
+    }
+    .hc { max-width: 720px; }
+    .hc h1 { font-size: clamp(25px, 3.2vw, 45px); line-height: 1.12; }
+    .hc p { max-width: 620px; }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <span class="alt-live mono" id="nav-alt">ALTITUDE +8,848M · EVEREST SUMMIT</span>
+      <div class="nav-r">
+        <button type="button" class="nbtn mono" id="lang-btn">EN / 中</button>
+        <a class="nbtn pri" href="#access" data-i18n="Join Beta ↗|内测入口 ↗">内测入口 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: MAX-HD 4K DEPTH-PARALLAX + SWISS ALTITUDE RAIL (+8848M -> -18M LIQUID DIVE) -->
+    <section class="hero">
+      <canvas id="cinema-gl"></canvas>
+      <div class="scrim"></div>
+
+      <aside class="alt-rail mono" id="alt-rail">
+        <span class="ar-title">ALTITUDE SCRUBBER</span>
+        <button type="button" class="ar-stop active" data-st="0"><span class="alt">+8,848M</span><span class="lbl">珠峰绝顶</span></button>
+        <button type="button" class="ar-stop" data-st="1"><span class="alt">+5,500M</span><span class="lbl">昆布梯桥</span></button>
+        <button type="button" class="ar-stop" data-st="2"><span class="alt">+5,420M</span><span class="lbl">冰塔绕行</span></button>
+        <button type="button" class="ar-stop" data-st="3"><span class="alt">+5,364M</span><span class="lbl">珠峰大本营</span></button>
+        <div class="ar-zero">── 0M SEA SURFACE ──</div>
+        <button type="button" class="ar-stop uw" data-st="4"><span class="alt">+12.0M</span><span class="lbl">Soneva 环形水屋</span></button>
+        <button type="button" class="ar-stop uw" data-st="5"><span class="alt">+2.0M</span><span class="lbl">水屋露台入海</span></button>
+        <button type="button" class="ar-stop uw" data-st="6"><span class="alt">-18.0M</span><span class="lbl">活体珊瑚深潜</span></button>
+      </aside>
+
+      <div class="hero-bot">
+        <div class="hc">
+          <small class="mono" id="hc-k">+8,848M · PLAYABLE REAL EARTH · MAX-HD 4K</small>
+          <h1 class="serif" id="hc-t">珠穆朗玛峰 · 8,848m 绝顶全景</h1>
+          <p id="hc-p">操控你的真人分身沿左侧海拔标尺自由探索：从 8,848m 珠峰绝顶与昆布冰瀑铝梯，一键跨越 0M 海平面潜入马尔代夫 -18m 活体珊瑚海。</p>
+        </div>
+        <div class="hc-tools mono">
+          <button type="button" class="tbtn" id="btn-xray">等高线透视</button>
+          <button type="button" class="tbtn dive" id="btn-plunge">↓ 潜入 -18M 珊瑚海</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: LIVE 3D V2 EVEREST ALPENGLOW DEM STAGE -->
+    <section class="sec" id="terrain">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / LIVE 1:1 EVEREST 120KM DEM × REAL-TIME WEATHER</small>
+            <h2 class="serif" data-i18n="Every real scene anchors to<br /><em>1:1 surveyed topography.</em>|每一帧最高画质现场，<br /><em>都锚定在 1:1 真实珠峰山体上。</em>">每一帧最高画质现场，<br /><em>都锚定在 1:1 真实珠峰山体上。</em></h2>
+          </div>
+          <p data-i18n="Drag the 3D Himalayan massif below to switch between Golden Alpenglow, Clear Banner Cloud, Blizzard, and #11 Glowing Contour X-Ray.|拖拽下方实时 3D 珠峰群山，自由切换日照金山、晴雪旗云、暴雪风吟，以及 #11 琥珀等高线地形解构。">拖拽下方实时 3D 珠峰群山，自由切换日照金山、晴雪旗云、暴雪风吟，以及 #11 琥珀等高线地形解构。</p>
+        </div>
+
+        <div class="dem-stage" id="dem-stage">
+          <canvas id="dem-gl"></canvas>
+          <div class="dem-bar mono">
+            <div class="dem-pills">
+              <button type="button" class="dpill active" data-w="alpenglow">日照金山</button>
+              <button type="button" class="dpill" data-w="banner">晴雪旗云</button>
+              <button type="button" class="dpill" data-w="snow">暴雪风吟</button>
+            </div>
+            <div class="dem-pills">
+              <button type="button" class="dpill active" data-m="v2">V2 实景+东坡代码</button>
+              <button type="button" class="dpill" data-m="contour">#11 等高线热区</button>
+              <button type="button" class="dpill" data-m="ocean">海底珊瑚变形</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: BETA -->
+    <section class="sec" id="access">
+      <div class="shell">
+        <div class="beta-box">
+          <div>
+            <span class="mono" style="font-size:10.5px;letter-spacing:.18em;color:var(--amber);display:block;margin-bottom:8px;">COHORT 01 · PRIVATE BETA</span>
+            <h2 class="serif">从 +8,848m 到 -18m，亲自出发。</h2>
+            <p>支持 iPhone TestFlight 与 WebGPU 浏览器同步体验。输入邮箱或测试码 <code>MOCKLIFE-2026</code> 立即解锁。</p>
+          </div>
+          <div>
+            <div class="f-row">
+              <input class="f-in" id="b-in" type="text" placeholder="explorer@mocklife.earth / MOCKLIFE-2026" />
+              <button type="button" class="tbtn active" id="b-go" style="border-radius:4px;">领取通行证 ↗</button>
+            </div>
+            <div class="pass-out" id="b-out" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · E2 ALTITUDE SCRUBBER · +8,848M → -18M</span>
+        <span>MAX-HD 4K DEPTH-PARALLAX × LIQUID MENISCUS DIVE × 1:1 EVEREST DEM</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mountMaxHdCinema, mountEverestTerrain, EVEREST_SCENES, UNDERWATER_SCENES } from './assets_r7/everest_core.js';
+
+    const STOPS = [
+      EVEREST_SCENES[0], // +8,848M
+      EVEREST_SCENES[1], // +5,500M
+      EVEREST_SCENES[2], // +5,420M
+      EVEREST_SCENES[3], // +5,364M
+      UNDERWATER_SCENES[1], // +12M Soneva aerial
+      UNDERWATER_SCENES[2], // +2M Villa
+      UNDERWATER_SCENES[0], // -18M Coral sunbeams
+    ];
+
+    let activeIdx = 0;
+    let xrayOn = false;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    const cinema = mountMaxHdCinema(document.getElementById('cinema-gl'), STOPS[0]);
+
+    function goStop(idx) {
+      const prevRealm = STOPS[activeIdx].realm;
+      activeIdx = idx;
+      const sc = STOPS[idx];
+      const wipe = (sc.realm !== prevRealm || sc.realm === 'underwater') ? 1.0 : 0.0;
+      cinema.setScene(sc, wipe);
+
+      const isUw = sc.realm === 'underwater';
+      const navAlt = document.getElementById('nav-alt');
+      navAlt.textContent = `ALTITUDE ${sc.alt} · ${sc.enT.toUpperCase()}`;
+      navAlt.classList.toggle('uw', isUw);
+
+      const k = document.getElementById('hc-k');
+      k.textContent = `${sc.alt} · ${sc.coord} · ${sc.badge}`;
+      k.classList.toggle('uw', isUw);
+      document.getElementById('hc-t').textContent = lang === 'en' ? sc.enT : sc.zhT;
+      document.getElementById('hc-p').textContent = lang === 'en' ? sc.enS : sc.zhS;
+
+      const plunge = document.getElementById('btn-plunge');
+      plunge.textContent = isUw ? '↑ 跃升 +8,848M 珠峰' : '↓ 潜入 -18M 珊瑚海';
+      document.querySelectorAll('#alt-rail .ar-stop').forEach(b => b.classList.toggle('active', Number(b.dataset.st) === idx));
+    }
+
+    document.querySelectorAll('#alt-rail .ar-stop').forEach(b => b.addEventListener('click', () => goStop(Number(b.dataset.st))));
+    document.getElementById('btn-plunge').addEventListener('click', () => {
+      goStop(STOPS[activeIdx].realm === 'underwater' ? 0 : 6);
+    });
+    document.getElementById('btn-xray').addEventListener('click', () => {
+      xrayOn = !xrayOn;
+      cinema.setXray(xrayOn);
+      const b = document.getElementById('btn-xray');
+      b.classList.toggle('active', xrayOn);
+      b.textContent = xrayOn ? '实拍 3DGS' : '等高线透视';
+    });
+
+    // Mount Section 2 live 1:1 Everest Alpenglow 3D DEM
+    const demStage = document.getElementById('dem-stage');
+    const terrain = await mountEverestTerrain(document.getElementById('dem-gl'), {
+      mode: 'v2',
+      initialGlow: 1.0,
+      initialSplit: 2.0,
+      pauseOffscreen: false
+    });
+    terrain.setWeather('alpenglow');
+
+    document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.w;
+      terrain.setWeather(k);
+      demStage.style.background = k === 'alpenglow'
+        ? 'linear-gradient(180deg, #271f36 0%, #9e6563 48%, #e4b596 100%)'
+        : (k === 'snow' ? 'linear-gradient(180deg, #4b6582 0%, #728eae 50%, #99b1c9 100%)'
+          : 'linear-gradient(180deg, #88accf 0%, #b4cde6 46%, #d4e4f4 100%)');
+      document.querySelectorAll('[data-w]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => {
+      const m = b.dataset.m;
+      terrain.uniforms.uContourMode.value = m === 'contour' ? 1.0 : 0.0;
+      terrain.setRealm(m === 'ocean' ? 1.0 : 0.0);
+      document.querySelectorAll('[data-m]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+
+    document.getElementById('b-go').addEventListener('click', () => {
+      const v = document.getElementById('b-in').value.trim() || 'MOCKLIFE-2026';
+      const out = document.getElementById('b-out');
+      out.hidden = false;
+      out.innerHTML = `<strong>✓ 通行证已激活（${v.toUpperCase()}）</strong> · iPhone TestFlight 与 Web 实机通道已就绪。`;
+    });
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      goStop(activeIdx);
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>

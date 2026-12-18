@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#050b14" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — E5 · ALTITUDE 0 山海分界液态视界（上珠峰 / 下珊瑚）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #050a12;
+      --surface: #0a121f;
+      --ink: #f4f7fb;
+      --muted: rgba(244, 247, 251, 0.74);
+      --dim: rgba(244, 247, 251, 0.44);
+      --hair: rgba(255, 255, 255, 0.13);
+      --hair-s: rgba(255, 255, 255, 0.28);
+      --amber: #f5a623;
+      --cyan: #22d3ee;
+      --shell: 1320px;
+      --wl: 52%;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: clip;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: rgba(5, 10, 18, 0.62); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .nav-tele { font-size: 10.5px; letter-spacing: 0.14em; color: rgba(255,255,255,0.82); }
+    .nav-tele .a { color: var(--amber); font-weight: 600; }
+    .nav-tele .c { color: var(--cyan); font-weight: 600; }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nbtn {
+      border: 1px solid var(--hair-s); background: rgba(5,10,18,0.52); color: #fff;
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; cursor: pointer; text-decoration: none;
+    }
+    .nbtn.pri { background: #fff; color: #050a12; border-color: #fff; font-weight: 650; }
+
+    /* HERO: ALTITUDE 0 SPLIT WORLD — LIVE 3D EVEREST ABOVE + LIVE 4K CAUSTICS CORAL BELOW */
+    .hero {
+      position: relative; width: 100%; height: 100dvh; min-height: 660px; overflow: hidden;
+      background: linear-gradient(180deg, #1b2238 0%, #9b6a64 36%, #051c2c 100%);
+      border-bottom: 1px solid var(--hair);
+      user-select: none;
+    }
+    .layer-above {
+      position: absolute; inset: 0; z-index: 2;
+      background: linear-gradient(180deg, #27223a 0%, #a56e65 45%, #e2b494 100%);
+      transition: background 0.7s ease;
+    }
+    .layer-above.w-banner { background: linear-gradient(180deg, #86aad0 0%, #b5cee7 52%, #d8e7f6 100%); }
+    .layer-above.w-snow { background: linear-gradient(180deg, #4b6582 0%, #7592b0 52%, #a2b8cf 100%); }
+    #ev-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    .layer-below {
+      position: absolute; inset: 0; z-index: 4;
+      clip-path: inset(var(--wl) 0 0 0);
+      background: #031524;
+    }
+    #uw-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+    /* Contrast Scrims (Top + Bottom so typography is effortless to read over bright peaks & sunlit coral) */
+    .scrim-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 42%; z-index: 6; pointer-events: none;
+      background: linear-gradient(180deg, rgba(5,10,18,0.72) 0%, rgba(5,10,18,0.28) 58%, transparent 100%);
+    }
+    .scrim-bot {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 28%; z-index: 6; pointer-events: none;
+      background: linear-gradient(0deg, rgba(3,12,22,0.88) 0%, rgba(3,12,22,0.42) 55%, transparent 100%);
+    }
+
+    /* LIVE REFRACTIVE LIQUID MENISCUS WATERLINE */
+    .waterline {
+      position: absolute; left: 0; right: 0; top: var(--wl); z-index: 9;
+      height: 2px; transform: translateY(-1px);
+      background: linear-gradient(90deg, rgba(34,211,238,0.35), rgba(255,255,255,0.96) 24%, #7dd3fc 50%, rgba(255,255,255,0.96) 76%, rgba(245,166,35,0.45));
+      box-shadow: 0 0 22px rgba(34, 211, 238, 0.85), 0 0 6px rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+    }
+    .waterline::before {
+      content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(125,211,252,0.18) 48%, rgba(34,211,238,0.24) 52%, transparent);
+      backdrop-filter: blur(2px);
+    }
+    .wl-handle {
+      position: absolute; left: 50%; top: var(--wl); z-index: 12;
+      transform: translate(-50%, -50%);
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 8px 18px; border-radius: 999px;
+      background: rgba(5, 14, 24, 0.84); backdrop-filter: blur(18px);
+      border: 1px solid rgba(125, 211, 252, 0.72);
+      color: #fff; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em;
+      cursor: ns-resize; white-space: nowrap;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.52), 0 0 24px rgba(34, 211, 238, 0.35);
+      touch-action: none;
+    }
+    .wl-handle:hover { background: rgba(8, 24, 38, 0.96); border-color: #fff; }
+    .wl-handle b { color: var(--cyan); }
+    .wl-handle em { font-style: normal; color: var(--amber); }
+
+    /* Hero Editorial Header (Top-Left) + Altitude Readout (Top-Right) */
+    .hero-top {
+      position: absolute; top: 76px; left: clamp(16px, 4vw, 52px); right: clamp(16px, 4vw, 52px); z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none;
+    }
+    .ht-l { max-width: 560px; pointer-events: auto; }
+    .eyebrow { display: block; font-size: 10px; letter-spacing: 0.2em; color: #fde6bd; margin-bottom: 8px; }
+    .ht-l h1 {
+      font-size: clamp(28px, 3.6vw, 50px); font-weight: 400; line-height: 1.07; letter-spacing: -0.025em;
+      text-wrap: balance; color: #fff; text-shadow: 0 4px 26px rgba(0,0,0,0.45);
+    }
+    .ht-l h1 em { font-style: italic; color: #7dd3fc; }
+    .ht-l p { margin-top: 9px; font-size: 13.5px; color: rgba(244, 247, 251, 0.86); line-height: 1.6; max-width: 460px; }
+
+    .ht-r {
+      pointer-events: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .tele-box {
+      background: rgba(5, 10, 18, 0.72); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 9px 13px;
+      text-align: right; font-size: 10.5px; letter-spacing: 0.12em;
+    }
+    .tele-box .row-a { color: #fde6bd; display: block; }
+    .tele-box .row-c { color: #7dd3fc; display: block; margin-top: 3px; }
+    .avatar-proof {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(5, 12, 22, 0.84); backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 166, 35, 0.45); border-radius: 999px;
+      padding: 5px 13px 5px 5px; color: #fff; cursor: pointer; font-size: 11px; font-weight: 600;
+      transition: .18s;
+    }
+    .avatar-proof:hover { border-color: #fff; background: rgba(12, 24, 38, 0.96); }
+    .avatar-proof img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1px solid var(--amber); }
+
+    /* Bottom Dock */
+    .hero-bot {
+      position: absolute; left: clamp(16px, 4vw, 52px); right: clamp(16px, 4vw, 52px);
+      bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 11;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .pill-grp {
+      display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px;
+      background: rgba(4, 12, 22, 0.84); backdrop-filter: blur(18px); border: 1px solid var(--hair-s);
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .pill-grp::-webkit-scrollbar { display: none; }
+    .pbtn {
+      flex: 0 0 auto; white-space: nowrap; border: 0; background: transparent; color: var(--muted);
+      padding: 8px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: .15s;
+    }
+    .pbtn:hover { color: #fff; }
+    .pbtn.active { background: #fff; color: #050a12; }
+    .pbtn.uw.active { background: var(--cyan); color: #031524; }
+    .pbtn.am.active { background: var(--amber); color: #050a12; }
+
+    /* Below-Fold Side-by-Side Realms */
+    .sec { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 32px; align-items: end; margin-bottom: 38px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--cyan); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    .split-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .col-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 12px; margin-bottom: 18px; border-bottom: 1px solid var(--hair);
+      font-size: 11px; letter-spacing: 0.16em;
+    }
+    .col-hdr.ev { color: var(--amber); }
+    .col-hdr.uw { color: var(--cyan); }
+    .card-stack { display: grid; gap: 18px; }
+    .scard {
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden;
+      cursor: pointer; transition: transform .22s ease, border-color .22s ease;
+    }
+    .scard:hover { transform: translateY(-2px); border-color: var(--amber); }
+    .scard.uw:hover { border-color: var(--cyan); }
+    .scard-vis { position: relative; aspect-ratio: 16/9; overflow: hidden; background: #000; }
+    .scard-vis img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .55s ease; }
+    .scard:hover .scard-vis img { transform: scale(1.03); }
+    .scard-tag {
+      position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 3px;
+      background: rgba(5, 10, 18, 0.82); border: 1px solid var(--hair); font-size: 9.5px; letter-spacing: 0.12em;
+    }
+    .scard-b { padding: 16px 18px; }
+    .scard-b strong { display: block; font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .scard-b p { font-size: 12.5px; color: var(--muted); line-height: 1.58; }
+
+    /* Cinema Modal */
+    .cinema { position: fixed; inset: 0; z-index: 90; background: #030811; display: flex; flex-direction: column; }
+    #cin-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: move; }
+    .cin-top {
+      position: relative; z-index: 5; padding: 16px clamp(16px, 4vw, 42px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(180deg, rgba(3,8,17,0.84), transparent);
+    }
+    .cin-top small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--cyan); }
+    .cin-top strong { display: block; font-size: 18px; font-weight: 500; margin-top: 2px; }
+    .cin-bot {
+      position: relative; z-index: 5; margin-top: auto;
+      padding: 16px clamp(16px, 4vw, 42px) calc(18px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(0deg, rgba(3,8,17,0.88), transparent);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+
+    /* Beta */
+    .beta-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: var(--surface); border: 1px solid var(--hair-s); border-radius: 6px; padding: clamp(24px, 4vw, 44px);
+    }
+    .beta-box h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .beta-box p { font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: #050a12; border: 1px solid var(--hair-s); color: #fff;
+      padding: 11px 14px; border-radius: 4px; font-size: 13.5px; outline: none;
+    }
+    .pass-out {
+      margin-top: 14px; padding: 13px 15px; border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08); border-radius: 4px; font-size: 12.5px; color: #d1fae5;
+    }
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+    .wl-short { display: none; }
+
+    @media (max-width: 960px) {
+      .nav-tele, .ht-r { display: none; }
+      .sec-head, .split-cols, .beta-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-top { top: 70px; }
+      .eyebrow { font-size: 9.5px; letter-spacing: 0.13em; }
+      .ht-l h1 { font-size: 25px; }
+      .ht-l p { display: none; }
+      .wl-full { display: none; }
+      .wl-short { display: inline; }
+      .wl-handle { padding: 7px 14px; font-size: 11px; }
+      .hero-bot { justify-content: center; gap: 0; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+      .pill-grp.mob-hide { display: none; }
+      .pill-grp { height: 46px; align-items: center; padding: 4px; gap: 3px; }
+      .pbtn { padding: 8px 11px; min-height: 38px; font-size: 11px; }
+      .f-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <span class="nav-tele mono"><span class="a">▲ +8,848M EVEREST 3D</span> &nbsp;|&nbsp; 0.0M SEA LEVEL &nbsp;|&nbsp; <span class="c">▼ -18.0M CORAL REEF 4K</span></span>
+      <div class="nav-r">
+        <button type="button" class="nbtn mono" id="lang-btn">EN / 中</button>
+        <a class="nbtn pri" href="#access" data-i18n="Join Beta ↗|内测入口 ↗">内测入口 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero-stage">
+      <!-- TOP WORLD: LIVE 1:1 3D EVEREST MASSIF -->
+      <div class="layer-above" id="layer-above">
+        <canvas id="ev-gl"></canvas>
+      </div>
+
+      <!-- BOTTOM WORLD: LIVE 4K UNDERWATER CORAL + REAL 2K CAUSTICS + VOLUMETRIC SUNBEAMS -->
+      <div class="layer-below" id="layer-below">
+        <canvas id="uw-gl"></canvas>
+      </div>
+
+      <div class="scrim-top"></div>
+      <div class="scrim-bot"></div>
+
+      <!-- LIVE DRAGGABLE REFRACTIVE WATERLINE -->
+      <div class="waterline" id="waterline"></div>
+      <button type="button" class="wl-handle mono" id="wl-handle" aria-label="Drag waterline">
+        <span class="wl-full">⇅ 拖动海平面 · <em>上珠峰 +8,848M</em> / <b>下珊瑚 -18M</b></span>
+        <span class="wl-short">⇅ 拖动海平面 · <b>0.0M</b></span>
+      </button>
+
+      <div class="hero-top">
+        <div class="ht-l">
+          <span class="eyebrow mono">ALTITUDE 0.0M · 真人分身攀登与深潜</span>
+          <h1 class="serif" data-i18n="Above the surface: 8,848m Everest.<br />Below: <em>4K living coral sea.</em>|海面之上是 8,848m 珠峰，<br /><em>海面之下直入 4K 珊瑚海。</em>">海面之上是 8,848m 珠峰，<br /><em>海面之下直入 4K 珊瑚海。</em></h1>
+          <p data-i18n="Drag the liquid horizon to move your 3D human avatar between real-time 1:1 Mount Everest and -18m Maldives coral reefs bathed in live 2K ocean caustics.|上下拖动液态海平面，操控你的真人分身穿梭于 1:1 真实珠峰雪脊与 -18 米实时 2K 焦散珊瑚海，随时进入全屏最高画质实机体验。">上下拖动液态海平面，操控你的真人分身穿梭于 1:1 真实珠峰雪脊与 -18 米实时 2K 焦散珊瑚海，随时进入全屏最高画质实机体验。</p>
+        </div>
+        <div class="ht-r mono">
+          <div class="tele-box">
+            <span class="row-a">▲ ABOVE · MT. EVEREST 1:1 DEM + CONTOUR</span>
+            <span class="row-c">▼ BELOW · TABUHAN CORAL + 2K CAUSTICS LIVE</span>
+          </div>
+          <button type="button" class="avatar-proof" data-open-cin="ev-bridge">
+            <img src="./assets_r7/ev_khumbu_bridge_live.webp" alt="Real Avatar Climb" />
+            <span>真人分身实机可玩 · 昆布梯桥 ↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-bot mono">
+        <div class="pill-grp" id="split-presets">
+          <button type="button" class="pbtn am" data-wl="84">🏔 珠峰</button>
+          <button type="button" class="pbtn active" data-wl="52">⇅ 0M 平分</button>
+          <button type="button" class="pbtn uw" data-wl="16">🌊 潜入珊瑚</button>
+          <button type="button" class="pbtn" data-open-cin="ev-bridge" style="color:#fde6bd;">4K 剧场 ↗</button>
+        </div>
+        <div class="pill-grp mob-hide" id="uw-switcher">
+          <button type="button" class="pbtn uw active" data-uw="uw-coral">珊瑚海谷</button>
+          <button type="button" class="pbtn uw" data-uw="uw-aerial">环形水屋</button>
+          <button type="button" class="pbtn am active" data-weather="alpenglow">日照金山</button>
+          <button type="button" class="pbtn" data-weather="banner">晴空旗云</button>
+          <button type="button" class="pbtn" data-open-cin="uw-coral" style="color:#7dd3fc;">全屏水下 ↗</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: SIDE-BY-SIDE EVEREST vs UNDERWATER 4K JOURNEY -->
+    <section class="sec" id="journeys">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">DUAL FLAGSHIP EXPEDITIONS · +8,848M × -18.0M</small>
+            <h2 class="serif" data-i18n="Two extreme earths, one seamless spatial engine.|一山一海，两座极致真实的可漫游空间。">一山一海，两座极致真实的可漫游空间。</h2>
+          </div>
+          <p data-i18n="Every frame below is captured directly from MockLife's real Everest and Maldives builds. Click any stage to inspect at native 4K depth-parallax clarity.|下方全部画面来自 MockLife 真实珠峰与马尔代夫实机场景。点击任意一幕，以最高画质进入 30° 深度视差与实时水下焦散体验。">下方全部画面来自 MockLife 真实珠峰与马尔代夫实机场景。点击任意一幕，以最高画质进入 30° 深度视差与实时水下焦散体验。</p>
+        </div>
+        <div class="split-cols">
+          <div>
+            <div class="col-hdr ev mono"><span>▲ EVEREST SOUTHERN ROUTE · +5,364M → +8,848M</span><span>4 STAGES</span></div>
+            <div class="card-stack" id="ev-stack"></div>
+          </div>
+          <div>
+            <div class="col-hdr uw mono"><span>▼ MALDIVES &amp; CORAL REEF · +12M → -18.0M</span><span>4 STAGES</span></div>
+            <div class="card-stack" id="uw-stack"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="access" style="border-bottom:0;">
+      <div class="shell">
+        <div class="beta-box">
+          <div>
+            <h2 class="serif" data-i18n="Enter Earth Online today.|开启你的珠峰与深海双极境体验。">开启你的珠峰与深海双极境体验。</h2>
+            <p data-i18n="Runs on Desktop WebGPU/WebGL2 and iOS 17+ with your custom 3D avatar.|支持桌面端与 iOS 17+ 真机流畅漫游，零门槛直连珠峰与马尔代夫珊瑚海。">支持桌面端与 iOS 17+ 真机流畅漫游，零门槛直连珠峰与马尔代夫珊瑚海。</p>
+          </div>
+          <form id="beta-form">
+            <div class="f-row">
+              <input type="email" id="b-mail" class="f-in" required placeholder="you@domain.com" />
+              <button type="submit" class="nbtn pri" style="border-radius:4px;padding:11px 18px;font-size:12.5px;">领取双极境通行证 ↗</button>
+            </div>
+            <div class="pass-out mono" id="pass-out" hidden></div>
+          </form>
+        </div>
+        <footer class="mono">
+          <span>MOCKLIFE (寰行) · E5 ALTITUDE 0 SPLIT-WORLD · 1:1 EVEREST DEM × LIVE 2K CORAL CAUSTICS</span>
+          <span>DESKTOP WEBGPU + IOS 17+</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Max-HD Cinema Modal -->
+  <div class="cinema" id="cinema" hidden>
+    <canvas id="cin-gl"></canvas>
+    <div class="cin-top">
+      <div>
+        <small class="mono" id="cin-meta">-18.0M · CORAL REEF</small>
+        <strong class="serif" id="cin-title">Tabuhan 活体珊瑚海谷 · 体积天光深潜</strong>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" class="nbtn mono" id="cin-xray">等高线透视</button>
+        <button type="button" class="nbtn pri" id="cin-close">返回山海分界 ✕</button>
+      </div>
+    </div>
+    <div class="cin-bot">
+      <div class="pill-grp" id="cin-tabs"></div>
+      <span class="mono" style="font-size:10.5px;color:var(--muted);">移动光标环顾 30° 深度视差 · 点击等高线透视查看地形网格</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { mountEverestTerrain, mountMaxHdCinema, EVEREST_SCENES, UNDERWATER_SCENES } from './assets_r7/everest_core.js';
+
+    const ALL_SCENES = [...EVEREST_SCENES, ...UNDERWATER_SCENES];
+    let lang = 'zh';
+
+    // Top layer: live 1:1 Everest Alpenglow + V2 contour dissolution + banner cloud
+    const terrain = await mountEverestTerrain(document.getElementById('ev-gl'), {
+      mode: 'v2',
+      initialGlow: 1.0,
+      initialSplit: 1.7,
+      initialYaw: 0.36,
+      initialPitch: 0.35,
+      initialDist: 8.6,
+      targetY: 1.35,
+      orbitSpeed: 0.065
+    });
+    terrain.setWeather('alpenglow');
+
+    // Bottom layer: live Max-HD Underwater Coral Sunbeams with real 2K caustics & volumetric sunbeams
+    const uwCinema = mountMaxHdCinema(document.getElementById('uw-gl'), UNDERWATER_SCENES[0]);
+
+    // Smooth draggable waterline state (percentage from top: 14%..86%)
+    const heroEl = document.getElementById('hero-stage');
+    const handle = document.getElementById('wl-handle');
+    let wlCurr = 52;
+    let wlTarget = 52;
+    let dragging = false;
+
+    function updateWlStyle(val) {
+      heroEl.style.setProperty('--wl', `${val.toFixed(2)}%`);
+    }
+
+    function setWlTarget(pct) {
+      wlTarget = Math.max(14, Math.min(86, pct));
+      document.querySelectorAll('#split-presets [data-wl]').forEach(b => {
+        b.classList.toggle('active', Math.abs(Number(b.dataset.wl) - wlTarget) < 10);
+      });
+    }
+
+    handle.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      handle.setPointerCapture(e.pointerId);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const r = heroEl.getBoundingClientRect();
+      const pct = ((e.clientY - r.top) / r.height) * 100;
+      setWlTarget(pct);
+    });
+    window.addEventListener('pointerup', () => { dragging = false; });
+
+    document.querySelectorAll('#split-presets [data-wl]').forEach(btn => {
+      btn.addEventListener('click', () => setWlTarget(Number(btn.dataset.wl)));
+    });
+
+    // Subtle ocean swell breath on the waterline so it feels truly liquid!
+    function swellLoop() {
+      requestAnimationFrame(swellLoop);
+      if (window.scrollY > window.innerHeight * 1.15) return;
+      const t = performance.now() * 0.001;
+      const swell = dragging ? 0 : Math.sin(t * 1.35) * 0.85;
+      wlCurr += ((wlTarget + swell) - wlCurr) * 0.12;
+      updateWlStyle(wlCurr);
+    }
+    swellLoop();
+
+    // Switch underwater scene directly in bottom split layer
+    document.querySelectorAll('#uw-switcher [data-uw]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sc = UNDERWATER_SCENES.find(s => s.id === btn.dataset.uw);
+        if (!sc) return;
+        uwCinema.setScene(sc, 1.0);
+        document.querySelectorAll('#uw-switcher [data-uw]').forEach(b => b.classList.toggle('active', b === btn));
+        if (wlTarget > 68) setWlTarget(44);
+      });
+    });
+
+    // Switch Everest weather in top split layer
+    const aboveEl = document.getElementById('layer-above');
+    document.querySelectorAll('[data-weather]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = btn.dataset.weather;
+        terrain.setWeather(w);
+        aboveEl.classList.remove('w-banner', 'w-snow');
+        if (w === 'banner') aboveEl.classList.add('w-banner');
+        if (w === 'snow') aboveEl.classList.add('w-snow');
+        document.querySelectorAll('[data-weather]').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    // Below-fold stacks
+    document.getElementById('ev-stack').innerHTML = EVEREST_SCENES.map(s => `
+      <article class="scard" data-open-cin="${s.id}">
+        <div class="scard-vis"><img src="${s.img}" alt="${s.zhT}" loading="lazy" /><span class="scard-tag mono">${s.alt} · ${s.badge}</span></div>
+        <div class="scard-b"><strong>${s.zhT}</strong><p>${s.zhS}</p></div>
+      </article>
+    `).join('');
+    document.getElementById('uw-stack').innerHTML = UNDERWATER_SCENES.slice(0, 4).map(s => `
+      <article class="scard uw" data-open-cin="${s.id}">
+        <div class="scard-vis"><img src="${s.img}" alt="${s.zhT}" loading="lazy" /><span class="scard-tag mono">${s.alt} · ${s.badge}</span></div>
+        <div class="scard-b"><strong>${s.zhT}</strong><p>${s.zhS}</p></div>
+      </article>
+    `).join('');
+
+    // Cinema Modal
+    const cinModal = document.getElementById('cinema');
+    let modalCinema = null;
+    let modalXray = false;
+    document.getElementById('cin-tabs').innerHTML = ALL_SCENES.map(s => `
+      <button type="button" class="pbtn ${s.realm === 'underwater' ? 'uw' : 'am'}" data-cid="${s.id}">${s.alt} ${s.zhT.split(' · ')[0]}</button>
+    `).join('');
+
+    function openCinema(id) {
+      const sc = ALL_SCENES.find(s => s.id === id) || UNDERWATER_SCENES[0];
+      cinModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (!modalCinema) {
+        modalCinema = mountMaxHdCinema(document.getElementById('cin-gl'), sc);
+      } else {
+        modalCinema.setActive(true);
+        modalCinema.setScene(sc, sc.realm === 'underwater' ? 1.0 : 0.0);
+      }
+      document.getElementById('cin-meta').textContent = `${sc.alt} · ${sc.coord} · ${sc.badge}`;
+      document.getElementById('cin-title').textContent = lang === 'en' ? sc.enT : sc.zhT;
+      document.querySelectorAll('#cin-tabs .pbtn').forEach(b => b.classList.toggle('active', b.dataset.cid === sc.id));
+    }
+    document.getElementById('cin-tabs').addEventListener('click', e => { const b = e.target.closest('[data-cid]'); if (b) openCinema(b.dataset.cid); });
+    document.addEventListener('click', e => { const el = e.target.closest('[data-open-cin]'); if (el) openCinema(el.dataset.openCin); });
+    document.getElementById('cin-close').addEventListener('click', () => {
+      cinModal.hidden = true; document.body.style.overflow = '';
+      if (modalCinema) modalCinema.setActive(false);
+    });
+    document.getElementById('cin-xray').addEventListener('click', () => {
+      modalXray = !modalXray;
+      if (modalCinema) modalCinema.setXray(modalXray);
+      document.getElementById('cin-xray').classList.toggle('pri', modalXray);
+    });
+
+    function setLang(l) {
+      lang = l === 'en' ? 'en' : 'zh';
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => setLang(lang === 'zh' ? 'en' : 'zh'));
+    if (new URLSearchParams(location.search).get('lang') === 'en') setLang('en');
+    window.addEventListener('message', e => { if (e.data && e.data.type === 'set-lang') setLang(e.data.lang); });
+
+    document.getElementById('beta-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const mail = document.getElementById('b-mail').value.trim();
+      const out = document.getElementById('pass-out');
+      out.hidden = false;
+      out.textContent = `✓ PASS ISSUED · ML-ALT0-${Math.floor(1000 + Math.random()*9000)} · ${mail}（山海分界双极境通行证）`;
+    });
+  </script>
+</body>
+</html>

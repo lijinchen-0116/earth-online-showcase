@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — E1 · V2 120KM 珠峰实时风云 × 4K 实景门户</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #060911;
+      --surface: #0b101b;
+      --ink: #f5f7fa;
+      --muted: rgba(245, 247, 250, 0.72);
+      --dim: rgba(245, 247, 250, 0.44);
+      --hair: rgba(255, 255, 255, 0.13);
+      --hair-s: rgba(255, 255, 255, 0.26);
+      --amber: #f5a623;
+      --cyan: #38bdf8;
+      --ok: #34d399;
+      --shell: 1320px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: clip;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    /* Top Header */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 60px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      background: rgba(6, 10, 18, 0.56); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: #fff;
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .weather-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px;
+      background: rgba(6, 12, 24, 0.65); border: 1px solid rgba(245, 166, 35, 0.36);
+      font-size: 10.5px; letter-spacing: 0.12em; color: #fde6bd;
+    }
+    .weather-pill i { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-btn {
+      border: 1px solid var(--hair-s); background: rgba(6,10,18,0.52); color: #fff;
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; cursor: pointer; text-decoration: none;
+    }
+    .nav-btn.pri { background: #fff; color: #060911; border-color: #fff; font-weight: 650; }
+
+    /* HERO: BOUNDLESS V2 120KM 3D EVEREST + PROJECTED REALITY PORTAL BEACONS */
+    .hero {
+      position: relative; width: 100%; height: 100dvh; min-height: 660px; overflow: hidden;
+      background: linear-gradient(180deg, #88accf 0%, #b4cde6 46%, #d4e4f4 100%);
+      transition: background 0.8s ease;
+      border-bottom: 1px solid var(--hair);
+    }
+    .hero.w-snow { background: linear-gradient(180deg, #4b6582 0%, #728eae 50%, #99b1c9 100%); }
+    .hero.w-alpenglow { background: linear-gradient(180deg, #271f36 0%, #9e6563 48%, #e4b596 100%); }
+
+    #ev-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; cursor: grab; }
+    #ev-gl:active { cursor: grabbing; }
+
+    /* Directional bottom gradient scrim ensuring >= 9:1 contrast over bright snow */
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 4; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(6,10,18,0.42) 0%, transparent 24%, transparent 56%, rgba(6,9,17,0.86) 100%),
+        linear-gradient(90deg, rgba(6,9,17,0.52) 0%, transparent 48%);
+    }
+
+    /* 3D Projected Reality Portal Pins anchored directly ON Everest! */
+    .beacons { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+    .beacon {
+      position: absolute; transform: translate(-50%, -100%); pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(6, 10, 18, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.26); border-radius: 999px;
+      padding: 6px 13px 6px 8px; color: #fff; cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.36); white-space: nowrap;
+    }
+    .beacon:hover { transform: translate(-50%, -106%) scale(1.04); border-color: var(--amber); background: rgba(6, 10, 18, 0.94); }
+    .beacon.uw { border-color: rgba(56, 189, 248, 0.55); }
+    .beacon.uw:hover { border-color: var(--cyan); }
+    .b-dot {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 11px; font-weight: 700;
+      background: rgba(245, 166, 35, 0.20); color: var(--amber); border: 1px solid rgba(245, 166, 35, 0.65);
+    }
+    .beacon.uw .b-dot { background: rgba(56, 189, 248, 0.22); color: var(--cyan); border-color: rgba(56, 189, 248, 0.7); }
+    .beacon strong { display: block; font-size: 11.5px; font-weight: 600; line-height: 1.15; }
+    .beacon small { display: block; font-size: 9.5px; letter-spacing: 0.1em; color: rgba(245, 247, 250, 0.72); }
+
+    /* Bottom-Left Editorial Copy + Leica Optical Bottom Dock */
+    .hero-ui {
+      position: absolute; left: clamp(16px, 4vw, 52px); right: clamp(16px, 4vw, 52px);
+      bottom: calc(22px + env(safe-area-inset-bottom, 0px)); z-index: 10;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hero-ui > * { pointer-events: auto; }
+    .hero-copy { max-width: 610px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 10.5px; letter-spacing: 0.18em; color: var(--amber); margin-bottom: 10px;
+    }
+    .hero-copy h1 {
+      font-size: clamp(27px, 3.2vw, 45px); font-weight: 400; line-height: 1.09; letter-spacing: -0.025em;
+      text-wrap: balance; color: #fff;
+    }
+    .hero-copy h1 em { font-style: italic; }
+    .hero-copy p { margin-top: 12px; font-size: 14px; color: rgba(245, 247, 250, 0.84); line-height: 1.65; max-width: 520px; }
+    .hero-ctas { margin-top: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .hbtn {
+      border: 1px solid rgba(255,255,255,0.28); background: rgba(6,10,18,0.72); backdrop-filter: blur(14px);
+      color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: .18s; display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+    }
+    .hbtn:hover { border-color: #fff; background: rgba(255,255,255,0.14); }
+    .hbtn.amber { background: #fff; color: #060911; border-color: #fff; }
+    .hbtn.amber:hover { background: #fde6bd; }
+    .hbtn.cyan { border-color: rgba(56, 189, 248, 0.65); color: #bae6fd; }
+    .hbtn.cyan:hover { background: rgba(56, 189, 248, 0.22); color: #fff; }
+
+    /* Leica Optical Dock (Weather + Split + Camera) */
+    .leica-dock {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .dock-hint { font-size: 10px; letter-spacing: 0.12em; color: rgba(245, 247, 250, 0.68); }
+    .dock-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+      padding: 5px; border-radius: 999px;
+      background: rgba(6, 10, 18, 0.78); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .dock-bar::-webkit-scrollbar { display: none; }
+    .dseg { display: inline-flex; gap: 3px; flex-shrink: 0; }
+    .dsep { width: 1px; height: 18px; background: rgba(255,255,255,0.16); flex-shrink: 0; }
+    .dbtn {
+      border: 0; background: transparent; color: rgba(245, 247, 250, 0.72);
+      padding: 7px 12px; border-radius: 999px; font-size: 11px; font-weight: 500;
+      cursor: pointer; white-space: nowrap; transition: .15s; min-height: 32px;
+    }
+    .dbtn:hover { color: #fff; }
+    .dbtn.active { background: #fff; color: #060911; font-weight: 650; }
+
+    /* BELOW FOLD: MAX-HD EVEREST + UNDERWATER GALLERY */
+    .sec { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 32px; align-items: end; margin-bottom: 40px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--amber); margin-bottom: 10px; }
+    .sec-head.uw small { color: var(--cyan); }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+
+    .hd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .hd-card {
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 6px; overflow: hidden;
+      cursor: pointer; transition: transform .25s ease, border-color .25s ease;
+    }
+    .hd-card:hover { transform: translateY(-3px); border-color: var(--amber); }
+    .hd-card.uw:hover { border-color: var(--cyan); }
+    .hd-vis { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; }
+    .hd-vis img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+    .hd-card:hover .hd-vis img { transform: scale(1.03); }
+    .hd-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(6, 9, 17, 0.80); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2); color: #fff;
+      font-size: 10px; letter-spacing: 0.12em; padding: 4px 9px; border-radius: 3px;
+    }
+    .hd-play {
+      position: absolute; right: 12px; bottom: 12px;
+      background: rgba(255,255,255,0.92); color: #060911;
+      font-size: 10.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    }
+    .hd-body { padding: 20px 22px 22px; }
+    .hd-body small { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--amber); margin-bottom: 5px; }
+    .hd-card.uw .hd-body small { color: var(--cyan); }
+    .hd-body h3 { font-size: 19px; font-weight: 500; margin-bottom: 6px; }
+    .hd-body p { font-size: 13px; color: var(--muted); line-height: 1.62; }
+
+    /* Beta Section */
+    .beta-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: var(--surface); border: 1px solid var(--hair-s); border-radius: 6px; padding: clamp(24px, 4vw, 44px);
+    }
+    .beta-box h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .beta-box p { font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: #060911; border: 1px solid var(--hair-s); color: #fff;
+      padding: 11px 14px; border-radius: 4px; font-size: 13.5px; outline: none;
+    }
+    .pass-out {
+      margin-top: 14px; padding: 13px 15px; border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08); border-radius: 4px; font-size: 12.5px; color: #d1fae5;
+    }
+
+    /* FULL-BLEED 4K DEPTH-PARALLAX & CAUSTICS CINEMA MODAL */
+    .cinema {
+      position: fixed; inset: 0; z-index: 90; background: #04070d;
+      display: flex; flex-direction: column;
+    }
+    #cin-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: move; }
+    .cin-top {
+      position: relative; z-index: 5; padding: 16px clamp(16px, 4vw, 42px);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: linear-gradient(180deg, rgba(4,7,13,0.82), transparent);
+    }
+    .cin-meta small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--amber); }
+    .cin-meta strong { display: block; font-size: 18px; font-weight: 500; margin-top: 2px; }
+    .cin-acts { display: flex; gap: 8px; flex-wrap: nowrap; }
+    .cin-bot {
+      position: relative; z-index: 5; margin-top: auto;
+      padding: 16px clamp(16px, 4vw, 42px) calc(18px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(0deg, rgba(4,7,13,0.88), transparent);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .cin-strip {
+      display: flex; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .cin-strip::-webkit-scrollbar { display: none; }
+    .cchip {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(6,10,18,0.72); color: rgba(255,255,255,0.76);
+      padding: 7px 12px; border-radius: 999px; font-size: 11px; cursor: pointer;
+    }
+    .cchip.active { background: #fff; color: #060911; border-color: #fff; font-weight: 650; }
+    .cchip.uw.active { background: var(--cyan); border-color: var(--cyan); color: #04121d; }
+
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 960px) {
+      .weather-pill, .dock-hint { display: none; }
+      .sec-head, .hd-grid, .beta-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-scrim {
+        background:
+          linear-gradient(180deg, rgba(6,10,18,0.48) 0%, transparent 22%, transparent 48%, rgba(6,9,17,0.92) 100%);
+      }
+      .eyebrow { font-size: 9.5px; letter-spacing: 0.13em; background: rgba(6,9,17,0.58); padding: 3px 8px; border-radius: 4px; }
+      .hero-copy h1 { font-size: 27px; }
+      .hero-copy p { display: none; }
+      .hero-ctas { margin-top: 10px; gap: 8px; }
+      .hbtn { padding: 8px 13px; font-size: 11.5px; min-height: 38px; }
+      .leica-dock { width: 100%; align-items: stretch; }
+      .dock-bar { padding: 4px; gap: 4px; justify-content: center; width: 100%; }
+      .dock-bar .dsep, .dock-bar .mob-hide-seg { display: none; }
+      .dbtn { padding: 7px 13px; font-size: 11px; min-height: 36px; flex: 1; text-align: center; }
+      .beacon { padding: 5px 11px 5px 7px; }
+      .beacon:not(:first-child) { display: none; }
+      .beacon small { display: none; }
+      .f-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <div class="weather-pill mono"><i></i><span id="w-pill">LIVE WEATHER · 晴雪旗云 · -18°C · WIND 42 KM/H</span></div>
+      <div class="nav-r">
+        <button type="button" class="nav-btn mono" id="lang-btn">EN / 中</button>
+        <a class="nav-btn pri" href="#access" data-i18n="Join Beta ↗|内测入口 ↗">内测入口 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero-stage">
+      <canvas id="ev-gl"></canvas>
+      <div class="hero-scrim"></div>
+
+      <!-- 3D Projected Reality Portal Beacons anchored right on the 1:1 Everest DEM -->
+      <div class="beacons" id="beacons">
+        <button type="button" class="beacon" data-open-cin="ev-summit" data-wx="0.0" data-wz="0.0">
+          <span class="b-dot mono">▲</span>
+          <span><strong>珠峰绝顶 +8,848M</strong><small class="mono">点击直入 4K 实景</small></span>
+        </button>
+        <button type="button" class="beacon" data-open-cin="ev-bridge" data-wx="-2.3" data-wz="1.6">
+          <span class="b-dot mono">⇵</span>
+          <span><strong>昆布梯桥 +5,500M</strong><small class="mono">真人分身过冰缝实机</small></span>
+        </button>
+        <button type="button" class="beacon uw" data-open-cin="uw-coral" data-wx="2.4" data-wz="1.9">
+          <span class="b-dot mono">≈</span>
+          <span><strong>潜入珊瑚海 -18M</strong><small class="mono">实时焦散水下深潜</small></span>
+        </button>
+      </div>
+
+      <div class="hero-ui">
+        <div class="hero-copy">
+          <span class="eyebrow mono">PLAYABLE REAL EARTH · 1:1 EVEREST × CORAL</span>
+          <h1 class="serif" data-i18n="Your 3D avatar on real Everest,<br /><em>or diving -18m coral reefs.</em>|操控你的真人分身，<br /><em>登顶珠峰，潜入珊瑚海。</em>">操控你的真人分身，<br /><em>登顶珠峰，潜入珊瑚海。</em></h1>
+          <p data-i18n="Real 1:1 Everest DEM extended seamlessly across 120 km of Himalayan peaks with live weather &amp; spatial contours—put your real 3D avatar on Khumbu Icefall ladders or plunge into -18m Maldives coral reefs in native 4K.|把真实地球变成可自由漫游的空间世界：1:1 测绘珠峰 120 公里群山与实时风云，东坡融解为空间代码；点击山体坐标，派真人分身登顶珠峰或深潜珊瑚海。">把真实地球变成可自由漫游的空间世界：1:1 测绘珠峰 120 公里群山与实时风云，东坡融解为空间代码；点击山体坐标，派真人分身登顶珠峰或深潜珊瑚海。</p>
+          <div class="hero-ctas">
+            <button type="button" class="hbtn amber" data-open-cin="ev-bridge" data-i18n="▲ Avatar Climb Everest|▲ 分身攀登 4K 珠峰">▲ 分身攀登 4K 珠峰</button>
+            <button type="button" class="hbtn cyan" data-open-cin="uw-coral" data-i18n="≈ Dive -18m Coral Reef|≈ 潜入 -18m 水下珊瑚">≈ 潜入 -18m 水下珊瑚</button>
+          </div>
+        </div>
+
+        <div class="leica-dock">
+          <span class="dock-hint mono">DRAG 360° TO ORBIT EVEREST · CLICK BEACONS FOR 4K CINEMA</span>
+          <div class="dock-bar mono">
+            <div class="dseg" style="flex:1;justify-content:center;">
+              <button type="button" class="dbtn active" data-weather="banner">晴雪旗云</button>
+              <button type="button" class="dbtn" data-weather="snow">暴雪风吟</button>
+              <button type="button" class="dbtn" data-weather="alpenglow">日照金山</button>
+            </div>
+            <span class="dsep"></span>
+            <div class="dseg mob-hide-seg">
+              <button type="button" class="dbtn active" data-split="1.8">右侧等高</button>
+              <button type="button" class="dbtn" data-split="0.0">半真半码</button>
+              <button type="button" class="dbtn" data-split="20.0">全山实景</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: EVEREST MAX-HD JOURNEY -->
+    <section class="sec" id="everest-hd">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / +5,364M → +8,848M · EVEREST MAX-HD EXPERIENCE</small>
+            <h2 class="serif" data-i18n="Climb Mount Everest.<br /><em>Every crevasse, true to scale.</em>|亲身攀登珠穆朗玛，<br /><em>从大本营直抵 8,848 米绝顶。</em>">亲身攀登珠穆朗玛，<br /><em>从大本营直抵 8,848 米绝顶。</em></h2>
+          </div>
+          <p data-i18n="Click any frame below to launch our zero-blur 30° Depth-Parallax 4K Cinema with live spindrift snow and real-time topographic contour X-ray toggle.|点击下方任意实机画面，即刻全屏进入零模糊 30° 深度视差 4K 实景剧场，自由环顾并支持一键切换「实拍 3DGS / 地形等高线透视」。">点击下方任意实机画面，即刻全屏进入零模糊 30° 深度视差 4K 实景剧场，自由环顾并支持一键切换「实拍 3DGS / 地形等高线透视」。</p>
+        </div>
+        <div class="hd-grid" id="ev-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: UNDERWATER MAX-HD JOURNEY -->
+    <section class="sec" id="underwater-hd">
+      <div class="shell">
+        <div class="sec-head uw">
+          <div>
+            <small class="mono">02 / +12M → -18M · MALDIVES VILLA &amp; CORAL REEF DIVE</small>
+            <h2 class="serif" data-i18n="Plunge from sunlit water villas<br /><em>into living coral canyons.</em>|走出马尔代夫海上水屋，<br /><em>潜入阳光穿透的活体珊瑚海。</em>">走出马尔代夫海上水屋，<br /><em>潜入阳光穿透的活体珊瑚海。</em></h2>
+          </div>
+          <p data-i18n="Experience real-time 2K ocean caustics and volumetric underwater sunbeams over authentic Maldives water villa &amp; Tabuhan reef captures—click any scene to dive in fullscreen.|基于真实 2K 海底焦散光斑贴图与实时体积天光着色器，在最高画质下还原 Soneva 环形水屋与 Tabuhan 活体珊瑚礁深潜，点击即刻下潜。">基于真实 2K 海底焦散光斑贴图与实时体积天光着色器，在最高画质下还原 Soneva 环形水屋与 Tabuhan 活体珊瑚礁深潜，点击即刻下潜。</p>
+        </div>
+        <div class="hd-grid" id="uw-grid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BETA PORTAL -->
+    <section class="sec" id="access">
+      <div class="shell">
+        <div class="beta-box">
+          <div>
+            <span class="eyebrow mono">COHORT 01 · 200 EARLY EXPLORERS</span>
+            <h2 class="serif">下一站，珠峰与珊瑚海。</h2>
+            <p>输入邮箱领取 Cohort 01 内测通行证，或输入测试码 <code>MOCKLIFE-2026</code> 解锁 iPhone TestFlight 与 WebGPU 实机通道。</p>
+          </div>
+          <div>
+            <label class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--amber);">EMAIL OR INVITE CODE</label>
+            <div class="f-row">
+              <input class="f-in" id="b-in" type="text" placeholder="explorer@mocklife.earth / MOCKLIFE-2026" />
+              <button type="button" class="hbtn amber" id="b-go" style="border-radius:4px;">领取 / 验证 ↗</button>
+            </div>
+            <div class="pass-out" id="b-out" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · E1 V2 EVEREST × MAX-HD PORTAL · 2026</span>
+        <span>1:1 EVEREST DEM + 4K DEPTH-PARALLAX + 2K OCEAN CAUSTICS</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- FULL-BLEED 4K 3D DEPTH-PARALLAX & CAUSTICS CINEMA MODAL -->
+  <div class="cinema" id="cinema" hidden>
+    <canvas id="cin-gl"></canvas>
+    <div class="cin-top">
+      <div class="cin-meta">
+        <small class="mono" id="cin-coord">+5,500M · 27.9938°N · 86.8712°E</small>
+        <strong id="cin-title">昆布冰瀑 · 实拍空间铝梯过冰缝</strong>
+      </div>
+      <div class="cin-acts mono">
+        <button type="button" class="hbtn" id="cin-xray">等高线透视</button>
+        <button type="button" class="hbtn amber" id="cin-close">返回 3D 珠峰 [ESC]</button>
+      </div>
+    </div>
+    <div class="cin-bot">
+      <div class="cin-strip mono" id="cin-strip"></div>
+      <span class="dock-hint mono">MOVE CURSOR / DRAG FOR 30° 3D DEPTH PARALLAX</span>
+    </div>
+  </div>
+
+  <script type="module">
+    import { mountEverestTerrain, mountMaxHdCinema, EVEREST_SCENES, UNDERWATER_SCENES } from './assets_r7/everest_core.js';
+
+    const ALL_SCENES = [...EVEREST_SCENES, ...UNDERWATER_SCENES];
+    const WEATHERS = {
+      banner:    { cls: '', pill: 'LIVE WEATHER · 晴雪旗云 · -18°C · WIND 42 KM/H' },
+      snow:      { cls: 'w-snow', pill: 'LIVE WEATHER · 暴雪风吟 · -31°C · GUST 88 KM/H' },
+      alpenglow: { cls: 'w-alpenglow', pill: 'LIVE WEATHER · 日照金山 · -22°C · SUNRISE 05:42' }
+    };
+
+    const beaconEls = [...document.querySelectorAll('.beacon')];
+    const heroStage = document.getElementById('hero-stage');
+
+    const terrain = await mountEverestTerrain(document.getElementById('ev-gl'), {
+      mode: 'v2',
+      initialSplit: 1.8,
+      initialYaw: 0.44,
+      initialPitch: 0.36,
+      initialDist: 9.0,
+      onFrame({ projectPoint }) {
+        for (const el of beaconEls) {
+          const wx = parseFloat(el.dataset.wx);
+          const wz = parseFloat(el.dataset.wz);
+          const pt = projectPoint(wx, wz, 0.35);
+          const safeX = Math.max(96, Math.min(heroStage.clientWidth - 96, pt.x));
+          if (pt.visible && pt.y > 76 && pt.y < heroStage.clientHeight - 150) {
+            el.style.left = `${safeX.toFixed(1)}px`;
+            el.style.top = `${pt.y.toFixed(1)}px`;
+            el.style.opacity = '1';
+          } else {
+            el.style.opacity = '0';
+          }
+        }
+      }
+    });
+
+    // Weather & split controls
+    document.querySelectorAll('[data-weather]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.weather;
+      terrain.setWeather(k);
+      heroStage.className = 'hero ' + WEATHERS[k].cls;
+      document.getElementById('w-pill').textContent = WEATHERS[k].pill;
+      document.querySelectorAll('[data-weather]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    document.querySelectorAll('[data-split]').forEach(b => b.addEventListener('click', () => {
+      terrain.setSplit(parseFloat(b.dataset.split));
+      document.querySelectorAll('[data-split]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+
+    // Build below-fold Everest & Underwater Max-HD grids
+    function renderCards(list, targetId, isUw) {
+      document.getElementById(targetId).innerHTML = list.map(s => `
+        <article class="hd-card${isUw ? ' uw' : ''}" data-open-cin="${s.id}">
+          <div class="hd-vis">
+            <img src="${s.img}" alt="${s.enT}" loading="lazy" />
+            <span class="hd-badge mono">${s.badge}</span>
+            <span class="hd-play mono">进入 4K 3D 视差 ↗</span>
+          </div>
+          <div class="hd-body">
+            <small class="mono">${s.alt} · ${s.coord}</small>
+            <h3>${s.zhT}</h3>
+            <p>${s.zhS}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderCards(EVEREST_SCENES, 'ev-grid', false);
+    renderCards(UNDERWATER_SCENES.slice(0, 4), 'uw-grid', true);
+
+    // 4K Depth-Parallax Cinema Modal (lazy-mounted on first open to save GPU)
+    const cinemaEl = document.getElementById('cinema');
+    const cinStrip = document.getElementById('cin-strip');
+    let cinema = null;
+    let xrayOn = false;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+
+    cinStrip.innerHTML = ALL_SCENES.map(s => `
+      <button type="button" class="cchip${s.realm === 'underwater' ? ' uw' : ''}" data-cin-id="${s.id}">${s.alt} ${s.zhT.split(' · ')[0]}</button>
+    `).join('');
+
+    function openCinema(id) {
+      const sc = ALL_SCENES.find(x => x.id === id) || EVEREST_SCENES[0];
+      cinemaEl.hidden = false;
+      document.body.style.overflow = 'hidden';
+      if (!cinema) cinema = mountMaxHdCinema(document.getElementById('cin-gl'), sc);
+      else { cinema.setActive(true); cinema.setScene(sc); }
+      document.getElementById('cin-coord').textContent = `${sc.alt} · ${sc.coord} · ${sc.badge}`;
+      document.getElementById('cin-title').textContent = lang === 'en' ? sc.enT : sc.zhT;
+      cinStrip.querySelectorAll('.cchip').forEach(c => c.classList.toggle('active', c.dataset.cinId === sc.id));
+    }
+    function closeCinema() {
+      cinemaEl.hidden = true;
+      document.body.style.overflow = '';
+      if (cinema) cinema.setActive(false);
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-open-cin]');
+      if (btn) openCinema(btn.dataset.openCin);
+      const chip = e.target.closest('[data-cin-id]');
+      if (chip) openCinema(chip.dataset.cinId);
+    });
+    document.getElementById('cin-close').addEventListener('click', closeCinema);
+    document.getElementById('cin-xray').addEventListener('click', () => {
+      xrayOn = !xrayOn;
+      if (cinema) cinema.setXray(xrayOn);
+      const b = document.getElementById('cin-xray');
+      b.classList.toggle('amber', xrayOn);
+      b.textContent = xrayOn ? '实拍 3DGS' : '等高线透视';
+    });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !cinemaEl.hidden) closeCinema(); });
+
+    // Beta
+    document.getElementById('b-go').addEventListener('click', () => {
+      const v = document.getElementById('b-in').value.trim() || 'MOCKLIFE-2026';
+      const out = document.getElementById('b-out');
+      out.hidden = false;
+      out.innerHTML = `<strong>✓ Cohort 01 体验码已激活（${v.toUpperCase()}）</strong> · 已开放珠峰 8,848m 与马尔代夫水屋深潜全流程。`;
+    });
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>
