@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V16 模板精修终选台（35套高清优化 + 00A原样保留）× iPhone 16 Pro 对比模拟器</title>
+<style>
+  :root {
+    --bg: #090b10;
+    --panel: #111520;
+    --panel-2: #171d2c;
+    --border: rgba(255,255,255,0.09);
+    --border-hi: rgba(255,255,255,0.22);
+    --text: #f3f5fa;
+    --muted: #98a2b7;
+    --accent: #ff5b2e;
+    --gold: #f5b942;
+    --green: #2ee58b;
+    --violet: #a78bfa;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 12% 0%, rgba(56,189,248,0.10), transparent 36%),
+                radial-gradient(circle at 88% 100%, rgba(255,91,46,0.09), transparent 40%),
+                var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    backdrop-filter: blur(18px);
+    background: rgba(11,14,22,0.90);
+    border-bottom: 1px solid var(--border);
+  }
+  .hdr-in {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-title h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(255,91,46,0.16);
+    border: 1px solid rgba(255,91,46,0.42);
+    color: #fdba74;
+  }
+  .pill-green {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    background: rgba(46,229,139,0.14);
+    border: 1px solid rgba(46,229,139,0.4);
+    color: #6ee7b7;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+    transition: all .15s;
+  }
+  .nav-links a:hover { color: #fff; border-color: var(--border-hi); background: rgba(255,255,255,0.07); }
+
+  /* Main Workspace */
+  .wrap {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px 20px 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 358px;
+    gap: 22px;
+    align-items: start;
+  }
+
+  /* Summary Banner */
+  .summary-bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sum-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 10px 12px;
+  }
+  .sum-card .st {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sum-card p {
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .sum-card b { color: #e2e8f0; }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+  .tab {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all .14s;
+  }
+  .tab:hover { color: #fff; border-color: var(--border-hi); }
+  .tab.active {
+    color: #fff;
+    background: rgba(255,91,46,0.18);
+    border-color: rgba(255,91,46,0.52);
+  }
+  .tab b { margin-left: 4px; opacity: .82; font-size: 11px; }
+
+  .btn-copy-top {
+    appearance: none;
+    border: 1px solid rgba(255,91,46,0.5);
+    background: rgba(255,91,46,0.18);
+    color: #fed7aa;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+  .btn-copy-top:hover { background: rgba(255,91,46,0.28); color: #fff; }
+
+  /* Sub-filter bar */
+  .sub-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.025);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .sub-bar strong { color: #e2e8f0; }
+  .pill-row { display: flex; gap: 5px; flex-wrap: wrap; }
+  .fpill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .fpill:hover { color: #fff; border-color: var(--border-hi); }
+  .fpill.active { background: rgba(56,189,248,0.20); border-color: rgba(56,189,248,0.55); color: #e0f2fe; }
+
+  /* Logo Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 10px 11px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s, background .15s, box-shadow .15s;
+  }
+  .card:hover { background: var(--panel-2); border-color: var(--border-hi); transform: translateY(-2px); }
+  .card.sel-a {
+    background: rgba(255,91,46,0.14);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(255,91,46,0.42), 0 10px 24px rgba(255,91,46,0.12);
+  }
+  .card.sel-b {
+    background: rgba(167,139,250,0.14);
+    border-color: var(--violet);
+    box-shadow: 0 0 0 1px rgba(167,139,250,0.45);
+  }
+  .card.is-orig {
+    border-style: dashed;
+    border-color: rgba(148,163,184,0.45);
+    background: rgba(17,21,32,0.72);
+  }
+
+  .ico {
+    width: 88px;
+    height: 88px;
+    border-radius: 22.37%;
+    overflow: hidden;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.45), inset 0 0 0 0.5px rgba(255,255,255,0.16);
+    background: #141822;
+  }
+  .ico img, .ico svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .badge-tl {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 6px;
+    line-height: 1.2;
+  }
+  .badge-tl.gold { background: var(--gold); color: #111; }
+  .badge-tl.r2 { background: #10b981; color: #042f2e; }
+  .badge-tl.orig { background: rgba(100,116,139,0.88); color: #fff; }
+  .badge-tl.vsb { background: var(--violet); color: #120b24; }
+  .badge-tl.keep { background: rgba(56,189,248,0.22); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
+
+  .star-btn {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.28);
+    font-size: 15px;
+    cursor: pointer;
+    padding: 2px 4px;
+    line-height: 1;
+    transition: transform .12s, color .12s;
+  }
+  .star-btn:hover { transform: scale(1.18); color: var(--gold); }
+  .star-btn.on { color: var(--gold); text-shadow: 0 0 10px rgba(245,185,66,0.5); }
+
+  .cname { font-size: 13px; font-weight: 800; color: #fff; text-align: center; }
+  .csub { font-size: 11px; color: var(--muted); text-align: center; line-height: 1.25; }
+  .cmeta {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #fde68a;
+    background: rgba(245,185,66,0.12);
+    border: 1px solid rgba(245,185,66,0.25);
+    padding: 1px 7px;
+    border-radius: 99px;
+  }
+  .cmeta.orig-m { color: #cbd5e1; background: rgba(148,163,184,0.14); border-color: rgba(148,163,184,0.3); }
+
+  .card-mats {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .card-mats button {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.04);
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .card-mats button.active { background: rgba(56,189,248,0.22); border-color: rgba(56,189,248,0.55); color: #e0f2fe; }
+
+  /* Selected Inspector Strip */
+  .inspector {
+    margin-top: 16px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .scales {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .scales .s72 { width: 72px; height: 72px; }
+  .scales .s40 { width: 40px; height: 40px; }
+  .scales .s22 { width: 22px; height: 22px; border-radius: 5px; }
+  .insp-info { flex: 1; min-width: 240px; display: flex; flex-direction: column; gap: 6px; }
+  .insp-info h2 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .insp-info p { font-size: 12.5px; color: #cbd5e1; line-height: 1.5; }
+  .insp-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .act {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all .14s;
+  }
+  .act:hover { background: rgba(255,255,255,0.12); border-color: var(--border-hi); }
+  .act.orig-btn { background: rgba(46,229,139,0.14); border-color: rgba(46,229,139,0.45); color: #86efac; }
+  .act.orig-btn.on { background: var(--green); border-color: var(--green); color: #052e16; }
+  .act.vs { background: rgba(167,139,250,0.16); border-color: rgba(167,139,250,0.45); color: #ddd6fe; }
+  .act.vs.on { background: var(--violet); border-color: var(--violet); color: #120b24; }
+  .act.star-on { background: rgba(245,185,66,0.2); border-color: var(--gold); color: #fde68a; }
+
+  /* Collapsible Audit Report */
+  details.audit-box {
+    margin-top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  details.audit-box summary {
+    padding: 13px 16px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    color: #e2e8f0;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.audit-box summary::-webkit-details-marker { display: none; }
+  details.audit-box summary span.hint { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+  .audit-body {
+    border-top: 1px solid var(--border);
+    padding: 14px 16px 16px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .audit-col h3 { font-size: 12.5px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+  .audit-list { display: flex; flex-direction: column; gap: 6px; font-size: 11.5px; color: #cbd5e1; line-height: 1.48; }
+  .audit-list div {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 9px;
+    padding: 7px 10px;
+  }
+  .audit-list b { color: #fff; }
+
+  /* Sticky Right iPhone 16 Pro Simulator */
+  .phone-col {
+    position: sticky;
+    top: 72px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+  .phone-ctrls { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+  .ctrl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .seg {
+    display: inline-flex;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .seg button {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .seg button.active { background: rgba(255,255,255,0.16); color: #fff; }
+  .sm-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.05);
+    color: #cbd5e1;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .sm-btn.on { background: var(--green); border-color: var(--green); color: #052e16; }
+  .name-input {
+    width: 78px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: #fff;
+    font-size: 11.5px;
+    padding: 4px 7px;
+    outline: none;
+  }
+  .name-input:focus { border-color: var(--cyan); }
+
+  .iphone {
+    width: 300px;
+    height: 556px;
+    border-radius: 44px;
+    padding: 10px;
+    background: linear-gradient(145deg, #4b5263, #171a24 44%, #313746);
+    box-shadow: 0 22px 48px rgba(0,0,0,0.68), inset 0 0 0 1px rgba(255,255,255,0.22);
+  }
+  .screen {
+    width: 100%;
+    height: 100%;
+    border-radius: 35px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px 14px 12px;
+    transition: background .3s;
+  }
+  .screen.wp-day { background: linear-gradient(165deg, #2563eb 0%, #60a5fa 35%, #93c5fd 64%, #fed7aa 88%, #fb923c 100%); }
+  .screen.wp-night {
+    background: radial-gradient(circle at 76% 18%, rgba(56,189,248,0.24), transparent 44%),
+                radial-gradient(circle at 22% 82%, rgba(255,59,48,0.16), transparent 46%),
+                linear-gradient(170deg, #070a12 0%, #101828 54%, #06080e 100%);
+  }
+  .screen.wp-alpine { background: linear-gradient(180deg, #0f172a 0%, #1e3a5f 28%, #64748b 50%, #f59e0b 62%, #1e293b 64%, #0f172a 100%); }
+  .screen.store-mode { background: #f2f2f7 !important; color: #111827; }
+  .screen.store-mode.wp-night { background: #0b0c10 !important; color: #f3f5fa; }
+
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 0 4px;
+    height: 22px;
+    position: relative;
+    color: #fff;
+  }
+  .screen.store-mode:not(.wp-night) .status { color: #111827; }
+  .island {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 78px;
+    height: 20px;
+    background: #000;
+    border-radius: 99px;
+  }
+
+  .ios-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px 10px;
+    margin-top: 14px;
+  }
+  .ios-app {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+  }
+  .ios-ico, .ios-app .ico { width: 52px; height: 52px; border-radius: 12.5px; }
+  .ios-ico { overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.34); }
+  .ios-ico svg { width: 52px; height: 52px; display: block; }
+  .ios-lbl {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.65);
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .ring-a, .ring-b {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    pointer-events: none;
+    transition: opacity .2s;
+  }
+  .ring-a { border: 2.5px dashed var(--green); box-shadow: 0 0 14px rgba(46,229,139,0.55); }
+  .ring-b { border: 2.5px dashed var(--violet); box-shadow: 0 0 14px rgba(167,139,250,0.55); }
+  .screen.blind .ring-a, .screen.blind .ring-b { opacity: 0; }
+
+  .dock {
+    height: 70px;
+    border-radius: 22px;
+    background: rgba(255,255,255,0.22);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 0 8px;
+  }
+  .screen.wp-night .dock { background: rgba(255,255,255,0.11); }
+  .dock .ios-ico, .dock .ico { width: 50px; height: 50px; border-radius: 12px; }
+  .dock .ios-ico svg { width: 50px; height: 50px; }
+  .dock-slot { position: relative; display: flex; align-items: center; justify-content: center; }
+  .dock-slot .ring-a { width: 58px; height: 58px; top: -4px; }
+
+  /* Stress View */
+  .stress-wrap { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
+  .glass-card {
+    background: rgba(15,20,32,0.72);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 16px;
+    padding: 10px 12px;
+    color: #fff;
+  }
+  .gc-lbl { font-size: 10px; color: rgba(255,255,255,0.65); margin-bottom: 7px; font-weight: 600; }
+  .notif-row { display: flex; align-items: center; gap: 10px; }
+  .notif-row .ico { width: 38px; height: 38px; border-radius: 9px; }
+  .notif-txt { flex: 1; min-width: 0; }
+  .notif-t { font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; }
+  .notif-t span { font-size: 10px; font-weight: 500; opacity: .65; }
+  .notif-b { font-size: 11px; opacity: .88; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+  .spot-bar { background: rgba(255,255,255,0.14); border-radius: 10px; padding: 6px 10px; font-size: 11.5px; margin-bottom: 8px; }
+  .folder-row { display: flex; align-items: center; gap: 12px; }
+  .mini-folder {
+    width: 78px; height: 78px; border-radius: 18px; background: rgba(255,255,255,0.2);
+    padding: 7px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; flex-shrink: 0;
+  }
+  .mini-folder .ico, .mini-folder .mf-dot { width: 18px; height: 18px; border-radius: 4.5px; }
+  .mf-dot { overflow: hidden; }
+  .mf-dot svg { width: 18px; height: 18px; display: block; }
+  .folder-note { font-size: 11px; line-height: 1.45; color: rgba(255,255,255,0.86); }
+
+  /* Store View */
+  .store-wrap { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 14px; }
+  .store-head { display: flex; align-items: center; gap: 12px; }
+  .store-head .ico { width: 82px; height: 82px; border-radius: 19px; }
+  .store-name { font-size: 17px; font-weight: 800; }
+  .store-sub { font-size: 11.5px; opacity: .68; margin-top: 3px; }
+  .store-get { display: inline-block; margin-top: 8px; background: #007aff; color: #fff; font-size: 12px; font-weight: 700; padding: 4px 18px; border-radius: 99px; }
+  .store-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); text-align: center;
+    padding: 9px 0; border-top: 1px solid rgba(128,128,128,0.22); border-bottom: 1px solid rgba(128,128,128,0.22); font-size: 10px; opacity: .82;
+  }
+  .store-stats b { display: block; font-size: 13px; font-weight: 800; opacity: 1; }
+  .store-preview {
+    flex: 1; border-radius: 18px; background: linear-gradient(155deg, #0f172a, #1d4ed8 52%, #f97316 100%);
+    padding: 14px; color: #fff; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .sp-mid { display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .sp-mid .ico { width: 68px; height: 68px; border-radius: 16px; }
+
+  .toast {
+    position: fixed; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    background: #10b981; color: #052e16; font-size: 12.5px; font-weight: 700;
+    padding: 7px 16px; border-radius: 99px; opacity: 0; pointer-events: none; transition: all .2s; z-index: 99;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1020px) {
+    .wrap { grid-template-columns: 1fr; }
+    .phone-col { position: static; order: -1; }
+    .summary-bar { grid-template-columns: 1fr; }
+    .audit-body { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hdr-in">
+    <div class="brand-title">
+      <h1>V16 模板精修终选台 × iPhone 16 Pro 对比器</h1>
+      <span class="pill-tag">9大模板 35套高清精修 + 00A原样保留</span>
+      <span class="pill-green">10设计 + 8消费者盲测 · 95% 信心验收</span>
+    </div>
+    <nav class="nav-links">
+      <a href="./selected_21_studio.html">← 21款合集模拟器</a>
+      <a href="./selected_logos.html">原始 19 款</a>
+      <a href="./studio.html">官网总展台</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <div class="summary-bar">
+      <div class="sum-card">
+        <div class="st">🎯 S02 重点攻坚（11 套新风格）</div>
+        <p>原版视觉占比仅 <b>39%</b>（85% 无效留白）。10 位设计 Agent 锁定 <b>72–75%</b> 黄金占比与加粗线条，展开暖瓷、午夜日落、松林陶雕、香槟钛、珊瑚、墨绿金、液态玻璃等 11 套质感。</p>
+      </div>
+      <div class="sum-card">
+        <div class="st">🔧 其余 8 模板外科级精修 + 00A 保留</div>
+        <p><b>S19</b> 100% 去笨重 CRT 外框；<b>S01-B</b> 全出血去双圆角；<b>D22</b> 消斜杠防「断网」误读；<b>D03</b> 线宽 2× 加粗；<b>C03/S16/D02/S03</b> 全线放大提质；<b>00A</b> 原样保留三材质。</p>
+      </div>
+      <div class="sum-card">
+        <div class="st">🧪 8 类消费者盲测 + R2 返工复验</div>
+        <p>8 位不同画像消费者匿名打乱盲评 35 标，首轮暴露的 8 处小瑕疵全部 R2 返工并通过 3 位最严苛评委复验；点击下方 <b>🆚 对比优化前</b> 即可在手机同屏对照旧版！</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="tabs" id="mainTabs">
+        <button class="tab active" data-tab="s02">🔥 S02 集中精修<b>11</b></button>
+        <button class="tab" data-tab="top">🏆 消费者高分<b>12</b></button>
+        <button class="tab" data-tab="others">🧩 其余 8 模板<b>24</b></button>
+        <button class="tab" data-tab="all">📦 全部 35 + 00A<b>36</b></button>
+        <button class="tab" data-tab="keep">✨ 保留 00A & 终选<b id="favCnt">0</b></button>
+      </div>
+      <button class="btn-copy-top" id="btnCopyTop">📋 复制终选清单 (0)</button>
+    </div>
+
+    <div id="subBarWrap"></div>
+    <div class="grid" id="grid"></div>
+    <div class="inspector" id="inspector"></div>
+
+    <details class="audit-box">
+      <summary>
+        <span>📊 查看 10 位设计 Agent 诊断 + 8 位消费者 Agent 盲测与 R2 返工实录</span>
+        <span class="hint">点击展开完整验收数据 ▾</span>
+      </summary>
+      <div class="audit-body">
+        <div class="audit-col">
+          <h3>🎨 10 位设计 Agent 模板诊断要点</h3>
+          <div class="audit-list">
+            <div><b>S02（占比主师 + CMF 主管）</b>：实测原图主体仅占 39%×39%，在 iPhone 48px 缩成米粒；统一放大至 72–75%，主线条增粗至 11–13%D，消除单色过闷，探索暖瓷、深空日落、松绿浮雕、香槟钛、液态玻璃等 11 套风格。</div>
+            <div><b>S19（荧光矢量专家）</b>：原版厚重灰色 CRT 电视机壳吃掉一半画幅（内球仅 ~44%）；100% 剔除外壳，全出血纯黑屏呈现精致 P31 模拟荧光地形球，R2 进一步清空杂乱背景十字网格。</div>
+            <div><b>S01-B（掀角入口专家）</b>：原版内置双圆角白边三角 + 暗角偏小；改 100% 全出血画布，掀角扩至 55–60%，R2 彻底清除纸面残留杂点。</div>
+            <div><b>D22（点阵硬件专家）</b>：原版 17×17 点阵在小屏偏挤；优化为 11×11 疏阵并带 3D 球面明度衰减。R2 紧急采纳消费者反馈：取消斜红线（避免「禁止/断网」误读）并补足 10–14% 四周呼吸边距。</div>
+            <div><b>C03 / S16 / D02 / S03 / D03</b>：C03 占比 59%→76% 强化棱镜折射；S16 加宽三彩带间隙防 48px 粘连；D02 占比 50%→74% 并将 3 细浪精简为 1 道利落主浪；S03 清除斜缝杂刺；D03 R2 线宽 2× 加粗成雕塑立体轨；<b>00A 按要求原样保留</b>。</div>
+          </div>
+        </div>
+        <div class="audit-col">
+          <h3>👥 8 位消费者 Agent 匿名盲测 & R2 复验结果</h3>
+          <div class="audit-list">
+            <div><b>全场口碑总冠/亚军</b>：<b>C03-01 曜石晶穹</b>（盲测 7.92 · 5/8 Top8 · 0 瑕疵，3D玩家 9.6 / Z世 9.5 / 白领 9.4）与 <b>C03-02 白瓷琥珀棱镜</b>（7.89 · 5/8 Top8），<b>C03-03 缎钛光环</b>拿下极客 9.6 & 全球 9.4 双第一。</div>
+            <div><b>S02 精修领跑阵营</b>：<b>S02-01 博朗暖瓷黑橘</b>（首轮 S02 #1 · 7.47 · 0 瑕疵）、<b>S02-02 午夜日落金橙</b>（R2 全球 8.8 / Z世 8.2）、<b>S02-05 松林绿米白橘</b>（R2 实用派最高 S02 · 7.9 / 全球 8.5 / Z世 8.4）、<b>S02-04 香槟钛</b>（极客&全球双 8.4）、<b>S02-06 赤陶珊瑚</b>（白领 9.2）、<b>S02-08 液态玻璃</b>（女性 8.9）。</div>
+            <div><b>各模板跨人群爆款</b>：<b>S16-02 午夜 NASA</b>（白领 #1 · 9.5 · 0 瑕疵）、<b>S16-01 景泰蓝金边</b>（5/8 Top8 · 0 瑕疵）、<b>S01B-01 暖砂 60% 大掀</b>（R2 Z世飙至 9.3）、<b>S01B-02 冰晶雪峰</b>（女性 #1 · 9.4）、<b>D02-02 建筑森绿橘日</b>（旅拍 #1 · 9.3 & 实用派 #1 · 8.6）、<b>D22-02 疏阵留白 OLED</b>（R2 Z世 9.0）。</div>
+            <div><b>R2 闭环纠偏（8 项全数修复）</b>：替换了首轮被吐槽像 VPN/Meta 或暗底隐身的 3 款 S02、消除 D22 斜红杠误读、给 D22 补足 10% 边距、去 S01B 杂点、D03 加粗 2 倍、S19 去底网，8 项均获复验跃升，整体交付信心稳定达 <b>95%+</b>。</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <aside class="phone-col">
+    <div class="phone-ctrls">
+      <div class="ctrl-row">
+        <div class="seg">
+          <button class="active" data-pview="home">📱 桌面</button>
+          <button data-pview="stress">🔍 小标</button>
+          <button data-pview="store">🏪 商店</button>
+        </div>
+        <div class="seg">
+          <button class="active" data-wp="day" title="日间晴空壁纸">☀️</button>
+          <button data-wp="night" title="深空暗黑壁纸">🌙</button>
+          <button data-wp="alpine" title="雪山日落壁纸">🏔</button>
+        </div>
+      </div>
+      <div class="ctrl-row">
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
+          <button id="btnPhoneOrig" class="sm-btn" title="并排放上该模板优化前原版">🆚 对比原版</button>
+          <button id="btnBlind" class="sm-btn">🙈 盲看</button>
+          <button id="btnDock" class="sm-btn">Dock测</button>
+        </div>
+        <label style="font-size:11px;color:#98a2b7;display:flex;align-items:center;gap:4px">
+          名:<input id="inpName" class="name-input" maxlength="10" value="探索" placeholder="留空" />
+        </label>
+      </div>
+    </div>
+
+    <div style="width:100%;display:flex;justify-content:space-between;font-size:11.5px;color:#98a2b7;padding:0 4px">
+      <span id="phoneMeta">📱 主屏 · <b style="color:#fff">S02-01</b></span>
+      <span id="phoneSub" style="color:#5eead4">点击左侧图标实时上机</span>
+    </div>
+
+    <div class="iphone">
+      <div class="screen wp-day" id="phoneScreen"></div>
+    </div>
+  </aside>
+</main>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const ORIG_META = {
+  "ORIG_S02":  { tmpl:"S02",   img:"./logo_v5/s02_fluid_glyph_loop.webp",      label:"S02原版",   note:"优化前 S02（仅占 39%，四周留白高达 85%）" },
+  "ORIG_D22":  { tmpl:"D22",   img:"./logo_v14/d22.webp",                      label:"D22原版",   note:"优化前 D22（17×17 点阵略密）" },
+  "ORIG_S03":  { tmpl:"S03",   img:"./logo_v5/s03_razor_star_slash.webp",      label:"S03原版",   note:"优化前 S03（斜缝旁有细碎副刺）" },
+  "ORIG_D03":  { tmpl:"D03",   img:"./logo_studio/dumbar_03_tempo_white.webp", label:"D03原版",   note:"优化前 D03（50% 占比 + 极细线 48px 发虚）" },
+  "ORIG_C03":  { tmpl:"C03",   img:"./logo_studio/collins_03_horizon.webp",    label:"C03原版",   note:"优化前 C03（59% 占比偏小、外缘暗淡）" },
+  "ORIG_S19":  { tmpl:"S19",   img:"./logo_v5/s19_crt_phosphor_globe.webp",    label:"S19原版",   note:"优化前 S19（带厚重 CRT 外框，内球仅 ~44%）" },
+  "ORIG_S01B": { tmpl:"S01-B", img:"./logo_final5/s01_matte.jpg",              label:"S01-B原版", note:"优化前 S01-B（内置双圆角白边 + 暗角偏小）" },
+  "ORIG_S16":  { tmpl:"S16",   img:"./logo_v5/s16_retro_space_worm.webp",      label:"S16原版",   note:"优化前 S16（带隙偏窄、纸底偏平）" },
+  "ORIG_D02":  { tmpl:"D02",   img:"./logo_v14/d02.webp",                      label:"D02原版",   note:"优化前 D02（50% 占比 + 3 条细密波浪）" }
+};
+const ORIG_BY_TMPL = {
+  "S02":"ORIG_S02", "D22":"ORIG_D22", "S03":"ORIG_S03", "D03":"ORIG_D03",
+  "C03":"ORIG_C03", "S19":"ORIG_S19", "S01-B":"ORIG_S01B", "S16":"ORIG_S16", "D02":"ORIG_D02"
+};
+
+const ITEMS = [
+  /* S02 Deep Focus (11) */
+  { id:"S02-01", tmpl:"S02", short:"博朗暖瓷黑橘", title:"S02-01 · 博朗暖瓷黑橘珐琅（S02 盲测 #1）", img:"./logo_v16/s02_01.webp", top:true, badge:"gold", btxt:"S02#1", sc:"均分 7.47",
+    desc:"占比由 39% 提至 72%！8 位消费者盲测 S02 总第 1（0 瑕疵），暖瓷底炭黑雕塑带配赤陶橘交叉光桥，全球用户 8.6。" },
+  { id:"S02-02", tmpl:"S02", short:"午夜日落金橙", title:"S02-02 · 午夜深蓝 × 日落金橙立体（R2 精修）", img:"./logo_v16/s02_02.webp", top:true, badge:"r2", btxt:"R2新", sc:"全球 8.8",
+    desc:"R2 精修新王牌（全球 8.8 / Z世 8.2 / 实用 7.1）！午夜深蓝衬托暖金橙 3D 莫比乌斯环，深浅壁纸零死角。" },
+  { id:"S02-05", tmpl:"S02", short:"松林绿米白橘", title:"S02-05 · 深森松绿 × 暖米白橘陶浮雕（R2 精修）", img:"./logo_v16/s02_05.webp", top:true, badge:"r2", btxt:"R2新", sc:"实用 7.9",
+    desc:"R2 实用派最高分 S02（全球 8.5 / Z世 8.4 / 实用 7.9）！松林绿底配米白浮雕与赤陶橘桥，耐看零工具味。" },
+  { id:"S02-03", tmpl:"S02", short:"白瓷棱镜光桥", title:"S02-03 · 暖白瓷浮雕 × 冰蓝暖金光桥（R2 精修）", img:"./logo_v16/s02_03.webp", top:false, badge:"r2", btxt:"R2新", sc:"Z世 8.6",
+    desc:"静奢美术馆风（Z世 8.6）！哑光白瓷浮雕雕塑中心嵌入透明蓝金折射光桥，温柔高级。" },
+  { id:"S02-04", tmpl:"S02", short:"CNC香槟钛曜石", title:"S02-04 · CNC 拉丝香槟钛 × 黑曜石", img:"./logo_v16/s02_04.webp", top:true, badge:"", btxt:"", sc:"双 8.4",
+    desc:"极客 & 全球用户双 8.4（0 瑕疵）！iPhone Pro 原色钛级拉丝倒角，彻底消除暗底隐身。" },
+  { id:"S02-06", tmpl:"S02", short:"赤陶珊瑚旗舰", title:"S02-06 · 赤陶珊瑚国民旗舰微浮雕", img:"./logo_v16/s02_06.webp", top:false, badge:"", btxt:"", sc:"白领 9.2",
+    desc:"一线白领 9.2 / 实用派 7.2！Airbnb 级高饱和暖珊瑚底，80 个 App 桌面 0.2 秒精准定位。" },
+  { id:"S02-07", tmpl:"S02", short:"英伦墨绿18K金", title:"S02-07 · 英伦墨绿 × 18K 拉丝奢金", img:"./logo_v16/s02_07.webp", top:false, badge:"", btxt:"", sc:"旅拍 8.3",
+    desc:"旅拍 8.3 / 女性 8.1！高级腕表表盘级墨绿配拉丝香槟金，沉稳经典。" },
+  { id:"S02-08", tmpl:"S02", short:"液态玻璃冰蓝", title:"S02-08 · Apple 液态玻璃冰蓝折射", img:"./logo_v16/s02_08.webp", top:false, badge:"", btxt:"", sc:"女性 8.9",
+    desc:"女性用户 8.9（0 瑕疵）！VisionOS 清透水晶折射，浅色桌面轻盈治愈。" },
+  { id:"S02-09", tmpl:"S02", short:"黑底白×朱红轨", title:"S02-09 · 黑底白环 × 朱红莫比双轨", img:"./logo_v16/s02_09.webp", top:false, badge:"", btxt:"", sc:"强对比",
+    desc:"球环（纯白）与莫比乌斯环（朱红）双色穿插分离，高反差瑞士现代主义。" },
+  { id:"S02-10", tmpl:"S02", short:"瑞士粗线象牙", title:"S02-10 · 瑞士粗线象牙纯黑（原版比例直修）", img:"./logo_v16/s02_10.webp", top:false, badge:"", btxt:"", sc:"74%基准",
+    desc:"忠实保留原版 S02 极简黑白基因，将占比由 39% 提至 74%、线宽加粗至 11.5%D，48px 零断裂。" },
+  { id:"S02-11", tmpl:"S02", short:"瑞士粗线极黑", title:"S02-11 · 瑞士粗线极黑纯白（暗黑纯矢量）", img:"./logo_v16/s02_11.webp", top:false, badge:"", btxt:"", sc:"暗黑矢量",
+    desc:"74% 填充暗黑反色纯矢量，全球用户 7.3，适配深色主题与硬件蚀刻。" },
+
+  /* C03 (3) */
+  { id:"C03-01", tmpl:"C03", short:"曜石晶穹76%", title:"C03-01 · 曜石晶穹 76% 强化（全场盲测总冠）", img:"./logo_v16/c03_01.webp", top:true, badge:"gold", btxt:"总冠", sc:"均分 7.92",
+    desc:"8 位消费者盲测全场总第 1（5/8 Top8 · 0 瑕疵）！3D 玩家 9.6 / Z世 9.5 / 白领 9.4 / 极客 9.3 / 全球 9.2。" },
+  { id:"C03-02", tmpl:"C03", short:"白瓷琥珀棱镜", title:"C03-02 · 暖白瓷 × 琥珀钴蓝棱镜（全场亚军）", img:"./logo_v16/c03_02.webp", top:true, badge:"gold", btxt:"亚军", sc:"均分 7.89",
+    desc:"8 位消费者总第 2（5/8 Top8）！女性 9.3 / 白领 9.3 / Z世 9.2 / 全球 9.0，静奢美术馆雕塑感。" },
+  { id:"C03-03", tmpl:"C03", short:"缎钛壳×光环", title:"C03-03 · 缎面拉丝钛半球 × 发光星环", img:"./logo_v16/c03_03.webp", top:true, badge:"gold", btxt:"极客#1", sc:"极客 9.6",
+    desc:"极客 #1（9.6）+ 全球 #1（9.4）· 0 瑕疵！CNC 钛金属外壳配冷暖平行光环，48px 双壁纸爆清。" },
+
+  /* S16 (3) */
+  { id:"S16-01", tmpl:"S16", short:"景泰蓝金边带", title:"S16-01 · 博朗景泰蓝金边三彩带", img:"./logo_v16/s16_01.webp", top:true, badge:"gold", btxt:"0瑕疵", sc:"均分 7.27",
+    desc:"5/8 评委 Top8 · 0 瑕疵！奶油陶底配香槟金掐丝三色琉璃釉带，温暖高级如实体胸针。" },
+  { id:"S16-02", tmpl:"S16", short:"午夜深空NASA", title:"S16-02 · 午夜深空 70s NASA 三彩带", img:"./logo_v16/s16_02.webp", top:true, badge:"gold", btxt:"白领#1", sc:"白领 9.5",
+    desc:"一线白领 #1（9.5）+ 全球 8.8 · 0 瑕疵！深蓝夜空与日落橙金强烈冷暖碰撞，深浅桌面极抓眼。" },
+  { id:"S16-03", tmpl:"S16", short:"瑞士复古粗带", title:"S16-03 · 瑞士复古粗带象牙精修版", img:"./logo_v16/s16_03.webp", top:false, badge:"", btxt:"", sc:"旅拍 8.9",
+    desc:"旅拍 8.9 / 白领 8.6 · 0 瑕疵！加粗带体与 3:1 间隙，48px 绝不粘连。" },
+
+  /* S01-B (3) */
+  { id:"S01B-01", tmpl:"S01-B", short:"暖砂纸60%大掀", title:"S01B-01 · 暖砂纸 60% 大掀 × 日照雪山（R2 精修）", img:"./logo_v16/s01b_01.webp", top:true, badge:"r2", btxt:"Z世9.3", sc:"Z世 9.3",
+    desc:"100% 全出血零双圆角！R2 彻底清除纸面残留杂点并将掀角扩至 60%，Z 世代飙至 9.3、全球 8.2。" },
+  { id:"S01B-02", tmpl:"S01-B", short:"冰晶磨砂雪峰", title:"S01B-02 · 冰晶磨砂玻璃大掀 × 翠蓝雪峰", img:"./logo_v16/s01b_02.webp", top:false, badge:"", btxt:"", sc:"女性 9.4",
+    desc:"女性用户全场 #1（9.4）+ 3D 玩家 8.8！VisionOS 磨砂玻璃掀开真实雪山峡湾。" },
+  { id:"S01B-03", tmpl:"S01-B", short:"黑曜缎钛金网", title:"S01B-03 · 黑曜缎面钛大掀 × 金青地形网", img:"./logo_v16/s01b_03.webp", top:false, badge:"", btxt:"", sc:"3D 9.0",
+    desc:"3D 玩家 9.0 / 硬件极客 8.0！径向拉丝黑钛卷开露出 3D 发光金青等高网格。" },
+
+  /* D02 (3) */
+  { id:"D02-01", tmpl:"D02", short:"松绿陶釉纸雕", title:"D02-01 · 松绿陶釉立体纸雕山海", img:"./logo_v16/d02_01.webp", top:true, badge:"gold", btxt:"0瑕疵", sc:"均分 7.10",
+    desc:"4/8 Top8 · 0 瑕疵！白领 9.1 / 女性 8.8 / 旅拍 8.6 / 实用派 8.2，温和高级零挑剔。" },
+  { id:"D02-02", tmpl:"D02", short:"建筑森绿橘日", title:"D02-02 · 建筑森绿断环 × 陶土橘日", img:"./logo_v16/d02_02.webp", top:true, badge:"gold", btxt:"旅拍#1", sc:"旅拍 9.3",
+    desc:"旅拍 #1（9.3）+ 实用派 #1（8.6）· 0 瑕疵！占比 50%→74%，3 细浪精简为单粗浪，48px 极锐。" },
+  { id:"D02-03", tmpl:"D02", short:"曜石冰薄荷标", title:"D02-03 · 曜石冰薄荷无框极简山海", img:"./logo_v16/d02_03.webp", top:false, badge:"", btxt:"", sc:"北欧暗风",
+    desc:"去外框北欧暗色编辑风，74% 极简雪峰配一笔冰薄荷海浪。" },
+
+  /* D22 (3) */
+  { id:"D22-01", tmpl:"D22", short:"CNC水平红赤道", title:"D22-01 · CNC 玻璃水平红赤道点阵（R2 精修）", img:"./logo_v16/d22_01.webp", top:false, badge:"r2", btxt:"R2修", sc:"Z世 7.8",
+    desc:"R2 采纳 8 位消费者反馈：取消斜红杠（彻底消除「禁用/断网」误读）并留足 14% 呼吸边距！" },
+  { id:"D22-02", tmpl:"D22", short:"疏阵3D球光OLED", title:"D22-02 · 11×11 疏阵 3D 球光 OLED（R2 留白）", img:"./logo_v16/d22_02.webp", top:false, badge:"r2", btxt:"Z世9.0", sc:"Z世 9.0",
+    desc:"Z 世代复验打出 9.0 高分！R2 补足 10% 呼吸边距彻底不贴圆角，3D 球面明度衰减极锐。" },
+  { id:"D22-03", tmpl:"D22", short:"博朗暖陶点阵", title:"D22-03 · 博朗暖白陶瓷实体点阵日光版", img:"./logo_v16/d22_03.webp", top:false, badge:"", btxt:"", sc:"Z世 8.5",
+    desc:"Z 世代 8.5 / 硬件极客 7.3！Dieter Rams 暖陶微孔面板配黑陶实点与国际橘红赤道。" },
+
+  /* S03 (3) */
+  { id:"S03-01", tmpl:"S03", short:"CNC钛香槟斜缝", title:"S03-01 · CNC 倒角拉丝钛 × 香槟金斜缝", img:"./logo_v16/s03_01.webp", top:false, badge:"", btxt:"", sc:"极客 8.2",
+    desc:"极客 8.2 / 3D 玩家 8.0！彻底删除原版杂碎细刺，8% 斜缝镀香槟金倒角光。" },
+  { id:"S03-02", tmpl:"S03", short:"液态钻切星芒", title:"S03-02 · Liquid Glass 钻切棱镜星芒", img:"./logo_v16/s03_02.webp", top:false, badge:"", btxt:"", sc:"3D 8.5",
+    desc:"3D 玩家 8.5！高折射钻切晶面配微青/琥珀色散裂隙，48px 轮廓利落。" },
+  { id:"S03-03", tmpl:"S03", short:"皇家钴蓝扁平", title:"S03-03 · 瑞士皇家钴蓝无噪扁平星", img:"./logo_v16/s03_03.webp", top:false, badge:"", btxt:"", sc:"极简锐利",
+    desc:"彻底清除斜缝细刺噪点，深皇家蓝底配纯白双半星，48px 双壁纸极清。" },
+
+  /* D03 (3) */
+  { id:"D03-01", tmpl:"D03", short:"粗体雕塑钴蓝轨", title:"D03-01 · 粗体雕塑瑞士钴蓝轨（R2 2× 加粗）", img:"./logo_v16/d03_01.webp", top:false, badge:"r2", btxt:"R2修", sc:"全球 7.4",
+    desc:"R2 将原版 48px 隐形细线加粗 2 倍并精简至 3 组立体轨环，全球 7.4 / 实用派跃升至 6.4！" },
+  { id:"D03-02", tmpl:"D03", short:"曜黑天青熔橙轨", title:"D03-02 · 曜黑钛银 × 天青熔橙发光轨", img:"./logo_v16/d03_02.webp", top:false, badge:"", btxt:"", sc:"74%暗光",
+    desc:"占比由 50% 扩至 74%，暗黑钛银经纬环内嵌天青→熔橙发光主轨。" },
+  { id:"D03-03", tmpl:"D03", short:"拉丝钛水晶陀螺", title:"D03-03 · 拉丝钛金属 × 水晶芯蓝槽陀螺仪", img:"./logo_v16/d03_03.webp", top:false, badge:"", btxt:"", sc:"极客 7.8",
+    desc:"硬件极客 7.8！3 组实体 CNC 钛环环抱磨砂水晶球芯，主环嵌亮钴蓝釉槽。" },
+
+  /* S19 Frameless (3) */
+  { id:"S19-01", tmpl:"S19", short:"无框高纯荧光球", title:"S19-01 · 无框高纯 P31 荧光地形球（R2 去杂网）", img:"./logo_v16/s19_01.webp", top:false, badge:"r2", btxt:"无框R2", sc:"纯无框",
+    desc:"严格按你的要求彻底去掉笨重 CRT 外框！R2 进一步清空杂乱背景十字网，保留最纯粹的荧光绿地形示波美学。" },
+  { id:"S19-02", tmpl:"S19", short:"无框青绿×琥珀", title:"S19-02 · 无框双通道青绿 × 暖琥珀示波球", img:"./logo_v16/s19_02.webp", top:false, badge:"", btxt:"无框", sc:"极客 7.9",
+    desc:"硬件极客 7.9 / 3D 玩家 7.8！无框全幅泰克双通道示波美学，青绿经纬球叠加暖琥珀山脊波。" },
+  { id:"S19-03", tmpl:"S19", short:"无框极简雪脊波", title:"S19-03 · 无框极简高反差雪脊单波", img:"./logo_v16/s19_03.webp", top:false, badge:"", btxt:"无框", sc:"极客 7.5",
+    desc:"硬件极客 7.5！无框深黑底精简波层，炽白雪峰波形与翠绿经纬清晰分层。" },
+
+  /* Preserved 00A Untouched */
+  { id:"00A", tmpl:"00A", short:"原版保留精灵", title:"00A · 圆润山丘百变精灵（按要求原样保留不做优化）", isSvg:true, top:false, badge:"keep", btxt:"原样保留", sc:"真三材质",
+    desc:"严格按你的要求完整保留原版不做任何改动，可自由切换哑光 / 金属 / 玻璃三材质，同台放入 iPhone 对比。" }
+];
+
+const BY_ID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+const OTHER_TMPLS = ["ALL","C03","S16","S01-B","D02","D22","S03","D03","S19"];
+const ALL_TMPLS = ["ALL","S02","C03","S16","S01-B","D02","D22","S03","D03","S19","00A"];
+
+const state = {
+  tab: "s02",
+  subFilter: "ALL",
+  selA: "S02-01",
+  selB: null,
+  origCompare: false,
+  mat00A: "matte",
+  pview: "home",
+  wp: "day",
+  blind: false,
+  inDock: false,
+  appName: "探索",
+  favs: new Set()
+};
+
+function build00ASVG(mat, uid) {
+  const d = "M60 22 C72 22 79 30 83 39 C89 44 99 50 98 62 C97 73 90 79 92 86 C94 94 84 100 73 98 C66 96 63 93 60 93 C56 93 52 98 43 98 C32 98 24 91 25 82 C26 75 20 69 22 59 C24 48 34 45 40 38 C45 30 50 22 60 22 Z";
+  if (mat === "metallic") return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}m" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFF" stop-opacity=".92"/><stop offset="22%" stop-color="#B9DDF0"/><stop offset="58%" stop-color="#6FA8C8"/><stop offset="88%" stop-color="#497B9B"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}m)" stroke="#B9DDF0" stroke-opacity=".55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+  if (mat === "glass") return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}g" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFF" stop-opacity=".62"/><stop offset="40%" stop-color="#B9DDF0" stop-opacity=".46"/><stop offset="78%" stop-color="#6FA8C8" stop-opacity=".35"/><stop offset="100%" stop-color="#E5B776" stop-opacity=".48"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}g)" stroke="#B9DDF0" stroke-width="2"/><ellipse cx="52" cy="36" rx="12" ry="5" transform="rotate(-14 52 36)" fill="#FFF" opacity=".36"/><circle cx="49" cy="56" r="2.5" fill="#FFF"/><circle cx="71" cy="56" r="2.5" fill="#FFF"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFF" stroke-width="2.3" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FBF9F4"/><stop offset="100%" stop-color="#EFECE2"/></linearGradient><linearGradient id="${uid}f" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#B9DDF0"/><stop offset="48%" stop-color="#6FA8C8"/><stop offset="100%" stop-color="#497B9B"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}f)"/><circle cx="49" cy="56" r="2.6" fill="#141619"/><circle cx="71" cy="56" r="2.6" fill="#141619"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#141619" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+}
+
+let seq = 0;
+function iconHtml(id, extra = "") {
+  if (id === "00A") return `<div class="ico ${extra}">${build00ASVG(state.mat00A, "s" + (++seq))}</div>`;
+  if (ORIG_META[id]) {
+    const o = ORIG_META[id];
+    return `<div class="ico ${extra}"><img src="${o.img}" alt="${o.label}" loading="lazy"/></div>`;
+  }
+  const it = BY_ID[id];
+  return `<div class="ico ${extra}"><img src="${it.img}" alt="${it.id}" loading="lazy"/></div>`;
+}
+
+function getEffectiveB() {
+  if (state.origCompare) {
+    const it = BY_ID[state.selA];
+    if (it && ORIG_BY_TMPL[it.tmpl]) return ORIG_BY_TMPL[it.tmpl];
+  }
+  return state.selB;
+}
+
+function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+const IOS_SVGS = {
+  photos: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><g transform="translate(30,30)"><ellipse rx="6" ry="13" cy="-12" fill="#ff9500" opacity=".88"/><ellipse rx="6" ry="13" cy="-12" fill="#ffcc00" opacity=".88" transform="rotate(45)"/><ellipse rx="6" ry="13" cy="-12" fill="#34c759" opacity=".88" transform="rotate(90)"/><ellipse rx="6" ry="13" cy="-12" fill="#32ade6" opacity=".88" transform="rotate(135)"/><ellipse rx="6" ry="13" cy="-12" fill="#007aff" opacity=".88" transform="rotate(180)"/><ellipse rx="6" ry="13" cy="-12" fill="#af52de" opacity=".88" transform="rotate(225)"/><ellipse rx="6" ry="13" cy="-12" fill="#ff2d55" opacity=".88" transform="rotate(270)"/><ellipse rx="6" ry="13" cy="-12" fill="#ff3b30" opacity=".88" transform="rotate(315)"/></g></svg>`,
+  weather: `<svg viewBox="0 0 60 60"><defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2563eb"/><stop offset="100%" stop-color="#60a5fa"/></linearGradient></defs><rect width="60" height="60" fill="url(#wg)"/><circle cx="38" cy="22" r="10" fill="#fde047"/><path d="M16 42h24a9 9 0 0 0 1-17.9A12 12 0 0 0 18 27a8 8 0 0 0-2 15z" fill="#fff" opacity=".95"/></svg>`,
+  maps: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#e8f5e9"/><path d="M0 18h60v10H0z" fill="#fbbf24"/><path d="M22 0h10v60H22z" fill="#60a5fa"/><path d="M0 44h60v8H0z" fill="#fff"/><circle cx="39" cy="23" r="10" fill="#2563eb" stroke="#fff" stroke-width="2.5"/><path d="M39 17l5 10-5-2.5-5 2.5z" fill="#fff"/></svg>`,
+  clock: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#18181b"/><circle cx="30" cy="30" r="23" fill="#fff"/><path d="M30 30V15M30 30l11 6" stroke="#111" stroke-width="2.8" stroke-linecap="round"/><path d="M30 30l-9 11" stroke="#ff9500" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="30" r="2.2" fill="#ff9500"/></svg>`,
+  notes: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="60" height="17" fill="#f59e0b"/><path d="M10 27h40M10 37h40M10 47h28" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+  calendar: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><text x="30" y="18" text-anchor="middle" fill="#ef4444" font-size="11" font-weight="800" font-family="sans-serif">FRI</text><text x="30" y="48" text-anchor="middle" fill="#111827" font-size="29" font-weight="300" font-family="sans-serif">18</text></svg>`,
+  camera: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#d4d4d8"/><rect x="11" y="20" width="38" height="26" rx="5" fill="#27272a"/><path d="M22 20l3-5h10l3 5" fill="#27272a"/><circle cx="30" cy="33" r="8.5" fill="#52525b" stroke="#e4e4e7" stroke-width="2"/><circle cx="42" cy="25" r="2" fill="#facc15"/></svg>`,
+  settings: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#8e8e93"/><circle cx="30" cy="30" r="18" fill="none" stroke="#e5e5ea" stroke-width="6" stroke-dasharray="6 4.5"/><circle cx="30" cy="30" r="9" fill="#3a3a3c" stroke="#e5e5ea" stroke-width="3"/></svg>`,
+  store: `<svg viewBox="0 0 60 60"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#2563eb"/></linearGradient></defs><rect width="60" height="60" fill="url(#ag)"/><path d="M30 14L17 44M30 14l13 30M13 36h34" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  music: `<svg viewBox="0 0 60 60"><defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#e11d48"/></linearGradient></defs><rect width="60" height="60" fill="url(#mg)"/><path d="M24 41V20l18-4v21" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="42" r="5" fill="#fff"/><circle cx="38" cy="38" r="5" fill="#fff"/></svg>`,
+  phone: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#22c55e"/><path d="M21 15c2 0 5 6 5 8s-3 3-3 5 5 8 8 9 3-3 5-3 8 3 8 5-3 7-7 7c-10 0-23-13-23-23 0-4 5-8 7-8z" fill="#fff"/></svg>`,
+  safari: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><circle cx="30" cy="30" r="24" fill="#0ea5e9"/><polygon points="30,11 35,30 30,33 25,30" fill="#ef4444"/><polygon points="30,49 25,30 30,27 35,30" fill="#fff"/></svg>`,
+  msg: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#34c759"/><ellipse cx="30" cy="29" rx="18" ry="14" fill="#fff"/><path d="M18 39l-4 7 10-4z" fill="#fff"/></svg>`,
+  wallet: `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#18181b"/><rect x="11" y="15" width="38" height="28" rx="5" fill="#38bdf8"/><rect x="11" y="21" width="38" height="22" rx="4" fill="#f59e0b"/><rect x="11" y="27" width="38" height="18" rx="4" fill="#22c55e"/><rect x="11" y="33" width="38" height="14" rx="4" fill="#e5e7eb"/></svg>`
+};
+
+function cardHtml(it) {
+  const effB = getEffectiveB();
+  const isA = it.id === state.selA;
+  const isB = it.id === effB;
+  let badge = "";
+  if (isB) badge = `<span class="badge-tl vsb">VS</span>`;
+  else if (it.badge && it.btxt) badge = `<span class="badge-tl ${it.badge}">${it.btxt}</span>`;
+  const matsHtml = it.id === "00A" ? `<div class="card-mats">${[["matte","哑光"],["metallic","金属"],["glass","玻璃"]].map(([k, lbl]) =>
+    `<button class="${state.mat00A===k?'active':''}" data-m00="${k}">${lbl}</button>`
+  ).join("")}</div>` : "";
+  return `<div class="card${isA?' sel-a':''}${isB?' sel-b':''}" data-id="${it.id}" title="${esc(it.title)}">
+    ${badge}
+    <button class="star-btn${state.favs.has(it.id)?' on':''}" data-star="${it.id}" title="加入/移出终选夹">★</button>
+    ${iconHtml(it.id)}
+    <div class="cname">${it.id}</div>
+    <div class="csub">${it.short}</div>
+    <span class="cmeta">${it.sc}</span>
+    ${matsHtml}
+  </div>`;
+}
+
+function origCardHtml(origId) {
+  const o = ORIG_META[origId];
+  const isB = getEffectiveB() === origId;
+  return `<div class="card is-orig${isB?' sel-b':''}" data-orig="${origId}" title="${esc(o.note)}">
+    <span class="badge-tl ${isB?'vsb':'orig'}">${isB?'对比中':'原版参照'}</span>
+    ${iconHtml(origId)}
+    <div class="cname">${o.label}</div>
+    <div class="csub">点击上机同屏对比</div>
+    <span class="cmeta orig-m">优化前旧版</span>
+  </div>`;
+}
+
+function renderCatalog() {
+  document.getElementById("favCnt").textContent = state.favs.size;
+  document.getElementById("btnCopyTop").textContent = `📋 复制终选清单 (${state.favs.size})`;
+
+  const subWrap = document.getElementById("subBarWrap");
+  const grid = document.getElementById("grid");
+
+  let html = "";
+  if (state.tab === "s02") {
+    subWrap.innerHTML = `<div class="sub-bar">
+      <span><strong>🔥 S02 集中精修（11 套多质感/风格 + 末尾附原版 39% 参照）</strong> · 占比由 39% 放大至 72–75%</span>
+      <span>点任意图标上右侧 iPhone 16 Pro</span>
+    </div>`;
+    const list = ITEMS.filter(x => x.tmpl === "S02");
+    html = list.map(cardHtml).join("") + origCardHtml("ORIG_S02");
+  } else if (state.tab === "top") {
+    subWrap.innerHTML = `<div class="sub-bar">
+      <span><strong>🏆 8 位消费者 Agent 盲测高分梯队（95% 信心优选 · 12 款）</strong></span>
+      <span>覆盖 S02 / C03 / S16 / S01-B / D02 五大高口碑方向</span>
+    </div>`;
+    html = ITEMS.filter(x => x.top).map(cardHtml).join("");
+  } else if (state.tab === "others" || state.tab === "all") {
+    const pool = state.tab === "others" ? OTHER_TMPLS : ALL_TMPLS;
+    if (!pool.includes(state.subFilter)) state.subFilter = "ALL";
+    const pills = pool.map(t => `<button class="fpill${state.subFilter===t?' active':''}" data-sf="${t}">${t==='ALL'?(state.tab==='others'?'全部 24':'全部 36'):t}</button>`).join("");
+    subWrap.innerHTML = `<div class="sub-bar">
+      <div class="pill-row">${pills}</div>
+      <span>选中单个模板时自动在末尾附上「优化前原版」参照卡片</span>
+    </div>`;
+    subWrap.querySelectorAll("[data-sf]").forEach(b => b.onclick = () => { state.subFilter = b.getAttribute("data-sf"); renderCatalog(); });
+
+    let list = state.tab === "others" ? ITEMS.filter(x => x.tmpl !== "S02" && x.tmpl !== "00A") : ITEMS;
+    if (state.subFilter !== "ALL") list = list.filter(x => x.tmpl === state.subFilter);
+    const origCard = (state.subFilter !== "ALL" && ORIG_BY_TMPL[state.subFilter]) ? origCardHtml(ORIG_BY_TMPL[state.subFilter]) : "";
+    html = list.map(cardHtml).join("") + origCard;
+  } else {
+    subWrap.innerHTML = `<div class="sub-bar">
+      <span><strong>✨ 原版保留 00A（按要求不做优化）+ 你的终选收藏（${state.favs.size} 款）</strong></span>
+      <span>点击任意图标右上角 ★ 即可加入终选</span>
+    </div>`;
+    const favItems = ITEMS.filter(x => state.favs.has(x.id) && x.id !== "00A");
+    html = cardHtml(BY_ID["00A"]) + favItems.map(cardHtml).join("");
+  }
+
+  grid.innerHTML = html;
+
+  grid.querySelectorAll("[data-star]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const id = btn.getAttribute("data-star");
+      if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+      renderAll();
+    });
+  });
+
+  grid.querySelectorAll("[data-m00]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      state.mat00A = btn.getAttribute("data-m00");
+      state.selA = "00A";
+      renderAll();
+    });
+  });
+
+  grid.querySelectorAll(".card[data-id]").forEach(c => {
+    c.addEventListener("click", () => {
+      const id = c.getAttribute("data-id");
+      state.selA = id;
+      if (state.selB === id) state.selB = null;
+      renderAll();
+    });
+  });
+
+  grid.querySelectorAll(".card[data-orig]").forEach(c => {
+    c.addEventListener("click", () => {
+      const oid = c.getAttribute("data-orig");
+      state.origCompare = false;
+      state.selB = (state.selB === oid) ? null : oid;
+      showToast(state.selB ? `已将 ${ORIG_META[oid].label} 并排放上右侧 iPhone 对比！` : "已取消原版并排");
+      renderAll();
+    });
+  });
+}
+
+function renderInspector() {
+  const it = BY_ID[state.selA];
+  const isFav = state.favs.has(it.id);
+  const hasOrig = Boolean(ORIG_BY_TMPL[it.tmpl]);
+  const effB = getEffectiveB();
+  const isCustomVS = !state.origCompare && Boolean(state.selB);
+
+  const matBtns = it.id === "00A"
+    ? [["matte","哑光"],["metallic","金属"],["glass","玻璃"]].map(([k,l]) =>
+        `<button class="act${state.mat00A===k?' orig-btn on':''}" data-im00="${k}">${l}</button>`
+      ).join("")
+    : "";
+
+  const origBtn = hasOrig
+    ? `<button class="act orig-btn${state.origCompare?' on':''}" id="btnInspOrig">${state.origCompare?'✓ 正在对比原版':'🆚 对比优化前原版'}</button>`
+    : "";
+
+  document.getElementById("inspector").innerHTML = `
+    <div class="scales" title="72px / 40px / 22px 真实多尺寸检查">
+      ${iconHtml(it.id, "s72")}
+      ${iconHtml(it.id, "s40")}
+      ${iconHtml(it.id, "s22")}
+    </div>
+    <div class="insp-info">
+      <h2>${esc(it.title)} <span class="pill-tag">${esc(it.sc)}</span></h2>
+      <p>${esc(it.desc)}${effB && ORIG_META[effB] ? `<br><span style="color:#86efac">🆚 对比中：右侧 iPhone 同步展示 ${esc(ORIG_META[effB].note)}</span>` : ""}</p>
+    </div>
+    <div class="insp-acts">
+      ${matBtns}
+      ${origBtn}
+      <button class="act vs${isCustomVS?' on':''}" id="btnVS">${isCustomVS?'✕ 取消VS ('+esc(ORIG_META[state.selB]?ORIG_META[state.selB].label:state.selB)+')':'⚡ VS任意双标'}</button>
+      <button class="act${isFav?' star-on':''}" id="btnFav">${isFav?'★ 已在终选':'☆ 加入终选'}</button>
+    </div>
+  `;
+
+  document.querySelectorAll("[data-im00]").forEach(b => b.onclick = () => { state.mat00A = b.getAttribute("data-im00"); renderAll(); });
+
+  const bOrig = document.getElementById("btnInspOrig");
+  if (bOrig) bOrig.onclick = () => {
+    state.origCompare = !state.origCompare;
+    if (state.origCompare) state.selB = null;
+    renderAll();
+  };
+
+  document.getElementById("btnVS").onclick = () => {
+    if (!state.origCompare && state.selB) { state.selB = null; renderAll(); return; }
+    state.origCompare = false;
+    const alt = ITEMS.find(x => x.id !== state.selA && x.top) || ITEMS[0];
+    state.selB = alt.id;
+    showToast(`已开启双标同屏：${state.selA} vs ${state.selB}（点击原版卡片可切原版）`);
+    renderAll();
+  };
+
+  document.getElementById("btnFav").onclick = () => {
+    if (state.favs.has(it.id)) state.favs.delete(it.id); else state.favs.add(it.id);
+    renderAll();
+  };
+}
+
+function appTile(svg, lbl) {
+  return `<div class="ios-app"><div class="ios-ico">${svg}</div><div class="ios-lbl">${lbl}</div></div>`;
+}
+function candTile(id, lbl, ring) {
+  return `<div class="ios-app"><div class="${ring}"></div>${iconHtml(id)}<div class="ios-lbl">${esc(lbl)}</div></div>`;
+}
+
+function renderPhone() {
+  const scr = document.getElementById("phoneScreen");
+  const nameA = state.appName.trim() || "探索";
+  const effB = getEffectiveB();
+  const hasOrig = Boolean(ORIG_BY_TMPL[BY_ID[state.selA].tmpl]);
+  const bLabel = effB ? (ORIG_META[effB] ? ORIG_META[effB].label : effB) : "";
+
+  const btnPO = document.getElementById("btnPhoneOrig");
+  btnPO.classList.toggle("on", state.origCompare && hasOrig);
+  btnPO.style.opacity = hasOrig ? "1" : "0.4";
+  document.getElementById("btnBlind").classList.toggle("on", state.blind);
+  document.getElementById("btnDock").classList.toggle("on", state.inDock);
+
+  const vName = state.pview === "home" ? "主屏" : (state.pview === "stress" ? "通知小标" : "商店");
+  document.getElementById("phoneMeta").innerHTML = effB
+    ? `📱 ${vName} · <b style="color:#6ee7b7">${state.selA}</b> vs <b style="color:#c4b5fd">${bLabel}</b>`
+    : `📱 ${vName} · <b style="color:#fff">${state.selA}</b>`;
+  document.getElementById("phoneSub").textContent = (state.origCompare && hasOrig) ? "优化前后实时同屏" : "点击左侧图标实时上机";
+
+  scr.className = `screen wp-${state.wp}` + (state.blind ? " blind" : "") + (state.pview === "store" ? " store-mode" : "");
+  const status = `<div class="status"><span>9:41</span><div class="island"></div><span>5G 100%</span></div>`;
+
+  if (state.pview === "home") {
+    const slot6 = state.inDock ? appTile(IOS_SVGS.calendar, "日历") : candTile(state.selA, nameA, "ring-a");
+    const slot7 = effB ? candTile(effB, bLabel, "ring-b") : appTile(IOS_SVGS.camera, "相机");
+    const grid = `<div class="ios-grid">
+      ${appTile(IOS_SVGS.photos, "照片")}${appTile(IOS_SVGS.weather, "天气")}${appTile(IOS_SVGS.calendar, "日历")}${appTile(IOS_SVGS.maps, "地图")}
+      ${appTile(IOS_SVGS.notes, "备忘录")}${slot6}${slot7}${appTile(IOS_SVGS.clock, "时钟")}
+      ${appTile(IOS_SVGS.store, "App Store")}${appTile(IOS_SVGS.wallet, "钱包")}${appTile(IOS_SVGS.music, "音乐")}${appTile(IOS_SVGS.settings, "设置")}
+    </div>`;
+    const dock2 = state.inDock
+      ? `<div class="dock-slot"><div class="ring-a"></div>${iconHtml(state.selA)}</div>`
+      : `<div class="ios-ico">${IOS_SVGS.safari}</div>`;
+    const dock = `<div class="dock"><div class="ios-ico">${IOS_SVGS.phone}</div>${dock2}<div class="ios-ico">${IOS_SVGS.msg}</div><div class="ios-ico">${IOS_SVGS.music}</div></div>`;
+    scr.innerHTML = `${status}<div style="flex:1">${grid}</div>${dock}`;
+  } else if (state.pview === "stress") {
+    scr.innerHTML = `${status}
+      <div class="stress-wrap">
+        <div class="glass-card">
+          <div class="gc-lbl">🔍 Spotlight 搜索 · 38px 辨识测试</div>
+          <div class="spot-bar">🔍 ${esc(nameA)}</div>
+          <div class="notif-row">
+            ${iconHtml(state.selA)}
+            <div class="notif-txt">
+              <div class="notif-t">${esc(nameA)} <span>${state.selA}</span></div>
+              <div class="notif-b">真实 3D 世界 · 随时步入探索</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="gc-lbl">🔔 锁屏推送通知 · 38px 实测</div>
+          <div class="notif-row">
+            ${iconHtml(state.selA)}
+            <div class="notif-txt">
+              <div class="notif-t">${esc(nameA)} <span>刚刚</span></div>
+              <div class="notif-b">雪山日出 3D 现场已就绪，点击进入</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          <div class="gc-lbl">📁 文件夹极限 18px 压力测</div>
+          <div class="folder-row">
+            <div class="mini-folder">
+              <div class="mf-dot">${IOS_SVGS.photos}</div><div class="mf-dot">${IOS_SVGS.weather}</div><div class="mf-dot">${IOS_SVGS.maps}</div>
+              <div class="mf-dot">${IOS_SVGS.notes}</div>${iconHtml(state.selA)}<div class="mf-dot">${IOS_SVGS.camera}</div>
+              <div class="mf-dot">${IOS_SVGS.clock}</div><div class="mf-dot">${IOS_SVGS.music}</div><div class="mf-dot">${IOS_SVGS.settings}</div>
+            </div>
+            <div class="folder-note">正中为 <b>${state.selA}</b> 缩至 18px 的真实辨识度${effB ? `，可切换对比 ${bLabel}` : ""}。</div>
+          </div>
+        </div>
+      </div>`;
+  } else {
+    scr.innerHTML = `${status}
+      <div class="store-wrap">
+        <div class="store-head">
+          ${iconHtml(state.selA)}
+          <div>
+            <div class="store-name">${esc(nameA)}</div>
+            <div class="store-sub">真实 3D 世界 · 随时步入</div>
+            <span class="store-get">获取</span>
+          </div>
+        </div>
+        <div class="store-stats">
+          <div><b>4.9 ★</b>1.2万评分</div>
+          <div><b>#1</b>旅游探索</div>
+          <div><b>4+</b>年龄</div>
+        </div>
+        <div class="store-preview">
+          <div style="font-size:10.5px;opacity:.78">App Store 商店货架</div>
+          <div class="sp-mid">
+            ${iconHtml(state.selA)}
+            ${effB ? `<span style="font-size:12px;font-weight:800;opacity:.75">VS</span>${iconHtml(effB)}` : ""}
+          </div>
+          <div style="font-size:11px;font-weight:700;text-align:center">${effB ? `${state.selA} vs ${bLabel}` : `${state.selA} · 商店主视觉`}</div>
+        </div>
+      </div>`;
+  }
+}
+
+function renderAll() { renderCatalog(); renderInspector(); renderPhone(); }
+
+let tt;
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(tt);
+  tt = setTimeout(() => el.classList.remove("show"), 2000);
+}
+
+document.querySelectorAll("#mainTabs .tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll("#mainTabs .tab").forEach(x => x.classList.remove("active"));
+  t.classList.add("active");
+  state.tab = t.getAttribute("data-tab");
+  state.subFilter = "ALL";
+  renderCatalog();
+});
+
+document.querySelectorAll("[data-pview]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-pview]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.pview = b.getAttribute("data-pview");
+  renderPhone();
+});
+
+document.querySelectorAll("[data-wp]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-wp]").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.wp = b.getAttribute("data-wp");
+  renderPhone();
+});
+
+document.getElementById("btnPhoneOrig").onclick = () => {
+  const it = BY_ID[state.selA];
+  if (!ORIG_BY_TMPL[it.tmpl]) { showToast("00A 为原样保留图标，无修改对照版"); return; }
+  state.origCompare = !state.origCompare;
+  if (state.origCompare) state.selB = null;
+  renderAll();
+};
+
+document.getElementById("btnBlind").onclick = () => { state.blind = !state.blind; renderPhone(); };
+document.getElementById("btnDock").onclick = () => { state.inDock = !state.inDock; renderPhone(); };
+document.getElementById("inpName").addEventListener("input", e => { state.appName = e.target.value; renderPhone(); });
+
+document.getElementById("btnCopyTop").onclick = () => {
+  const arr = [...state.favs];
+  const pick = arr.length ? arr : [state.selA];
+  const txt = "我从 V16 模板精修终选台锁定了以下图标：\n" + pick.map(id => {
+    const it = BY_ID[id];
+    const ex = id === "00A" ? `（材质：${state.mat00A}）` : "";
+    return `- ${it.id} (${it.title})${ex}`;
+  }).join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => showToast(`已复制 ${pick.length} 款终选清单！`), () => showToast("已整理：" + pick.join(", ")));
+  } else {
+    showToast("已锁定：" + pick.join(", "));
+  }
+};
+
+renderAll();
+</script>
+</body>
+</html>
