@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050609" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — P3 · 现实版 Earth Online 活体地球仪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #050609;
+      --surface: #0b0d14;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.68);
+      --dim: rgba(245, 245, 241, 0.42);
+      --hair: rgba(245, 245, 241, 0.12);
+      --hair-s: rgba(245, 245, 241, 0.25);
+      --gold: #e7c58c;
+      --cyan: #7dd3fc;
+      --ok: #34d399;
+      --shell: 1340px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 62px;
+      border-bottom: 1px solid var(--hair);
+      background: rgba(5, 6, 9, 0.82); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; transition: color .15s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-btn { border: 1px solid var(--hair-s); background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+    .lang-btn:hover { color: #fff; border-color: #fff; }
+    a.nav-cta {
+      text-decoration: none; background: #f5f5f1; color: #050609;
+      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+
+    /* HERO: 3D REFRACTIVE GLASS EARTH GLOBE + FLOATING LIVE PRODUCT PREVIEW CARD */
+    .hero {
+      position: relative; min-height: 100svh; padding-top: 62px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: radial-gradient(ellipse 62% 58% at 38% 52%, rgba(56, 130, 246, 0.14), #050609 74%);
+    }
+    #globe-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; cursor: grab; }
+    #globe-gl:active { cursor: grabbing; }
+
+    .hero-top {
+      position: relative; z-index: 8; padding-top: 24px; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    }
+    .ht-l { max-width: 560px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10px; letter-spacing: 0.2em; color: var(--gold); margin-bottom: 10px;
+    }
+    .kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .ht-l h1 { font-size: clamp(30px, 3.8vw, 52px); font-weight: 400; line-height: 1.06; letter-spacing: -0.025em; }
+    .ht-l h1 em { font-style: italic; }
+
+    /* Live Floating Product Preview Card docked on right */
+    .hero-mid {
+      position: relative; z-index: 9; flex: 1; display: flex; align-items: center; justify-content: flex-end;
+      padding: 16px 0; pointer-events: none;
+    }
+    .live-card {
+      pointer-events: auto; width: 410px; max-width: 100%;
+      background: rgba(11, 13, 20, 0.84); backdrop-filter: blur(22px);
+      border: 1px solid var(--hair-s); border-radius: 6px; overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .lc-vis { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; cursor: pointer; }
+    .lc-vis img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .lc-vis:hover img { transform: scale(1.03); }
+    .lc-pill {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(5, 6, 9, 0.80); backdrop-filter: blur(8px);
+      border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0;
+      font-size: 9.5px; letter-spacing: 0.12em; padding: 3px 8px; border-radius: 999px;
+    }
+    .lc-body { padding: 16px 18px 18px; }
+    .lc-coord { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 5px; }
+    .lc-body h3 { font-size: 19px; font-weight: 500; margin-bottom: 6px; }
+    .lc-body p { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
+    .lc-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .lc-tags span {
+      font-size: 10px; color: var(--cyan); background: rgba(125, 211, 252, 0.10);
+      border: 1px solid rgba(125, 211, 252, 0.25); padding: 3px 8px; border-radius: 2px;
+    }
+    .lc-foot { display: flex; gap: 8px; }
+    .lc-btn {
+      flex: 1; border: 0; background: #f5f5f1; color: #050609;
+      padding: 9px 12px; border-radius: 2px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    }
+    .lc-btn:hover { opacity: 0.88; }
+    .lc-sub {
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 9px 12px; border-radius: 2px; font-size: 11px; cursor: pointer;
+    }
+    .lc-sub:hover { border-color: #fff; }
+
+    /* Bottom Coordinate Dock */
+    .hero-bot {
+      position: relative; z-index: 9; padding: 14px 0 22px;
+      border-top: 1px solid var(--hair);
+      background: linear-gradient(180deg, transparent, rgba(5, 6, 9, 0.92));
+    }
+    .coord-dock {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .pin-row {
+      display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .pin-row::-webkit-scrollbar { display: none; }
+    .pbtn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: rgba(11, 13, 20, 0.82); color: var(--muted);
+      padding: 8px 13px; border-radius: 2px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: .18s;
+    }
+    .pbtn:hover { color: #fff; border-color: #fff; }
+    .pbtn.active { background: #f5f5f1; color: #050609; border-color: #f5f5f1; font-weight: 600; }
+    .dock-hint { font-size: 10.5px; letter-spacing: 0.12em; color: var(--dim); white-space: nowrap; }
+
+    /* SECTION 2: THREE PILLARS OF REAL-WORLD MINECRAFT */
+    .sec { padding: clamp(64px, 8vw, 108px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: end; margin-bottom: 44px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+
+    .pillar-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .pil {
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .pil img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .pil-b { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .pil-b small { font-size: 10px; letter-spacing: 0.15em; color: var(--gold); }
+    .pil-b h3 { font-size: 19px; font-weight: 500; }
+    .pil-b p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    /* SECTION 3: BETA */
+    .beta-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: var(--surface); border: 1px solid var(--hair-s); border-radius: 6px; padding: clamp(24px, 4vw, 46px);
+    }
+    .beta-row h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .beta-row p { font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: #050609; border: 1px solid var(--hair-s); color: #fff;
+      padding: 11px 14px; border-radius: 2px; font-size: 13.5px; outline: none;
+    }
+    .f-in:focus { border-color: var(--gold); }
+    .pass-out {
+      margin-top: 14px; padding: 13px 15px; border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08); border-radius: 3px; font-size: 12.5px; color: #d1fae5;
+    }
+
+    /* Fullscreen Lightbox */
+    .dive {
+      position: fixed; inset: 0; z-index: 90; background: rgba(5, 6, 9, 0.94); backdrop-filter: blur(24px);
+      display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 52px);
+    }
+    .dive-in { width: 100%; max-width: 1040px; display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 30px; align-items: center; }
+    .dive-pic { aspect-ratio: 16/10; overflow: hidden; border: 1px solid var(--hair-s); }
+    .dive-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-txt small { display: block; font-size: 10.5px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 8px; }
+    .dive-txt h2 { font-size: clamp(24px, 2.8vw, 38px); font-weight: 400; margin-bottom: 10px; }
+    .dive-txt p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 22px; }
+
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links, .dock-hint { display: none; }
+      .hero-mid { justify-content: center; align-items: flex-end; padding-top: 260px; }
+      .live-card { width: 100%; }
+      .sec-head, .pillar-grid, .beta-row, .dive-in { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ht-l h1 { font-size: 27px; }
+      .hero-mid { padding-top: 190px; }
+      .lc-body { padding: 13px 14px 14px; }
+      .lc-body h3 { font-size: 16.5px; }
+      .f-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#globe-stage" data-i18n="Live Globe|活体地球仪">活体地球仪</a>
+        <a href="#pillars" data-i18n="Real-World Minecraft|现实版地球沙盒">现实版地球沙盒</a>
+        <a href="#access" data-i18n="Cohort 01 Beta|内测入口">内测入口</a>
+      </nav>
+      <div class="nav-r">
+        <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+        <a class="nav-cta" href="#access" data-i18n="Get Invite ↗|申请内测 ↗">申请内测 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="globe-stage">
+      <canvas id="globe-gl"></canvas>
+
+      <div class="shell hero-top">
+        <div class="ht-l">
+          <span class="kicker mono"><i></i>EARTH ONLINE · 210+ REAL WALKABLE COORDINATES LIVE</span>
+          <h1 class="serif" data-i18n="Click any point on Earth.<br /><em>Drop your avatar inside.</em>|点选地球任意坐标，<br /><em>派你的分身即刻空降。</em>">点选地球任意坐标，<br /><em>派你的分身即刻空降。</em></h1>
+        </div>
+      </div>
+
+      <div class="shell hero-mid">
+        <aside class="live-card">
+          <div class="lc-vis" id="lc-open">
+            <img id="lc-img" src="./assets_r6/inapp_khumbu_bridge.webp" alt="Live Coordinate Capture" />
+            <span class="lc-pill mono" id="lc-online">● 18 EXPLORERS ONLINE</span>
+          </div>
+          <div class="lc-body">
+            <span class="lc-coord mono" id="lc-coord">27.9881°N · 86.9250°E · +5,500M → +8,848M</span>
+            <h3 id="lc-title">珠峰昆布冰瀑 · 实拍梯桥远征</h3>
+            <p id="lc-desc">真实采集重建的昆布冰瀑与大本营：给分身换上高海拔装备、走过铝梯冰缝、实时切换白模与实拍空间。</p>
+            <div class="lc-tags mono" id="lc-tags">
+              <span>实拍 3DGS</span><span>真人分身过梯</span><span>iOS + Web</span>
+            </div>
+            <div class="lc-foot mono">
+              <button type="button" class="lc-btn" id="btn-dive" data-i18n="PREVIEW LIVE SCENE ↗|放大实机预览 ↗">放大实机预览 ↗</button>
+              <button type="button" class="lc-sub" id="btn-next">NEXT PIN →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-bot">
+        <div class="shell coord-dock">
+          <div class="pin-row mono" id="pin-row">
+            <button type="button" class="pbtn active" data-pin="0">01 珠峰昆布冰瀑</button>
+            <button type="button" class="pbtn" data-pin="1">02 优胜美地骑行</button>
+            <button type="button" class="pbtn" data-pin="2">03 马尔代夫水屋</button>
+            <button type="button" class="pbtn" data-pin="3">04 活体珊瑚深潜</button>
+            <button type="button" class="pbtn" data-pin="4">05 多洛米蒂山谷</button>
+            <button type="button" class="pbtn" data-pin="5">06 京都鸭川漫步</button>
+          </div>
+          <span class="dock-hint mono">DRAG 3D GLOBE OR CLICK ANY COORDINATE PIN</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pillars">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / REAL-WORLD MINECRAFT ARCHITECTURE</small>
+            <h2 class="serif" data-i18n="A living planet you can walk,<br />ride, dive, and co-build.|不是虚拟方块，而是<br />真实地球的开放沙盒。">不是虚拟方块，而是<br />真实地球的开放沙盒。</h2>
+          </div>
+          <p data-i18n="MockLife merges photorealistic 3DGS real-world scans, single-video human avatars, and an open creator scene registry so anyone can explore and expand Earth Online together.|MockLife 将 1:1 实拍 3DGS 空间、单视频真人分身与开放创作者协议融为一体——每个人既能带着自己的分身畅游世界，也能把自己热爱的街区与山海上传共建。">MockLife 将 1:1 实拍 3DGS 空间、单视频真人分身与开放创作者协议融为一体——每个人既能带着自己的分身畅游世界，也能把自己热爱的街区与山海上传共建。</p>
+        </div>
+
+        <div class="pillar-grid">
+          <article class="pil">
+            <img src="./assets_mocklife/inapp_avatar.webp" alt="Real Human Avatar" />
+            <div class="pil-b">
+              <small class="mono">PILLAR 01 · YOUR REAL AVATAR</small>
+              <h3>真实自我，而非卡通化身</h3>
+              <p>单段手机环拍生成真人 3DGS 头部与 114 骨写实身躯，穿着真实装备骑行、徒步、与朋友合照留念。</p>
+            </div>
+          </article>
+          <article class="pil">
+            <img src="./assets_r6/inapp_khumbu_bridge.webp" alt="Playable Real Earth" />
+            <div class="pil-b">
+              <small class="mono">PILLAR 02 · WALKABLE 3DGS EARTH</small>
+              <h3>210+ 真实坐标，可走可交互</h3>
+              <p>从 +8,848m 珠峰昆布冰瀑到 -18m 马尔代夫珊瑚海谷，实拍光学质感与物理可行走地形完整融合。</p>
+            </div>
+          </article>
+          <article class="pil">
+            <img src="./assets_r6/inapp_everest_camp.webp" alt="Multiplayer & Open UGC" />
+            <div class="pil-b">
+              <small class="mono">PILLAR 03 · MULTIPLAYER &amp; OPEN UGC</small>
+              <h3>好友联机 × 创作者开放共建</h3>
+              <p>独立联机房服支持好友分身同屏出发；开放 Scene Registry 协议，让全球创作者持续拼图现实地球。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="access">
+      <div class="shell">
+        <div class="beta-row">
+          <div>
+            <span class="kicker mono"><i></i>COHORT 01 · 200 EARLY EXPLORERS</span>
+            <h2 class="serif">领取你的地球通行证。</h2>
+            <p>输入邮箱领取 Cohort 01 体验码，或直接输入测试码 <code>MOCKLIFE-2026</code> 解锁 iPhone TestFlight 与 Web 实机通道。</p>
+          </div>
+          <div>
+            <label class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--gold);">EMAIL OR INVITE CODE</label>
+            <div class="f-row">
+              <input class="f-in" id="p3-in" type="text" placeholder="explorer@mocklife.earth / MOCKLIFE-2026" />
+              <button type="button" class="lc-btn" id="p3-go" style="flex:0 0 auto;padding:11px 20px;">立即解锁 ↗</button>
+            </div>
+            <div class="pass-out" id="p3-out" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · EARTH ONLINE COMMAND · 2026</span>
+        <span>THREE.JS WEBGPU-FIRST + SPARK 3DGS · iOS 17+ &amp; WEB</span>
+      </footer>
+    </div>
+  </main>
+
+  <div class="dive" id="dive" hidden>
+    <div class="dive-in">
+      <div class="dive-pic"><img id="d-img" src="./assets_r6/inapp_khumbu_bridge.webp" alt="" /></div>
+      <div class="dive-txt">
+        <small class="mono" id="d-coord"></small>
+        <h2 class="serif" id="d-title"></h2>
+        <p id="d-desc"></p>
+        <button type="button" class="lc-btn mono" id="d-close" style="flex:0;padding:10px 20px;">RETURN TO GLOBE [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const PINS = [
+      {
+        lat: 27.98, lon: 86.92,
+        coord: '27.9881°N · 86.9250°E · +5,500M → +8,848M',
+        online: '● 18 EXPLORERS ONLINE',
+        titleZh: '珠峰昆布冰瀑 · 实拍梯桥远征', titleEn: 'Khumbu Icefall · Crevasse Expedition',
+        descZh: '真实采集重建的昆布冰瀑与大本营：给分身换上高海拔装备、走过铝梯冰缝、实时切换白模与实拍空间。',
+        descEn: 'Gear up at Everest Base Camp, balance across real reconstructed crevasse ladders, and ascend toward 8,848m.',
+        tags: ['实拍 3DGS', '真人分身过梯', 'iOS + Web'],
+        img: './assets_r6/inapp_khumbu_bridge.webp'
+      },
+      {
+        lat: 37.73, lon: -119.63,
+        coord: '37.7341°N · 119.6377°W · +1,206M',
+        online: '● 24 RIDERS IN VALLEY',
+        titleZh: '优胜美地酋长岩 · 真人分身骑行', titleEn: 'Yosemite El Capitan · Cycling & Roam',
+        descZh: 'MockLife 实机画面：骑公路车沿酋长岩草甸自由穿行，实时体力反馈，随时下车切 3D 自由漫步或航拍。',
+        descEn: 'Live MockLife capture: ride through El Capitan Meadow, hop off your bike anywhere for 3D walking or aerial view.',
+        tags: ['360° 实景骑行', '随时下车漫步', '航拍打卡'],
+        img: './assets_mocklife/inapp_avatar.webp'
+      },
+      {
+        lat: 5.11, lon: 73.41,
+        coord: '05.1128°N · 73.4167°E · +2M',
+        online: '● 12 EXPLORERS AT VILLA',
+        titleZh: '马尔代夫 Soneva 水屋 · 露台下海', titleEn: 'Maldives Soneva Villa · Launch Deck',
+        descZh: '从阳光通透的海上水屋挑选潜水装备，一跃入水探索澄澈泻湖与印度洋珊瑚海。',
+        descEn: 'Choose dive gear inside the Soneva overwater villa and step straight into turquoise Indian Ocean lagoons.',
+        tags: ['实景水屋', '换装出海', '落日返航'],
+        img: './assets_r6/inapp_water_villa.webp'
+      },
+      {
+        lat: -8.04, lon: 114.44,
+        coord: '08.0361°S · 114.4436°E · -18M',
+        online: '● 9 DIVERS UNDERWATER',
+        titleZh: 'Tabuhan 活体珊瑚环 · 深潜光环', titleEn: 'Tabuhan Coral Reef · Sunlit Dive',
+        descZh: '在倾泻的海底阳光中穿行活体珊瑚礁、拍摄热带鱼群并游过六道水下光环。',
+        descEn: 'Glide beneath volumetric sunbeams through living coral canyons and swim through six underwater rings.',
+        tags: ['水下体积光', '珊瑚摄影', '六道光环'],
+        img: './assets_r6/inapp_coral_dive.webp'
+      },
+      {
+        lat: 46.54, lon: 12.13,
+        coord: '46.5405°N · 12.1357°E · +2,519M',
+        online: '● 15 FRIENDS CO-TRAVELING',
+        titleZh: '意大利多洛米蒂 · 好友联机山谷', titleEn: 'Dolomites · Co-Travel Alpine Ridge',
+        descZh: '邀朋友带着各自真人分身同屏漫步白云岩山谷与云海峰林，一起定格实景旅拍。',
+        descEn: 'Invite friends into the same alpine room to hike, cycle, and photograph Dolomites ridges together.',
+        tags: ['多人联机', '实景旅拍', 'UGC 路线'],
+        img: './assets_mocklife/dolomites.webp'
+      },
+      {
+        lat: 35.01, lon: 135.77,
+        coord: '35.0116°N · 135.7681°E · +46M',
+        online: '● 21 WALKERS IN KYOTO',
+        titleZh: '京都鸭川与古巷 · 城市自由漫步', titleEn: 'Kyoto Kamogawa · Urban Free-Roam',
+        descZh: '沿鸭川河畔与古街自由穿梭，感受真实城市光影，支持创作者上传更多城市街区。',
+        descEn: 'Stroll freely along Kyoto riverside alleys in real lighting—expandable by community scene creators.',
+        tags: ['城市漫游', '创作者共建', '实拍空间'],
+        img: './assets_mocklife/kyoto.webp'
+      }
+    ];
+
+    const canvas = document.getElementById('globe-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
+
+    const globeRoot = new THREE.Group();
+    scene.add(globeRoot);
+
+    const R = 2.05;
+    const loader = new THREE.TextureLoader();
+    const earthTex = loader.load('./assets_r3/orbital_eclipse.webp');
+    earthTex.colorSpace = THREE.SRGBColorSpace;
+    earthTex.wrapS = THREE.RepeatWrapping;
+    earthTex.wrapT = THREE.MirroredRepeatWrapping;
+
+    // 1) Sculptural Smoked-Sapphire & Obsidian Optical Glass Globe (NO dot clouds, NO ugly lumps!)
+    const globeUniforms = {
+      uTex: { value: earthTex },
+      uTime: { value: 0.0 }
+    };
+    const globeMat = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: globeUniforms,
+      vertexShader: `
+        varying vec3 vN, vV, vPos;
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          vPos = position;
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vN = normalize(mat3(modelMatrix) * normal);
+          vV = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTex;
+        uniform float uTime;
+        varying vec3 vN, vV, vPos;
+        varying vec2 vUv;
+
+        void main() {
+          vec3 N = normalize(vN);
+          vec3 V = normalize(vV);
+          float ndv = clamp(dot(N, V), 0.0, 1.0);
+          float fres = pow(1.0 - ndv, 2.3);
+
+          // Optical glass refraction of orbital Earth light inside smoked sapphire crystal
+          vec3 rR = refract(-V, N, 1.0/1.44);
+          vec3 rG = refract(-V, N, 1.0/1.48);
+          vec3 rB = refract(-V, N, 1.0/1.52);
+          vec2 uv = vec2(vUv.x * 1.4 + uTime * 0.018, vUv.y);
+          vec3 col = vec3(
+            texture2D(uTex, uv + rR.xy * 0.14).r,
+            texture2D(uTex, uv + rG.xy * 0.14).g,
+            texture2D(uTex, uv + rB.xy * 0.14).b
+          );
+          col = mix(vec3(0.03, 0.06, 0.12), col * 1.28, 0.68);
+
+          // Delicate architectural latitude/longitude hairline grid etched inside glass
+          float latLine = smoothstep(0.985, 0.999, abs(cos(vUv.y * 3.14159 * 10.0)));
+          float lonLine = smoothstep(0.988, 0.999, abs(cos(vUv.x * 3.14159 * 18.0)));
+          float grid = max(latLine, lonLine) * 0.22;
+          col += vec3(0.65, 0.85, 1.0) * grid;
+
+          // Atmospheric sapphire & champagne-gold Fresnel corona
+          vec3 rimCol = mix(vec3(0.45, 0.82, 1.0), vec3(0.91, 0.77, 0.55), 0.35 + 0.35 * N.y);
+          col += rimCol * fres * 1.05;
+
+          vec3 L1 = normalize(vec3(-0.6, 0.85, 0.75));
+          float s1 = pow(max(dot(reflect(-L1, N), V), 0.0), 110.0);
+          col += vec3(1.0, 0.97, 0.90) * s1 * 1.35;
+
+          gl_FragColor = vec4(col, clamp(0.84 + fres * 0.16, 0.84, 0.99));
+        }
+      `
+    });
+    const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(R, 48, 48), globeMat);
+    globeRoot.add(globeMesh);
+
+    // Outer thin golden equatorial & polar orbital rings
+    const eqRing = new THREE.Mesh(
+      new THREE.TorusGeometry(R + 0.34, 0.008, 8, 96),
+      new THREE.MeshBasicMaterial({ color: 0xe7c58c, transparent: true, opacity: 0.38 })
+    );
+    eqRing.rotation.x = Math.PI * 0.44;
+    globeRoot.add(eqRing);
+
+    const polRing = new THREE.Mesh(
+      new THREE.TorusGeometry(R + 0.54, 0.006, 8, 96),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.24 })
+    );
+    polRing.rotation.set(0.55, 0.4, 0.72);
+    globeRoot.add(polRing);
+
+    // Helper: lat/lon -> 3D sphere vector
+    function latLonToVec3(lat, lon, radius) {
+      const phi = (90 - lat) * (Math.PI / 180);
+      const theta = (lon + 180) * (Math.PI / 180);
+      return new THREE.Vector3(
+        -radius * Math.sin(phi) * Math.cos(theta),
+        radius * Math.cos(phi),
+        radius * Math.sin(phi) * Math.sin(theta)
+      );
+    }
+
+    // Add 6 interactive 3D physical glowing beacon pins on the globe surface!
+    const pinMeshes = [];
+    const pinHalos = [];
+    const pinPositions = PINS.map(p => latLonToVec3(p.lat, p.lon, R + 0.04));
+
+    PINS.forEach((p, idx) => {
+      const pos = pinPositions[idx];
+      const stem = new THREE.Mesh(
+        new THREE.SphereGeometry(0.068, 24, 24),
+        new THREE.MeshBasicMaterial({ color: idx === 0 ? 0xf5e2bc : 0x7dd3fc })
+      );
+      stem.position.copy(pos);
+      stem.userData.pin = idx;
+      globeRoot.add(stem);
+      pinMeshes.push(stem);
+
+      const halo = new THREE.Mesh(
+        new THREE.RingGeometry(0.095, 0.135, 32),
+        new THREE.MeshBasicMaterial({ color: 0xe7c58c, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
+      );
+      halo.position.copy(pos.clone().multiplyScalar(1.012));
+      halo.lookAt(pos.clone().multiplyScalar(2.0));
+      globeRoot.add(halo);
+      pinHalos.push(halo);
+    });
+
+    // Add curved glowing orbital travel arcs connecting destinations across the globe!
+    const arcPairs = [[0, 1], [0, 2], [2, 3], [0, 4], [4, 5], [5, 1]];
+    arcPairs.forEach(([a, b]) => {
+      const va = pinPositions[a], vb = pinPositions[b];
+      const mid = va.clone().add(vb).multiplyScalar(0.5).normalize().multiplyScalar(R + 0.72);
+      const curve = new THREE.QuadraticBezierCurve3(va, mid, vb);
+      const pts = curve.getPoints(48);
+      const geo = new THREE.BufferGeometry().setFromPoints(pts);
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0xe7c58c, transparent: true, opacity: 0.34 }));
+      globeRoot.add(line);
+    });
+
+    function resize() {
+      const el = document.getElementById('globe-stage');
+      const w = el.clientWidth || window.innerWidth;
+      const h = el.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      const isTablet = w < 980;
+      const isMobile = w < 640;
+      camera.position.set(0, 0.1, isMobile ? 11.8 : (isTablet ? 9.4 : 8.0));
+      globeRoot.position.set(isTablet ? 0.0 : -1.28, isMobile ? 0.85 : (isTablet ? 0.95 : -0.34), 0);
+      globeRoot.scale.setScalar(isMobile ? 0.74 : (isTablet ? 0.84 : 0.96));
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activePin = 0;
+    let rotY = 0, rotX = 0.25, tRotY = 0, tRotX = 0.25;
+    let dragging = false, lx = 0, ly = 0, moved = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+
+    function targetAnglesForPin(idx) {
+      const p = PINS[idx];
+      const v = latLonToVec3(p.lat, p.lon, 1.0);
+      // Rotate globe so pin faces front (+Z) cleanly
+      const yAng = -Math.atan2(v.x, v.z);
+      const xAng = Math.asin(THREE.MathUtils.clamp(v.y, -0.75, 0.75)) * 0.65;
+      return { y: yAng, x: xAng };
+    }
+
+    function selectPin(idx) {
+      activePin = idx;
+      const p = PINS[idx];
+      const ang = targetAnglesForPin(idx);
+      tRotY = ang.y;
+      tRotX = ang.x;
+
+      document.getElementById('lc-img').src = p.img;
+      document.getElementById('lc-online').textContent = p.online;
+      document.getElementById('lc-coord').textContent = p.coord;
+      document.getElementById('lc-title').textContent = lang === 'en' ? p.titleEn : p.titleZh;
+      document.getElementById('lc-desc').textContent = lang === 'en' ? p.descEn : p.descZh;
+      document.getElementById('lc-tags').innerHTML = p.tags.map(t => `<span>${t}</span>`).join('');
+
+      document.querySelectorAll('#pin-row .pbtn').forEach(b => b.classList.toggle('active', Number(b.dataset.pin) === idx));
+      pinMeshes.forEach((m, i) => {
+        m.material.color.setHex(i === idx ? 0xf5e2bc : 0x7dd3fc);
+        m.scale.setScalar(i === idx ? 1.45 : 0.95);
+      });
+    }
+
+    document.querySelectorAll('#pin-row .pbtn').forEach(b => b.addEventListener('click', () => selectPin(Number(b.dataset.pin))));
+    document.getElementById('btn-next').addEventListener('click', () => selectPin((activePin + 1) % PINS.length));
+
+    // Lightbox Dive
+    const diveEl = document.getElementById('dive');
+    function openDive() {
+      const p = PINS[activePin];
+      document.getElementById('d-img').src = p.img;
+      document.getElementById('d-coord').textContent = p.coord;
+      document.getElementById('d-title').textContent = lang === 'en' ? p.titleEn : p.titleZh;
+      document.getElementById('d-desc').textContent = lang === 'en' ? p.descEn : p.descZh;
+      diveEl.hidden = false;
+    }
+    document.getElementById('btn-dive').addEventListener('click', openDive);
+    document.getElementById('lc-open').addEventListener('click', openDive);
+    document.getElementById('d-close').addEventListener('click', () => { diveEl.hidden = true; });
+    diveEl.addEventListener('click', e => { if (e.target === diveEl) diveEl.hidden = true; });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') diveEl.hidden = true; });
+
+    // Raycast clicking pins on the 3D globe + Dragging globe
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    canvas.addEventListener('pointerdown', e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      moved += Math.abs(dx) + Math.abs(dy);
+      tRotY += dx * 0.008;
+      tRotX = THREE.MathUtils.clamp(tRotX + dy * 0.006, -0.9, 0.9);
+      lx = e.clientX; ly = e.clientY;
+    });
+    window.addEventListener('pointerup', e => {
+      if (!dragging) return;
+      dragging = false;
+      if (moved < 8) {
+        const rect = canvas.getBoundingClientRect();
+        ndc.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        ndc.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects(pinMeshes, false);
+        if (hits.length) selectPin(hits[0].object.userData.pin);
+      }
+    });
+
+    // Beta
+    document.getElementById('p3-go').addEventListener('click', () => {
+      const v = document.getElementById('p3-in').value.trim() || 'MOCKLIFE-2026';
+      const out = document.getElementById('p3-out');
+      out.hidden = false;
+      out.innerHTML = `<strong>✓ 地球通行证已签发（${v.toUpperCase()}）</strong> · iPhone TestFlight 与 Web 3DGS 权限已就绪。`;
+    });
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      selectPin(activePin);
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+
+    selectPin(0);
+    rotY = tRotY - 0.6;
+    if (lang === 'en') applyLang('en');
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 1.15) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+      globeUniforms.uTime.value = t;
+
+      if (!dragging) tRotY += dt * 0.16;
+      // Shortest-angle smooth interpolation
+      rotY += (tRotY - rotY) * Math.min(1, dt * 3.8);
+      rotX += (tRotX - rotX) * Math.min(1, dt * 3.8);
+      globeRoot.rotation.set(rotX, rotY, 0);
+
+      eqRing.rotation.z = t * 0.25;
+      polRing.rotation.z = -t * 0.22;
+      pinHalos.forEach((h, i) => {
+        const pulse = 1.0 + Math.sin(t * 3.2 + i) * (i === activePin ? 0.34 : 0.14);
+        h.scale.setScalar(pulse);
+      });
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>

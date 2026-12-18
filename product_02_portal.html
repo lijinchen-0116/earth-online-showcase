@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — P2 · 3D 光学时空门户 × 实景穿透官网</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #050507;
+      --surface: #0b0c11;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.66);
+      --dim: rgba(245, 245, 241, 0.40);
+      --hair: rgba(245, 245, 241, 0.12);
+      --hair-s: rgba(245, 245, 241, 0.26);
+      --gold: #e7c58c;
+      --cyan: #7dd3fc;
+      --ok: #34d399;
+      --shell: 1320px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 62px;
+      border-bottom: 1px solid var(--hair);
+      background: rgba(5, 5, 7, 0.80); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-btn { border: 1px solid var(--hair-s); background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+    .lang-btn:hover { color: #fff; border-color: #fff; }
+    a.nav-cta {
+      text-decoration: none; background: #f5f5f1; color: #050507;
+      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+    a.nav-cta:hover { opacity: 0.88; }
+
+    /* HERO: 3D DIMENSIONAL PORTAL LOOKING DIRECTLY INTO MOCKLIFE REAL GAMEPLAY */
+    .hero {
+      position: relative; height: 100svh; min-height: 680px; width: 100%; overflow: hidden;
+      border-bottom: 1px solid var(--hair);
+      background: radial-gradient(ellipse 68% 60% at 50% 48%, rgba(56, 130, 246, 0.11), #050507 72%);
+    }
+    #portal-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; cursor: grab; }
+    #portal-gl:active { cursor: grabbing; }
+
+    .hero-top {
+      position: absolute; top: 82px; left: clamp(16px, 4vw, 52px); right: clamp(16px, 4vw, 52px); z-index: 10;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; pointer-events: none;
+    }
+    .ht-l { max-width: 580px; }
+    .ht-k { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); display: block; margin-bottom: 10px; }
+    .ht-l h1 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 400; line-height: 1.07; letter-spacing: -0.025em; }
+    .ht-l h1 em { font-style: italic; }
+
+    .live-badge {
+      background: rgba(11, 12, 17, 0.78); backdrop-filter: blur(16px);
+      border: 1px solid var(--hair-s); border-radius: 4px; padding: 12px 16px;
+      text-align: right; pointer-events: auto;
+    }
+    .live-badge small { display: block; font-size: 9.5px; letter-spacing: 0.16em; color: var(--ok); margin-bottom: 4px; }
+    .live-badge strong { display: block; font-size: 13px; font-weight: 600; }
+    .live-badge span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .hero-bot {
+      position: absolute; left: clamp(16px, 4vw, 52px); right: clamp(16px, 4vw, 52px); bottom: 26px; z-index: 10;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hero-bot > * { pointer-events: auto; }
+    .portal-tabs {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .portal-tabs::-webkit-scrollbar { display: none; }
+    .pt-btn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: rgba(11, 12, 17, 0.78); backdrop-filter: blur(12px);
+      color: var(--muted); padding: 9px 14px; border-radius: 2px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: .18s;
+    }
+    .pt-btn:hover { color: #fff; border-color: #fff; }
+    .pt-btn.active { background: #f5f5f1; color: #050507; border-color: #f5f5f1; font-weight: 600; }
+
+    .step-cta {
+      border: 0; background: var(--gold); color: #050507;
+      padding: 10px 18px; border-radius: 2px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em;
+      cursor: pointer; transition: opacity .15s; white-space: nowrap;
+    }
+    .step-cta:hover { opacity: 0.88; }
+
+    /* SECTION 2: INTERACTIVE BEFORE / INSIDE SPATIAL COMPARE SLIDER */
+    .sec { padding: clamp(64px, 8vw, 108px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 32px; align-items: end; margin-bottom: 40px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+
+    .cmp-controls { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .cmp-wrap {
+      position: relative; aspect-ratio: 16/9; max-height: 620px; width: 100%;
+      border: 1px solid var(--hair-s); border-radius: 4px; overflow: hidden;
+      background: #0a0b0e; user-select: none; touch-action: none; cursor: ew-resize;
+    }
+    .cmp-layer { position: absolute; inset: 0; }
+    .cmp-layer img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .cmp-before { filter: saturate(0.55) brightness(0.76); }
+    .cmp-after { clip-path: inset(0 0 0 48%); }
+    .cmp-line {
+      position: absolute; top: 0; bottom: 0; left: 48%; width: 2px; background: var(--gold); z-index: 5; pointer-events: none;
+      box-shadow: 0 0 24px rgba(231, 197, 140, 0.7);
+    }
+    .cmp-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%; background: #050507; border: 2px solid var(--gold); color: var(--gold);
+      display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700;
+    }
+    .cmp-lbl {
+      position: absolute; top: 16px; z-index: 4; padding: 6px 12px; border-radius: 2px;
+      background: rgba(5, 5, 7, 0.78); backdrop-filter: blur(10px); border: 1px solid var(--hair-s);
+      font-size: 11px; letter-spacing: 0.1em; pointer-events: none;
+    }
+    .cmp-lbl.l { left: 16px; color: var(--muted); }
+    .cmp-lbl.r { right: 16px; color: var(--gold); border-color: rgba(231, 197, 140, 0.45); }
+
+    /* SECTION 3: 4 REAL PLAY MODES */
+    .mode-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .mcard {
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .mcard img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .mcard-b { padding: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .mcard-b small { font-size: 10px; letter-spacing: 0.14em; color: var(--gold); }
+    .mcard-b strong { font-size: 16.5px; font-weight: 600; }
+    .mcard-b p { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+    /* SECTION 4: BETA PORTAL */
+    .beta-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 40px; align-items: start; }
+    .beta-copy h2 { font-size: clamp(30px, 3.8vw, 48px); font-weight: 400; line-height: 1.06; margin-bottom: 14px; }
+    .beta-copy p { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .portal-box { background: var(--surface); border: 1px solid var(--hair-s); border-radius: 4px; padding: 26px; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: #050507; border: 1px solid var(--hair-s); color: #fff;
+      padding: 11px 14px; border-radius: 2px; font-size: 13.5px; outline: none;
+    }
+    .f-in:focus { border-color: var(--gold); }
+    .btn-w {
+      border: 0; background: #f5f5f1; color: #050507; padding: 11px 18px; border-radius: 2px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .pass-out {
+      margin-top: 16px; padding: 15px; border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.08); border-radius: 3px; font-size: 13px; color: #d1fae5;
+    }
+
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .live-badge { display: none; }
+      .sec-head, .beta-grid { grid-template-columns: 1fr; }
+      .mode-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero-top { top: 72px; }
+      .ht-l h1 { font-size: 27px; }
+      .hero-bot { bottom: 16px; gap: 10px; }
+      .step-cta { width: 100%; text-align: center; }
+      .mode-grid { grid-template-columns: 1fr; }
+      .f-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#compare" data-i18n="Photo vs 3D Space|实景对比">实景对比</a>
+        <a href="#modes" data-i18n="4 Play Modes|四大玩法">四大玩法</a>
+        <a href="#access" data-i18n="Cohort 01 Beta|内测入口">内测入口</a>
+      </nav>
+      <div class="nav-r">
+        <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+        <a class="nav-cta" href="#access" data-i18n="Get Invite ↗|申请内测 ↗">申请内测 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: 3D OPTICAL PORTAL LOOKING DIRECTLY INTO MOCKLIFE PLAYABLE WORLDS -->
+    <section class="hero">
+      <canvas id="portal-gl"></canvas>
+
+      <div class="hero-top">
+        <div class="ht-l">
+          <span class="ht-k mono">DIMENSIONAL PORTAL · LIVE IN-APP SPATIAL FEED</span>
+          <h1 class="serif" data-i18n="Step through the lens,<br /><em>walk inside real Earth.</em>|穿过光学门户，<br /><em>走进可漫步的真实地球。</em>">穿过光学门户，<br /><em>走进可漫步的真实地球。</em></h1>
+        </div>
+        <div class="live-badge">
+          <small class="mono" id="lb-status">● AVATAR ONLINE · 3DGS LIVE</small>
+          <strong id="lb-title">优胜美地酋长岩 · 真人分身骑行</strong>
+          <span id="lb-meta">可切换 3D 自由漫步 / 航拍 · 实时体力 90%</span>
+        </div>
+      </div>
+
+      <div class="hero-bot">
+        <div class="portal-tabs mono" id="portal-tabs">
+          <button type="button" class="pt-btn active" data-p="0">01 优胜美地 · 骑行分身</button>
+          <button type="button" class="pt-btn" data-p="1">02 昆布冰瀑 · 过冰缝梯桥</button>
+          <button type="button" class="pt-btn" data-p="2">03 马尔代夫 · 水屋出海</button>
+          <button type="button" class="pt-btn" data-p="3">04 活体珊瑚 · 水下深潜</button>
+        </div>
+        <button type="button" class="step-cta mono" id="btn-surge" data-i18n="PULSE PORTAL ✦|跃迁穿透门户 ✦">跃迁穿透门户 ✦</button>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE BEFORE / INSIDE SPATIAL SLIDER -->
+    <section class="sec" id="compare">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / DRAG TO SEE THE MOCKLIFE DIFFERENCE</small>
+            <h2 class="serif" data-i18n="Flat photo on the left.<br /><em>Walkable Earth on the right.</em>|左边是传统风景照，<br /><em>右边是你的分身走进去。</em>">左边是传统风景照，<br /><em>右边是你的分身走进去。</em></h2>
+          </div>
+          <p data-i18n="Drag the golden optical divider across Everest or Yosemite to reveal how MockLife turns real landscapes into embodied 3D spaces with your avatar, road bike, climbing ladders, and live spatial controls.|左右拖动金色光学滑杆：直观看到 MockLife 如何把“只能远观的风景”，变成带有你真人 3D 分身、公路车、攀登路线与交互控制的可步入实景空间。">左右拖动金色光学滑杆：直观看到 MockLife 如何把“只能远观的风景”，变成带有你真人 3D 分身、公路车、攀登路线与交互控制的可步入实景空间。</p>
+        </div>
+
+        <div class="cmp-controls mono">
+          <button type="button" class="pt-btn active" data-cmp="0">对比一：珠峰静态摄影 vs 昆布冰瀑梯桥实机</button>
+          <button type="button" class="pt-btn" data-cmp="1">对比二：多洛米蒂静图 vs 优胜美地骑行分身实机</button>
+        </div>
+
+        <div class="cmp-wrap" id="cmp-wrap">
+          <div class="cmp-layer cmp-before"><img id="cmp-img-l" src="./assets_r3/everest_obsidian.webp" alt="Traditional 2D Photo" /></div>
+          <div class="cmp-layer cmp-after" id="cmp-after"><img id="cmp-img-r" src="./assets_r6/inapp_khumbu_bridge.webp" alt="MockLife Live 3D Avatar Space" /></div>
+          <span class="cmp-lbl l mono" id="cmp-lbl-l">传统珠峰静态摄影（只能远观）</span>
+          <span class="cmp-lbl r mono" id="cmp-lbl-r">MOCKLIFE 昆布冰瀑实机（过梯桥 · 实时切白模）</span>
+          <div class="cmp-line" id="cmp-line"><div class="cmp-knob">⇄</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: 4 REAL PRODUCT MODES -->
+    <section class="sec" id="modes">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">02 / FOUR WAYS TO EXPLORE EARTH ONLINE</small>
+            <h2 class="serif" data-i18n="Climb, cycle, dive, and co-build<br />across 210+ real places.|攀登、骑行、深潜、共建：<br />210+ 真实地球坐标已就位。">攀登、骑行、深潜、共建：<br />210+ 真实地球坐标已就位。</h2>
+          </div>
+          <p data-i18n="Built on our shared WebGPU + Spark 3DGS runtime for iPhone and Desktop Web—explore solo or bring friends into the same real-world room.|基于 iPhone 与桌面端共享的 WebGPU + Spark 3DGS 空间引擎，支持单人探索、多人同屏联机，以及创作者上传自己的实拍空间。">基于 iPhone 与桌面端共享的 WebGPU + Spark 3DGS 空间引擎，支持单人探索、多人同屏联机，以及创作者上传自己的实拍空间。</p>
+        </div>
+
+        <div class="mode-grid">
+          <article class="mcard">
+            <img src="./assets_r6/inapp_khumbu_bridge.webp" alt="Everest Climb" />
+            <div class="mcard-b">
+              <small class="mono">01 · EVEREST EXPEDITION</small>
+              <strong>珠峰冰瀑与 8,848m 登顶</strong>
+              <p>大本营换装、铝梯越冰缝、固定绳冲顶，真实海拔地形实景重建。</p>
+            </div>
+          </article>
+          <article class="mcard">
+            <img src="./assets_mocklife/inapp_avatar.webp" alt="Yosemite Cycling" />
+            <div class="mcard-b">
+              <small class="mono">02 · 360° CYCLING &amp; ROAM</small>
+              <strong>实景公路骑行 &amp; 随时下车</strong>
+              <p>优胜美地、多洛米蒂、罗弗敦绝美公路骑行，停靠即切 3D 步行。</p>
+            </div>
+          </article>
+          <article class="mcard">
+            <img src="./assets_r6/inapp_coral_dive.webp" alt="Coral Freedive" />
+            <div class="mcard-b">
+              <small class="mono">03 · WATER VILLA &amp; REEF</small>
+              <strong>马尔代夫水屋与珊瑚深潜</strong>
+              <p>穿行活体珊瑚海谷、拍水下鱼群，在水屋露台伴落日返航。</p>
+            </div>
+          </article>
+          <article class="mcard">
+            <img src="./assets_r6/inapp_everest_camp.webp" alt="Multiplayer & UGC" />
+            <div class="mcard-b">
+              <small class="mono">04 · REAL-WORLD MINECRAFT</small>
+              <strong>多人联机与创作者共建</strong>
+              <p>联机房服约友同行 + 开放场景注册中心，人人皆可上架真实空间。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BETA ACCESS -->
+    <section class="sec" id="access">
+      <div class="shell beta-grid">
+        <div class="beta-copy">
+          <span class="ht-k mono">COHORT 01 · PRIVATE BETA ACCESS</span>
+          <h2 class="serif" data-i18n="Step inside the first cohort.|首批 200 席内测开放中。">首批 200 席内测开放中。</h2>
+          <p data-i18n="Enter your email to generate an instant Cohort 01 pass for iPhone TestFlight &amp; Desktop Web, or test with demo code MOCKLIFE-2026.|留下邮箱即可领取 Cohort 01 体验码，同步支持 iPhone（TestFlight）与浏览器 WebGPU/WebGL2 实机体验。">留下邮箱即可领取 Cohort 01 体验码，同步支持 iPhone（TestFlight）与浏览器 WebGPU/WebGL2 实机体验。</p>
+        </div>
+        <div class="portal-box">
+          <label class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--gold);">EMAIL OR INVITE CODE</label>
+          <div class="f-row">
+            <input class="f-in" id="p2-input" type="text" placeholder="输入邮箱 或 测试码 MOCKLIFE-2026" />
+            <button type="button" class="btn-w" id="p2-go">领取 / 解锁内测 ↗</button>
+          </div>
+          <div class="pass-out" id="p2-out" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · DIMENSIONAL PORTAL · 2026</span>
+        <span>3DGS REAL EARTH × REAL HUMAN AVATAR · COHORT 01</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const PORTALS = [
+      { img: './assets_mocklife/inapp_avatar.webp', titleZh: '优胜美地酋长岩 · 真人分身骑行', titleEn: 'Yosemite Meadow · Live Cycling Avatar', metaZh: '可切换 3D 自由漫步 / 航拍 · 实时体力 90%', metaEn: 'Free-roam 3D walk / aerial view · Stamina 90%' },
+      { img: './assets_r6/inapp_khumbu_bridge.webp', titleZh: '珠峰昆布冰瀑 · 实拍梯桥过冰缝', titleEn: 'Khumbu Icefall · Crevasse Ladder', metaZh: '实拍空间 / 白模 / 原照片实时对照', metaEn: 'Photo-space / wireframe / reference toggle' },
+      { img: './assets_r6/inapp_water_villa.webp', titleZh: '马尔代夫 Soneva 水屋 · 露台下海', titleEn: 'Soneva Water Villa · Reef Launch', metaZh: '选配潜水装备 · 步入印度洋珊瑚海', metaEn: 'Equip dive gear & enter living coral reefs' },
+      { img: './assets_r6/inapp_coral_dive.webp', titleZh: 'Tabuhan 活体珊瑚环 · 深潜光环', titleEn: 'Tabuhan Coral Canyon · Freedive', metaZh: '水下体积光束 · 六道潜游光环探索', metaEn: 'Volumetric underwater light · 6 dive rings' }
+    ];
+
+    const canvas = document.getElementById('portal-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 80);
+
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    const loader = new THREE.TextureLoader();
+    const textures = PORTALS.map(p => {
+      const t = loader.load(p.img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      t.wrapS = THREE.RepeatWrapping;
+      t.wrapT = THREE.MirroredRepeatWrapping;
+      return t;
+    });
+
+    // 1) Central Dimensional Window (Circular Portal Disk displaying LIVE MockLife In-App World!)
+    const winUniforms = {
+      uTexA: { value: textures[0] },
+      uTexB: { value: textures[0] },
+      uMix: { value: 1.0 },
+      uTime: { value: 0.0 },
+      uSurge: { value: 0.0 },
+      uMouse: { value: new THREE.Vector2(0, 0) }
+    };
+    const winMat = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: winUniforms,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTexA, uTexB;
+        uniform float uMix, uTime, uSurge;
+        uniform vec2 uMouse;
+        varying vec2 vUv;
+
+        void main() {
+          vec2 p = vUv - 0.5;
+          float r = length(p) * 2.0;
+          if (r > 1.0) discard;
+
+          // Subtle refractive lens ripple along the rim + surge wave
+          float ripple = sin(r * 14.0 - uTime * 3.0) * (0.004 + uSurge * 0.025) * smoothstep(0.25, 1.0, r);
+          vec2 dir = r > 0.001 ? p / r : vec2(0.0);
+          // Map wide 16:10 image cleanly inside circular lens with parallax
+          vec2 uv = vec2(p.x * 0.88, p.y * 0.96) + 0.5 + uMouse * 0.035 + dir * ripple;
+
+          float ca = smoothstep(0.65, 1.0, r) * (0.008 + uSurge * 0.018);
+          vec3 col;
+          if (uMix >= 0.999) {
+            col = vec3(
+              texture2D(uTexB, clamp(uv + dir * ca, 0.002, 0.998)).r,
+              texture2D(uTexB, clamp(uv, 0.002, 0.998)).g,
+              texture2D(uTexB, clamp(uv - dir * ca, 0.002, 0.998)).b
+            );
+          } else {
+            vec3 a = vec3(
+              texture2D(uTexA, clamp(uv + dir * ca, 0.002, 0.998)).r,
+              texture2D(uTexA, clamp(uv, 0.002, 0.998)).g,
+              texture2D(uTexA, clamp(uv - dir * ca, 0.002, 0.998)).b
+            );
+            vec3 b = vec3(
+              texture2D(uTexB, clamp(uv + dir * ca, 0.002, 0.998)).r,
+              texture2D(uTexB, clamp(uv, 0.002, 0.998)).g,
+              texture2D(uTexB, clamp(uv - dir * ca, 0.002, 0.998)).b
+            );
+            col = mix(a, b, smoothstep(0.0, 1.0, uMix));
+          }
+
+          // Luminous inner sapphire/gold glass rim glow
+          float rimGlow = smoothstep(0.76, 0.99, r);
+          vec3 rimCol = mix(vec3(0.49, 0.83, 0.99), vec3(0.91, 0.77, 0.55), 0.5 + 0.5 * sin(uTime + p.x * 4.0));
+          col += rimCol * rimGlow * 0.34;
+          float alpha = smoothstep(1.0, 0.965, r);
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const portalDisk = new THREE.Mesh(new THREE.PlaneGeometry(3.88, 3.88), winMat);
+    rig.add(portalDisk);
+
+    // 2) Sculpted 3D Liquid Iridescent Optical Torus Ring framing the Portal!
+    const ringUniforms = {
+      uTex: { value: textures[0] },
+      uTime: { value: 0.0 },
+      uSurge: { value: 0.0 }
+    };
+    const ringMat = new THREE.ShaderMaterial({
+      transparent: true,
+      uniforms: ringUniforms,
+      vertexShader: `
+        uniform float uTime, uSurge;
+        varying vec3 vN, vV;
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          float wave = sin(uv.x * 18.84 + uTime * 2.2) * (0.025 + uSurge * 0.065) + cos(uv.y * 6.28 - uTime * 1.6) * 0.018;
+          vec3 pos = position + normal * wave;
+          vec4 wp = modelMatrix * vec4(pos, 1.0);
+          vN = normalize(mat3(modelMatrix) * normal);
+          vV = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTex;
+        uniform float uTime, uSurge;
+        varying vec3 vN, vV;
+        varying vec2 vUv;
+        void main() {
+          vec3 N = normalize(vN);
+          vec3 V = normalize(vV);
+          float fres = pow(1.0 - clamp(dot(N, V), 0.0, 1.0), 2.4);
+
+          vec3 rR = refract(-V, N, 1.0/1.46);
+          vec3 rG = refract(-V, N, 1.0/1.50);
+          vec3 rB = refract(-V, N, 1.0/1.54);
+          vec2 flow = vec2(vUv.x * 2.0 + uTime * 0.08, vUv.y);
+          vec3 col = vec3(
+            texture2D(uTex, flow + rR.xy * 0.2).r,
+            texture2D(uTex, flow + rG.xy * 0.2).g,
+            texture2D(uTex, flow + rB.xy * 0.2).b
+          ) * 0.92;
+
+          // Liquid chrome + sapphire/champagne optical dispersion
+          vec3 prism = 0.56 + 0.44 * cos(6.28318 * (fres * 0.85 + vUv.x * 1.2 - uTime * 0.14 + vec3(0.0, 0.28, 0.62)));
+          col = mix(col, prism, 0.42 + fres * 0.52 + uSurge * 0.22);
+
+          vec3 L1 = normalize(vec3(-0.6, 0.9, 0.7));
+          vec3 L2 = normalize(vec3(0.8, -0.5, 0.6));
+          float s1 = pow(max(dot(reflect(-L1, N), V), 0.0), 110.0);
+          float s2 = pow(max(dot(reflect(-L2, N), V), 0.0), 40.0);
+          col += vec3(1.0, 0.97, 0.90) * s1 * 1.55 + vec3(0.55, 0.85, 1.0) * s2 * 0.55;
+
+          gl_FragColor = vec4(col, clamp(0.55 + fres * 0.43 + s1 * 0.4, 0.55, 0.98));
+        }
+      `
+    });
+    const portalTorus = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.20, 28, 96), ringMat);
+    rig.add(portalTorus);
+
+    // 3) Outer Precision Gold & Sapphire Gimbal Rings orbiting in true 3D depth
+    const g1 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.58, 0.012, 8, 96),
+      new THREE.MeshBasicMaterial({ color: 0xe7c58c, transparent: true, opacity: 0.45 })
+    );
+    rig.add(g1);
+
+    const g2 = new THREE.Mesh(
+      new THREE.TorusGeometry(2.92, 0.009, 8, 96),
+      new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.30 })
+    );
+    rig.add(g2);
+
+    function resize() {
+      const heroEl = document.querySelector('.hero');
+      const w = heroEl.clientWidth || window.innerWidth;
+      const h = heroEl.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      const isMobile = w < 640;
+      camera.position.set(0, 0, isMobile ? 11.4 : 7.3);
+      rig.position.set(0, isMobile ? -0.12 : -0.05, 0);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activeP = 0, mixV = 1.0, surgeV = 0.0;
+    let dragging = false, lx = 0, ly = 0;
+    let rotX = 0, rotY = 0, tRotX = 0, tRotY = 0;
+    let mouseX = 0, mouseY = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+
+    function updateBadge() {
+      const p = PORTALS[activeP];
+      document.getElementById('lb-title').textContent = lang === 'en' ? p.titleEn : p.titleZh;
+      document.getElementById('lb-meta').textContent = lang === 'en' ? p.metaEn : p.metaZh;
+    }
+
+    function selectPortal(idx) {
+      if (idx === activeP) { surgeV = 1.1; return; }
+      winUniforms.uTexA.value = textures[activeP];
+      winUniforms.uTexB.value = textures[idx];
+      ringUniforms.uTex.value = textures[idx];
+      activeP = idx;
+      mixV = 0.0;
+      surgeV = 1.2;
+      document.querySelectorAll('#portal-tabs .pt-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.p) === idx));
+      updateBadge();
+    }
+
+    document.querySelectorAll('#portal-tabs .pt-btn').forEach(b => b.addEventListener('click', () => selectPortal(Number(b.dataset.p))));
+    document.getElementById('btn-surge').addEventListener('click', () => selectPortal((activeP + 1) % PORTALS.length));
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (!dragging) return;
+      tRotY = THREE.MathUtils.clamp(tRotY + (e.clientX - lx) * 0.006, -0.55, 0.55);
+      tRotX = THREE.MathUtils.clamp(tRotX + (e.clientY - ly) * 0.006, -0.45, 0.45);
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    // Interactive Before/After Spatial Compare Slider
+    const CMP = [
+      { l: './assets_r3/everest_obsidian.webp', r: './assets_r6/inapp_khumbu_bridge.webp', lTxt: '传统珠峰静态摄影（只能远观）', rTxt: 'MOCKLIFE 昆布冰瀑实机（过梯桥 · 实时切白模）' },
+      { l: './assets_mocklife/dolomites.webp', r: './assets_mocklife/inapp_avatar.webp', lTxt: '传统静态风景照（没有分身交互）', rTxt: 'MOCKLIFE 真人分身实机（骑行 · 3D 漫步 · 航拍）' }
+    ];
+    document.querySelectorAll('[data-cmp]').forEach(b => b.addEventListener('click', () => {
+      const c = CMP[Number(b.dataset.cmp)];
+      document.getElementById('cmp-img-l').src = c.l;
+      document.getElementById('cmp-img-r').src = c.r;
+      document.getElementById('cmp-lbl-l').textContent = c.lTxt;
+      document.getElementById('cmp-lbl-r').textContent = c.rTxt;
+      document.querySelectorAll('[data-cmp]').forEach(x => x.classList.toggle('active', x === b));
+    }));
+
+    const cmpWrap = document.getElementById('cmp-wrap');
+    const cmpAfter = document.getElementById('cmp-after');
+    const cmpLine = document.getElementById('cmp-line');
+    let cmpDrag = false;
+    function setSplit(clientX) {
+      const rect = cmpWrap.getBoundingClientRect();
+      const pct = Math.max(6, Math.min(94, ((clientX - rect.left) / rect.width) * 100));
+      cmpAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      cmpLine.style.left = `${pct}%`;
+    }
+    cmpWrap.addEventListener('pointerdown', e => { cmpDrag = true; setSplit(e.clientX); });
+    window.addEventListener('pointermove', e => { if (cmpDrag) setSplit(e.clientX); });
+    window.addEventListener('pointerup', () => { cmpDrag = false; });
+
+    // Beta portal
+    document.getElementById('p2-go').addEventListener('click', () => {
+      const v = document.getElementById('p2-input').value.trim() || 'MOCKLIFE-2026';
+      const out = document.getElementById('p2-out');
+      out.hidden = false;
+      out.innerHTML = `<strong>✓ Cohort 01 通行证已激活（${v.toUpperCase()}）</strong><br />已解锁 iPhone TestFlight 内测包与桌面 WebGPU 实机入口。`;
+    });
+
+    // Bilingual
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      updateBadge();
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en'); else updateBadge();
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 1.15) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (mixV < 1.0) {
+        mixV = Math.min(1.0, mixV + dt * 2.1);
+        winUniforms.uMix.value = mixV;
+      }
+      surgeV *= Math.pow(0.14, dt);
+      winUniforms.uTime.value = t;
+      winUniforms.uSurge.value = surgeV;
+      winUniforms.uMouse.value.set(mouseX, mouseY);
+      ringUniforms.uTime.value = t;
+      ringUniforms.uSurge.value = surgeV;
+
+      if (!dragging) {
+        tRotY = Math.sin(t * 0.55) * 0.16 + mouseX * 0.16;
+        tRotX = Math.cos(t * 0.45) * 0.08 - mouseY * 0.10;
+      }
+      rotY += (tRotY - rotY) * Math.min(1, dt * 5.0);
+      rotX += (tRotX - rotX) * Math.min(1, dt * 5.0);
+
+      rig.rotation.set(rotX, rotY, 0);
+      // Physical dimensional surge when switching worlds!
+      const sc = 1.0 + surgeV * 0.12;
+      rig.scale.setScalar(sc);
+      portalTorus.rotation.z = t * 0.32;
+
+      g1.rotation.set(0.75 + Math.sin(t * 0.6) * 0.25, t * 0.35, 0.2);
+      g2.rotation.set(-0.55 + Math.cos(t * 0.5) * 0.25, -t * 0.28, -0.3);
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>

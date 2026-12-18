@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f4ef" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — P4 · 3D 空间三层解构画廊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #f5f4ef;
+      --white: #ffffff;
+      --ink: #0f0f12;
+      --muted: #565862;
+      --dim: #8a8d99;
+      --hair: rgba(15, 15, 18, 0.10);
+      --hair-s: rgba(15, 15, 18, 0.24);
+      --gold: #9a6c1d;
+      --ok: #146c43;
+      --shell: 1320px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: hidden;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 62px;
+      border-bottom: 1px solid var(--hair);
+      background: rgba(245, 244, 239, 0.88); backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .lang-btn { border: 1px solid var(--hair-s); background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; font-size: 11px; cursor: pointer; }
+    .lang-btn:hover { color: var(--ink); border-color: var(--ink); }
+    a.nav-cta {
+      text-decoration: none; background: var(--ink); color: var(--bg);
+      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+
+    /* HERO: 3D EXPLODED SPATIAL STACK DIORAMA ON BRIGHT MUSEUM CANVAS */
+    .hero {
+      position: relative; min-height: 100svh; padding-top: 62px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+    }
+    .grid-bg {
+      position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 0 clamp(16px, 4vw, 52px);
+    }
+    .grid-bg span { border-right: 1px solid rgba(15, 15, 18, 0.06); }
+    .grid-bg span:first-child { border-left: 1px solid rgba(15, 15, 18, 0.06); }
+
+    #diorama-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; cursor: grab; }
+    #diorama-gl:active { cursor: grabbing; }
+
+    .hero-top {
+      position: relative; z-index: 8; padding-top: 26px; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    }
+    .ht-l { max-width: 580px; }
+    .kicker { font-size: 10px; letter-spacing: 0.2em; color: var(--gold); display: block; margin-bottom: 10px; }
+    .ht-l h1 { font-size: clamp(28px, 3.2vw, 46px); font-weight: 400; line-height: 1.07; letter-spacing: -0.025em; }
+    .ht-l h1 em { font-style: italic; }
+
+    /* Architectural 3-Layer Legend on top-right */
+    .layer-legend {
+      pointer-events: auto; width: 310px;
+      background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(18px);
+      border: 1px solid var(--hair-s); border-radius: 4px; padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ll-row { display: flex; align-items: flex-start; gap: 10px; font-size: 12px; }
+    .ll-row span.tag {
+      flex: 0 0 auto; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 2px;
+      background: var(--ink); color: var(--bg);
+    }
+    .ll-row strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .ll-row small { display: block; font-size: 11px; color: var(--muted); }
+
+    .hero-bot {
+      position: relative; z-index: 9; padding: 14px 0 24px;
+      border-top: 1px solid var(--hair);
+      background: linear-gradient(180deg, transparent, rgba(245, 244, 239, 0.94));
+    }
+    .bot-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .tabs {
+      display: flex; align-items: center; gap: 7px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tbtn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: rgba(255, 255, 255, 0.85); color: var(--muted);
+      padding: 8px 13px; border-radius: 2px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: .18s;
+    }
+    .tbtn:hover { color: var(--ink); border-color: var(--ink); }
+    .tbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+    .exp-btn {
+      border: 0; background: var(--ink); color: var(--bg);
+      padding: 9px 16px; border-radius: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em;
+      cursor: pointer; white-space: nowrap;
+    }
+    .exp-btn:hover { opacity: 0.85; }
+
+    /* SECTION 2: 3-STEP PRODUCT FLOW */
+    .sec { padding: clamp(64px, 8vw, 108px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: end; margin-bottom: 44px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
+    .fcard {
+      background: var(--white); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .fcard img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .fcard-b { padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+    .fcard-b small { font-size: 10px; letter-spacing: 0.15em; color: var(--gold); }
+    .fcard-b h3 { font-size: 19px; font-weight: 600; }
+    .fcard-b p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    /* SECTION 3: SWISS COMPARISON TABLE */
+    .tbl-wrap { overflow-x: auto; border-top: 1.5px solid var(--ink); background: var(--white); }
+    table { width: 100%; border-collapse: collapse; min-width: 660px; font-size: 13.5px; }
+    th, td { padding: 16px 18px; text-align: left; border-bottom: 1px solid var(--hair); }
+    th { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+    td.hi { font-weight: 600; color: var(--ink); background: rgba(15, 15, 18, 0.03); }
+
+    /* SECTION 4: BETA */
+    .beta-box {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center;
+      background: var(--white); border: 1px solid var(--hair-s); border-radius: 4px; padding: clamp(24px, 4vw, 44px);
+    }
+    .beta-box h2 { font-size: clamp(28px, 3.4vw, 44px); font-weight: 400; line-height: 1.08; margin-bottom: 10px; }
+    .beta-box p { font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .f-row { display: flex; gap: 10px; margin-top: 12px; }
+    .f-in {
+      flex: 1; background: var(--bg); border: 1px solid var(--hair-s); color: var(--ink);
+      padding: 11px 14px; border-radius: 2px; font-size: 13.5px; outline: none;
+    }
+    .pass-out {
+      margin-top: 14px; padding: 13px 15px; border: 1px solid var(--ok);
+      background: color-mix(in srgb, var(--ok) 8%, var(--white)); border-radius: 3px; font-size: 12.5px;
+    }
+
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links, .layer-legend { display: none; }
+      .sec-head, .flow-grid, .beta-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .ht-l h1 { font-size: 27px; }
+      .exp-btn { width: 100%; text-align: center; }
+      .f-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img src="./logo_studio/c01r2_mobius_daylight.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#diorama" data-i18n="3D Stack|三层空间解构">三层空间解构</a>
+        <a href="#journey" data-i18n="How It Works|三步体验">三步体验</a>
+        <a href="#compare" data-i18n="Why MockLife|产品本质">产品本质</a>
+        <a href="#access" data-i18n="Cohort 01 Beta|内测入口">内测入口</a>
+      </nav>
+      <div class="nav-r">
+        <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+        <a class="nav-cta" href="#access" data-i18n="Get Invite ↗|申请内测 ↗">申请内测 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="diorama">
+      <div class="grid-bg"><span></span><span></span><span></span><span></span></div>
+      <canvas id="diorama-gl"></canvas>
+
+      <div class="shell hero-top">
+        <div class="ht-l">
+          <span class="kicker mono">SPATIAL STACK DIORAMA · 3DGS EARTH × AVATAR × INTERACTIVE HUD</span>
+          <h1 class="serif" data-i18n="Three living layers.<br /><em>One walkable Earth.</em>|三层空间实时叠加，<br /><em>拼出可步入的真实地球。</em>">三层空间实时叠加，<br /><em>拼出可步入的真实地球。</em></h1>
+        </div>
+        <aside class="layer-legend">
+          <div class="ll-row">
+            <span class="tag mono">L3</span>
+            <div><strong>交互空间 HUD 层</strong><small>路线海拔 · 体力 · 3D漫步/航拍/联机</small></div>
+          </div>
+          <div class="ll-row">
+            <span class="tag mono">L2</span>
+            <div><strong>真人 3D 分身与实机玩法层</strong><small>114 骨写实分身过梯桥、骑行、潜海</small></div>
+          </div>
+          <div class="ll-row">
+            <span class="tag mono">L1</span>
+            <div><strong>1:1 实拍 3DGS 真实地球层</strong><small>Spark 高斯实景 + 米级可步行地形</small></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="hero-bot">
+        <div class="shell bot-in">
+          <div class="tabs mono" id="dio-tabs">
+            <button type="button" class="tbtn active" data-d="0">01 优胜美地 · 骑行实机</button>
+            <button type="button" class="tbtn" data-d="1">02 珠峰昆布 · 过冰缝梯桥</button>
+            <button type="button" class="tbtn" data-d="2">03 马尔代夫 · 水屋与珊瑚</button>
+          </div>
+          <button type="button" class="exp-btn mono" id="btn-stack" data-i18n="MERGE LAYERS ◈|合成完整实机 ◈">合成完整实机 ◈</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="journey">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / FROM SELFIE TO SUMMIT IN 3 STEPS</small>
+            <h2 class="serif" data-i18n="Your real self.<br />Anywhere on the planet.|三步之间，把真实自己<br />送到地球任何角落。">三步之间，把真实自己<br />送到地球任何角落。</h2>
+          </div>
+          <p data-i18n="No bulky headset required—start directly on iPhone or desktop browser, generate your lifelike 3D avatar, and walk straight into 210+ real spaces.|无需笨重头显：在 iPhone 或桌面浏览器打开即玩，几分钟拥有你的真人 3D 分身，随时传送进 210+ 真实地球空间。">无需笨重头显：在 iPhone 或桌面浏览器打开即玩，几分钟拥有你的真人 3D 分身，随时传送进 210+ 真实地球空间。</p>
+        </div>
+
+        <div class="flow-grid">
+          <article class="fcard">
+            <img src="./assets_mocklife/inapp_avatar.webp" alt="Step 1 Avatar" />
+            <div class="fcard-b">
+              <small class="mono">STEP 01 · REAL LIKENESS</small>
+              <h3>拥有你的真人 3D 分身</h3>
+              <p>保留真实面部神态、发丝与自然身形，换上骑行服、登山冲锋衣或潜水装备出发。</p>
+            </div>
+          </article>
+          <article class="fcard">
+            <img src="./assets_r6/inapp_khumbu_bridge.webp" alt="Step 2 Real Play" />
+            <div class="fcard-b">
+              <small class="mono">STEP 02 · EMBODIED EXPLORATION</small>
+              <h3>真实交互：过梯、骑行、深潜</h3>
+              <p>不再只是“看全景图”，而是亲手控制重心越过昆布冰缝、骑行优胜美地并随时下车漫步。</p>
+            </div>
+          </article>
+          <article class="fcard">
+            <img src="./assets_r6/inapp_water_villa.webp" alt="Step 3 Co-Build" />
+            <div class="fcard-b">
+              <small class="mono">STEP 03 · EARTH ONLINE &amp; UGC</small>
+              <h3>联机同行与全球共建</h3>
+              <p>约好友同屏漫游拍照，并支持创作者上传实拍场景到开放注册中心，共建现实版 Minecraft。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="compare">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">02 / CATEGORY DEFINITION</small>
+            <h2 class="serif" data-i18n="Why Earth Online is a<br />brand-new medium.|为什么 MockLife 是<br />下一代空间媒介。">为什么 MockLife 是<br />下一代空间媒介。</h2>
+          </div>
+          <p data-i18n="Bridging the gap between passive travel video and cartoon metaverses: 100% real-world optics meets 100% free-roam agency.|告别“只能看不能走”的风景视频，也告别“假塑料感”的虚拟元宇宙：100% 真实地球光学质感 × 100% 自由操控与社交在场感。">告别“只能看不能走”的风景视频，也告别“假塑料感”的虚拟元宇宙：100% 真实地球光学质感 × 100% 自由操控与社交在场感。</p>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>体验维度</th>
+                <th>地图街景 / 旅游视频</th>
+                <th>传统虚拟游戏 / 元宇宙</th>
+                <th>MOCKLIFE 寰行（EARTH ONLINE）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>空间真实度</td>
+                <td>静态切片或固定机位</td>
+                <td>人工建模，缺乏现实归属感</td>
+                <td class="hi">1:1 实拍 3DGS + 米级可步行地形</td>
+              </tr>
+              <tr>
+                <td>个人在场感</td>
+                <td>旁观者视角，没有“我”</td>
+                <td>卡通纸片人或捏脸模板</td>
+                <td class="hi">单视频真人 3DGS 分身 × 114 骨写实身躯</td>
+              </tr>
+              <tr>
+                <td>可玩与交互</td>
+                <td>只能点箭头或快进</td>
+                <td>脱离真实地理坐标</td>
+                <td class="hi">过冰缝梯桥 · 360° 骑行 · 珊瑚深潜 · 联机打卡</td>
+              </tr>
+              <tr>
+                <td>运行与共建</td>
+                <td>单向消费内容</td>
+                <td>封闭重客户端</td>
+                <td class="hi">iPhone + Web 共享引擎 · 开放 UGC 场景共建</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="access">
+      <div class="shell">
+        <div class="beta-box">
+          <div>
+            <span class="kicker mono">COHORT 01 · EARLY EXPLORER PASS</span>
+            <h2 class="serif">加入首批 200 位内测体验官。</h2>
+            <p>支持 iPhone（TestFlight）与桌面 WebGPU/WebGL2 浏览器，填写邮箱或测试码 <code>MOCKLIFE-2026</code> 立即体验。</p>
+          </div>
+          <div>
+            <label class="mono" style="font-size:11px;letter-spacing:.14em;color:var(--dim);">EMAIL OR INVITE CODE</label>
+            <div class="f-row">
+              <input class="f-in" id="p4-in" type="text" placeholder="explorer@mocklife.earth / MOCKLIFE-2026" />
+              <button type="button" class="exp-btn" id="p4-go">获取 / 验证通行证 ↗</button>
+            </div>
+            <div class="pass-out" id="p4-out" hidden></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · SPATIAL ARCHITECTURE STUDIO · 2026</span>
+        <span>REAL EARTH × REAL HUMAN × OPEN UGC</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const PRESETS = [
+      {
+        back: './assets_mocklife/yosemite.webp',
+        mid: './assets_mocklife/inapp_avatar.webp',
+        hudTitle: 'YOSEMITE · EL CAPITAN MEADOW',
+        hudCoord: '37.734°N · +1,206M · CYCLING + 3D ROAM',
+        hudStatus: 'AVATAR SYNC 99.4% · STAMINA 90% · 24 ONLINE'
+      },
+      {
+        back: './assets_r6/inapp_everest_camp.webp',
+        mid: './assets_r6/inapp_khumbu_bridge.webp',
+        hudTitle: 'EVEREST · KHUMBU ICEFALL BRIDGE',
+        hudCoord: '27.988°N · +5,500M · PHOTO SPACE / MESH',
+        hudStatus: 'BALANCE LOCK · LADDER CROSSING · 18 ONLINE'
+      },
+      {
+        back: './assets_r6/inapp_water_villa.webp',
+        mid: './assets_r6/inapp_coral_dive.webp',
+        hudTitle: 'MALDIVES · SONEVA VILLA TO REEF',
+        hudCoord: '05.112°N · -18M · VOLUMETRIC FREEDIVE',
+        hudStatus: 'OXYGEN 96% · 6 CORAL RINGS · 12 ONLINE'
+      }
+    ];
+
+    const canvas = document.getElementById('diorama-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 60);
+
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    const loader = new THREE.TextureLoader();
+    const backTextures = PRESETS.map(p => { const t = loader.load(p.back); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+    const midTextures = PRESETS.map(p => { const t = loader.load(p.mid); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; });
+
+    // Generate razor-crisp translucent 2D Canvas HUD texture for Layer 3 (Front Glass Slab)
+    const hudCanvas = document.createElement('canvas');
+    hudCanvas.width = 1024;
+    hudCanvas.height = 640;
+    const hctx = hudCanvas.getContext('2d');
+    const hudTex = new THREE.CanvasTexture(hudCanvas);
+    hudTex.colorSpace = THREE.SRGBColorSpace;
+
+    function drawHud(idx) {
+      const p = PRESETS[idx];
+      hctx.clearRect(0, 0, 1024, 640);
+      // Outer hairline glass frame
+      hctx.strokeStyle = 'rgba(15, 15, 18, 0.42)';
+      hctx.lineWidth = 4;
+      hctx.strokeRect(14, 14, 996, 612);
+      // Corner registration ticks in champagne gold
+      hctx.strokeStyle = '#b48228';
+      hctx.lineWidth = 6;
+      const c = 34;
+      [[14,14,1,1],[1010,14,-1,1],[14,626,1,-1],[1010,626,-1,-1]].forEach(([x,y,dx,dy]) => {
+        hctx.beginPath(); hctx.moveTo(x, y + dy*c); hctx.lineTo(x, y); hctx.lineTo(x + dx*c, y); hctx.stroke();
+      });
+
+      // Top glass pill
+      hctx.fillStyle = 'rgba(12, 14, 18, 0.78)';
+      hctx.beginPath(); hctx.roundRect(38, 36, 470, 68, 8); hctx.fill();
+      hctx.fillStyle = '#e7c58c';
+      hctx.font = '600 18px ui-monospace, monospace';
+      hctx.fillText('L3 · LIVE SPATIAL HUD', 58, 64);
+      hctx.fillStyle = '#ffffff';
+      hctx.font = '600 22px -apple-system, sans-serif';
+      hctx.fillText(p.hudTitle, 58, 92);
+
+      // Top-right mode pill
+      hctx.fillStyle = 'rgba(12, 14, 18, 0.78)';
+      hctx.beginPath(); hctx.roundRect(720, 36, 266, 44, 22); hctx.fill();
+      hctx.fillStyle = '#34d399';
+      hctx.beginPath(); hctx.arc(746, 58, 6, 0, Math.PI * 2); hctx.fill();
+      hctx.fillStyle = '#f5f5f1';
+      hctx.font = '600 17px ui-monospace, monospace';
+      hctx.fillText('3DGS · 60FPS LIVE', 764, 64);
+
+      // Center delicate spatial crosshair
+      hctx.strokeStyle = 'rgba(255,255,255,0.45)';
+      hctx.lineWidth = 2;
+      hctx.beginPath(); hctx.arc(512, 320, 44, 0, Math.PI * 2); hctx.stroke();
+
+      // Bottom telemetry bar
+      hctx.fillStyle = 'rgba(12, 14, 18, 0.80)';
+      hctx.beginPath(); hctx.roundRect(38, 536, 948, 66, 8); hctx.fill();
+      hctx.fillStyle = '#e7c58c';
+      hctx.font = '600 18px ui-monospace, monospace';
+      hctx.fillText(p.hudCoord, 60, 565);
+      hctx.fillStyle = 'rgba(245,245,241,0.82)';
+      hctx.font = '500 17px ui-monospace, monospace';
+      hctx.fillText(p.hudStatus, 60, 590);
+
+      hudTex.needsUpdate = true;
+    }
+    drawHud(0);
+
+    const W = 4.35, H = 2.72;
+    const planeGeo = new THREE.PlaneGeometry(W, H);
+    const frameEdges = new THREE.EdgesGeometry(new THREE.BoxGeometry(W + 0.04, H + 0.04, 0.05));
+
+    // Layer 1 (Back: 1:1 3DGS Real-World Base)
+    const l1Mat = new THREE.MeshBasicMaterial({ map: backTextures[0], transparent: true, opacity: 0.96, side: THREE.DoubleSide });
+    const layer1 = new THREE.Mesh(planeGeo, l1Mat);
+    layer1.add(new THREE.LineSegments(frameEdges, new THREE.LineBasicMaterial({ color: 0x16171c, transparent: true, opacity: 0.35 })));
+    rig.add(layer1);
+
+    // Layer 2 (Middle: Live Playable In-App Avatar World)
+    const l2Mat = new THREE.MeshBasicMaterial({ map: midTextures[0], transparent: true, opacity: 0.96, side: THREE.DoubleSide });
+    const layer2 = new THREE.Mesh(planeGeo, l2Mat);
+    layer2.add(new THREE.LineSegments(frameEdges, new THREE.LineBasicMaterial({ color: 0x9a6c1d, transparent: true, opacity: 0.72 })));
+    rig.add(layer2);
+
+    // Layer 3 (Front: Frosted Spatial HUD Glass Overlay)
+    const l3Mat = new THREE.MeshBasicMaterial({ map: hudTex, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
+    const layer3 = new THREE.Mesh(planeGeo, l3Mat);
+    rig.add(layer3);
+
+    // 4 vertical golden architectural alignment pins connecting L1 <-> L2 <-> L3!
+    const pinCoords = [[-W/2, H/2], [W/2, H/2], [-W/2, -H/2], [W/2, -H/2]];
+    const pinLines = pinCoords.map(([x, y]) => {
+      const geo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(x, y, -1), new THREE.Vector3(x, y, 1)]);
+      const line = new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x9a6c1d, transparent: true, opacity: 0.55 }));
+      rig.add(line);
+      return line;
+    });
+
+    // Soft museum floor shadow
+    const sh = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.6, 1.3),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `varying vec2 vUv; void main(){ float d=length((vUv-0.5)*vec2(2.0,2.2)); gl_FragColor=vec4(0.06,0.06,0.08,exp(-d*d*3.6)*0.15); }`
+      })
+    );
+    sh.position.set(0, -2.05, -0.4);
+    scene.add(sh);
+
+    function resize() {
+      const el = document.getElementById('diorama');
+      const w = el.clientWidth || window.innerWidth;
+      const h = el.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      const isMobile = w < 640;
+      camera.position.set(0, 0.25, isMobile ? 13.6 : 8.6);
+      rig.position.set(0, isMobile ? -0.18 : -0.34, 0);
+      rig.scale.setScalar(isMobile ? 0.78 : 0.94);
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let exploded = true, explodeAmt = 1.0;
+    let dragging = false, lx = 0, ly = 0;
+    let rotY = -0.42, rotX = 0.16, tRotY = -0.42, tRotX = 0.16;
+    let mouseX = 0, mouseY = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+
+    const btnStack = document.getElementById('btn-stack');
+    function updateStackBtn() {
+      btnStack.textContent = exploded
+        ? (lang === 'en' ? 'MERGE LAYERS ◈' : '合成完整实机 ◈')
+        : (lang === 'en' ? 'EXPLODE 3 LAYERS ✦' : '展开三层架构 ✦');
+    }
+    btnStack.addEventListener('click', () => {
+      exploded = !exploded;
+      tRotY = exploded ? -0.44 : -0.08;
+      tRotX = exploded ? 0.16 : 0.04;
+      updateStackBtn();
+    });
+
+    document.querySelectorAll('#dio-tabs .tbtn').forEach(b => b.addEventListener('click', () => {
+      const idx = Number(b.dataset.d);
+      l1Mat.map = backTextures[idx]; l1Mat.needsUpdate = true;
+      l2Mat.map = midTextures[idx]; l2Mat.needsUpdate = true;
+      drawHud(idx);
+      document.querySelectorAll('#dio-tabs .tbtn').forEach(x => x.classList.toggle('active', Number(x.dataset.d) === idx));
+    }));
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (!dragging) return;
+      tRotY = THREE.MathUtils.clamp(tRotY + (e.clientX - lx) * 0.008, -1.1, 1.1);
+      tRotX = THREE.MathUtils.clamp(tRotX + (e.clientY - ly) * 0.006, -0.65, 0.65);
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    document.getElementById('p4-go').addEventListener('click', () => {
+      const v = document.getElementById('p4-in').value.trim() || 'MOCKLIFE-2026';
+      const out = document.getElementById('p4-out');
+      out.hidden = false;
+      out.innerHTML = `<strong>✓ Cohort 01 通行证已就绪（${v.toUpperCase()}）</strong> · 已开放 iPhone TestFlight 与 Web 实机访问。`;
+    });
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      updateStackBtn();
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en'); else updateStackBtn();
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 1.15) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      explodeAmt += ((exploded ? 1.0 : 0.0) - explodeAmt) * Math.min(1, dt * 5.2);
+      const gap = 0.04 + explodeAmt * 0.78;
+      layer1.position.z = -gap;
+      layer2.position.z = 0;
+      layer3.position.z = gap;
+
+      // Update vertical corner alignment pins between layers
+      pinLines.forEach((line, i) => {
+        const [x, y] = pinCoords[i];
+        const arr = line.geometry.attributes.position.array;
+        arr[0] = x; arr[1] = y; arr[2] = -gap;
+        arr[3] = x; arr[4] = y; arr[5] = gap;
+        line.geometry.attributes.position.needsUpdate = true;
+        line.material.opacity = explodeAmt * 0.55;
+      });
+
+      if (!dragging) {
+        const baseY = exploded ? -0.42 : -0.06;
+        const baseX = exploded ? 0.14 : 0.03;
+        tRotY = baseY + Math.sin(t * 0.68) * 0.24 + mouseX * 0.14;
+        tRotX = baseX + Math.cos(t * 0.55) * 0.07 - mouseY * 0.08;
+      }
+      rotY += (tRotY - rotY) * Math.min(1, dt * 5.5);
+      rotX += (tRotX - rotX) * Math.min(1, dt * 5.5);
+      rig.rotation.set(rotX, rotY, Math.sin(t * 0.5) * 0.02);
+      rig.position.y = -0.32 + Math.sin(t * 1.25) * 0.09;
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>

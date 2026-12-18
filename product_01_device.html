@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — P1 · 3D 钛金实机时空剧场</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #f4f3ee;
+      --surface: #ffffff;
+      --ink: #0f0f12;
+      --muted: #565862;
+      --dim: #8a8d99;
+      --hair: rgba(15, 15, 18, 0.10);
+      --hair-s: rgba(15, 15, 18, 0.24);
+      --accent: #0f0f12;
+      --gold: #9a6c1d;
+      --ok: #146c43;
+      --shell: 1320px;
+    }
+    body.dark {
+      --bg: #050507;
+      --surface: #0c0d12;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.68);
+      --dim: rgba(245, 245, 241, 0.42);
+      --hair: rgba(245, 245, 241, 0.12);
+      --hair-s: rgba(245, 245, 241, 0.26);
+      --accent: #f5f5f1;
+      --gold: #e7c58c;
+      --ok: #34d399;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.58; overflow-x: hidden;
+      transition: background .4s ease, color .4s ease;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 52px); }
+
+    /* Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 62px;
+      border-bottom: 1px solid var(--hair);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12.5px; font-weight: 700; letter-spacing: 0.2em; flex-shrink: 0;
+    }
+    .wordmark img { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; border: 1px solid var(--hair); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 500; transition: color .15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .pill-btn {
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.08em; cursor: pointer; transition: .18s;
+    }
+    .pill-btn:hover { background: var(--ink); color: var(--bg); }
+    a.nav-cta {
+      text-decoration: none; background: var(--ink); color: var(--bg);
+      padding: 7px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em;
+      transition: opacity .15s; white-space: nowrap;
+    }
+    a.nav-cta:hover { opacity: 0.84; }
+
+    /* HERO: 100svh Split 3D Titanium Device Stage */
+    .hero {
+      position: relative; min-height: 100svh; padding-top: 62px;
+      display: flex; align-items: center; overflow: hidden;
+      border-bottom: 1px solid var(--hair);
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 0 clamp(16px, 4vw, 52px);
+    }
+    .hero-grid-bg span { border-right: 1px solid var(--hair); opacity: 0.55; }
+    .hero-grid-bg span:first-child { border-left: 1px solid var(--hair); }
+
+    #device-gl {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; cursor: grab;
+    }
+    #device-gl:active { cursor: grabbing; }
+
+    .hero-inner {
+      position: relative; z-index: 8; width: 100%;
+      display: grid; grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+      gap: 28px; align-items: center; padding: 36px 0 42px;
+      pointer-events: none;
+    }
+    .hero-copy { pointer-events: auto; max-width: 560px; }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); text-transform: uppercase; margin-bottom: 16px;
+    }
+    .kicker i { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); display: inline-block; }
+    .hero-copy h1 {
+      font-size: clamp(29px, 3.3vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em;
+    }
+    .hero-copy h1 em { font-style: italic; }
+    .hero-copy p.lead {
+      margin-top: 16px; font-size: 14.5px; color: var(--muted); line-height: 1.7; max-width: 460px;
+    }
+    .scene-switcher {
+      margin-top: 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+    }
+    .sc-btn {
+      text-align: left; border: 1px solid var(--hair-s);
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(12px); color: var(--ink);
+      padding: 10px 12px; border-radius: 4px; cursor: pointer; transition: .18s;
+    }
+    .sc-btn:hover { border-color: var(--ink); transform: translateY(-1px); }
+    .sc-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .sc-btn small { display: block; font-size: 9.5px; letter-spacing: 0.12em; opacity: 0.65; margin-bottom: 3px; }
+    .sc-btn strong { display: block; font-size: 12.5px; font-weight: 600; }
+
+    .hero-actions { margin-top: 22px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-pri {
+      text-decoration: none; border: 0; background: var(--ink); color: var(--bg);
+      padding: 11px 20px; border-radius: 2px; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em;
+      cursor: pointer; transition: opacity .15s;
+    }
+    .btn-pri:hover { opacity: 0.85; }
+    .btn-ghost {
+      text-decoration: none; border: 1px solid var(--hair-s); background: color-mix(in srgb, var(--surface) 75%, transparent); color: var(--ink);
+      padding: 10px 16px; border-radius: 2px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); }
+
+    /* Live floating telemetry card pinned bottom-right of hero */
+    .device-hud {
+      position: absolute; right: clamp(16px, 4vw, 52px); bottom: 26px; z-index: 9;
+      background: color-mix(in srgb, var(--surface) 84%, transparent);
+      backdrop-filter: blur(18px); border: 1px solid var(--hair-s);
+      padding: 12px 16px; border-radius: 4px; min-width: 280px; pointer-events: auto;
+    }
+    .device-hud small { display: block; font-size: 9.5px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 3px; }
+    .device-hud strong { display: block; font-size: 14px; font-weight: 600; }
+    .device-hud span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* SECTION 2: 4 AUTHENTIC PRODUCT EXPERIENCES */
+    .sec { padding: clamp(64px, 8vw, 108px) 0; border-bottom: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 32px; align-items: end; margin-bottom: 44px;
+    }
+    .sec-head small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: var(--gold); margin-bottom: 10px; }
+    .sec-head h2 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .sec-head p { font-size: 14.5px; color: var(--muted); line-height: 1.72; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 32px; }
+    .pcard {
+      background: var(--surface); border: 1px solid var(--hair); border-radius: 4px; overflow: hidden;
+      display: flex; flex-direction: column; transition: transform .25s ease, border-color .25s ease;
+    }
+    .pcard:hover { transform: translateY(-3px); border-color: var(--hair-s); }
+    .pcard-vis { position: relative; aspect-ratio: 16/10; background: #0a0b0e; overflow: hidden; }
+    .pcard-vis img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.16,1,.3,1); }
+    .pcard:hover .pcard-vis img { transform: scale(1.03); }
+    .pcard-tag {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(10, 11, 14, 0.80); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.18); color: #f5f5f1;
+      font-size: 10px; letter-spacing: 0.12em; padding: 4px 9px; border-radius: 2px;
+    }
+    .pcard-body { padding: 22px 24px 24px; display: flex; flex-direction: column; gap: 8px; }
+    .pcard-body small { font-size: 10px; letter-spacing: 0.14em; color: var(--gold); }
+    .pcard-body h3 { font-size: 21px; font-weight: 500; letter-spacing: -0.015em; }
+    .pcard-body p { font-size: 13.5px; color: var(--muted); line-height: 1.66; }
+
+    /* SECTION 3: SPATIAL STACK (REAL ARCHITECTURE) */
+    .spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .spec {
+      background: var(--surface); border: 1px solid var(--hair); padding: 24px 22px; border-radius: 4px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .spec .num { font-size: 11px; letter-spacing: 0.16em; color: var(--gold); }
+    .spec strong { font-size: 18px; font-weight: 600; line-height: 1.25; }
+    .spec p { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+    /* SECTION 4: BETA ACCESS PORTAL */
+    .beta-grid { display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 40px; align-items: start; }
+    .beta-copy h2 { font-size: clamp(30px, 3.8vw, 50px); font-weight: 400; line-height: 1.06; margin-bottom: 14px; }
+    .beta-copy p { font-size: 14.5px; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+    .beta-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; color: var(--muted); }
+    .beta-list li strong { color: var(--ink); }
+
+    .portal-box {
+      background: var(--surface); border: 1px solid var(--hair-s); border-radius: 4px; overflow: hidden;
+    }
+    .ptabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--hair); }
+    .ptab {
+      border: 0; background: transparent; color: var(--muted); padding: 14px; font-size: 13px; font-weight: 600;
+      cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .ptab.active { color: var(--ink); border-bottom-color: var(--ink); }
+    .ppanel { padding: 24px; }
+    .f-row { display: flex; gap: 10px; margin-top: 10px; }
+    .f-in {
+      flex: 1; background: var(--bg); border: 1px solid var(--hair-s); color: var(--ink);
+      padding: 11px 14px; border-radius: 2px; font-size: 13.5px; outline: none;
+    }
+    .f-in:focus { border-color: var(--ink); }
+    .f-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    .f-note code { background: var(--bg); border: 1px solid var(--hair); padding: 2px 6px; border-radius: 3px; cursor: pointer; }
+    .pass-out {
+      margin-top: 16px; padding: 16px; border: 1px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--surface));
+      border-radius: 3px;
+    }
+    .pass-out strong { display: block; font-size: 16px; margin-bottom: 4px; color: var(--ink); }
+    .pass-out p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    footer {
+      padding: 28px 0 42px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 11px; letter-spacing: 0.1em; color: var(--dim);
+    }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; padding-top: 20px; }
+      .hero-copy { max-width: none; }
+      .hero { min-height: 820px; align-items: flex-start; }
+      .sec-head, .prod-grid, .beta-grid { grid-template-columns: 1fr; }
+      .spec-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero { min-height: 820px; }
+      .hero-copy h1 { font-size: 28px; }
+      .hero-copy p.lead { font-size: 13px; margin-top: 8px; }
+      .scene-switcher { grid-template-columns: repeat(2, 1fr); margin-top: 14px; }
+      .sc-btn { padding: 8px 10px; }
+      .sc-btn strong { font-size: 11.5px; }
+      .device-hud { display: none; }
+      .spec-grid { grid-template-columns: 1fr; }
+      .f-row { flex-direction: column; }
+      .pill-btn.hide-xs { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-in">
+      <a class="wordmark syne" href="#top">
+        <img id="brand-logo" src="./logo_studio/c01r2_mobius_daylight.webp" alt="MockLife" />
+        <span>MOCKLIFE</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#experience" data-i18n="Live Experience|真实体验">真实体验</a>
+        <a href="#engine" data-i18n="Spatial Engine|空间架构">空间架构</a>
+        <a href="#access" data-i18n="Cohort 01 Beta|封闭内测">封闭内测</a>
+      </nav>
+      <div class="nav-r">
+        <button type="button" class="pill-btn mono" id="theme-btn">OBSIDIAN</button>
+        <button type="button" class="pill-btn mono hide-xs" id="lang-btn">EN / 中</button>
+        <a class="nav-cta" href="#access" data-i18n="Get Invite ↗|申请内测 ↗">申请内测 ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: 3D FLOATING TITANIUM DEVICE SHOWING REAL MOCKLIFE GAMEPLAY -->
+    <section class="hero">
+      <div class="hero-grid-bg"><span></span><span></span><span></span><span></span></div>
+      <canvas id="device-gl"></canvas>
+
+      <div class="shell hero-inner">
+        <div class="hero-copy">
+          <span class="kicker mono"><i></i><span data-i18n="EARTH ONLINE · REAL 3DGS SPACES + YOUR AVATAR">EARTH ONLINE · 真人 3D 分身 × 1:1 实拍活体地球</span></span>
+          <h1 class="serif" data-i18n="Step your real self<br /><em>into real Earth.</em>|把真实地球装进口袋，<br /><em>派你的分身走进去。</em>">把真实地球装进口袋，<br /><em>派你的分身走进去。</em></h1>
+          <p class="lead" data-i18n="Not a map. Not a video. MockLife rebuilds iconic peaks, valleys, and reefs into walkable 3D spaces—climb Khumbu ladders, cycle Yosemite, dive coral canyons, and explore with friends on iPhone &amp; Web.|不是看地图，也不是刷视频。MockLife 将全球真实山海重建为可步入的 3D 活体空间——在 iPhone 与浏览器里，让你的真人分身过昆布冰缝、骑行优胜美地、潜入珊瑚海，与好友共建现实版 Earth Online。">不是看地图，也不是刷视频。MockLife 将全球真实山海重建为可步入的 3D 活体空间——在 iPhone 与浏览器里，让你的真人分身过昆布冰缝、骑行优胜美地、潜入珊瑚海，与好友共建现实版 Earth Online。</p>
+
+          <div class="scene-switcher" id="scene-switcher">
+            <button type="button" class="sc-btn active" data-sc="0">
+              <small class="mono">01 · EVEREST +5,500M</small>
+              <strong data-i18n="Khumbu Icefall Bridge|昆布冰瀑 · 实机过梯桥">昆布冰瀑 · 实机过梯桥</strong>
+            </button>
+            <button type="button" class="sc-btn" data-sc="1">
+              <small class="mono">02 · YOSEMITE +1,206M</small>
+              <strong data-i18n="El Capitan Ride &amp; Walk|优胜美地 · 骑行与自由漫步">优胜美地 · 骑行与自由漫步</strong>
+            </button>
+            <button type="button" class="sc-btn" data-sc="2">
+              <small class="mono">03 · MALDIVES +2M</small>
+              <strong data-i18n="Water Villa Launch|马尔代夫 · 水屋出海深潜">马尔代夫 · 水屋出海深潜</strong>
+            </button>
+            <button type="button" class="sc-btn" data-sc="3">
+              <small class="mono">04 · REEF CANYON -18M</small>
+              <strong data-i18n="Live Coral Freedive|海底珊瑚 · 穿光环潜游">海底珊瑚 · 穿光环潜游</strong>
+            </button>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-pri" href="#access" data-i18n="Claim Beta Invite Code ↗|领取 Cohort 01 内测码 ↗">领取 Cohort 01 内测码 ↗</a>
+            <button type="button" class="btn-ghost mono" id="btn-flip">SPIN 360° ↻</button>
+          </div>
+        </div>
+        <div></div>
+      </div>
+
+      <div class="device-hud">
+        <small class="mono" id="hud-tag">LIVE IN-APP CAPTURE · 3DGS + AVATAR</small>
+        <strong id="hud-title">珠峰昆布冰瀑 · 实拍空间梯桥过冰缝</strong>
+        <span id="hud-sub">支持「实拍空间 / 白模 / 原照片」实时切换与方向键平衡过梯（可拖拽上方 3D 实机 360° 查看）</span>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 4 REAL PRODUCT EXPERIENCES -->
+    <section class="sec" id="experience">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">01 / WHAT YOU ACTUALLY PLAY IN MOCKLIFE</small>
+            <h2 class="serif" data-i18n="Four real ways to inhabit<br />a living digital Earth.|四大真实产品体验，<br />定义可步入的现实世界。">四大真实产品体验，<br />定义可步入的现实世界。</h2>
+          </div>
+          <p data-i18n="Every screenshot below is captured from real MockLife spaces—combining 3D Gaussian Splatting real-world scans, full-body human avatars, physical stamina &amp; routes, and seamless iPhone/Web cross-play.|下方每一幕均来自 MockLife 真实在研场景——融合 3DGS 实拍空间重建、真人 3D 分身、路线体力交互与 iPhone / Web 双端同步运行。">下方每一幕均来自 MockLife 真实在研场景——融合 3DGS 实拍空间重建、真人 3D 分身、路线体力交互与 iPhone / Web 双端同步运行。</p>
+        </div>
+
+        <div class="prod-grid">
+          <article class="pcard">
+            <div class="pcard-vis">
+              <img src="./assets_r6/inapp_khumbu_bridge.webp" alt="Khumbu Icefall Crevasse Bridge" />
+              <span class="pcard-tag mono">REAL IN-APP · EVEREST EXPEDITION</span>
+            </div>
+            <div class="pcard-body">
+              <small class="mono">01 · CLIMB &amp; BALANCE · +5,364M → +8,848M</small>
+              <h3 data-i18n="Cross Khumbu ice crevasses to the 8,848m summit|大本营换装、过昆布冰缝梯桥，一路登顶珠峰">大本营换装、过昆布冰缝梯桥，一路登顶珠峰</h3>
+              <p data-i18n="Put on alpine gear at Base Camp, balance your avatar step-by-step across real reconstructed crevasse ladders, switch between photo-space &amp; wireframe geometry, and reach the 8,848m crest.|在珠峰大本营换装出发，在实拍重建的昆布冰瀑中一步步控制重心走过铝梯冰缝，实时对照实拍空间与三维地形，直抵 8,848 米绝顶。">在珠峰大本营换装出发，在实拍重建的昆布冰瀑中一步步控制重心走过铝梯冰缝，实时对照实拍空间与三维地形，直抵 8,848 米绝顶。</p>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-vis">
+              <img src="./assets_mocklife/inapp_avatar.webp" alt="Yosemite El Capitan Cycling & Walking Avatar" />
+              <span class="pcard-tag mono">REAL IN-APP · AVATAR + CYCLING HUD</span>
+            </div>
+            <div class="pcard-body">
+              <small class="mono">02 · CYCLE &amp; FREE-ROAM · YOSEMITE &amp; ALPS</small>
+              <h3 data-i18n="Ride scenic roads, hop off anywhere to walk in 3D|沿绝美公路骑行，随时停车下车 3D 自由漫步">沿绝美公路骑行，随时停车下车 3D 自由漫步</h3>
+              <p data-i18n="Cycle through Yosemite El Capitan Meadow, Dolomites, and Nordic fjords with real stamina feedback. Park your road bike at any lookout to switch instantly into free-roam 3D walking or aerial camera.|骑行穿越优胜美地酋长岩草甸、多洛米蒂与北欧峡湾，实时感知坡度与体力；在任意观景台停下公路车，一键切换 3D 自由漫步或航拍打卡。">骑行穿越优胜美地酋长岩草甸、多洛米蒂与北欧峡湾，实时感知坡度与体力；在任意观景台停下公路车，一键切换 3D 自由漫步或航拍打卡。</p>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-vis">
+              <img src="./assets_r6/inapp_water_villa.webp" alt="Maldives Water Villa" />
+              <span class="pcard-tag mono">REAL SCENE · SONEVA WATER VILLA</span>
+            </div>
+            <div class="pcard-body">
+              <small class="mono">03 · STEP OFF THE DECK · ISLAND TO REEF</small>
+              <h3 data-i18n="Walk through ocean water villas &amp; dive living reefs|走出马尔代夫水屋，一头扎进阳光穿透的活体珊瑚礁">走出马尔代夫水屋，一头扎进阳光穿透的活体珊瑚礁</h3>
+              <p data-i18n="Gear up inside the Soneva overwater villa, launch into turquoise coral canyons, photograph living reef fish, and swim through six submerged rings before returning at sunset.|在水屋露台选好潜水装备下海，穿行于阳光倾泻的活体珊瑚海谷，在真实水下光束中拍珊瑚、游过六道光环并伴随落日返航。">在水屋露台选好潜水装备下海，穿行于阳光倾泻的活体珊瑚海谷，在真实水下光束中拍珊瑚、游过六道光环并伴随落日返航。</p>
+            </div>
+          </article>
+
+          <article class="pcard">
+            <div class="pcard-vis">
+              <img src="./assets_r6/inapp_everest_camp.webp" alt="Everest Base Camp Co-Creation" />
+              <span class="pcard-tag mono">OPEN SPATIAL PROTOCOL · MULTIPLAYER + UGC</span>
+            </div>
+            <div class="pcard-body">
+              <small class="mono">04 · REAL-WORLD MINECRAFT · CO-TRAVEL &amp; CREATORS</small>
+              <h3 data-i18n="Invite friends &amp; publish your own real walkable places|约好友分身同屏打卡，人人皆可上传共建真实地球">约好友分身同屏打卡，人人皆可上传共建真实地球</h3>
+              <p data-i18n="Powered by our Multiplayer Room Server and Open Scene Registry: bring friends into any real destination together, or capture and publish your own favorite street, peak, or island into MockLife.|依托联机房服与开放场景注册中心（Scene Registry），邀好友带着各自真人分身同游世界，更开放创作者协议，让每个人都能拍下并发布一座可走入的真实空间。">依托联机房服与开放场景注册中心（Scene Registry），邀好友带着各自真人分身同游世界，更开放创作者协议，让每个人都能拍下并发布一座可走入的真实空间。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPATIAL ENGINE SPECS -->
+    <section class="sec" id="engine">
+      <div class="shell">
+        <div class="sec-head">
+          <div>
+            <small class="mono">02 / SPATIAL INFRASTRUCTURE</small>
+            <h2 class="serif" data-i18n="Engineered for real likeness,<br />real physics, every screen.|专为真实还原与全端丝滑而建。">专为真实还原与全端丝滑而建。</h2>
+          </div>
+          <p data-i18n="Built from the ground up on Three.js WebGPU-first + Spark 3DGS + hybrid Avatar rigs—sharing one single codebase between browser preview and native iOS App.|底层基于 Three.js（WebGPU 优先 / WebGL2 降级）+ Spark 3DGS + 114 骨混合真人分身管线，一套核心引擎同时驱动桌面浏览器与 iPhone 原生应用。">底层基于 Three.js（WebGPU 优先 / WebGL2 降级）+ Spark 3DGS + 114 骨混合真人分身管线，一套核心引擎同时驱动桌面浏览器与 iPhone 原生应用。</p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec">
+            <span class="num mono">01 · REAL HUMAN AVATAR</span>
+            <strong data-i18n="Single-video 3DGS Head + 114-Bone Body|单视频真人 3DGS 头部 × 114 骨写实身躯">单视频真人 3DGS 头部 × 114 骨写实身躯</strong>
+            <p data-i18n="Preserves authentic skin micro-texture, natural hair volume, and 30-bone articulated fingers—zero wax-figure uncanny valley.|保留真实肤质与蓬松发丝空气感，衔接 30 指骨写实衣体，告别塑料蜡像脸，一眼就是本人。">保留真实肤质与蓬松发丝空气感，衔接 30 指骨写实衣体，告别塑料蜡像脸，一眼就是本人。</p>
+          </div>
+          <div class="spec">
+            <span class="num mono">02 · 3DGS REAL EARTH</span>
+            <strong data-i18n="Spark 3DGS + Surveyed Metric Terrain|Spark 3DGS 实拍空间 × 米级测绘地形">Spark 3DGS 实拍空间 × 米级测绘地形</strong>
+            <p data-i18n="Real optical photography fused with continuous walkable meshes across 210+ curated locations from -3,800m reefs to +8,848m peaks.|实拍高斯泼溅与连续可步行网格深度融合，覆盖全球 210+ 目的地与 18+ 独立可漫游 3D 场景包。">实拍高斯泼溅与连续可步行网格深度融合，覆盖全球 210+ 目的地与 18+ 独立可漫游 3D 场景包。</p>
+          </div>
+          <div class="spec">
+            <span class="num mono">03 · UNIFIED RUNTIME</span>
+            <strong data-i18n="One Engine · iPhone App &amp; Desktop Web|一套引擎双端共享 · iOS 17+ 与 Web">一套引擎双端共享 · iOS 17+ 与 Web</strong>
+            <p data-i18n="WebGPU-first rendering with seamless WebGL2 fallback, running smoothly on real iPhones and desktop browsers with zero install friction.|WebGPU 优先、自动降级 WebGL2，真机 iPhone 与桌面浏览器共享同一套渲染与交互逻辑。">WebGPU 优先、自动降级 WebGL2，真机 iPhone 与桌面浏览器共享同一套渲染与交互逻辑。</p>
+          </div>
+          <div class="spec">
+            <span class="num mono">04 · OPEN WORLD UGC</span>
+            <strong data-i18n="Multiplayer Rooms &amp; Creator Protocol|多人联机房服 × 开放创作者场景协议">多人联机房服 × 开放创作者场景协议</strong>
+            <p data-i18n="Real-time co-exploration rooms paired with an open scene registry so creators worldwide can co-build Earth Online.|支持好友实时同屏联机漫步与开放创作者投稿体系，让全球玩家一起拼出完整的活体地球。">支持好友实时同屏联机漫步与开放创作者投稿体系，让全球玩家一起拼出完整的活体地球。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: BETA ACCESS -->
+    <section class="sec" id="access">
+      <div class="shell beta-grid">
+        <div class="beta-copy">
+          <span class="kicker mono"><i></i>COHORT 01 · 200 EARLY EXPLORERS</span>
+          <h2 class="serif" data-i18n="Next stop, Earth.<br /><em>Join the first 200.</em>|下一站，地球。<br /><em>加入首批 200 位体验官。</em>">下一站，地球。<br /><em>加入首批 200 位体验官。</em></h2>
+          <p data-i18n="Claim an instant beta pass for iPhone TestFlight and Desktop Web preview, or redeem an invite code below.|输入邮箱即刻生成你的 Cohort 01 专属内测通行证，支持 iPhone（TestFlight）与桌面 Web 同步体验珠峰、优胜美地与水屋深潜。">输入邮箱即刻生成你的 Cohort 01 专属内测通行证，支持 iPhone（TestFlight）与桌面 Web 同步体验珠峰、优胜美地与水屋深潜。</p>
+          <ul class="beta-list">
+            <li>→ <strong data-i18n="iPhone (iOS 17+ TestFlight)">iPhone（iOS 17+ TestFlight）</strong> · 随身进入 3D 实景</li>
+            <li>→ <strong data-i18n="Desktop Web (WebGPU / WebGL2)">桌面 Web（WebGPU / WebGL2）</strong> · 浏览器打开即走入</li>
+            <li>→ <strong data-i18n="Creator Early Access">创作者优先通道</strong> · 解锁自有实拍场景投稿与联机房间</li>
+          </ul>
+        </div>
+
+        <div class="portal-box">
+          <div class="ptabs">
+            <button type="button" class="ptab active" id="tab-claim" data-i18n="Claim Invite Code|领取专属内测码">领取专属内测码</button>
+            <button type="button" class="ptab" id="tab-redeem" data-i18n="Redeem &amp; Download|输入邀请码 / 下载">输入邀请码 / 下载</button>
+          </div>
+          <div class="ppanel" id="panel-claim">
+            <label class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--dim);">WORK OR PERSONAL EMAIL</label>
+            <div class="f-row">
+              <input class="f-in" id="email-in" type="email" placeholder="explorer@mocklife.earth" />
+              <button type="button" class="btn-pri" id="btn-claim" data-i18n="Generate Pass →|生成通行证 →">生成通行证 →</button>
+            </div>
+            <p class="f-note" data-i18n="No spam. Instant Cohort 01 access pass + 3 friend referral invites.|即时发放 Cohort 01 专属体验码，附赠 3 个好友同行名额。">即时发放 Cohort 01 专属体验码，附赠 3 个好友同行名额。</p>
+            <div class="pass-out" id="claim-out" hidden>
+              <strong class="mono" id="pass-code">ML-C01-8848</strong>
+              <p id="pass-msg">已为你签发 Cohort 01 体验通行证！可切换至「输入邀请码 / 下载」标签直接解锁 TestFlight 与 Web 实机入口。</p>
+            </div>
+          </div>
+
+          <div class="ppanel" id="panel-redeem" hidden>
+            <label class="mono" style="font-size:11px;letter-spacing:.12em;color:var(--dim);">ENTER INVITE CODE</label>
+            <div class="f-row">
+              <input class="f-in mono" id="code-in" type="text" placeholder="MOCKLIFE-2026" />
+              <button type="button" class="btn-pri" id="btn-redeem" data-i18n="Unlock Build →|验证解锁 →">验证解锁 →</button>
+            </div>
+            <p class="f-note">演示测试码：<code id="demo-fill">MOCKLIFE-2026</code>（点击自动填入）</p>
+            <div class="pass-out" id="redeem-out" hidden>
+              <strong>✓ Cohort 01 内测权限已解锁</strong>
+              <p>已就绪：iPhone TestFlight v0.9 · WebGPU 桌面版 · 珠峰远征 / 优胜美地骑行 / Soneva 水屋深潜全开放。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <footer class="mono">
+        <span>MOCKLIFE 寰行 · EARTH ONLINE · 2026</span>
+        <span>3DGS REAL EARTH × PHOTOREALISTIC HUMAN AVATAR · iOS &amp; WEB</span>
+      </footer>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const SCENES = [
+      {
+        img: './assets_r6/inapp_khumbu_bridge.webp',
+        tag: 'LIVE IN-APP · KHUMBU ICEFALL (+5,500M)',
+        zhT: '珠峰昆布冰瀑 · 实拍空间梯桥过冰缝', enT: 'Khumbu Icefall · Live Crevasse Bridge',
+        zhS: '支持「实拍空间 / 白模 / 原照片」实时切换与步伐平衡控制（拖拽 3D 实机可 360° 审视）',
+        enS: 'Toggle photo-space / wireframe / original view while balancing across real glacial crevasses.'
+      },
+      {
+        img: './assets_mocklife/inapp_avatar.webp',
+        tag: 'LIVE IN-APP · YOSEMITE EL CAPITAN (+1,206M)',
+        zhT: '优胜美地酋长岩 · 真人分身骑行与自由漫步', enT: 'Yosemite Meadow · Avatar Cycling & Free-Roam',
+        zhS: '实时体力追踪 + 公路车随时停靠，一键切换 3D 自由漫步与航拍视角',
+        enS: 'Park your bike at any vista and step into free-roam 3D walking or aerial view.'
+      },
+      {
+        img: './assets_r6/inapp_water_villa.webp',
+        tag: 'LIVE SCENE · MALDIVES WATER VILLA (+2M)',
+        zhT: '马尔代夫 Soneva 水屋 · 换装出海潜游', enT: 'Soneva Water Villa · Gear Up & Launch',
+        zhS: '从真实水屋露台选好潜水装备，步入澄澈印度洋开启珊瑚潜游之旅',
+        enS: 'Step straight off the overwater deck into crystal Indian Ocean reefs.'
+      },
+      {
+        img: './assets_r6/inapp_coral_dive.webp',
+        tag: 'LIVE SCENE · TABUHAN CORAL REEF (-18M)',
+        zhT: '活体珊瑚海谷 · 阳光光束下自由深潜', enT: 'Tabuhan Coral Reef · Sunlit Freedive',
+        zhS: '水下体积光与活体珊瑚群落实景重建，穿行六道光环与鱼群同行',
+        enS: 'Swim beneath volumetric ocean sunbeams through living coral canyons.'
+      }
+    ];
+
+    const canvas = document.getElementById('device-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+
+    // Lighting for luxury brushed titanium device
+    scene.add(new THREE.AmbientLight(0xffffff, 1.15));
+    const keyL = new THREE.DirectionalLight(0xfff6e8, 2.2);
+    keyL.position.set(5, 7, 8);
+    scene.add(keyL);
+    const rimL = new THREE.DirectionalLight(0x88c8ff, 1.5);
+    rimL.position.set(-7, -3, 5);
+    scene.add(rimL);
+    const topL = new THREE.DirectionalLight(0xffffff, 1.0);
+    topL.position.set(0, 8, -4);
+    scene.add(topL);
+
+    const rig = new THREE.Group();
+    scene.add(rig);
+
+    const loader = new THREE.TextureLoader();
+    const textures = SCENES.map(s => {
+      const t = loader.load(s.img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      return t;
+    });
+
+    // Sculpted Landscape Titanium Smartphone / Spatial Slate (16:10 display)
+    const deviceGroup = new THREE.Group();
+    rig.add(deviceGroup);
+
+    const W = 4.18, H = 2.66, D = 0.18;
+    // Rounded-look chamfered outer titanium chassis via layered bevels
+    const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a2c32, metalness: 0.90, roughness: 0.24 });
+    const rimMat = new THREE.MeshStandardMaterial({ color: 0xcfd4de, metalness: 0.96, roughness: 0.16 });
+    const backMat = new THREE.MeshStandardMaterial({ color: 0x16181e, metalness: 0.65, roughness: 0.35 });
+
+    const chassis = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), bodyMat);
+    deviceGroup.add(chassis);
+
+    // Metallic titanium highlight bezel frame
+    const bezelTop = new THREE.Mesh(new THREE.BoxGeometry(W + 0.04, H + 0.04, D * 0.62), rimMat);
+    deviceGroup.add(bezelTop);
+
+    // Subtle glass screen bezel
+    const glassBezel = new THREE.Mesh(
+      new THREE.PlaneGeometry(W - 0.10, H - 0.10),
+      new THREE.MeshBasicMaterial({ color: 0x050608 })
+    );
+    glassBezel.position.z = D * 0.5 + 0.004;
+    deviceGroup.add(glassBezel);
+
+    // Live interactive OLED screen shader (smooth crossfade + subtle specular glass sweep)
+    const screenUniforms = {
+      uTexA: { value: textures[0] },
+      uTexB: { value: textures[0] },
+      uMix: { value: 1.0 },
+      uTime: { value: 0.0 },
+      uTilt: { value: new THREE.Vector2(0, 0) }
+    };
+    const screenMat = new THREE.ShaderMaterial({
+      uniforms: screenUniforms,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTexA, uTexB;
+        uniform float uMix, uTime;
+        uniform vec2 uTilt;
+        varying vec2 vUv;
+        void main() {
+          // Subtle spatial parallax inside the live screen
+          vec2 uv = (vUv - 0.5) * 0.96 + 0.5 + uTilt * 0.015;
+          vec3 colA = texture2D(uTexA, clamp(uv, 0.002, 0.998)).rgb;
+          vec3 colB = texture2D(uTexB, clamp(uv, 0.002, 0.998)).rgb;
+          vec3 col = mix(colA, colB, smoothstep(0.0, 1.0, uMix));
+
+          // Crisp travelling OLED optical glass reflection
+          float sweep = smoothstep(0.92, 1.0, sin((vUv.x * 1.4 - vUv.y * 0.85) * 3.2 - uTime * 0.75));
+          col += vec3(1.0, 0.98, 0.94) * sweep * 0.09;
+
+          // Subtle rounded corner mask feel + hairline inner highlight
+          vec2 d = min(vUv, 1.0 - vUv);
+          float edge = 1.0 - smoothstep(0.004, 0.012, min(d.x * 1.5, d.y));
+          col += vec3(0.82, 0.90, 1.0) * edge * 0.16;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.22, H - 0.22), screenMat);
+    screenMesh.position.z = D * 0.5 + 0.009;
+    deviceGroup.add(screenMesh);
+
+    // Back camera island detail so 360° drag looks like real industrial design!
+    const backPlate = new THREE.Mesh(new THREE.PlaneGeometry(W - 0.14, H - 0.14), backMat);
+    backPlate.position.z = -D * 0.5 - 0.004;
+    backPlate.rotation.y = Math.PI;
+    deviceGroup.add(backPlate);
+    for (let i = 0; i < 3; i++) {
+      const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 28), rimMat);
+      lens.rotation.x = Math.PI / 2;
+      lens.position.set(-1.35 + (i === 2 ? 0.34 : 0), 0.72 - (i === 1 ? 0.36 : (i === 2 ? 0.18 : 0)), -D * 0.5 - 0.03);
+      deviceGroup.add(lens);
+    }
+
+    // Two orbiting brushed-titanium spatial gyroscope rings + 3 luminous glass telemetry nodes
+    const ring1Mat = new THREE.MeshStandardMaterial({ color: 0xb8a070, metalness: 0.92, roughness: 0.22, transparent: true, opacity: 0.78 });
+    const ring1 = new THREE.Mesh(new THREE.TorusGeometry(2.65, 0.014, 16, 160), ring1Mat);
+    ring1.rotation.set(1.15, 0.22, 0.18);
+    rig.add(ring1);
+
+    const ring2Mat = new THREE.MeshStandardMaterial({ color: 0x8ea4c8, metalness: 0.88, roughness: 0.25, transparent: true, opacity: 0.55 });
+    const ring2 = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.011, 16, 160), ring2Mat);
+    ring2.rotation.set(-0.85, -0.35, 0.42);
+    rig.add(ring2);
+
+    // Orbiting spatial beacon spheres along rings
+    const orbGeo = new THREE.SphereGeometry(0.085, 24, 24);
+    const orbMat = new THREE.MeshStandardMaterial({ color: 0xf4e3c0, metalness: 0.95, roughness: 0.12 });
+    const orb1 = new THREE.Mesh(orbGeo, orbMat);
+    const orb2 = new THREE.Mesh(orbGeo, new THREE.MeshStandardMaterial({ color: 0x7dd3fc, metalness: 0.9, roughness: 0.15 }));
+    ring1.add(orb1);
+    ring2.add(orb2);
+
+    // Soft architectural floating shadow beneath the device
+    const shadowMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(5.2, 1.3),
+      new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false,
+        vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+        fragmentShader: `varying vec2 vUv; void main(){ float d=length((vUv-0.5)*vec2(2.0,2.3)); gl_FragColor=vec4(0.04,0.05,0.08,exp(-d*d*3.6)*0.18); }`
+      })
+    );
+    shadowMesh.position.set(0, -2.18, -0.3);
+    rig.add(shadowMesh);
+
+    function resize() {
+      const heroEl = document.querySelector('.hero');
+      const w = heroEl.clientWidth || window.innerWidth;
+      const h = heroEl.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      const isTablet = w < 960;
+      const isMobile = w < 640;
+      camera.position.set(0, isTablet ? 0.3 : 0.12, isMobile ? 12.6 : (isTablet ? 9.8 : 9.0));
+      rig.position.set(isTablet ? 0.0 : 1.48, isMobile ? -1.62 : (isTablet ? -1.25 : 0.06), 0);
+      rig.scale.setScalar(isMobile ? 0.78 : (isTablet ? 0.88 : 0.95));
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activeSc = 0, mixVal = 1.0;
+    let dragging = false, lx = 0, ly = 0;
+    let rotY = -0.26, rotX = 0.08, tRotY = -0.26, tRotX = 0.08, spinImpulse = 0;
+    let mouseX = 0, mouseY = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+
+    function updateHud() {
+      const s = SCENES[activeSc];
+      document.getElementById('hud-tag').textContent = s.tag;
+      document.getElementById('hud-title').textContent = lang === 'en' ? s.enT : s.zhT;
+      document.getElementById('hud-sub').textContent = lang === 'en' ? s.enS : s.zhS;
+    }
+
+    function selectScene(idx) {
+      if (idx === activeSc) { spinImpulse += 0.35; return; }
+      screenUniforms.uTexA.value = textures[activeSc];
+      screenUniforms.uTexB.value = textures[idx];
+      mixVal = 0.0;
+      activeSc = idx;
+      spinImpulse += 0.52;
+      document.querySelectorAll('#scene-switcher .sc-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.sc) === idx));
+      updateHud();
+    }
+
+    document.querySelectorAll('#scene-switcher .sc-btn').forEach(b => {
+      b.addEventListener('click', () => selectScene(Number(b.dataset.sc)));
+    });
+    document.getElementById('btn-flip').addEventListener('click', () => {
+      tRotY += Math.PI * 2;
+    });
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      mouseX = (e.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (!dragging) return;
+      tRotY += (e.clientX - lx) * 0.011;
+      tRotX = THREE.MathUtils.clamp(tRotX + (e.clientY - ly) * 0.008, -0.75, 0.75);
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    // Theme switch
+    const themeBtn = document.getElementById('theme-btn');
+    const brandLogo = document.getElementById('brand-logo');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      themeBtn.textContent = dark ? 'ALABASTER' : 'OBSIDIAN';
+      brandLogo.src = dark ? './logo_studio/c01_refined_orbit.webp' : './logo_studio/c01r2_mobius_daylight.webp';
+    });
+
+    // Language switch
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      updateHud();
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en'); else updateHud();
+
+    // Beta portal interactions
+    const tabClaim = document.getElementById('tab-claim');
+    const tabRedeem = document.getElementById('tab-redeem');
+    const panelClaim = document.getElementById('panel-claim');
+    const panelRedeem = document.getElementById('panel-redeem');
+    tabClaim.addEventListener('click', () => {
+      tabClaim.classList.add('active'); tabRedeem.classList.remove('active');
+      panelClaim.hidden = false; panelRedeem.hidden = true;
+    });
+    tabRedeem.addEventListener('click', () => {
+      tabRedeem.classList.add('active'); tabClaim.classList.remove('active');
+      panelRedeem.hidden = false; panelClaim.hidden = true;
+    });
+    document.getElementById('btn-claim').addEventListener('click', () => {
+      const email = document.getElementById('email-in').value.trim() || 'explorer@mocklife.earth';
+      const hash = Math.abs([...email].reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 7)) % 9000 + 1000;
+      document.getElementById('pass-code').textContent = `ML-C01-${hash}`;
+      document.getElementById('claim-out').hidden = false;
+    });
+    document.getElementById('demo-fill').addEventListener('click', () => {
+      document.getElementById('code-in').value = 'MOCKLIFE-2026';
+    });
+    document.getElementById('btn-redeem').addEventListener('click', () => {
+      const v = document.getElementById('code-in').value.trim();
+      if (!v) document.getElementById('code-in').value = 'MOCKLIFE-2026';
+      document.getElementById('redeem-out').hidden = false;
+    });
+
+    // Auto-cycle scenes softly every 6.5s if user isn't dragging
+    let autoTimer = 0;
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 1.15) return;
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (mixVal < 1.0) {
+        mixVal = Math.min(1.0, mixVal + dt * 2.4);
+        screenUniforms.uMix.value = mixVal;
+      }
+      screenUniforms.uTime.value = t;
+      screenUniforms.uTilt.value.set(mouseX, mouseY);
+
+      spinImpulse *= Math.pow(0.08, dt);
+      if (!dragging) {
+        tRotY = -0.24 + Math.sin(t * 0.72) * 0.24 + spinImpulse;
+        tRotX = 0.08 + Math.cos(t * 0.55) * 0.08;
+      }
+      rotY += (tRotY - rotY) * Math.min(1, dt * 6.5);
+      rotX += (tRotX - rotX) * Math.min(1, dt * 6.5);
+
+      deviceGroup.rotation.set(rotX - mouseY * 0.06, rotY + mouseX * 0.10, Math.sin(t * 0.65) * 0.025);
+      deviceGroup.position.y = Math.sin(t * 1.35) * 0.12;
+
+      // Continuous autonomous orbit of the 2 spatial rings + beacon nodes
+      ring1.rotation.z = t * 0.42;
+      ring1.rotation.x = 1.12 + Math.sin(t * 0.5) * 0.10;
+      orb1.position.set(Math.cos(t * 1.45) * 2.65, Math.sin(t * 1.45) * 2.65, 0);
+
+      ring2.rotation.z = -t * 0.34;
+      ring2.rotation.y = -0.35 + Math.cos(t * 0.45) * 0.14;
+      orb2.position.set(Math.cos(-t * 1.15) * 3.05, Math.sin(-t * 1.15) * 3.05, 0);
+
+      autoTimer += dt;
+      if (autoTimer > 6.5 && !dragging) {
+        autoTimer = 0;
+        selectScene((activeSc + 1) % SCENES.length);
+      }
+
+      renderer.render(scene, camera);
+    }
+    tick();
+  </script>
+</body>
+</html>

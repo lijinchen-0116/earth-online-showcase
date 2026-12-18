@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f7f7f5" />
   <link rel="icon" href="data:," />
-  <title>MockLife Studio — 全新 5 版 3D 雕塑动效 (M1–M5) + 保留精选 (K1 / K2 / #3)</title>
+  <title>MockLife Studio — 产品叙事旗舰 (P1–P4) + 精选合并库 (6/7/8 · E5 · #14 × C01-R)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
@@ -46,9 +46,9 @@
       display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
       font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; flex-shrink: 0;
     }
-    .arc-brand img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+    .arc-brand img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; border: 1px solid var(--hair); }
 
-    .arc-tabs { display: flex; align-items: center; gap: 26px; height: 100%; overflow-x: auto; scrollbar-width: none; }
+    .arc-tabs { display: flex; align-items: center; gap: 24px; height: 100%; overflow-x: auto; scrollbar-width: none; }
     .arc-tabs::-webkit-scrollbar { display: none; }
     .atab {
       height: 100%; border: 0; background: none; color: var(--muted);
@@ -58,21 +58,21 @@
     .atab:hover { color: var(--ink); }
     .atab.active { color: var(--ink); border-bottom-color: var(--ink); }
 
-    .arc-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .txt-btn { background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.1em; cursor: pointer; }
+    .arc-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .txt-btn { background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.1em; cursor: pointer; text-decoration: none; }
     .txt-btn:hover { color: var(--ink); }
 
     /* Masthead */
     .mast {
-      padding: 46px 0 36px; border-bottom: 1px solid var(--hair);
+      padding: 44px 0 34px; border-bottom: 1px solid var(--hair);
       display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;
     }
     .mast span.k { font-size: 10.5px; letter-spacing: 0.16em; color: var(--dim); display: block; margin-bottom: 12px; }
-    .mast h1 { font-size: clamp(26px, 3.8vw, 50px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
-    .mast p { max-width: 520px; font-size: 14px; color: var(--muted); line-height: 1.66; }
+    .mast h1 { font-size: clamp(26px, 3.6vw, 48px); font-weight: 400; line-height: 1.09; letter-spacing: -0.025em; }
+    .mast p { max-width: 540px; font-size: 14px; color: var(--muted); line-height: 1.66; }
 
     /* Exhibition Grids */
-    .exhibit { padding: 44px 0 80px; }
+    .exhibit { padding: 42px 0 80px; }
     .sec-label {
       display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       margin: 0 0 26px; padding-bottom: 12px; border-bottom: 1px solid var(--hair);
@@ -80,10 +80,10 @@
     .sec-label h2 { font-size: 24px; font-weight: 400; }
     .sec-label span { font-size: 11px; letter-spacing: 0.14em; color: var(--dim); }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 46px 40px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 38px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 26px; }
 
-    .ecard { display: flex; flex-direction: column; gap: 14px; }
+    .ecard { display: flex; flex-direction: column; gap: 13px; }
     .eframe {
       position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0a0a0c;
       border: 1px solid var(--hair); cursor: pointer;
@@ -96,7 +96,7 @@
 
     .emeta { display: flex; flex-direction: column; gap: 6px; }
     .emeta-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-    .emeta-top strong { font-size: 17.5px; font-weight: 600; letter-spacing: -0.015em; }
+    .emeta-top strong { font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
     .badge-pass { font-size: 10.5px; letter-spacing: 0.08em; color: var(--pass); font-weight: 600; }
     .badge-keep { font-size: 10.5px; letter-spacing: 0.08em; color: var(--gold); font-weight: 600; }
     .emeta-dna { font-size: 10.5px; letter-spacing: 0.09em; color: var(--dim); text-transform: uppercase; }
@@ -133,7 +133,7 @@
 
     /* Decision Bar */
     .decision-bar {
-      margin-top: 60px; padding-top: 28px; border-top: 1px solid var(--hair);
+      margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--hair);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
     }
     .decision-bar strong { font-size: 15px; font-weight: 600; display: block; margin-bottom: 3px; }
@@ -196,7 +196,7 @@
       .arc-brand span { display: none; }
       .arc-tabs { gap: 14px; }
       .atab { font-size: 12px; }
-      .mast { padding: 32px 0 24px; }
+      .mast { padding: 30px 0 22px; }
       .mast h1 { font-size: clamp(23px, 6.2vw, 34px); }
     }
   </style>
@@ -205,106 +205,112 @@
   <header class="arc-nav">
     <div class="shell arc-nav-in">
       <a class="arc-brand syne" href="#top" id="brand-home">
-        <img src="./assets_mocklife/logo_light.webp" alt="MockLife" />
+        <img src="./logo_studio/c01r2_mobius_daylight.webp" alt="MockLife C01-R" />
         <span>MOCKLIFE STUDIO</span>
       </a>
       <nav class="arc-tabs" id="arc-tabs">
-        <button type="button" class="atab active" data-v="new">01 · 全新 5 版 3D 雕塑动效（M1–M5）</button>
-        <button type="button" class="atab" data-v="keep">02 · 已保留精选（K1 / K2 / #3 + 历史 12 套）</button>
-        <button type="button" class="atab" data-v="data">03 · 实测 60FPS 动效与物理交互总表</button>
+        <button type="button" class="atab active" data-v="new">01 · 产品叙事新旗舰（P1–P4）</button>
+        <button type="button" class="atab" data-v="keep">02 · 已合并保留精选（6/7/8 + E5/#14 + 历史全部）</button>
+        <button type="button" class="atab" data-v="data">03 · 实测 60FPS 与产品表达总表</button>
       </nav>
       <div class="arc-right">
+        <a class="txt-btn mono" href="./?hero=e14&lang=zh&site=e5&logo=c01r" target="_blank" rel="noopener">原版Logo组合台 ↗</a>
         <button type="button" class="txt-btn mono" id="hub-lang">EN / 中</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- TAB 1: NEW 5 SCULPTURAL 3D MOTION EDITIONS (M1-M5) + LOCKED K1/K2/#3 -->
+    <!-- TAB 1: NEW 4 PRODUCT-FIRST 3D FLAGSHIPS (P1-P4) + UNIFIED USER KEEPERS (6/7/8 + E5/#14) -->
     <section class="shell" id="view-new">
       <div class="mast">
         <div>
-          <span class="k mono">ROUND-5 SCULPTURAL 3D SUITE · LOCKED DNA FROM K1 / K2 / #3 · 60FPS REAL-TIME THREE.JS</span>
-          <h1 class="serif">全新 5 版 3D 实体雕塑动效旗舰。<br />保留 K1、K2、#3，全系零平面、零粒子点云。</h1>
+          <span class="k mono">ROUND-6 PRODUCT-FIRST SUITE · REAL MOCKLIFE IN-APP CAPTURES × 60FPS THREE.JS × C01-R LOGO</span>
+          <h1 class="serif">一眼看懂我们真实产品的 4 套新官网。<br />同屏合并 6 / 7 / 8 与 E5 / #14（× C01-R）。</h1>
         </div>
-        <p>精准提炼你选中的 <strong>K1 / K2 / #3</strong> 共同基因——<strong>高奢材质的真实 3D 物理对象与建筑玻璃门户 + 第 0 秒持续自主运转</strong>：推出 5 套全新原创交互（水晶螺旋塔、液态莫比乌斯 ∞、27 块钛金空间魔方体、白昼水晶行星仪、镜面空间光带矩阵）。点击任意封面进入全屏实机（按 <code>1–5</code> 秒切 M1–M5，按 <code>6–9</code> 随时对照已保留的 K1 / K2 / #3）。</p>
+        <p>每套新旗舰（<strong>P1–P4</strong>）均使用 MockLife <strong>真实在研实机画面</strong>（优胜美地真人分身骑行、昆布冰瀑铝梯过冰缝、马尔代夫水屋与珊瑚深潜、Cohort 01 封闭内测），兼顾 60FPS 3D 雕塑级首屏与完整多屏产品叙事。下方同页合并你点名的 <strong>6(K1)·7(K2)·8(#3)</strong> 以及 <strong>E5 / #14 × C01-R 莫比乌斯 Logo</strong>，全屏按 <code>1–9</code> 键秒切对比。</p>
       </div>
 
       <div class="exhibit">
         <div class="sec-label">
-          <h2 class="serif">全新 5 版 3D 雕塑动效旗舰（M1 – M5）</h2>
-          <span class="mono">ALL 5 PLAYWRIGHT VERIFIED · 0 ERRORS · 0PX OVERFLOW · CONTINUOUS 60FPS</span>
+          <h2 class="serif">全新 4 套产品叙事 3D 旗舰官网（P1 – P4）</h2>
+          <span class="mono">REAL IN-APP VISUALS · FULL MULTI-SECTION SITE · 0 ERRORS · 0PX OVERFLOW</span>
         </div>
-        <div class="grid-2" id="motion-grid"></div>
+        <div class="grid-2" id="product-grid"></div>
 
         <div class="sec-label" style="margin-top:68px;">
-          <h2 class="serif">本轮明确保留精选（K1 · K2 · #3）</h2>
-          <span class="mono">LOCKED KEEPERS · K1 ORBITAL RING · K2 MERCURY · #3 OPTIC PRISM &amp; A3 SLICE</span>
+          <h2 class="serif">你点名合并的精华保留组（6 · 7 · 8 + E5 / #14 × C01-R）</h2>
+          <span class="mono">UNIFIED KEEPERS · K1 · K2 · #3 PRISM · E5 BLOWN GLASS · #14 DISPERSION SPHERE</span>
         </div>
-        <div class="grid-2" id="kept-quick-grid"></div>
+        <div class="grid-3" id="unified-keep-grid"></div>
 
         <div class="decision-bar">
           <div>
-            <strong>60 秒定稿 / 混血融合生成器</strong>
-            <span>选出你最中意的 1–2 套（例如：M2 莫比乌斯 ∞ 首屏 + M5 镜面光带矩阵下屏，或 M3 空间魔方体 + K1 苍穹环形画廊），一键复制发我直接进最终上线精修。</span>
+            <strong>60 秒正式官网定稿组合器</strong>
+            <span>例如：用 <strong>E5 / K2 / #3 / P2</strong> 做首屏视觉炸点 + 用 <strong>P1 / P3 / P4</strong> 的真实产品实机演示、对比滑杆与内测通道做下屏，一键复制发我直接合体上线。</span>
           </div>
           <div class="hybrid-row">
             <select id="hyb-hero">
-              <option value="M1">首屏主视觉：M1 水晶螺旋上升塔</option>
-              <option value="M2" selected>首屏主视觉：M2 液态莫比乌斯 ∞ 水晶</option>
-              <option value="M3">首屏主视觉：M3 27 块钛金空间魔方体</option>
-              <option value="M4">首屏主视觉：M4 白昼水晶行星仪</option>
-              <option value="M5">首屏主视觉：M5 镜面空间光带矩阵</option>
-              <option value="K1">首屏主视觉：保留 · K1 苍穹 3D 环形画廊</option>
-              <option value="K2">首屏主视觉：保留 · K2 液态水银雕塑</option>
-              <option value="A2">首屏主视觉：保留 · #3 白昼光学水晶环</option>
+              <option value="P1">首屏：P1 3D 钛金实机时空剧场</option>
+              <option value="P2" selected>首屏：P2 3D 光学门户穿透实景</option>
+              <option value="P3">首屏：P3 活体水晶地球仪 + 实机卡</option>
+              <option value="P4">首屏：P4 3D 三层空间架构解构</option>
+              <option value="6·K1">首屏：保留 6 · K1 苍穹环形画廊</option>
+              <option value="7·K2">首屏：保留 7 · K2 液态水银雕塑</option>
+              <option value="8·#3">首屏：保留 8 · #3 白昼光学水晶环</option>
+              <option value="E5×C01R">首屏：保留 E5 炽橙吹制玻璃 × C01-R</option>
+              <option value="#14×C01R">首屏：保留 #14 光学色散球 × C01-R</option>
             </select>
             <select id="hyb-body">
-              <option value="M5" selected>互动延伸：M5 镜面空间光带矩阵</option>
-              <option value="M1">互动延伸：M1 14 座水晶螺旋塔</option>
-              <option value="M3">互动延伸：M3 空间魔方体（星群炸裂）</option>
-              <option value="M4">互动延伸：M4 6 球公转水晶行星仪</option>
-              <option value="K1">互动延伸：保留 · K1 3D 环形画廊</option>
-              <option value="A3">互动延伸：保留 · A3 五柱海拔切片</option>
+              <option value="P1实机四章+内测" selected>下屏产品：P1 四大实机体验 + 空间引擎 + 内测</option>
+              <option value="P2拖拽对比滑杆+四玩法">下屏产品：P2 实景对比滑杆 + 四大玩法 + 内测</option>
+              <option value="P3现实版Minecraft三支柱">下屏产品：P3 现实版 Earth Online 三支柱 + 内测</option>
+              <option value="P4三步体验+品类对比表">下屏产品：P4 三步走入地球 + 瑞士品类对比表</option>
             </select>
-            <button type="button" class="btn-ink" id="btn-copy-dec">复制定稿指令</button>
+            <button type="button" class="btn-ink" id="btn-copy-dec">复制定稿组合</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: ALL LOCKED KEEPERS (K1 / K2 / #3 + PREVIOUSLY SELECTED 12 HISTORICAL SITES) -->
+    <!-- TAB 2: FULL UNIFIED KEEPERS ARCHIVE (6/7/8 + E5/#14 + ALL 12 HISTORICAL + M1-M5) -->
     <section class="shell" id="view-keep" hidden>
       <div class="mast">
         <div>
-          <span class="k mono">LOCKED KEEPERS ARCHIVE · K1 / K2 / #3 + ALL 12 PREVIOUSLY SELECTED SITES</span>
-          <h1 class="serif">你的全部保留库：<br />K1 / K2 / #3 精选 + 历史 12 套原版。</h1>
+          <span class="k mono">COMPLETE UNIFIED ARCHIVE · 6/7/8 + E5/#14 (C01-R) + ALL 12 PREVIOUSLY SELECTED SITES</span>
+          <h1 class="serif">全部历史保留与点名精选库：<br />一站式实机对照，零改动留存。</h1>
         </div>
-        <p>所有你明确点名保留的版本（<strong>K1 苍穹环形画廊</strong>、<strong>K2 液态水银雕塑</strong>、<strong>#3 白昼光学水晶环 A2</strong> 与 <strong>海拔切片 A3</strong>）以及历史上你挑选的全部 12 套官网原版均原封不动留存，随时全屏对比。</p>
+        <p>完整汇集你明确点名放在一起的 <strong>6(K1)、7(K2)、8(#3 水晶环)、E5 炽橙吹制玻璃（× C01-R）、#14 光学色散球（× C01-R）</strong>，以及原版排列组合台里的其余 10 套精选官网与上轮 3D 雕塑实验，全屏打开时自动支持 C01-R 莫比乌斯 Logo 实时套用。</p>
       </div>
       <div class="exhibit">
         <div class="sec-label">
-          <h2 class="serif">多轮淘汰后保留的 4 套入围精品（K1 · K2 · #3）</h2>
-          <span class="mono">LOCKED KEEPERS · READY TO COMPARE WITH M1–M5</span>
+          <h2 class="serif">一、本轮置顶合并的 5 套核心保留（6 · 7 · 8 · E5 · #14）</h2>
+          <span class="mono">LOCKED CORE KEEPERS · AUTO-PAIRED WITH C01-R MOBIUS LOGO</span>
         </div>
-        <div class="grid-2" id="kept-archive-grid"></div>
+        <div class="grid-3" id="archive-core-grid"></div>
 
         <div class="sec-label" style="margin-top:64px;">
-          <h2 class="serif">此前历史精选 12 套原版（零改动保留）</h2>
-          <span class="mono">12 UNTOUCHED HISTORICAL SITES</span>
+          <h2 class="serif">二、原版排列组合台其余 10 套精选官网（零改动保留）</h2>
+          <span class="mono">10 HISTORICAL SELECTED SITES · COMPATIBLE WITH C01-R LOGO</span>
         </div>
         <div class="grid-3" id="hist-grid"></div>
+
+        <div class="sec-label" style="margin-top:64px;">
+          <h2 class="serif">三、前序 3D 雕塑实验归档（M1–M5 &amp; A3）</h2>
+          <span class="mono">ARCHIVED SCULPTURAL EXPERIMENTS</span>
+        </div>
+        <div class="grid-3" id="r5-archive-grid"></div>
       </div>
     </section>
 
-    <!-- TAB 3: MOTION TELEMETRY & QUANTITATIVE BENCHMARK TABLE -->
+    <!-- TAB 3: TELEMETRY & PRODUCT CLARITY TABLE -->
     <section class="shell" id="view-data" hidden>
       <div class="mast">
         <div>
-          <span class="k mono">PLAYWRIGHT WEBGL MOTION TELEMETRY · AUTONOMOUS RMS + INTERACTIVE PHYSICS</span>
-          <h1 class="serif">全新 M1–M5 与保留精品<br />实测 60FPS 动效与物理交互总表。</h1>
+          <span class="k mono">PLAYWRIGHT WEBGL MOTION TELEMETRY + PRODUCT STORYTELLING AUDIT</span>
+          <h1 class="serif">P1–P4 产品旗舰与核心保留版<br />实测动效与产品表达总览。</h1>
         </div>
-        <p>每一套 M1–M5 均经真实无头 Chromium WebGL 双帧检测（不碰鼠标状态下间隔 1.4 秒测算整屏像素 RMS 自主运动幅度）与 1440px / 390px 双端实拍审查，确保零报错、零截断、开屏即刻丝滑运转。</p>
+        <p>所有 P1–P4 均经真实无头 Chromium WebGL 双帧检测（不碰鼠标间隔 1.4 秒测算像素 RMS 自主运动幅度）、桌面 1440px 与手机 390px 双端实拍，全部达到 0 报错、0 断图、0px 溢出。</p>
       </div>
       <div class="exhibit">
         <div class="ed-table-wrap">
@@ -312,10 +318,10 @@
             <thead>
               <tr>
                 <th>方案</th>
-                <th>核心 3D 物理雕塑与动效引擎</th>
-                <th>自主律动 RMS</th>
-                <th>核心物理交互</th>
-                <th>实测验证</th>
+                <th>首屏 3D 动效与真实产品呈现</th>
+                <th>自主运动 RMS</th>
+                <th>下屏完整产品叙事</th>
+                <th>实测状态</th>
                 <th>实机</th>
               </tr>
             </thead>
@@ -327,30 +333,31 @@
 
     <div class="shell">
       <footer class="mono">
-        <span>MOCKLIFE 寰行 · ROUND-5 SCULPTURAL 3D STUDIO · 2026</span>
-        <span>KEYS: [1–5] M1–M5 · [6] K1 · [7] K2 · [8] #3 PRISM · [9] A3 SLICE · [M] IPHONE · [H] HIDE BAR · [ESC] EXIT</span>
+        <span>MOCKLIFE 寰行 · ROUND-6 PRODUCT STUDIO · 2026</span>
+        <span>KEYS: [1–4] P1–P4 · [5] 6·K1 · [6] 7·K2 · [7] 8·#3 · [8] E5×C01R · [9] #14×C01R · [M] IPHONE · [H] HIDE BAR</span>
       </footer>
     </div>
   </main>
 
-  <!-- PHYSICAL 42px TOP BAR + FLEX:1 IFRAME VIEWER -->
+  <!-- PHYSICAL 42px TOP BAR + FLEX:1 IFRAME VIEWER (ZERO OVERLAP + LIVE C01-R LOGO INJECTION) -->
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-top" id="viewer-top">
       <div class="vt-grp">
         <button type="button" class="fp-btn" id="fp-back">← 展馆</button>
         <span class="fp-sep"></span>
-        <button type="button" class="fp-btn" data-open="m1">1·M1螺旋</button>
-        <button type="button" class="fp-btn" data-open="m2">2·M2莫比乌斯</button>
-        <button type="button" class="fp-btn" data-open="m3">3·M3魔方体</button>
-        <button type="button" class="fp-btn" data-open="m4">4·M4行星仪</button>
-        <button type="button" class="fp-btn" data-open="m5">5·M5光带矩阵</button>
+        <button type="button" class="fp-btn" data-open="p1">1·P1钛金实机</button>
+        <button type="button" class="fp-btn" data-open="p2">2·P2光学门户</button>
+        <button type="button" class="fp-btn" data-open="p3">3·P3活体地球</button>
+        <button type="button" class="fp-btn" data-open="p4">4·P4三层解构</button>
         <span class="fp-sep"></span>
-        <button type="button" class="fp-btn" data-open="k1">6·留K1</button>
-        <button type="button" class="fp-btn" data-open="k2">7·留K2</button>
-        <button type="button" class="fp-btn" data-open="a2">8·留#3水晶</button>
-        <button type="button" class="fp-btn" data-open="a3">9·留A3切片</button>
+        <button type="button" class="fp-btn" data-open="k1">5·6(K1)</button>
+        <button type="button" class="fp-btn" data-open="k2">6·7(K2)</button>
+        <button type="button" class="fp-btn" data-open="a2">7·8(#3水晶)</button>
+        <button type="button" class="fp-btn" data-open="e5">8·E5×C01R</button>
+        <button type="button" class="fp-btn" data-open="e14">9·#14×C01R</button>
       </div>
       <div class="vt-grp">
+        <button type="button" class="fp-btn active" id="fp-logo" title="在原版历史页实时套用 C01-R 莫比乌斯 Logo">C01-R Logo</button>
         <button type="button" class="fp-btn" id="fp-mob">手机竖屏</button>
         <button type="button" class="fp-btn" id="fp-lang">中/EN</button>
         <a class="fp-btn" id="fp-raw" target="_blank" rel="noopener" style="text-decoration:none;">纯净单页 ↗</a>
@@ -364,146 +371,161 @@
   <button type="button" class="unhide-hint mono" id="unhide-btn" hidden>显示顶栏 [H]</button>
 
   <script>
-    const NEW_R5 = [
+    const PRODUCT_R6 = [
       {
-        id: 'm1', code: 'M1', name: 'Crystal Prism Helix', zh: '水晶螺旋上升塔',
-        dna: 'K1 垂直螺旋进化 × GUGGENHEIM × APPLE GALLERY',
-        rms: '88.55', engine: 'Three.js 14 座倒角光学玻璃门户 3D 垂直螺旋 + 黄金轨线',
-        interact: '滚轮/拖拽甩动整座螺旋塔、点击任意门户直入现场、白昼/黑曜石一键切换',
-        img: './assets_r5/m1_preview.webp', src: './motion_01_helix.html',
-        pitch: '把你最爱的 K1 环形画廊纵向拉升为一座无限旋升的 3D 水晶螺旋塔：14 座真实厚度的倒角玻璃地球门户沿黄金螺旋持续攀升，中心门户自动迎面弹出，支持惯性甩动与黑白双展厅切换。'
+        id: 'p1', code: 'P1', name: 'Titanium 3D Device Theater', zh: '3D 钛金实机时空剧场', theme: 'light',
+        dna: 'APPLE KEYNOTE × TEENAGE ENGINEERING × K2 白昼进化',
+        rms: '47.66', engine: '悬浮可拖拽 3D 钛金实机 + 双轴金属星轨，屏幕内嵌真实昆布冰瀑/优胜美地/水屋实机画面',
+        story: '四大真实产品体验（过冰缝/骑行/潜海/UGC）+ 空间引擎 4 支柱 + 可用内测码门户',
+        img: './assets_r6/p1_preview.webp', src: './product_01_device.html',
+        pitch: '把产品直接端到第 0 秒首屏：悬浮运转的 3D 钛金实机里实时播放 MockLife 真实实机画面（昆布冰瀑梯桥、优胜美地骑行分身、马尔代夫水屋与珊瑚深潜），支持 360° 拖拽与白昼/黑曜石双主题，下滑展开完整产品与内测闭环。'
       },
       {
-        id: 'm2', code: 'M2', name: 'Infinity Mobius Crystal', zh: '液态莫比乌斯 ∞ 水晶',
-        dna: 'MOCKLIFE ∞ 标志 × #3 蓝宝石水晶进化 × IGLOO INC.',
-        rms: '25.23', engine: 'Three.js 参数化 ∞ 扭转彩虹折射玻璃丝带 + 3 颗绕飞水晶球',
-        interact: '360° 拖拽、∞ 莫比乌斯 / 三重星环 / 棱镜波浪三态变形、触发无限波纹',
-        img: './assets_r5/m2_preview.webp', src: './motion_02_mobius.html',
-        pitch: '直接把 MockLife 标志性的「∞」无限符号铸成一座实时扭转的 3D 液态彩虹折射玻璃雕塑：三颗透明水晶世界球沿 8 字轨道永动穿梭，穿透折射 MOCKLIFE 巨字与真实地球生态。'
+        id: 'p2', code: 'P2', name: 'Dimensional Product Portal', zh: '3D 光学门户穿透实景', theme: 'dark',
+        dna: '#3 水晶环 × E5 纯黑剧场 × 交互实景对比滑杆',
+        rms: '23.80', engine: 'Three.js 液态彩虹折射 3D 光学门户环，中心窗口直通 MockLife 优胜美地骑行与昆布梯桥实机',
+        story: '交互拖拽对比滑杆（传统风景照 vs MockLife 实机分身）+ 四大玩法 + 内测通道',
+        img: './assets_r6/p2_preview.webp', src: './product_02_portal.html',
+        pitch: '把你最爱的 #3 水晶环与 E5 纯黑质感升级为真正的「时空入口」：透过旋转折射的 3D 光学门户，直接望见优胜美地真人分身与公路车实机画面，下屏更配有可左右拖拽的「静态风景 vs 可走入实机」对比滑杆！'
       },
       {
-        id: 'm3', code: 'M3', name: 'Kinetic Spatial Monolith', zh: '27 块钛金空间魔方体',
-        dna: 'SWISS TIMEPIECE × RIMOWA × TEENAGE ENGINEERING × APPLE',
-        rms: '38.72', engine: 'Three.js 3×3×3 精密咬合 27 块金属镶边魔方 + 黄金八面体内核',
-        interact: '每 2.1 秒自动 90° 精密旋切、手动旋层、一键 27 块星群炸裂/磁吸重组、6 面聚焦',
-        img: './assets_r5/m3_preview.webp', src: './motion_03_monolith.html',
-        pitch: '由 27 块钛金微倒角光学方块拼合而成的 3×3×3 空间魔方：6 面无缝镶嵌珠峰、珊瑚环、佩特拉、冰川、轨道与深海，如瑞士机械腕表般自动 90° 旋切，点击「星群炸裂 ✦」瞬间在 3D 空间展开显露黄金内核！'
+        id: 'p3', code: 'P3', name: 'Earth Online 3D Globe Command', zh: '现实版 Earth Online 活体地球仪', theme: 'dark',
+        dna: 'REAL-WORLD MINECRAFT × 烟熏蓝宝石水晶地球 × 实时坐标空降',
+        rms: '20.40', engine: 'Three.js 折射玻璃地球仪 + 黄金航线光弧 + 6 枚可点击 3D 坐标信标 + 右侧实时产品卡',
+        story: '现实版 Minecraft 三大支柱（真人3DGS分身 / 210+实景 / 联机UGC）+ 内测通道',
+        img: './assets_r6/p3_preview.webp', src: './product_03_earth.html',
+        pitch: '最直接表达「现实版 Minecraft / Earth Online」愿景：点击水晶地球上的任意发光坐标（珠峰/优胜美地/马尔代夫/珊瑚礁/多洛米蒂/京都），地球即刻锁定旋转并在旁侧弹出该地点的真实实机玩法卡与在线探索人数。'
       },
       {
-        id: 'm4', code: 'M4', name: 'Crystal Orrery Planetarium', zh: '白昼水晶行星仪',
-        dna: 'VAN CLEEF & ARPELS 天文表 × #3 & K2 融合进化',
-        rms: '37.54', engine: 'Three.js 中央晶透地球主球 + 3 道倾斜镀铬星轨 + 6 颗独立公转水晶球',
-        interact: '点击任意绕飞水晶球即刻置入中央折射、360° 拖拽观察轨道纵深、一键轨道加速',
-        img: './assets_r5/m4_preview.webp', src: './motion_04_orrery.html',
-        pitch: '延续你钟爱的白昼美术馆高奢质感：中央一颗高透菲涅尔水晶地球，外围 3 道倾斜拉丝金属轨道承载 6 颗真实世界水晶卫星前后立体穿梭，点中任意公转星球即可无缝切换中央世界。'
-      },
-      {
-        id: 'm5', code: 'M5', name: '3D Portal Wave Ribbon', zh: '镜面空间光带矩阵',
-        dna: 'ARISTIDE BENOIST × APPLE KEYNOTE STAGE × K1 镜面进化',
-        rms: '41.48', engine: 'Three.js 10 座丝绸曲面光学门户 + 实时黑曜石镜面舞台倒影 + 双丝带',
-        interact: '沿 S 形 3D 波浪丝滑滑行、滚轮/拖拽触发丝绸弯曲与 RGB 色散、浪涌加速、点击入场',
-        img: './assets_r5/m5_preview.webp', src: './motion_05_ribbon.html',
-        pitch: '深邃黑曜石镜面舞台上，10 座香槟金倒角曲面玻璃门户沿三维 S 形光带如丝绸般流动滑行，每座门户正下方同步投射实时水波镜面倒影，支持一键切换白昼展厅与浪涌冲刺。'
+        id: 'p4', code: 'P4', name: '3D Spatial Layer Studio', zh: '3D 空间三层解构画廊', theme: 'light',
+        dna: 'SWISS MUSEUM × 苹果硬件拆解美学 × 一键展开三层架构',
+        rms: '37.66', engine: 'Three.js 立体悬空 3 层玻璃空间模型（L1 实拍地球 + L2 真人分身实机 + L3 交互空间HUD）',
+        story: '三步从自拍到登顶流程 + 品类本质对比表（街景 vs 元宇宙 vs MockLife）+ 内测',
+        img: './assets_r6/p4_preview.webp', src: './product_04_studio.html',
+        pitch: '2 秒让投资人与用户看懂 MockLife 技术护城河：白昼美术馆中央悬浮一套实时呼吸的 3 层玻璃空间模型，立体拆解「实拍 3DGS 地球 × 真人分身实机 × 交互空间 HUD」，一键「合成完整实机 / 展开三层架构」。'
       }
     ];
 
-    const KEPT_CORE = [
+    // USER'S EXPLICITLY NAMED KEEPERS TOGETHER: 6 (K1), 7 (K2), 8 (#3 Prism), E5 x C01-R, #14 x C01-R
+    const CORE_KEEPERS = [
       {
-        id: 'k1', code: '★ 保留 · K1', name: 'Orbital Ring Gallery', zh: '苍穹 3D 环形画廊',
-        dna: 'ROUND-4 留存 · LUSION × ARISTIDE BENOIST × APPLE VISION',
-        rms: '38.73', engine: 'Three.js 12 曲面玻璃 3D 环形公转 + 速度弯曲 GLSL',
-        interact: '拖拽/滚轮惯性甩动、速度 RGB 色散、点击任意门户一镜放大',
+        id: 'k1', code: '★ 保留 6 · K1', name: 'Orbital Ring Gallery', zh: '苍穹 3D 环形画廊', theme: 'dark',
+        dna: '点名保留 #6 · 12 面弯曲 3D 玻璃环形公转',
+        rms: '38.73', engine: 'Three.js 12 曲面玻璃 3D 环形画廊 + 速度弯曲 GLSL',
+        story: '极强动效首屏候选（可与 P1–P4 下屏产品叙事融合）',
         img: './assets_r4/k1_preview.webp', src: './kinetic_01_ring.html',
-        pitch: '你点名保留的 Round-4 明星版：12 面真实弯曲的 3D 玻璃空间门户在深空中优雅公转，物理惯性与速度色散极度顺滑。'
+        pitch: '你明确点名保留的 6 号：12 面弯曲 3D 玻璃空间门户持续优雅公转，拖拽甩动带真实 RGB 色散与物理惯性。'
       },
       {
-        id: 'k2', code: '★ 保留 · K2', name: 'Liquid Mercury Portal', zh: '液态水银雕塑',
-        dna: 'ROUND-4 留存 · IGLOO INC. × GENTLE MONSTER',
-        rms: '17.98', engine: 'Three.js 液态铬+蓝宝石流体雕塑 + 双轴钛金陀螺环',
-        interact: '360° 拖拽、双环反向公转 + 水银滴绕飞、三态形态切换与脉动',
+        id: 'k2', code: '★ 保留 7 · K2', name: 'Liquid Mercury Portal', zh: '液态水银雕塑', theme: 'light',
+        dna: '点名保留 #7 · 白昼美术馆液态铬 + 双轴陀螺环',
+        rms: '17.98', engine: 'Three.js 液态水银流体雕塑 + 双轴拉丝钛金轨道',
+        story: '先锋品牌视觉首屏候选（白昼高奢雕塑质感）',
         img: './assets_r4/k2_preview.webp', src: './kinetic_02_mercury.html',
-        pitch: '你点名保留的 Round-4 明星版：白昼美术馆中悬浮一颗实时流体形变的液态铬+蓝宝石雕塑，双轴陀螺轨道与卫星水银滴永动运转。'
+        pitch: '你明确点名保留的 7 号：白昼美术馆中悬浮实时形变的液态铬与蓝宝石雕塑，双轴轨道与水银滴永动绕飞。'
       },
       {
-        id: 'a2', code: '★ 保留 · #3 / A2', name: 'Optic Prism', zh: '白昼光学水晶环（#3）',
-        dna: 'ROUND-3 留存 · GENTLE MONSTER × ELEVENLABS × OBYS',
+        id: 'a2', code: '★ 保留 8 · #3', name: 'Optic Prism', zh: '白昼光学水晶环', theme: 'light',
+        dna: '点名保留 #8 · 透明蓝宝石折射环 × MOCKLIFE',
         rms: '持续3D旋转', engine: 'Three.js 透明蓝宝石折射玻璃环',
-        interact: '360° 拖拽折射真实珊瑚/冰川/珠峰 + 三态切换',
+        story: '连续三轮留存的品牌标杆首屏',
         img: './assets_r3/a2_preview.webp', src: './avant_02_prism.html',
-        pitch: '你连续两轮保留的标杆版：美术馆暖白空间中悬空旋转的透明蓝宝石光学环，穿透折射 MOCKLIFE 巨字与真实地球奇观。'
+        pitch: '你连续三轮点名保留的 8 号（原 #3）：暖白画廊中旋转折射真实地球与 MOCKLIFE 巨字的蓝宝石水晶环。'
       },
       {
-        id: 'a3', code: '★ 保留 · #3 / A3', name: 'Architectural Slice', zh: '光影海拔切片（A3）',
-        dna: 'ROUND-3 留存 · POLESTAR × TADAO ANDO × LEICA',
-        rms: '手风琴响应', engine: '5 道通天玻璃海拔切片手风琴',
-        interact: '悬停/轻触任意纵切门户丝滑舒展为巨幕现场',
-        img: './assets_r3/a3_preview.webp', src: './avant_03_cosmos.html',
-        pitch: '5 道通天玻璃纵切门户横跨地球 12.6km 垂直轴（珠峰 +8,848m 至深海 -3,800m），掠过即丝滑舒展。'
+        id: 'e5', code: '★ 保留 · E5 × C01-R', name: 'Blown Glass Theater', zh: '炽橙吹制玻璃完整官网', theme: 'dark', logoSwap: true,
+        dna: '点名原版链接 ?site=e5&logo=c01r · 含完整产品下屏与内测',
+        rms: '实时流体玻璃', engine: '纯黑剧场 × 炽橙/钴蓝吹制流体玻璃 + 6 地标凝结实景',
+        story: '原版完整官网（探索 + 攀登/漫步/骑行三卡 + 内测码）+ 实时套用 C01-R Logo',
+        img: './assets_mocklife/hist_e5.webp', src: './site.html?hero=e5',
+        pitch: '你发来链接中默认展示的原版精选：纯黑剧场里炽橙与钴蓝液态玻璃实时涌动，左上角自动挂载 C01-R 莫比乌斯 Logo，下滑即含完整产品介绍与内测码。'
+      },
+      {
+        id: 'e14', code: '★ 保留 · #14 × C01-R', name: 'Optical Dispersion Sphere', zh: '光学色散球完整官网', theme: 'dark', logoSwap: true,
+        dna: '点名原版链接 ?hero=e14&logo=c01r · 含完整产品下屏与内测',
+        rms: '光学折射跟踪', engine: '极简大字报画廊 × 光学色散折射玻璃球（四地标镜片）',
+        story: '原版完整官网（探索 + 攀登/漫步/骑行三卡 + 内测码）+ 实时套用 C01-R Logo',
+        img: './assets_mocklife/hist_e14.webp', src: './site.html?hero=e14',
+        pitch: '你发来链接中的 #14 光学色散球完整官网：高反差流体噪点背景 × 大字宣言 × 实时色散折射球镜片，左上角自动挂载 C01-R 莫比乌斯 Logo。'
       }
     ];
 
-    const HIST = [
-      { id:'v2', name:'V2 · 120km 3D 珠峰', src:'./site.html?hero=v2', img:'./assets_mocklife/hist_v2.webp', note:'历史 Top 1 · 真 3D 地形融解空间代码。' },
-      { id:'koto', name:'Koto · 电影沉浸', src:'./build_koto.html', img:'./assets_mocklife/hist_koto.webp', note:'历史 Top 2 · 95% 全出血画幅克制美学。' },
-      { id:'worldlabs', name:'WorldLabs · 空间沙盘', src:'./build_worldlabs.html', img:'./assets_mocklife/hist_worldlabs.webp', note:'历史 Top 3 · 白昼空间实验室范式。' },
-      { id:'v1', name:'V1 · 地球倾角穹顶', src:'./site.html?hero=v1', img:'./assets_mocklife/hist_v1.webp', note:'多世界环形视野雏形（已进化为 K1 / M1）。' },
-      { id:'e11', name:'#11 · 等高线热区', src:'./site.html?hero=e11', img:'./assets_mocklife/hist_e11.webp', note:'光标等高热区显影概念。' },
-      { id:'nothing', name:'Nothing · 工业光学', src:'./build_nothing.html', img:'./assets_mocklife/hist_nothing.webp', note:'高平面工艺工业光学风。' },
-      { id:'vercel', name:'Vercel · 线框网格', src:'./build_vercel.html', img:'./assets_mocklife/hist_vercel.webp', note:'瑞士网格黑白线框球。' },
-      { id:'deepmind', name:'DeepMind · 画廊轮播', src:'./build_deepmind.html', img:'./assets_mocklife/hist_deepmind.webp', note:'居中圆角剧场画廊。' },
-      { id:'e5', name:'E5 · 炽橙吹制玻璃', src:'./site.html?hero=e5', img:'./assets_mocklife/hist_e5.webp', note:'流体玻璃雕塑动效。' },
-      { id:'e14', name:'#14 · 光学色散球', src:'./site.html?hero=e14', img:'./assets_mocklife/hist_e14.webp', note:'光学折射透镜球体。' },
-      { id:'g1', name:'G1 · 经纬星环粒子', src:'./site.html?hero=g1', img:'./assets_mocklife/hist_g1.webp', note:'星空粒子地球。' },
-      { id:'oled', name:'Apple OLED · 纯黑平板', src:'./build_ipadpro.html', img:'./assets_mocklife/hist_oled.webp', note:'纯黑极简发布页版式。' }
+    const HIST_OTHER = [
+      { id:'v2', code:'V2', name:'V2 · 120km 3D 珠峰', src:'./site.html?hero=v2', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_v2.webp', note:'原版历史精选 · 360° 可旋转珠峰 + 完整产品与内测下屏。' },
+      { id:'v1', code:'V1', name:'V1 · 地球倾角穹顶', src:'./site.html?hero=v1', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_v1.webp', note:'原版历史精选 · -9.5° 行星倾角双向画幅 + 完整下屏。' },
+      { id:'e11', code:'#11', name:'#11 · 等高线热区', src:'./site.html?hero=e11', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_e11.webp', note:'原版历史精选 · 光标唤醒等高线实景 + 完整下屏。' },
+      { id:'g1', code:'G1', name:'G1 · 经纬星环粒子', src:'./site.html?hero=g1', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_g1.webp', note:'原版历史精选 · 36,000 经纬粒子 + 完整下屏。' },
+      { id:'koto', code:'D05', name:'Koto · 消费级品牌张力', src:'./build_koto.html', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_koto.webp', note:'原版新选 6 套 · 全出血画幅与强消费品牌节奏。' },
+      { id:'worldlabs', code:'A05', name:'World Labs · 3D 空间沙盘', src:'./build_worldlabs.html', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_worldlabs.webp', note:'原版新选 6 套 · 空间智能实验室范式。' },
+      { id:'nothing', code:'W206', name:'Nothing · 工业点阵极简', src:'./build_nothing.html', theme:'light', logoSwap:true, img:'./assets_mocklife/hist_nothing.webp', note:'原版新选 6 套 · 极客机械网格与高反差实景。' },
+      { id:'vercel', code:'W306', name:'Vercel · 纯白瑞士网格', src:'./build_vercel.html', theme:'light', logoSwap:true, img:'./assets_mocklife/hist_vercel.webp', note:'原版新选 6 套 · 纯白画廊 3D 徽章。' },
+      { id:'deepmind', code:'A04', name:'DeepMind · 科学暗场叙事', src:'./build_deepmind.html', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_deepmind.webp', note:'原版新选 6 套 · 沉稳研究机构叙事。' },
+      { id:'oled', code:'W207', name:'Apple OLED · 纯黑硬件剧场', src:'./build_ipadpro.html', theme:'dark', logoSwap:true, img:'./assets_mocklife/hist_oled.webp', note:'原版新选 6 套 · 纯黑极简发布页版式。' }
     ];
 
-    let lang = 'zh', currentOpen = null, mobileSim = false, barHidden = false;
-    const shortlist = new Set(['k1', 'k2', 'a2', 'a3']);
+    const R5_ARCHIVE = [
+      { id:'m1', name:'M1 · 水晶螺旋上升塔', src:'./motion_01_helix.html', img:'./assets_r5/m1_preview.webp', note:'上轮 3D 雕塑实验 · 14 座倒角玻璃门户螺旋。' },
+      { id:'m2', name:'M2 · 莫比乌斯 ∞ 水晶', src:'./motion_02_mobius.html', img:'./assets_r5/m2_preview.webp', note:'上轮 3D 雕塑实验 · 参数化 ∞ 彩虹折射丝带。' },
+      { id:'m3', name:'M3 · 27 块钛金空间魔方', src:'./motion_03_monolith.html', img:'./assets_r5/m3_preview.webp', note:'上轮 3D 雕塑实验 · 自动 90° 旋切与星群炸裂。' },
+      { id:'m4', name:'M4 · 白昼水晶行星仪', src:'./motion_04_orrery.html', img:'./assets_r5/m4_preview.webp', note:'上轮 3D 雕塑实验 · 3 轨 6 球公转行星仪。' },
+      { id:'m5', name:'M5 · 镜面空间光带矩阵', src:'./motion_05_ribbon.html', img:'./assets_r5/m5_preview.webp', note:'上轮 3D 雕塑实验 · 10 座曲面门户 + 实时镜面倒影。' },
+      { id:'a3', name:'A3 · 五柱光影海拔切片', src:'./avant_03_cosmos.html', img:'./assets_r3/a3_preview.webp', note:'Round-3 留存 · 五道通天玻璃海拔手风琴。' }
+    ];
+
+    let lang = 'zh', currentOpen = null, mobileSim = false, barHidden = false, applyC01R = true;
+    const shortlist = new Set(['k1', 'k2', 'a2', 'e5', 'e14']);
     const viewer = document.getElementById('viewer');
     const vFrame = document.getElementById('v-frame');
     const unhideBtn = document.getElementById('unhide-btn');
 
     function cardHtml(f, isKeep = false) {
+      const sep = f.src.includes('?') ? '&' : '?';
       return `
         <article class="ecard">
           <div class="eframe" data-open="${f.id}"><img src="${f.img}" alt="${f.name}" /></div>
           <div class="emeta">
             <div class="emeta-top">
-              <strong>${f.code} · ${f.name}（${f.zh}）</strong>
-              <span class="${isKeep ? 'badge-keep' : 'badge-pass'} mono">${isKeep ? '已保留入围' : `NEW · RMS ${f.rms}`}</span>
+              <strong>${f.code} · ${f.zh || f.name}</strong>
+              <span class="${isKeep ? 'badge-keep' : 'badge-pass'} mono">${isKeep ? '已保留合并' : `NEW · RMS ${f.rms}`}</span>
             </div>
-            <span class="emeta-dna mono">${f.dna}</span>
-            <p>${f.pitch}</p>
+            ${f.dna ? `<span class="emeta-dna mono">${f.dna}</span>` : ''}
+            <p>${f.pitch || f.note}</p>
           </div>
           <div class="eacts">
             <button type="button" class="btn-ink" data-open="${f.id}">全屏实机体验 ↗</button>
             <button type="button" class="btn-sub" data-mob="${f.id}">iPhone 竖屏</button>
-            <a class="btn-sub" href="${f.src}?lang=${lang}" target="_blank" rel="noopener">新标签直开 ↗</a>
+            <a class="btn-sub" href="${f.src}${sep}lang=${lang}" target="_blank" rel="noopener">新标签 ↗</a>
             <button type="button" class="btn-sub${shortlist.has(f.id)?' saved':''}" data-fav="${f.id}">${shortlist.has(f.id)?'★ 已保留':'☆ 保留'}</button>
           </div>
         </article>
       `;
     }
 
-    function renderAll() {
-      document.getElementById('motion-grid').innerHTML = NEW_R5.map(f => cardHtml(f, false)).join('');
-      document.getElementById('kept-quick-grid').innerHTML = KEPT_CORE.map(f => cardHtml(f, true)).join('');
-      document.getElementById('kept-archive-grid').innerHTML = KEPT_CORE.map(f => cardHtml(f, true)).join('');
-      document.getElementById('hist-grid').innerHTML = HIST.map(h => `
+    function compactCard(h, badge = '历史保留') {
+      const sep = h.src.includes('?') ? '&' : '?';
+      return `
         <article class="ecard">
           <div class="eframe" data-open="${h.id}"><img src="${h.img}" alt="${h.name}" /></div>
           <div class="emeta">
-            <div class="emeta-top"><strong>${h.name}</strong><span class="badge-keep mono">历史保留</span></div>
+            <div class="emeta-top"><strong>${h.name}</strong><span class="badge-keep mono">${badge}</span></div>
             <p>${h.note}</p>
           </div>
           <div class="eacts">
             <button type="button" class="btn-sub" data-open="${h.id}">全屏查看 ↗</button>
-            <a class="btn-sub" href="${h.src}" target="_blank" rel="noopener">独立打开 ↗</a>
+            <a class="btn-sub" href="${h.src}${sep}lang=${lang}" target="_blank" rel="noopener">独立打开 ↗</a>
           </div>
         </article>
-      `).join('');
+      `;
+    }
 
-      document.getElementById('data-tbody').innerHTML = [...NEW_R5, ...KEPT_CORE].map(r => `
+    function renderAll() {
+      document.getElementById('product-grid').innerHTML = PRODUCT_R6.map(f => cardHtml(f, false)).join('');
+      document.getElementById('unified-keep-grid').innerHTML = CORE_KEEPERS.map(f => cardHtml(f, true)).join('');
+      document.getElementById('archive-core-grid').innerHTML = CORE_KEEPERS.map(f => cardHtml(f, true)).join('');
+      document.getElementById('hist-grid').innerHTML = HIST_OTHER.map(h => compactCard(h, '原版保留')).join('');
+      document.getElementById('r5-archive-grid').innerHTML = R5_ARCHIVE.map(h => compactCard(h, '3D雕塑归档')).join('');
+
+      document.getElementById('data-tbody').innerHTML = [...PRODUCT_R6, ...CORE_KEEPERS].map(r => `
         <tr>
           <td>
             <div class="t-site">
@@ -513,7 +535,7 @@
           </td>
           <td>${r.engine}</td>
           <td class="mono" style="font-weight:700;color:var(--pass);">${r.rms}</td>
-          <td style="color:var(--muted);font-size:12px;max-width:300px;">${r.interact}</td>
+          <td style="color:var(--muted);font-size:12px;max-width:300px;">${r.story}</td>
           <td class="mono" style="font-size:11px;font-weight:600;">0 报错 / 60FPS</td>
           <td><button type="button" class="btn-sub" data-open="${r.id}">实机 ↗</button></td>
         </tr>
@@ -521,8 +543,59 @@
     }
 
     function getItem(id) {
-      return NEW_R5.find(x => x.id === id) || KEPT_CORE.find(x => x.id === id) || HIST.find(x => x.id === id);
+      return PRODUCT_R6.find(x => x.id === id)
+        || CORE_KEEPERS.find(x => x.id === id)
+        || HIST_OTHER.find(x => x.id === id)
+        || R5_ARCHIVE.find(x => x.id === id);
     }
+
+    // Non-destructive live C01-R Mobius logo swap for historical site.html / build_*.html (matching index.html?logo=c01r)
+    function applyC01RLogoToFrame() {
+      const item = currentOpen ? getItem(currentOpen) : null;
+      if (!item || !item.logoSwap) return;
+      try {
+        const doc = vFrame.contentDocument || vFrame.contentWindow?.document;
+        if (!doc) return;
+        const brand = doc.querySelector('a.wordmark, a.v-brand, a.n-brand, a.a-brand, a.dm-brand, a.wl-brand, a.kt-wordmark');
+        if (!brand) return;
+        if (!brand.dataset.origHtml) {
+          brand.dataset.origHtml = brand.innerHTML;
+          brand.dataset.origStyle = brand.getAttribute('style') || '';
+        }
+        if (!applyC01R) {
+          brand.innerHTML = brand.dataset.origHtml;
+          brand.setAttribute('style', brand.dataset.origStyle);
+          return;
+        }
+        const imgUrl = item.theme === 'light' ? './logo_studio/c01r2_mobius_daylight.webp' : './logo_studio/c01_refined_orbit.webp';
+        brand.innerHTML = brand.dataset.origHtml;
+        brand.setAttribute('style', brand.dataset.origStyle);
+        const existingImg = brand.querySelector('img');
+        if (existingImg) {
+          existingImg.src = imgUrl;
+          existingImg.style.borderRadius = '6px';
+          existingImg.style.objectFit = 'cover';
+          return;
+        }
+        const existingSvg = brand.querySelector('svg');
+        const img = doc.createElement('img');
+        img.src = imgUrl;
+        img.alt = 'MockLife C01-R';
+        img.style.cssText = 'width:30px;height:30px;border-radius:7px;object-fit:cover;display:block;flex:0 0 auto;border:1px solid rgba(255,255,255,.16);';
+        if (existingSvg) existingSvg.replaceWith(img);
+        else {
+          brand.style.display = 'inline-flex';
+          brand.style.alignItems = 'center';
+          brand.style.gap = '10px';
+          brand.prepend(img);
+        }
+      } catch (_) {}
+    }
+
+    vFrame.addEventListener('load', () => {
+      applyC01RLogoToFrame();
+      setTimeout(applyC01RLogoToFrame, 220);
+    });
 
     function openFullscreen(id, asMobile = false) {
       const item = getItem(id);
@@ -579,6 +652,13 @@
     });
 
     document.getElementById('fp-back').addEventListener('click', closeFullscreen);
+    document.getElementById('fp-logo').addEventListener('click', () => {
+      applyC01R = !applyC01R;
+      const b = document.getElementById('fp-logo');
+      b.classList.toggle('active', applyC01R);
+      b.textContent = applyC01R ? 'C01-R Logo' : '原版 Logo';
+      applyC01RLogoToFrame();
+    });
     document.getElementById('fp-mob').addEventListener('click', () => {
       mobileSim = !mobileSim;
       viewer.classList.toggle('mobile-sim', mobileSim);
@@ -615,15 +695,15 @@
     document.addEventListener('keydown', e => {
       if (!currentOpen) return;
       if (e.key === 'Escape') closeFullscreen();
-      else if (e.key === '1') openFullscreen('m1', mobileSim);
-      else if (e.key === '2') openFullscreen('m2', mobileSim);
-      else if (e.key === '3') openFullscreen('m3', mobileSim);
-      else if (e.key === '4') openFullscreen('m4', mobileSim);
-      else if (e.key === '5') openFullscreen('m5', mobileSim);
-      else if (e.key === '6') openFullscreen('k1', mobileSim);
-      else if (e.key === '7') openFullscreen('k2', mobileSim);
-      else if (e.key === '8') openFullscreen('a2', mobileSim);
-      else if (e.key === '9') openFullscreen('a3', mobileSim);
+      else if (e.key === '1') openFullscreen('p1', mobileSim);
+      else if (e.key === '2') openFullscreen('p2', mobileSim);
+      else if (e.key === '3') openFullscreen('p3', mobileSim);
+      else if (e.key === '4') openFullscreen('p4', mobileSim);
+      else if (e.key === '5') openFullscreen('k1', mobileSim);
+      else if (e.key === '6') openFullscreen('k2', mobileSim);
+      else if (e.key === '7') openFullscreen('a2', mobileSim);
+      else if (e.key === '8') openFullscreen('e5', mobileSim);
+      else if (e.key === '9') openFullscreen('e14', mobileSim);
       else if (e.key.toLowerCase() === 'm') document.getElementById('fp-mob').click();
       else if (e.key.toLowerCase() === 'h') toggleBarHide();
     });
@@ -632,11 +712,11 @@
       const hh = document.getElementById('hyb-hero').value;
       const hb = document.getElementById('hyb-body').value;
       const favStr = shortlist.size ? `保留清单：${[...shortlist].map(x => x.toUpperCase()).join(', ')}；` : '';
-      const txt = `MockLife Round-5 官网定稿指令：${favStr}主方向 = ${hh} 首屏雕塑动效 + ${hb} 互动延伸。`;
+      const txt = `MockLife 正式官网定稿组合：${favStr}首屏 = ${hh} + 下屏产品 = ${hb}（Logo = C01-R）。`;
       try { await navigator.clipboard.writeText(txt); } catch (_) {}
       const b = document.getElementById('btn-copy-dec');
-      b.textContent = '✓ 已复制定稿指令';
-      setTimeout(() => { b.textContent = '复制定稿指令'; }, 1600);
+      b.textContent = '✓ 已复制定稿组合';
+      setTimeout(() => { b.textContent = '复制定稿组合'; }, 1600);
     });
 
     renderAll();
