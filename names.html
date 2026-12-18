@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>✨ Neo / U 极简家族 × 上轮 11 词基因 · 36 词真人真声听音室</title>
+<title>🏆 10-Agent 多角色盲评新榜 × 已锁定 12 词（含 NeoU）· 32 词真声室</title>
 <style>
   :root {
     --bg: #07090e;
@@ -54,7 +54,7 @@
   .pill.active { background: #fff; color: #07090e; }
   .play-all {
     border: none; cursor: pointer; border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 700;
-    background: linear-gradient(135deg, #38bdf8, #34d399); color: #041019; display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #fbbf24, #38bdf8); color: #041019; display: inline-flex; align-items: center; gap: 6px;
   }
   .play-all.playing { background: linear-gradient(135deg, #fb7185, #f59e0b); color: #fff; }
   .test-btn {
@@ -72,17 +72,17 @@
 
   .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 110px; }
 
-  .brief-banner {
-    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(52,211,153,0.08), rgba(192,132,252,0.09));
-    border: 1px solid rgba(56,189,248,0.32); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+  .jury-banner {
+    background: linear-gradient(135deg, rgba(251,191,36,0.12), rgba(56,189,248,0.1), rgba(168,85,247,0.09));
+    border: 1px solid rgba(251,191,36,0.34); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
   }
-  .bb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
-  .bb-title { font-size: 14.5px; font-weight: 800; color: #e0f2fe; }
-  .bb-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(52,211,153,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.4); }
-  .bb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
-  .bb-card { background: rgba(7,9,14,0.56); border: 1px solid rgba(255,255,255,0.09); border-radius: 11px; padding: 9px 12px; font-size: 12px; color: #dbe6f7; line-height: 1.5; }
-  .bb-card b { color: #7dd3fc; }
-  .bb-card b.warn { color: #fde68a; }
+  .jb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 9px; }
+  .jb-title { font-size: 14.5px; font-weight: 800; color: #fef3c7; }
+  .jb-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.45); }
+  .jb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+  .jbp { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(7,9,14,0.68); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; }
+  .jb-summary { font-size: 12px; color: #dbe6f7; line-height: 1.55; }
+  .jb-summary b { color: #fde68a; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab {
@@ -91,7 +91,7 @@
   }
   .tab:hover { background: rgba(255,255,255,0.09); color: #fff; }
   .tab.active { background: #f8fafc; color: #07090e; border-color: #f8fafc; }
-  .tab.cyan-tab.active { background: linear-gradient(135deg, #38bdf8, #34d399); color: #041019; border-color: transparent; }
+  .tab.gold-tab.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; border-color: transparent; }
   .tab.purple-tab.active { background: linear-gradient(135deg, #c084fc, #818cf8); color: #0e0521; border-color: transparent; }
   .tab.fav-tab.active { background: #34d399; color: #04130e; border-color: #34d399; }
 
@@ -99,15 +99,13 @@
     display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px;
     margin: 22px 0 12px; padding: 10px 14px; border-radius: 12px;
     background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
-    border: 1px solid var(--border); border-left: 3px solid #38bdf8;
+    border: 1px solid var(--border); border-left: 3px solid #fbbf24;
   }
-  .sec-head.bench { border-left-color: #fbbf24; background: rgba(251,191,36,0.07); }
-  .sec-head.u { border-left-color: #34d399; }
-  .sec-head.dna { border-left-color: #818cf8; }
-  .sec-head.locked { border-left-color: #c084fc; }
+  .sec-head.s2 { border-left-color: #38bdf8; }
+  .sec-head.s3 { border-left-color: #c084fc; }
   .sec-head.veto { border-left-color: #fb7185; background: rgba(244,63,94,0.06); }
   .sec-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #7dd3fc; font-weight: 600; }
+  .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #fde68a; font-weight: 600; }
   .sec-sub { font-size: 12px; color: var(--muted); }
 
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(325px, 1fr)); gap: 12px; }
@@ -117,10 +115,9 @@
     padding: 14px 15px; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
     display: flex; flex-direction: column; gap: 9px; position: relative;
   }
-  .ncard.hero { border-color: rgba(56,189,248,0.45); background: linear-gradient(160deg, rgba(56,189,248,0.09), #101522 55%); }
-  .ncard.bench { border-color: rgba(251,191,36,0.48); background: linear-gradient(160deg, rgba(251,191,36,0.09), #101522 55%); }
-  .ncard.locked-card { border-color: rgba(192,132,252,0.3); }
-  .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.5); background: var(--card-hi); }
+  .ncard.top6 { border-color: rgba(251,191,36,0.46); background: linear-gradient(160deg, rgba(251,191,36,0.09), #101522 55%); }
+  .ncard.locked-card { border-color: rgba(192,132,252,0.34); background: linear-gradient(160deg, rgba(192,132,252,0.07), #101522 55%); }
+  .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.48); background: var(--card-hi); }
   .ncard.speaking {
     border-color: #34d399 !important;
     box-shadow: 0 0 0 2px rgba(52,211,153,0.28), 0 12px 30px rgba(52,211,153,0.16);
@@ -131,13 +128,17 @@
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .name-wrap { display: flex; flex-direction: column; gap: 5px; }
   .name-main { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .rank-pill { font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 8px; background: rgba(255,255,255,0.08); color: #e2e8f0; }
+  .rank-pill.r1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; }
+  .rank-pill.r2 { background: linear-gradient(135deg, #e2e8f0, #94a3b8); color: #0f172a; }
+  .rank-pill.r3 { background: linear-gradient(135deg, #f59e0b, #b45309); color: #fff; }
   .word { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.06; color: #fff; }
   .syll { font-size: 12px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 7px; border-radius: 7px; }
   .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .mpill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
-  .mpill.badge-cyan { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
-  .mpill.badge-gold { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.38); }
-  .mpill.badge-purple { background: rgba(192,132,252,0.18); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.38); }
+  .mpill.score { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.38); }
+  .mpill.newp { background: rgba(56,189,248,0.18); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.38); }
+  .mpill.lockp { background: rgba(192,132,252,0.18); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.38); }
   .mpill.zero { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.32); }
 
   .btn-play {
@@ -147,19 +148,17 @@
   }
   .ncard.speaking .btn-play { background: linear-gradient(135deg, #10b981, #059669); }
 
-  .tags-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .voters-row { display: flex; flex-wrap: wrap; gap: 4px; }
   .vtag { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(56,189,248,0.11); color: #bae6fd; border: 1px solid rgba(56,189,248,0.22); }
   .spark { font-size: 12.5px; color: #e2ecfc; line-height: 1.52; }
-  .quote { font-size: 11.8px; color: #bae6fd; background: rgba(56,189,248,0.07); border-left: 2px solid #38bdf8; padding: 6px 9px; border-radius: 0 8px 8px 0; line-height: 1.48; }
-  .warn-box { font-size: 11.3px; color: #fde68a; background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.34); border-radius: 8px; padding: 6px 9px; line-height: 1.45; }
+  .quote { font-size: 11.8px; color: #fef08a; background: rgba(251,191,36,0.07); border-left: 2px solid #fbbf24; padding: 6px 9px; border-radius: 0 8px 8px 0; line-height: 1.48; }
+  .warn-box { font-size: 11.3px; color: #fde68a; background: rgba(251,191,36,0.09); border: 1px solid rgba(251,191,36,0.3); border-radius: 8px; padding: 5px 8px; line-height: 1.45; }
   .audit-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
     background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.2);
     border-radius: 9px; padding: 5px 9px; font-size: 11px;
   }
-  .audit-row.warn { background: rgba(251,191,36,0.09); border-color: rgba(251,191,36,0.3); }
   .audit-ok { color: #6ee7b7; font-weight: 600; }
-  .audit-row.warn .audit-ok { color: #fde68a; }
   .match-txt { color: #93c5fd; }
 
   .card-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 2px; }
@@ -215,8 +214,8 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand-title">
-      <h1>✨ Neo / U 极简家族 × 上轮 11 词基因 · 36 词真声听音室</h1>
-      <div class="sub">彻底撤掉偏游戏硬核旧词 · 完整保留你选中的 11 词 + 点名加入 Neo / NeoU 实测标杆 + 23 个全网 0 撞名同频极简新词 · 108 条神经真声</div>
+      <h1>🏆 10-Agent 多角色盲评新榜 × 已锁定 12 词（含 NeoU）· 32 词真声室</h1>
+      <div class="sub">5 路全新创意工坊（0 复读旧套路）× 49 词全网 0 撞名池 × 10 位独立角色 Agent 匿名打分排雷 · 20 枚新晋赢家 + 12 枚你已锁定收藏 · 96 条神经真声</div>
     </div>
     <nav class="nav-links">
       <a class="nav-btn gold" href="./selected_logos.html">★ 已选 19 款专属质感台 →</a>
@@ -225,7 +224,7 @@
     </nav>
   </div>
   <div class="controls">
-    <button id="playAllBtn" class="play-all">▶ 连播当前列表真声</button>
+    <button id="playAllBtn" class="play-all">▶ 按 10-Agent 排名连播当前列表</button>
     <button id="testSoundBtn" class="test-btn">🔔 试音测试</button>
     <div class="ctrl-group">
       <span class="ctrl-lbl">英文声线</span>
@@ -244,32 +243,41 @@
 </header>
 
 <main class="wrap">
-  <section class="brief-banner">
-    <div class="bb-top">
-      <div class="bb-title">🎯 本轮按你最新审美 100% 校准：轻盈人本 · Neo / U 极简简写 · 196 词全网实测严筛</div>
-      <div class="bb-badge">23 个全新 0 撞名词 + 你上轮 11 词 + Neo / NeoU 标杆</div>
+  <section class="jury-banner">
+    <div class="jb-top">
+      <div class="jb-title">⚖️ 15-Agent 流水线实测报告：5 路零复读新创 + 10 位不同角色独立盲评计票（满分 100 分）</div>
+      <div class="jb-badge">20 枚严选新晋 0 撞名 + 你已锁定的 NeoU 等 12 词</div>
     </div>
-    <div class="bb-grid">
-      <div class="bb-card"><b class="warn">① Neo 与 NeoU 如实核验（已置顶可听声）</b>：<b>Neo</b> 全球重名极密集（1X 机器人/区块链/黑客帝国）；<b>NeoU</b> 实测已有同名健身视频 App <b>NEOU</b>（App Store & Google Play 10万+下载，跨健身类目但搜名撞车）。而你上轮选的 <b>NeoYou</b> 反而 0 App 冲突！</div>
-      <div class="bb-card"><b>② 家族 A（Neo/Nu）+ 家族 B（xxx+U / U+xxx）15 个 0 撞名平替</b>：从 140+ 候选里逐一 Google 排雷筛出 <b>NeoRoam（0结果）/ NeoIf / NuTwo / NuOut / DiveU / ElseU / RoveU / FoldU / Uelse / Uglide</b>，全部 5–7 字母、0 同名 App！</div>
-      <div class="bb-card"><b>③ 家族 C（上轮 11 词轻盈消费级进化 2.0）</b>：彻底剔除暗黑游戏感，沿用你最喜欢的 11 词血统筛出 8 个极净短词：<b>IfRoam / CoRoam / IfTwin / IfTwo / IfLeap / MeStep / EgoTwo / LivLeap（0结果）</b>！</div>
+    <div class="jb-pills">
+      <span class="jbp">🎯 1.创始人审美镜像官</span>
+      <span class="jbp">🇺🇸 2.硅谷消费 AI VC</span>
+      <span class="jbp">🇨🇳 3.中国顶级消费/AI VC</span>
+      <span class="jbp">🏔️ 4.中国00后户外潮人</span>
+      <span class="jbp">🎮 5.美国 Gen-Z 原住民</span>
+      <span class="jbp">✦ 6.硅谷字标设计总监</span>
+      <span class="jbp">🚀 7.全球病毒增长官</span>
+      <span class="jbp">🌍 8.产品愿景对齐官</span>
+      <span class="jbp">🛡️ 9.跨语言排雷审计官</span>
+      <span class="jbp">🔥 10.10/10 魔鬼终审官</span>
+    </div>
+    <div class="jb-summary">
+      本轮 10 位评委盲评高光共识：<b>AltYou</b>（63分·9/10票·中美00后+字标总监三料#1）、<b>DuoHop</b>（49分·8/10票·0否决冠军）、<b>EverU</b>（46分·6/10票·0否决，<b>NeoU 最强 0 撞名 5 字母亲兄弟</b>）、<b>Atlu</b>（38分·4字母极简，硅谷VC+终审双料#1）、<b>Kinvu</b>（28分·0否决，5字母温暖社交）与 <b>ViewHop</b>（27分·0否决，增长官#1）。同时 10 位评委联合拦截了 Cielao/Horiel/Avou/PipBop/DuoIn/SomaU 等隐形雷区！
     </div>
   </section>
 
   <div class="tabs" id="mainTabs">
-    <button class="tab active" data-mode="all">✨ 全部 36 词分家族总览</button>
-    <button class="tab cyan-tab" data-mode="neo">💎 Neo / Nu 家族 (8新+2标杆)</button>
-    <button class="tab cyan-tab" data-mode="u">⚡ xxx+U / U+xxx 简写家族 (7新)</button>
-    <button class="tab" data-mode="dna">🌿 上轮 11 词进化 2.0 (8新)</button>
-    <button class="tab purple-tab" data-mode="locked">★ 我上轮选的 11 词 (完整保留)</button>
+    <button class="tab active" data-mode="all">🏆 全部 32 词（20新晋 + 12已锁定）</button>
+    <button class="tab gold-tab" data-mode="new">🆕 只看 20 枚 10-Agent 严选新词</button>
+    <button class="tab" data-mode="zero">✅ 只看 0 否决纯白纸新词 (15)</button>
+    <button class="tab purple-tab" data-mode="locked">★ 我已锁定的 12 词（含 NeoU）</button>
     <button class="tab fav-tab" data-mode="fav" id="favTabBtn">♥ 只看我本轮勾中的 (0)</button>
   </div>
 
   <div id="content"></div>
 
   <div class="sec-head veto">
-    <div class="sec-title">🛡️ 本轮已精准排雷淘汰的「直觉热门撞名」（共排查 196+ 词） <span class="sec-badge" style="color:#fecdd3;background:rgba(244,63,94,0.2);">已自动剔除</span></div>
-    <div class="sec-sub">以下顺口词均经 Google / App Store 实测存在真实 App、AI 创业公司或处方药撞车，帮你提前避坑</div>
+    <div class="sec-title">🛡️ 10-Agent 联合「一票否决」排雷战果 <span class="sec-badge" style="color:#fecdd3;background:rgba(244,63,94,0.2);">已自动淘汰 29 词</span></div>
+    <div class="sec-sub">以下新词在 10 位不同角色交叉盲评中被精准抓出隐形谐音、歪楼或品类混淆雷区，已果断剔除</div>
   </div>
   <div class="veto-grid" id="vetoGrid"></div>
 </main>
@@ -287,14 +295,14 @@
 <script src="./audio_names/bundle_primary.js"></script>
 <script src="./audio_names/bundle_alt.js" defer></script>
 <script>
-const ITEMS = [{"id": "neo", "name": "Neo", "syll": "Ne · o", "len": "3字母", "group": "bench", "badge": "🎯 创始人点名", "locked": false, "warn": true, "tags": ["极简天花板", "3字母单音词", "需知重名现状"], "spark": "你点名加入的极致 3 字母标杆！读音如 Pico / Muse 般干净利落、自带「新世界 / 新我」的未来感，放在这里方便你随时听声对照所有 0 撞名延伸词。", "quote": "「单论听感和字形确实是顶级消费品水准，非常适合作为整个命名家族的灵感母词来横向试听对比。」", "warnNote": "全球高密度重名：1X Neo 人形机器人、Neo 区块链、加拿大独角兽 Neo Financial 及黑客帝国 Neo，App Store 与 9/42 类商标难以独占第一位。", "audit": "高密度重名 · 仅作听声标杆对照", "match": "单文字极简标 / 00A"}, {"id": "neou", "name": "NeoU", "syll": "Neo · U", "len": "4字母", "group": "bench", "badge": "🎯 创始人点名", "locked": false, "warn": true, "tags": ["NeoYou 极简版", "4字母超短", "跨类目有同名 App"], "spark": "把你上轮选中的 NeoYou 极简压成 4 个字母（Neo + U）！读音丝滑如 WiiU / Temu，字形对称利落，一眼传达「全新的你 / 你的 AI 分身」。", "quote": "「这是本轮最能代表你审美方向的 4 字母神韵——下面家族 A 和家族 B 的 15 个 0 撞名新词，全部按这个轻盈度为你 1:1 定制！」", "warnNote": "实测撞车提醒：iOS App Store 与 Google Play 已有成熟健身视频流媒体 App「NEOU: Fitness & Exercise App」（neoufitness.com，10万+下载，开发者 NeoU）。虽属健身类目（41类）与我们跨行，但在应用商店搜 NeoU 会直接撞名。", "audit": "已有同名健身 App NEOU（跨类目）", "match": "00A / S01-B 掀角 / 单文字"}, {"id": "neoroam", "name": "NeoRoam", "syll": "Neo · Roam", "len": "7字母", "group": "neo", "badge": "👑 Google 0结果", "locked": false, "warn": false, "tags": ["Neo × MeRoam", "全网空白画布", "0撞名"], "spark": "直接把你最喜欢的 Neo 和上轮已选的 MeRoam 焊在一起！「全新漫游」——让你的 My Sim 分身自由穿行在 1:1 真实珠峰、山海与城市街头。", "quote": "「Google 精确搜索字面 0 条结果！既有 Neo 的未来轻盈感，又一句话讲透在真实地球自由漫游的体验。」", "warnNote": "", "audit": "逐词实测：Google 0 结果纯白纸 · 0 App · 0 公司", "match": "液态玻璃地球 / 00A / 单文字"}, {"id": "neoif", "name": "NeoIf", "syll": "Neo · If", "len": "5字母", "group": "neo", "badge": "✨ 5字母超短", "locked": false, "warn": false, "tags": ["Neo × IfReal", "5字母极简", "0撞名"], "spark": "5 字母极致精简！直接融合 Neo 与你上轮选中的 IfReal——「新的如果」：如果此刻就能瞬间站在地球另一端，把想象直接变成可进入的真实体验。", "quote": "「全网仅有的 5 字母 Neo 0 撞名组合之一，短到和 Apple / Sora 同量级，且与产品愿景丝丝入扣！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 AI/科技/消费公司", "match": "S01-B 掀角 / NG05 / 极简单文字"}, {"id": "nutwo", "name": "NuTwo", "syll": "Nu · Two", "len": "5字母", "group": "neo", "badge": "✨ 5字母超短", "locked": false, "warn": false, "tags": ["Nu(New) × LivTwo", "读音超顺口", "0撞名"], "spark": "5 字母极简消费级神韵！Nu 与 New/Neo 同源、更轻更短促，搭配你上轮喜欢的 Two（LivTwo）——「全新的第二人生 / 另一个你」，读起来像爆款社交 App。", "quote": "「New Two 的口语节奏极其抓耳，中英文 0 门槛秒读秒记，自带潮牌与消费级 AI 社交气场！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "00A / C01-R / 极简单文字"}, {"id": "nuout", "name": "NuOut", "syll": "Nu · Out", "len": "5字母", "group": "neo", "badge": "✨ 5字母超短", "locked": false, "warn": false, "tags": ["Nu × SimOut", "推门进世界", "0撞名"], "spark": "你上轮选中 SimOut 的 5 字母轻盈进化版！告别偏技术感的 Sim，「全新出发、走出日常」，推开手机屏幕就走进 1:1 真实地球游乐场。", "quote": "「5 个字母 2 个短促开音节，活力、阳光、零厚重感，特别贴合 00 后随时出门探索的劲头！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "S02 / S01-B / 单文字"}, {"id": "neoawe", "name": "NeoAwe", "syll": "Neo · Awe", "len": "6字母", "group": "neo", "badge": "✨ 6字母诗意", "locked": false, "warn": false, "tags": ["全新惊叹", "奇观探索感", "0撞名"], "spark": "6 字母高审美之选！Awe 是站上珠峰雪脊、俯瞰真实地球时的那一声「哇」——NeoAwe 把世界奇观带到你和朋友的掌心。", "quote": "「不像冷冰冰的工具软件，像一个会让人发出惊叹的顶级空间艺术与探索平台！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "珠峰官网 / 00A / 极简衬线"}, {"id": "nusoar", "name": "NuSoar", "syll": "Nu · Soar", "len": "6字母", "group": "neo", "badge": "✨ 6字母轻盈", "locked": false, "warn": false, "tags": ["全新翱翔", "滑翔翼/珠峰", "0撞名"], "spark": "6 字母轻盈腾空感！从珠峰滑翔伞、高空俯冲到城市低空自由漫游，NuSoar 读起来像风一样顺滑，自带大平台气度。", "quote": "「发音神似 Sora 却完全独立 0 撞车，画面感直接拉满翼装飞越雪山的自由爽感！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "NG05 / C03 / 流动单文字"}, {"id": "nujump", "name": "NuJump", "syll": "Nu · Jump", "len": "6字母", "group": "neo", "badge": "✨ 6字母活力", "locked": false, "warn": false, "tags": ["轻快跃入", "对标 PinLeap", "0撞名"], "spark": "呼应你喜欢的 PinLeap 跳跃动作感（NeoJump 已有 iOS 游戏撞车，NuJump 彻底干净）！轻快一跃跳进地球任意新坐标，和好友即刻开玩。", "quote": "「动词感极强、零阅读门槛，小学英文都能一眼看懂且念起来特别有弹性！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "S16 / S02 / 现代无衬线"}, {"id": "nujoin", "name": "NuJoin", "syll": "Nu · Join", "len": "6字母", "group": "neo", "badge": "✨ 6字母社交", "locked": false, "warn": false, "tags": ["好友同游", "全新汇合", "0撞名"], "spark": "精准锚定「用户和朋友的线上体验场」！随时随地约上好友，让彼此的 My Sim 分身在新坐标一键汇合，共闯真实世界。", "quote": "「社交属性最强的一枚 Nu- 家族短词，6 字母工整对称，做 App 图标和单文字 Logo 都非常稳！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "Y03 / C01-R / 单文字"}, {"id": "diveu", "name": "DiveU", "syll": "Dive · U", "len": "5字母", "group": "u", "badge": "⚡ 5字母王牌", "locked": false, "warn": false, "tags": ["TapDive × U", "5字母爆款感", "0撞名"], "spark": "直接把你上轮选中的 TapDive 和本轮最爱的极简「+ U」合二为一！5 个字母、2 个干净音节——「一键潜入真实世界的你」，最像全球爆款消费 App。", "quote": "「比 TapDive 更短、比 NeoU 彻底 0 撞车！字形利落，中英文读起来像 WiiU / Temu 一样丝滑上口！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 AI/3D/社交/游戏公司", "match": "液态玻璃地球 / 00A / 单文字"}, {"id": "elseu", "name": "ElseU", "syll": "Else · U", "len": "5字母", "group": "u", "badge": "⚡ 5字母高质感", "locked": false, "warn": false, "tags": ["IfReal × U", "另一个你", "0撞名"], "spark": "把 IfReal × LivTwo 的深层魅力压进 5 个字母！「如果世界另一端还有另一个你」——让 My Sim 分身替你活出平行体验，极简且高级。", "quote": "「既有哲学余味又只有 5 个字母，像 Nothing / Apple 系的极简审美，完全不落俗套！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费品牌", "match": "S01-B 掀角 / M03 / 单文字"}, {"id": "roveu", "name": "RoveU", "syll": "Rove · U", "len": "5字母", "group": "u", "badge": "⚡ 5字母顺滑", "locked": false, "warn": false, "tags": ["MeRoam × U", "类 Miro 语感", "0撞名"], "spark": "RoamU 实测已被国际漫游 eSIM 占用，同义词 Rove（自由漫游）+ U 彻底 0 撞车！5 个字母元音饱满，读感神似 Miro / Temu，直指漫游地球的你。", "quote": "「念出来 Ro-ve-You 极其圆润顺耳，既有高端设计感，又自然带出全球自由漫游的意象！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费公司", "match": "C01-R / NG05 / 流动单文字"}, {"id": "foldu", "name": "FoldU", "syll": "Fold · U", "len": "5字母", "group": "u", "badge": "⚡ 5字母空间感", "locked": false, "warn": false, "tags": ["MeFlip × U", "折叠空间", "0撞名"], "spark": "你上轮选中 MeFlip 的空间美学升级版！把 1:1 真实地球和不同人生体验折叠到掌心，随手翻转切换新境遇，与我们「掀角 Logo」天生绝配。", "quote": "「和 S01-B 掀开一角露出真实世界的 Logo 简直是天作之合，5 字母短小精悍！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/商标冲突", "match": "S01-B 掀角绝配 / 00A"}, {"id": "uelse", "name": "Uelse", "syll": "U · Else", "len": "5字母", "group": "u", "badge": "⚡ U前置5字母", "locked": false, "warn": false, "tags": ["主语 U 先行", "你在别处", "0撞名"], "spark": "U 开头的 5 字母极简暗号——「你在别处 / 另一面的你」！以人为中心（U 在第一位），用最少字母讲透「肉身在此、分身在地球任意角落」。", "quote": "「比 ElseU 更带先锋潮牌感，5 个字母全小写 uelse 印在官网首屏高级感炸裂！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 科技/消费品牌", "match": "纯黑极简官网 / 单文字"}, {"id": "uglide", "name": "Uglide", "syll": "U · Glide", "len": "6字母", "group": "u", "badge": "⚡ U前置6字母", "locked": false, "warn": false, "tags": ["随风滑翔地球", "画面感拉满", "0撞名"], "spark": "U 前置家族颜值第一名！你随风滑翔在 1:1 真实地球之上——从珠峰雪坡滑翔伞到城市天际线低空漫游，轻盈、自由、浪漫到骨子里。", "quote": "「6 个字母无任何多余音节，瞬间浮现乘风滑翔于真实山海之间的绝美画面！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 商业公司", "match": "珠峰官网 / C03 / 单文字"}, {"id": "scapeu", "name": "ScapeU", "syll": "Scape · U", "len": "6字母", "group": "u", "badge": "⚡ 实景+U", "locked": false, "warn": false, "tags": ["Landscape × U", "步入真实实景", "0撞名"], "spark": "浓缩 Landscape（自然山河）与 Cityscape（城市实景）+ U——让你和好友直接走进 1:1 真实世界场景之中，定位一目了然。", "quote": "「一眼看懂与真实大场景强相关，又靠结尾的 U 把冰冷的空间词拉回了以人为中心的温度！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 商业公司", "match": "00A / 液态玻璃地球"}, {"id": "ifroam", "name": "IfRoam", "syll": "If · Roam", "len": "6字母", "group": "dna", "badge": "🌿 11词王牌融合", "locked": false, "warn": false, "tags": ["IfReal × MeRoam", "6字母极简", "0撞名"], "spark": "你上轮最爱的两个词 IfReal × MeRoam 强强融合！「假如我现在就漫游在珠峰或东京街头」，把好奇心一秒变成 1:1 真实地球的随心漫游。", "quote": "「完美承接你上轮的审美基因，6 字母 2 音节零生涩感，全网无同名 App 与科技公司！」", "warnNote": "", "audit": "逐词实测：0 同名 App · 0 AI/3D/科技公司", "match": "00A / S01-B / 极简单文字"}, {"id": "coroam", "name": "CoRoam", "syll": "Co · Roam", "len": "6字母", "group": "dna", "badge": "🌿 好友同游首选", "locked": false, "warn": false, "tags": ["CoEgo × MeRoam", ".com 在售", "0撞名"], "spark": "你上轮选中 CoEgo × MeRoam 的社交进化体！「和朋友在 1:1 真实地球上同游共在」，一句话讲透把真实世界变成好友线上体验场。", "quote": "「两个全开音节读起来如丝般顺滑，且 coroam.com 为未启用在售域名，落地性极佳！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 科技公司 · .com 可购", "match": "Y03 / C01-R / 单文字"}, {"id": "iftwin", "name": "IfTwin", "syll": "If · Twin", "len": "6字母", "group": "dna", "badge": "🌿 分身直觉拉满", "locked": false, "warn": false, "tags": ["IfReal × TwinOn", "My Sim 分身", "0撞名"], "spark": "你上轮选中 IfReal × TwinOn 的完美合体！「假如你在真实世界里有个随叫随到的 My Sim 分身」，直击 AI 数字分身探索地球的核心卖点。", "quote": "「既有 If 的想象空间，又有 Twin 的清晰心智，6 个字母干脆利落、全网 0 冲突！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 公司 · 0 品牌官网", "match": "S02 / 00A / 单文字"}, {"id": "iftwo", "name": "IfTwo", "syll": "If · Two", "len": "5字母", "group": "dna", "badge": "🌿 5字母极简", "locked": false, "warn": false, "tags": ["IfReal × LivTwo", "5字母超短", "0撞名"], "spark": "极简 5 字母！融合你上轮选中的 IfReal × LivTwo——「假如人生多出第二条并行轨迹，或两个人随时在地球某处相遇」。", "quote": "「5 字母短词里少见的零撞名珍品，干净、克制、有无限延展的品牌容器感！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 公司/商标", "match": "S01-B / NG05 / 极简单文字"}, {"id": "ifleap", "name": "IfLeap", "syll": "If · Leap", "len": "6字母", "group": "dna", "badge": "🌿 轻盈跃迁", "locked": false, "warn": false, "tags": ["IfReal × PinLeap", "时空跃入", "0撞名"], "spark": "融合你上轮选中的 IfReal × PinLeap——「假如轻轻一跃就到世界另一端」，自带轻盈正向的消费级时空跃迁感。", "quote": "「比 PinLeap 更添一层浪漫想象，6 字母节奏明快，适合做全球消费级大品牌！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 科技/消费公司", "match": "C03 / 00A / 单文字"}, {"id": "mestep", "name": "MeStep", "syll": "Me · Step", "len": "6字母", "group": "dna", "badge": "🌿 以我为中心", "locked": false, "warn": false, "tags": ["MeRoam × YouStep", "步入真实", "0撞名"], "spark": "融合你上轮选中的 MeRoam / MeFlip × YouStep——以「我」为中心迈出真实一步，让 My Sim 亲自踏上珠峰雪坡与全球地标。", "quote": "「6 字母极易拼读，天然呼应 Don't just look. Step inside. 的品牌口号！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 活跃公司", "match": "00A / S03 / 单文字"}, {"id": "egotwo", "name": "EgoTwo", "syll": "E · go · Two", "len": "6字母", "group": "dna", "badge": "🌿 第二自我", "locked": false, "warn": false, "tags": ["CoEgo × LivTwo", "时髦分身", "0撞名"], "spark": "融合你上轮选中的 CoEgo × LivTwo——你的「第二自我（My Sim）」，3 个轻快开音节，时髦、前卫、自带消费级 AI 社交辨识度。", "quote": "「比 AlterEgo 短一半，6 字母时髦好念，做潮流单文字 Logo 极具高级感！」", "warnNote": "", "audit": "逐词实测：0 活跃 App · 0 科技/消费公司", "match": "M03 / S01-B / 单文字"}, {"id": "livleap", "name": "LivLeap", "syll": "Liv · Leap", "len": "7字母", "group": "dna", "badge": "👑 Google 0结果", "locked": false, "warn": false, "tags": ["LivTwo × PinLeap", "双L头韵", "Google 0结果"], "spark": "你上轮选中 LivTwo × PinLeap 的双 L 头韵进化体！告别静态地图，轻盈一跃跳进鲜活立体的真实地球现场。", "quote": "「Google 精确搜索字面 0 条结果！双 L 押韵念起来朗朗上口，完全干净的白纸商标！」", "warnNote": "", "audit": "逐词实测：Google 0 结果纯白纸 · 0 App · 0 公司", "match": "00A / Y05 / 流动单文字"}, {"id": "neoyou", "name": "NeoYou", "syll": "Neo · You", "len": "6字母", "group": "locked", "badge": "★ 上轮已选 · 母词", "locked": true, "warn": false, "tags": ["本轮灵感源头", "6字母", "无同名 App"], "spark": "【你上轮已选】本轮所有 Neo / U 家族的灵感源头！读音丝滑、意思一秒懂——「全新的你 / 你的平行 AI 分身」。", "quote": "「比 4 字母 NeoU 多了完整拼写却避开了健身 App NEOU 的直接撞车，科技与 App 领域目前干净可用！」", "warnNote": "补充透明度：无 App 及 AI/3D 科技冲突（仅存在跨行业的澳洲香薰品牌与立陶宛诊所，消费科技类目仍可用）。", "audit": "0 同名 App · 0 AI/3D 科技公司", "match": "00A / S01-B / 单文字"}, {"id": "ifreal", "name": "IfReal", "syll": "If · Real", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["假如真实", "6字母", "0撞名"], "spark": "【你上轮已选】「假如这是真的」——自带电影级思想张力的 6 字母短词，本轮也衍生出 NeoIf / IfRoam / IfTwin / IfTwo / ElseU。", "quote": "「上轮 11 词里最经得起反复回味的一枚，轻盈却有大平台哲学深度。」", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司", "match": "00A / S01-B / 极简单文字"}, {"id": "pinleap", "name": "PinLeap", "syll": "Pin · Leap", "len": "7字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["落钉跃入", "Google 0结果", "0撞名"], "spark": "【你上轮已选】在地球仪上随手扎一枚 Pin，纵身一跃进入 1:1 真实世界！本轮衍生出 IfLeap / LivLeap / NuJump。", "quote": "「画面感最清晰、全网 Google 0 结果的硬核保留项！」", "warnNote": "", "audit": "Google 0 结果 · 0 同名 App · 0 公司", "match": "液态玻璃地球 / NG05"}, {"id": "tapdive", "name": "TapDive", "syll": "Tap · Dive", "len": "7字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["轻点潜入", "7字母", "0撞名"], "spark": "【你上轮已选】指尖轻点一头扎进真实地球。本轮精简出的 5 字母亲兄弟 DiveU 更短更潮，欢迎并排试听对比！", "quote": "「轻快有节奏感，和 5 字母新词 DiveU 可以直接 A/B 对比听感。」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "S02 / 液态玻璃地球"}, {"id": "simout", "name": "SimOut", "syll": "Sim · Out", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["放分身出门", "6字母", "0撞名"], "spark": "【你上轮已选】把你的 My Sim 分身放出去逛真实地球！本轮演化出的 5 字母新词 NuOut 同样轻盈好记。", "quote": "「直接呼应产品里的 My Sim 概念，6 字母干脆利落。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "C01-R / 单文字"}, {"id": "twinon", "name": "TwinOn", "syll": "Twin · On", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["开启数字孪生", "6字母", "0撞名"], "spark": "【你上轮已选】一键开启你的真实世界数字分身！开机开关般的仪式感，6 字母无冲突。", "quote": "「简单直接、零理解门槛，与本轮新词 IfTwin 互为姐妹篇。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "S01-B / 00A"}, {"id": "coego", "name": "CoEgo", "syll": "Co · E · go", "len": "5字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["5字母", "共生分身", "0撞名"], "spark": "【你上轮已选】5 字母极简「共生第二自我」，本轮同源演化出 CoRoam 与 EgoTwo。", "quote": "「5 个字母的极简比例做 App Icon 下方的品牌字标极其好看！」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "M03 / 极简单文字"}, {"id": "meroam", "name": "MeRoam", "syll": "Me · Roam", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["我来漫游", "6字母", "0撞名"], "spark": "【你上轮已选】「我来漫游真实地球」，本轮衍生出三大 0 撞名进化体：NeoRoam（0结果）、IfRoam、CoRoam 与 RoveU！", "quote": "「Roam 这个词根太贴合我们的真实地球自由探索体验了，建议和 NeoRoam / IfRoam / RoveU 连着对比听！」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "液态玻璃地球 / C03"}, {"id": "meflip", "name": "MeFlip", "syll": "Me · Flip", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["翻转切换自我", "6字母", "0撞名"], "spark": "【你上轮已选】像掀开一角那样把现实翻转成平行体验，本轮 5 字母简写新词 FoldU 同频呼应。", "quote": "「轻快有翻转手感，与 S01-B 掀角 Logo 视觉呼应极强。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "S01-B 掀角 / 00A"}, {"id": "youstep", "name": "YouStep", "syll": "You · Step", "len": "7字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["你迈步走入", "7字母", "0撞名"], "spark": "【你上轮已选】「由你迈步走入真实世界」，呼应 Don't just look. Step inside.，本轮演化出 6 字母 MeStep。", "quote": "「清晰正向，直接传达用双脚丈量真实地球的体验感。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "00A / 单文字"}, {"id": "livtwo", "name": "LivTwo", "syll": "Liv · Two", "len": "6字母", "group": "locked", "badge": "★ 上轮已选", "locked": true, "warn": false, "tags": ["活出第二人生", "6字母", "0撞名"], "spark": "【你上轮已选】「活出第二条人生轨迹」，本轮衍生出 5 字母超短新词 NuTwo、IfTwo 与 Google 0 结果的 LivLeap！", "quote": "「轻盈、带消费级品牌潮感，建议与 NuTwo / IfTwo 并排试听。」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "Y03 / 00A / 单文字"}];
-const VETOED = [{"name": "NeoMe / NuMe", "killer": "已有活跃 AI App", "reason": "Neome（neome.ai，双端上架 AI 自动化 App）与 Nume（nume.ai，AI 创业公司）均已占位。"}, {"name": "NuU / NuYou / UNeo", "killer": "已有同名 App", "reason": "Google Play 已有 NU-U AI 与 NuYu AI，iOS 已有 NuYou AI，另有心理健康 App Uneo Health。"}, {"name": "RoamU / Uroam / PinU", "killer": "已有出行/AI App", "reason": "RoamU 为国际漫游 eSIM App，Uroam 为 VPN/eSIM 品牌，PinU 为双端 AI 语言学习 App。"}, {"name": "TwinU / Utwin / RealU", "killer": "双端商店已占", "reason": "TwinU 为健康助手 App，Utwin 为数字孪生软件，RealU 为活跃直播交友 App。"}, {"name": "NeoLeap / NeoPin / NeoSim", "killer": "大型科技/AI 撞名", "reason": "NeoLeap 为沙特银行支付大厂，neopin.ai 为 AI 硬件+Web3，neosim.ai 为 AI Agent 平台。"}, {"name": "NeoStep / NeoTurn", "killer": "药品名称雷区", "reason": "实测撞车印度处方药名（止泻药 Neostep Tablet / 抗癌药 Neoturn），已果断排除。"}];
+const ITEMS = [{"id": "altyou", "rank": 1, "name": "AltYou", "syll": "Alt · You", "len": "6字母", "tier": "t1", "locked": false, "pts": 63, "votes": "9/10票 · 3个第一", "vetoCount": 1, "voters": ["中国00后#1", "美国Gen-Z#1", "硅谷字标总监#1", "10/10终审#3", "跨语排雷#4", "硅谷VC#5", "中国VC#5"], "spark": "10 位评审中 9 位疯狂投票！零解释成本直击「平行世界里的另一个你（My Sim）」，Alt 键是中美 00 后共同原生暗号，6 字母做单文字 Logo 与 60px App 图标极度平衡。", "quote": "「Bro download AltYou and meet my Sim on Everest 说出口零羞耻！全场概念穿透力最狠的消费级 AI 爆款名！」— 美国 Gen-Z #1 & 中国 00 后 #1 & 硅谷字标总监 #1", "warnNote": "唯一异议（1 否决）：审美镜像官提醒你早先略过 AltDay/AltOut，但 9 位评委一致认为 AltYou 与 NeoU/NeoYou 同血统且张力完全不同，值得你亲自听声决断。", "audit": "0 同名 App · 0 AI/3D/社交/科技公司", "match": "S01-B 掀角 / 00A / 极简单文字"}, {"id": "duohop", "rank": 2, "name": "DuoHop", "syll": "Du · o · Hop", "len": "6字母", "tier": "t1", "locked": false, "pts": 49, "votes": "8/10票 · 0否决冠军", "vetoCount": 0, "voters": ["跨语排雷#1", "美国Gen-Z#2", "全球增长#2", "审美镜像#3", "产品愿景#4", "中国00后#7"], "spark": "全场 0 否决最高分铁王座！Duo（你与 AI 分身 / 好友搭子）+ Hop（轻盈一跃闪现全球真实坐标），自带 Discord/TikTok 级天然裂变基因，吵闹酒吧喊一遍也能 100% 拼对。", "quote": "「全球零歧义、零脏词谐音、天然可动词化，把双人社交 K 因子与跳进真实世界焊进了 6 个字母里！」— 跨语排雷官 #1 & 增长官 #2 & 美国 Gen-Z #2", "warnNote": "", "audit": "0 同名 App · 0 公司 · duohop.com 在售", "match": "液态玻璃地球 / Y03 / 单文字"}, {"id": "everu", "rank": 3, "name": "EverU", "syll": "E · ver · U", "len": "5字母", "tier": "t1", "locked": false, "pts": 46, "votes": "6/10票 · 0否决", "vetoCount": 0, "voters": ["审美镜像#1", "中国VC#1", "10/10终审#2", "硅谷字标总监#3", "跨语排雷#6", "硅谷VC#7"], "spark": "你刚选中的 NeoU 最强 0 撞名 5 字母亲兄弟！一语三关 Everest（珠峰真实世界）+ Everywhere（全球漫游）+ Forever You（永不掉线的 AI 分身），温暖极简、中美 0 门槛秒读。", "quote": "「兼具 NeoU 的 5 字母黄金比例与 Sora 级百亿美金消费平台留白，同时 100% 避开了健身 App 撞车！」— 审美镜像官 #1 & 中国 VC #1 & 终审官 #2", "warnNote": "", "audit": "0 同名 App · 0 AI/3D/社交/科技公司 · 0 否决", "match": "00A / 珠峰官网 / 极简单文字"}, {"id": "atlu", "rank": 4, "name": "Atlu", "syll": "At · lu", "len": "4字母", "tier": "t1", "locked": false, "pts": 38, "votes": "5/10票 · 双料#1", "vetoCount": 1, "voters": ["硅谷VC#1", "10/10终审#1", "中国VC#2", "美国Gen-Z#6", "产品愿景#7"], "spark": "稀缺 4 字母极简造词王炸（对标 Luma / Sora / Pico / Kimi）！源自 Atlas（1:1 真实地球版图）+ Luma/U（日光与你），在硅谷投资人与终审官眼里最具百亿美元平台容器气场。", "quote": "「最像下一个真实世界版 Roblox / Luma 的品类定义级 4 字母宏大容器，放到 A 轮头条毫不逊色于 Sora！」— 硅谷 VC #1 & 魔鬼终审官 #1", "warnNote": "唯一异议（1 否决）：跨语排雷官提醒在英式英语口语中注意与 at loo（在洗手间）轻微撞音，美式与中文语境无感。", "audit": "0 同名 App · 0 AI/3D/科技公司", "match": "00A / 纯黑极简官网 / 极简单文字"}, {"id": "kinvu", "rank": 5, "name": "Kinvu", "syll": "Kin · vu", "len": "5字母", "tier": "t1", "locked": false, "pts": 28, "votes": "4/10票 · 0否决", "vetoCount": 0, "voters": ["硅谷VC#3", "中国VC#4", "美国Gen-Z#4", "10/10终审#5"], "spark": "Kimi 的清亮 K-i + Vidu/NeoU 的温润 -vu！Kin（挚友同频 / 懂你的 AI 分身）+ Vu（亲眼共见的真实视界），5 字母 2 音节，自带苹果设计奖级温暖社交质感。", "quote": "「硅谷 VC、中国 VC、美国 Gen-Z 与终审官四方 0 否决共识，把人类关系留存护城河写进了 5 个字母！」— 硅谷 VC #3 & 美国 Gen-Z #4", "warnNote": "", "audit": "0 同名 App · 0 AI/3D/社交/科技公司 · 0 否决", "match": "C01-R / NG05 / 温润单文字"}, {"id": "viewhop", "rank": 6, "name": "ViewHop", "syll": "View · Hop", "len": "7字母", "tier": "t1", "locked": false, "pts": 27, "votes": "4/10票 · 0否决", "vetoCount": 0, "voters": ["全球增长#1", "跨语排雷#2", "审美镜像#5", "中国VC#9"], "spark": "Don't just look. Step inside. 的最轻快画面翻译——别只远眺风景（View），一跃跳进眼前的 1:1 真实世界（Hop）！天然动词化（Let's ViewHop to Everest），播客听写 100% 零失误。", "quote": "「全榜自然裂变与口播拼写准确率天花板，零学习成本、零跨语言雷区！」— 全球增长官 #1 & 跨语排雷官 #2", "warnNote": "", "audit": "0 同名 App · 0 AI/3D/科技公司 · 0 否决", "match": "液态玻璃地球 / 00A / 单文字"}, {"id": "altduo", "rank": 7, "name": "AltDuo", "syll": "Alt · Du · o", "len": "6字母", "tier": "t2", "locked": false, "pts": 25, "votes": "5/10票 · 0否决", "vetoCount": 0, "voters": ["美国Gen-Z#3", "跨语排雷#3", "中国00后#6", "硅谷字标#8", "产品愿景#10"], "spark": "把平行世界（Alt）与双人拍档/孪生分身（Duo）拧成 6 个干净字母，全网字面无品牌占用，既有酷感又完美避开 Ego 贬义或抖音撞音。", "quote": "「发音零歧义、兼具科幻酷感与和好友/分身结伴探索的温暖！」— 美国 Gen-Z #3 & 跨语排雷官 #3", "warnNote": "", "audit": "0 同名 App · 0 公司 · 0 否决", "match": "S01-B / M03 / 单文字"}, {"id": "dotdive", "rank": 8, "name": "DotDive", "syll": "Dot · Dive", "len": "7字母", "tier": "t2", "locked": false, "pts": 24, "votes": "6/10票 · 0否决", "vetoCount": 0, "voters": ["全球增长#5", "跨语排雷#5", "审美镜像#7", "硅谷字标#7", "美国Gen-Z#9", "终审#9"], "spark": "6 位评委全员 0 否决点赞！D-D 双头韵极度抓耳，选中地球上任意一个小光点（Dot），瞬间纵身潜入 1:1 真实游乐场（Dive），与你爱的 PinLeap/TapDive 同级张力。", "quote": "「全网行业检索 0 结果，瞬间唤起在 3D 地球仪上点一下就一头扎进去的酷爽画面！」— 增长官 #5 & 排雷官 #5", "warnNote": "", "audit": "行业检索 0 结果 · 0 App · 0 公司 · 0 否决", "match": "液态玻璃地球 / S02 / 单文字"}, {"id": "aerou", "rank": 9, "name": "AeroU", "syll": "Ae · ro · U", "len": "5字母", "tier": "t2", "locked": false, "pts": 24, "votes": "4/10票 · NeoU 滑步", "vetoCount": 1, "voters": ["审美镜像#2", "硅谷字标总监#5", "中国VC#6", "10/10终审#7"], "spark": "最贴近 NeoU 丝滑元音滑步（o → U）的 5 字母新词！御风而行的你，让 AI 分身像滑翔翼一样轻盈掠过珠峰雪线与万城街头，空气感与旗舰科技感兼得。", "quote": "「直接延续 NeoU 的极简 5 字母轻盈骨架，在 60px App 图标下方字偶距平衡绝佳！」— 审美镜像官 #2 & 字标总监 #5", "warnNote": "唯一异议（1 否决）：产品愿景官提醒 Aero 略带航空旅行联想，建议配合珠峰/云端探索视觉使用。", "audit": "0 同名 App · 0 AI/3D/科技公司", "match": "NG05 / C03 / 极简单文字"}, {"id": "dropfar", "rank": 10, "name": "DropFar", "syll": "Drop · Far", "len": "7字母", "tier": "t2", "locked": false, "pts": 21, "votes": "4/10票 · 0否决", "vetoCount": 0, "voters": ["中国00后#2", "全球增长#6", "产品愿景#6", "跨语排雷#9"], "spark": "中国 00 后探索潮人全场第 2 名！自带滑雪 Drop-in 与开放世界空降的极限爽感——下班叫上朋友一键空降千里之外的真实雪山与街头！", "quote": "「口头安利帅到炸裂，毫无工具软件味，dropfar.com 域名还在售可收！」— 中国 00 后探索潮人 #2", "warnNote": "", "audit": "0 同名 App · 0 公司 · 0 否决", "match": "珠峰官网 / S03 / 单文字"}, {"id": "skydip", "rank": 11, "name": "SkyDip", "syll": "Sky · Dip", "len": "6字母", "tier": "t2", "locked": false, "pts": 20, "votes": "5/10票 · 0否决", "vetoCount": 0, "voters": ["中国00后#5", "硅谷字标#6", "全球增长#7", "美国Gen-Z#8", "审美镜像#9"], "spark": "5 位评委跨中美 0 否决通过！穿过云层轻轻一潜，瞬间扎进世界各地的真实晴空、雪峰与街景，6 字母清脆失重感拉满。", "quote": "「两个清脆短音节自带滑翔伞穿云的爽感，发短视频和口头安利都很吸睛！」— 中国 00 后 #5 & 硅谷字标 #6", "warnNote": "", "audit": "0 同名 App · 0 AI/消费科技公司 · 0 否决", "match": "液态玻璃地球 / 00A"}, {"id": "altsun", "rank": 12, "name": "Altsun", "syll": "Alt · sun", "len": "6字母", "tier": "t2", "locked": false, "pts": 20, "votes": "4/10票 · 0否决", "vetoCount": 0, "voters": ["中国00后#4", "硅谷字标总监#4", "美国Gen-Z#7", "硅谷VC#9"], "spark": "Alto（高海拔雪峰）× Alt（平行宇宙）× Sun（破晓日照金山）！全小写排印极美，自带独立潮牌与高海拔真实日光浪漫。", "quote": "「A-l-t 的锐利骨架过渡到 s-u-n 的柔和弧度，具备顶级单字标的雕塑感！」— 硅谷字标总监 #4 & 中国 00 后 #4", "warnNote": "", "audit": "0 同名 App · 0 活跃公司 · 0 否决", "match": "珠峰官网 / S01-B / 极简单文字"}, {"id": "twinat", "rank": 13, "name": "TwinAt", "syll": "Twin · At", "len": "6字母", "tier": "t2", "locked": false, "pts": 12, "votes": "3/10票 · 愿景#1", "vetoCount": 0, "voters": ["产品愿景官#1", "审美镜像#10", "跨语排雷#10"], "spark": "产品愿景对齐官全场第 1 名！唯一把「My Sim 数字孪生（Twin）」与「亲临真实地标在场（@ 珠峰/涩谷）」锁死的 6 字母社交原生命名。", "quote": "「Twin @ Everest / Tokyo — 零冲突、零歧义，一词打通 AI 分身与 1:1 真实坐标在场！」— 产品愿景官 #1", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司 · 0 否决", "match": "S02 / 00A / 单文字"}, {"id": "cielu", "rank": 14, "name": "Cielu", "syll": "Cie · lu", "len": "5字母", "tier": "t2", "locked": false, "pts": 10, "votes": "2/10票 · 0否决", "vetoCount": 0, "voters": ["硅谷VC#6", "10/10终审#6"], "spark": "Cielo（澄澈晴空）+ Luma/U（日光与你），5 字母地中海×日式极简造词，在硅谷 VC 与魔鬼终审官中均获 0 否决高审美评价。", "quote": "「清透轻盈、无任何厚重工具感，极像 Luma / Koto 系的阳光空间品牌。」— 硅谷 VC & 终审官", "warnNote": "", "audit": "0 同名 App · 0 科技公司 · 0 否决", "match": "00A / 极简衬线单文字"}, {"id": "mirhop", "rank": 15, "name": "MirHop", "syll": "Mir · Hop", "len": "6字母", "tier": "t2", "locked": false, "pts": 8, "votes": "1/10票 · 0否决", "vetoCount": 0, "voters": ["产品愿景官#3"], "spark": "Mir（1:1 镜像世界 Mirror World + 斯拉夫语「世界」）+ Hop（自由跃迁），兼具 TikTok 式 i → o 节拍与宏大镜像地球愿景。", "quote": "「同时点亮 1:1 镜像地球与跨越全球高门槛地标的轻快跃迁感！」— 产品愿景官 #3", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司 · 0 否决", "match": "液态玻璃地球 / NG05"}, {"id": "coaura", "rank": 16, "name": "CoAura", "syll": "Co · Au · ra", "len": "6字母", "tier": "t2", "locked": false, "pts": 6, "votes": "3/10票 · 0否决", "vetoCount": 0, "voters": ["硅谷VC#8", "中国00后#9", "美国Gen-Z#10"], "spark": "你上轮选中 CoEgo 的温暖光影姊妹篇！Co（同行共在）+ Aura（气场光晕），让 AI 分身与好友在真实地球的光影中同频相聚。", "quote": "「比 CoEgo 更温暖、更高级，获得硅谷 VC 与中美 00 后三方 0 否决认可！」— 硅谷 VC & 中美 Gen-Z", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司 · 0 否决", "match": "Y03 / 00A / 流动单文字"}, {"id": "rovmo", "rank": 17, "name": "Rovmo", "syll": "Rov · mo", "len": "5字母", "tier": "t2", "locked": false, "pts": 4, "votes": "2/10票 · 0否决", "vetoCount": 0, "voters": ["中国VC#8", "硅谷VC#10"], "spark": "中美双 VC 同时投中的 5 字母顺口短词！Rov（自由漫游）+ Mo（Move/Moment/Mondo 世界），双 o 律动神似 Venmo / Pico。", "quote": "「中英日欧全语种零读音门槛，5 字母圆润好记，大厂消费品手感。」— 中国 VC & 硅谷 VC", "warnNote": "", "audit": "0 同名 App · 0 科技公司 · 0 否决", "match": "C01-R / 单文字"}, {"id": "avaup", "rank": 18, "name": "AvaUp", "syll": "A · va · Up", "len": "5字母", "tier": "t2", "locked": false, "pts": 3, "votes": "1/10票 · 0否决", "vetoCount": 0, "voters": ["审美镜像官#8"], "spark": "5 字母轻快活力短词！Ava（Avatar AI 分身）+ Up（唤醒 / 登顶珠峰 / 即刻出发），零晦涩、阳光向上。", "quote": "「一键唤醒你的分身向高处出发，5 字母干脆明快、0 冲突！」— 审美镜像官", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司 · 0 否决", "match": "S02 / 珠峰官网"}, {"id": "mirvu", "rank": 19, "name": "Mirvu", "syll": "Mir · vu", "len": "5字母", "tier": "t2", "locked": false, "pts": 14, "votes": "2/10票 · 高奢感", "vetoCount": 1, "voters": ["硅谷VC#4", "10/10终审#4"], "spark": "硅谷 VC 与魔鬼终审官双料第 4 名！Mirror（1:1 镜像世界）+ Vu（法语亲眼所见 / 谐音 U），5 字母自带科技奢品级的未来神秘感。", "quote": "「直击硅谷经典 Mirrorworld 宏大叙事，又保留 5 字母丝滑消费入口感！」— 硅谷 VC #4 & 终审官 #4", "warnNote": "唯一异议（1 否决）：字标总监提醒播客听写需防误拼为 Mirview。", "audit": "0 同名 App · 0 AI/科技公司", "match": "00A / 纯黑极简官网"}, {"id": "outsun", "rank": 20, "name": "Outsun", "syll": "Out · sun", "len": "6字母", "tier": "t2", "locked": false, "pts": 12, "votes": "2/10票 · 字标#2", "vetoCount": 1, "voters": ["硅谷字标总监#2", "中国00后#8"], "spark": "硅谷字标总监全场第 2 名！纯正 Daylight × Airbnb × Nothing 级日光消费科技质感，无需驼峰分割、全小写排印高级感拉满。", "quote": "「全案唯二能直接与 Sora / Luma / Nothing 同台排印而不露怯的旗舰级独立单字标！」— 硅谷字标总监 #2", "warnNote": "唯一异议（1 否决）：产品愿景官提醒需靠视觉强化 AI 分身属性，避免偏防晒/户外用品感。", "audit": "0 同名 App · 0 AI/科技公司", "match": "Daylight 浅色官网 / 极简单文字"}, {"id": "neou", "rank": 21, "name": "NeoU", "syll": "Neo · U", "len": "4字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 本轮新锁定", "vetoCount": 0, "voters": ["创始人亲选#12", "4字母极简天花板"], "spark": "【你刚亲手锁定！】4 字母极致极简（Neo + U），读音丝滑、字形对称，一眼点透「全新的你 / 平行 AI 分身」。", "quote": "「你的审美金标准！本轮 10-Agent 严选的 EverU / Atlu / Kinvu / AeroU 均以它为标尺打磨，方便你随时并排对比！」", "warnNote": "如实备忘：iOS/Play 已有健身流媒体 App NEOU（41类健身行业，与我们跨类目，但商店搜名会并排出现）。", "audit": "已有跨类目健身 App NEOU（需知情）", "match": "00A / S01-B 掀角 / 单文字"}, {"id": "neoyou", "rank": 22, "name": "NeoYou", "syll": "Neo · You", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "0同名App"], "spark": "【你已锁定】NeoU 的 0-App 冲突完整拼写版，科技与 App 商店领域目前干净可用。", "quote": "「直接与本轮 10-Agent 冠军 AltYou / 季军 EverU 并排对比听感！」", "warnNote": "", "audit": "0 同名 App · 0 AI/3D 科技公司", "match": "00A / S01-B / 单文字"}, {"id": "ifreal", "rank": 23, "name": "IfReal", "syll": "If · Real", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "哲学张力"], "spark": "【你已锁定】「假如这是真的」——自带电影级思想张力的 6 字母极简短词。", "quote": "「经得起反复回味的经典保留项。」", "warnNote": "", "audit": "0 同名 App · 0 AI/科技公司", "match": "00A / S01-B / 极简单文字"}, {"id": "pinleap", "rank": 24, "name": "PinLeap", "syll": "Pin · Leap", "len": "7字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "Google 0结果"], "spark": "【你已锁定】在地球仪上随手扎一枚 Pin，纵身一跃进入 1:1 真实世界！", "quote": "「可与本轮 0 否决高票新词 DuoHop / ViewHop / DotDive 并排对比！」", "warnNote": "", "audit": "Google 0 结果 · 0 同名 App", "match": "液态玻璃地球 / NG05"}, {"id": "tapdive", "rank": 25, "name": "TapDive", "syll": "Tap · Dive", "len": "7字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "动感极强"], "spark": "【你已锁定】指尖轻点一头扎进真实地球，可与本轮 6/10 票 0 否决新词 DotDive / SkyDip 对比。", "quote": "「轻快有节奏感的动作系经典。」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "S02 / 液态玻璃地球"}, {"id": "simout", "rank": 26, "name": "SimOut", "syll": "Sim · Out", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "My Sim直指"], "spark": "【你已锁定】把你的 My Sim 分身放出去逛真实地球！", "quote": "「直接呼应产品里的 My Sim 概念。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "C01-R / 单文字"}, {"id": "twinon", "rank": 27, "name": "TwinOn", "syll": "Twin · On", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "一键开启"], "spark": "【你已锁定】一键开启你的真实世界数字分身！可与本轮愿景官 #1 新词 TwinAt 对照。", "quote": "「简单直接、零理解门槛。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "S01-B / 00A"}, {"id": "coego", "rank": 28, "name": "CoEgo", "syll": "Co · E · go", "len": "5字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "5字母"], "spark": "【你已锁定】5 字母共生第二自我，可与本轮 0 否决新词 CoAura / Kinvu 并排对照。", "quote": "「5 字母视觉比例极佳。」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "M03 / 极简单文字"}, {"id": "meroam", "rank": 29, "name": "MeRoam", "syll": "Me · Roam", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "漫游地球"], "spark": "【你已锁定】以我为中心自由漫游真实地球。", "quote": "「6 字母轻盈直白。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "液态玻璃地球 / C03"}, {"id": "meflip", "rank": 30, "name": "MeFlip", "syll": "Me · Flip", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "翻转现实"], "spark": "【你已锁定】翻转镜面切入平行真实体验。", "quote": "「与 S01-B 掀角 Logo 视觉呼应极强。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "S01-B 掀角 / 00A"}, {"id": "youstep", "rank": 31, "name": "YouStep", "syll": "You · Step", "len": "7字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "步入其中"], "spark": "【你已锁定】由你迈步走入真实世界，呼应 Step inside。", "quote": "「清晰正向。」", "warnNote": "", "audit": "0 同名 App · 0 科技公司", "match": "00A / 单文字"}, {"id": "livtwo", "rank": 32, "name": "LivTwo", "syll": "Liv · Two", "len": "6字母", "tier": "locked", "locked": true, "pts": 0, "votes": "★ 已锁定收藏", "vetoCount": 0, "voters": ["创始人亲选", "第二人生"], "spark": "【你已锁定】活出第二条并行人生轨迹。", "quote": "「轻盈有消费级品牌潮感。」", "warnNote": "", "audit": "0 同名 App · 0 活跃科技公司", "match": "Y03 / 00A / 单文字"}];
+const VETOED = [{"name": "Cielao / Altciel", "killer": "6 位评委联合毙掉", "reason": "中美评委一致判定发音与拼写双盲灾难，国内极易念成“雪佬”，播客口播必错。"}, {"name": "Horiel", "killer": "6 位评委联合毙掉", "reason": "美国 Gen-Z 与排雷官秒抓英语不雅谐音，同时高度撞脸欧莱雅（L'Oréal）。"}, {"name": "ExoYo / PipBop", "killer": "各遭 5 位评委毙掉", "reason": "ExoYo 像韩团+酸奶+悠悠球；PipBop 被中美 00 后与 VC 吐槽像 3 岁幼教早教玩具。"}, {"name": "HopReal", "killer": "3 位核心评委毙掉", "reason": "虽有 5 票但遭硅谷 VC、美国 Gen-Z 与魔鬼终审三方否决——浓重“山寨 BeReal”跟风味，锁死估值天花板。"}, {"name": "Avou", "killer": "3 位评委联合毙掉", "reason": "中国 00 后秒抓 AV 开头弹幕歪楼雷区，增长官与中国 VC 指出多重拼写黑洞（Avoo/Avow/Avu）。"}, {"name": "DuoIn / SomaU", "killer": "跨语言排雷官精准拦截", "reason": "DuoIn 撞音 Douyin（抖音）存在语音搜索劫持；SomaU 撞车欧美处方肌松药/致幻药及恐怖游戏 SOMA。"}];
 
 const state = {
   mode: 'all',
   voice: 'us_f',
   rate: 1,
-  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_neo36_v1') || '[]')),
+  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_jury10_v1') || '[]')),
   playingId: null,
   queue: [],
   queueIdx: -1,
@@ -402,7 +410,8 @@ async function playItem(item, customRate, fromQueue) {
     src.connect(gain); gain.connect(ctx.destination); currentSource = src;
     src.onended = () => handlePlaybackDone(token); src.start(0);
     const pct = Math.round(entry.peak * 100);
-    setStatus(`🔊 正在播放 ${item.name} (${item.syll}) · WebAudio · ${entry.duration.toFixed(2)}s · 峰值 ${pct}%`, false);
+    const prefix = item.locked ? '★' : `#${item.rank}`;
+    setStatus(`🔊 正在播放 ${prefix} ${item.name} (${item.syll}) · WebAudio · ${entry.duration.toFixed(2)}s · 峰值 ${pct}%`, false);
     window.__LAST_PLAY__ = { id: item.id, name: item.name, key, engine: 'WebAudio', duration: entry.duration, peak: entry.peak, ctxState: ctx.state };
     return;
   } catch (err) {
@@ -413,16 +422,15 @@ async function playItem(item, customRate, fromQueue) {
 }
 
 /* ============ UI ============ */
-function saveFavs() { localStorage.setItem('ml_fav_neo36_v1', JSON.stringify([...state.favs])); updateDock(); }
+function saveFavs() { localStorage.setItem('ml_fav_jury10_v1', JSON.stringify([...state.favs])); updateDock(); }
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(showToast._tid); showToast._tid = setTimeout(() => t.classList.remove('show'), 2200); }
-function stopQueue() { clearTimeout(queueTimer); state.queue = []; state.queueIdx = -1; playAllBtn.classList.remove('playing'); playAllBtn.textContent = '▶ 连播当前列表真声'; }
+function stopQueue() { clearTimeout(queueTimer); state.queue = []; state.queueIdx = -1; playAllBtn.classList.remove('playing'); playAllBtn.textContent = '▶ 按 10-Agent 排名连播当前列表'; }
 function clearSpeaking() { state.playingId = null; document.querySelectorAll('.ncard.speaking').forEach(el => el.classList.remove('speaking')); }
 function getVisibleItems() {
   return ITEMS.filter(it => {
-    if (state.mode === 'neo' && it.group !== 'neo' && it.group !== 'bench') return false;
-    if (state.mode === 'u' && it.group !== 'u') return false;
-    if (state.mode === 'dna' && it.group !== 'dna') return false;
-    if (state.mode === 'locked' && it.group !== 'locked') return false;
+    if (state.mode === 'new' && it.locked) return false;
+    if (state.mode === 'zero' && (it.locked || it.vetoCount > 0)) return false;
+    if (state.mode === 'locked' && !it.locked) return false;
     if (state.mode === 'fav' && !state.favs.has(it.id)) return false;
     return true;
   });
@@ -431,29 +439,33 @@ function renderCard(it) {
   const isFav = state.favs.has(it.id);
   const logoUrl = `./selected_logos.html?brand=${encodeURIComponent(it.name)}`;
   const wmUrl = `./wordmarks.html?brand=${encodeURIComponent(it.name)}`;
-  const cardCls = it.group === 'bench' ? 'bench' : (it.locked ? 'locked-card' : (['neoroam','neoif','nutwo','diveu','elseu','ifroam','coroam','livleap'].includes(it.id) ? 'hero' : ''));
-  const badgeCls = it.group === 'bench' ? 'badge-gold' : (it.locked ? 'badge-purple' : 'badge-cyan');
+  const rCls = !it.locked ? (it.rank === 1 ? 'r1' : (it.rank === 2 ? 'r2' : (it.rank === 3 ? 'r3' : ''))) : '';
+  const medal = it.locked ? '★ 已选' : (it.rank === 1 ? '🥇 #1' : (it.rank === 2 ? '🥈 #2' : (it.rank === 3 ? '🥉 #3' : '#' + it.rank)));
+  const scoreTxt = it.pts > 0 ? `${it.pts} 分 · ${it.votes}` : it.votes;
+  const cardCls = it.locked ? 'locked-card' : (it.rank <= 6 ? 'top6' : '');
   return `
     <article class="ncard ${cardCls} ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
       <div class="card-top">
         <div class="name-wrap">
           <div class="name-main">
+            <span class="rank-pill ${rCls}">${medal}</span>
             <span class="word">${it.name}</span>
             <span class="syll">${it.syll}</span>
           </div>
           <div class="meta-pills">
-            <span class="mpill ${badgeCls}">${it.badge}</span>
+            <span class="mpill ${it.locked ? 'lockp' : 'score'}">${scoreTxt}</span>
+            ${!it.locked ? '<span class="mpill newp">🆕 10-Agent 新选</span>' : ''}
             <span class="mpill zero">${it.len}</span>
           </div>
         </div>
         <button class="btn-play" data-action="play">▶ 听真声</button>
       </div>
-      <div class="tags-row">${it.tags.map(v => `<span class="vtag">${v}</span>`).join('')}</div>
+      <div class="voters-row">${it.voters.map(v => `<span class="vtag">👍 ${v}</span>`).join('')}</div>
       <div class="spark">${it.spark}</div>
       <div class="quote">${it.quote}</div>
-      ${it.warnNote ? `<div class="warn-box">⚠ 核验提醒：${it.warnNote}</div>` : ''}
-      <div class="audit-row ${it.warn ? 'warn' : ''}">
-        <span class="audit-ok">${it.warn ? '▲' : '●'} ${it.audit}</span>
+      ${it.warnNote ? `<div class="warn-box">⚠ 透明备忘：${it.warnNote}</div>` : ''}
+      <div class="audit-row">
+        <span class="audit-ok">● ${it.audit}</span>
         <span class="match-txt">配：${it.match}</span>
       </div>
       <div class="card-foot">
@@ -468,17 +480,11 @@ function render() {
   const vis = getVisibleItems();
   if (!vis.length) { contentEl.innerHTML = `<div style="padding:50px 20px;text-align:center;color:var(--muted);">当前列表暂无名字，点击任意卡片上的「♡ 听着不错」即可加入心水清单。</div>`; return; }
   if (state.mode !== 'all') { contentEl.innerHTML = `<div class="grid">${vis.map(renderCard).join('')}</div>`; return; }
-  const g0 = vis.filter(i => i.group === 'bench');
-  const g1 = vis.filter(i => i.group === 'neo');
-  const g2 = vis.filter(i => i.group === 'u');
-  const g3 = vis.filter(i => i.group === 'dna');
-  const g4 = vis.filter(i => i.group === 'locked');
+  const g1 = vis.filter(i => i.tier === 't1'), g2 = vis.filter(i => i.tier === 't2'), g3 = vis.filter(i => i.tier === 'locked');
   let html = '';
-  if (g0.length) html += `<div class="sec-head bench"><div class="sec-title">🎯 创始人点名直测标杆：Neo & NeoU <span class="sec-badge" style="color:#fde68a;background:rgba(251,191,36,0.2);">已附真实商标/App 核验</span></div><div class="sec-sub">先听这两个标杆的语感，再往下听 23 个 100% 全网 0 撞名的同频平替与进化词</div></div><div class="grid">${g0.map(renderCard).join('')}</div>`;
-  if (g1.length) html += `<div class="sec-head"><div class="sec-title">💎 家族 A · Neo / Nu 极简新我（8 个全新 0 撞名） <span class="sec-badge">5–7 字母 · 0 同名 App</span></div><div class="sec-sub">NeoRoam（Google 0结果）、NeoIf（5字母）、NuTwo（5字母）、NuOut（5字母）、NeoAwe、NuSoar、NuJump、NuJoin</div></div><div class="grid">${g1.map(renderCard).join('')}</div>`;
-  if (g2.length) html += `<div class="sec-head u"><div class="sec-title">⚡ 家族 B · xxx+U / U+xxx 极简 U-简写（7 个全新 0 撞名） <span class="sec-badge" style="color:#6ee7b7;">把 You 简写为 U · 5–6 字母</span></div><div class="sec-sub">DiveU、ElseU、RoveU、FoldU、Uelse、Uglide、ScapeU — 避开 NEOU/RoamU/PinU 撞车，丝滑又极简</div></div><div class="grid">${g2.map(renderCard).join('')}</div>`;
-  if (g3.length) html += `<div class="sec-head dna"><div class="sec-title">🌿 家族 C · 上轮 11 词轻盈消费级进化 2.0（8 个全新 0 撞名） <span class="sec-badge" style="color:#c7d2fe;">同血统 0 游戏腔</span></div><div class="sec-sub">IfRoam、CoRoam（.com在售）、IfTwin、IfTwo、IfLeap、MeStep、EgoTwo、LivLeap（Google 0结果）</div></div><div class="grid">${g3.map(renderCard).join('')}</div>`;
-  if (g4.length) html += `<div class="sec-head locked"><div class="sec-title">★ 你上轮选中的全部 11 词（完整保留、随时回听对照） <span class="sec-badge" style="color:#e9d5ff;">11 词全部保留</span></div><div class="sec-sub">NeoYou、IfReal、PinLeap、TapDive、SimOut、TwinOn、CoEgo、MeRoam、MeFlip、YouStep、LivTwo</div></div><div class="grid">${g4.map(renderCard).join('')}</div>`;
+  if (g1.length) html += `<div class="sec-head"><div class="sec-title">👑 第一梯队 · 10-Agent 盲评 Top 6 超级王炸 (#1–#6) <span class="sec-badge">49 词实测池层层厮杀胜出</span></div><div class="sec-sub">AltYou（63分·9/10票）、DuoHop（49分·0否决冠军）、EverU（46分·NeoU最强0撞名亲兄弟）、Atlu（4字母极简）、Kinvu（5字母0否决）、ViewHop（增长官#1）</div></div><div class="grid">${g1.map(renderCard).join('')}</div>`;
+  if (g2.length) html += `<div class="sec-head s2"><div class="sec-title">🚀 第二梯队 · 14 枚 10-Agent 高分 0 撞名精选 (#7–#20) <span class="sec-badge">11 枚 0 否决 · 覆盖极简造词/空降/日光美学</span></div><div class="sec-sub">AltDuo、DotDive、AeroU、DropFar、SkyDip、Altsun、TwinAt（愿景官#1）、Cielu、MirHop、CoAura、Rovmo、AvaUp、Mirvu、Outsun（字标#2）</div></div><div class="grid">${g2.map(renderCard).join('')}</div>`;
+  if (g3.length) html += `<div class="sec-head s3"><div class="sec-title">★ 你已锁定的全部 12 个核心收藏词（NeoU + 之前 11 词） <span class="sec-badge" style="color:#e9d5ff;">完整保留不丢失</span></div><div class="sec-sub">NeoU（刚锁定）、NeoYou、IfReal、PinLeap、TapDive、SimOut、TwinOn、CoEgo、MeRoam、MeFlip、YouStep、LivTwo</div></div><div class="grid">${g3.map(renderCard).join('')}</div>`;
   contentEl.innerHTML = html;
 }
 document.getElementById('vetoGrid').innerHTML = VETOED.map(v => `
@@ -495,7 +501,7 @@ function updateDock() {
   dock.classList.remove('hidden');
   document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个品牌名 → ` + favItems.map(i => i.name).join(' / ');
 }
-document.getElementById('testSoundBtn').addEventListener('click', () => { const ctx = ensureAudioCtx(); playChime(ctx); setTimeout(() => playItem(ITEMS[1], 1.0, false), 220); });
+document.getElementById('testSoundBtn').addEventListener('click', () => { const ctx = ensureAudioCtx(); playChime(ctx); setTimeout(() => playItem(ITEMS[2], 1.0, false), 220); });
 document.getElementById('mainTabs').addEventListener('click', e => {
   const btn = e.target.closest('.tab'); if (!btn) return;
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
@@ -533,7 +539,7 @@ document.getElementById('playFavBtn').addEventListener('click', () => {
 document.getElementById('clearFavBtn').addEventListener('click', () => { state.favs.clear(); saveFavs(); render(); });
 document.getElementById('copyFavBtn').addEventListener('click', () => {
   const favItems = ITEMS.filter(i => state.favs.has(i.id));
-  const txt = `我从 Neo/U 极简家族 36 词中选中的品牌名（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
+  const txt = `我从 10-Agent 盲评 32 词新榜中选中的品牌名（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('已复制清单，可直接发回给我！'));
   else showToast(txt);
 });
