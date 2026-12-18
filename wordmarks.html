@@ -276,8 +276,9 @@
         <small>对标 Anthropic / Gemini / SpaceX / Braun 纯文字标体系 · 10 款定制美术单文字标 + 12 种实时字体同屏试穿 + MockLife 品牌与商标深度体检</small>
       </div>
       <div class="top-acts">
-        <a class="nav-link" href="./all_logos.html">← 返回图形 Logo 库 (49款)</a>
-        <a class="nav-link ghost" href="./index.html">官网 × Logo 展厅</a>
+        <a class="nav-link" style="border-color:rgba(229,183,118,.55);background:rgba(229,183,118,.16);color:#fde68a;" href="./selected_logos.html">★ 已选 19 款专属质感页 →</a>
+        <a class="nav-link" href="./all_logos.html">← 全部 49 款图形库</a>
+        <a class="nav-link ghost" href="./index.html">官网展厅</a>
       </div>
     </div>
   </header>
@@ -298,11 +299,11 @@
     <section class="lab-panel" id="live-lab">
       <div class="sec-head" style="border-bottom-color:rgba(56,189,248,.18);">
         <div>
-          <h2>二、实时单文字 Logo 字体试穿台（点选任意候选名或自己输入，12 大顶级风格同屏瞬间切换）</h2>
-          <small>一键切换 MockLife 与 10 个已排雷的全球新英文名，直观对比哪一个词在 Anthropic / Gemini / Polestar / 博朗 / App 图标下最有大厂气场</small>
+          <h2>二、实时单文字 Logo 字体试穿台（含 12 个 TikTok/Loopy 风格造词 + 10 个大厂史诗单字，12 风格同屏秒切）</h2>
+          <small>一键切换 Orbby / Peakoo / Swoopo / Zoopo / PikPo 等双商店零重名造词与 Terranic / Paralive 等单字，直观对比哪一个词在 12 种风格下最抓人</small>
         </div>
         <div class="input-row">
-          <input type="text" class="custom-input" id="custom-name" value="MockLife" maxlength="18" aria-label="输入任意英文品牌名" placeholder="输入任意英文名..." />
+          <input type="text" class="custom-input" id="custom-name" value="Orbby" maxlength="18" aria-label="输入任意英文品牌名" placeholder="输入任意英文名..." />
           <div class="seg" id="theme-seg">
             <button type="button" data-theme="auto" class="active">智能深浅</button>
             <button type="button" data-theme="dark">全碳黑</button>
@@ -315,12 +316,12 @@
       <div class="live-grid" id="live-grid"></div>
     </section>
 
-    <!-- Section 3: Brand Name Audit & 10 Vetted Alternatives -->
+    <!-- Section 3: Brand Name Audit & 22 Vetted Alternatives -->
     <section style="display:flex;flex-direction:column;gap:16px;">
       <div class="sec-head">
         <div>
-          <h2>三、MockLife / Earth Online 英文名深度体检 &amp; 10 个已初筛零冲突新英文名推荐</h2>
-          <small>基于真实 Apple App Store、Google Play、英语母语语义与公开商标检索（最终注册前仍需委托涉外商标代理做 USPTO / EUIPO / 中国 9·41·42 类全类查重）</small>
+          <h2>三、MockLife / Earth Online 体检 &amp; 22 个 Apple + Google 双商店零重名候选（12 造词 + 10 史诗单字）</h2>
+          <small>基于真实 Apple App Store 与 Google Play 双商店精确查重（最终注册前仍需委托涉外商标代理做 USPTO / EUIPO / 中国 9·41·42 类全类查重）</small>
         </div>
       </div>
 
@@ -401,16 +402,30 @@
     ];
 
     const CANDIDATE_NAMES = [
-      { name:"Terranic", rec:true, ety:"Terra（地球）+ -ic", vibe:"Anthropic 级大厂史诗感、世界模型权威感，纯大写字标气场最强", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Paralive", rec:true, ety:"Parallel（平行）+ Alive（鲜活）", vibe:"MockLife 最精准的正向升级版：保留「分身/平行人生」，去掉 Mock 贬义", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Earthea", rec:true, ety:"Earth（地球）+ Gaia / Area", vibe:"Gemini / Airbnb 级全球 C 端亲和力，一听就懂是「活着的地球世界」", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Terroa", rec:true, ety:"Terra（大地）+ Roam（漫游）", vibe:"仅 6 字母！极简顺口、自带法式/北欧户外与艺术奢品气质", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Veraland", rec:true, ety:"Vera（拉丁语：真实）+ Land", vibe:"180° 翻转 Mock（假）为 Vera（真），突出 1:1 真实世界而非粗糙元宇宙", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Livterra", rec:false, ety:"Live（活出/体验）+ Terra（地球）", vibe:"直白好记：「在真实地球上活出另一种人生」，中美用户零理解成本", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Horizic", rec:false, ety:"Horizon（地平线）+ -ic", vibe:"7 字母锋利科技单字，兼具登高望远、滑翔探索与世界边界感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Mondivo", rec:false, ety:"Monde（法/意语：世界）+ Vivo（活的）", vibe:"「鲜活的世界」，发音轻快灵动，极适合 Koto / Spotify 级年轻潮牌感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Vivalo", rec:false, ety:"Viva（生命/鲜活）+ Halo/Go", vibe:"6 字母消费级轻社交感，读音上口欢快，适合全球化移动社区", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
-      { name:"Liveno", rec:false, ety:"Live（生活/鲜活）+ Novo（全新）", vibe:"6 字母「全新人生」，简短克制，极易做纯文字单标与短域名", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" }
+      /* 12 Coined TikTok / Loopy-Style Consumer Names (Apple + Google Dual-Store Verified Clean) */
+      { name:"Orbby",    rec:true,  ety:"【造词·潮玩】Orb（星球）+ Buddy（伙伴）", vibe:"软萌弹跳像 Loopy / Kirby！配 Y26/00A 精灵标与玻璃球绝配，全球一看就会读", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Peakoo",   rec:true,  ety:"【造词·登顶】Peak（峰顶/珠峰）+ Peek（探世界）+ Woo", vibe:"超顺口双拍造词，兼具攀登珠峰与窥见世界之窗的趣味感，消费级破圈力极强", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Swoopo",   rec:true,  ety:"【造词·滑翔】Swoop（高空俯冲滑翔）+ -o", vibe:"直接自带滑翔伞与滑雪俯冲的动能拟声感，比纯工具词有温度、有画面", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Zoopo",    rec:true,  ety:"【造词·穿梭】Zoom（缩放地球）+ Pop/Go", vibe:"双节拍弹性节奏词，像「嗖一下缩进真实世界」的爽感，读音在全球极响亮", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"PikPo",    rec:true,  ety:"【造词·TikTok节拍】Peak/Pick + Pop（双拍叠音）", vibe:"最像 TikTok 的哒哒两拍造词！爆破音极抓耳，短视频口播记忆度拉满", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Rovvo",    rec:true,  ety:"【造词·漫游】Rove（漫游世界）+ 双 v 速度感", vibe:"Roblox × Loopy 融合感，双 v 字体造型天然酷帅，兼具探索与潮牌感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Zovvo",    rec:false, ety:"【纯造词】双 v 弹性双音节新词", vibe:"零历史语义包袱的纯粹潮牌造词，读音干脆利落，适合打造全新定义品类", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Tovvo",    rec:false, ety:"【纯造词】圆润双拍新词（Toto/Roku/Loopy 韵律）", vibe:"温柔圆润的 5 字母纯造词，极易做出高级对称字标与消费硬件延展", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Voopo",    rec:false, ety:"【造词·拟声】Voo（穿云风声）+ Po（瞬间跃迁）", vibe:"轻盈梦幻的任意门气流感，软萌圆润，适合轻松社交与云游体验", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Joomo",    rec:false, ety:"【造词·跃动】Jump/Zoom + Mo（Motion/Moment）", vibe:"欢快圆润的年轻社区感造词，像随手跳进地球任意角落打卡", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"Bimpo",    rec:false, ety:"【纯造词】盲盒潮玩系双音节新词", vibe:"Pop Mart / 任天堂式俏皮圆润造词，毫无重度科技压迫感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      { name:"ZooLo",    rec:false, ety:"【造词·循环】Zoom + Loop（Loopy 亲兄弟韵律）", vibe:"轻松上口、天然带「在真实世界里循环漫游」的玩乐感", status:"🟢 Apple App Store + Google Play 双商店精确查重零重名" },
+      /* 10 Global Epic Single-Word Names (Anthropic / Gemini Tier) */
+      { name:"Terranic", rec:true,  ety:"【史诗单字】Terra（地球）+ -ic", vibe:"Anthropic 级大厂史诗感、世界模型权威感，纯大写字标气场最强", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Paralive", rec:true,  ety:"【史诗单字】Parallel（平行）+ Alive（鲜活）", vibe:"MockLife 最精准的正向升级版：保留「分身/平行人生」，去掉 Mock 贬义", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Earthea",  rec:true,  ety:"【史诗单字】Earth（地球）+ Gaia / Area", vibe:"Gemini / Airbnb 级全球 C 端亲和力，一听就懂是「活着的地球世界」", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Terroa",   rec:false, ety:"【史诗单字】Terra（大地）+ Roam（漫游）", vibe:"仅 6 字母！极简顺口、自带法式/北欧户外与艺术奢品气质", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Veraland", rec:false, ety:"【史诗单字】Vera（拉丁语：真实）+ Land", vibe:"180° 翻转 Mock（假）为 Vera（真），突出 1:1 真实世界而非粗糙元宇宙", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Livterra", rec:false, ety:"【史诗单字】Live（活出/体验）+ Terra（地球）", vibe:"直白好记：「在真实地球上活出另一种人生」，中美用户零理解成本", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Horizic",  rec:false, ety:"【史诗单字】Horizon（地平线）+ -ic", vibe:"7 字母锋利科技单字，兼具登高望远、滑翔探索与世界边界感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Mondivo",  rec:false, ety:"【史诗单字】Monde（法/意语：世界）+ Vivo（活的）", vibe:"「鲜活的世界」，发音轻快灵动，极适合 Koto / Spotify 级年轻潮牌感", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Vivalo",   rec:false, ety:"【史诗单字】Viva（生命/鲜活）+ Halo/Go", vibe:"6 字母消费级轻社交感，读音上口欢快，适合全球化移动社区", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" },
+      { name:"Liveno",   rec:false, ety:"【史诗单字】Live（生活/鲜活）+ Novo（全新）", vibe:"6 字母「全新人生」，简短克制，极易做纯文字单标与短域名", status:"🟢 App Store / Google Play / AI 赛道初筛零重名" }
     ];
 
     const LIVE_STYLES = [
@@ -446,7 +461,7 @@
       return [];
     })());
 
-    let currentName = "MockLife";
+    let currentName = "Orbby";
     let themeMode = "auto";
     let modalId = null;
 

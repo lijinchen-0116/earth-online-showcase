@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="icon" href="data:," />
+  <title>已选 19 款 Logo · 专属质感与品牌名终选台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080f; --panel:#0c111d; --card:#101624; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --gold:#e5b776;
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:112px;
+    }
+    .mono { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+    .squircle { border-radius:22.5%; overflow:hidden; position:relative; }
+
+    /* Top Control Bar */
+    .topbar {
+      position:sticky; top:0; z-index:45;
+      background:rgba(7,10,17,.96); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line); padding:12px 20px;
+    }
+    .top-in { max-width:1480px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .title-box h1 { font-size:17px; font-weight:750; letter-spacing:-.015em; }
+    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .nav-acts { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .nav-link {
+      border:1px solid rgba(111,220,255,.35); background:rgba(56,189,248,.12); color:#bae6fd;
+      text-decoration:none; font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px;
+      white-space:nowrap; transition:.15s;
+    }
+    .nav-link:hover { background:rgba(56,189,248,.24); color:#fff; }
+    .nav-link.ghost { border-color:var(--line); background:rgba(255,255,255,.04); color:#cbd5e1; }
+    .nav-link.ghost:hover { background:rgba(255,255,255,.12); color:#fff; }
+
+    /* Studio Control Matrix */
+    .ctrl-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:8px; border-top:1px solid rgba(255,255,255,.07);
+    }
+    .ctrl-group { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .clabel { font-size:10.5px; font-weight:700; color:#94a3b8; letter-spacing:.04em; text-transform:uppercase; }
+    .seg {
+      display:inline-flex; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; padding:2px; gap:2px; flex-wrap:wrap;
+    }
+    .seg button {
+      border:0; background:transparent; color:#94a3b8; font-size:11.2px; font-weight:650;
+      padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s; white-space:nowrap;
+    }
+    .seg button:hover { color:#fff; }
+    .seg button.active { background:#fff; color:#050810; font-weight:750; }
+    .seg.gold button.active { background:linear-gradient(135deg,#f6d9a4,#d9a459); color:#1a1204; }
+
+    .name-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:8px; border-top:1px solid rgba(255,255,255,.06);
+    }
+    .name-pills { display:flex; align-items:center; gap:5px; flex-wrap:wrap; }
+    .npill {
+      border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.035); color:#cbd5e1;
+      font-size:11px; font-weight:650; padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .npill:hover { background:rgba(255,255,255,.11); color:#fff; }
+    .npill.active { background:#fff; border-color:#fff; color:#050810; font-weight:750; }
+    .npill.coin { border-color:rgba(52,211,153,.42); color:#a7f3d0; }
+    .npill.coin.active { background:#34d399; border-color:#34d399; color:#042016; }
+    .brand-input {
+      background:#070b13; border:1px solid rgba(255,255,255,.20); color:#fff;
+      font-size:11.5px; font-weight:650; padding:4px 11px; border-radius:999px; width:132px; outline:none;
+    }
+    .brand-input:focus { border-color:var(--accent); }
+
+    /* Main Content */
+    .wrap { max-width:1480px; margin:0 auto; padding:20px 20px 0; display:flex; flex-direction:column; gap:18px; }
+    .sub-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cbd5e1;
+      font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .fbtn:hover { background:rgba(255,255,255,.10); color:#fff; }
+    .fbtn.active { background:#fff; border-color:#fff; color:#050810; font-weight:750; }
+    .fbtn.gold.active { background:var(--gold); border-color:var(--gold); color:#1a1204; }
+    .fbtn.ok { border-color:rgba(52,211,153,.42); color:#a7f3d0; }
+    .fbtn.ok.active { background:var(--ok); border-color:var(--ok); color:#042016; }
+
+    .legend-note { font-size:11.5px; color:#94a3b8; }
+    .legend-note strong { color:#f3d29e; }
+
+    /* 19-Logo Unified Grid */
+    .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+
+    .card {
+      background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.16s ease;
+    }
+    .card:hover { border-color:rgba(111,220,255,.48); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.52); }
+    .card.is-real3 { border-color:rgba(229,183,118,.28); }
+    .card.is-real3.picked { border-color:var(--ok); }
+
+    /* Stage Backgrounds */
+    .stage {
+      position:relative; min-height:196px; padding:34px 16px 18px;
+      display:flex; align-items:center; justify-content:center; gap:15px;
+      cursor:pointer; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.08);
+      transition:background .2s ease;
+    }
+    .stage.st-dark { background:radial-gradient(circle at 30% 20%, #101624 0%, #05070c 82%); color:#ffffff; }
+    .stage.st-light { background:linear-gradient(160deg, #f9f8f4 0%, #eeeae0 100%); color:#0a0c12; }
+    .stage.st-ios {
+      background:
+        radial-gradient(circle at 18% 22%, rgba(56,189,248,.48), transparent 48%),
+        radial-gradient(circle at 84% 20%, rgba(244,114,182,.38), transparent 44%),
+        radial-gradient(circle at 52% 88%, rgba(52,211,153,.32), transparent 52%),
+        linear-gradient(165deg, #0b162c 0%, #172554 48%, #0f172a 100%);
+      color:#ffffff;
+    }
+    .stage.st-ios::after {
+      content:"9:41  ·  iOS HOME"; position:absolute; bottom:6px; left:50%; transform:translateX(-50%);
+      font-family:"JetBrains Mono",monospace; font-size:8.5px; letter-spacing:.14em;
+      color:rgba(255,255,255,.55); pointer-events:none;
+    }
+
+    .cid {
+      position:absolute; top:9px; left:10px; z-index:4;
+      font-size:10px; font-weight:750; padding:2px 8px; border-radius:999px;
+      background:rgba(6,9,16,.84); border:1px solid rgba(255,255,255,.22); color:#fff;
+    }
+    .ctag {
+      position:absolute; top:9px; right:10px; z-index:4;
+      font-size:9.2px; font-weight:700; padding:2px 8px; border-radius:999px;
+      background:rgba(6,9,16,.82); border:1px solid rgba(255,255,255,.18); color:#bae6fd;
+      max-width:66%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .ctag.real3 { border-color:rgba(229,183,118,.55); color:#f6d9a4; background:rgba(26,18,6,.88); }
+
+    /* Material Surface Engine (Real 3-Mat + Optical CSS Finish Layers) */
+    .hero-sq {
+      width:124px; height:124px; flex:0 0 auto;
+      transition:transform .24s ease, box-shadow .24s ease;
+    }
+    .stage:hover .hero-sq { transform:scale(1.045); }
+    .m-sq { width:44px; height:44px; flex:0 0 auto; }
+    .m-sq2 { width:22px; height:22px; border-radius:6px; overflow:hidden; position:relative; flex:0 0 auto; }
+
+    .mat-box {
+      --tone-filter: none;
+      --finish-filter: none;
+      box-shadow:0 12px 26px rgba(0,0,0,.32);
+    }
+    .mat-box img, .mat-box svg {
+      width:100%; height:100%; object-fit:cover; display:block;
+      filter:var(--finish-filter) var(--tone-filter);
+      transition:filter .22s ease;
+    }
+    .mat-box::before, .mat-box::after {
+      content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+      opacity:0; transition:opacity .22s ease;
+    }
+
+    /* Tone Presets */
+    .tone-orig { --tone-filter: none; }
+    .tone-glacier { --tone-filter: hue-rotate(175deg) saturate(1.18) brightness(1.04); }
+    .tone-coral { --tone-filter: hue-rotate(-32deg) saturate(1.28) brightness(1.03); }
+    .tone-champagne { --tone-filter: sepia(0.42) saturate(1.22) brightness(1.04); }
+    .tone-aurora { --tone-filter: hue-rotate(255deg) saturate(1.32) brightness(1.02); }
+
+    /* Studio (Native) */
+    .fin-studio { --finish-filter: none; box-shadow:0 12px 26px rgba(0,0,0,.32); }
+
+    /* Matte Ceramic Finish */
+    .fin-matte.sim {
+      --finish-filter: contrast(0.93) saturate(0.84) brightness(1.04);
+      box-shadow:0 10px 20px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.18);
+    }
+    .fin-matte.sim::before {
+      opacity:1;
+      background:
+        radial-gradient(circle at 25% 18%, rgba(255,252,244,.22), transparent 58%),
+        linear-gradient(180deg, rgba(255,250,242,.08) 0%, rgba(16,18,24,.14) 100%);
+      mix-blend-mode:soft-light;
+    }
+    .fin-matte.sim::after {
+      opacity:1;
+      box-shadow:inset 0 1px 2px rgba(255,255,255,.28), inset 0 -2px 5px rgba(0,0,0,.18);
+    }
+
+    /* Brushed Titanium / Satin Metallic Finish */
+    .fin-metallic.sim {
+      --finish-filter: contrast(1.22) saturate(0.68) brightness(1.06);
+      box-shadow:0 14px 28px rgba(0,0,0,.44), 0 0 0 1px rgba(255,255,255,.24);
+    }
+    .fin-metallic.sim::before {
+      opacity:1;
+      background:
+        repeating-linear-gradient(132deg, rgba(255,255,255,.04) 0px, rgba(255,255,255,.04) 1px, transparent 1px, transparent 3px),
+        linear-gradient(128deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.05) 34%, rgba(0,0,0,.18) 54%, rgba(226,232,240,.34) 76%, rgba(255,255,255,.08) 100%);
+      mix-blend-mode:overlay;
+    }
+    .fin-metallic.sim::after {
+      opacity:1;
+      box-shadow:inset 0 1.5px 1px rgba(255,255,255,.70), inset 0 -2px 3px rgba(0,0,0,.55), inset 1px 0 1px rgba(255,255,255,.25);
+    }
+
+    /* Apple Liquid Glass Optical Shell Finish */
+    .fin-glass.sim {
+      --finish-filter: contrast(1.10) saturate(1.26) brightness(1.07);
+      box-shadow:0 16px 34px rgba(14,165,233,.28), 0 10px 24px rgba(0,0,0,.38), 0 0 0 1px rgba(255,255,255,.32);
+    }
+    .fin-glass.sim::before {
+      opacity:1;
+      background:
+        radial-gradient(ellipse 90% 48% at 32% 8%, rgba(255,255,255,.64) 0%, rgba(255,255,255,.16) 46%, transparent 62%),
+        linear-gradient(148deg, rgba(186,230,253,.22) 0%, transparent 45%, rgba(244,114,182,.16) 82%, rgba(255,255,255,.28) 100%);
+    }
+    .fin-glass.sim::after {
+      opacity:1;
+      box-shadow:inset 0 2px 3px rgba(255,255,255,.78), inset 0 -2px 5px rgba(56,189,248,.34), inset 0 0 12px rgba(255,255,255,.22);
+    }
+
+    /* Pure OLED Emissive Aurora Finish */
+    .fin-oled {
+      --finish-filter: contrast(1.26) saturate(1.38) brightness(1.05);
+      box-shadow:0 0 24px rgba(56,189,248,.34), 0 14px 30px rgba(0,0,0,.62), 0 0 0 1px rgba(125,211,252,.35);
+    }
+    .fin-oled::after {
+      opacity:1;
+      box-shadow:inset 0 1px 2px rgba(186,230,253,.55), inset 0 -2px 6px rgba(168,85,247,.32);
+    }
+
+    /* Pure Monochrome Stress Test */
+    .fin-mono {
+      --finish-filter: grayscale(1) contrast(1.38) brightness(1.02);
+      box-shadow:0 10px 22px rgba(0,0,0,.28), 0 0 0 1px rgba(255,255,255,.18);
+    }
+
+    /* Wordmark & Micro Icons */
+    .side-col { display:flex; flex-direction:column; gap:9px; align-items:flex-start; min-width:0; }
+    body.hide-wm .wm-box { display:none; }
+    .wm-box strong {
+      font-family:"Space Grotesk","Inter",sans-serif;
+      font-size:16.5px; font-weight:700; letter-spacing:-.02em; display:block; line-height:1.05;
+    }
+    .wm-box strong.wide { font-size:11.5px; letter-spacing:.22em; text-transform:uppercase; }
+    .wm-box small { font-size:8px; letter-spacing:.15em; opacity:.58; display:block; margin-top:3px; }
+    .mini-row { display:flex; align-items:center; gap:7px; }
+
+    /* Card Body & Per-Card Texture Switcher */
+    .body { padding:12px 13px 13px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .title-line { display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+    .body h3 { font-size:13.2px; font-weight:750; color:#fff; line-height:1.3; }
+    .fin-badge {
+      font-size:9.5px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap;
+      background:rgba(56,189,248,.14); color:#7dd3fc; border:1px solid rgba(56,189,248,.28);
+    }
+    .body p { font-size:11.2px; color:#9fb0c7; line-height:1.5; flex:1; }
+
+    .mini-fins { display:grid; grid-template-columns:repeat(6, 1fr); gap:4px; }
+    .mf-btn {
+      border:1px solid rgba(255,255,255,.11); background:rgba(255,255,255,.03); color:#94a3b8;
+      font-size:9.8px; font-weight:650; padding:4px 2px; border-radius:7px; cursor:pointer; transition:.13s;
+      text-align:center;
+    }
+    .mf-btn:hover { background:rgba(255,255,255,.10); color:#fff; }
+    .mf-btn.active { background:#fff; border-color:#fff; color:#050810; font-weight:750; }
+    .card.is-real3 .mf-btn.real-dot::after { content:"•"; color:#e5b776; margin-left:1px; }
+    .card.is-real3 .mf-btn.active.real-dot::after { color:#9a6700; }
+
+    .acts { display:flex; align-items:center; gap:6px; margin-top:2px; }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:11.5px; font-weight:650; padding:6px 10px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.22); border-color:var(--ok); color:#a7f3d0; }
+    .cmp-btn {
+      border:1px solid rgba(111,220,255,.32); background:rgba(56,189,248,.10); color:#bae6fd;
+      font-size:11px; font-weight:650; padding:6px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .cmp-btn:hover { background:rgba(56,189,248,.24); color:#fff; }
+
+    /* Bottom Tray */
+    .tray {
+      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
+      width:min(calc(100% - 28px), 1240px);
+      background:rgba(10,15,26,.96); border:1px solid rgba(52,211,153,.45); backdrop-filter:blur(16px);
+      border-radius:999px; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      box-shadow:0 18px 46px rgba(0,0,0,.84);
+    }
+    .tray-txt { font-size:12.2px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6ee7b7; }
+    .tray-acts { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+    .tbtn {
+      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e2e8f0;
+      font-size:11.8px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
+    .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
+
+    /* 4-Finish Side-by-Side Comparison Lightbox */
+    .modal {
+      position:fixed; inset:0; z-index:100; background:rgba(2,4,9,.92); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:center; padding:20px;
+    }
+    .mbox {
+      width:min(100%, 1060px); max-height:92vh; overflow:auto;
+      background:#0d121d; border:1px solid rgba(255,255,255,.16);
+      border-radius:22px; box-shadow:0 28px 72px rgba(0,0,0,.88);
+    }
+    .mhead {
+      padding:16px 22px; border-bottom:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .mhead h2 { font-size:16.5px; font-weight:750; color:#fff; }
+    .mhead small { display:block; font-size:12px; color:#94a3b8; margin-top:2px; }
+    .cmp-grid {
+      padding:20px 22px; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:14px;
+    }
+    .cmp-tile {
+      border:1.5px solid rgba(255,255,255,.12); border-radius:16px; overflow:hidden;
+      background:#090d16; display:flex; flex-direction:column;
+    }
+    .cmp-tile.active { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.5); }
+    .cmp-stage {
+      height:208px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px;
+      padding:16px; position:relative;
+    }
+    .cmp-stage.st-dark { background:#05070c; color:#fff; }
+    .cmp-stage.st-light { background:#f5f3ed; color:#0a0c12; }
+    .cmp-stage.st-ios {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(56,189,248,.48), transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(244,114,182,.35), transparent 50%),
+        linear-gradient(160deg, #0b162c, #172554);
+      color:#fff;
+    }
+    .cmp-big { width:132px; height:132px; }
+    .cmp-lbl { font-size:11px; font-weight:700; letter-spacing:.04em; opacity:.85; }
+    .cmp-foot {
+      padding:11px 12px; border-top:1px solid rgba(255,255,255,.08);
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .cmp-foot strong { font-size:12.5px; color:#fff; }
+    .cmp-foot span { font-size:10.5px; color:#94a3b8; }
+    .cmp-pick {
+      margin-top:3px; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e2e8f0;
+      font-size:11.2px; font-weight:700; padding:6px 10px; border-radius:999px; cursor:pointer;
+    }
+    .cmp-pick:hover { background:rgba(255,255,255,.16); color:#fff; }
+    .cmp-pick.on { background:var(--ok); border-color:var(--ok); color:#042016; }
+
+    .mfoot {
+      padding:14px 22px 18px; border-top:1px solid var(--line);
+      display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    }
+    .mfoot p { font-size:12px; color:#94a3b8; max-width:680px; line-height:1.5; }
+
+    @media (max-width: 1320px) { .grid { grid-template-columns:repeat(3, 1fr); } }
+    @media (max-width: 960px) { .grid { grid-template-columns:repeat(2, 1fr); } .cmp-grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 580px) { .grid, .cmp-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <!-- Eager hidden preloads for all 25 referenced image assets -->
+  <img src="./logo_final5/s01_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/s01_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/s01_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/s01_dark.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/n03_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/n03_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/n03_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/p09_matte.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/p09_metal.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_final5/p09_glass.jpg" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v8/z08_y05_sym_twin_diamonds.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v7/y03_folded_horizon_planes.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v7/y05_luminous_overlap_arch.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v7/y26_tactile_cloud_orb.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v5/s02_fluid_glyph_loop.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v5/s03_razor_star_slash.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v5/s16_retro_space_worm.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v5/s19_crt_phosphor_globe.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_studio/c01_refined_orbit.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_studio/dumbar_03_tempo_white.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_studio/collins_01_ribbon.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_studio/collins_03_horizon.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_studio/classic_m03_slashed_sphere.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v3/ns03_twin_levitating_shells.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+  <img src="./logo_v3/ng05_eclipse_prism_ring.webp" alt="" aria-hidden="true" style="position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;" />
+
+  <header class="topbar">
+    <div class="top-in">
+      <div class="top-row">
+        <div class="title-box">
+          <h1>★ 已选 19 款 Logo · 专属质感与品牌名终选台</h1>
+          <small>仅保留你亲手选出的全部 19 款入围 Logo · 全局 / 单卡实时切换 6 种质感、5 种色调、4 种展台（含 iOS 真实桌面）+ 点「4 质感对比」同屏细挑</small>
+        </div>
+        <div class="nav-acts">
+          <a class="nav-link" href="./wordmarks.html">✦ 单文字标 &amp; 造词命名台 →</a>
+          <a class="nav-link ghost" href="./all_logos.html">全部 49 款探索库</a>
+          <a class="nav-link ghost" href="./index.html">官网展厅</a>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <div class="ctrl-group">
+          <span class="clabel">全局质感</span>
+          <div class="seg gold" id="g-finish">
+            <button type="button" data-fin="studio" class="active">原版 Studio</button>
+            <button type="button" data-fin="matte">哑光陶瓷 Matte</button>
+            <button type="button" data-fin="metallic">拉丝金属 Metal</button>
+            <button type="button" data-fin="glass">液态玻璃 Glass</button>
+            <button type="button" data-fin="oled">纯黑极光 OLED</button>
+            <button type="button" data-fin="mono">极简纯色 Mono</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="clabel">色调</span>
+          <div class="seg" id="g-tone">
+            <button type="button" data-tone="orig" class="active">原色</button>
+            <button type="button" data-tone="glacier">冰川蓝</button>
+            <button type="button" data-tone="coral">珊瑚橙</button>
+            <button type="button" data-tone="champagne">香槟钛</button>
+            <button type="button" data-tone="aurora">极光紫</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="clabel">展台</span>
+          <div class="seg" id="g-stage">
+            <button type="button" data-stage="auto" class="active">智能原底</button>
+            <button type="button" data-stage="paper">暖白纸</button>
+            <button type="button" data-stage="dark">碳黑台</button>
+            <button type="button" data-stage="ios">iOS 桌面</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="name-bar">
+        <div class="ctrl-group">
+          <span class="clabel">配对品牌名</span>
+          <div class="name-pills" id="brand-pills"></div>
+          <input type="text" class="brand-input" id="brand-input" value="Orbby" maxlength="16" aria-label="自定义配对品牌名" placeholder="输入自定义名..." />
+        </div>
+        <div class="ctrl-group">
+          <div class="seg" id="wm-seg">
+            <button type="button" data-wm="show" class="active">带字标</button>
+            <button type="button" data-wm="hide">仅图标</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sub-bar">
+      <div class="filters" id="cat-filters">
+        <button type="button" class="fbtn active" data-cat="all">全部已选 (19)</button>
+        <button type="button" class="fbtn gold" data-cat="real3">★ 真三材质实拍原版 (4)</button>
+        <button type="button" class="fbtn" data-cat="geo">几何 / 光学 / 轨道标 (8)</button>
+        <button type="button" class="fbtn" data-cat="craft">流体 / 雕塑 / 复古 / 精灵 (7)</button>
+        <button type="button" class="fbtn ok" data-cat="locked" id="tab-locked">✓ 只看终选锁定 (0)</button>
+      </div>
+      <div class="legend-note">
+        <strong>提示：</strong>金标卡片（00A / S01-B / N03 / P09-1）切换哑光 / 金属 / 玻璃时直接调用<strong>真三材质渲染原图</strong>；其余 15 款支持实时光学质感层预览，挑中哪款+哪种质感，下一步直接出 4K 真实重绘成品。
+      </div>
+    </div>
+
+    <section class="grid" id="logo-grid"></section>
+  </main>
+
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt"></div>
+    <div class="tray-acts">
+      <button type="button" class="tbtn" id="btn-reset-fin">重置单卡质感</button>
+      <button type="button" class="tbtn" id="btn-only-locked">只看已锁定</button>
+      <button type="button" class="tbtn" id="btn-clear">清空锁定</button>
+      <button type="button" class="tbtn primary" id="btn-copy">复制终选清单（含质感+品牌名）</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="mbox">
+      <div class="mhead">
+        <div>
+          <h2 id="m-title"></h2>
+          <small id="m-sub"></small>
+        </div>
+        <button type="button" class="tbtn primary" id="m-close">关闭 (Esc)</button>
+      </div>
+      <div class="cmp-grid" id="m-grid"></div>
+      <div class="mfoot">
+        <p id="m-desc"></p>
+        <div class="tray-acts">
+          <button type="button" class="tbtn" id="m-stage-btn">切换预览底色（深/浅/iOS）</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FINISH_META = {
+      studio:   { short:"原版", label:"原版 Studio" },
+      matte:    { short:"哑光", label:"哑光陶瓷 Matte" },
+      metallic: { short:"金属", label:"拉丝金属 Metal" },
+      glass:    { short:"玻璃", label:"液态玻璃 Glass" },
+      oled:     { short:"极光", label:"纯黑极光 OLED" },
+      mono:     { short:"纯色", label:"极简纯色 Mono" }
+    };
+    const FINISH_KEYS = ["studio","matte","metallic","glass","oled","mono"];
+
+    const BRAND_PRESETS = [
+      { name:"Orbby",    coin:true,  tip:"星球伙伴 · Loopy感" },
+      { name:"Peakoo",   coin:true,  tip:"登顶探界 · 软萌顺口" },
+      { name:"Swoopo",   coin:true,  tip:"滑翔俯冲 · 动能感" },
+      { name:"Zoopo",    coin:true,  tip:"穿梭地球 · 弹跳造词" },
+      { name:"PikPo",    coin:true,  tip:"TikTok式双拍造词" },
+      { name:"Rovvo",    coin:true,  tip:"漫游双V · 潮牌感" },
+      { name:"Tovvo",    coin:true,  tip:"极简双拍纯造词" },
+      { name:"Terranic", coin:false, tip:"大厂史诗单字" },
+      { name:"Paralive", coin:false, tip:"平行鲜活世界" },
+      { name:"Earthea",  coin:false, tip:"温柔行星史诗" },
+      { name:"MockLife", coin:false, tip:"当前代号" }
+    ];
+
+    const SELECTED_19 = [
+      /* 4 Flagship Multi-Material Real Assets */
+      {
+        id:"00A", group:"real3", tag:"★ 真三材质 · 矢量精灵", stage:"light", wm:"std", real3:true, type:"svg00a",
+        title:"00A · 圆润山丘百变精灵",
+        desc:"纯矢量三材质原版（哑光暖陶 / 液态银蓝金属 / 通透玻璃），亲和消费级 IP 底座（商用需做原创去宝可梦化微调）。"
+      },
+      {
+        id:"S01-B", group:"real3", tag:"★ 真三材质 · 42%掀角", stage:"light", wm:"wide", real3:true, type:"img3",
+        keys:{ studio:"s01_matte", matte:"s01_matte", matte_dark:"s01_dark", metallic:"s01_metal", glass:"s01_glass" },
+        title:"S01-B · 42% 黄金掀角世界入口",
+        desc:"暖纸掀角露出碳黑香槟金 3D 网格，支持暖白哑光 / 碳黑哑光 / 金属 / 玻璃四套真实渲染原图，商标安全度极高。"
+      },
+      {
+        id:"N03", group:"real3", tag:"★ 真三材质 · 香槟莫比乌斯", stage:"light", wm:"wide", real3:true, type:"img3",
+        keys:{ studio:"n03_metal", matte:"n03_matte", metallic:"n03_metal", glass:"n03_glass" },
+        title:"N03 · 喷砂香槟钛莫比乌斯环",
+        desc:"优雅开放式单圈大弧度，具备哑光暖陶 / 喷砂香槟钛金 / 液态玻璃三套真实实拍级原图。"
+      },
+      {
+        id:"P09-1", group:"real3", tag:"★ 真三材质 · 悬浮双曲薄片", stage:"light", wm:"wide", real3:true, type:"img3",
+        keys:{ studio:"p09_matte", matte:"p09_matte", metallic:"p09_metal", glass:"p09_glass" },
+        title:"P09-1 · 悬浮双曲马鞍薄片雕塑",
+        desc:"扎哈建筑级悬浮双曲马鞍薄片，具备暖白陶瓷 / 拉丝银钛 / 液态玻璃三套真实渲染原图，全球商标最安全。"
+      },
+
+      /* 8 Geometry / Optical / Orbit Winners */
+      {
+        id:"Z08", group:"geo", tag:"双菱光晶 · R8新晋", stage:"dark", wm:"wide",
+        img:"./logo_v8/z08_y05_sym_twin_diamonds.webp",
+        title:"Z08 · 蓝×洋红对称双菱光晶",
+        desc:"纯黑底上电光蓝与霓虹洋红双菱形对称叠光燃出炽白晶核，玻璃质感与 OLED 质感表现极强。"
+      },
+      {
+        id:"Y03", group:"geo", tag:"珊瑚×冰青 · 折叠色片", stage:"light", wm:"wide",
+        img:"./logo_v7/y03_folded_horizon_planes.webp",
+        title:"Y03 · 双界折叠色片（珊瑚×冰青）",
+        desc:"暖白底珊瑚红×冰川青透明叠印色系，拉丝金属或液态玻璃化后会呈现极佳的光学层叠折射。"
+      },
+      {
+        id:"Y05", group:"geo", tag:"蓝×洋红 · 霓虹双拱", stage:"dark", wm:"std",
+        img:"./logo_v7/y05_luminous_overlap_arch.webp",
+        title:"Y05 · 霓虹双拱叠光（色彩母本）",
+        desc:"电光蓝×霓虹洋红纯黑叠光高饱和母本，在暗黑与 iOS 桌面上视觉吸睛度极高。"
+      },
+      {
+        id:"S02", group:"geo", tag:"一笔流线 · 无限地球", stage:"light", wm:"std",
+        img:"./logo_v5/s02_fluid_glyph_loop.webp",
+        title:"S02 · 一笔无限地球环",
+        desc:"Airbnb 级一笔勾勒无限 ∞ 与地球外环，极简纯色与哑光陶瓷质感都能在 16px 完美辨识。"
+      },
+      {
+        id:"S03", group:"geo", tag:"锐利斜切 · 罗盘星芒", stage:"dark", wm:"wide",
+        img:"./logo_v5/s03_razor_star_slash.webp",
+        title:"S03 · 锐利斜切星芒",
+        desc:"Polestar × xAI 锋利斜切负空间星芒，搭配拉丝金属或液态玻璃质感科技感拉满。"
+      },
+      {
+        id:"C01-R", group:"geo", tag:"核心款 · 莫比乌斯", stage:"dark", wm:"std",
+        img:"./logo_studio/c01_refined_orbit.webp",
+        title:"C01-R · 平行世界莫比乌斯环",
+        desc:"精修立体折光莫比乌斯双环，天然契合液态玻璃与高光镀铬金属质感。"
+      },
+      {
+        id:"D03", group:"geo", tag:"瑞士极细 · 经纬球标", stage:"light", wm:"wide",
+        img:"./logo_studio/dumbar_03_tempo_white.webp",
+        title:"D03 · 瑞士极细经纬球标",
+        desc:"Studio Dumbar 级极细经纬轨道球，暖白哑光与香槟钛金属色调极富设计机构高级感。"
+      },
+      {
+        id:"M03", group:"geo", tag:"23.4°地轴 · 破界球", stage:"dark", wm:"wide",
+        img:"./logo_studio/classic_m03_slashed_sphere.webp",
+        title:"M03 · 23.4° 地轴破界球",
+        desc:"纯黑金属球体被 23.4° 白光轨道一刀破界，拉丝钛金与纯黑极光质感均极具辨识度。"
+      },
+
+      /* 7 Fluid / Sculptural / Retro / Mascot Winners */
+      {
+        id:"C01", group:"craft", tag:"原版 · 流体光环", stage:"dark", wm:"std",
+        img:"./logo_studio/collins_01_ribbon.webp",
+        title:"C01 · COLLINS 立体流体单环",
+        desc:"连续流动的立体折光丝带单环，适配液态玻璃与极光紫/冰川蓝光泽。"
+      },
+      {
+        id:"C03", group:"craft", tag:"原版 · 地平线星环", stage:"dark", wm:"std",
+        img:"./logo_studio/collins_03_horizon.webp",
+        title:"C03 · 地平线棱镜行星",
+        desc:"倾斜行星切面与发光地平线棱镜，在深空与 iOS 桌面下氛围极强。"
+      },
+      {
+        id:"NS03", group:"craft", tag:"双曲壳 · 陶瓷×冰钛", stage:"light", wm:"wide",
+        img:"./logo_v3/ns03_twin_levitating_shells.webp",
+        title:"NS03 · 双层悬浮陶瓷×冰蓝钛双曲壳",
+        desc:"暖白陶瓷与冰蓝钛金属双曲薄片上下悬浮对映，建筑雕塑质感极佳。"
+      },
+      {
+        id:"NG05", group:"craft", tag:"光环行星 · 钛转冰晶", stage:"dark", wm:"wide",
+        img:"./logo_v3/ng05_eclipse_prism_ring.webp",
+        title:"NG05 · 暗黑行星×钛转冰晶光环",
+        desc:"碳黑行星外绕香槟钛斜环，掠过正面化为发光冰晶棱镜，高级感出众。"
+      },
+      {
+        id:"S16", group:"craft", tag:"70s复古 · 三色彩带", stage:"light", wm:"wide",
+        img:"./logo_v5/s16_retro_space_worm.webp",
+        title:"S16 · 70s NASA 三色彩带地球环",
+        desc:"暖米复古纸底上朱红/焦橙/芥末金三道平行弯带，哑光纸感与复古胶片调独一无二。"
+      },
+      {
+        id:"S19", group:"craft", tag:"80s硬件 · 示波器球", stage:"dark", wm:"wide",
+        img:"./logo_v5/s19_crt_phosphor_globe.webp",
+        title:"S19 · 复古示波器荧光绿地球波",
+        desc:"80s 电子示波器屏幕质感 + 荧光绿经纬球与山脉波形，极客复古辨识度拉满。"
+      },
+      {
+        id:"Y26", group:"craft", tag:"零侵权 · 小云精灵", stage:"light", wm:"std",
+        img:"./logo_v7/y26_tactile_cloud_orb.webp",
+        title:"Y26 · 天蓝绒感小云精灵（零侵权）",
+        desc:"零宝可梦化绒感小云精灵，配 Orbby / Peakoo 等潮玩造词名极具国民级消费 App 亲和力。"
+      }
+    ];
+
+    const STORE_LOCK = "mocklife_selected19_locks_v1";
+    const STORE_FINS = "mocklife_selected19_cardfins_v1";
+
+    let globalFinish = "studio";
+    let globalTone = "orig";
+    let globalStage = "auto";
+    let activeCat = "all";
+    let brandName = "Orbby";
+    let showWm = true;
+    let modalId = null;
+    let modalStageIdx = 0; // 0: auto, 1: light, 2: dark, 3: ios
+
+    // cardFinishes maps id -> finish override (only when user clicks per-card finish)
+    let cardFinishes = (() => {
+      try {
+        const obj = JSON.parse(localStorage.getItem(STORE_FINS) || "{}");
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch (_) { return {}; }
+    })();
+
+    // lockedMap maps id -> chosen finish label key
+    let lockedMap = (() => {
+      try {
+        const obj = JSON.parse(localStorage.getItem(STORE_LOCK) || "{}");
+        return (obj && typeof obj === "object") ? obj : {};
+      } catch (_) { return {}; }
+    })();
+
+    function esc(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_LOCK, JSON.stringify(lockedMap));
+        localStorage.setItem(STORE_FINS, JSON.stringify(cardFinishes));
+      } catch (_) {}
+    }
+
+    function getCardFinish(id) {
+      return cardFinishes[id] || globalFinish;
+    }
+
+    function resolveStage(logo, overrideStage) {
+      const mode = overrideStage || globalStage;
+      if (mode === "paper") return "light";
+      if (mode === "dark") return "dark";
+      if (mode === "ios") return "ios";
+      return logo.stage;
+    }
+
+    function build00ASVG(matId, stageCls, uid) {
+      const useDark = (stageCls === "dark" || stageCls === "ios");
+      const face = (useDark || matId === "metallic") ? "#0B0E13" : "#141619";
+      const d = "M60 22 C72 22 79 30 83 39 C89 44 99 50 98 62 C97 73 90 79 92 86 C94 94 84 100 73 98 C66 96 63 93 60 93 C56 93 52 98 43 98 C32 98 24 91 25 82 C26 75 20 69 22 59 C24 48 34 45 40 38 C45 30 50 22 60 22 Z";
+      if (matId === "metallic") {
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}-mt" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92"/><stop offset="22%" stop-color="#B9DDF0"/><stop offset="58%" stop-color="#6FA8C8"/><stop offset="88%" stop-color="#497B9B"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-mt)" stroke="#B9DDF0" stroke-opacity="0.55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14" opacity="0.9"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round" opacity="0.9"/></svg>`;
+      }
+      if (matId === "glass") {
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}-gl" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.60"/><stop offset="40%" stop-color="#B9DDF0" stop-opacity="0.44"/><stop offset="78%" stop-color="#6FA8C8" stop-opacity="0.34"/><stop offset="100%" stop-color="#E5B776" stop-opacity="0.48"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-gl)" stroke="#B9DDF0" stroke-width="2"/><ellipse cx="52" cy="36" rx="12" ry="5" transform="rotate(-14 52 36)" fill="#FFFFFF" opacity="0.36"/><circle cx="49" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><circle cx="71" cy="56" r="2.5" fill="#FFFFFF" opacity="0.88"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" opacity="0.88"/></svg>`;
+      }
+      const b1 = useDark ? "#12161E" : "#FBF9F4", b2 = useDark ? "#080A0E" : "#F1EEE6";
+      return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}-bg" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="${b1}"/><stop offset="100%" stop-color="${b2}"/></linearGradient><linearGradient id="${uid}-fl" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#B9DDF0"/><stop offset="48%" stop-color="#6FA8C8"/><stop offset="100%" stop-color="#497B9B"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}-bg)"/><path d="${d}" fill="url(#${uid}-fl)"/><circle cx="49" cy="56" r="2.6" fill="${face}" opacity="0.86"/><circle cx="71" cy="56" r="2.6" fill="${face}" opacity="0.86"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="${face}" stroke-width="2.5" stroke-linecap="round" opacity="0.86"/></svg>`;
+    }
+
+    function renderVisual(logo, fin, stageCls, uid) {
+      if (logo.type === "svg00a") {
+        const realFin = (fin === "matte" || fin === "metallic" || fin === "glass") ? fin : (fin === "oled" ? "glass" : "matte");
+        const simCls = (fin === "oled" || fin === "mono") ? `fin-${fin}` : "fin-studio";
+        return { html: build00ASVG(realFin, stageCls, uid), cls: simCls };
+      }
+      if (logo.type === "img3") {
+        let key = logo.keys.studio;
+        let simCls = "fin-studio";
+        if (fin === "matte") {
+          key = (logo.id === "S01-B" && (stageCls === "dark" || stageCls === "ios")) ? logo.keys.matte_dark : logo.keys.matte;
+        } else if (fin === "metallic") {
+          key = logo.keys.metallic;
+        } else if (fin === "glass") {
+          key = logo.keys.glass;
+        } else if (fin === "oled") {
+          key = logo.keys.glass;
+          simCls = "fin-oled";
+        } else if (fin === "mono") {
+          key = logo.keys.matte;
+          simCls = "fin-mono";
+        }
+        return { html: `<img src="./logo_final5/${key}.jpg" alt="${esc(logo.title)}" />`, cls: simCls };
+      }
+      const isSim = (fin === "matte" || fin === "metallic" || fin === "glass");
+      const cls = `fin-${fin}${isSim ? " sim" : ""}`;
+      return { html: `<img src="${logo.img}" alt="${esc(logo.title)}" />`, cls };
+    }
+
+    function renderBrandPills() {
+      document.getElementById("brand-pills").innerHTML = BRAND_PRESETS.map(p => {
+        const act = brandName.toLowerCase() === p.name.toLowerCase();
+        return `<button type="button" class="npill${p.coin ? " coin" : ""}${act ? " active" : ""}" data-brand="${p.name}" title="${p.tip}">${p.coin ? "✦ " : ""}${p.name}</button>`;
+      }).join("");
+    }
+
+    function renderGrid() {
+      document.body.classList.toggle("hide-wm", !showWm);
+      const lockedCount = Object.keys(lockedMap).length;
+      document.getElementById("tab-locked").textContent = `✓ 只看终选锁定 (${lockedCount})`;
+
+      const items = SELECTED_19.filter(l => {
+        if (activeCat === "all") return true;
+        if (activeCat === "locked") return Boolean(lockedMap[l.id]);
+        return l.group === activeCat;
+      });
+
+      const grid = document.getElementById("logo-grid");
+      if (!items.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:56px 20px;text-align:center;color:#94a3b8;background:#0d121d;border:1px dashed rgba(255,255,255,.16);border-radius:18px;">当前还没有锁定任何终选方案。点任意卡片下方的「☆ 终选锁定」或「4 质感对比」即可收藏。</div>`;
+        updateTray();
+        return;
+      }
+
+      const displayBrand = (brandName || "Orbby").trim() || "Orbby";
+      grid.innerHTML = items.map((l, idx) => {
+        const fin = getCardFinish(l.id);
+        const st = resolveStage(l);
+        const visHero = renderVisual(l, fin, st, `h-${l.id}-${idx}`);
+        const vis44   = renderVisual(l, fin, st, `m-${l.id}-${idx}`);
+        const vis22   = renderVisual(l, fin, st, `s-${l.id}-${idx}`);
+        const isLocked = Boolean(lockedMap[l.id]);
+        const lockedFin = lockedMap[l.id];
+        const wmText = l.wm === "wide" ? displayBrand.toUpperCase() : displayBrand;
+
+        const finBtns = FINISH_KEYS.map(fk => {
+          const isRealDot = l.real3 && (fk === "matte" || fk === "metallic" || fk === "glass");
+          return `<button type="button" class="mf-btn${fin === fk ? " active" : ""}${isRealDot ? " real-dot" : ""}" data-card-fin="${l.id}:${fk}" title="单独切换 ${l.id} 为 ${FINISH_META[fk].label}">${FINISH_META[fk].short}</button>`;
+        }).join("");
+
+        return `
+          <article class="card${l.real3 ? " is-real3" : ""}${isLocked ? " picked" : ""}" data-id="${l.id}">
+            <div class="stage st-${st}" data-compare="${l.id}" title="点击展开 4 质感并排对比大图">
+              <span class="cid mono">${l.id}</span>
+              <span class="ctag${l.real3 ? " real3" : ""}">${l.tag}</span>
+              <div class="hero-sq squircle mat-box ${visHero.cls} tone-${globalTone}">${visHero.html}</div>
+              <div class="side-col">
+                <div class="wm-box">
+                  <strong class="${l.wm === "wide" ? "wide" : ""}">${esc(wmText)}</strong>
+                  <small class="mono">EARTH · ALIVE</small>
+                </div>
+                <div class="mini-row">
+                  <div class="m-sq squircle mat-box ${vis44.cls} tone-${globalTone}">${vis44.html}</div>
+                  <div class="m-sq2 mat-box ${vis22.cls} tone-${globalTone}">${vis22.html}</div>
+                </div>
+              </div>
+            </div>
+            <div class="body">
+              <div class="title-line">
+                <h3>${l.title}</h3>
+                <span class="fin-badge">${FINISH_META[fin].short}</span>
+              </div>
+              <p>${l.desc}</p>
+              <div class="mini-fins">${finBtns}</div>
+              <div class="acts">
+                <button type="button" class="pick-btn${isLocked ? " on" : ""}" data-lock="${l.id}">${isLocked ? `✓ 已锁定 [${FINISH_META[lockedFin].short}]` : `☆ 终选锁定（${FINISH_META[fin].short}）`}</button>
+                <button type="button" class="cmp-btn" data-compare="${l.id}">4 质感对比</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      updateTray();
+    }
+
+    function renderModal() {
+      const modal = document.getElementById("modal");
+      if (!modalId) { modal.hidden = true; return; }
+      const logo = SELECTED_19.find(x => x.id === modalId);
+      if (!logo) { modal.hidden = true; return; }
+
+      const stageModes = ["auto","paper","dark","ios"];
+      const stageNames = ["智能原底","暖白纸","碳黑台","iOS 桌面"];
+      const st = resolveStage(logo, stageModes[modalStageIdx]);
+
+      document.getElementById("m-title").textContent = `${logo.title} · 4 大核心质感并排终选`;
+      document.getElementById("m-sub").textContent = `${logo.real3 ? "★ 此款调用真实三材质高清渲染原图" : "实时光学质感层对比（锁定后将按此方向出 4K 实拍成品）"} · 当前展台：${stageNames[modalStageIdx]} · 配对名：${brandName}`;
+      document.getElementById("m-desc").textContent = logo.desc;
+      document.getElementById("m-stage-btn").textContent = `切换底色（当前：${stageNames[modalStageIdx]}）`;
+
+      const compareFins = [
+        { key:"studio",   sub: logo.real3 ? "默认主推原版状态" : "原始美术指导出品状态" },
+        { key:"matte",    sub: logo.real3 ? "★ 真实哑光陶瓷渲染图" : "暖陶哑光漫反射 / 纸感" },
+        { key:"metallic", sub: logo.real3 ? "★ 真实拉丝金属渲染图" : "航空钛金属各向异性拉丝" },
+        { key:"glass",    sub: logo.real3 ? "★ 真实液态玻璃渲染图" : "VisionOS 光学液态玻璃折射" }
+      ];
+
+      document.getElementById("m-grid").innerHTML = compareFins.map((f, i) => {
+        const vis = renderVisual(logo, f.key, st, `cmp-${logo.id}-${i}`);
+        const isCurrentLock = lockedMap[logo.id] === f.key;
+        return `
+          <div class="cmp-tile${isCurrentLock ? " active" : ""}">
+            <div class="cmp-stage st-${st}">
+              <div class="cmp-big squircle mat-box ${vis.cls} tone-${globalTone}">${vis.html}</div>
+              <span class="cmp-lbl mono">${esc(brandName)} · ${FINISH_META[f.key].short}</span>
+            </div>
+            <div class="cmp-foot">
+              <strong>${FINISH_META[f.key].label}</strong>
+              <span>${f.sub}</span>
+              <button type="button" class="cmp-pick${isCurrentLock ? " on" : ""}" data-modal-lock="${logo.id}:${f.key}">${isCurrentLock ? "✓ 已锁定此质感" : "锁定这款+此质感"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      modal.hidden = false;
+    }
+
+    function updateTray() {
+      const entries = Object.entries(lockedMap);
+      const txt = document.getElementById("tray-txt");
+      if (!entries.length) {
+        txt.innerHTML = `已选 19 款全员就位 · 当前全局质感：<strong>${FINISH_META[globalFinish].label}</strong> · 配对名：<strong>${esc(brandName)}</strong>（点任意卡片「4 质感对比」或直接「终选锁定」）`;
+      } else {
+        const list = entries.map(([id, fk]) => `${id}[${FINISH_META[fk].short}]`).join("、");
+        txt.innerHTML = `已锁定终选 <strong>${entries.length}</strong> 款（配对名 ${esc(brandName)}）→ ${list}`;
+      }
+    }
+
+    /* Event Delegation */
+    document.addEventListener("click", e => {
+      const gFin = e.target.closest("#g-finish button");
+      if (gFin) {
+        globalFinish = gFin.dataset.fin;
+        cardFinishes = {}; // switching global finish resets individual overrides so all 19 sync cleanly
+        document.querySelectorAll("#g-finish button").forEach(b => b.classList.toggle("active", b === gFin));
+        saveState();
+        renderGrid();
+        return;
+      }
+      const gTone = e.target.closest("#g-tone button");
+      if (gTone) {
+        globalTone = gTone.dataset.tone;
+        document.querySelectorAll("#g-tone button").forEach(b => b.classList.toggle("active", b === gTone));
+        renderGrid();
+        if (modalId) renderModal();
+        return;
+      }
+      const gStage = e.target.closest("#g-stage button");
+      if (gStage) {
+        globalStage = gStage.dataset.stage;
+        document.querySelectorAll("#g-stage button").forEach(b => b.classList.toggle("active", b === gStage));
+        renderGrid();
+        return;
+      }
+      const wmBtn = e.target.closest("#wm-seg button");
+      if (wmBtn) {
+        showWm = wmBtn.dataset.wm === "show";
+        document.querySelectorAll("#wm-seg button").forEach(b => b.classList.toggle("active", b === wmBtn));
+        renderGrid();
+        return;
+      }
+      const bPill = e.target.closest("[data-brand]");
+      if (bPill) {
+        brandName = bPill.dataset.brand;
+        document.getElementById("brand-input").value = brandName;
+        renderBrandPills();
+        renderGrid();
+        if (modalId) renderModal();
+        return;
+      }
+      const cBtn = e.target.closest("#cat-filters button");
+      if (cBtn) {
+        activeCat = cBtn.dataset.cat;
+        document.querySelectorAll("#cat-filters button").forEach(b => b.classList.toggle("active", b === cBtn));
+        renderGrid();
+        return;
+      }
+      const cf = e.target.closest("[data-card-fin]");
+      if (cf) {
+        const [id, fk] = cf.dataset.cardFin.split(":");
+        cardFinishes[id] = fk;
+        if (lockedMap[id]) lockedMap[id] = fk;
+        saveState();
+        renderGrid();
+        return;
+      }
+      const lk = e.target.closest("[data-lock]");
+      if (lk) {
+        const id = lk.dataset.lock;
+        if (lockedMap[id]) {
+          delete lockedMap[id];
+        } else {
+          lockedMap[id] = getCardFinish(id);
+        }
+        saveState();
+        renderGrid();
+        return;
+      }
+      const cmp = e.target.closest("[data-compare]");
+      if (cmp) {
+        modalId = cmp.dataset.compare;
+        modalStageIdx = ["auto","paper","dark","ios"].indexOf(globalStage);
+        if (modalStageIdx < 0) modalStageIdx = 0;
+        renderModal();
+        return;
+      }
+      const mlk = e.target.closest("[data-modal-lock]");
+      if (mlk) {
+        const [id, fk] = mlk.dataset.modalLock.split(":");
+        if (lockedMap[id] === fk) {
+          delete lockedMap[id];
+        } else {
+          lockedMap[id] = fk;
+          cardFinishes[id] = fk;
+        }
+        saveState();
+        renderGrid();
+        renderModal();
+        return;
+      }
+    });
+
+    document.getElementById("brand-input").addEventListener("input", e => {
+      brandName = e.target.value || "Orbby";
+      renderBrandPills();
+      renderGrid();
+      if (modalId) renderModal();
+    });
+
+    document.getElementById("m-close").addEventListener("click", () => { modalId = null; renderModal(); });
+    document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") { modalId = null; renderModal(); } });
+    document.getElementById("m-stage-btn").addEventListener("click", () => { modalStageIdx = (modalStageIdx + 1) % 4; renderModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && modalId) { modalId = null; renderModal(); } });
+
+    document.getElementById("btn-reset-fin").addEventListener("click", () => {
+      cardFinishes = {};
+      saveState();
+      renderGrid();
+    });
+    document.getElementById("btn-only-locked").addEventListener("click", () => {
+      activeCat = activeCat === "locked" ? "all" : "locked";
+      document.querySelectorAll("#cat-filters button").forEach(b => b.classList.toggle("active", b.dataset.cat === activeCat));
+      renderGrid();
+    });
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      lockedMap = {};
+      saveState();
+      renderGrid();
+    });
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const entries = Object.entries(lockedMap);
+      const summary = entries.length
+        ? entries.map(([id, fk]) => `${id} (${FINISH_META[fk].label})`).join(", ")
+        : `未单选，当前全局查看：${FINISH_META[globalFinish].label}`;
+      const text = `终选 Logo 与质感清单（配对品牌名：${brandName} | 色调：${globalTone}）：${summary}`;
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      const btn = document.getElementById("btn-copy");
+      const old = btn.textContent;
+      btn.textContent = "✓ 已复制到剪贴板";
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    });
+
+    renderBrandPills();
+    renderGrid();
+  </script>
+</body>
+</html>
