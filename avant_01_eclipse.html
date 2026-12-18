@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — Monolith Eclipse · Orbital Spatial Earth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #000000;
+      --ink: #f4f4f0;
+      --muted: rgba(244, 244, 240, 0.62);
+      --dim: rgba(244, 244, 240, 0.36);
+      --hair: rgba(244, 244, 240, 0.12);
+      --hair-s: rgba(244, 244, 240, 0.24);
+      --gold: #e7c996;
+      --shell: 1360px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink); overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.55;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+    /* Subtle 2% Film Grain Overlay */
+    .grain {
+      position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ultra-minimal Transparent Nav */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 68px;
+      padding: 0 clamp(20px, 4vw, 52px);
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .35s ease, border-color .35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .nav.stuck {
+      background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(20px);
+      border-bottom-color: var(--hair);
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.28em; text-transform: uppercase;
+    }
+    .brand-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ink);
+      box-shadow: 0 0 14px rgba(231, 201, 150, 0.9);
+    }
+    .nav-mid { display: flex; align-items: center; gap: 36px; }
+    .nav-mid a {
+      color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 0.06em;
+      transition: color .2s;
+    }
+    .nav-mid a:hover { color: var(--ink); }
+    .nav-r { display: flex; align-items: center; gap: 20px; }
+    .lang-btn {
+      background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.14em;
+      cursor: pointer; transition: color .2s;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .nav-cta {
+      text-decoration: none; color: #000; background: var(--ink);
+      padding: 8px 18px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      letter-spacing: 0.05em; transition: transform .2s, opacity .2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); opacity: 0.9; }
+
+    /* HERO: FULL-BLEED VOLUMETRIC ECLIPSE CANVAS */
+    .hero {
+      position: relative; width: 100%; height: 100svh; min-height: 680px;
+      background: #000; overflow: hidden;
+    }
+    #eclipse-gl {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    .hero-vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 55% at 50% 10%, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0) 65%),
+        linear-gradient(180deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 74%, rgba(0,0,0,0.88) 100%);
+    }
+
+    /* Centered Monumental Statement in Pitch-Black Upper Space */
+    .hero-center {
+      position: relative; z-index: 6; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 76px clamp(20px, 4vw, 56px) 26px;
+      pointer-events: none;
+    }
+    .hero-top {
+      text-align: center; max-width: 1080px; margin-top: clamp(0px, 1.4vh, 18px);
+      pointer-events: auto;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 14px;
+    }
+    .eyebrow::before, .eyebrow::after {
+      content: ""; width: 22px; height: 1px; background: rgba(231, 201, 150, 0.45);
+    }
+    .hero-h1 {
+      font-size: clamp(40px, 5.9vw, 88px); font-weight: 400; line-height: 1.04;
+      letter-spacing: -0.02em; color: var(--ink);
+      text-shadow: 0 12px 54px rgba(0, 0, 0, 0.72);
+    }
+    .hero-h1 em { font-style: italic; color: rgba(244, 244, 240, 0.88); }
+    .hero-sub {
+      margin: 14px auto 0; max-width: 560px; font-size: clamp(13px, 1.15vw, 15px);
+      color: rgba(244, 244, 240, 0.68); font-weight: 300; letter-spacing: 0.02em;
+    }
+
+    /* Floating Orbital Coordinate Beacons over Earth Limb */
+    .orbital-pins {
+      position: absolute; inset: 0; z-index: 5; pointer-events: none;
+    }
+    .opin {
+      position: absolute; pointer-events: auto; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: none; border: 0; color: rgba(244, 244, 240, 0.74);
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      transition: color .2s, transform .25s;
+    }
+    .opin:hover, .opin.active { color: #ffffff; transform: translateY(-2px); }
+    .opin i {
+      width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.55);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.08); transition: .25s;
+    }
+    .opin.active i, .opin:hover i {
+      background: var(--gold); box-shadow: 0 0 16px var(--gold), 0 0 0 6px rgba(231,201,150,0.18);
+    }
+    .opin span {
+      padding: 4px 8px; background: rgba(0,0,0,0.52); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 2px;
+    }
+
+    /* Bottom Single Architectural Dock */
+    .hero-bottom {
+      width: 100%; max-width: 1240px; pointer-events: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .realm-tabs {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; padding-right: 18px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    }
+    .realm-tabs::-webkit-scrollbar { display: none; }
+    .rtab {
+      flex: 0 0 auto; white-space: nowrap;
+      background: transparent; border: 1px solid transparent; color: rgba(244,244,240,0.62);
+      padding: 7px 13px; border-radius: 999px; font-size: 11px; letter-spacing: 0.08em;
+      cursor: pointer; transition: .2s;
+    }
+    .rtab:hover { color: var(--ink); border-color: rgba(255,255,255,0.22); }
+    .rtab.active {
+      background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.34);
+      color: #fff; backdrop-filter: blur(12px);
+    }
+    .hero-meta-r {
+      display: flex; align-items: center; gap: 18px; flex-shrink: 0;
+      font-size: 10.5px; letter-spacing: 0.14em; color: rgba(244,244,240,0.66);
+    }
+    .hero-meta-r strong { color: var(--ink); font-weight: 500; }
+
+    /* SEC 02: 21:9 EDGE-TO-EDGE CINEMA PORTALS */
+    .sec { padding: clamp(88px, 11vw, 152px) 0; border-top: 1px solid var(--hair); }
+    .sec-head {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; align-items: end;
+      margin-bottom: clamp(44px, 6vw, 76px);
+    }
+    .kicker { font-size: 10.5px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; display: block; }
+    .sec-h2 { font-size: clamp(34px, 4.6vw, 66px); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; }
+    .sec-lead { font-size: 15.5px; color: var(--muted); max-width: 480px; justify-self: end; line-height: 1.72; }
+
+    .cinema-stack { display: flex; flex-direction: column; gap: clamp(56px, 7vw, 96px); }
+    .c-portal { display: flex; flex-direction: column; gap: 18px; }
+    .c-frame {
+      position: relative; width: 100%; aspect-ratio: 21 / 9; overflow: hidden;
+      background: #08080a; cursor: pointer;
+    }
+    .c-frame img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 1.1s cubic-bezier(.16, 1, .3, 1), filter .7s ease;
+    }
+    .c-portal:hover .c-frame img { transform: scale(1.035); }
+    .c-frame::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 60%, rgba(0,0,0,0.42) 100%);
+    }
+    .c-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      padding-bottom: 14px; border-bottom: 1px solid var(--hair);
+    }
+    .c-row h3 { font-size: clamp(22px, 2.2vw, 32px); font-weight: 400; letter-spacing: -0.015em; }
+    .c-row p { font-size: 13.5px; color: var(--muted); max-width: 460px; }
+    .c-row span { font-size: 11px; letter-spacing: 0.14em; color: var(--gold); }
+
+    /* SEC 03: ARCHITECTURAL SCALE & 52-WORLD LEDGER */
+    .ledger { margin-top: 24px; border-top: 1px solid var(--hair-s); }
+    .lrow {
+      display: grid; grid-template-columns: 72px 1.3fr 1fr 140px; align-items: center; gap: 16px;
+      padding: 20px 8px; border-bottom: 1px solid var(--hair); cursor: pointer;
+      transition: background .2s, padding-left .25s;
+    }
+    .lrow:hover { background: rgba(255,255,255,0.035); padding-left: 18px; }
+    .lrow .idx { font-size: 11px; color: var(--dim); }
+    .lrow .nm { font-size: 20px; font-weight: 400; }
+    .lrow .loc { font-size: 12.5px; color: var(--muted); }
+    .lrow .el { font-size: 12px; color: var(--gold); text-align: right; }
+
+    /* SEC 04: PRESENCE & MONUMENTAL FOOTER */
+    .presence-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(28px, 5vw, 72px); align-items: center;
+    }
+    .presence-img { aspect-ratio: 16 / 10; overflow: hidden; background: #0a0a0c; }
+    .presence-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .presence-copy h2 { font-size: clamp(32px, 4vw, 54px); font-weight: 400; line-height: 1.06; margin-bottom: 18px; }
+    .presence-copy p { font-size: 15px; color: var(--muted); line-height: 1.75; margin-bottom: 28px; }
+    .cta-pair { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-w {
+      background: var(--ink); color: #000; border: 0; padding: 13px 26px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; transition: opacity .2s;
+    }
+    .btn-w:hover { opacity: 0.88; }
+    .btn-o {
+      background: transparent; color: var(--ink); border: 1px solid var(--hair-s);
+      padding: 13px 26px; border-radius: 999px; font-size: 13px; text-decoration: none; cursor: pointer;
+      transition: border-color .2s;
+    }
+    .btn-o:hover { border-color: var(--ink); }
+
+    .foot-monument {
+      padding: 72px 0 36px; border-top: 1px solid var(--hair); overflow: hidden;
+    }
+    .foot-word {
+      text-align: center; font-size: 15.8vw; font-weight: 700; line-height: 0.84;
+      letter-spacing: -0.055em; color: rgba(244, 244, 240, 0.94); user-select: none;
+    }
+    .foot-meta {
+      margin-top: 34px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 10.5px; letter-spacing: 0.16em; color: var(--dim);
+    }
+
+    /* Floating hover preview for ledger */
+    .hover-card {
+      position: fixed; z-index: 60; width: 290px; aspect-ratio: 16/10; pointer-events: none;
+      overflow: hidden; opacity: 0; transform: scale(0.94); transition: opacity .22s ease, transform .28s ease;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.8); border: 1px solid rgba(255,255,255,0.18);
+    }
+    .hover-card.show { opacity: 1; transform: scale(1); }
+    .hover-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @media (max-width: 900px) {
+      .nav-mid { display: none; }
+      .sec-head, .presence-grid { grid-template-columns: 1fr; }
+      .sec-lead { justify-self: start; }
+      .lrow { grid-template-columns: 44px 1fr 90px; }
+      .lrow .loc { display: none; }
+      .c-frame { aspect-ratio: 16 / 10; }
+      .opin.mob-hide { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero-center { padding: 82px 16px 20px; }
+      .eyebrow { font-size: 9px; letter-spacing: 0.15em; white-space: nowrap; }
+      .eyebrow::before, .eyebrow::after { width: 12px; }
+      .hero-h1 { font-size: clamp(29px, 8.2vw, 44px); white-space: nowrap; }
+      .hero-sub { font-size: 12.5px; max-width: 310px; }
+      .hero-meta-r { display: none; }
+      .opin { display: none; }
+      .rtab { padding: 6px 11px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="nav" id="nav">
+    <a class="brand syne" href="#hero"><span class="brand-dot"></span>MOCKLIFE</a>
+    <nav class="nav-mid">
+      <a href="#portals" data-i18n="Living Worlds|真实世界">真实世界</a>
+      <a href="#ledger" data-i18n="52+ Atlas|52+ 世界名录">52+ 世界名录</a>
+      <a href="#presence" data-i18n="Presence|空间分身">空间分身</a>
+    </nav>
+    <div class="nav-r">
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+      <a class="nav-cta" href="#presence" data-i18n="Step Inside|步入地球">步入地球</a>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <canvas id="eclipse-gl"></canvas>
+    <div class="hero-vignette"></div>
+
+    <div class="orbital-pins" id="orbital-pins">
+      <button type="button" class="opin mono active" data-realm="0" style="left:35%;top:57%;"><i></i><span>ORBIT · 408 KM</span></button>
+      <button type="button" class="opin mono" data-realm="1" style="left:65%;top:65%;"><i></i><span>EVEREST · +8,848M</span></button>
+      <button type="button" class="opin mono mob-hide" data-realm="2" style="left:16%;top:69%;"><i></i><span>TITANIC · -3,800M</span></button>
+      <button type="button" class="opin mono mob-hide" data-realm="3" style="left:34%;top:77%;"><i></i><span>PETRA · +810M</span></button>
+      <button type="button" class="opin mono" data-realm="4" style="left:74%;top:77%;"><i></i><span>ANTARCTICA · +4M</span></button>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-top">
+        <div class="eyebrow mono" id="eyebrow">ORBITAL LAYER · 52 WORLDS</div>
+        <h1 class="hero-h1 serif" id="hero-h1" data-i18n="The Earth, <em>Enterable.</em>|地球，成为<em>活体空间。</em>">地球，成为<em>活体空间。</em></h1>
+        <p class="hero-sub" id="hero-sub" data-i18n="From 408km low Earth orbit straight into 52+ walkable real worlds.|从 408 公里近地轨道一镜俯冲，步入 52+ 座真实重构的三维世界。">从 408 公里近地轨道一镜俯冲，步入 52+ 座真实重构的三维世界。</p>
+      </div>
+
+      <div class="hero-bottom">
+        <div class="realm-tabs mono" id="realm-tabs">
+          <button type="button" class="rtab active" data-realm="0">00 ORBITAL ECLIPSE</button>
+          <button type="button" class="rtab" data-realm="1">01 EVEREST +8,848M</button>
+          <button type="button" class="rtab" data-realm="2">02 TITANIC -3,800M</button>
+          <button type="button" class="rtab" data-realm="3">03 PETRA +810M</button>
+          <button type="button" class="rtab" data-realm="4">04 ANTARCTICA +4M</button>
+        </div>
+        <div class="hero-meta-r mono">
+          <span id="meta-coord"><strong>408 KM LEO · 52 WORLDS LIVE</strong></span>
+          <span data-i18n="SELECT COORDINATE TO DIVE|点选坐标俯冲步入">点选坐标俯冲步入</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="portals">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <span class="kicker mono">01 · CINEMA PORTALS</span>
+          <h2 class="sec-h2 serif" data-i18n="Not a map.<br /><em>Not a video.</em>|不是地图，<br /><em>也不是视频。</em>">不是地图，<br /><em>也不是视频。</em></h2>
+        </div>
+        <p class="sec-lead" data-i18n="Every destination inside MockLife is a persistent, spatially accurate 3D world with real elevation, atmospheric light, coordinate-anchored stories, and live multiplayer presence.|MockLife 中的每一处地点，都是真实高程、物理大气光影、坐标锚定图文手记与多人分身共存的持久三维空间。">MockLife 中的每一处地点，都是真实高程、物理大气光影、坐标锚定图文手记与多人分身共存的持久三维空间。</p>
+      </div>
+
+      <div class="cinema-stack">
+        <article class="c-portal" data-jump="1">
+          <div class="c-frame"><img src="./assets_r3/everest_obsidian.webp" alt="Mount Everest Obsidian Twilight" /></div>
+          <div class="c-row">
+            <h3 class="serif" data-i18n="Mount Everest · Stratosphere Ridge|珠穆朗玛峰 · 平流层刃脊">珠穆朗玛峰 · 平流层刃脊</h3>
+            <p data-i18n="Walk from Khumbu Icefall across Western Cwm to the 8,848m summit crest with real alpine telemetry.|从昆布冰瀑、西冰斗一路登临 8,848 米绝顶，与真实海拔大气同步呼吸。">从昆布冰瀑、西冰斗一路登临 8,848 米绝顶，与真实海拔大气同步呼吸。</p>
+            <span class="mono">27.988°N · +8,848M</span>
+          </div>
+        </article>
+
+        <article class="c-portal" data-jump="2">
+          <div class="c-frame"><img src="./assets_r3/abyss_beam.webp" alt="Deep Ocean Abyss" /></div>
+          <div class="c-row">
+            <h3 class="serif" data-i18n="North Atlantic · Abyssal Horizon|北大西洋 · 3,800 米深海地平线">北大西洋 · 3,800 米深海地平线</h3>
+            <p data-i18n="Descend beyond sunlight into the silent pelagic frontier around the Titanic wreck and volcanic ridges.|潜入阳光止步的幽暗深海，在探照光束与浮游微粒间漫步泰坦尼克遗迹。">潜入阳光止步的幽暗深海，在探照光束与浮游微粒间漫步泰坦尼克遗迹。</p>
+            <span class="mono">41.726°N · -3,800M</span>
+          </div>
+        </article>
+
+        <article class="c-portal" data-jump="3">
+          <div class="c-frame"><img src="./assets_r3/petra_prism.webp" alt="Petra Canyon Light Shaft" /></div>
+          <div class="c-row">
+            <h3 class="serif" data-i18n="Petra Siq · Carved Sunlight|佩特拉蛇道 · 砂岩光柱">佩特拉蛇道 · 砂岩光柱</h3>
+            <p data-i18n="Step between hundred-meter rose sandstone monoliths where ancient Nabataean memory stays pinned to stone.|穿行于百米玫瑰砂岩峭壁之间，每一段历史手记都真实锚定在岩壁坐标上。">穿行于百米玫瑰砂岩峭壁之间，每一段历史手记都真实锚定在岩壁坐标上。</p>
+            <span class="mono">30.328°N · +810M</span>
+          </div>
+        </article>
+
+        <article class="c-portal" data-jump="4">
+          <div class="c-frame"><img src="./assets_r3/glacier_monolith.webp" alt="Antarctica Glacier Lagoon" /></div>
+          <div class="c-row">
+            <h3 class="serif" data-i18n="Neko Harbour · Mirror Glacier|南极尼科港 · 镜面冰原">南极尼科港 · 镜面冰原</h3>
+            <p data-i18n="Stand before silent Antarctic ice walls mirrored on obsidian fjord water, live across WebGPU and iOS.|驻足于玄武岩峡湾与静谧南极冰墙之前，桌面 WebGPU 与 iOS 原生双端即时步入。">驻足于玄武岩峡湾与静谧南极冰墙之前，桌面 WebGPU 与 iOS 原生双端即时步入。</p>
+            <span class="mono">64.841°S · +4M</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="ledger">
+    <div class="shell">
+      <div class="sec-head">
+        <div>
+          <span class="kicker mono">02 · PLANETARY LEDGER</span>
+          <h2 class="sec-h2 serif" data-i18n="52+ Real Worlds,<br /><em>One Open Registry.</em>|52+ 真实世界，<br /><em>持续生长中。</em>">52+ 真实世界，<br /><em>持续生长中。</em></h2>
+        </div>
+        <p class="sec-lead" data-i18n="Hover any coordinate below to summon its spatial plate. Built on unified Three.js WebGPU, Spark 3DGS, and an autonomous Scene Registry open to creators worldwide.|悬停任意坐标即时显影实景画面。底层采用 Three.js WebGPU、Spark 3DGS 与面向全球创作者开放的自治空间架构。">悬停任意坐标即时显影实景画面。底层采用 Three.js WebGPU、Spark 3DGS 与面向全球创作者开放的自治空间架构。</p>
+      </div>
+
+      <div class="ledger" id="ledger-list"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="presence">
+    <div class="shell presence-grid">
+      <div class="presence-img">
+        <img src="./assets_mocklife/inapp_avatar.webp" alt="MockLife Personal Avatar Presence" />
+      </div>
+      <div class="presence-copy">
+        <span class="kicker mono">03 · PRESENCE &amp; AVATAR</span>
+        <h2 class="serif" data-i18n="Your spatial self,<br /><em>always there.</em>|带着你的分身，<br /><em>与世界长久共在。</em>">带着你的分身，<br /><em>与世界长久共在。</em></h2>
+        <p data-i18n="Explore solo at dawn or cross paths with friends in real-time shared rooms. Leave stories anchored to exact coordinates—and return whenever the light changes.|独自在拂晓穿过冰川，或与挚友在多人实时房间相逢。将文字与摄影直接钉在真实坐标上，下一次归来依然在场。">独自在拂晓穿过冰川，或与挚友在多人实时房间相逢。将文字与摄影直接钉在真实坐标上，下一次归来依然在场。</p>
+        <div class="cta-pair">
+          <a class="btn-w" href="#hero" data-i18n="Launch Spatial Earth ↗|进入活体地球 ↗">进入活体地球 ↗</a>
+          <a class="btn-o" href="#portals" data-i18n="Explore 52 Worlds|浏览 52 个世界">浏览 52 个世界</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot-monument">
+    <div class="foot-word syne">MOCKLIFE</div>
+    <div class="shell foot-meta mono">
+      <span>MOCKLIFE 寰行 · SPATIAL EARTH ARCHITECTURE</span>
+      <span>WEBGPU · SPARK 3DGS · IOS 17+ · 52+ WORLDS LIVE</span>
+    </div>
+  </footer>
+
+  <div class="hover-card" id="hover-card"><img id="hover-img" src="./assets_r3/everest_obsidian.webp" alt="" /></div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const REALMS = [
+      { name: 'ORBITAL ECLIPSE', coord: '408 KM LEO · 52 WORLDS LIVE', img: './assets_r3/orbital_eclipse.webp', tint: [0.92, 0.84, 0.72] },
+      { name: 'MOUNT EVEREST', coord: '27.9881°N · 86.9250°E · +8,848M', img: './assets_r3/everest_obsidian.webp', tint: [1.0, 0.88, 0.70] },
+      { name: 'NORTH ATLANTIC ABYSS', coord: '41.7269°N · 49.9482°W · -3,800M', img: './assets_r3/abyss_beam.webp', tint: [0.68, 0.88, 1.0] },
+      { name: 'PETRA SIQ CANYON', coord: '30.3285°N · 35.4444°E · +810M', img: './assets_r3/petra_prism.webp', tint: [1.0, 0.78, 0.58] },
+      { name: 'NEKO HARBOUR ANTARCTICA', coord: '64.8414°S · 62.5326°W · +4M', img: './assets_r3/glacier_monolith.webp', tint: [0.85, 0.93, 1.0] },
+    ];
+
+    const LEDGER = [
+      { id: '01', zh: '珠穆朗玛峰 · 昆布冰瀑至顶峰', en: 'Mount Everest · Khumbu to Summit', loc: 'Nepal / Tibet', el: '+8,848M', img: './assets_r3/everest_obsidian.webp' },
+      { id: '02', zh: '北大西洋 · 泰坦尼克深海遗迹', en: 'Titanic · Pelagic Abyss', loc: 'North Atlantic', el: '-3,800M', img: './assets_r3/abyss_beam.webp' },
+      { id: '03', zh: '南极半岛 · 尼科港冰墙峡湾', en: 'Neko Harbour · Antarctic Glacier', loc: 'Antarctica', el: '+4M', img: './assets_r3/glacier_monolith.webp' },
+      { id: '04', zh: '约旦佩特拉 · 玫瑰砂岩神殿', en: 'Petra · Al-Khazneh Canyon', loc: 'Jordan', el: '+810M', img: './assets_r3/petra_prism.webp' },
+      { id: '05', zh: '西巴丹与塔布汉 · 珊瑚海光柱', en: 'Sipadan & Tabuhan · Coral Shoals', loc: 'Borneo / Java Sea', el: '-18M', img: './assets_r3/aerial_coral.webp' },
+      { id: '06', zh: '意大利多洛米蒂 · 白云石峰林', en: 'Dolomites · Seceda & Tre Cime', loc: 'South Tyrol', el: '+2,519M', img: './assets_mocklife/dolomites.webp' },
+      { id: '07', zh: '挪威罗弗敦 · 北极圈花岗岩湾', en: 'Lofoten · Arctic Granite Fjord', loc: 'Norway', el: '+12M', img: './assets_mocklife/lofoten.webp' },
+      { id: '08', zh: '箱根 · 第三新东京市', en: 'Hakone · Tokyo-3 Iconic Realm', loc: 'Kanagawa', el: '+725M', img: './assets_mocklife/tokyo3.webp' },
+    ];
+
+    const ledgerEl = document.getElementById('ledger-list');
+    const hoverCard = document.getElementById('hover-card');
+    const hoverImg = document.getElementById('hover-img');
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    function renderLedger() {
+      ledgerEl.innerHTML = LEDGER.map(r => `
+        <div class="lrow" data-img="${r.img}">
+          <span class="idx mono">${r.id}</span>
+          <span class="nm serif">${lang === 'en' ? r.en : r.zh}</span>
+          <span class="loc mono">${r.loc}</span>
+          <span class="el mono">${r.el}</span>
+        </div>
+      `).join('');
+    }
+    renderLedger();
+
+    ledgerEl.addEventListener('mouseover', e => {
+      const row = e.target.closest('.lrow');
+      if (!row) return;
+      hoverImg.src = row.dataset.img;
+      hoverCard.classList.add('show');
+    });
+    ledgerEl.addEventListener('mousemove', e => {
+      hoverCard.style.left = Math.min(window.innerWidth - 310, e.clientX + 26) + 'px';
+      hoverCard.style.top = Math.max(80, e.clientY - 90) + 'px';
+    });
+    ledgerEl.addEventListener('mouseleave', () => hoverCard.classList.remove('show'));
+
+    // THREE.JS VOLUMETRIC OPTICAL ECLIPSE & DISSOLVE SHADER
+    const canvas = document.getElementById('eclipse-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const loader = new THREE.TextureLoader();
+    const textures = REALMS.map(r => {
+      const t = loader.load(r.img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.minFilter = THREE.LinearFilter;
+      t.magFilter = THREE.LinearFilter;
+      return t;
+    });
+
+    const uniforms = {
+      uTexA: { value: textures[0] },
+      uTexB: { value: textures[0] },
+      uMix: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uVel: { value: 0.0 },
+      uRes: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) },
+      uTint: { value: new THREE.Vector3(...REALMS[0].tint) },
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: `
+        varying vec2 vUv;
+        void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+      `,
+      fragmentShader: `
+        precision highp float;
+        varying vec2 vUv;
+        uniform sampler2D uTexA, uTexB;
+        uniform float uMix, uTime, uVel;
+        uniform vec2 uMouse, uRes;
+        uniform vec3 uTint;
+
+        vec2 coverUv(vec2 uv, vec2 res, float imgAsp) {
+          float scrAsp = res.x / max(res.y, 1.0);
+          vec2 s = vec2(1.0);
+          if (scrAsp > imgAsp) s.y = imgAsp / scrAsp;
+          else s.x = scrAsp / imgAsp;
+          return (uv - 0.5) * s + 0.5;
+        }
+
+        float hash(vec2 p) {
+          return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+        }
+
+        void main() {
+          vec2 uv = coverUv(vUv, uRes, 16.0 / 9.0);
+          // Subtle parallax camera drift
+          vec2 parallax = (uMouse - 0.5) * vec2(-0.022, 0.016);
+          vec2 pUv = clamp(uv + parallax, 0.002, 0.998);
+
+          // Radial optical lens breathing & velocity chromatic dispersion (razor-pure at rest)
+          vec2 dM = vUv - uMouse;
+          float asp = uRes.x / max(uRes.y, 1.0);
+          float distM = length(vec2(dM.x * asp, dM.y));
+          float wave = exp(-distM * 4.4) * (uVel * 0.009);
+          vec2 dir = normalize(dM + 1e-4);
+
+          // Transition optical ripple
+          float tWave = sin(uMix * 3.14159265);
+          float ca = uVel * 0.0032 + tWave * 0.0065;
+          vec2 warp = dir * (wave + tWave * 0.014 * sin(distM * 18.0 - uTime * 3.0));
+
+          vec3 colA = vec3(
+            texture2D(uTexA, clamp(pUv + warp + dir * ca, 0.001, 0.999)).r,
+            texture2D(uTexA, clamp(pUv + warp, 0.001, 0.999)).g,
+            texture2D(uTexA, clamp(pUv + warp - dir * ca, 0.001, 0.999)).b
+          );
+          vec3 colB = vec3(
+            texture2D(uTexB, clamp(pUv - warp * 0.6 + dir * ca, 0.001, 0.999)).r,
+            texture2D(uTexB, clamp(pUv - warp * 0.6, 0.001, 0.999)).g,
+            texture2D(uTexB, clamp(pUv - warp * 0.6 - dir * ca, 0.001, 0.999)).b
+          );
+          vec3 col = mix(colA, colB, smoothstep(0.0, 1.0, uMix));
+
+          // Whisper anamorphic lens kiss following active pointer
+          float glow = exp(-distM * 4.2) * (0.03 + uVel * 0.07);
+          float anamorphic = exp(-abs(dM.y) * 44.0) * exp(-abs(dM.x) * 3.0) * (0.025 + uVel * 0.055);
+          col += uTint * (glow + anamorphic);
+
+          // Crisp circular pinpoint stars in deep space only
+          vec2 gUv = vUv * vec2(120.0 * asp, 120.0);
+          vec2 cell = floor(gUv);
+          vec2 f = fract(gUv) - 0.5;
+          float rnd = hash(cell);
+          float pinpoint = smoothstep(0.16, 0.0, length(f)) * step(0.994, rnd);
+          float twinkle = 0.55 + 0.45 * sin(uTime * (1.2 + rnd * 2.5) + rnd * 40.0);
+          float darkMask = smoothstep(0.09, 0.015, dot(col, vec3(0.33))) * smoothstep(0.45, 0.65, vUv.y);
+          col += vec3(0.96, 0.94, 0.90) * pinpoint * twinkle * darkMask * 0.72;
+
+          // Subtle filmic contrast polish
+          col = pow(max(col, 0.0), vec3(1.02));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      uniforms.uRes.value.set(w, h);
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activeIdx = 0;
+    let mixing = false;
+    let mixVal = 0;
+    const tMouse = new THREE.Vector2(0.5, 0.5);
+    const cMouse = new THREE.Vector2(0.5, 0.5);
+    let vel = 0;
+
+    function switchRealm(idx) {
+      if (idx === activeIdx && !mixing) return;
+      uniforms.uTexA.value = textures[activeIdx];
+      uniforms.uTexB.value = textures[idx];
+      activeIdx = idx;
+      mixVal = 0;
+      mixing = true;
+      uniforms.uTint.value.set(...REALMS[idx].tint);
+      document.getElementById('meta-coord').innerHTML = `<strong>${REALMS[idx].coord}</strong>`;
+      document.querySelectorAll('[data-realm]').forEach(el => el.classList.toggle('active', Number(el.dataset.realm) === idx));
+      document.getElementById('orbital-pins').style.opacity = idx === 0 ? '1' : '0.45';
+    }
+
+    document.querySelectorAll('[data-realm]').forEach(btn => {
+      btn.addEventListener('click', () => switchRealm(Number(btn.dataset.realm)));
+    });
+    document.querySelectorAll('[data-jump]').forEach(card => {
+      card.addEventListener('click', () => {
+        switchRealm(Number(card.dataset.jump));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    window.addEventListener('pointermove', e => {
+      const nx = e.clientX / window.innerWidth;
+      const ny = 1.0 - e.clientY / window.innerHeight;
+      vel = Math.min(1.0, vel + Math.hypot(nx - tMouse.x, ny - tMouse.y) * 5.0);
+      tMouse.set(nx, ny);
+    });
+
+    window.addEventListener('scroll', () => {
+      document.getElementById('nav').classList.toggle('stuck', window.scrollY > 40);
+    }, { passive: true });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+      cMouse.lerp(tMouse, 0.07);
+      vel *= 0.90;
+      uniforms.uMouse.value.copy(cMouse);
+      uniforms.uVel.value = vel;
+      if (mixing) {
+        mixVal = Math.min(1.0, mixVal + dt * 1.45);
+        uniforms.uMix.value = mixVal;
+        if (mixVal >= 1.0) {
+          uniforms.uTexA.value = textures[activeIdx];
+          uniforms.uMix.value = 0;
+          mixing = false;
+        }
+      }
+      renderer.render(scene, cam);
+    }
+    tick();
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      renderLedger();
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>

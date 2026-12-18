@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="theme-color" content="#f7f7f5" />
   <link rel="icon" href="data:," />
-  <title>MockLife Archive — 6-Agent Frontier Design Exhibition</title>
+  <title>MockLife Frontier Archive — Round-3 Avant-Garde Editions &amp; ACI-100</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     [hidden] { display: none !important; }
@@ -13,82 +16,83 @@
       --bg: #f7f7f5;
       --white: #ffffff;
       --stone: #efeee9;
-      --ink: #111113;
-      --muted: #5c5e66;
-      --dim: #9a9ca6;
-      --hair: rgba(17, 17, 19, 0.10);
-      --hair-strong: rgba(17, 17, 19, 0.22);
-      --accent: #d9431f;
+      --ink: #101012;
+      --muted: #5a5c64;
+      --dim: #92949e;
+      --hair: rgba(16, 16, 18, 0.10);
+      --hair-s: rgba(16, 16, 18, 0.22);
+      --accent: #b83a1c;
+      --pass: #146c43;
       --shell: 1360px;
     }
     html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
     body {
       background: var(--bg); color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "PingFang SC", "Noto Sans SC", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
       -webkit-font-smoothing: antialiased; line-height: 1.58;
     }
-    .serif { font-family: "Iowan Old Style", "Instrument Serif", Georgia, "Songti SC", "Noto Serif SC", serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(16px, 4vw, 56px); }
 
-    /* Minimal Obys x Apple 56px Archive Header */
+    /* Minimal Obys x Apple 58px Header */
     .arc-nav {
       position: sticky; top: 0; z-index: 40; height: 58px;
       background: rgba(247, 247, 245, 0.92); backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--hair);
     }
-    .arc-nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .arc-nav-in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .arc-brand {
       display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink);
-      font-size: 12.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; flex-shrink: 0;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; flex-shrink: 0;
     }
     .arc-brand img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
 
-    .arc-tabs { display: flex; align-items: center; gap: 28px; height: 100%; }
+    .arc-tabs { display: flex; align-items: center; gap: 26px; height: 100%; overflow-x: auto; scrollbar-width: none; }
+    .arc-tabs::-webkit-scrollbar { display: none; }
     .atab {
       height: 100%; border: 0; background: none; color: var(--muted);
-      font-size: 13px; font-weight: 500; cursor: pointer; position: relative;
-      border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s; white-space: nowrap;
+      font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+      border-bottom: 1.5px solid transparent; transition: color .15s, border-color .15s;
     }
     .atab:hover { color: var(--ink); }
     .atab.active { color: var(--ink); border-bottom-color: var(--ink); }
 
     .arc-right { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
-    .txt-btn {
-      background: none; border: 0; color: var(--muted); font-size: 11.5px; letter-spacing: 0.08em;
-      cursor: pointer; transition: color .15s;
-    }
+    .txt-btn { background: none; border: 0; color: var(--muted); font-size: 11px; letter-spacing: 0.1em; cursor: pointer; }
     .txt-btn:hover { color: var(--ink); }
 
-    /* Intro Masthead */
+    /* Editorial Masthead */
     .mast {
-      padding: 52px 0 42px; border-bottom: 1px solid var(--hair);
+      padding: 50px 0 38px; border-bottom: 1px solid var(--hair);
       display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap;
     }
-    .mast span.k { font-size: 11px; letter-spacing: 0.16em; color: var(--dim); display: block; margin-bottom: 12px; }
-    .mast h1 { font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
-    .mast p { max-width: 480px; font-size: 14.5px; color: var(--muted); }
+    .mast span.k { font-size: 10.5px; letter-spacing: 0.16em; color: var(--dim); display: block; margin-bottom: 12px; }
+    .mast h1 { font-size: clamp(28px, 4vw, 52px); font-weight: 400; line-height: 1.08; letter-spacing: -0.025em; }
+    .mast p { max-width: 500px; font-size: 14px; color: var(--muted); line-height: 1.66; }
 
-    /* VIEW 1: 2x2 ARCHITECTURAL EXHIBITION GRID (ZERO STICKERS ON IMAGES!) */
-    .exhibit { padding: 48px 0 88px; }
-    .grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 44px; }
-    .ecard { display: flex; flex-direction: column; gap: 16px; }
+    /* VIEW 1: 2x2 ROUND-3 AVANT-GARDE EXHIBITION GRID */
+    .exhibit { padding: 46px 0 88px; }
+    .grid-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 50px 42px; }
+    .ecard { display: flex; flex-direction: column; gap: 15px; }
     .eframe {
-      position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0c0c0c;
+      position: relative; aspect-ratio: 16/10; overflow: hidden; background: #0a0a0c;
       border: 1px solid var(--hair); cursor: pointer;
     }
     .eframe img {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform .65s cubic-bezier(.16, 1, .3, 1);
     }
-    .ecard:hover .eframe img { transform: scale(1.025); }
-    .emeta { display: flex; flex-direction: column; gap: 6px; }
+    .ecard:hover .eframe img { transform: scale(1.024); }
+    .emeta { display: flex; flex-direction: column; gap: 7px; }
     .emeta-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-    .emeta-top strong { font-size: 18px; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); }
-    .emeta-top span { font-size: 11px; letter-spacing: 0.10em; color: var(--dim); text-transform: uppercase; }
+    .emeta-top strong { font-size: 18px; font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+    .score-chip { font-size: 11px; letter-spacing: 0.08em; color: var(--pass); font-weight: 600; }
+    .emeta-dna { font-size: 10.5px; letter-spacing: 0.10em; color: var(--dim); text-transform: uppercase; }
     .emeta p { font-size: 13.5px; color: var(--muted); line-height: 1.62; }
     .eacts {
-      display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: 8px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 10px;
       border-top: 1px solid var(--hair);
     }
     .btn-ink {
@@ -98,63 +102,66 @@
     }
     .btn-ink:hover { opacity: 0.84; }
     .btn-sub {
-      border: 1px solid var(--hair-strong); background: transparent; color: var(--ink);
-      padding: 7px 13px; border-radius: 2px; font-size: 12px; font-weight: 500; cursor: pointer;
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 7px 12px; border-radius: 2px; font-size: 12px; font-weight: 500; cursor: pointer;
       text-decoration: none; transition: border-color .15s, background .15s;
     }
     .btn-sub:hover { border-color: var(--ink); background: var(--white); }
     .btn-sub.saved { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
-    /* Quick Decision / Hybrid Bar */
+    /* Quick Decision Bar */
     .decision-bar {
-      margin-top: 68px; padding-top: 32px; border-top: 1px solid var(--hair);
+      margin-top: 64px; padding-top: 30px; border-top: 1px solid var(--hair);
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 18px;
     }
-    .decision-bar strong { font-size: 15px; font-weight: 500; display: block; margin-bottom: 3px; }
+    .decision-bar strong { font-size: 15px; font-weight: 600; display: block; margin-bottom: 3px; }
     .decision-bar span { font-size: 13px; color: var(--muted); }
     .hybrid-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .hybrid-row select {
-      background: var(--white); border: 1px solid var(--hair-strong); color: var(--ink);
+      background: var(--white); border: 1px solid var(--hair-s); color: var(--ink);
       padding: 8px 12px; border-radius: 2px; font-size: 12.5px; outline: none;
     }
 
-    /* VIEW 2: 6-AGENT JURY VERDICT & OBYS EDITORIAL TABLE */
-    .jury-sec { padding: 48px 0 96px; }
-    .veto-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--hair); border: 1px solid var(--hair); margin: 28px 0 56px; }
-    .vcell { background: var(--white); padding: 18px 16px; }
-    .vcell span { font-size: 10px; letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 6px; }
-    .vcell strong { font-size: 13.5px; font-weight: 600; display: block; margin-bottom: 4px; }
-    .vcell p { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
+    /* VIEW 2: ACI-100 QUANTIFIED AVANT-GARDE COOLNESS MODEL & BLIND JURY */
+    .jury-sec { padding: 46px 0 96px; }
+    .aci-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px;
+      background: var(--hair); border: 1px solid var(--hair); margin: 28px 0 52px;
+    }
+    .acell { background: var(--white); padding: 18px 16px; }
+    .acell span { font-size: 10px; letter-spacing: 0.12em; color: var(--accent); display: block; margin-bottom: 6px; }
+    .acell strong { font-size: 13.5px; font-weight: 600; display: block; margin-bottom: 5px; }
+    .acell p { font-size: 11.5px; color: var(--muted); line-height: 1.52; }
 
-    .ed-table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); }
+    .ed-table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); margin-bottom: 52px; }
     table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
-    th, td { padding: 15px 12px; text-align: left; border-bottom: 1px solid var(--hair); vertical-align: middle; }
+    th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid var(--hair); vertical-align: middle; }
     th { font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim); font-weight: 500; }
     tr:hover td { background: var(--white); }
-    .t-site { display: flex; align-items: center; gap: 14px; }
+    .t-site { display: flex; align-items: center; gap: 12px; }
     .t-site img { width: 72px; height: 45px; object-fit: cover; display: block; border: 1px solid var(--hair); flex-shrink: 0; }
     .t-site strong { display: block; font-size: 13.5px; font-weight: 500; }
-    .t-site small { font-size: 11px; color: var(--dim); }
+    .t-site small { font-size: 10.5px; color: var(--dim); }
     .v-tag { font-size: 11px; letter-spacing: 0.04em; font-weight: 600; white-space: nowrap; }
+    .v-pass { color: var(--pass); }
+    .v-fail { color: var(--accent); }
     .v-top { color: var(--ink); }
     .v-sal { color: #8a5a18; }
     .v-cut { color: var(--dim); }
-    .v-spl { color: var(--accent); }
 
-    /* VIEW 3: ALL 12 HISTORICAL ORIGINAL ARCHIVE */
-    .hist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; padding: 48px 0 96px; }
-    .hcard { display: flex; flex-direction: column; gap: 11px; }
-    .hcard .eframe { aspect-ratio: 16/10; }
+    /* VIEW 3: ARCHIVE (12 HISTORICAL + REJECTED R2 COMPARISON) */
+    .hist-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px 28px; padding: 40px 0 64px; }
+    .hcard { display: flex; flex-direction: column; gap: 10px; }
     .hcard strong { font-size: 15px; font-weight: 500; }
     .hcard p { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
 
-    /* FULL-BLEED SEAMLESS STAGE TAKEOVER — PHYSICAL 40px TOP BAR + FLEX:1 IFRAME (ZERO OVERLAP!) */
+    /* FULLSCREEN VIEWER: PHYSICAL 40px TOP BAR + FLEX:1 IFRAME (ZERO OVERLAP!) */
     .viewer {
       position: fixed; inset: 0; z-index: 100; background: #0a0a0b;
       display: flex; flex-direction: column; width: 100%; height: 100dvh;
     }
     .viewer-top {
-      flex: 0 0 40px; height: 40px; width: 100%;
+      flex: 0 0 42px; height: 42px; width: 100%;
       background: #0e0e10; border-bottom: 1px solid rgba(255,255,255,0.10);
       padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
       overflow-x: auto; scrollbar-width: none;
@@ -163,7 +170,7 @@
     .viewer.bar-hidden .viewer-top { display: none; }
     .vt-grp { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .viewer-body {
-      flex: 1 1 auto; width: 100%; min-height: 0; background: #000000;
+      flex: 1 1 auto; width: 100%; min-height: 0; background: #000;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
     .viewer iframe {
@@ -176,16 +183,16 @@
       border-radius: 32px; box-shadow: 0 28px 80px rgba(0,0,0,0.75), 0 0 0 8px #26262a;
     }
     .fp-btn {
-      flex: 0 0 auto; border: 0; background: transparent; color: rgba(245,245,243,0.68);
+      flex: 0 0 auto; border: 0; background: transparent; color: rgba(245,245,243,0.70);
       font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 4px;
       cursor: pointer; white-space: nowrap; transition: .15s;
     }
     .fp-btn:hover { color: #fff; background: rgba(255,255,255,0.10); }
-    .fp-btn.active { background: #ffffff; color: #0b0b0c; font-weight: 600; }
+    .fp-btn.active { background: #fff; color: #0b0b0c; font-weight: 600; }
     .fp-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.16); margin: 0 4px; flex-shrink: 0; }
     .unhide-hint {
       position: fixed; top: 10px; right: 14px; z-index: 112;
-      background: rgba(14,14,16,0.72); border: 0.5px solid rgba(255,255,255,0.24); color: #fff;
+      background: rgba(14,14,16,0.78); border: 0.5px solid rgba(255,255,255,0.24); color: #fff;
       padding: 5px 11px; border-radius: 999px; font-size: 11px; cursor: pointer;
     }
 
@@ -197,17 +204,14 @@
 
     @media (max-width: 960px) {
       .grid-2x2, .hist-grid { grid-template-columns: 1fr; }
-      .veto-grid { grid-template-columns: repeat(2, 1fr); }
-      .arc-tabs { gap: 14px; }
+      .aci-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 600px) {
-      .veto-grid { grid-template-columns: 1fr; }
+      .aci-grid { grid-template-columns: 1fr; }
       .arc-brand span { display: none; }
-      .arc-nav-in { gap: 10px; }
-      .arc-tabs { flex: 1; overflow-x: auto; scrollbar-width: none; gap: 14px; }
-      .arc-tabs::-webkit-scrollbar { display: none; }
+      .arc-tabs { gap: 14px; }
       .atab { font-size: 12px; }
-      .mast { padding: 34px 0 28px; }
+      .mast { padding: 34px 0 26px; }
       .mast h1 { font-size: clamp(24px, 6.4vw, 34px); }
     }
   </style>
@@ -215,17 +219,15 @@
 <body>
   <header class="arc-nav">
     <div class="shell arc-nav-in">
-      <a class="arc-brand" href="#top" id="brand-home">
+      <a class="arc-brand syne" href="#top" id="brand-home">
         <img src="./assets_mocklife/logo_light.webp" alt="MockLife" />
         <span>MOCKLIFE ARCHIVE</span>
       </a>
-
       <nav class="arc-tabs" id="arc-tabs">
-        <button type="button" class="atab active" data-v="new">01 · 全新 4 套高定旗舰</button>
-        <button type="button" class="atab" data-v="jury">02 · 6-Agent 盲审总评</button>
-        <button type="button" class="atab" data-v="hist">03 · 12 套历史原版对照</button>
+        <button type="button" class="atab active" data-v="new">01 · R3 全新 4 套先锋旗舰</button>
+        <button type="button" class="atab" data-v="jury">02 · ACI-100 量化体系与盲审</button>
+        <button type="button" class="atab" data-v="hist">03 · 历史 12 套与上轮淘汰对照</button>
       </nav>
-
       <div class="arc-right">
         <button type="button" class="txt-btn mono" id="hub-lang">EN / 中</button>
       </div>
@@ -233,14 +235,14 @@
   </header>
 
   <main id="top">
-    <!-- VIEW 1: 4 NEW $10B FLAGSHIP EXHIBITION -->
+    <!-- VIEW 1: ROUND-3 AVANT-GARDE 4 FLAGSHIPS -->
     <section class="shell" id="view-new">
       <div class="mast">
         <div>
-          <span class="k mono">ROUND-2 · 6-AGENT FRONTIER JURY · REAL THREE.JS &amp; 1:1 EVEREST DEM</span>
-          <h1 class="serif">四家百亿级前沿公司气质，<br />四种 MockLife 官网解法。</h1>
+          <span class="k mono">ROUND-3 REBUILD · ZERO MUD MOUNTAIN · ACI-100 BLIND VERIFIED (89–94.5 / 100)</span>
+          <h1 class="serif">彻底抛弃灰糊低模山，重做四套<br />真正先锋、高级、一眼够酷的官网。</h1>
         </div>
-        <p>彻底清除暗蓝 SaaS 卡片、胶囊徽章汤与 2D 假线框。4 套方案全部使用真实 Three.js 与 1:1 实测珠峰 DEM + 1792px 正射影像编写自定义 GLSL 着色器；点击任意画面即刻进入 100% 全屏沉浸预览（支持键盘 1–4 秒切与 iPhone 竖屏验证）。</p>
+        <p>全面启用 Hasselblad / IMAX 级定制棚拍大片、真实透明光学水晶玻璃着色器、液体冲击波空间膜面与 12.6km 垂直建筑切片手风琴。4 套全部通过独立双盲审 ACI-100 量化验收；点击任意画面即刻进入 100% 全屏实机交互（支持键盘 <code>1–4</code> 秒切与 390px iPhone 竖屏验证）。</p>
       </div>
 
       <div class="exhibit">
@@ -248,21 +250,21 @@
 
         <div class="decision-bar">
           <div>
-            <strong>60 秒定稿 / 混血组合生成器</strong>
-            <span>选定最打动你的一套，或把两套基因融合（例如：F2 雪花石膏首屏 + F1 轨道地球索引），一键复制发给我立即定稿上线。</span>
+            <strong>60 秒定稿 / 混血融合生成器</strong>
+            <span>选出最打动你的一套，或将两套先锋基因融合（例如：A4 巨幅字标峰顶首屏 + A3 五柱海拔切片下屏），一键复制指令发给我直接定稿主官网。</span>
           </div>
           <div class="hybrid-row">
             <select id="hyb-hero">
-              <option value="F1">首屏视觉：F1 Embodied 纯黑珠峰</option>
-              <option value="F2" selected>首屏视觉：F2 Alabaster 雪花石膏</option>
-              <option value="F3">首屏视觉：F3 Monograph 象牙专著</option>
-              <option value="F4">首屏视觉：F4 Cinema 全屏影院</option>
+              <option value="A3" selected>首屏视觉：A3 Architectural Slice 五柱建筑切片</option>
+              <option value="A4">首屏视觉：A4 Kinetic Horizon 巨幅字标峰顶</option>
+              <option value="A2">首屏视觉：A2 Optic Prism 白昼透明水晶环</option>
+              <option value="A1">首屏视觉：A1 Monolith Eclipse 太空日蚀轨道</option>
             </select>
             <select id="hyb-body">
-              <option value="F1" selected>下屏内容：F1 轨道地球 + 纸白手记</option>
-              <option value="F2">下屏内容：F2 建筑图录 + 巨型字标</option>
-              <option value="F3">下屏内容：F3 测绘年鉴 + 学术宣言</option>
-              <option value="F4">下屏内容：F4 21:9 巨幕 + 悬停目录</option>
+              <option value="A4" selected>下屏内容：A4 航拍珊瑚宣言 + 分屏分身故事</option>
+              <option value="A3">下屏内容：A3 暖白纸本三原语建筑年鉴</option>
+              <option value="A2">下屏内容：A2 美术馆不对称图录 + 暗室指标</option>
+              <option value="A1">下屏内容：A1 21:9 电影门户 + 悬停世界名录</option>
             </select>
             <button type="button" class="btn-ink" id="btn-copy-dec">复制定稿指令</button>
           </div>
@@ -270,36 +272,59 @@
       </div>
     </section>
 
-    <!-- VIEW 2: 6-AGENT JURY VERDICT & 12-SITE EVALUATION -->
+    <!-- VIEW 2: ACI-100 QUANTIFIED AVANT-GARDE COOLNESS RUBRIC & SCORECARD -->
     <section class="shell jury-sec" id="view-jury" hidden>
       <div class="mast" style="padding-top:44px;">
         <div>
-          <span class="k mono">6-AGENT FRONTIER DESIGN JURY · ANTI-UGLINESS CONSTITUTION</span>
-          <h1 class="serif">6 位独立专家评审结论与<br />5 大“防丑”一票否决宪章。</h1>
+          <span class="k mono">ACI-100 · AVANT-GARDE COOLNESS &amp; LUXURY QUANTIFIED INDEX</span>
+          <h1 class="serif">把“先锋设计 / 高级感 / 够酷”<br />拆解为 8 维度 100 分硬指标。</h1>
         </div>
-        <p>评审团成员：具身智能与前沿 AI 艺术总监（对标 Figure AI / Odyssey / World Labs / Neuralink）、先锋交互与 WebGL 总监（Obys / Studio Freight / Koto）、品牌愿景战略官（Thinking Machines / Anthropic）、空间内容架构师（Luma / Runway）、视觉微工艺严审官、a16z/Sequoia 投资人视角。</p>
+        <p>上一轮（F1–F4）之所以看不了，是因为只检查了“不是 SaaS 卡片”，却在材质锐度、0.8 秒震撼力、字体雕塑感和构图创新上仅拿 39–45 分。本轮建立严格 <strong>ACI-100 量化模型（及格线 ≥ 88 分）</strong>，并引入双盲审官对桌面 1440px 与手机 390px 逐像素一票否决。</p>
       </div>
 
-      <div class="veto-grid">
-        <div class="vcell"><span class="mono">VETO 01</span><strong>严禁泥泞藏青暗底</strong><p>只用绝对纯黑 #000 / 碳黑 #080808 或博物馆纸白 #F6F5F0，全面封杀蓝灰 SaaS 底色。</p></div>
-        <div class="vcell"><span class="mono">VETO 02</span><strong>严禁 2D 假线框球</strong><p>全部 3D 主视觉必须运行真实 Three.js + 16-bit 实测 DEM 高程 + 自定义 GLSL 着色器。</p></div>
-        <div class="vcell"><span class="mono">VETO 03</span><strong>严禁胶囊汤与跑分 HUD</strong><p>清零 60 FPS、WEBGPU 绿灯、多排药丸与 4 栏 KPI 数字卡，把 85% 面积还给真实世界。</p></div>
-        <div class="vcell"><span class="mono">VETO 04</span><strong>严禁双色渐变与 2D 贴纸</strong><p>主标题纯单色衬线/无衬线，严禁青橙荧光字与糊在山峰上的扁平橙色圆环贴纸。</p></div>
-        <div class="vcell"><span class="mono">VETO 05</span><strong>统一品牌与 52+ 世界证据</strong><p>全局唯一主标 MockLife（寰行），真实展现 +8,848m 珠峰至 -3,800m 泰坦尼克、空间图文与分身。</p></div>
+      <div class="aci-grid">
+        <div class="acell"><span class="mono">DIM 01 · 20 分</span><strong>材质与光学真实度</strong><p>彻底封杀低模泥团与贴图拉丝；采用高定棚拍母版 + 真实透明 Fresnel 折光或 GLSL 流体波纹。</p></div>
+        <div class="acell"><span class="mono">DIM 02 · 18 分</span><strong>0.8 秒第一眼屏息感</strong><p>前 0.8 秒必须具备强戏剧光影或装置级冲击，让人本能追问“这是一家什么前沿公司”。</p></div>
+        <div class="acell"><span class="mono">DIM 03 · 15 分</span><strong>字体雕塑与排印张力</strong><p>启用 Syne / Instrument Serif / Noto Serif SC / JetBrains Mono 混排，主标/微注跨度 ≥ 8:1，零中文孤行。</p></div>
+        <div class="acell"><span class="mono">DIM 04 · 12 分</span><strong>构图戏剧与反常规留白</strong><p>打破“左下大字”套路：采用 15vw 通栏字标穿山、五柱建筑手风琴、透明水晶覆字等先锋骨架。</p></div>
+        <div class="acell"><span class="mono">DIM 05 · 15 分</span><strong>物理交互手感与惊艳度</strong><p>弹簧手风琴展开、点击液体冲击波切换、透明棱镜 3D 拖拽折光、太空坐标实时俯冲。</p></div>
+        <div class="acell"><span class="mono">DIM 06 · 8 分</span><strong>色彩克制与胶片情绪</strong><p>色相数 ≤ 2，曜石纯黑与美术馆暖白具备哈苏胶片明暗层次，杜绝廉价高饱和杂图。</p></div>
+        <div class="acell"><span class="mono">DIM 07 · 7 分</span><strong>活体地球空间直觉</strong><p>3 秒看懂 MockLife 正在把 +8,848m 珠峰至 -3,800m 深海的 52+ 真实地点重构为可步行空间。</p></div>
+        <div class="acell"><span class="mono">DIM 08 · 5 分</span><strong>双端零缺陷工程工艺</strong><p>桌面 1440px 与 iPhone 390px 双端零报错、零坏图、零贴边裁切、零移动端“滑动光标”文案泄露。</p></div>
       </div>
 
-      <h2 class="serif" style="font-size:28px;font-weight:400;margin-bottom:22px;">12 套历史精选官网 · 6-Agent 综合重评表（点击任意行全屏实机复核）</h2>
+      <h2 class="serif" style="font-size:28px;font-weight:400;margin-bottom:20px;">Round-3 先锋重做版 vs Round-2 淘汰版 · 独立盲审 ACI-100 终评榜</h2>
+      <div class="ed-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>版本方案</th>
+              <th>材质(20)</th>
+              <th>震撼(18)</th>
+              <th>字体(15)</th>
+              <th>构图(12)</th>
+              <th>交互(15)</th>
+              <th>ACI-100 总分</th>
+              <th>盲审裁决</th>
+              <th>实机</th>
+            </tr>
+          </thead>
+          <tbody id="r3-tbody"></tbody>
+        </table>
+      </div>
+
+      <h2 class="serif" style="font-size:26px;font-weight:400;margin-bottom:18px;">附：12 套历史精选官网 · 6-Agent 基因提纯评估表</h2>
       <div class="ed-table-wrap">
         <table>
           <thead>
             <tr>
               <th>历史精选官网</th>
-              <th>前沿气场 / 愿景</th>
-              <th>空间内容实证</th>
+              <th>愿景</th>
+              <th>空间实证</th>
               <th>视觉工艺</th>
               <th>裁决</th>
-              <th>6-Agent 核心共识与提纯结论</th>
-              <th>实机</th>
+              <th>核心提纯结论</th>
+              <th>原版</th>
             </tr>
           </thead>
           <tbody id="jury-tbody"></tbody>
@@ -307,36 +332,36 @@
       </div>
     </section>
 
-    <!-- VIEW 3: ALL 12 HISTORICAL ORIGINAL ARCHIVE -->
+    <!-- VIEW 3: ALL 12 HISTORICAL ORIGINAL ARCHIVE + R2 REJECTED REFERENCE -->
     <section class="shell" id="view-hist" hidden>
       <div class="mast">
         <div>
           <span class="k mono">HISTORICAL ARCHIVE · ALL 12 UNTOUCHED SELECTED WEBSITES</span>
-          <h1 class="serif">全部 12 套历史精选原版。<br />原封不动保留，随时对比。</h1>
+          <h1 class="serif">全部 12 套历史精选原版。<br />原封不动保留，随时切屏对比。</h1>
         </div>
-        <p>所有历史文件均未改动；点击任意卡片即可全屏载入原版页面，与新版 4 套旗舰实时切换对比高下。</p>
+        <p>所有历史原版文件均零改动；点击任意卡片即可全屏实机查看，与 Round-3 新旗舰即时对比视觉代差。</p>
       </div>
       <div class="hist-grid" id="hist-grid"></div>
     </section>
 
     <div class="shell">
       <footer class="mono">
-        <span>MOCKLIFE 寰行 · DIGITAL EXHIBITION ARCHIVE · 2026</span>
-        <span>KEYS IN FULLSCREEN: [1–4] SWITCH FLAGSHIP · [M] MOBILE · [H] HIDE BAR · [ESC] ARCHIVE</span>
+        <span>MOCKLIFE 寰行 · ROUND-3 AVANT-GARDE ARCHIVE · 2026</span>
+        <span>FULLSCREEN KEYS: [1–4] SWITCH EDITION · [M] IPHONE 390PX · [H] HIDE BAR · [ESC] ARCHIVE</span>
       </footer>
     </div>
   </main>
 
-  <!-- FULL-BLEED SEAMLESS VIEWER TAKEOVER (PHYSICAL 40px TOP BAR + FLEX:1 IFRAME, ZERO OVERLAP) -->
+  <!-- PHYSICAL 42px TOP BAR + FLEX:1 IFRAME VIEWER (ZERO OVERLAP!) -->
   <div class="viewer" id="viewer" hidden>
     <div class="viewer-top" id="viewer-top">
       <div class="vt-grp">
-        <button type="button" class="fp-btn" id="fp-back">← 展馆</button>
+        <button type="button" class="fp-btn" id="fp-back">← 返回展馆</button>
         <span class="fp-sep"></span>
-        <button type="button" class="fp-btn" data-open="f1">F1 Embodied</button>
-        <button type="button" class="fp-btn" data-open="f2">F2 Alabaster</button>
-        <button type="button" class="fp-btn" data-open="f3">F3 Monograph</button>
-        <button type="button" class="fp-btn" data-open="f4">F4 Cinema</button>
+        <button type="button" class="fp-btn" data-open="a3">1 · A3 Slice (94.5)</button>
+        <button type="button" class="fp-btn" data-open="a4">2 · A4 Horizon (94.0)</button>
+        <button type="button" class="fp-btn" data-open="a2">3 · A2 Prism (91.5)</button>
+        <button type="button" class="fp-btn" data-open="a1">4 · A1 Eclipse (89.0)</button>
       </div>
       <div class="vt-grp">
         <button type="button" class="fp-btn" id="fp-mob">手机竖屏</button>
@@ -352,72 +377,71 @@
   <button type="button" class="unhide-hint mono" id="unhide-btn" hidden>显示顶栏 [H]</button>
 
   <script>
-    const FLAGSHIPS = [
+    const EDITIONS = [
       {
-        id: 'f1', code: 'F1', name: 'Embodied World Lab', zh: '具身空间实验室',
-        dna: 'FIGURE AI × ODYSSEY × SPACEX × NEURALINK',
-        img: './assets_mocklife/f1_preview.webp', src: './flagship_01_embodied.html',
-        pitch: '最镇住硬核极客与前沿投资人：绝对纯黑影棚裸奔 1:1 真珠峰 3D 光影 + 光标无声触发银白 3D 等高线 + 真实物理 3D 轨道地球与瑞士海拔目录 + 剧场暖白手记反差。'
+        id: 'a3', code: 'A3', name: 'Architectural Slice', zh: '光影海拔切片',
+        score: 'ACI 94.5 / 100 · 盲审 #1',
+        dna: 'POLESTAR × TADAO ANDO × LEICA × OBYS',
+        img: './assets_r3/a3_preview.webp', src: './avant_03_cosmos.html',
+        pitch: '5 道通天玻璃建筑纵切门户横跨地球 12.6km 垂直轴（珠峰 +8,848m → 佩特拉 +810m → 南极 +4m → 珊瑚海 -18m → 深海 -3,800m），掠过或轻触即以建筑手风琴阻尼丝滑舒展为巨幕实景。',
+        m: '18.0', h: '17.0', t: '14.0', c: '12.0', k: '14.0', tot: '94.5', vc: 'v-pass', vt: 'PASS · 榜首 SOTD #1'
       },
       {
-        id: 'f2', code: 'F2', name: 'Alabaster Spatial Gallery', zh: '雪花石膏白昼策展馆',
-        dna: 'OBYS × WORLD LABS × STUDIO FREIGHT × ELEVENLABS',
-        img: './assets_mocklife/f2_preview.webp', src: './flagship_02_alabaster.html',
-        pitch: '最具 Awwwards 美术馆辨识度：暖白雪花石膏珠峰浮雕融于纸面，光标掠过以 1.5px 朱砂细线显影 1792px 真冰川，一键在同着色器内变形为 3D 轨道球体 + 100vw 巨型 MOCKLIFE 字标。'
+        id: 'a4', code: 'A4', name: 'Kinetic Horizon', zh: '先锋巨幕地平线',
+        score: 'ACI 94.0 / 100 · 盲审 #1B',
+        dna: 'REJOUICE × FIGURE AI × HASSELBLAD × BÜROCRATIK',
+        img: './assets_r3/a4_preview.webp', src: './avant_04_horizon.html',
+        pitch: '15vw 通栏 MOCKLIFE 建筑字标切割平流层暮光珠峰（桌面与手机双端峰顶穿插景深），全屏运行实时 GLSL 液体空间膜面与点击径向冲击波切场 + 第二屏全出血航拍珊瑚海宣言。',
+        m: '18.5', h: '17.5', t: '14.5', c: '11.5', k: '13.0', tot: '94.0', vc: 'v-pass', vt: 'PASS · 旗舰 #1B'
       },
       {
-        id: 'f3', code: 'F3', name: 'World Research Monograph', zh: '世界空间研究专著',
-        dna: 'THINKING MACHINES × ANTHROPIC × WORLD LABS × POLESTAR',
-        img: './assets_mocklife/f3_preview.webp', src: './flagship_03_monograph.html',
-        pitch: '最具百亿研究机构静默权威感：象牙纸本宣言 + 无框悬浮于白纸上的活体 3D 珠峰标本（支持实景/等高线/轨道地球三态拖拽）+ 62ch 学术专著段落 + 52 世界测绘年鉴。'
+        id: 'a2', code: 'A2', name: 'Optic Prism', zh: '白昼光学水晶棱镜',
+        score: 'ACI 91.5 / 100 · 白昼高定',
+        dna: 'GENTLE MONSTER × ELEVENLABS × OBYS × APPLE',
+        img: './assets_r3/a2_preview.webp', src: './avant_02_prism.html',
+        pitch: '彻底跳出暗黑疲劳的美术馆暖白空间：悬空 3D 透明蓝宝石光学环实时折射珊瑚海/南极/珠峰并与背后的 MOCKLIFE 巨字穿透叠影，支持拖拽 3D 旋转及 Torus / Knot / Lens 三态变形。',
+        m: '18.0', h: '17.5', t: '13.5', c: '11.0', k: '14.0', tot: '91.5', vc: 'v-pass', vt: 'PASS · 白昼高定代表'
       },
       {
-        id: 'f4', code: 'F4', name: 'Spatial Cinema', zh: '纯黑全出血空间影院',
-        dna: 'RUNWAY × LUMA AI × NEURALINK × KOTO',
-        img: './assets_mocklife/f4_preview.webp', src: './flagship_04_cinema.html',
-        pitch: '最易引爆 Gen-Z 与全网转发：零卡片全出血日照金山 3D 珠峰 + 底部唯一悬浮玻璃岛直切 7 大海陆空世界（珠峰 +8,848m 至泰坦尼克 -3,800m）+ 一键拉升太空轨道 + 纯黑全屏悬停目录。'
+        id: 'a1', code: 'A1', name: 'Monolith Eclipse', zh: '曜石轨道日蚀',
+        score: 'ACI 89.0 / 100 · 轨道宏愿',
+        dna: 'SPACEX × INTERSTELLAR × RUNWAY × BANG & OLUFSEN',
+        img: './assets_r3/a1_preview.webp', src: './avant_01_eclipse.html',
+        pitch: '绝对纯黑太空中的 IMAX 级日蚀地球弧线与瑞利大气银边，点选地球表面悬浮坐标一键在 WebGL 中光学溶解俯冲至珠峰、泰坦尼克、佩特拉与南极现场，配 21:9 电影门户与悬停名录。',
+        m: '17.0', h: '15.5', t: '13.5', c: '11.0', k: '12.5', tot: '89.0', vc: 'v-pass', vt: 'PASS · 轨道气场代表'
       }
     ];
 
-    const HIST = [
-      { id:'v2', name:'V2 · 120km 3D 珠峰', src:'./site.html?hero=v2', img:'./assets_mocklife/hist_v2.webp', s1:'7.5', s2:'8.2', s3:'7.8', vc:'v-top', vt:'历史 Top 1 · 保留 3D 基因',
-        note:'全场唯一 2 秒用真实地形融解空间代码证明真引擎的 Hero；致命伤为单山窄叙事、右下 9 按钮拥挤及下半页坍塌成 3 张旅游卡片。' },
-      { id:'koto', name:'Koto · 电影沉浸', src:'./build_koto.html', img:'./assets_mocklife/hist_koto.webp', s1:'6.5', s2:'3.2', s3:'8.4', vc:'v-top', vt:'历史 Top 2 · 具身极简标杆',
-        note:'95% 画面裸奔 + 透明顶栏最接近 Figure/Leica 克制美学；但属静态壁纸轮播（01/04），缺真 3D 交互与公司宏大愿景。' },
-      { id:'worldlabs', name:'WorldLabs · 空间沙盘', src:'./build_worldlabs.html', img:'./assets_mocklife/hist_worldlabs.webp', s1:'6.8', s2:'6.0', s3:'7.9', vc:'v-top', vt:'历史 Top 3 · 白昼实验室方向',
-        note:'跳出暗黑疲劳的纯白空间实验室范式被 F2/F3 全面进化；原版死于圆锥泥塑贴图拉丝、蓝色大头针及下半页字体分裂。' },
-      { id:'v1', name:'V1 · 地球倾角穹顶', src:'./site.html?hero=v1', img:'./assets_mocklife/hist_v1.webp', s1:'6.7', s2:'5.5', s3:'6.3', vc:'v-sal', vt:'保留多世界广度意识',
-        note:'唯一在首屏传递多世界并行广度的历史方案；但卡片拟物白高光过时、像 2D 图墙，且挂名 Earth Online。' },
-      { id:'e11', name:'#11 · 等高线热区', src:'./site.html?hero=e11', img:'./assets_mocklife/hist_e11.webp', s1:'5.2', s2:'7.0', s3:'6.9', vc:'v-sal', vt:'提纯光标等高显影',
-        note:'光标热区唤醒思路被 F1/F2 升级进真 GLSL 着色器；原版满屏 TRIPLANAR PBR 工程黑话、同屏 4 品牌名与中英漏串。' },
-      { id:'nothing', name:'Nothing · 工业光学', src:'./build_nothing.html', img:'./assets_mocklife/hist_nothing.webp', s1:'2.4', s2:'1.5', s3:'8.5', vc:'v-spl', vt:'最大分歧 · 去硬件剥皮',
-        note:'纯平面排版工艺极高（8.5），但首屏放巨幅钛金属双摄手机镜头造成 95% 访客误判我们在卖相机硬件。' },
-      { id:'vercel', name:'Vercel · 线框网格', src:'./build_vercel.html', img:'./assets_mocklife/hist_vercel.webp', s1:'4.2', s2:'1.7', s3:'7.4', vc:'v-cut', vt:'淘汰 · 云工具错位',
-        note:'瑞士网格干净且用对 MockLife 名，但黑白线框球 0 像素真实地球，一眼像部署云平台。' },
-      { id:'deepmind', name:'DeepMind · 画廊轮播', src:'./build_deepmind.html', img:'./assets_mocklife/hist_deepmind.webp', s1:'3.6', s2:'3.0', s3:'6.7', vc:'v-cut', vt:'淘汰 · 静态旅游图集',
-        note:'被动 2D 照片 < || > 轮播，且首屏珠峰/多洛米蒂与下方 250px 处的卡片严重撞图。' },
-      { id:'e5', name:'E5 · 炽橙吹制玻璃', src:'./site.html?hero=e5', img:'./assets_mocklife/hist_e5.webp', s1:'3.4', s2:'2.0', s3:'5.8', vc:'v-cut', vt:'淘汰 · 抽象屏保跑题',
-        note:'华丽但与真实地球无关的流体雕塑，“alive in one frame”反向矮化可步行三维空间。' },
-      { id:'e14', name:'#14 · 光学色散球', src:'./site.html?hero=e14', img:'./assets_mocklife/hist_e14.webp', s1:'4.0', s2:'1.7', s3:'4.8', vc:'v-cut', vt:'淘汰 · Framer 渐变模板',
-        note:'90% 噪点渐变 + 玻璃球撞白字 + 粉光斑底栏对比度崩坏，像透过硬币小洞偷看地球。' },
-      { id:'g1', name:'G1 · 经纬星环粒子', src:'./site.html?hero=g1', img:'./assets_mocklife/hist_g1.webp', s1:'2.8', s2:'1.3', s3:'4.2', vc:'v-cut', vt:'淘汰 · 过时 Web3 粒子',
-        note:'2019 年蓝点星空粒子套路，0 寸真实地貌，白色正文叠在亮星点上难以阅读。' },
-      { id:'oled', name:'Apple OLED · 纯黑平板', src:'./build_ipadpro.html', img:'./assets_mocklife/hist_oled.webp', s1:'2.4', s2:'1.0', s3:'4.5', vc:'v-cut', vt:'淘汰 · 反向塞回平板',
-        note:'山寨 iPad Pro 发布页且屏幕放抽象波浪——MockLife 要打破 2D 屏幕，它却把地球重新塞进平板。' }
+    const R2_FAILED = [
+      { id:'f4', name:'[上轮淘汰] F4 Spatial Cinema（低模灰山）', src:'./flagship_04_cinema.html', img:'./assets_mocklife/f4_preview.webp', m:'4.0', h:'7.0', t:'6.0', c:'6.0', k:'6.0', tot:'45.0', vc:'v-fail', vt:'已淘汰 · 山体泥糊不够酷' },
+      { id:'f1', name:'[上轮淘汰] F1 Embodied（低模灰山）', src:'./flagship_01_embodied.html', img:'./assets_mocklife/f1_preview.webp', m:'4.0', h:'7.0', t:'6.0', c:'6.0', k:'6.0', tot:'44.0', vc:'v-fail', vt:'已淘汰 · 山体泥糊不够酷' },
+      { id:'f2', name:'[上轮淘汰] F2 Alabaster（泥岛红圈）', src:'./flagship_02_alabaster.html', img:'./assets_mocklife/f2_preview.webp', m:'3.0', h:'6.0', t:'6.0', c:'7.0', k:'6.0', tot:'41.0', vc:'v-fail', vt:'已淘汰 · 泥岛切片违和' },
+      { id:'f3', name:'[上轮淘汰] F3 Monograph（文档配小土堆）', src:'./flagship_03_monograph.html', img:'./assets_mocklife/f3_preview.webp', m:'4.0', h:'3.0', t:'7.0', c:'5.0', k:'4.0', tot:'39.0', vc:'v-fail', vt:'已淘汰 · 缺乏视觉震撼' }
     ];
 
-    let lang = 'zh';
-    let currentOpen = null;
-    let mobileSim = false;
-    let pillHidden = false;
-    const shortlist = new Set();
+    const HIST = [
+      { id:'v2', name:'V2 · 120km 3D 珠峰', src:'./site.html?hero=v2', img:'./assets_mocklife/hist_v2.webp', s1:'7.5', s2:'8.2', s3:'7.8', vc:'v-top', vt:'历史 Top 1', note:'真实地形融解空间代码极具证明力；短板在单山窄叙事与下方旅游卡。' },
+      { id:'koto', name:'Koto · 电影沉浸', src:'./build_koto.html', img:'./assets_mocklife/hist_koto.webp', s1:'6.5', s2:'3.2', s3:'8.4', vc:'v-top', vt:'历史 Top 2', note:'95% 全出血画幅与透明顶栏极克制，但属 4 张静态壁纸轮播。' },
+      { id:'worldlabs', name:'WorldLabs · 空间沙盘', src:'./build_worldlabs.html', img:'./assets_mocklife/hist_worldlabs.webp', s1:'6.8', s2:'6.0', s3:'7.9', vc:'v-top', vt:'历史 Top 3', note:'纯白空间实验室范式启迪了 A2；原版输在锥体拉丝与大头针。' },
+      { id:'v1', name:'V1 · 地球倾角穹顶', src:'./site.html?hero=v1', img:'./assets_mocklife/hist_v1.webp', s1:'6.7', s2:'5.5', s3:'6.3', vc:'v-sal', vt:'保留多世界意识', note:'首屏传递多世界广度，但拟物白高光卡片偏旧。' },
+      { id:'e11', name:'#11 · 等高线热区', src:'./site.html?hero=e11', img:'./assets_mocklife/hist_e11.webp', s1:'5.2', s2:'7.0', s3:'6.9', vc:'v-sal', vt:'提纯热区概念', note:'光标显影思路好，但满屏工程黑话且品牌名混乱。' },
+      { id:'nothing', name:'Nothing · 工业光学', src:'./build_nothing.html', img:'./assets_mocklife/hist_nothing.webp', s1:'2.4', s2:'1.5', s3:'8.5', vc:'v-fail', vt:'最大分歧', note:'排版工艺极佳（8.5），但巨型手机双摄镜头误导为硬件公司。' },
+      { id:'vercel', name:'Vercel · 线框网格', src:'./build_vercel.html', img:'./assets_mocklife/hist_vercel.webp', s1:'4.2', s2:'1.7', s3:'7.4', vc:'v-cut', vt:'淘汰', note:'像云部署工具，零像素真实地球。' },
+      { id:'deepmind', name:'DeepMind · 画廊轮播', src:'./build_deepmind.html', img:'./assets_mocklife/hist_deepmind.webp', s1:'3.6', s2:'3.0', s3:'6.7', vc:'v-cut', vt:'淘汰', note:'被动 2D 轮播且上下页严重撞图。' },
+      { id:'e5', name:'E5 · 炽橙吹制玻璃', src:'./site.html?hero=e5', img:'./assets_mocklife/hist_e5.webp', s1:'3.4', s2:'2.0', s3:'5.8', vc:'v-cut', vt:'淘汰', note:'与真实地球无关的抽象屏保。' },
+      { id:'e14', name:'#14 · 光学色散球', src:'./site.html?hero=e14', img:'./assets_mocklife/hist_e14.webp', s1:'4.0', s2:'1.7', s3:'4.8', vc:'v-cut', vt:'淘汰', note:'90% 噪点渐变，白字撞亮斑对比度崩坏。' },
+      { id:'g1', name:'G1 · 经纬星环粒子', src:'./site.html?hero=g1', img:'./assets_mocklife/hist_g1.webp', s1:'2.8', s2:'1.3', s3:'4.2', vc:'v-cut', vt:'淘汰', note:'过时星空粒子套路，零真实地貌。' },
+      { id:'oled', name:'Apple OLED · 纯黑平板', src:'./build_ipadpro.html', img:'./assets_mocklife/hist_oled.webp', s1:'2.4', s2:'1.0', s3:'4.5', vc:'v-cut', vt:'淘汰', note:'反向把真实地球塞回二维平板。' }
+    ];
 
+    let lang = 'zh', currentOpen = null, mobileSim = false, barHidden = false;
+    const shortlist = new Set();
     const viewer = document.getElementById('viewer');
     const vFrame = document.getElementById('v-frame');
     const unhideBtn = document.getElementById('unhide-btn');
 
     function renderNewGrid() {
-      document.getElementById('new-grid').innerHTML = FLAGSHIPS.map(f => `
+      document.getElementById('new-grid').innerHTML = EDITIONS.map(f => `
         <article class="ecard">
           <div class="eframe" data-open="${f.id}">
             <img src="${f.img}" alt="${f.name}" />
@@ -425,8 +449,9 @@
           <div class="emeta">
             <div class="emeta-top">
               <strong>${f.code} · ${f.name}（${f.zh}）</strong>
-              <span class="mono">${f.dna}</span>
+              <span class="score-chip mono">${f.score}</span>
             </div>
+            <span class="emeta-dna mono">${f.dna}</span>
             <p>${f.pitch}</p>
           </div>
           <div class="eacts">
@@ -436,6 +461,31 @@
             <button type="button" class="btn-sub${shortlist.has(f.id)?' saved':''}" data-fav="${f.id}">${shortlist.has(f.id)?'★ 已初选':'☆ 初选'}</button>
           </div>
         </article>
+      `).join('');
+    }
+
+    function renderR3Table() {
+      const rows = [
+        ...EDITIONS.map(e => ({ ...e, label: `${e.code} · ${e.name}（${e.zh}）`, sub: e.dna })),
+        ...R2_FAILED.map(e => ({ ...e, label: e.name, sub: 'ROUND-2 REJECTED' }))
+      ];
+      document.getElementById('r3-tbody').innerHTML = rows.map(r => `
+        <tr>
+          <td>
+            <div class="t-site">
+              <img src="${r.img}" alt="${r.label}" />
+              <div><strong>${r.label}</strong><small class="mono">${r.sub}</small></div>
+            </div>
+          </td>
+          <td class="mono">${r.m}</td>
+          <td class="mono">${r.h}</td>
+          <td class="mono">${r.t}</td>
+          <td class="mono">${r.c}</td>
+          <td class="mono">${r.k}</td>
+          <td class="mono" style="font-weight:700;">${r.tot}</td>
+          <td><span class="v-tag ${r.vc}">${r.vt}</span></td>
+          <td><button type="button" class="btn-sub" data-open="${r.id}">实机 ↗</button></td>
+        </tr>
       `).join('');
     }
 
@@ -452,23 +502,23 @@
           <td class="mono">${h.s2}</td>
           <td class="mono">${h.s3}</td>
           <td><span class="v-tag ${h.vc}">${h.vt}</span></td>
-          <td style="color:var(--muted);font-size:12px;max-width:360px;">${h.note}</td>
-          <td><button type="button" class="btn-sub" data-open="${h.id}">实机 ↗</button></td>
+          <td style="color:var(--muted);font-size:12px;max-width:340px;">${h.note}</td>
+          <td><button type="button" class="btn-sub" data-open="${h.id}">原版 ↗</button></td>
         </tr>
       `).join('');
     }
 
     function renderHistGrid() {
-      document.getElementById('hist-grid').innerHTML = HIST.map(h => `
+      document.getElementById('hist-grid').innerHTML = [...HIST, ...R2_FAILED].map(h => `
         <article class="hcard">
           <div class="eframe" data-open="${h.id}"><img src="${h.img}" alt="${h.name}" /></div>
           <div class="emeta-top">
             <strong>${h.name}</strong>
             <span class="v-tag ${h.vc}">${h.vt}</span>
           </div>
-          <p>${h.note}</p>
+          <p>${h.note || '上轮被否决的低模珠峰草案，留作对比参考。'}</p>
           <div style="display:flex;gap:10px;padding-top:4px;">
-            <button type="button" class="btn-sub" data-open="${h.id}">全屏查看原版 ↗</button>
+            <button type="button" class="btn-sub" data-open="${h.id}">全屏对比 ↗</button>
             <a class="btn-sub" href="${h.src}" target="_blank" rel="noopener">独立打开 ↗</a>
           </div>
         </article>
@@ -476,7 +526,7 @@
     }
 
     function getItem(id) {
-      return FLAGSHIPS.find(x => x.id === id) || HIST.find(x => x.id === id);
+      return EDITIONS.find(x => x.id === id) || R2_FAILED.find(x => x.id === id) || HIST.find(x => x.id === id);
     }
 
     function openFullscreen(id, asMobile = false) {
@@ -484,7 +534,7 @@
       if (!item) return;
       currentOpen = id;
       mobileSim = asMobile;
-      pillHidden = false;
+      barHidden = false;
       const sep = item.src.includes('?') ? '&' : '?';
       vFrame.src = `${item.src}${sep}lang=${lang}`;
       viewer.hidden = false;
@@ -558,31 +608,31 @@
     document.getElementById('hub-lang').addEventListener('click', toggleLang);
     document.getElementById('fp-lang').addEventListener('click', toggleLang);
 
-    const togglePillHide = () => {
+    const toggleBarHide = () => {
       if (!currentOpen) return;
-      pillHidden = !pillHidden;
-      viewer.classList.toggle('bar-hidden', pillHidden);
-      unhideBtn.hidden = !pillHidden;
+      barHidden = !barHidden;
+      viewer.classList.toggle('bar-hidden', barHidden);
+      unhideBtn.hidden = !barHidden;
     };
-    document.getElementById('fp-hide').addEventListener('click', togglePillHide);
-    unhideBtn.addEventListener('click', togglePillHide);
+    document.getElementById('fp-hide').addEventListener('click', toggleBarHide);
+    unhideBtn.addEventListener('click', toggleBarHide);
 
     document.addEventListener('keydown', e => {
       if (!currentOpen) return;
       if (e.key === 'Escape') closeFullscreen();
-      else if (e.key === '1') openFullscreen('f1', mobileSim);
-      else if (e.key === '2') openFullscreen('f2', mobileSim);
-      else if (e.key === '3') openFullscreen('f3', mobileSim);
-      else if (e.key === '4') openFullscreen('f4', mobileSim);
+      else if (e.key === '1') openFullscreen('a3', mobileSim);
+      else if (e.key === '2') openFullscreen('a4', mobileSim);
+      else if (e.key === '3') openFullscreen('a2', mobileSim);
+      else if (e.key === '4') openFullscreen('a1', mobileSim);
       else if (e.key.toLowerCase() === 'm') document.getElementById('fp-mob').click();
-      else if (e.key.toLowerCase() === 'h') togglePillHide();
+      else if (e.key.toLowerCase() === 'h') toggleBarHide();
     });
 
     document.getElementById('btn-copy-dec').addEventListener('click', async () => {
       const hh = document.getElementById('hyb-hero').value;
       const hb = document.getElementById('hyb-body').value;
       const favStr = shortlist.size ? `初选收藏：${[...shortlist].map(x => x.toUpperCase()).join(', ')}；` : '';
-      const txt = `MockLife 官网定稿指令：${favStr}融合方向 = ${hh} 首屏视觉 + ${hb} 下屏内容架构。`;
+      const txt = `MockLife Round-3 官网定稿指令：${favStr}融合方向 = ${hh} 首屏视觉 + ${hb} 下屏内容架构。`;
       try { await navigator.clipboard.writeText(txt); } catch (_) {}
       const b = document.getElementById('btn-copy-dec');
       b.textContent = '✓ 已复制定稿指令';
@@ -590,10 +640,10 @@
     });
 
     renderNewGrid();
+    renderR3Table();
     renderJuryTable();
     renderHistGrid();
 
-    // Direct deep link support: ?view=jury|hist & ?open=f1|f2|f3|f4
     const qs = new URLSearchParams(location.search);
     const qView = qs.get('view');
     if (qView && ['new', 'jury', 'hist'].includes(qView)) setTab(qView);

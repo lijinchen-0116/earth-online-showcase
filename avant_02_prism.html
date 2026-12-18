@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — Optic Prism · Spatial Crystal Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f4f3ee;
+      --paper: #faf9f5;
+      --ink: #0f0f11;
+      --muted: #5a5b63;
+      --dim: #95969f;
+      --hair: rgba(15, 15, 17, 0.10);
+      --hair-s: rgba(15, 15, 17, 0.24);
+      --shell: 1380px;
+    }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); }
+    body {
+      background: var(--bg); color: var(--ink); overflow-x: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; line-height: 1.55;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .shell { width: 100%; max-width: var(--shell); margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+    /* Architectural Gallery Header */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 64px;
+      padding: 0 clamp(20px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: rgba(244, 243, 238, 0.84); backdrop-filter: blur(18px);
+    }
+    .brand {
+      text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .nav-r { display: flex; align-items: center; gap: 24px; }
+    .nav-r a { text-decoration: none; color: var(--muted); font-size: 12px; letter-spacing: 0.05em; transition: color .2s; }
+    .nav-r a:hover { color: var(--ink); }
+    .lang-btn {
+      border: 0; background: none; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .nav-r a.nav-enter {
+      text-decoration: none; color: #f4f3ee; background: var(--ink);
+      padding: 8px 16px; border-radius: 2px; font-size: 11.5px; font-weight: 500; letter-spacing: 0.05em;
+    }
+    .nav-r a.nav-enter:hover { color: #ffffff; opacity: 0.88; }
+
+    /* HERO: OBYS × GENTLE MONSTER ARCHITECTURAL STAGE + LIVE 3D TRANSLUCENT SAPPHIRE CRYSTAL */
+    .hero {
+      position: relative; width: 100%; height: 100svh; min-height: 700px;
+      overflow: hidden; background: var(--bg);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 82px clamp(16px, 4vw, 48px) 22px;
+    }
+    /* Subtle architectural vertical grid lines */
+    .grid-lines {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 0 clamp(16px, 4vw, 48px);
+    }
+    .grid-lines span { border-right: 1px solid rgba(15,15,17,0.055); height: 100%; }
+    .grid-lines span:first-child { border-left: 1px solid rgba(15,15,17,0.055); }
+
+    /* Giant Background Editorial Typography (Crisply legible behind translucent crystal!) */
+    .bg-type {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 0 clamp(16px, 3vw, 48px) 18px;
+      gap: 10px;
+    }
+    .bg-line {
+      font-size: clamp(46px, 12.2vw, 186px); font-weight: 700; line-height: 0.86;
+      letter-spacing: -0.05em; color: var(--ink); text-transform: uppercase; white-space: nowrap;
+      user-select: none;
+    }
+    .bg-sub {
+      font-size: clamp(13px, 1.35vw, 19px); font-weight: 500; letter-spacing: 0.22em;
+      color: rgba(15, 15, 17, 0.82); text-transform: uppercase; user-select: none;
+    }
+
+    /* Real-time Three.js Optical Crystal Prism Canvas floating OVER typography */
+    #prism-gl {
+      position: absolute; inset: 0; z-index: 5; width: 100%; height: 100%; display: block;
+      cursor: grab;
+    }
+    #prism-gl:active { cursor: grabbing; }
+
+    /* Obys Precision Viewfinder Brackets [   ] */
+    .brackets {
+      position: absolute; left: 50%; top: 50%; z-index: 4; pointer-events: none;
+      width: min(540px, 84vw); height: min(340px, 44vh);
+      transform: translate(-50%, -52%);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brk {
+      width: 22px; height: 100%;
+      border-top: 1.2px solid rgba(15,15,17,0.34);
+      border-bottom: 1.2px solid rgba(15,15,17,0.34);
+    }
+    .brk.l { border-left: 1.2px solid rgba(15,15,17,0.34); }
+    .brk.r { border-right: 1.2px solid rgba(15,15,17,0.34); }
+
+    /* Hero Top Micro Info */
+    .hero-top-meta {
+      position: relative; z-index: 8; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    }
+    .meta-col { max-width: 320px; }
+    .meta-col small {
+      display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--dim); margin-bottom: 6px;
+    }
+    .meta-col p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+    .meta-col.right { text-align: right; flex-shrink: 0; }
+
+    /* Hero Bottom Interactive Control Rail */
+    .hero-dock {
+      position: relative; z-index: 8;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding-top: 14px; border-top: 1px solid var(--hair);
+    }
+    .world-pills {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .world-pills::-webkit-scrollbar { display: none; }
+    .wpill {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: rgba(250,249,245,0.85); color: var(--muted);
+      padding: 6px 12px; border-radius: 2px; font-size: 11px; letter-spacing: 0.08em;
+      cursor: pointer; transition: .18s;
+    }
+    .wpill:hover { border-color: var(--ink); color: var(--ink); }
+    .wpill.active { background: var(--ink); border-color: var(--ink); color: #f4f3ee; }
+
+    .shape-pills { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .spill {
+      border: 0; background: none; color: var(--dim); font-size: 10.5px; letter-spacing: 0.14em;
+      cursor: pointer; padding: 4px 4px; border-bottom: 1.5px solid transparent; transition: .18s; white-space: nowrap;
+    }
+    .spill:hover { color: var(--ink); }
+    .spill.active { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* SEC 02: ASYMMETRIC MUSEUM EXHIBITION PLATES */
+    .sec { padding: clamp(84px, 10vw, 144px) 0; border-top: 1px solid var(--hair); background: var(--paper); }
+    .sec-dark { background: #0b0b0d; color: #f4f3ee; border-top-color: rgba(255,255,255,0.1); }
+    .sec-dark .kicker { color: rgba(244,243,238,0.5); }
+    .sec-dark p { color: rgba(244,243,238,0.68); }
+
+    .kicker { font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); display: block; margin-bottom: 14px; }
+    .ed-head {
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; margin-bottom: 64px;
+    }
+    .ed-head h2 { font-size: clamp(34px, 4.8vw, 66px); font-weight: 400; line-height: 1.04; letter-spacing: -0.025em; }
+    .ed-head p { font-size: 15px; color: var(--muted); line-height: 1.72; }
+
+    .gallery-asym {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 40px; align-items: start; margin-bottom: 56px;
+    }
+    .gallery-asym.flip { grid-template-columns: 0.65fr 1.35fr; }
+    .plate { display: flex; flex-direction: column; gap: 12px; }
+    .plate-img { overflow: hidden; background: #e8e6df; }
+    .plate-img.wide { aspect-ratio: 16 / 9; }
+    .plate-img.tall { aspect-ratio: 4 / 5; }
+    .plate-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+    .plate:hover .plate-img img { transform: scale(1.03); }
+    .plate-cap {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+      padding-top: 8px; border-top: 1px solid var(--hair);
+    }
+    .plate-cap strong { font-size: 17px; font-weight: 500; }
+    .plate-cap span { font-size: 10.5px; letter-spacing: 0.12em; color: var(--dim); }
+
+    /* SEC 03: DARKROOM VISION STATEMENT */
+    .dark-statement {
+      text-align: center; max-width: 960px; margin: 0 auto;
+    }
+    .dark-statement h2 {
+      font-size: clamp(34px, 5vw, 72px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em;
+      margin: 18px 0 28px;
+    }
+    .dark-statement p { max-width: 560px; margin: 0 auto 38px; font-size: 15.5px; line-height: 1.72; }
+    .dark-metrics {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12);
+      margin-top: 56px;
+    }
+    .dm { background: #0b0b0d; padding: 32px 24px; text-align: left; }
+    .dm strong { display: block; font-size: clamp(28px, 3vw, 42px); font-weight: 500; margin-bottom: 6px; }
+    .dm span { font-size: 11px; letter-spacing: 0.14em; color: rgba(244,243,238,0.52); text-transform: uppercase; }
+
+    /* SEC 04: FOOTER MONUMENT */
+    .foot { background: var(--bg); padding: 72px 0 34px; border-top: 1px solid var(--hair); overflow: hidden; }
+    .foot-top {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; flex-wrap: wrap;
+      margin-bottom: 54px;
+    }
+    .foot-top h3 { font-size: clamp(28px, 3.6vw, 48px); font-weight: 400; line-height: 1.08; }
+    .foot-btn {
+      background: var(--ink); color: var(--bg); text-decoration: none;
+      padding: 15px 32px; border-radius: 2px; font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    }
+    .foot-word {
+      text-align: center; font-size: 15.8vw; font-weight: 700; line-height: 0.82;
+      letter-spacing: -0.055em; color: var(--ink); user-select: none;
+    }
+
+    @media (max-width: 900px) {
+      .ed-head, .gallery-asym, .gallery-asym.flip, .dark-metrics { grid-template-columns: 1fr; }
+      .nav-r a:not(.nav-enter) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .hero { padding-top: 76px; padding-bottom: 18px; }
+      .bg-line { font-size: 13.8vw; letter-spacing: -0.04em; }
+      .bg-sub { font-size: 11px; letter-spacing: 0.16em; }
+      .meta-col p { font-size: 12px; }
+      .meta-col.right small { display: none; }
+      .hero-dock { flex-direction: column; align-items: stretch; gap: 10px; }
+      .shape-pills { justify-content: center; }
+      .brackets { width: 88vw; height: 34vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#hero">MOCKLIFE®</a>
+    <div class="nav-r">
+      <a href="#exhibit" data-i18n="Exhibition|空间展陈">空间展陈</a>
+      <a href="#vision" data-i18n="Architecture|架构愿景">架构愿景</a>
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+      <a class="nav-enter" href="#end" data-i18n="Step Inside ↗|步入地球 ↗">步入地球 ↗</a>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="grid-lines"><span></span><span></span><span></span><span></span></div>
+
+    <div class="bg-type">
+      <div class="bg-line syne">MOCKLIFE</div>
+      <div class="bg-sub serif" id="bg-line-2" data-i18n="FIFTY-TWO WALKABLE REAL WORLDS · OCEANIC|真实地球 · 五十二座可步行活体空间">真实地球 · 五十二座可步行活体空间</div>
+    </div>
+
+    <div class="brackets"><span class="brk l"></span><span class="brk r"></span></div>
+    <canvas id="prism-gl"></canvas>
+
+    <div class="hero-top-meta">
+      <div class="meta-col">
+        <small class="mono" id="cur-tag">SPATIAL LENS 01 / 52</small>
+        <p data-i18n="Drag the crystal portal to refract 52+ photorealistic, walkable Earth worlds.|轻拖透明光学棱镜，透过真实折光窥见 52+ 座可步行地球空间。">轻拖透明光学棱镜，透过真实折光窥见 52+ 座可步行地球空间。</p>
+      </div>
+      <div class="meta-col right">
+        <small class="mono" id="cur-coord">04.1149°N · 118.6288°E</small>
+        <p class="mono" id="cur-elev" style="color:var(--ink);font-weight:500;">CORAL SHOALS · -18M</p>
+      </div>
+    </div>
+
+    <div class="hero-dock">
+      <div class="world-pills mono" id="world-pills">
+        <button type="button" class="wpill active" data-w="0">01 CORAL REEF</button>
+        <button type="button" class="wpill" data-w="1">02 ANTARCTICA</button>
+        <button type="button" class="wpill" data-w="2">03 EVEREST</button>
+        <button type="button" class="wpill" data-w="3">04 PETRA</button>
+        <button type="button" class="wpill" data-w="4">05 ABYSS</button>
+      </div>
+      <div class="shape-pills mono" id="shape-pills">
+        <button type="button" class="spill active" data-s="0">I · TORUS</button>
+        <button type="button" class="spill" data-s="1">II · KNOT</button>
+        <button type="button" class="spill" data-s="2">III · LENS</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="exhibit">
+    <div class="shell">
+      <div class="ed-head">
+        <div>
+          <span class="kicker mono">01 · CURATED SPATIAL ARCHIVE</span>
+          <h2 class="serif" data-i18n="Real Earth, <em>curated like<br />living architecture.</em>|把真实地球，<br /><em>策展为可步入的活体建筑。</em>">把真实地球，<br /><em>策展为可步入的活体建筑。</em></h2>
+        </div>
+        <p data-i18n="We rebuild Earth's most extraordinary terrains—alpine ridges, coral shoals, ancient sandstone canyons, and deep ocean trenches—into persistent spaces where stories stay anchored to coordinates.|我们以真实测绘与空间计算重构地球上的极致地貌——雪峰、珊瑚浅滩、玫瑰峡谷与深海海沟——让故事锚定坐标，让抵达不再受限于二维屏幕。">我们以真实测绘与空间计算重构地球上的极致地貌——雪峰、珊瑚浅滩、玫瑰峡谷与深海海沟——让故事锚定坐标，让抵达不再受限于二维屏幕。</p>
+      </div>
+
+      <div class="gallery-asym">
+        <article class="plate">
+          <div class="plate-img wide"><img src="./assets_r3/aerial_coral.webp" alt="Aerial Coral Shoals" /></div>
+          <div class="plate-cap">
+            <strong data-i18n="Tabuhan &amp; Sipadan · Sunlight Shoals|塔布汉与西巴丹 · 日光珊瑚浅滩">塔布汉与西巴丹 · 日光珊瑚浅滩</strong>
+            <span class="mono">04.11°N · -18M</span>
+          </div>
+        </article>
+        <article class="plate">
+          <div class="plate-img tall"><img src="./assets_r3/petra_prism.webp" alt="Petra Canyon" /></div>
+          <div class="plate-cap">
+            <strong data-i18n="Petra · Sandstone Shaft|佩特拉 · 砂岩光柱">佩特拉 · 砂岩光柱</strong>
+            <span class="mono">30.32°N · +810M</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="gallery-asym flip">
+        <article class="plate">
+          <div class="plate-img tall"><img src="./assets_mocklife/inapp_avatar.webp" alt="Personal Avatar" /></div>
+          <div class="plate-cap">
+            <strong data-i18n="Personal Spatial Avatar|个人空间分身与同行">个人空间分身与同行</strong>
+            <span class="mono">MULTIPLAYER LIVE</span>
+          </div>
+        </article>
+        <article class="plate">
+          <div class="plate-img wide"><img src="./assets_r3/glacier_monolith.webp" alt="Antarctica Mirror Glacier" /></div>
+          <div class="plate-cap">
+            <strong data-i18n="Neko Harbour · Antarctic Mirror|南极尼科港 · 冰川镜湖">南极尼科港 · 冰川镜湖</strong>
+            <span class="mono">64.84°S · +4M</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="vision">
+    <div class="shell dark-statement">
+      <span class="kicker mono">02 · SPATIAL COMPUTING COMPANY</span>
+      <h2 class="serif" data-i18n="The web was built for flat pages.<br /><em>MockLife builds the spatial layer of Earth.</em>|互联网曾属于平面网页。<br /><em>MockLife 构建地球的活体空间层。</em>">互联网曾属于平面网页。<br /><em>MockLife 构建地球的活体空间层。</em></h2>
+      <p data-i18n="WebGPU-first Three.js + Spark 3DGS + native iOS 17+ WKWebView + an Open Scene Registry designed for thousands of interconnected worlds.|统一 WebGPU 优先 Three.js、Spark 3DGS 与 iOS 17+ 原生双端体验，并通过自治开放场景生态让地球空间持续生长。">统一 WebGPU 优先 Three.js、Spark 3DGS 与 iOS 17+ 原生双端体验，并通过自治开放场景生态让地球空间持续生长。</p>
+
+      <div class="dark-metrics">
+        <div class="dm"><strong class="syne">52+</strong><span class="mono" data-i18n="Navigable Real Worlds|已建成可步行真实世界">已建成可步行真实世界</span></div>
+        <div class="dm"><strong class="syne">12.6 KM</strong><span class="mono" data-i18n="+8,848m Summit to -3,800m Abyss|从 +8,848m 珠峰到 -3,800m 深海">从 +8,848m 珠峰到 -3,800m 深海</span></div>
+        <div class="dm"><strong class="syne">WEB + iOS</strong><span class="mono" data-i18n="Single Codebase · Instant Dive|单源同构 · 零门槛步入">单源同构 · 零门槛步入</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot" id="end">
+    <div class="shell">
+      <div class="foot-top">
+        <h3 class="serif" data-i18n="Ready to step through the glass?|准备好穿过棱镜，步入真实地球了吗？">准备好穿过棱镜，步入真实地球了吗？</h3>
+        <a class="foot-btn mono" href="#hero" data-i18n="ENTER MOCKLIFE ↗|步入 MOCKLIFE ↗">步入 MOCKLIFE ↗</a>
+      </div>
+    </div>
+    <div class="foot-word syne">MOCKLIFE</div>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const WORLDS = [
+      { tag: 'OPTICAL PORTAL 01 / 52', coord: '04.1149°N · 118.6288°E', elev: 'CORAL SHOALS · -18M', bg: 'OCEANIC', img: './assets_r3/aerial_coral.webp' },
+      { tag: 'OPTICAL PORTAL 02 / 52', coord: '64.8414°S · 62.5326°W', elev: 'NEKO HARBOUR · +4M', bg: 'GLACIER', img: './assets_r3/glacier_monolith.webp' },
+      { tag: 'OPTICAL PORTAL 03 / 52', coord: '27.9881°N · 86.9250°E', elev: 'MOUNT EVEREST · +8,848M', bg: 'EVEREST', img: './assets_r3/everest_obsidian.webp' },
+      { tag: 'OPTICAL PORTAL 04 / 52', coord: '30.3285°N · 35.4444°E', elev: 'PETRA CANYON · +810M', bg: 'SANDSTONE', img: './assets_r3/petra_prism.webp' },
+      { tag: 'OPTICAL PORTAL 05 / 52', coord: '41.7269°N · 49.9482°W', elev: 'TITANIC ABYSS · -3,800M', bg: 'ABYSSAL', img: './assets_r3/abyss_beam.webp' },
+    ];
+
+    const canvas = document.getElementById('prism-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+    camera.position.set(0, 0, 6.2);
+
+    const loader = new THREE.TextureLoader();
+    const texList = WORLDS.map(w => {
+      const t = loader.load(w.img);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.MirroredRepeatWrapping;
+      t.wrapT = THREE.MirroredRepeatWrapping;
+      return t;
+    });
+
+    // High-resolution sculptural optical crystal geometries (Default: Optic Torus so MOCKLIFE shines through the center!)
+    const geometries = [
+      // 0: Architectural optical torus portal (luminous museum glass)
+      new THREE.TorusGeometry(0.98, 0.36, 72, 160),
+      // 1: Sculptural twisted Mobius crystal
+      new THREE.TorusKnotGeometry(0.76, 0.25, 200, 48, 2, 3),
+      // 2: Sculpted organic jewel lens sphere
+      (() => {
+        const g = new THREE.SphereGeometry(1.06, 96, 96);
+        g.scale(1.12, 0.96, 0.72);
+        return g;
+      })(),
+    ];
+
+    const uniforms = {
+      uTexA: { value: texList[0] },
+      uTexB: { value: texList[0] },
+      uMix: { value: 0.0 },
+      uTime: { value: 0.0 },
+      uMouse: { value: new THREE.Vector2(0, 0) },
+    };
+
+    const crystalMat = new THREE.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      vertexShader: `
+        uniform float uTime;
+        uniform vec2 uMouse;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        varying vec3 vPos;
+        varying vec2 vUv;
+
+        void main() {
+          vUv = uv;
+          vec3 p = position;
+          float ripple = sin(p.x * 2.4 + uTime * 1.0) * cos(p.y * 2.2 - uTime * 0.85) * 0.028;
+          p += normal * ripple;
+          vec4 wp = modelMatrix * vec4(p, 1.0);
+          vPos = p;
+          vNormalW = normalize(mat3(modelMatrix) * normal);
+          vViewDir = normalize(cameraPosition - wp.xyz);
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        precision highp float;
+        uniform sampler2D uTexA, uTexB;
+        uniform float uMix, uTime;
+        uniform vec2 uMouse;
+        varying vec3 vNormalW;
+        varying vec3 vViewDir;
+        varying vec3 vPos;
+        varying vec2 vUv;
+
+        vec3 sampleWorld(vec2 uv) {
+          vec3 a = texture2D(uTexA, uv).rgb;
+          vec3 b = texture2D(uTexB, uv).rgb;
+          return mix(a, b, smoothstep(0.0, 1.0, uMix));
+        }
+
+        void main() {
+          vec3 N = normalize(vNormalW);
+          vec3 V = normalize(vViewDir);
+          float ndv = clamp(dot(N, V), 0.0, 1.0);
+          float fresnel = pow(1.0 - ndv, 2.8);
+
+          // Ultra-clean luxury sapphire optical refraction with whisper RGB dispersion
+          vec3 refrR = refract(-V, N, 1.0 / 1.48);
+          vec3 refrG = refract(-V, N, 1.0 / 1.50);
+          vec3 refrB = refract(-V, N, 1.0 / 1.525);
+
+          vec2 baseUv = vec2(0.5) + N.xy * 0.30 + uMouse * 0.06;
+          vec2 drift = vec2(sin(uTime * 0.16) * 0.015, cos(uTime * 0.12) * 0.01);
+          vec3 col;
+          col.r = sampleWorld(baseUv + refrR.xy * 0.24 + drift).r;
+          col.g = sampleWorld(baseUv + refrG.xy * 0.24 + drift).g;
+          col.b = sampleWorld(baseUv + refrB.xy * 0.24 + drift).b;
+
+          // Bright, airy gallery optical clarity
+          col = pow(max(col, 0.0), vec3(0.92)) * 1.15;
+          vec3 prismEdge = vec3(
+            0.97 + 0.07 * sin(N.x * 4.0 + 0.0),
+            0.98 + 0.07 * sin(N.x * 4.0 + 2.1),
+            1.00 + 0.07 * sin(N.x * 4.0 + 4.2)
+          );
+
+          // Studio softbox dual specular highlights (Hasselblad / Gentle Monster glass polish)
+          vec3 L1 = normalize(vec3(-0.62, 0.86, 0.74));
+          vec3 L2 = normalize(vec3(0.82, -0.45, 0.62));
+          float spec1 = pow(max(dot(reflect(-L1, N), V), 0.0), 120.0);
+          float spec2 = pow(max(dot(reflect(-L2, N), V), 0.0), 52.0);
+
+          float rimShadow = smoothstep(0.03, 0.36, ndv);
+          col *= mix(0.84, 1.05, rimShadow);
+          col = mix(col, prismEdge, fresnel * 0.78);
+          col += vec3(1.0, 0.995, 0.98) * spec1 * 1.35;
+          col += vec3(0.88, 0.96, 1.0) * spec2 * 0.40;
+
+          // True translucent optical glass: center stays airy & see-through while curved rims bend light densely
+          float glassAlpha = clamp(0.38 + fresnel * 0.60 + spec1 * 0.55, 0.38, 0.96);
+          gl_FragColor = vec4(col, glassAlpha);
+        }
+      `
+    });
+
+    const crystal = new THREE.Mesh(geometries[0], crystalMat);
+    scene.add(crystal);
+
+    // Subtle soft ambient ground shadow ellipse beneath crystal
+    const shadowGeo = new THREE.PlaneGeometry(3.1, 0.95);
+    const shadowMat = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+      fragmentShader: `
+        varying vec2 vUv;
+        void main(){
+          float d = length((vUv - 0.5) * vec2(2.0, 2.2));
+          float a = exp(-d * d * 3.6) * 0.14;
+          gl_FragColor = vec4(0.06, 0.06, 0.08, a);
+        }
+      `
+    });
+    const shadow = new THREE.Mesh(shadowGeo, shadowMat);
+    shadow.position.set(0, -1.62, -0.4);
+    scene.add(shadow);
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.position.z = w < 640 ? 12.2 : 6.2;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let activeW = 0, mixing = false, mixV = 0;
+    const targetRot = { x: 0.08, y: -0.14 };
+    const curRot = { x: 0.08, y: -0.14 };
+    const tMouse = new THREE.Vector2(0, 0);
+    const cMouse = new THREE.Vector2(0, 0);
+    let dragging = false, lastX = 0, lastY = 0;
+
+    function setWorld(idx) {
+      if (idx === activeW && !mixing) return;
+      uniforms.uTexA.value = texList[activeW];
+      uniforms.uTexB.value = texList[idx];
+      activeW = idx;
+      mixV = 0;
+      mixing = true;
+      const w = WORLDS[idx];
+      document.getElementById('cur-tag').textContent = w.tag;
+      document.getElementById('cur-coord').textContent = w.coord;
+      document.getElementById('cur-elev').textContent = w.elev;
+      document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('active', Number(b.dataset.w) === idx));
+    }
+
+    document.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => setWorld(Number(b.dataset.w))));
+    document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+      const s = Number(b.dataset.s);
+      crystal.geometry = geometries[s];
+      document.querySelectorAll('[data-s]').forEach(x => x.classList.toggle('active', Number(x.dataset.s) === s));
+    }));
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      const nx = (e.clientX / window.innerWidth) * 2 - 1;
+      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
+      tMouse.set(nx, ny);
+      if (dragging) {
+        targetRot.y += (e.clientX - lastX) * 0.008;
+        targetRot.x += (e.clientY - lastY) * 0.008;
+        lastX = e.clientX; lastY = e.clientY;
+      }
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      uniforms.uTime.value += dt;
+      cMouse.lerp(tMouse, 0.06);
+      uniforms.uMouse.value.copy(cMouse);
+
+      if (!dragging) {
+        targetRot.y += dt * 0.16;
+      }
+      curRot.x += (targetRot.x + cMouse.y * 0.38 - curRot.x) * 0.07;
+      curRot.y += (targetRot.y + cMouse.x * 0.45 - curRot.y) * 0.07;
+      crystal.rotation.set(curRot.x, curRot.y, Math.sin(uniforms.uTime.value * 0.4) * 0.08);
+      crystal.position.y = Math.sin(uniforms.uTime.value * 0.9) * 0.07;
+
+      if (mixing) {
+        mixV = Math.min(1.0, mixV + dt * 1.8);
+        uniforms.uMix.value = mixV;
+        if (mixV >= 1.0) {
+          uniforms.uTexA.value = texList[activeW];
+          uniforms.uMix.value = 0;
+          mixing = false;
+        }
+      }
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>
