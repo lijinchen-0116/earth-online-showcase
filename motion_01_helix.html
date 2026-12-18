@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f4f3ee" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — M1 · Crystal Prism Helix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #f4f3ee;
+      --ink: #0f0f12;
+      --muted: #585a64;
+      --dim: #8f919c;
+      --hair: rgba(15, 15, 18, 0.11);
+      --hair-s: rgba(15, 15, 18, 0.24);
+      --gold: #a67c32;
+    }
+    body.dark {
+      --bg: #050507;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.66);
+      --dim: rgba(245, 245, 241, 0.40);
+      --hair: rgba(245, 245, 241, 0.13);
+      --hair-s: rgba(245, 245, 241, 0.26);
+      --gold: #e7c58c;
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden; transition: background .45s ease, color .45s ease;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 62px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px);
+    }
+    .brand { text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.24em; }
+    .nav-r { display: flex; align-items: center; gap: 14px; }
+    .m-btn {
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 5px 11px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.1em; cursor: pointer;
+    }
+    .m-btn:hover { background: var(--ink); color: var(--bg); }
+    .lang-btn { border: 0; background: none; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+
+    .stage { position: relative; width: 100%; height: 100svh; overflow: hidden; cursor: grab; }
+    .stage:active { cursor: grabbing; }
+    #helix-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; }
+
+    /* Giant ghost architectural brand behind spiral */
+    .ghost-word {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(56px, 14.5vw, 224px); font-weight: 700; letter-spacing: -0.055em;
+      color: color-mix(in srgb, var(--ink) 7%, transparent); user-select: none;
+    }
+
+    /* Left Architectural Editorial Overlay */
+    .left-copy {
+      position: absolute; left: clamp(16px, 4vw, 52px); top: 88px; z-index: 10;
+      max-width: 500px; pointer-events: none;
+    }
+    .lc-k { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); display: block; margin-bottom: 12px; }
+    .left-copy h1 { font-size: clamp(30px, 3.6vw, 52px); font-weight: 400; line-height: 1.06; letter-spacing: -0.025em; }
+    .left-copy h1 em { font-style: italic; }
+    .left-copy p { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.66; max-width: 340px; }
+
+    /* Bottom Focus Readout & Controls */
+    .bot-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 18px clamp(16px, 4vw, 52px) 24px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .bot-bar > * { pointer-events: auto; }
+    .focus-card {
+      background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(18px);
+      border: 1px solid var(--hair); padding: 14px 18px; border-radius: 2px; min-width: 280px;
+    }
+    .focus-card small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 4px; }
+    .focus-card strong { display: block; font-size: 20px; font-weight: 400; line-height: 1.15; }
+    .focus-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .ctrls { display: flex; align-items: center; gap: 8px; }
+    .cbtn {
+      border: 1px solid var(--hair-s); background: color-mix(in srgb, var(--bg) 82%, transparent); color: var(--ink);
+      padding: 9px 14px; border-radius: 2px; font-size: 11px; letter-spacing: 0.1em; cursor: pointer;
+      backdrop-filter: blur(12px); transition: .18s;
+    }
+    .cbtn:hover { border-color: var(--ink); }
+    .cbtn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+    /* Dive Modal */
+    .dive {
+      position: fixed; inset: 0; z-index: 80; background: rgba(5, 5, 7, 0.94); backdrop-filter: blur(26px);
+      display: flex; align-items: center; justify-content: center; padding: clamp(16px, 4vw, 52px); color: #f5f5f1;
+    }
+    .dive-in { width: 100%; max-width: 1060px; display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 32px; align-items: center; }
+    .dive-pic { aspect-ratio: 16/10; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); }
+    .dive-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-txt small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: #e7c58c; margin-bottom: 10px; }
+    .dive-txt h2 { font-size: clamp(26px, 3vw, 42px); font-weight: 400; margin-bottom: 12px; }
+    .dive-txt p { font-size: 14px; color: rgba(245,245,241,0.72); line-height: 1.72; margin-bottom: 24px; }
+    .dbtn { background: #f5f5f1; color: #050507; border: 0; padding: 10px 20px; border-radius: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; cursor: pointer; }
+
+    @media (max-width: 900px) { .dive-in { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .left-copy {
+        top: 62px; left: 0; right: 0; max-width: none;
+        padding: 14px 18px 26px;
+        background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 86%, transparent) 64%, transparent 100%);
+      }
+      .left-copy h1 { font-size: 27px; }
+      .left-copy p { display: none; }
+      .focus-card { width: 100%; min-width: 0; padding: 11px 14px; }
+      .focus-card strong { font-size: 17px; }
+      .ctrls { width: 100%; }
+      .cbtn { flex: 1; text-align: center; padding: 8px 8px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#stage">MOCKLIFE</a>
+    <div class="nav-r">
+      <button type="button" class="m-btn mono" id="theme-btn">OBSIDIAN</button>
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="ghost-word syne">MOCKLIFE</div>
+    <canvas id="helix-gl"></canvas>
+
+    <div class="left-copy">
+      <span class="lc-k mono">SPATIAL HELIX · 12.6 KM ALTITUDE SPIRAL</span>
+      <h1 class="serif" data-i18n="Ascend the living<br /><em>Earth helix.</em>|沿水晶螺旋，<br /><em>攀登活体地球。</em>">沿水晶螺旋，<br /><em>攀登活体地球。</em></h1>
+      <p data-i18n="Fourteen beveled 3D glass portals ascend in perpetual spiral motion—drag or scroll to whip the helix and click any portal to step inside.|14 座倒角水晶地球门户沿三维螺旋持续旋升——滚动或拖拽甩动螺旋，点击任意悬浮门户即刻进入现场。">14 座倒角水晶地球门户沿三维螺旋持续旋升——滚动或拖拽甩动螺旋，点击任意悬浮门户即刻进入现场。</p>
+    </div>
+
+    <div class="bot-bar">
+      <div class="focus-card">
+        <small class="mono" id="f-meta">01 / 14 · +8,848M · 27.988°N</small>
+        <strong class="serif" id="f-title">珠穆朗玛峰 · 平流层刃脊</strong>
+        <span id="f-sub">从昆布冰瀑一路攀登至 8,848 米绝顶。</span>
+      </div>
+      <div class="ctrls mono">
+        <button type="button" class="cbtn" id="btn-up">↑ ASCEND</button>
+        <button type="button" class="cbtn" id="btn-down">↓ DESCEND</button>
+        <button type="button" class="cbtn pri" id="btn-enter" data-i18n="ENTER ↗|进入空间 ↗">进入空间 ↗</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="dive" id="dive" hidden>
+    <div class="dive-in">
+      <div class="dive-pic"><img id="d-img" src="./assets_r3/everest_obsidian.webp" alt="" /></div>
+      <div class="dive-txt">
+        <small class="mono" id="d-meta"></small>
+        <h2 class="serif" id="d-title"></h2>
+        <p id="d-desc"></p>
+        <button type="button" class="dbtn mono" id="d-close">RETURN TO HELIX [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const WORLDS = [
+      { zh: '珠穆朗玛峰 · 平流层刃脊', en: 'Mount Everest · Obsidian Ridge', meta: '+8,848M · 27.988°N', subZh: '从昆布冰瀑一路攀登至 8,848 米绝顶。', subEn: 'Climb from Khumbu Icefall to the 8,848m summit crest.', img: './assets_r3/everest_obsidian.webp' },
+      { zh: '西巴丹与塔布汉 · 珊瑚浅滩', en: 'Tabuhan & Sipadan · Coral Shoals', meta: '-18M · 04.114°N', subZh: '翡翠沙洲直落深蓝海崖与日光珊瑚礁群。', subEn: 'Emerald sandbars dropping into sunlit coral sanctuaries.', img: './assets_r3/aerial_coral.webp' },
+      { zh: '约旦佩特拉 · 玫瑰砂岩光柱', en: 'Petra Siq · Carved Sunlight', meta: '+810M · 30.328°N', subZh: '百米玫瑰砂岩峭壁间斜射的金色光束。', subEn: 'Towering rose sandstone monoliths carved by golden shafts.', img: './assets_r3/petra_prism.webp' },
+      { zh: '南极尼科港 · 镜面冰原', en: 'Neko Harbour · Mirror Glacier', meta: '+4M · 64.841°S', subZh: '玄武岩峡湾平静倒映巨型南极冰墙。', subEn: 'Sculpted Antarctic icebergs mirrored over obsidian fjord water.', img: './assets_r3/glacier_monolith.webp' },
+      { zh: '北大西洋 · 泰坦尼克深海', en: 'North Atlantic · Titanic Abyss', meta: '-3,800M · 41.726°N', subZh: '阳光止步的三千八百米幽暗深海探照光柱。', subEn: '3,800m beneath the ocean surface under volumetric beams.', img: './assets_r3/abyss_beam.webp' },
+      { zh: '近地轨道 · 日蚀地球弧线', en: 'Low Earth Orbit · Solar Eclipse', meta: '408 KM LEO · 52 WORLDS', subZh: '从太空凝望整颗真实地球并锁定任意坐标。', subEn: 'Observe the living planet from orbit before diving down.', img: './assets_r3/orbital_eclipse.webp' },
+      { zh: '意大利多洛米蒂 · 白云石峰林', en: 'Dolomites · Seceda Massif', meta: '+2,519M · 46.599°N', subZh: '阿尔卑斯锯齿白云石岩峰与高山草甸。', subEn: 'Iconic jagged Alpine walls rising over Tyrol meadows.', img: './assets_mocklife/dolomites.webp' },
+      { zh: '挪威罗弗敦 · 北极峡湾', en: 'Lofoten · Arctic Granite Fjord', meta: '+12M · 67.932°N', subZh: '北极圈内花岗岩尖峰与深蓝海峡。', subEn: 'Arctic granite peaks plunging directly into Norwegian fjords.', img: './assets_mocklife/lofoten.webp' },
+      { zh: '法罗群岛 · 加萨达鲁悬崖', en: 'Gasadalur · Faroe Sea Cliff', meta: '+78M · 62.106°N', subZh: '北大西洋风暴岸线与直落入海的悬崖瀑布。', subEn: 'Dramatic North Atlantic sea cliffs with ocean waterfall.', img: './assets_mocklife/gasadalur.webp' },
+      { zh: '法国霞慕尼 · 勃朗峰冰谷', en: 'Chamonix · Mont Blanc Valley', meta: '+1,035M · 45.923°N', subZh: '阿尔卑斯最高冰川雪脊与翠绿山谷。', subEn: 'Glacial ridges towering over the emerald valley of Mont Blanc.', img: './assets_mocklife/chamonix.webp' },
+      { zh: '京都鸭川 · 暮色古街', en: 'Kyoto · Kamogawa Dusk', meta: '+52M · 35.011°N', subZh: '细雨与暖灯交织的京都古街与河畔手记。', subEn: 'Walk timber Kyoto facades along dusk-lit riverbanks.', img: './assets_mocklife/kyoto.webp' },
+      { zh: '意大利威尼斯 · 泻湖运河', en: 'Venice · Lagoon Canals', meta: '+1M · 45.440°N', subZh: '水波反光与文艺复兴石桥之间的自由漫步。', subEn: 'Wander across Venetian bridges and shimmering lagoons.', img: './assets_mocklife/venice.webp' },
+      { zh: '马尔代夫 · 索尼娃贾尼环礁', en: 'Maldives · Soneva Jani', meta: '+1M · 05.716°N', subZh: '印度洋玻璃海水之上的水上长廊。', subEn: 'Overwater pavilions suspended over turquoise lagoons.', img: './assets_mocklife/maldives.webp' },
+      { zh: '美国羚羊峡谷 · 砂岩光波', en: 'Antelope Canyon · Red Wave', meta: '+1,120M · 36.861°N', subZh: '流线型砂岩光影通道，真实空间穿梭。', subEn: 'Sculpted red sandstone chambers glowing in desert light.', img: './assets_mocklife/antelope.webp' },
+    ];
+
+    const canvas = document.getElementById('helix-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    camera.position.set(0, 0.2, 9.6);
+
+    const helixGroup = new THREE.Group();
+    scene.add(helixGroup);
+
+    // Central brushed chrome architectural spine + helical guide thread
+    const spineMat = new THREE.MeshBasicMaterial({ color: 0x1a1b20, transparent: true, opacity: 0.18 });
+    const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 16, 16), spineMat);
+    helixGroup.add(spine);
+
+    const helixCurvePts = [];
+    for (let i = 0; i <= 200; i++) {
+      const t = (i / 200 - 0.5) * 14.0;
+      const a = t * 1.15;
+      helixCurvePts.push(new THREE.Vector3(Math.cos(a) * 2.55, t, Math.sin(a) * 2.55));
+    }
+    const threadMat = new THREE.LineBasicMaterial({ color: 0xa67c32, transparent: true, opacity: 0.34 });
+    helixGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(helixCurvePts), threadMat));
+
+    const loader = new THREE.TextureLoader();
+    const N = WORLDS.length;
+    const SPAN_Y = 14.0;
+    const RADIUS = 2.65;
+    const slabs = [];
+    const slabGeo = new THREE.BoxGeometry(2.35, 1.48, 0.085);
+
+    WORLDS.forEach((w, idx) => {
+      const tex = loader.load(w.img);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      const edgeMat = new THREE.MeshBasicMaterial({ color: 0xd4d0c5, transparent: true, opacity: 0.72 });
+      const faceMat = new THREE.MeshBasicMaterial({ map: tex });
+      const mesh = new THREE.Mesh(slabGeo, [edgeMat, edgeMat, edgeMat, edgeMat, faceMat, faceMat]);
+      const frame = new THREE.LineSegments(
+        new THREE.EdgesGeometry(slabGeo),
+        new THREE.LineBasicMaterial({ color: 0x141518, transparent: true, opacity: 0.25 })
+      );
+      mesh.add(frame);
+      mesh.userData = { idx, edgeMat, frame };
+      helixGroup.add(mesh);
+      slabs.push(mesh);
+    });
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.position.z = w < 640 ? 12.8 : 8.6;
+      helixGroup.position.x = w < 640 ? 0.0 : 0.85;
+      helixGroup.position.y = w < 640 ? -0.45 : 0.0;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let scrollPos = 0, targetScroll = 0, vel = 0;
+    let dragging = false, lastY = 0, downX = 0, downY = 0;
+    let focusIdx = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    const mouse = new THREE.Vector2(0, 0);
+    const raycaster = new THREE.Raycaster();
+
+    function updateReadout(idx) {
+      focusIdx = idx;
+      const w = WORLDS[idx];
+      document.getElementById('f-meta').textContent = `${String(idx + 1).padStart(2, '0')} / ${N} · ${w.meta}`;
+      document.getElementById('f-title').textContent = lang === 'en' ? w.en : w.zh;
+      document.getElementById('f-sub').textContent = lang === 'en' ? w.subEn : w.subZh;
+    }
+
+    const dive = document.getElementById('dive');
+    function openDive(idx) {
+      const w = WORLDS[idx];
+      document.getElementById('d-img').src = w.img;
+      document.getElementById('d-meta').textContent = `${String(idx + 1).padStart(2, '0')} / 52 · ${w.meta}`;
+      document.getElementById('d-title').textContent = lang === 'en' ? w.en : w.zh;
+      document.getElementById('d-desc').textContent = lang === 'en' ? w.subEn : w.subZh;
+      dive.hidden = false;
+    }
+    function closeDive() { dive.hidden = true; }
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lastY = e.clientY; downX = e.clientX; downY = e.clientY; });
+    window.addEventListener('pointermove', e => {
+      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (dragging) {
+        targetScroll += (e.clientY - lastY) * 0.018;
+        lastY = e.clientY;
+      }
+    });
+    window.addEventListener('pointerup', e => {
+      if (!dragging) return;
+      dragging = false;
+      if (Math.hypot(e.clientX - downX, e.clientY - downY) < 6) {
+        raycaster.setFromCamera(mouse, camera);
+        const hits = raycaster.intersectObjects(slabs);
+        if (hits.length) openDive(hits[0].object.userData.idx);
+      }
+    });
+    window.addEventListener('wheel', e => {
+      if (!dive.hidden) return;
+      targetScroll += e.deltaY * 0.005;
+    }, { passive: true });
+
+    document.getElementById('btn-up').addEventListener('click', () => { targetScroll -= 1.0; });
+    document.getElementById('btn-down').addEventListener('click', () => { targetScroll += 1.0; });
+    document.getElementById('btn-enter').addEventListener('click', () => openDive(focusIdx));
+    document.getElementById('d-close').addEventListener('click', closeDive);
+    dive.addEventListener('click', e => { if (e.target === dive) closeDive(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !dive.hidden) closeDive(); });
+
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const dark = document.body.classList.toggle('dark');
+      themeBtn.textContent = dark ? 'ALABASTER' : 'OBSIDIAN';
+      spineMat.color.setHex(dark ? 0xf5f5f1 : 0x1a1b20);
+      threadMat.color.setHex(dark ? 0xe7c58c : 0xa67c32);
+      slabs.forEach(s => {
+        s.userData.edgeMat.color.setHex(dark ? 0x262830 : 0xd4d0c5);
+        s.userData.frame.material.color.setHex(dark ? 0xf5f5f1 : 0x141518);
+      });
+    });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      if (!dragging && dive.hidden) targetScroll += dt * 0.34;
+
+      const prev = scrollPos;
+      scrollPos += (targetScroll - scrollPos) * 0.085;
+      vel = scrollPos - prev;
+
+      let bestIdx = 0, bestDist = 999;
+      slabs.forEach((m, i) => {
+        // Seamless vertical wrap along the 3D helix!
+        let norm = ((i + scrollPos) % N + N) % N;
+        let y = (norm / N - 0.5) * SPAN_Y;
+        const angle = y * 1.15;
+        const distCenter = Math.abs(y);
+        const pop = Math.exp(-distCenter * distCenter * 0.45);
+
+        const r = RADIUS + pop * 0.95;
+        m.position.set(Math.sin(angle) * r, y, Math.cos(angle) * r);
+        // Smoothly turn front-most slab to face the viewer cleanly while spiral slabs follow tangent
+        const targetYaw = angle * (1.0 - pop * 0.72);
+        m.rotation.set(vel * 1.6, targetYaw, -vel * 0.8);
+        const sc = 0.86 + pop * 0.34;
+        m.scale.set(sc, sc, sc);
+
+        if (distCenter < bestDist) { bestDist = distCenter; bestIdx = i; }
+      });
+      if (bestIdx !== focusIdx) updateReadout(bestIdx);
+
+      helixGroup.rotation.y += (mouse.x * 0.25 - helixGroup.rotation.y) * 0.05;
+      helixGroup.rotation.x += (mouse.y * 0.14 - helixGroup.rotation.x) * 0.05;
+      renderer.render(scene, camera);
+    }
+    updateReadout(0);
+    tick();
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+      updateReadout(focusIdx);
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>

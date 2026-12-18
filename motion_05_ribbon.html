@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#050507" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — M5 · 3D Portal Wave Ribbon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #050507;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.68);
+      --dim: rgba(245, 245, 241, 0.42);
+      --hair: rgba(245, 245, 241, 0.13);
+      --hair-s: rgba(245, 245, 241, 0.28);
+      --gold: #e7c58c;
+      --ghost: rgba(245, 245, 241, 0.055);
+    }
+    body.light {
+      --bg: #f3f2ed;
+      --ink: #0f0f12;
+      --muted: #585a64;
+      --dim: #8f919c;
+      --hair: rgba(15, 15, 18, 0.11);
+      --hair-s: rgba(15, 15, 18, 0.26);
+      --gold: #9a6c1d;
+      --ghost: rgba(15, 15, 18, 0.06);
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+      transition: background .45s ease, color .45s ease;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 62px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px);
+    }
+    .brand { text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.24em; }
+    .nav-r { display: flex; align-items: center; gap: 14px; }
+    .m-btn {
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 5px 11px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.1em; cursor: pointer;
+      transition: .18s;
+    }
+    .m-btn:hover { background: var(--ink); color: var(--bg); }
+    .lang-btn { border: 0; background: none; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+    .lang-btn:hover { color: var(--ink); }
+
+    .stage { position: relative; width: 100%; height: 100svh; overflow: hidden; cursor: grab; }
+    .stage:active { cursor: grabbing; }
+    #ribbon-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; }
+
+    /* Subtle horizon specular aura & ghost brand */
+    .stage-aura {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background:
+        radial-gradient(62% 34% at 50% 60%, rgba(231, 197, 140, 0.085), transparent 72%),
+        radial-gradient(50% 42% at 50% 35%, rgba(120, 165, 255, 0.05), transparent 74%);
+      transition: opacity .45s ease;
+    }
+    body.light .stage-aura { opacity: 0.35; }
+    .ghost-word {
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      padding-bottom: 12vh;
+      font-size: clamp(58px, 15.5vw, 240px); font-weight: 700; letter-spacing: -0.055em;
+      color: var(--ghost); user-select: none;
+    }
+
+    /* Upper-left Editorial Headline */
+    .head-copy {
+      position: absolute; left: clamp(16px, 4vw, 52px); top: 82px; z-index: 10;
+      max-width: 580px; pointer-events: none;
+    }
+    .hc-k { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); display: block; margin-bottom: 10px; }
+    .head-copy h1 { font-size: clamp(28px, 3.4vw, 48px); font-weight: 400; line-height: 1.06; letter-spacing: -0.025em; }
+    .head-copy h1 em { font-style: italic; }
+
+    /* Upper-right live telemetry counter */
+    .wave-stat {
+      position: absolute; right: clamp(16px, 4vw, 52px); top: 88px; z-index: 10;
+      text-align: right; pointer-events: none;
+    }
+    .wave-stat strong { display: block; font-size: 11px; letter-spacing: 0.16em; color: var(--ink); font-weight: 500; }
+    .wave-stat span { display: block; font-size: 10px; letter-spacing: 0.14em; color: var(--dim); margin-top: 4px; }
+
+    /* Bottom Focus Bar */
+    .bot-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 16px clamp(16px, 4vw, 52px) 24px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .bot-bar > * { pointer-events: auto; }
+    .focus-card {
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      backdrop-filter: blur(18px);
+      border: 1px solid var(--hair);
+      padding: 13px 18px; border-radius: 2px; min-width: 300px;
+    }
+    .focus-card small { display: block; font-size: 10px; letter-spacing: 0.16em; color: var(--gold); margin-bottom: 4px; }
+    .focus-card strong { display: block; font-size: 20px; font-weight: 400; line-height: 1.15; }
+    .focus-card span { display: block; font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    .ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+    .cbtn {
+      border: 1px solid var(--hair-s);
+      background: color-mix(in srgb, var(--bg) 78%, transparent);
+      color: var(--ink);
+      padding: 9px 14px; border-radius: 2px; font-size: 11px; letter-spacing: 0.1em;
+      cursor: pointer; backdrop-filter: blur(12px); transition: .18s; white-space: nowrap;
+    }
+    .cbtn:hover { border-color: var(--ink); }
+    .cbtn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+    /* Lightbox Dive Modal */
+    .dive {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(5, 5, 7, 0.94); backdrop-filter: blur(26px);
+      display: flex; align-items: center; justify-content: center;
+      padding: clamp(16px, 4vw, 52px); color: #f5f5f1;
+    }
+    .dive-in { width: 100%; max-width: 1060px; display: grid; grid-template-columns: 1.45fr 0.75fr; gap: 32px; align-items: center; }
+    .dive-pic { aspect-ratio: 16/10; overflow: hidden; border: 1px solid rgba(255,255,255,0.18); background: #0a0a0c; }
+    .dive-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-txt small { display: block; font-size: 10.5px; letter-spacing: 0.18em; color: #e7c58c; margin-bottom: 10px; }
+    .dive-txt h2 { font-size: clamp(26px, 3vw, 42px); font-weight: 400; margin-bottom: 12px; }
+    .dive-txt p { font-size: 14px; color: rgba(245,245,241,0.72); line-height: 1.72; margin-bottom: 24px; }
+    .dbtn { background: #f5f5f1; color: #050507; border: 0; padding: 10px 20px; border-radius: 2px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; cursor: pointer; }
+
+    @media (max-width: 900px) {
+      .dive-in { grid-template-columns: 1fr; }
+      .wave-stat { display: none; }
+    }
+    @media (max-width: 640px) {
+      .head-copy { top: 72px; right: 16px; max-width: none; }
+      .head-copy h1 { font-size: 25px; }
+      .focus-card { width: 100%; min-width: 0; padding: 11px 14px; }
+      .focus-card strong { font-size: 17px; }
+      .ctrls {
+        width: 100%; display: grid; grid-template-columns: auto 1fr auto auto; gap: 6px;
+      }
+      .cbtn { padding: 8px 9px; font-size: 10px; letter-spacing: 0.06em; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#stage">MOCKLIFE</a>
+    <div class="nav-r">
+      <button type="button" class="m-btn mono" id="theme-btn">ALABASTER</button>
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="stage-aura"></div>
+    <div class="ghost-word syne">MOCKLIFE</div>
+    <canvas id="ribbon-gl"></canvas>
+
+    <div class="head-copy">
+      <span class="hc-k mono">SPATIAL WAVE RIBBON · REAL-TIME MIRROR STAGE</span>
+      <h1 class="serif" data-i18n="Surf the silk wave<br /><em>of living worlds.</em>|沿镜面空间光带，<br /><em>滑行穿过真实世界。</em>">沿镜面空间光带，<br /><em>滑行穿过真实世界。</em></h1>
+    </div>
+
+    <div class="wave-stat mono">
+      <strong id="ws-idx">PORTAL 01 / 10</strong>
+      <span id="ws-vel">WAVE VELOCITY · 0.24 M/S</span>
+    </div>
+
+    <div class="bot-bar">
+      <div class="focus-card">
+        <small class="mono" id="f-meta">01 / 10 · +8,848M · 27.988°N</small>
+        <strong class="serif" id="f-title">珠穆朗玛峰 · 平流层刃脊</strong>
+        <span id="f-sub">十座曲面玻璃门户沿三维 S 形光带滑行，点击任意画面直入现场。</span>
+      </div>
+      <div class="ctrls mono">
+        <button type="button" class="cbtn" id="btn-prev">← PREV</button>
+        <button type="button" class="cbtn" id="btn-surge">SURGE ≋</button>
+        <button type="button" class="cbtn" id="btn-next">NEXT →</button>
+        <button type="button" class="cbtn pri" id="btn-enter" data-i18n="ENTER ↗|进入空间 ↗">进入空间 ↗</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="dive" id="dive" hidden>
+    <div class="dive-in">
+      <div class="dive-pic"><img id="d-img" src="./assets_r3/everest_obsidian.webp" alt="" /></div>
+      <div class="dive-txt">
+        <small class="mono" id="d-meta"></small>
+        <h2 class="serif" id="d-title"></h2>
+        <p id="d-desc"></p>
+        <button type="button" class="dbtn mono" id="d-close">RETURN TO RIBBON [ESC]</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const WORLDS = [
+      { zh: '珠穆朗玛峰 · 平流层刃脊', en: 'Mount Everest · Obsidian Ridge', meta: '+8,848M · 27.988°N', subZh: '高海拔雪脊与平流层微光，在弯曲光学玻璃中自由穿行。', subEn: 'Stratospheric summit ridge rippling across curved optical glass.', img: './assets_r3/everest_obsidian.webp' },
+      { zh: '南极冰川 · 极光独石', en: 'Antarctic Glacier · Monolith', meta: '+120M · 64.825°S', subZh: '极寒蓝冰断面折射出真实水雾与镜面倒影。', subEn: 'Crystalline glacial facade suspended above a dark mirror floor.', img: './assets_r3/glacier_monolith.webp' },
+      { zh: '深海海渊 · 竖向天光', en: 'Pacific Abyss · Solar Shaft', meta: '-3,800M · 11.373°N', subZh: '潜入四千米深蓝海谷，迎面穿过一束液态天光。', subEn: 'Descend 3,800m into luminous cobalt depth.', img: './assets_r3/abyss_beam.webp' },
+      { zh: '近地轨道 · 日蚀晨昏线', en: 'Orbital Eclipse · Low Earth', meta: '+408KM · ORBITAL', subZh: '从外太空回望地球大气层金边与城市灯火。', subEn: 'Watch the golden orbital terminator sweep across Earth.', img: './assets_r3/orbital_eclipse.webp' },
+      { zh: '佩特拉玫瑰峡谷 · 棱镜光廊', en: 'Petra Canyon · Prism Corridor', meta: '+810M · 30.328°N', subZh: '两千年玫瑰岩壁切割出戏剧性的午后光束。', subEn: 'Two-millennia rose sandstone slicing shafts of desert sunlight.', img: './assets_r3/petra_prism.webp' },
+      { zh: '大堡礁珊瑚环 · 翡翠航拍', en: 'Coral Atoll · Emerald Ring', meta: '+15M · 18.287°S', subZh: '悬浮于澄澈环礁上空，俯瞰生机流动的珊瑚海。', subEn: 'Glide above living turquoise coral atolls.', img: './assets_r3/aerial_coral.webp' },
+      { zh: '多洛米蒂 · 云海三尖峰', en: 'Dolomites · Cloud Ridges', meta: '+2,999M · 46.618°N', subZh: '白云岩孤峰从阿尔卑斯晨雾中破云而出。', subEn: 'Limestone spires emerging through alpine dawn mist.', img: './assets_mocklife/dolomites.webp' },
+      { zh: '罗弗敦群岛 · 极圈峡湾', en: 'Lofoten · Arctic Fjord', meta: '+420M · 68.208°N', subZh: '北极圈花岗岩绝壁与镜面寒海的交界。', subEn: 'Arctic granite cliffs reflected in crystalline Nordic water.', img: './assets_mocklife/lofoten.webp' },
+      { zh: '霞慕尼 · 勃朗峰冰原', en: 'Chamonix · Mont Blanc', meta: '+3,842M · 45.879°N', subZh: '站在南针峰悬崖栈道，直面欧洲之巅。', subEn: 'Stand along the Aiguille du Midi snow ridge.', img: './assets_mocklife/chamonix.webp' },
+      { zh: '威尼斯 · 水城运河黄昏', en: 'Venice · Grand Canal Dusk', meta: '+2M · 45.440°N', subZh: '水波摇曳间，漫步在泻湖古建筑群之中。', subEn: 'Drift through historic lagoon architecture at twilight.', img: './assets_mocklife/venice.webp' }
+    ];
+
+    const canvas = document.getElementById('ribbon-gl');
+    const stageEl = document.getElementById('stage');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(44, 1, 0.1, 80);
+
+    const worldRoot = new THREE.Group();
+    scene.add(worldRoot);
+
+    // Subtle glossy horizon mirror floor plane + fine architectural grid line
+    const floorGeo = new THREE.PlaneGeometry(46, 26);
+    const floorMat = new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: {
+        uLight: { value: 0.0 },
+        uTime: { value: 0.0 }
+      },
+      vertexShader: `
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform float uLight;
+        uniform float uTime;
+        varying vec2 vUv;
+        void main() {
+          vec2 p = vUv - 0.5;
+          float radial = exp(-dot(p * vec2(1.4, 2.2), p * vec2(1.4, 2.2)) * 4.5);
+          // subtle specular sheen line along horizon
+          float line = smoothstep(0.012, 0.0, abs(vUv.y - 0.5));
+          vec3 darkCol = mix(vec3(0.05, 0.055, 0.075), vec3(0.90, 0.77, 0.55), line * 0.45);
+          vec3 lightCol = mix(vec3(0.76, 0.75, 0.72), vec3(0.60, 0.44, 0.16), line * 0.35);
+          vec3 col = mix(darkCol, lightCol, uLight);
+          float alpha = radial * (uLight > 0.5 ? 0.16 : 0.34) + line * radial * 0.22;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+    floorMesh.rotation.x = -Math.PI * 0.5;
+    floorMesh.position.set(0, -1.62, -1.0);
+    worldRoot.add(floorMesh);
+
+    // Continuous sweeping golden wave filament threading through the portals
+    const FILAMENT_PTS = 120;
+    const filamentPositions = new Float32Array(FILAMENT_PTS * 3);
+    const filamentGeo = new THREE.BufferGeometry();
+    filamentGeo.setAttribute('position', new THREE.BufferAttribute(filamentPositions, 3));
+    const filamentMat = new THREE.LineBasicMaterial({ color: 0xe7c58c, transparent: true, opacity: 0.48 });
+    const filamentLine = new THREE.Line(filamentGeo, filamentMat);
+    worldRoot.add(filamentLine);
+
+    // Second parallel silver-ice harmonic wave thread
+    const filament2Pos = new Float32Array(FILAMENT_PTS * 3);
+    const filament2Geo = new THREE.BufferGeometry();
+    filament2Geo.setAttribute('position', new THREE.BufferAttribute(filament2Pos, 3));
+    const filament2Mat = new THREE.LineBasicMaterial({ color: 0x99b8ff, transparent: true, opacity: 0.28 });
+    const filament2Line = new THREE.Line(filament2Geo, filament2Mat);
+    worldRoot.add(filament2Line);
+
+    // Shared high-subdivision plane geometry for silk-rippling curved glass slabs
+    const slabGeo = new THREE.PlaneGeometry(3.55, 2.22, 34, 20);
+    const loader = new THREE.TextureLoader();
+
+    const portalVert = `
+      uniform float uTime;
+      uniform float uVel;
+      uniform float uPhase;
+      uniform float uFocus;
+      uniform float uSurge;
+      uniform float uReflect;
+      varying vec2 vUv;
+      varying float vFresnel;
+      varying float vBend;
+      void main() {
+        vUv = uv;
+        vec3 pos = position;
+        // Concave optical lens arch + continuous silk wave breathing
+        float nx = (uv.x - 0.5) * 2.0;
+        float ny = (uv.y - 0.5) * 2.0;
+        float wave = sin(nx * 2.3 + uTime * 1.65 + uPhase) * (0.095 + uSurge * 0.16);
+        float velBend = -(nx * nx) * clamp(uVel * 0.55, -0.45, 0.45);
+        float arch = (1.0 - nx * nx) * 0.14;
+        pos.z += arch + wave + velBend;
+        // Subtle vertical silk shear on fast flick
+        pos.y += sin(nx * 1.8 - uTime * 1.3 + uPhase) * (0.045 + uSurge * 0.08);
+        if (uReflect > 0.5) {
+          // Soft water-surface ripple in the obsidian mirror reflection
+          pos.z += sin(ny * 7.0 + uTime * 2.6 + uPhase) * 0.045;
+        }
+        vBend = wave + velBend;
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        vec3 viewDir = normalize(-mvPos.xyz);
+        vec3 nrm = normalize(normalMatrix * normalize(vec3(-nx * 0.25, -ny * 0.12, 1.0)));
+        vFresnel = pow(1.0 - clamp(abs(dot(viewDir, nrm)), 0.0, 1.0), 2.2);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `;
+
+    const portalFrag = `
+      uniform sampler2D uTex;
+      uniform float uFocus;
+      uniform float uVel;
+      uniform float uReflect;
+      uniform float uLight;
+      uniform float uTime;
+      varying vec2 vUv;
+      varying float vFresnel;
+      varying float vBend;
+
+      void main() {
+        vec2 uv = vUv;
+        if (uReflect > 0.5) {
+          uv.y = 1.0 - uv.y;
+          uv.x += sin(uv.y * 24.0 + uTime * 2.8) * 0.004;
+        }
+        // Subtle optical RGB prism dispersion proportional to scroll speed & Fresnel edge
+        float shift = clamp(abs(uVel) * 0.0085 + vFresnel * 0.0045, 0.0, 0.016);
+        vec3 col;
+        col.r = texture2D(uTex, clamp(uv + vec2(shift, 0.0), 0.002, 0.998)).r;
+        col.g = texture2D(uTex, clamp(uv, 0.002, 0.998)).g;
+        col.b = texture2D(uTex, clamp(uv - vec2(shift, 0.0), 0.002, 0.998)).b;
+
+        // Crisp photographic brilliance on center portal, cinematic depth dimming on distant portals
+        float bright = mix(0.68, 1.08, uFocus);
+        col *= bright;
+
+        // Diagonal travelling specular glass glint
+        float glint = smoothstep(0.92, 1.0, sin((uv.x * 1.4 - uv.y * 0.8) * 3.8 - uTime * 0.9));
+        col += vec3(0.98, 0.94, 0.86) * (vFresnel * 0.24 + glint * 0.08 * (0.4 + uFocus * 0.6));
+
+        // Razor-sharp optical beveled glass rim (chamfered champagne/platinum border)
+        vec2 edgeDist = min(vUv, 1.0 - vUv);
+        float border = 1.0 - smoothstep(0.005, 0.014, min(edgeDist.x * 1.55, edgeDist.y));
+        float innerGlow = 1.0 - smoothstep(0.012, 0.055, min(edgeDist.x * 1.55, edgeDist.y));
+        vec3 rimCol = mix(vec3(0.86, 0.89, 0.96), vec3(0.94, 0.82, 0.60), uFocus);
+        if (uLight > 0.5) {
+          rimCol = mix(vec3(0.28, 0.30, 0.35), vec3(0.68, 0.49, 0.18), uFocus);
+        }
+        col = mix(col, rimCol, border * 0.88);
+        col += rimCol * innerGlow * 0.14;
+
+        float alpha = 0.97;
+        if (uReflect > 0.5) {
+          // Graceful mirror fade downward into the obsidian floor
+          float mirrorFade = pow(clamp(vUv.y, 0.0, 1.0), 1.35);
+          col *= mix(0.45, 0.72, uFocus);
+          alpha = mirrorFade * (uLight > 0.5 ? 0.30 : 0.62) * mix(0.60, 1.0, uFocus);
+        }
+        gl_FragColor = vec4(col, alpha);
+      }
+    `;
+
+    const COUNT = WORLDS.length;
+    const SPACING = 3.92;
+    const TOTAL_LEN = COUNT * SPACING;
+    const portals = [];
+    const pickTargets = [];
+
+    WORLDS.forEach((w, idx) => {
+      const tex = loader.load(w.img);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = 8;
+
+      const mat = new THREE.ShaderMaterial({
+        vertexShader: portalVert,
+        fragmentShader: portalFrag,
+        transparent: true,
+        side: THREE.DoubleSide,
+        uniforms: {
+          uTex: { value: tex },
+          uTime: { value: 0 },
+          uVel: { value: 0 },
+          uPhase: { value: idx * 0.72 },
+          uFocus: { value: 0 },
+          uSurge: { value: 0 },
+          uReflect: { value: 0 },
+          uLight: { value: 0 }
+        }
+      });
+      const mesh = new THREE.Mesh(slabGeo, mat);
+      mesh.userData.index = idx;
+      worldRoot.add(mesh);
+      pickTargets.push(mesh);
+
+      // Synchronized glossy stage floor reflection slab
+      const refMat = mat.clone();
+      refMat.uniforms = {
+        uTex: { value: tex },
+        uTime: { value: 0 },
+        uVel: { value: 0 },
+        uPhase: { value: idx * 0.72 },
+        uFocus: { value: 0 },
+        uSurge: { value: 0 },
+        uReflect: { value: 1 },
+        uLight: { value: 0 }
+      };
+      refMat.depthWrite = false;
+      const refMesh = new THREE.Mesh(slabGeo, refMat);
+      worldRoot.add(refMesh);
+
+      portals.push({ mesh, mat, refMesh, refMat, idx });
+    });
+
+    // State & smooth physics
+    let scrollPos = 0.0;
+    let targetScroll = 0.0;
+    let scrollVel = 0.0;
+    let surgePower = 0.0;
+    let pointerX = 0, pointerY = 0;
+    let smoothPX = 0, smoothPY = 0;
+    let dragging = false, dragMoved = 0, lastX = 0;
+    let activeIdx = 0;
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    let lightMode = false;
+
+    const fMeta = document.getElementById('f-meta');
+    const fTitle = document.getElementById('f-title');
+    const fSub = document.getElementById('f-sub');
+    const wsIdx = document.getElementById('ws-idx');
+    const wsVel = document.getElementById('ws-vel');
+
+    function updateReadout(idx) {
+      activeIdx = idx;
+      const w = WORLDS[idx];
+      const num = String(idx + 1).padStart(2, '0');
+      fMeta.textContent = `${num} / ${COUNT} · ${w.meta}`;
+      fTitle.textContent = lang === 'en' ? w.en : w.zh;
+      fSub.textContent = lang === 'en' ? w.subEn : w.subZh;
+      wsIdx.textContent = `PORTAL ${num} / ${COUNT}`;
+    }
+
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const [en, zh] = el.getAttribute('data-i18n').split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      updateReadout(activeIdx);
+      if (!document.getElementById('dive').hidden) openDive(activeIdx);
+    }
+
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'en' ? 'zh' : 'en'));
+    window.addEventListener('message', (e) => {
+      if (e.data && (e.data.lang === 'en' || e.data.lang === 'zh')) applyLang(e.data.lang);
+    });
+
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      lightMode = !lightMode;
+      document.body.classList.toggle('light', lightMode);
+      themeBtn.textContent = lightMode ? 'OBSIDIAN' : 'ALABASTER';
+      floorMat.uniforms.uLight.value = lightMode ? 1.0 : 0.0;
+      filamentMat.color.setHex(lightMode ? 0x9a6c1d : 0xe7c58c);
+      filament2Mat.color.setHex(lightMode ? 0x475569 : 0x99b8ff);
+      portals.forEach((p) => {
+        p.mat.uniforms.uLight.value = lightMode ? 1.0 : 0.0;
+        p.refMat.uniforms.uLight.value = lightMode ? 1.0 : 0.0;
+      });
+    });
+
+    // Dive Lightbox
+    const diveEl = document.getElementById('dive');
+    function openDive(idx) {
+      const w = WORLDS[idx];
+      document.getElementById('d-img').src = w.img;
+      document.getElementById('d-meta').textContent = `${String(idx + 1).padStart(2, '0')} / ${COUNT} · ${w.meta}`;
+      document.getElementById('d-title').textContent = lang === 'en' ? w.en : w.zh;
+      document.getElementById('d-desc').textContent = lang === 'en' ? w.subEn : w.subZh;
+      diveEl.hidden = false;
+    }
+    document.getElementById('btn-enter').addEventListener('click', () => openDive(activeIdx));
+    document.getElementById('d-close').addEventListener('click', () => { diveEl.hidden = true; });
+    diveEl.addEventListener('click', (e) => { if (e.target === diveEl) diveEl.hidden = true; });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') diveEl.hidden = true;
+      if (e.key === 'ArrowRight') targetScroll += SPACING;
+      if (e.key === 'ArrowLeft') targetScroll -= SPACING;
+    });
+
+    document.getElementById('btn-prev').addEventListener('click', () => { targetScroll -= SPACING; surgePower = Math.min(1.0, surgePower + 0.45); });
+    document.getElementById('btn-next').addEventListener('click', () => { targetScroll += SPACING; surgePower = Math.min(1.0, surgePower + 0.45); });
+    document.getElementById('btn-surge').addEventListener('click', () => {
+      targetScroll += SPACING * 2.4;
+      surgePower = 1.25;
+    });
+
+    // Wheel & Pointer Drag + Raycast Click
+    stageEl.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      targetScroll += (e.deltaY + e.deltaX) * 0.0072;
+    }, { passive: false });
+
+    const raycaster = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+
+    stageEl.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button') || e.target.closest('.focus-card')) return;
+      dragging = true;
+      dragMoved = 0;
+      lastX = e.clientX;
+    });
+    window.addEventListener('pointermove', (e) => {
+      pointerX = (e.clientX / window.innerWidth) * 2 - 1;
+      pointerY = -(e.clientY / window.innerHeight) * 2 + 1;
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      dragMoved += Math.abs(dx);
+      targetScroll -= dx * 0.0185;
+    });
+    window.addEventListener('pointerup', (e) => {
+      if (!dragging) return;
+      dragging = false;
+      if (dragMoved < 9 && diveEl.hidden) {
+        ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
+        ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(ndc, camera);
+        const hits = raycaster.intersectObjects(pickTargets, false);
+        if (hits.length) {
+          const hitIdx = hits[0].object.userData.index;
+          if (hitIdx === activeIdx) {
+            openDive(hitIdx);
+          } else {
+            // Smoothly glide clicked portal into center focus
+            const curMod = ((scrollPos % TOTAL_LEN) + TOTAL_LEN) % TOTAL_LEN;
+            const targetMod = hitIdx * SPACING;
+            let diff = targetMod - curMod;
+            if (diff > TOTAL_LEN * 0.5) diff -= TOTAL_LEN;
+            if (diff < -TOTAL_LEN * 0.5) diff += TOTAL_LEN;
+            targetScroll += diff;
+            surgePower = Math.min(1.0, surgePower + 0.5);
+          }
+        }
+      }
+    });
+
+    function resize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      const isMobile = w < 640;
+      camera.fov = isMobile ? 48 : 42;
+      camera.position.set(0, isMobile ? 0.52 : 0.36, isMobile ? 10.6 : 7.85);
+      camera.lookAt(0, isMobile ? -0.22 : -0.18, 0);
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+    applyLang(lang);
+
+    // Helper: wrap signed offset in [-TOTAL_LEN/2, TOTAL_LEN/2]
+    function wrapSigned(x) {
+      let m = ((x % TOTAL_LEN) + TOTAL_LEN) % TOTAL_LEN;
+      if (m > TOTAL_LEN * 0.5) m -= TOTAL_LEN;
+      return m;
+    }
+
+    const clock = new THREE.Clock();
+    let prevScroll = 0;
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      // Continuous autonomous 60fps surfing along the S-curve ribbon
+      if (!dragging && diveEl.hidden) {
+        targetScroll += dt * 0.78;
+      }
+      scrollPos += (targetScroll - scrollPos) * Math.min(1, dt * 5.8);
+      scrollVel = (scrollPos - prevScroll) / Math.max(dt, 0.008);
+      prevScroll = scrollPos;
+      surgePower *= Math.pow(0.18, dt);
+
+      smoothPX += (pointerX - smoothPX) * Math.min(1, dt * 4.2);
+      smoothPY += (pointerY - smoothPY) * Math.min(1, dt * 4.2);
+
+      worldRoot.rotation.y = smoothPX * 0.085;
+      worldRoot.rotation.x = -smoothPY * 0.045;
+      floorMat.uniforms.uTime.value = t;
+
+      // Animate continuous wave filaments threading through the 3D ribbon trajectory
+      const pos1 = filamentGeo.attributes.position.array;
+      const pos2 = filament2Geo.attributes.position.array;
+      for (let i = 0; i < FILAMENT_PTS; i++) {
+        const u = (i / (FILAMENT_PTS - 1) - 0.5) * 24.0;
+        const phase = u * 0.42 - scrollPos * 0.35 + t * 0.7;
+        const y1 = Math.sin(phase) * 0.58 + 0.08;
+        const z1 = Math.cos(phase * 0.85) * 1.45 - 1.35;
+        pos1[i * 3] = u;
+        pos1[i * 3 + 1] = y1;
+        pos1[i * 3 + 2] = z1;
+
+        const y2 = Math.cos(phase * 0.9 + 1.1) * 0.46 - 0.38;
+        const z2 = Math.sin(phase * 0.75 + 0.6) * 1.35 - 1.85;
+        pos2[i * 3] = u;
+        pos2[i * 3 + 1] = y2;
+        pos2[i * 3 + 2] = z2;
+      }
+      filamentGeo.attributes.position.needsUpdate = true;
+      filament2Geo.attributes.position.needsUpdate = true;
+
+      let bestIdx = activeIdx;
+      let bestDist = Infinity;
+
+      for (let i = 0; i < COUNT; i++) {
+        const p = portals[i];
+        const xOff = wrapSigned(i * SPACING - scrollPos);
+        const absX = Math.abs(xOff);
+        if (absX < bestDist) {
+          bestDist = absX;
+          bestIdx = i;
+        }
+
+        const focus = Math.exp(-(xOff * xOff) * 0.14);
+        const waveArg = xOff * 0.44 + t * 0.85;
+
+        // Sweeping diagonal S-curve ribbon coordinates
+        const px = xOff * 0.94;
+        const py = -0.02 + Math.sin(waveArg) * 0.34 + focus * 0.16;
+        const pz = -absX * 0.26 + Math.cos(waveArg * 0.75) * 0.55 + focus * 1.25 - 0.85;
+
+        // Sculptural yaw & banking along the wave tangent
+        const rotY = -xOff * 0.095 + Math.sin(t * 0.7 + i) * 0.04;
+        const rotZ = Math.cos(waveArg) * 0.055 - Math.max(-0.22, Math.min(0.22, scrollVel * 0.028));
+        const rotX = -0.03 + Math.sin(t * 0.6 + i * 0.9) * 0.025;
+        const scale = 0.86 + focus * 0.24;
+
+        p.mesh.position.set(px, py, pz);
+        p.mesh.rotation.set(rotX, rotY, rotZ);
+        p.mesh.scale.setScalar(scale);
+
+        p.mat.uniforms.uTime.value = t;
+        p.mat.uniforms.uVel.value = scrollVel * 0.16;
+        p.mat.uniforms.uFocus.value = focus;
+        p.mat.uniforms.uSurge.value = surgePower;
+
+        // Real-time mirrored glossy obsidian floor reflection directly below floor plane (y = -1.62)
+        const floorY = -1.62;
+        const distAboveFloor = py - floorY;
+        p.refMesh.position.set(px, floorY - distAboveFloor * 0.76 - 0.16, pz);
+        p.refMesh.rotation.set(-rotX, rotY, -rotZ);
+        p.refMesh.scale.set(scale, scale * 0.76, scale);
+
+        p.refMat.uniforms.uTime.value = t;
+        p.refMat.uniforms.uVel.value = scrollVel * 0.16;
+        p.refMat.uniforms.uFocus.value = focus;
+        p.refMat.uniforms.uSurge.value = surgePower;
+      }
+
+      if (bestIdx !== activeIdx) updateReadout(bestIdx);
+      wsVel.textContent = `WAVE VELOCITY · ${(Math.abs(scrollVel) * 0.35).toFixed(2)} M/S`;
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

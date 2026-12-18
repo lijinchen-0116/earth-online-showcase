@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#060608" />
+  <link rel="icon" href="data:," />
+  <title>MockLife — M3 · Kinetic Spatial Monolith</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #060608;
+      --ink: #f5f5f1;
+      --muted: rgba(245, 245, 241, 0.66);
+      --dim: rgba(245, 245, 241, 0.40);
+      --hair: rgba(245, 245, 241, 0.14);
+      --hair-s: rgba(245, 245, 241, 0.28);
+      --gold: #e7c68c;
+    }
+    body.light {
+      --bg: #f4f3ee;
+      --ink: #0f0f12;
+      --muted: #585a64;
+      --dim: #8f919c;
+      --hair: rgba(15, 15, 18, 0.11);
+      --hair-s: rgba(15, 15, 18, 0.26);
+      --gold: #a67c32;
+    }
+    html, body {
+      width: 100%; height: 100%; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow: hidden; transition: background .45s ease, color .45s ease;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 62px;
+      padding: 0 clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--hair);
+      background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: blur(16px);
+    }
+    .brand { text-decoration: none; color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: 0.24em; }
+    .nav-r { display: flex; align-items: center; gap: 14px; }
+    .t-pill {
+      border: 1px solid var(--hair-s); background: transparent; color: var(--ink);
+      padding: 5px 11px; border-radius: 999px; font-size: 10.5px; letter-spacing: 0.1em; cursor: pointer;
+    }
+    .t-pill:hover { background: var(--ink); color: var(--bg); }
+    .lang-btn { border: 0; background: none; color: var(--muted); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+
+    .stage {
+      position: relative; width: 100%; height: 100svh; overflow: hidden; cursor: grab;
+      background: radial-gradient(ellipse 68% 60% at 54% 48%, color-mix(in srgb, var(--ink) 8%, var(--bg)) 0%, var(--bg) 74%);
+    }
+    .stage:active { cursor: grabbing; }
+    #cube-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 3; }
+
+    .ghost {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(54px, 14.5vw, 224px); font-weight: 700; letter-spacing: -0.055em;
+      color: color-mix(in srgb, var(--ink) 6%, transparent); user-select: none;
+    }
+
+    .left-panel {
+      position: absolute; left: clamp(16px, 4vw, 52px); top: 88px; z-index: 10;
+      max-width: 490px; pointer-events: none;
+    }
+    .lp-k { font-size: 10px; letter-spacing: 0.22em; color: var(--gold); display: block; margin-bottom: 12px; }
+    .left-panel h1 { font-size: clamp(28px, 3.5vw, 50px); font-weight: 400; line-height: 1.06; letter-spacing: -0.025em; }
+    .left-panel h1 em { font-style: italic; }
+    .left-panel p { margin-top: 14px; font-size: 13.5px; color: var(--muted); line-height: 1.66; max-width: 350px; }
+
+    .bot-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 16px clamp(16px, 4vw, 52px) 24px;
+      border-top: 1px solid var(--hair);
+      background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 92%, transparent) 65%);
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .face-tabs {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; padding-right: 16px;
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+      mask-image: linear-gradient(90deg, #000 0%, #000 88%, transparent 100%);
+    }
+    .face-tabs::-webkit-scrollbar { display: none; }
+    .fbtn {
+      flex: 0 0 auto; white-space: nowrap;
+      border: 1px solid var(--hair-s); background: transparent; color: var(--muted);
+      padding: 7px 12px; border-radius: 2px; font-size: 10.5px; letter-spacing: 0.1em; cursor: pointer; transition: .18s;
+    }
+    .fbtn:hover { border-color: var(--ink); color: var(--ink); }
+    .fbtn.active { background: var(--ink); border-color: var(--ink); color: var(--bg); font-weight: 600; }
+
+    .act-grp { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .abtn {
+      border: 1px solid var(--hair-s); background: color-mix(in srgb, var(--bg) 80%, transparent); color: var(--ink);
+      padding: 8px 14px; border-radius: 2px; font-size: 11px; letter-spacing: 0.1em; cursor: pointer; transition: .18s;
+    }
+    .abtn:hover { border-color: var(--ink); }
+    .abtn.pri { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+
+    @media (max-width: 640px) {
+      .left-panel { top: 72px; right: 16px; max-width: none; }
+      .left-panel h1 { font-size: 29px; }
+      .left-panel p { display: none; }
+      .bot-bar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .act-grp { width: 100%; }
+      .abtn { flex: 1; text-align: center; padding: 8px 8px; font-size: 10.5px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand syne" href="#stage">MOCKLIFE</a>
+    <div class="nav-r">
+      <button type="button" class="t-pill mono" id="theme-btn">GALLERY WHITE</button>
+      <button type="button" class="lang-btn mono" id="lang-btn">EN / 中</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="ghost syne">MOCKLIFE</div>
+    <canvas id="cube-gl"></canvas>
+
+    <div class="left-panel">
+      <span class="lp-k mono">27-BLOCK SPATIAL MONOLITH · 6 WORLDS IN 1 CUBE</span>
+      <h1 class="serif" data-i18n="Six living worlds,<br /><em>locked in motion.</em>|六面真实地球，<br /><em>精密咬合运转。</em>">六面真实地球，<br /><em>精密咬合运转。</em></h1>
+      <p data-i18n="27 titanium-framed optical Earth blocks twisting 90° like a Swiss timepiece. Drag to inspect, twist any slice, or explode the monolith into 3D space.|由 27 块钛金光学方块组成的 3×3×3 空间魔方体，每面无缝镶嵌一座真实世界并如机械腕表般自主 90° 旋切——支持 360° 拖拽、手动旋层与一键星群炸裂。">由 27 块钛金光学方块组成的 3×3×3 空间魔方体，每面无缝镶嵌一座真实世界并如机械腕表般自主 90° 旋切——支持 360° 拖拽、手动旋层与一键星群炸裂。</p>
+    </div>
+
+    <div class="bot-bar">
+      <div class="face-tabs mono" id="face-tabs">
+        <button type="button" class="fbtn active" data-face="0">01 EVEREST +8,848M</button>
+        <button type="button" class="fbtn" data-face="1">02 CORAL -18M</button>
+        <button type="button" class="fbtn" data-face="2">03 PETRA +810M</button>
+        <button type="button" class="fbtn" data-face="3">04 ANTARCTICA +4M</button>
+        <button type="button" class="fbtn" data-face="4">05 ORBIT 408KM</button>
+        <button type="button" class="fbtn" data-face="5">06 ABYSS -3,800M</button>
+      </div>
+      <div class="act-grp mono">
+        <button type="button" class="abtn" id="btn-twist">TWIST SLICE ↻</button>
+        <button type="button" class="abtn pri" id="btn-explode" data-i18n="EXPLODE 3D ✦|星群炸裂 ✦">星群炸裂 ✦</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    const FACE_IMGS = [
+      './assets_r3/everest_obsidian.webp',  // +Z front (0)
+      './assets_r3/aerial_coral.webp',      // +X right (1)
+      './assets_r3/petra_prism.webp',       // -Z back  (2)
+      './assets_r3/glacier_monolith.webp',  // -X left  (3)
+      './assets_r3/orbital_eclipse.webp',   // +Y top   (4)
+      './assets_r3/abyss_beam.webp',        // -Y bot   (5)
+    ];
+    // Target camera orbit angles to inspect each face cleanly
+    const FACE_ANGLES = [
+      { x: 0.24, y: -0.32 },
+      { x: 0.22, y: -Math.PI * 0.5 - 0.25 },
+      { x: 0.24, y: Math.PI - 0.28 },
+      { x: 0.22, y: Math.PI * 0.5 - 0.25 },
+      { x: Math.PI * 0.42, y: -0.25 },
+      { x: -Math.PI * 0.42, y: -0.25 },
+    ];
+
+    const canvas = document.getElementById('cube-gl');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
+    camera.position.set(0, 0.1, 7.6);
+
+    const root = new THREE.Group();
+    scene.add(root);
+
+    // Subtle studio lighting for crisp titanium bevels
+    scene.add(new THREE.AmbientLight(0xffffff, 0.95));
+    const dir1 = new THREE.DirectionalLight(0xfff4e0, 1.4);
+    dir1.position.set(5, 8, 6);
+    scene.add(dir1);
+    const dir2 = new THREE.DirectionalLight(0xa4d4ff, 0.85);
+    dir2.position.set(-6, -4, 5);
+    scene.add(dir2);
+
+    // Glowing golden spatial core hidden inside the 27 blocks (revealed on Explode!)
+    const core = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.46, 0),
+      new THREE.MeshBasicMaterial({ color: 0xe7c68c, wireframe: true, transparent: true, opacity: 0.85 })
+    );
+    root.add(core);
+
+    const loader = new THREE.TextureLoader();
+    const baseTextures = FACE_IMGS.map(src => {
+      const t = loader.load(src);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    });
+
+    function croppedTex(base, col, row) {
+      const t = base.clone();
+      t.needsUpdate = true;
+      t.repeat.set(1 / 3, 1 / 3);
+      t.offset.set(col / 3, row / 3);
+      return t;
+    }
+
+    const innerMat = new THREE.MeshStandardMaterial({ color: 0x16181f, metalness: 0.82, roughness: 0.25 });
+    const edgeLineMat = new THREE.LineBasicMaterial({ color: 0xe7c68c, transparent: true, opacity: 0.34 });
+
+    const BLOCK_SIZE = 0.86;
+    const STEP = 0.94;
+    const blockGeo = new THREE.BoxGeometry(BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+    const blockEdges = new THREE.EdgesGeometry(blockGeo);
+
+    const cubies = [];
+    for (let x = -1; x <= 1; x++) {
+      for (let y = -1; y <= 1; y++) {
+        for (let z = -1; z <= 1; z++) {
+          // BoxGeometry material order: [+X, -X, +Y, -Y, +Z, -Z]
+          const mats = [
+            x === 1  ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[1], 1 - z, y + 1), roughness: 0.22, metalness: 0.15 }) : innerMat,
+            x === -1 ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[3], z + 1, y + 1), roughness: 0.22, metalness: 0.15 }) : innerMat,
+            y === 1  ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[4], x + 1, 1 - z), roughness: 0.22, metalness: 0.15 }) : innerMat,
+            y === -1 ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[5], x + 1, z + 1), roughness: 0.22, metalness: 0.15 }) : innerMat,
+            z === 1  ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[0], x + 1, y + 1), roughness: 0.22, metalness: 0.15 }) : innerMat,
+            z === -1 ? new THREE.MeshStandardMaterial({ map: croppedTex(baseTextures[2], 1 - x, y + 1), roughness: 0.22, metalness: 0.15 }) : innerMat,
+          ];
+          const mesh = new THREE.Mesh(blockGeo, mats);
+          const wire = new THREE.LineSegments(blockEdges, edgeLineMat);
+          mesh.add(wire);
+          mesh.position.set(x * STEP, y * STEP, z * STEP);
+          mesh.userData = { gx: x, gy: y, gz: z, seed: Math.random() * 6.28 };
+          root.add(mesh);
+          cubies.push(mesh);
+        }
+      }
+    }
+
+    // Precision Slice Twist Engine
+    const pivot = new THREE.Group();
+    root.add(pivot);
+    let twisting = null; // { axis, layer, dir, progress, members }
+
+    function startTwist() {
+      if (twisting || exploded) return;
+      const axes = ['x', 'y', 'z'];
+      const axis = axes[Math.floor(Math.random() * 3)];
+      const layer = [-1, 0, 1][Math.floor(Math.random() * 3)];
+      const dir = Math.random() > 0.5 ? 1 : -1;
+      const key = 'g' + axis;
+      const members = cubies.filter(c => c.userData[key] === layer);
+      pivot.rotation.set(0, 0, 0);
+      pivot.position.set(0, 0, 0);
+      members.forEach(m => pivot.attach(m));
+      twisting = { axis, layer, dir, progress: 0, members };
+    }
+
+    function finishTwist() {
+      if (!twisting) return;
+      pivot.rotation[twisting.axis] = twisting.dir * (Math.PI / 2);
+      pivot.updateMatrixWorld();
+      twisting.members.forEach(m => {
+        root.attach(m);
+        // Snap grid coordinates & exact position
+        m.userData.gx = Math.round(m.position.x / STEP);
+        m.userData.gy = Math.round(m.position.y / STEP);
+        m.userData.gz = Math.round(m.position.z / STEP);
+        m.position.set(m.userData.gx * STEP, m.userData.gy * STEP, m.userData.gz * STEP);
+      });
+      pivot.rotation.set(0, 0, 0);
+      twisting = null;
+    }
+
+    function resize() {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / Math.max(h, 1);
+      camera.position.z = w < 640 ? 12.4 : 7.4;
+      root.position.x = w < 640 ? 0.0 : 0.72;
+      camera.updateProjectionMatrix();
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    let exploded = false, explodeVal = 0;
+    let dragging = false, lx = 0, ly = 0;
+    const rot = { x: 0.34, y: -0.48 };
+    const tRot = { x: 0.34, y: -0.48 };
+
+    document.getElementById('btn-twist').addEventListener('click', () => {
+      if (exploded) { exploded = false; document.getElementById('btn-explode').textContent = lang === 'en' ? 'EXPLODE 3D ✦' : '星群炸裂 ✦'; }
+      startTwist();
+    });
+    document.getElementById('btn-explode').addEventListener('click', () => {
+      if (twisting) finishTwist();
+      exploded = !exploded;
+      document.getElementById('btn-explode').textContent = exploded ? (lang === 'en' ? 'ASSEMBLE ◈' : '磁吸重组 ◈') : (lang === 'en' ? 'EXPLODE 3D ✦' : '星群炸裂 ✦');
+    });
+    document.querySelectorAll('#face-tabs .fbtn').forEach(b => b.addEventListener('click', () => {
+      const f = Number(b.dataset.face);
+      tRot.x = FACE_ANGLES[f].x;
+      tRot.y = FACE_ANGLES[f].y;
+      document.querySelectorAll('#face-tabs .fbtn').forEach(x => x.classList.toggle('active', Number(x.dataset.face) === f));
+    }));
+
+    const themeBtn = document.getElementById('theme-btn');
+    themeBtn.addEventListener('click', () => {
+      const isLight = document.body.classList.toggle('light');
+      themeBtn.textContent = isLight ? 'OBSIDIAN DARK' : 'GALLERY WHITE';
+      innerMat.color.setHex(isLight ? 0xe5e3dc : 0x16181f);
+      edgeLineMat.color.setHex(isLight ? 0x121316 : 0xe7c68c);
+    });
+
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      tRot.y += (e.clientX - lx) * 0.008;
+      tRot.x = THREE.MathUtils.clamp(tRot.x + (e.clientY - ly) * 0.008, -1.35, 1.35);
+      lx = e.clientX; ly = e.clientY;
+    });
+
+    // Automatic rhythmic Swiss-watch slice twists every 2.2s!
+    let twistTimer = 0.9;
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.elapsedTime;
+
+      if (!dragging) tRot.y += dt * 0.22;
+      rot.x += (tRot.x - rot.x) * 0.07;
+      rot.y += (tRot.y - rot.y) * 0.07;
+      root.rotation.set(rot.x, rot.y, Math.sin(t * 0.5) * 0.05);
+      root.position.y = Math.sin(t * 1.0) * 0.08;
+
+      core.rotation.y += dt * 1.4;
+      core.rotation.x += dt * 0.9;
+
+      explodeVal += ((exploded ? 1.0 : 0.0) - explodeVal) * 0.075;
+      if (!twisting) {
+        if (explodeVal > 0.004) {
+          cubies.forEach(c => {
+            const { gx, gy, gz, seed } = c.userData;
+            const spread = 1.0 + explodeVal * 0.72;
+            const drift = Math.sin(t * 1.4 + seed) * 0.14 * explodeVal;
+            c.position.set(gx * STEP * spread, gy * STEP * spread + drift, gz * STEP * spread);
+          });
+        }
+        twistTimer -= dt;
+        if (twistTimer <= 0 && !exploded && explodeVal < 0.02) {
+          startTwist();
+          twistTimer = 2.1;
+        }
+      } else {
+        twisting.progress = Math.min(1.0, twisting.progress + dt * 1.35);
+        // Smooth cubic ease in-out
+        const p = twisting.progress;
+        const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+        pivot.rotation[twisting.axis] = twisting.dir * (Math.PI / 2) * ease;
+        if (twisting.progress >= 1.0) finishTwist();
+      }
+
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    function applyLang(next) {
+      lang = next;
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const [en, zh] = el.dataset.i18n.split('|');
+        el.innerHTML = lang === 'en' ? en : zh;
+      });
+      document.getElementById('lang-btn').textContent = lang === 'zh' ? 'EN / 中' : '中 / EN';
+    }
+    document.getElementById('lang-btn').addEventListener('click', () => applyLang(lang === 'zh' ? 'en' : 'zh'));
+    window.addEventListener('message', e => { if (e.data && (e.data.type === 'ml-lang' || e.data.type === 'eo-lang')) applyLang(e.data.lang); });
+    if (lang === 'en') applyLang('en');
+  </script>
+</body>
+</html>
