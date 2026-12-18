@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#060a12" />
+  <link rel="icon" href="data:," />
+  <title>V13 旗舰视觉重塑 · 43 款五维真盲测终选台（全新 24 款 + 保留原 19 款）</title>
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#060a12; --panel:#0b1220; --card:#10192b; --card-hi:#152238;
+      --line:rgba(255,255,255,.10); --line-hi:rgba(125,211,252,.36);
+      --fg:#f5f8fc; --muted:#94a8c0; --dim:#647892;
+      --sky:#5cc8ff; --gold:#f6c478; --ok:#34d399; --warn:#fb7185;
+    }
+    html, body {
+      background:var(--bg); color:var(--fg);
+      font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; line-height:1.5;
+    }
+    body { padding-bottom:116px; }
+    .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .squircle { border-radius:22.5%; overflow:hidden; position:relative; }
+    .squircle > img, .squircle > svg { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Top Sticky Bar */
+    .topbar {
+      position:sticky; top:0; z-index:50;
+      background:rgba(6,10,18,.95); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line); padding:12px 20px;
+    }
+    .top-in { max-width:1480px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .title-box h1 { font-size:17.5px; font-weight:800; letter-spacing:-.015em; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .badge-new {
+      font-size:10px; font-weight:800; padding:2.5px 9px; border-radius:999px;
+      background:linear-gradient(135deg,#5cc8ff,#f6c478); color:#06101d; letter-spacing:.03em;
+    }
+    .badge-keep {
+      font-size:10px; font-weight:750; padding:2.5px 8px; border-radius:999px;
+      background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.42); color:#a7f3d0;
+    }
+    .title-box small { display:block; font-size:11.8px; color:var(--muted); margin-top:2px; }
+    .nav-acts { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .nav-link {
+      border:1px solid var(--line); background:rgba(255,255,255,.04); color:#cbd5e1;
+      text-decoration:none; font-size:11.5px; font-weight:650; padding:5px 11px; border-radius:999px;
+      white-space:nowrap; transition:.14s;
+    }
+    .nav-link:hover { background:rgba(255,255,255,.12); color:#fff; }
+    .nav-link.hi { border-color:rgba(92,200,255,.42); background:rgba(92,200,255,.12); color:#bae6fd; }
+
+    .ctrl-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:9px; border-top:1px solid rgba(255,255,255,.07);
+    }
+    .mode-tabs { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .mtab {
+      border:1px solid var(--line); background:rgba(255,255,255,.04); color:#cbd5e1;
+      font-size:12px; font-weight:700; padding:7px 14px; border-radius:999px; cursor:pointer; transition:.15s;
+      display:inline-flex; align-items:center; gap:6px;
+    }
+    .mtab:hover { background:rgba(255,255,255,.11); color:#fff; }
+    .mtab.active { background:#fff; border-color:#fff; color:#060a12; }
+    .mtab.gold.active { background:linear-gradient(135deg,#7dd3fc,#f6c478); border-color:transparent; color:#06101d; }
+
+    .ctrl-right { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .clabel { font-size:10.2px; font-weight:750; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+    .seg {
+      display:inline-flex; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; padding:2px; gap:2px;
+    }
+    .seg button {
+      border:0; background:transparent; color:var(--muted); font-size:11px; font-weight:650;
+      padding:4px 9.5px; border-radius:999px; cursor:pointer; transition:.13s; white-space:nowrap;
+    }
+    .seg button:hover { color:#fff; }
+    .seg button.active { background:#fff; color:#060a12; font-weight:750; }
+    .brand-input {
+      background:#050911; border:1px solid rgba(255,255,255,.20); color:#fff;
+      font-size:11.5px; font-weight:650; padding:4px 11px; border-radius:999px; width:132px; outline:none;
+    }
+    .brand-input:focus { border-color:var(--sky); }
+    .brand-input::placeholder { color:#5d728c; }
+
+    .wrap { max-width:1480px; margin:0 auto; padding:20px 20px 0; display:flex; flex-direction:column; gap:18px; }
+
+    /* Hero Banner */
+    .verdict-box {
+      background:
+        radial-gradient(circle at 12% 12%, rgba(92,200,255,.14) 0%, transparent 42%),
+        radial-gradient(circle at 86% 15%, rgba(246,196,120,.14) 0%, transparent 42%),
+        linear-gradient(155deg, #0d1729 0%, #070d18 100%);
+      border:1px solid rgba(125,211,252,.22); border-radius:20px; padding:18px 20px;
+      display:flex; flex-direction:column; gap:14px;
+    }
+    .verdict-top { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; }
+    .verdict-copy { max-width:850px; }
+    .verdict-kicker { font-size:10.6px; font-weight:800; letter-spacing:.08em; color:var(--sky); text-transform:uppercase; margin-bottom:5px; }
+    .verdict-copy h2 { font-size:19.5px; font-weight:800; letter-spacing:-.015em; margin-bottom:6px; line-height:1.32; color:#fff; }
+    .verdict-copy p { font-size:12.8px; color:#c5d4e6; line-height:1.65; }
+    .verdict-copy strong { color:#fff; }
+
+    .rubric-bar {
+      display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:8px;
+    }
+    .rb-pill {
+      background:rgba(5,9,17,.74); border:1px solid rgba(255,255,255,.10); border-radius:11px;
+      padding:8px 10px; display:flex; flex-direction:column; gap:2px;
+    }
+    .rb-pill b { font-size:11.2px; color:#fff; display:flex; justify-content:space-between; }
+    .rb-pill b span { color:var(--gold); font-family:ui-monospace,monospace; }
+    .rb-pill small { font-size:10.2px; color:#92a8c2; line-height:1.4; }
+
+    .score-delta { display:flex; gap:10px; flex-wrap:wrap; align-items:stretch; }
+    .kpi {
+      background:rgba(5,9,17,.78); border:1px solid var(--line); border-radius:14px;
+      padding:10px 14px; min-width:148px; display:flex; flex-direction:column; justify-content:center;
+    }
+    .kpi span { font-size:10.2px; color:var(--muted); font-weight:650; }
+    .kpi strong { font-size:22px; font-weight:800; line-height:1.15; margin-top:2px; }
+    .kpi small { font-size:10.3px; color:#8ba0ba; margin-top:2px; }
+    .kpi.sky { border-color:rgba(92,200,255,.42); }
+    .kpi.sky strong { color:var(--sky); }
+    .kpi.gold strong { color:var(--gold); }
+    .kpi.ok strong { color:var(--ok); }
+
+    .agents-strip { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:9px; }
+    .agent-pill {
+      background:rgba(5,9,17,.72); border:1px solid rgba(255,255,255,.09); border-radius:12px;
+      padding:9px 10px; display:flex; flex-direction:column; gap:4px;
+    }
+    .agent-head { display:flex; align-items:center; justify-content:space-between; gap:4px; flex-wrap:wrap; }
+    .agent-role { font-size:11px; font-weight:750; color:#fff; }
+    .agent-top { font-size:9.5px; font-weight:750; padding:1.5px 6px; border-radius:999px; background:rgba(92,200,255,.15); color:#bae6fd; }
+    .agent-quote { font-size:10.5px; color:#9eb3cb; line-height:1.45; }
+
+    /* Filter bar */
+    .sub-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cbd5e1;
+      font-size:11.4px; font-weight:650; padding:5px 11.5px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .fbtn:hover { background:rgba(255,255,255,.11); color:#fff; }
+    .fbtn.active { background:#fff; border-color:#fff; color:#060a12; font-weight:750; }
+    .fbtn.gold { border-color:rgba(246,196,120,.42); color:#fde68a; background:rgba(246,196,120,.08); }
+    .fbtn.gold.active { background:linear-gradient(135deg,#7dd3fc,#f6c478); border-color:transparent; color:#06101d; }
+    .fbtn.ok { border-color:rgba(52,211,153,.42); color:#a7f3d0; }
+    .fbtn.ok.active { background:var(--ok); border-color:var(--ok); color:#042016; }
+    .fbtn.orig { border-color:rgba(148,163,184,.40); color:#e2e8f0; }
+    .fbtn.orig.active { background:#cbd5e1; border-color:#cbd5e1; color:#060a12; }
+
+    /* Cards Grid */
+    .grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:15px; }
+    .card {
+      background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+      overflow:hidden; display:flex; flex-direction:column; transition:.16s ease;
+    }
+    .card:hover { border-color:rgba(92,200,255,.50); transform:translateY(-2px); }
+    .card.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.55); }
+    .card.champ { border-color:rgba(246,196,120,.55); background:linear-gradient(180deg, rgba(92,200,255,.08) 0%, #10192b 26%); }
+    .card.champ.picked { border-color:var(--ok); }
+    .card.is-orig { border-color:rgba(148,163,184,.24); }
+    .card.is-orig.picked { border-color:var(--ok); }
+
+    .stage {
+      position:relative; min-height:198px; padding:34px 15px 18px;
+      display:flex; align-items:center; justify-content:center; gap:14px;
+      cursor:pointer; overflow:hidden; border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .stage.st-dark { background:radial-gradient(circle at 30% 20%, #121f36 0%, #050911 85%); color:#fff; }
+    .stage.st-light { background:linear-gradient(160deg, #fafbfc 0%, #eaedf3 100%); color:#0b1220; }
+    .stage.st-ios {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(56,189,248,.48), transparent 46%),
+        radial-gradient(circle at 82% 24%, rgba(246,196,120,.36), transparent 45%),
+        linear-gradient(165deg, #0b1930 0%, #16304d 52%, #08101c 100%);
+      color:#fff;
+    }
+    .stage.st-mono { background:#090d14; color:#fff; }
+    .stage.st-mono .ico-box img, .stage.st-mono .ico-box svg { filter:grayscale(1) contrast(1.42) brightness(1.04); }
+
+    .rank-tag {
+      position:absolute; top:9px; left:10px; z-index:4;
+      font-size:10px; font-weight:800; padding:2px 8px; border-radius:999px;
+      background:rgba(6,10,18,.88); border:1px solid rgba(255,255,255,.22); color:#fff;
+    }
+    .rank-tag.top4 { background:linear-gradient(135deg,#7dd3fc,#f6c478); color:#06101d; border-color:transparent; }
+    .rank-tag.orig { background:rgba(15,23,42,.90); border-color:rgba(148,163,184,.50); color:#e2e8f0; }
+    .score-pill {
+      position:absolute; top:9px; right:10px; z-index:4;
+      font-size:10.5px; font-weight:800; padding:2px 8.5px; border-radius:999px;
+      background:rgba(6,10,18,.90); border:1px solid rgba(255,255,255,.20); color:#e2e8f0;
+    }
+    .score-pill.hi { background:rgba(6,38,28,.92); border-color:rgba(52,211,153,.72); color:#6ee7b7; }
+    .score-pill.mid { background:rgba(42,30,12,.92); border-color:rgba(246,196,120,.65); color:#fde68a; }
+    .score-pill.lo { background:rgba(48,14,20,.92); border-color:rgba(251,113,133,.65); color:#fda4af; }
+
+    .ico-box { box-shadow:0 12px 26px rgba(0,0,0,.32); flex:0 0 auto; transition:transform .22s ease; }
+    .stage:hover .ico-box.hero { transform:scale(1.045); }
+    .ico-box.hero { width:124px; height:124px; }
+    .ico-box.m44 { width:44px; height:44px; box-shadow:0 5px 12px rgba(0,0,0,.22); }
+    .ico-box.m18 { width:20px; height:20px; border-radius:5px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.22); }
+
+    .side-col { display:flex; flex-direction:column; gap:8px; align-items:flex-start; min-width:0; }
+    .wm-box strong { font-size:15.5px; font-weight:800; letter-spacing:-.01em; display:block; line-height:1.1; }
+    .wm-box small { font-size:8.2px; letter-spacing:.12em; opacity:.62; display:block; margin-top:3px; text-transform:uppercase; }
+    .mini-row { display:flex; align-items:center; gap:7px; }
+    .blind-chip { font-size:9px; opacity:.70; padding:1.5px 6px; border-radius:999px; border:1px solid currentColor; }
+
+    .body { padding:12px 13px 13px; display:flex; flex-direction:column; gap:8px; flex:1; }
+    .title-line { display:flex; align-items:flex-start; justify-content:space-between; gap:6px; }
+    .body h3 { font-size:13px; font-weight:750; color:#fff; line-height:1.3; }
+    .t-chip {
+      font-size:9.3px; font-weight:700; padding:2px 7px; border-radius:999px; white-space:nowrap; flex-shrink:0;
+      background:rgba(92,200,255,.13); color:#bae6fd; border:1px solid rgba(92,200,255,.30);
+    }
+    .t-chip.orig { background:rgba(148,163,184,.15); color:#e2e8f0; border-color:rgba(148,163,184,.34); }
+    .body .desc { font-size:11.2px; color:#a3b6cd; line-height:1.5; }
+
+    .var-row { display:flex; align-items:center; gap:4px; flex-wrap:wrap; }
+    .vbtn {
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04); color:#94a8c0;
+      font-size:9.6px; font-weight:650; padding:2.5px 7px; border-radius:7px; cursor:pointer;
+    }
+    .vbtn.active { background:#fff; color:#060a12; border-color:#fff; font-weight:750; }
+
+    .scores6 {
+      display:grid; grid-template-columns:repeat(6, 1fr); gap:3px;
+      padding:6px 5px; border-radius:10px; background:rgba(5,9,17,.72); border:1px solid rgba(255,255,255,.07);
+    }
+    .sc-cell { display:flex; flex-direction:column; align-items:center; gap:1px; }
+    .sc-cell span { font-size:8.6px; color:#7c91ab; white-space:nowrap; }
+    .sc-cell b { font-size:11px; font-weight:800; }
+    .sc-hi { color:#34d399; }
+    .sc-mid { color:#f6c478; }
+    .sc-lo { color:#fb7185; }
+
+    .dims5 {
+      display:flex; gap:4px; flex-wrap:wrap;
+    }
+    .d-tag {
+      font-size:9.3px; padding:1.5px 6px; border-radius:6px; background:rgba(92,200,255,.09);
+      border:1px solid rgba(92,200,255,.20); color:#cfe9ff;
+    }
+
+    .verdict-line {
+      font-size:10.8px; color:#cbd9e8; line-height:1.48; padding:7px 9px; border-radius:9px;
+      background:rgba(255,255,255,.03); border-left:2.5px solid var(--sky); flex:1;
+    }
+    .verdict-line.good { border-left-color:var(--ok); background:rgba(52,211,153,.06); color:#d1fae5; }
+    .verdict-line.bad { border-left-color:var(--warn); background:rgba(251,113,133,.06); color:#fecdd3; }
+
+    .acts { display:flex; align-items:center; gap:6px; margin-top:2px; }
+    .pick-btn {
+      flex:1; border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:11.3px; font-weight:700; padding:6.5px 9px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .pick-btn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .pick-btn.on { background:rgba(52,211,153,.20); border-color:var(--ok); color:#a7f3d0; }
+    .sim-btn {
+      border:1px solid rgba(92,200,255,.38); background:rgba(92,200,255,.10); color:#bae6fd;
+      font-size:10.8px; font-weight:700; padding:6.5px 9.5px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .sim-btn:hover { background:rgba(92,200,255,.24); color:#fff; }
+
+    /* SIMULATOR TAB */
+    .sim-layout { display:grid; grid-template-columns:382px 1fr; gap:20px; align-items:start; }
+    .sim-picker {
+      background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:14px;
+      display:flex; flex-direction:column; gap:10px; max-height:790px; overflow:auto;
+    }
+    .sim-picker h3 { font-size:13.5px; font-weight:800; }
+    .sim-group-lbl { font-size:10.2px; font-weight:750; color:var(--gold); text-transform:uppercase; letter-spacing:.05em; margin-top:4px; }
+    .sim-thumbs { display:grid; grid-template-columns:repeat(4, 1fr); gap:7px; }
+    .sth {
+      border:1.5px solid rgba(255,255,255,.10); background:#070d18; border-radius:12px; padding:5px;
+      cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:3px; transition:.14s;
+    }
+    .sth:hover { border-color:rgba(92,200,255,.55); }
+    .sth.active { border-color:var(--ok); background:rgba(52,211,153,.14); }
+    .sth .pic { width:54px; height:54px; }
+    .sth span { font-size:9.8px; font-weight:750; color:#eef4fb; }
+    .sth small { font-size:8.6px; color:var(--sky); }
+
+    .sim-row { display:grid; grid-template-columns:332px 1fr; gap:18px; align-items:start; }
+    .iphone {
+      width:322px; margin:0 auto; border-radius:46px; padding:13px;
+      background:#0e1420; border:3px solid #2b384e; box-shadow:0 28px 64px rgba(0,0,0,.74);
+    }
+    .iphone-screen {
+      border-radius:34px; padding:14px 18px 18px; min-height:584px;
+      display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden;
+    }
+    .iphone-screen.wp-night {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(30,64,175,.55) 0%, transparent 50%),
+        radial-gradient(circle at 82% 76%, rgba(217,119,6,.32) 0%, transparent 45%),
+        linear-gradient(170deg, #060b16 0%, #0d1a33 55%, #050912 100%);
+      color:#fff;
+    }
+    .iphone-screen.wp-alpine {
+      background:linear-gradient(180deg, rgba(6,14,24,.18) 0%, rgba(6,14,24,.50) 100%),
+                 url('./assets/everest-hero.webp') center/cover no-repeat, #182a34;
+      color:#fff;
+    }
+    .iphone-screen.wp-day {
+      background:linear-gradient(170deg, #7ec2f8 0%, #d4e9fa 46%, #f8e9d6 80%, #ecc39b 100%);
+      color:#0b1220;
+    }
+    .ios-status { display:flex; align-items:center; justify-content:space-between; font-size:12px; font-weight:750; margin-bottom:14px; padding:0 4px; }
+    .ios-island { width:86px; height:23px; background:#000; border-radius:999px; }
+    .ios-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px 11px; margin-top:8px; }
+    .ios-app { display:flex; flex-direction:column; align-items:center; gap:5px; }
+    .ios-ic {
+      width:58px; height:58px; border-radius:14px; overflow:hidden; position:relative;
+      box-shadow:0 8px 18px rgba(0,0,0,.28); display:grid; place-items:center;
+    }
+    .ios-ic.ours { box-shadow:0 0 0 2.5px #34d399, 0 12px 26px rgba(0,0,0,.44); }
+    .ios-ic.ours.blind-clean { box-shadow:0 8px 18px rgba(0,0,0,.28); }
+    .ios-ic img, .ios-ic svg { width:100%; height:100%; object-fit:cover; display:block; }
+    .ios-lbl { font-size:10px; font-weight:600; text-align:center; text-shadow:0 1px 4px rgba(0,0,0,.45); color:#fff; max-width:64px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .iphone-screen.wp-day .ios-lbl { color:#0b1220; text-shadow:0 1px 2px rgba(255,255,255,.70); }
+    .ios-dock {
+      margin-top:24px; padding:12px; border-radius:26px;
+      background:rgba(255,255,255,.20); backdrop-filter:blur(18px);
+      display:grid; grid-template-columns:repeat(4, 1fr); gap:10px;
+    }
+
+    .stress-panel {
+      background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px;
+      display:flex; flex-direction:column; gap:15px;
+    }
+    .stress-head { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .stress-head h3 { font-size:15.5px; font-weight:800; }
+    .size-ladder {
+      display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap;
+      padding:15px; border-radius:14px; background:#060a12; border:1px solid var(--line);
+    }
+    .sz-item { display:flex; flex-direction:column; align-items:center; gap:7px; }
+    .sz-item span { font-size:10.3px; color:var(--muted); }
+    .sz-box img, .sz-box svg { width:100%; height:100%; object-fit:cover; display:block; }
+
+    .wm-tests { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .wm-card {
+      border-radius:14px; overflow:hidden; border:1px solid var(--line); position:relative; min-height:158px;
+      display:flex; flex-direction:column; justify-content:space-between; padding:14px;
+    }
+    .wm-card.photo-wm {
+      background:linear-gradient(180deg, rgba(6,12,24,.12) 0%, rgba(6,12,24,.76) 100%),
+                 url('./assets/everest-hero.webp') center/cover no-repeat, #10192b;
+    }
+    .wm-card.appstore-wm { background:linear-gradient(155deg, #f8fafc 0%, #e8eef5 100%); color:#0b1220; }
+    .wm-chip {
+      display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 6px; border-radius:999px;
+      background:rgba(6,10,18,.68); backdrop-filter:blur(8px); border:1px solid rgba(255,255,255,.22); color:#fff;
+      font-size:11.2px; font-weight:750;
+    }
+    .wm-chip .tiny { width:20px; height:20px; border-radius:5px; overflow:hidden; }
+    .wm-chip .tiny img, .wm-chip .tiny svg { width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* COMPARE & METHOD TAB */
+    .report-grid { display:grid; grid-template-columns:1fr; gap:16px; }
+    .r-card {
+      background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:18px 20px;
+      display:flex; flex-direction:column; gap:12px;
+    }
+    .r-card h3 { font-size:15.5px; font-weight:800; color:#fff; }
+    .r-card p { font-size:12.6px; color:#b2c5dc; line-height:1.65; }
+    .pair-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:12px; }
+    .pair-card {
+      background:#070d18; border:1px solid rgba(255,255,255,.10); border-radius:14px; padding:12px;
+      display:flex; flex-direction:column; gap:9px;
+    }
+    .pair-vis { display:flex; align-items:center; justify-content:space-around; gap:8px; }
+    .pair-slot { display:flex; flex-direction:column; align-items:center; gap:5px; cursor:pointer; }
+    .pair-slot .pic { width:78px; height:78px; box-shadow:0 8px 18px rgba(0,0,0,.4); }
+    .pair-slot span { font-size:10.5px; font-weight:750; }
+    .pair-arrow { font-size:18px; color:var(--ok); font-weight:800; }
+
+    /* COMBOS TAB */
+    .combo-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; }
+    .combo-card {
+      background:var(--card); border:1.5px solid rgba(92,200,255,.28); border-radius:20px;
+      padding:18px; display:flex; flex-direction:column; gap:14px;
+    }
+    .combo-icons { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; }
+    .ci-slot {
+      background:#060a12; border:1px solid var(--line); border-radius:14px; padding:12px 8px;
+      display:flex; flex-direction:column; align-items:center; gap:7px; text-align:center; cursor:pointer; transition:.14s;
+    }
+    .ci-slot:hover { border-color:var(--sky); }
+    .ci-slot .pic { width:82px; height:82px; box-shadow:0 10px 22px rgba(0,0,0,.38); }
+    .ci-slot strong { font-size:11px; color:#fff; }
+    .ci-slot small { font-size:9.8px; color:var(--muted); }
+
+    /* Modal */
+    .modal {
+      position:fixed; inset:0; z-index:100; background:rgba(3,6,12,.92); backdrop-filter:blur(14px);
+      display:flex; align-items:center; justify-content:center; padding:18px;
+    }
+    .mbox {
+      width:min(100%, 990px); max-height:92vh; overflow:auto;
+      background:#0b1220; border:1px solid rgba(92,200,255,.28); border-radius:22px;
+      box-shadow:0 32px 76px rgba(0,0,0,.88);
+    }
+    .mhead { padding:16px 22px; border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .mbody { padding:20px 22px; display:grid; grid-template-columns:300px 1fr; gap:22px; }
+    .m-vis-col { display:flex; flex-direction:column; gap:14px; align-items:center; }
+    .m-hero { width:240px; height:240px; box-shadow:0 18px 42px rgba(0,0,0,.48); }
+    .m-micro-strip { display:flex; align-items:flex-end; gap:12px; padding:12px 14px; background:#060a12; border-radius:14px; border:1px solid var(--line); width:100%; justify-content:center; }
+    .m-reviews { display:flex; flex-direction:column; gap:9px; }
+    .m-rev { background:rgba(255,255,255,.035); border:1px solid var(--line); border-radius:12px; padding:10px 12px; display:flex; flex-direction:column; gap:4px; }
+    .m-rev-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .m-rev-top strong { font-size:12px; color:#fff; }
+    .m-rev p { font-size:11.8px; color:#c4d4e6; line-height:1.5; }
+
+    /* Bottom Tray */
+    .tray {
+      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
+      width:min(calc(100% - 26px), 1280px);
+      background:rgba(9,15,28,.96); border:1px solid rgba(52,211,153,.46); backdrop-filter:blur(16px);
+      border-radius:999px; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      box-shadow:0 18px 46px rgba(0,0,0,.84);
+    }
+    .tray-txt { font-size:12.2px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6ee7b7; }
+    .tray-acts { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+    .tbtn {
+      border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#e2e8f0;
+      font-size:11.5px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
+    .tbtn.primary { border:0; background:#fff; color:#060a12; font-weight:800; padding:7px 15px; }
+
+    @media (max-width: 1320px) { .grid { grid-template-columns:repeat(3, 1fr); } .agents-strip { grid-template-columns:repeat(3, 1fr); } .rubric-bar { grid-template-columns:repeat(3, 1fr); } }
+    @media (max-width: 1020px) { .sim-layout, .sim-row, .combo-grid, .mbody, .pair-grid { grid-template-columns:1fr; } }
+    @media (max-width: 900px) { .grid { grid-template-columns:repeat(2, 1fr); } .agents-strip { grid-template-columns:repeat(2, 1fr); } .wm-tests { grid-template-columns:1fr; } }
+    @media (max-width: 580px) { .grid, .agents-strip, .rubric-bar { grid-template-columns:1fr; } .tray { border-radius:18px; flex-wrap:wrap; } .tray-txt { white-space:normal; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-in">
+      <div class="top-row">
+        <div class="title-box">
+          <h1>V13 旗舰视觉重塑 · 43 款五维真盲测终选台 <span class="badge-new">对称 · 一眼看懂 · LIQUID GLASS</span> <span class="badge-keep">原 19 款全部保留</span></h1>
+          <small>彻底废除上版“扁平抽象圈”偏见，用正常人直觉的 5 个硬维度（看懂度 / 记忆点 / 质感 / 对称美 / 首屏吸睛）将全新 24 款旗舰新作（R01–R24）与原 19 款随机混洗盲测</small>
+        </div>
+        <div class="nav-acts">
+          <a class="nav-link hi" href="./selected_logos.html">★ 原 19 款专属质感台</a>
+          <a class="nav-link" href="./names.html">⚡ 英文短名终选室</a>
+          <a class="nav-link" href="./all_logos.html">全部历史探索库</a>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <div class="mode-tabs" id="mode-tabs">
+          <button type="button" class="mtab gold active" data-view="rank43">🏆 43 款五维盲测总榜</button>
+          <button type="button" class="mtab" data-view="sim">📱 iPhone 首屏 & App Store 实测</button>
+          <button type="button" class="mtab" data-view="compare">⚖️ 评分标准公开 & 新旧进化对照</button>
+          <button type="button" class="mtab" data-view="combos">🎯 深色×浅色双版本旗舰方案</button>
+        </div>
+
+        <div class="ctrl-right">
+          <span class="clabel">展台</span>
+          <div class="seg" id="g-stage">
+            <button type="button" data-stage="auto" class="active">智能原底</button>
+            <button type="button" data-stage="dark">深空黑</button>
+            <button type="button" data-stage="light">纯白纸</button>
+            <button type="button" data-stage="ios">iOS 壁纸</button>
+            <button type="button" data-stage="mono">单色测试</button>
+          </div>
+          <input type="text" class="brand-input" id="brand-input" value="" maxlength="16" aria-label="可选配字" placeholder="留空=纯符号审视" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Executive Verdict (shown on Tab 1 only) -->
+    <section class="verdict-box" id="exec-banner">
+      <div class="verdict-top">
+        <div class="verdict-copy">
+          <div class="verdict-kicker mono">UNBIASED 5-DIMENSION HUMAN BLIND TEST · 零配色偏见 · 零扁平偏见 · 6 组独立评委盲打 43 款</div>
+          <h2>彻底推翻丑陋扁平圈！全新对称液态玻璃系全面登顶：<strong>R02 蓝金光环地球（9.22）</strong>、<strong>R14 水晶雪山球（9.00）</strong>、<strong>R09 玻璃深邃光廊（8.85）</strong>、<strong>R05 虚实表里地球（8.83）</strong></h2>
+          <p>
+            这次盲测完全去除“强行追扁平 / 强行套色号”的学院派偏见，只按普通用户、创始人、投资人与 Apple 图标专家最真实的 <strong>5 个硬维度</strong>给混洗后的 43 款匿名图标（<code>#01–#43</code>）打分。
+            结果既公正又直白：你原来挑出的精品 <strong>C03（7.78）</strong>、<strong>C01（7.28）</strong>、<strong>NG05（7.08）</strong> 都得到了公道的高分；同时全新对称液态玻璃旗舰 <strong>R02（6/6 全票、4 位第 1 名）</strong>、<strong>R14（Apple 与 Z 世代双第 1）</strong>、<strong>R09（6/6 全票）</strong>、<strong>R05（5/6 Top 6）</strong> 在「一眼看懂」「2 秒记住」「顶级质感」「工整对称」四项上全面跃升。
+          </p>
+        </div>
+        <div class="score-delta">
+          <div class="kpi sky">
+            <span>全场总冠（6/6 全票）</span>
+            <strong class="mono">9.22 / 10</strong>
+            <small>R02 蓝金光环玻璃地球</small>
+          </div>
+          <div class="kpi gold">
+            <span>亚军 · 质感情绪第 1</span>
+            <strong class="mono">9.00 / 10</strong>
+            <small>R14 水晶球里日照雪山</small>
+          </div>
+          <div class="kpi ok">
+            <span>原 19 款最高（公道还原）</span>
+            <strong class="mono">7.78 / 10</strong>
+            <small>C03 (7.78) · C01 (7.28) · NG05</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="rubric-bar">
+        <div class="rb-pill"><b>① 一眼看懂产品关联 <span>25%</span></b><small>1 秒联想到地球/3D 世界/穿梭探索，拒绝故弄玄虚猜谜</small></div>
+        <div class="rb-pill"><b>② 2 秒超级记忆点 <span>20%</span></b><small>扫一眼就能脱口而出是什么形状，有独一无二的钩子</small></div>
+        <div class="rb-pill"><b>③ 肉眼顶级质感 <span>25%</span></b><small>Apple iOS 26 Liquid Glass / 钛金陶瓷工艺，拒绝廉价干瘪</small></div>
+        <div class="rb-pill"><b>④ 构图对称与秩序 <span>15%</span></b><small>严格中轴对称或几何平衡，严罚歪斜杂乱与怪异小红点</small></div>
+        <div class="rb-pill"><b>⑤ 44px 首屏想点开 <span>15%</span></b><small>放在真实 iPhone 微信/IG/Spotify 旁边是否闪亮吸睛</small></div>
+      </div>
+
+      <div class="agents-strip" id="judges-strip"></div>
+    </section>
+
+    <!-- VIEW 1: 43-LOGO LEADERBOARD -->
+    <section id="view-rank43" class="view-sec">
+      <div class="sub-bar" style="margin-bottom:14px;">
+        <div class="filters" id="cat-filters">
+          <button type="button" class="fbtn active" data-cat="all">全部 43 款（按五维总榜）</button>
+          <button type="button" class="fbtn gold" data-cat="top12">🏆 盲测 Top 12 旗舰梯队</button>
+          <button type="button" class="fbtn" data-cat="new">🆕 全新 24 款（R01–R24）</button>
+          <button type="button" class="fbtn orig" data-cat="orig">★ 保留原 19 款（完整留存）</button>
+          <button type="button" class="fbtn" data-cat="light">☀️ 浅色白底精选</button>
+          <button type="button" class="fbtn" data-cat="earth">🌍 水晶地球系</button>
+          <button type="button" class="fbtn" data-cat="real3d">🧬 虚实 3D 系</button>
+          <button type="button" class="fbtn" data-cat="portal">🚪 豪华光廊系</button>
+          <button type="button" class="fbtn" data-cat="peak">🏔️ 山海与星盘</button>
+          <button type="button" class="fbtn ok" data-cat="locked" id="tab-locked">✓ 已锁定 (0)</button>
+        </div>
+        <div style="font-size:11.2px;color:var(--muted);">点击卡片看 <strong style="color:var(--sky);">5 维细分打分 + 6 评委直白原话</strong> · 点「上首屏」直测真机桌面</div>
+      </div>
+      <div class="grid" id="logo-grid"></div>
+    </section>
+
+    <!-- VIEW 2: IPHONE HOME SCREEN & APP STORE SIMULATOR -->
+    <section id="view-sim" class="view-sec" hidden>
+      <div class="sim-layout">
+        <aside class="sim-picker">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <h3>自由切换 43 款上真机盲测</h3>
+            <span class="mono" style="font-size:10.5px;color:var(--sky);">新 24 + 原 19</span>
+          </div>
+          <div class="sim-group-lbl">🏆 盲测 Top 12 旗舰直测</div>
+          <div class="sim-thumbs" id="sim-top12"></div>
+          <div class="sim-group-lbl">🆕 其余全新方案（12 款）</div>
+          <div class="sim-thumbs" id="sim-new-rest"></div>
+          <div class="sim-group-lbl" style="color:#cbd5e1;">★ 保留原 19 款（同屏对比）</div>
+          <div class="sim-thumbs" id="sim-orig19"></div>
+        </aside>
+
+        <div class="sim-stage-col">
+          <div class="sim-row">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:6px;flex-wrap:wrap;">
+                <span class="clabel">iPhone 首屏真机盲测</span>
+                <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                  <div class="seg" id="wp-seg">
+                    <button type="button" data-wp="night" class="active">深空夜</button>
+                    <button type="button" data-wp="alpine">珠峰雪</button>
+                    <button type="button" data-wp="day">晴空日</button>
+                  </div>
+                  <button type="button" class="fbtn" id="toggle-ring" style="padding:3.5px 9px;font-size:10.5px;">🙈 隐藏绿框真盲看</button>
+                </div>
+              </div>
+
+              <div class="iphone">
+                <div class="iphone-screen wp-night" id="iphone-screen">
+                  <div>
+                    <div class="ios-status">
+                      <span>9:41</span>
+                      <div class="ios-island"></div>
+                      <span>5G 100%</span>
+                    </div>
+                    <div class="ios-grid" id="ios-grid"></div>
+                  </div>
+                  <div class="ios-dock" id="ios-dock"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stress-panel">
+              <div class="stress-head">
+                <div>
+                  <h3 id="sim-title">R02 · 蓝金光环玻璃地球</h3>
+                  <div style="font-size:11.8px;color:var(--muted);margin-top:2px;" id="sim-sub"></div>
+                </div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;">
+                  <button type="button" class="pick-btn" id="sim-lock-btn" style="flex:none;padding:6px 14px;">☆ 锁定收藏</button>
+                  <button type="button" class="sim-btn" id="sim-detail-btn">查看 6 评委详情</button>
+                </div>
+              </div>
+
+              <div class="scores6" id="sim-scores6"></div>
+              <div class="dims5" id="sim-dims5"></div>
+
+              <div>
+                <div class="clabel" style="margin-bottom:7px;">真实尺寸阶梯压测（108px App Store → 60px iPhone 桌面 → 44px 搜索 → 28px 设置 → 16px 标签页）</div>
+                <div class="size-ladder" id="size-ladder"></div>
+              </div>
+
+              <div>
+                <div class="clabel" style="margin-bottom:7px;">真实 4K 旅拍水印 & App Store 推荐位实战</div>
+                <div class="wm-tests">
+                  <div class="wm-card photo-wm">
+                    <div style="font-size:10px;font-weight:700;letter-spacing:.10em;color:rgba(255,255,255,.86);">EVEREST · 8,848M · 3D WORLD</div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                      <div class="wm-chip"><span class="tiny" id="wm-color-ic"></span><span class="wm-brand-txt">3D EXPLORE</span></div>
+                      <div class="wm-chip"><span class="tiny" style="filter:grayscale(1) contrast(1.4);" id="wm-mono-ic"></span><span>单色角标</span></div>
+                    </div>
+                  </div>
+                  <div class="wm-card appstore-wm">
+                    <div style="display:flex;align-items:center;gap:11px;">
+                      <div class="squircle" style="width:54px;height:54px;box-shadow:0 8px 18px rgba(6,10,18,.22);flex:0 0 auto;" id="store-ic"></div>
+                      <div style="min-width:0;flex:1;">
+                        <div style="font-size:14.5px;font-weight:800;color:#0b1220;" id="store-name">App Store 今日推荐</div>
+                        <div style="font-size:10.5px;color:#52657d;margin-top:2px;">50+ 可步入的真实与平行 3D 世界</div>
+                      </div>
+                      <span style="background:#007aff;color:#fff;font-size:11px;font-weight:800;padding:5px 13px;border-radius:999px;">获取</span>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(11,18,32,.10);padding-top:9px;margin-top:10px;font-size:10px;color:#52657d;">
+                      <span>★★★★★ 4.9 · 编辑精选</span>
+                      <span>iOS 26 · WebGPU 3D</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="verdict-line good" id="sim-verdict"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: TRANSPARENT RUBRIC & VISUAL BEFORE/AFTER -->
+    <section id="view-compare" class="view-sec" hidden>
+      <div class="report-grid">
+        <div class="r-card">
+          <h3>🧭 为什么彻底推翻 V12、改用这套「5 维正常人直觉盲测」？</h3>
+          <p>
+            你指出的问题一针见血：上一版（V12）之所以把 <code>X05 / X02 / X09</code> 这种不对称、扁平、看不懂的平面圆圈评到前三，是因为我们在评委提示词里<strong>人为塞入了“惩罚 3D 渲染、强制单色扁平、强制匹配深绿米白四色”的设计学院偏见</strong>——导致评委像美院老师打概念分，完全背离了普通人和创始人真正看重的<strong>「一眼看懂、2 秒记住、对称高级、肉眼有质感、放 iPhone 首屏想点开」</strong>。
+          </p>
+          <p>
+            本版 V13 彻底清除一切风格与色彩预设，用完全公开透明的 5 个硬维度重跑 6 组独立盲测（全新 24 款与保留原 19 款完全打乱匿名）。你会看到：这次评委连你原来挑出来的精品（如 <strong>C03 7.78</strong>、<strong>C01 7.28</strong>、<strong>NG05 7.08</strong>）都给出了合情合理的分数，而真正胜出的 <strong>R02 / R14 / R09 / R05 / R03 / R22</strong> 全部经得起正常人肉眼的第一眼拷问。
+          </p>
+        </div>
+
+        <div class="r-card">
+          <h3>⚖️ 6 组同血脉「原款保留 vs V13 对称液态玻璃进化」盲测实打实对比（点击任意图标直接上真机）</h3>
+          <div class="pair-grid" id="pair-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: DARK + LIGHT DUAL-MODE FLAGSHIP COMBOS -->
+    <section id="view-combos" class="view-sec" hidden>
+      <div class="combo-grid" id="combo-grid"></div>
+    </section>
+  </main>
+
+  <!-- Modal Lightbox -->
+  <div class="modal" id="modal" hidden>
+    <div class="mbox">
+      <div class="mhead">
+        <div>
+          <h3 id="m-title" style="font-size:16px;font-weight:800;"></h3>
+          <div id="m-sub" style="font-size:11.5px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <button type="button" class="sim-btn" id="m-sim-btn">📱 送入 iPhone 首屏盲测</button>
+          <button type="button" class="pick-btn" id="m-lock-btn" style="flex:none;padding:6px 14px;">☆ 锁定收藏</button>
+          <button type="button" class="tbtn" id="m-close">✕ 关闭</button>
+        </div>
+      </div>
+      <div class="mbody">
+        <div class="m-vis-col">
+          <div class="squircle m-hero" id="m-hero"></div>
+          <div class="var-row" id="m-variants"></div>
+          <div class="m-micro-strip" id="m-micro"></div>
+          <div class="scores6" style="width:100%;" id="m-scores6"></div>
+          <div class="dims5" style="justify-content:center;" id="m-dims5"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <p id="m-desc" style="font-size:12.8px;color:#cfe0f2;line-height:1.65;"></p>
+          <div class="clabel">6 组独立评委逐项盲评打分与直白原话</div>
+          <div class="m-reviews" id="m-reviews"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Persistent Lock Tray -->
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt">尚未锁定候选 · 点击任意方案（全新 24 款或保留原 19 款均可）上的「☆ 锁定」即可加入你的终选清单</div>
+    <div class="tray-acts">
+      <button type="button" class="tbtn" id="tray-clear">清空</button>
+      <button type="button" class="tbtn primary" id="tray-copy">复制终选清单发给 Agent</button>
+    </div>
+  </div>
+
+  <script>
+    const ITEMS = [{"rank": 1, "id": "R02", "blindId": "#32", "origin": "new", "rel": "./logo_v13/r02.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R02 · 蓝金光环玻璃地球（全场总冠）", "desc": "6/6 评委全票 Top 6、四组评委直接第 1 名（均分 9.22）：深蓝微雕水晶地球配冰川蓝过渡日出金的磨砂液态玻璃光环，0.3 秒看懂、气场满分。", "variants": null, "isSvg00a": false, "avg": 9.22, "sd": 0.12, "top6": 6, "bot5": 0, "dims": {"clarity": 9.4, "memory": 8.8, "craft": 9.3, "symmetry": 9.3, "home": 9.0}, "scores": {"user": 9.4, "founder": 9.1, "vc": 9.3, "apple_id": 9.1, "genz": 9.1, "explorer": 9.3}, "quotes": [{"judge": "大众用户", "type": "top", "score": 9.4, "reason": "一秒就认出是「带蓝金光环的玻璃地球」，既大气又高级，放在手机桌面上缩成小图依然闪闪发光、特别醒目，一眼就知道是探索全球 3D 世界的旗舰 App。"}, {"judge": "产品创始人", "type": "top", "score": 9.1, "reason": "一眼秒懂「3D 地球 + 空间轨道」，冷蓝到暖金的液态玻璃光环瞬间拉出旗舰气场，44px 下轮廓稳重发光，是 App Store 转化率和首屏留存率综合最能打的头号选手。"}, {"judge": "一线VC", "type": "top", "score": 9.3, "reason": "全场综合王者：深邃玻璃地球叠加冰蓝到暖金的水平精密光环，1 秒传达「真实地球 + 全球空间终端」的十亿美金叙事，44px 缩略图轮廓依然发光清晰。"}, {"judge": "Apple质感", "type": "top", "score": 9.1, "reason": "商业化完成度极高的旗舰地球图标：深邃玻璃地球配冰蓝过渡暖金的厚壁液态玻璃轨道环，光学折射与构图克制精准，44px 轮廓锐利一眼越级。"}, {"judge": "Z世代颜值", "type": "top", "score": 9.1, "reason": "深蓝玻璃质感地球套上一圈冰蓝渐变日落金的悬空光环，一眼秒懂「全球 3D 探索」，暗色桌面配它高级感直接溢出屏幕。"}, {"judge": "探险/玩家", "type": "top", "score": 9.3, "reason": "暗晶质感地球裹着冰蓝到日出金星环，一眼就是「跨越全地球的 3D 史诗远征」，既有微软飞行模拟和死亡搁浅的宏大尺度，44px 小图稳重大气。"}]}, {"rank": 2, "id": "R14", "blindId": "#39", "origin": "new", "rel": "./logo_v13/r14.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R14 · 悬浮水晶雪山球（盲测亚军 9.00）", "desc": "Apple 质感 #1（9.3）/ Z世代 #1（9.3）/ 大众 #2（9.3）：通透液态玻璃球内悬空封存日照金山 3D 雪峰，与实机珠峰 3D 地形球天作之合！", "variants": null, "isSvg00a": false, "avg": 9.0, "sd": 0.44, "top6": 5, "bot5": 0, "dims": {"clarity": 9.2, "memory": 9.2, "craft": 9.5, "symmetry": 9.1, "home": 8.7}, "scores": {"user": 9.3, "founder": 8.8, "vc": 8.1, "apple_id": 9.3, "genz": 9.3, "explorer": 9.2}, "quotes": [{"judge": "大众用户", "type": "top", "score": 9.3, "reason": "透明水晶球里直接装着被阳光照亮的雪山冰川，和 App 里登珠峰、看冰山的真实画面太贴合了！精致得像想珍藏的玻璃摆件，小图也能看清雪山，特别勾人点开。"}, {"judge": "产品创始人", "type": "top", "score": 8.8, "reason": "把日照金山点亮的微缩 3D 雪山装进晶莹玻璃球，与产品实机里的珠峰 3D 地形球高度贴合，浪漫感和向往感拉满。"}, {"judge": "Apple质感", "type": "top", "score": 9.3, "reason": "全场材质与情绪感染力巅峰：博物馆级厚壁 Liquid Glass 球体封存日照金山与冰蓝雪峰，与产品里的珠峰 3D 实景和圆形立体地形图严丝合缝，44px 依然像发着金蓝微光的宝石。"}, {"judge": "Z世代颜值", "type": "top", "score": 9.3, "reason": "把日照金山的微型 3D 雪山直接装进高透水晶球里，跟珠峰和南极大片灵魂百分百契合！44px 缩略图清透发光毫不土气，是首屏第一行梦中情标。"}, {"judge": "探险/玩家", "type": "top", "score": 9.2, "reason": "把日照金山与冰川雪峰封进通透水晶球，肉眼质感全场封神，和真实截图里的珠峰 3D 地形、风物图鉴严丝合缝，像会发光的探险家微缩世界徽章。"}]}, {"rank": 3, "id": "R09", "blindId": "#29", "origin": "new", "rel": "./logo_v13/r09.webp", "cat": "portal", "catLabel": "豪华光廊", "stage": "dark", "light": false, "title": "R09 · 液态玻璃深邃光廊（季军 6/6 全票）", "desc": "6/6 评委全票 Top 6（均分 8.85 · Apple 9.2 / Z世代 9.2）：彻底告别幼稚卡通门，四重绝对对称烟熏蓝宝石玻璃拱廊通往蓝金晨曦，沉浸感炸裂。", "variants": null, "isSvg00a": false, "avg": 8.85, "sd": 0.28, "top6": 6, "bot5": 0, "dims": {"clarity": 8.5, "memory": 8.8, "craft": 9.2, "symmetry": 9.4, "home": 8.4}, "scores": {"user": 8.7, "founder": 8.9, "vc": 8.6, "apple_id": 9.2, "genz": 9.2, "explorer": 8.5}, "quotes": [{"judge": "大众用户", "type": "top", "score": 8.7, "reason": "层层叠叠的玻璃拱门尽头透出蓝天和暖金日出，特别有「跨进传送门、走进另一个美丽世界」的代入感，对称感和光影质感都很绝。"}, {"judge": "产品创始人", "type": "top", "score": 8.9, "reason": "全场视觉质感与建筑秩序感的天花板，层层递进的液态玻璃拱门通向蓝天金光地平线，让人产生极强的「推门踏入另一个世界」的点击冲动。"}, {"judge": "一线VC", "type": "top", "score": 8.6, "reason": "「步入 50+ 平行世界」沉浸感表达极佳：层叠透明玻璃拱门通向蓝金日出光域，建筑对称气场和暗黑质感极强。"}, {"judge": "Apple质感", "type": "top", "score": 9.2, "reason": "最惊艳的「穿越多层世界」空间叙事：重重通透玻璃拱门精准对称、折射出冰蓝棱边与破晓金光，深色衬底让 44px 发光门洞极具辨识度。"}, {"judge": "Z世代颜值", "type": "top", "score": 9.2, "reason": "无限纵深的玻璃拱门直通蓝金晨曦异世界，2 秒记忆点全场最炸裂，苹果设计奖既视感拉满，朋友看见首屏绝对会问这是什么神仙 App！"}, {"judge": "探险/玩家", "type": "top", "score": 8.5, "reason": "层层发光玻璃拱门通向蓝天暖阳尽头，把开放世界玩家「推门跨入无尽秘境」的仪式感与空间纵深做到极致，44px 中心光柱很有召唤感。"}]}, {"rank": 4, "id": "R05", "blindId": "#38", "origin": "new", "rel": "./logo_v13/r05.webp", "cat": "real3d", "catLabel": "虚实 3D", "stage": "dark", "light": false, "title": "R05 · 对称表里球（实体地球↔3D 网格）", "desc": "5/6 Top 6（均分 8.83）：严苛中轴对称，左半精雕银钛真实地球、右半发光蓝金 3D 经纬网格，半秒钟零门槛讲透「真实世界变 3D 虚拟世界」。", "variants": null, "isSvg00a": false, "avg": 8.83, "sd": 0.26, "top6": 5, "bot5": 0, "dims": {"clarity": 9.5, "memory": 8.6, "craft": 8.7, "symmetry": 9.3, "home": 8.5}, "scores": {"user": 8.9, "founder": 9.0, "vc": 8.8, "apple_id": 9.1, "genz": 8.3, "explorer": 8.9}, "quotes": [{"judge": "大众用户", "type": "top", "score": 8.9, "reason": "左半边真实地球地形、右半边蓝色 3D 数字网格，半秒钟就把「真实世界+虚拟 3D 探索」讲透了。色调偏冷偏科技，亲和力略逊于前三名。"}, {"judge": "产品创始人", "type": "top", "score": 9.0, "reason": "左半实体浮雕地球、右半发光 3D 经纬网格，用最直白的视觉语言半秒讲透「真实世界与数字 3D 空间无缝切换」的产品本质，对称秩序感无可挑剔。"}, {"judge": "一线VC", "type": "top", "score": 8.8, "reason": "产品理解成本全场最低：左半真实浮雕地球、右半发光 3D 经纬网格，消费用户和投资人半秒就能看懂「现实世界数字化重建」，44px 左右明暗切分极清晰。"}, {"judge": "Apple质感", "type": "top", "score": 9.1, "reason": "概念直球度全场第一：左半精雕金属真实地球地貌、右半通透蓝光 3D 经纬网格，零猜谜 0.5 秒讲透真实地球↔数字三维世界核心命题。"}, {"judge": "探险/玩家", "type": "top", "score": 8.9, "reason": "左半写实金属大陆浮雕、右半发光蓝色 3D 网格，1 秒把「从真实地球迈入 3D 虚拟世界」讲透，构图极正且 44px 下黑白蓝对撞非常醒目。"}]}, {"rank": 5, "id": "R03", "blindId": "#21", "origin": "new", "rel": "./logo_v13/r03.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R03 · 悬浮五层玻璃地球切片", "desc": "VC 第 2 名（9.0）/ Apple 质感 9.1：把地球切成五层悬空液态玻璃与拉丝钛圆盘，赤道散发蓝金折光，兼具 3D 地形层与平行世界隐喻，独创壁垒极强。", "variants": null, "isSvg00a": false, "avg": 8.65, "sd": 0.31, "top6": 3, "bot5": 0, "dims": {"clarity": 9.2, "memory": 9.1, "craft": 9.2, "symmetry": 9.0, "home": 7.8}, "scores": {"user": 8.5, "founder": 8.2, "vc": 9.0, "apple_id": 9.1, "genz": 8.5, "explorer": 8.6}, "quotes": [{"judge": "一线VC", "type": "top", "score": 9.0, "reason": "概念与商标护城河最强：多层悬浮切片玻璃地球，一眼讲透「真实地球 × 50+ 平行世界 × 3D 地形引擎」，与产品浮空地形图神韵高度统一。"}, {"judge": "Apple质感", "type": "top", "score": 9.1, "reason": "最具独创性的超级记忆点轮廓：把真实地球切片成五层悬空 Liquid Glass 与拉丝金属圆盘，既直指地球又呼应多层 3D 地形与平行世界。"}, {"judge": "探险/玩家", "type": "top", "score": 8.6, "reason": "把地球切成多层发光玻璃等高切片，既有 3D 地形图层的专业感又有平行多世界的奇观，记忆点远超常规地球标。"}]}, {"rank": 6, "id": "R22", "blindId": "#24", "origin": "new", "rel": "./logo_v13/r22.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R22 · 昼夜交融地平水晶球", "desc": "均分 8.62（VC 首屏吸睛 9.5 / Z世代 8.9）：上冰蓝苍穹、下暖金落日封进极致通透玻璃球，中轴银带迸发一抹旭日微光，44px 像发光宝石！", "variants": null, "isSvg00a": false, "avg": 8.62, "sd": 0.16, "top6": 3, "bot5": 0, "dims": {"clarity": 7.5, "memory": 8.5, "craft": 9.4, "symmetry": 9.5, "home": 9.2}, "scores": {"user": 8.6, "founder": 8.5, "vc": 8.6, "apple_id": 8.7, "genz": 8.9, "explorer": 8.4}, "quotes": [{"judge": "大众用户", "type": "top", "score": 8.6, "reason": "上蓝下金的地平线水晶球质感实在太顶了，缩成 44px 小图就像一颗发光宝石，放首屏非常养眼；唯一扣分是没直接画地球或风景，第一眼略偏抽象。"}, {"judge": "一线VC", "type": "top", "score": 8.6, "reason": "44px 桌面吸睛度全场第一：库比蒂诺顶级液态玻璃光学地平线宝石，上冰蓝下暖金质感堪称教科书级旗舰工艺。"}, {"judge": "Z世代颜值", "type": "top", "score": 8.9, "reason": "单论肉眼高级质感和 44px 首屏心动度简直是全场颜值天花板——上层冰蓝苍穹、下层熔金落日封在极致通透光学玻璃球里，像 Leica 镜头凝出的宝石！"}]}, {"rank": 7, "id": "R01", "blindId": "#41", "origin": "new", "rel": "./logo_v13/r01.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R01 · 水平对称液态玻璃地平球", "desc": "原 C03 完美对称旗舰进化版：上下厚壁蓝宝石液态玻璃半球夹着悬浮冰蓝→日出金地平光盘，Vision Pro 级折射工艺，对称极稳（8.40）。", "variants": null, "isSvg00a": false, "avg": 8.4, "sd": 0.41, "top6": 2, "bot5": 0, "dims": {"clarity": 7.6, "memory": 8.8, "craft": 9.5, "symmetry": 9.6, "home": 8.7}, "scores": {"user": 8.3, "founder": 8.1, "vc": 8.7, "apple_id": 8.8, "genz": 8.8, "explorer": 7.7}, "quotes": [{"judge": "一线VC", "type": "top", "score": 8.7, "reason": "纯正 Vision Pro 空间计算旗舰质感：水平绝对对称的上下液态玻璃半球夹着发光冷暖视界盘，独创性极高、几乎零商标撞车风险。"}, {"judge": "Z世代颜值", "type": "top", "score": 8.8, "reason": "水平剖开的透明玻璃球中间悬浮冷暖渐变次元光盘，极度对称、科技奢华感堪比 Apple Vision Pro 原生应用，比歪斜版的 C03(#11) 耐看太多。"}]}, {"rank": 8, "id": "R23", "blindId": "#22", "origin": "new", "rel": "./logo_v13/r23.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R23 · 液态玻璃地球坐标水滴", "desc": "大众用户 #3（9.2）/ 产品创始人 8.7：厚液态玻璃水滴定位框中央悬空一颗鲜活微缩地球，0.1 秒大众零门槛秒懂「探索地球任意角落」。", "variants": null, "isSvg00a": false, "avg": 8.23, "sd": 0.77, "top6": 3, "bot5": 0, "dims": {"clarity": 9.2, "memory": 8.2, "craft": 8.8, "symmetry": 9.0, "home": 8.7}, "scores": {"user": 9.2, "founder": 8.7, "vc": 7.0, "apple_id": 8.6, "genz": 7.4, "explorer": 8.5}, "quotes": [{"judge": "大众用户", "type": "top", "score": 9.2, "reason": "透明玻璃定位标里嵌着一颗鲜活的小地球，根本不用解释就能懂是「去地球任何角落探索」。对称稳重、像液体玻璃一样通透，44px 小图辨识度拉满。"}, {"judge": "产品创始人", "type": "top", "score": 8.7, "reason": "液态玻璃定位水滴包裹发光微缩地球，大众用户零理解门槛，半秒就能明白是「打卡探索全地球地标」，44px 小尺寸辨识度和点击率名列前茅。"}, {"judge": "探险/玩家", "type": "top", "score": 8.5, "reason": "通透水晶坐标针里嵌着一颗鲜活微缩地球，全球探索与落点打卡的语义零理解成本，44px 剪影极干净、宝石般耐看。"}]}, {"rank": 9, "id": "R11", "blindId": "#30", "origin": "new", "rel": "./logo_v13/r11.webp", "cat": "portal", "catLabel": "豪华光廊", "stage": "dark", "light": false, "title": "R11 · 白金蓝宝石地平舷窗环", "desc": "绝对对称的拉丝白金与厚水晶圆环，框住一道静谧的冰蓝天际与日出金光海平线，像通向异世界的精密舷窗（8.23）。", "variants": null, "isSvg00a": false, "avg": 8.23, "sd": 0.28, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 8.0, "founder": 8.1, "vc": 7.9, "apple_id": 8.7, "genz": 8.5, "explorer": 8.2}, "quotes": []}, {"rank": 10, "id": "R13", "blindId": "#26", "origin": "new", "rel": "./logo_v13/r13.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R13 · 冰川蓝×日出金水晶雪峰棱镜", "desc": "Z世代 8.6 / Apple 8.4：绝对对称钻石切面光学玻璃雪峰，左冰蓝右鎏金，中央白金脊线锐利如刃，珠峰与奇观探索感扑面而来。", "variants": null, "isSvg00a": false, "avg": 8.18, "sd": 0.27, "top6": 1, "bot5": 0, "dims": {"clarity": 8.1, "memory": 8.6, "craft": 9.0, "symmetry": 9.1, "home": 8.3}, "scores": {"user": 8.0, "founder": 7.9, "vc": 7.9, "apple_id": 8.4, "genz": 8.6, "explorer": 8.3}, "quotes": [{"judge": "Z世代颜值", "type": "top", "score": 8.6, "reason": "一半冰川蓝一半鎏金光的切面水晶山峰，既有珠峰和奇幻地标的联想，又自带奢华艺术品气场，黑底 44px 上像一枚发光棱镜。"}]}, {"rank": 11, "id": "R10", "blindId": "#37", "origin": "new", "rel": "./logo_v13/r10.webp", "cat": "portal", "catLabel": "豪华光廊", "stage": "dark", "light": false, "title": "R10 · 液态玻璃蓝金双拱交辉", "desc": "原 Y05 彻底去夜店霓虹进化（4.50 → 8.12，暴涨 +3.62）：两片对称磨砂液态玻璃圆拱以冰蓝与暖金交叠，中央融出纯粹白光之门。", "variants": null, "isSvg00a": false, "avg": 8.12, "sd": 0.55, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.7, "founder": 8.1, "vc": 8.5, "apple_id": 8.9, "genz": 8.3, "explorer": 7.2}, "quotes": []}, {"rank": 12, "id": "R20", "blindId": "#02", "origin": "new", "rel": "./logo_v13/r20.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R20 · 双轨水晶交汇星球", "desc": "均分 8.03（Z世代 8.4 / 探险 8.2）：深蓝缎面行星被冰蓝与暖金两条 ±45° 绝对对称玻璃光轨环抱，在球面正中交汇闪耀。", "variants": null, "isSvg00a": false, "avg": 8.03, "sd": 0.29, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 8.2, "founder": 7.5, "vc": 8.0, "apple_id": 7.9, "genz": 8.4, "explorer": 8.2}, "quotes": []}, {"rank": 13, "id": "R12", "blindId": "#12", "origin": "new", "rel": "./logo_v13/r12.webp", "cat": "portal", "catLabel": "豪华光廊", "stage": "light", "light": true, "title": "R12 · 珍珠白瓷极简光廊（浅色 Top）", "desc": "产品创始人 8.4 / 大众用户 8.3 / Z世代 8.3：白瓷浮雕层叠拱门透出柔和晴空蓝与晨曦金，James Turrell × Apple 极简光影建筑感。", "variants": null, "isSvg00a": false, "avg": 7.8, "sd": 0.71, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 8.3, "founder": 8.4, "vc": 6.9, "apple_id": 8.2, "genz": 8.3, "explorer": 6.7}, "quotes": []}, {"rank": 14, "id": "C03", "blindId": "#11", "origin": "orig", "rel": "./logo_studio/collins_03_horizon.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 C03 · 地平线棱镜行星（原款最高）", "desc": "在公正 5 维盲测中拿到 7.78 高分（原 19 款第 1 名！），证明你原来挑出的眼光很准；同脉络对称升级版 R01 进一步升至 8.40。", "variants": null, "isSvg00a": false, "avg": 7.78, "sd": 0.45, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.8, "founder": 7.5, "vc": 7.8, "apple_id": 8.3, "genz": 8.3, "explorer": 7.0}, "quotes": []}, {"rank": 15, "id": "R04", "blindId": "#03", "origin": "new", "rel": "./logo_v13/r04.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "light", "light": true, "title": "R04 · 白昼冰蓝水晶地球（浅色旗舰）", "desc": "产品创始人 8.6 / 大众用户 8.4：珍珠白底上通透冰蓝玻璃海洋配浮雕纯白大陆与轻盈玻璃光环，清爽高级如 Apple 原生应用。", "variants": null, "isSvg00a": false, "avg": 7.73, "sd": 0.72, "top6": 1, "bot5": 0, "dims": {"clarity": 9.2, "memory": 7.9, "craft": 8.7, "symmetry": 8.8, "home": 8.4}, "scores": {"user": 8.4, "founder": 8.6, "vc": 6.4, "apple_id": 7.8, "genz": 7.8, "explorer": 7.4}, "quotes": [{"judge": "产品创始人", "type": "top", "score": 8.6, "reason": "纯白底配剔透冰蓝玻璃地球与轻盈星环，极具 Apple 原生空间应用的通透高级感，在一片暗黑系图标里非常清爽跳脱。"}]}, {"rank": 16, "id": "R24", "blindId": "#28", "origin": "new", "rel": "./logo_v13/r24.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "light", "light": true, "title": "R24 · 珍珠白瓷环×微缩水晶地球", "desc": "Apple 质感 #6（9.0）/ VC 8.1：温润白瓷圆环与拉丝铂金内圈温柔托起悬浮微缩玻璃地球，Apple 工业美学巅峰级浅色图标。", "variants": null, "isSvg00a": false, "avg": 7.73, "sd": 0.82, "top6": 1, "bot5": 0, "dims": {"clarity": 9.1, "memory": 8.9, "craft": 9.4, "symmetry": 9.7, "home": 7.8}, "scores": {"user": 7.6, "founder": 8.0, "vc": 8.1, "apple_id": 9.0, "genz": 7.4, "explorer": 6.3}, "quotes": [{"judge": "Apple质感", "type": "top", "score": 9.0, "reason": "全场唯一达到 Apple 工业设计殿堂级的浅色系作品：哑光白瓷光学镜头环精准呼应空间摄影取景器，中央折射出澄澈微缩地球，同心圆几何近乎完美。"}]}, {"rank": 17, "id": "R06", "blindId": "#17", "origin": "new", "rel": "./logo_v13/r06.webp", "cat": "real3d", "catLabel": "虚实 3D", "stage": "dark", "light": false, "title": "R06 · 水晶球内金蓝网格核", "desc": "厚壁液态玻璃球内悬空封装精密对称的香槟金与冰川蓝 3D 几何测地球核，空间计算科技质感出众（7.73）。", "variants": null, "isSvg00a": false, "avg": 7.73, "sd": 0.45, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.7, "founder": 6.8, "vc": 8.0, "apple_id": 8.2, "genz": 7.9, "explorer": 7.8}, "quotes": []}, {"rank": 18, "id": "R17", "blindId": "#19", "origin": "new", "rel": "./logo_v13/r17.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R17 · 液态玻璃四向极简星盘", "desc": "原 S03 去极星撞车升级（5.37 → 7.73，+2.36）：四向完美对称磨砂玻璃罗盘星左蓝右金，外环柔和发光，零法务风险且极耐看。", "variants": null, "isSvg00a": false, "avg": 7.73, "sd": 0.53, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 8.2, "founder": 8.0, "vc": 6.7, "apple_id": 8.0, "genz": 7.4, "explorer": 8.1}, "quotes": []}, {"rank": 19, "id": "R21", "blindId": "#43", "origin": "new", "rel": "./logo_v13/r21.webp", "cat": "earth", "catLabel": "水晶地球", "stage": "dark", "light": false, "title": "R21 · 三色折光液态玻璃球环", "desc": "原 C01 升级版：冰川蓝、珍珠白与香槟金三道液态玻璃丝带三向对称交织成通透球形视窗，柔和典雅（7.37）。", "variants": null, "isSvg00a": false, "avg": 7.37, "sd": 0.35, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.4, "founder": 6.9, "vc": 7.5, "apple_id": 7.8, "genz": 7.7, "explorer": 6.9}, "quotes": []}, {"rank": 20, "id": "R18", "blindId": "#33", "origin": "new", "rel": "./logo_v13/r18.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R18 · 液态玻璃双菱水晶核", "desc": "原 Z08 去廉价粉蓝霓虹升级（4.17 → 7.37，+3.20）：厚切磨砂蓝金玻璃双菱交叠出璀璨白晶核心，对称光感跃升两档。", "variants": null, "isSvg00a": false, "avg": 7.37, "sd": 0.56, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.3, "founder": 7.4, "vc": 7.9, "apple_id": 7.7, "genz": 7.7, "explorer": 6.2}, "quotes": []}, {"rank": 21, "id": "C01", "blindId": "#23", "origin": "orig", "rel": "./logo_studio/collins_01_ribbon.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 C01 · COLLINS 立体流体单环", "desc": "原款第 2 名（7.28 · Z世代 8.2）：折光流体单环颜值耐打，但在产品指向性上偏抽象。", "variants": null, "isSvg00a": false, "avg": 7.28, "sd": 0.49, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.1, "founder": 6.9, "vc": 7.6, "apple_id": 7.2, "genz": 8.2, "explorer": 6.7}, "quotes": []}, {"rank": 22, "id": "NG05", "blindId": "#18", "origin": "orig", "rel": "./logo_v3/ng05_eclipse_prism_ring.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 NG05 · 暗黑行星×冰晶光环", "desc": "原款第 3 名（7.08 · 大众 7.9）：星球光环基础扎实，进化为带真实地球微雕与蓝金光环的 R02 后跃升至全场第 1（9.22）。", "variants": null, "isSvg00a": false, "avg": 7.08, "sd": 0.6, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.9, "founder": 6.8, "vc": 6.6, "apple_id": 7.3, "genz": 7.7, "explorer": 6.2}, "quotes": []}, {"rank": 23, "id": "R15", "blindId": "#09", "origin": "new", "rel": "./logo_v13/r15.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R15 · 精铣钛金山海倒影圆徽", "desc": "探险玩家 8.3 / Apple 7.9：拉丝钛金圆盘上三道银金山峰与冰蓝液态玻璃水波倒影沿发光地平线完美镜像对称。", "variants": null, "isSvg00a": false, "avg": 7.08, "sd": 0.86, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.2, "founder": 6.3, "vc": 5.8, "apple_id": 7.9, "genz": 7.0, "explorer": 8.3}, "quotes": []}, {"rank": 24, "id": "R19", "blindId": "#31", "origin": "new", "rel": "./logo_v13/r19.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "dark", "light": false, "title": "R19 · 精铣钛金高端腕表罗盘", "desc": "Apple Watch Ultra × Omega 级拉丝钛金表圈配烤蓝钢与鎏金双面指针，硬核工艺极精致，但略偏向传统指南针（6.87）。", "variants": null, "isSvg00a": false, "avg": 6.87, "sd": 0.63, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 7.3, "founder": 7.1, "vc": 5.5, "apple_id": 6.9, "genz": 7.1, "explorer": 7.3}, "quotes": []}, {"rank": 25, "id": "R16", "blindId": "#35", "origin": "new", "rel": "./logo_v13/r16.webp", "cat": "peak", "catLabel": "山海星盘", "stage": "light", "light": true, "title": "R16 · 白底冰蓝金水晶山峰倒影", "desc": "珍珠白底上透明晶环环绕蓝金双面棱镜雪峰及镜像倒影，清澈对称如高级珠宝（6.57）。", "variants": null, "isSvg00a": false, "avg": 6.57, "sd": 0.53, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.7, "founder": 6.9, "vc": 6.4, "apple_id": 6.7, "genz": 7.4, "explorer": 6.3}, "quotes": []}, {"rank": 26, "id": "R08", "blindId": "#01", "origin": "new", "rel": "./logo_v13/r08.webp", "cat": "real3d", "catLabel": "虚实 3D", "stage": "dark", "light": false, "title": "R08 · 液态铂金×晶格竖向空间环", "desc": "去 Meta 横向无限符号化的竖立扭转环：左半液态拉丝铂金、右半透明蓝宝石 3D 晶格，工业质感极强（6.42）。", "variants": null, "isSvg00a": false, "avg": 6.42, "sd": 0.4, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 6.0, "founder": 6.0, "vc": 6.5, "apple_id": 7.1, "genz": 6.7, "explorer": 6.2}, "quotes": []}, {"rank": 27, "id": "R07", "blindId": "#20", "origin": "new", "rel": "./logo_v13/r07.webp", "cat": "real3d", "catLabel": "虚实 3D", "stage": "dark", "light": false, "title": "R07 · 拉丝钛金属掀角见真界", "desc": "S01-B 金属光泽升级版：整块拉丝钛板掀开一角露出蓝金发光 3D 网格世界，较原 S01-B（6.00）提升至 6.38。", "variants": null, "isSvg00a": false, "avg": 6.38, "sd": 0.32, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 6.1, "founder": 6.1, "vc": 6.4, "apple_id": 6.9, "genz": 6.7, "explorer": 6.1}, "quotes": []}, {"rank": 28, "id": "N03", "blindId": "#42", "origin": "orig", "rel": "./logo_final5/n03_metal.jpg", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 N03 · 喷砂香槟钛莫比乌斯环", "desc": "保留原金属/哑光/玻璃三材质实图（6.33）：实体↔网格创意深受认可，进化为对称表里地球 R05 后跃升至全场第 4（8.83）。", "variants": {"metal": "./logo_final5/n03_metal.jpg", "matte": "./logo_final5/n03_matte.jpg", "glass": "./logo_final5/n03_glass.jpg"}, "isSvg00a": false, "avg": 6.33, "sd": 0.44, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.8, "founder": 6.0, "vc": 6.3, "apple_id": 7.1, "genz": 6.7, "explorer": 6.1}, "quotes": []}, {"rank": 29, "id": "S01-B", "blindId": "#07", "origin": "orig", "rel": "./logo_final5/s01_dark.jpg", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 S01-B · 42% 黄金掀角入口", "desc": "保留原碳黑/暖白/金属/玻璃四材质实图（6.00）：掀角显露 3D 网格的创意巧妙，44px 识别度略逊于球体与光廊系。", "variants": {"dark": "./logo_final5/s01_dark.jpg", "matte": "./logo_final5/s01_matte.jpg", "metal": "./logo_final5/s01_metal.jpg", "glass": "./logo_final5/s01_glass.jpg"}, "isSvg00a": false, "avg": 6.0, "sd": 0.34, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.9, "founder": 6.1, "vc": 5.7, "apple_id": 6.4, "genz": 6.4, "explorer": 5.5}, "quotes": []}, {"rank": 30, "id": "S19", "blindId": "#10", "origin": "orig", "rel": "./logo_v5/s19_crt_phosphor_globe.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 S19 · 80s 示波器荧光绿地球", "desc": "极客复古风辨识度高（5.75），但荧光绿 CRT 风格偏小众工具化，大众消费高级感弱于液态玻璃地球。", "variants": null, "isSvg00a": false, "avg": 5.75, "sd": 0.37, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.7, "founder": 6.0, "vc": 5.1, "apple_id": 5.6, "genz": 5.8, "explorer": 6.3}, "quotes": []}, {"rank": 31, "id": "P09-1", "blindId": "#15", "origin": "orig", "rel": "./logo_final5/p09_metal.jpg", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 P09-1 · 悬浮双曲马鞍雕塑", "desc": "保留原金属/哑光/玻璃三材质实图（5.75）：雕塑美感优美，但普通用户一眼看不出与地球或 3D 世界的关系。", "variants": {"metal": "./logo_final5/p09_metal.jpg", "matte": "./logo_final5/p09_matte.jpg", "glass": "./logo_final5/p09_glass.jpg"}, "isSvg00a": false, "avg": 5.75, "sd": 0.55, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.3, "founder": 5.5, "vc": 5.8, "apple_id": 6.5, "genz": 6.4, "explorer": 5.0}, "quotes": []}, {"rank": 32, "id": "M03", "blindId": "#34", "origin": "orig", "rel": "./logo_studio/classic_m03_slashed_sphere.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 M03 · 23.4° 地轴破界球", "desc": "极简黑球破界感冷峻（5.47），但纯黑球体在 44px 小尺寸下偏暗发闷，缺乏首屏发光吸睛力。", "variants": null, "isSvg00a": false, "avg": 5.47, "sd": 0.46, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 4.9, "founder": 5.3, "vc": 5.5, "apple_id": 5.9, "genz": 6.2, "explorer": 5.0}, "quotes": []}, {"rank": 33, "id": "S03", "blindId": "#16", "origin": "orig", "rel": "./logo_v5/s03_razor_star_slash.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 S03 · 锐利斜切星芒", "desc": "纯平黑白斜切星标（5.37）：轮廓干脆但与极星 Polestar 高度撞车（VC 仅给 3.7），同脉络升级版 R17 达 7.73。", "variants": null, "isSvg00a": false, "avg": 5.37, "sd": 0.83, "top6": 0, "bot5": 1, "dims": {}, "scores": {"user": 5.5, "founder": 6.3, "vc": 3.7, "apple_id": 5.5, "genz": 6.0, "explorer": 5.2}, "quotes": [{"judge": "一线VC", "type": "bot", "score": 3.7, "reason": "与极星汽车（Polestar）商标高度撞车存在严重法务隐患。"}]}, {"rank": 34, "id": "C01-R", "blindId": "#05", "origin": "orig", "rel": "./logo_studio/c01_refined_orbit.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 C01-R · 平行世界莫比乌斯环", "desc": "玻璃质感尚可（5.32），但横向无穷大造型撞车 Meta 商标且看不出地球/实景探索语义。", "variants": null, "isSvg00a": false, "avg": 5.32, "sd": 0.51, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 5.6, "founder": 4.9, "vc": 4.5, "apple_id": 6.0, "genz": 5.7, "explorer": 5.2}, "quotes": []}, {"rank": 35, "id": "NS03", "blindId": "#25", "origin": "orig", "rel": "./logo_v3/ns03_twin_levitating_shells.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 NS03 · 双层陶瓷×冰蓝钛双曲壳", "desc": "材质细腻（5.30），但同样偏纯抽象雕塑，普通用户难以在 1 秒内联想到产品。", "variants": null, "isSvg00a": false, "avg": 5.3, "sd": 0.75, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 4.4, "founder": 5.6, "vc": 5.4, "apple_id": 6.1, "genz": 6.1, "explorer": 4.2}, "quotes": []}, {"rank": 36, "id": "S16", "blindId": "#40", "origin": "orig", "rel": "./logo_v5/s16_retro_space_worm.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 S16 · 70s NASA 三色彩带", "desc": "复古平面味道独特（4.78），但缺少当代 3D 空间沉浸感与高级玻璃质感。", "variants": null, "isSvg00a": false, "avg": 4.78, "sd": 0.72, "top6": 0, "bot5": 0, "dims": {}, "scores": {"user": 4.6, "founder": 6.2, "vc": 4.8, "apple_id": 4.9, "genz": 4.3, "explorer": 3.9}, "quotes": []}, {"rank": 37, "id": "Y05", "blindId": "#36", "origin": "orig", "rel": "./logo_v7/y05_luminous_overlap_arch.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 Y05 · 霓虹双拱叠光", "desc": "扁平蓝粉荧光（4.50）易显廉价交友/夜店感；同构图升级为蓝金液态玻璃 R10 后暴涨至 8.12！", "variants": null, "isSvg00a": false, "avg": 4.5, "sd": 0.82, "top6": 0, "bot5": 1, "dims": {}, "scores": {"user": 3.5, "founder": 5.0, "vc": 4.9, "apple_id": 5.8, "genz": 4.2, "explorer": 3.6}, "quotes": [{"judge": "大众用户", "type": "bot", "score": 3.5, "reason": "蓝粉荧光叠出来的扁平 M 字，浓浓廉价交友或老旧音乐软件既视感。"}]}, {"rank": 38, "id": "Z08", "blindId": "#06", "origin": "orig", "rel": "./logo_v8/z08_y05_sym_twin_diamonds.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "dark", "light": false, "title": "★ 原 Z08 · 蓝×洋红对称双菱光晶", "desc": "同受困于粉蓝扁平霓虹（4.17）；升级为厚切液态玻璃 R18 后跃升至 7.37。", "variants": null, "isSvg00a": false, "avg": 4.17, "sd": 0.48, "top6": 0, "bot5": 3, "dims": {}, "scores": {"user": 3.7, "founder": 4.4, "vc": 5.0, "apple_id": 4.4, "genz": 3.8, "explorer": 3.7}, "quotes": [{"judge": "大众用户", "type": "bot", "score": 3.7, "reason": "同款蓝粉荧光扁平风，看着像修图滤镜或币圈软件，联想不到逛全球 3D 奇观。"}, {"judge": "产品创始人", "type": "bot", "score": 4.4, "reason": "过时的扁平蓝粉霓虹菱形撞脸交友与币圈工具，廉价感强。"}, {"judge": "Apple质感", "type": "bot", "score": 4.4, "reason": "黑底廉价霓虹蓝粉叠方块充斥币圈与快消社交感，缺乏光学材质精度。"}]}, {"rank": 39, "id": "Y26", "blindId": "#14", "origin": "orig", "rel": "./logo_v7/y26_tactile_cloud_orb.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 Y26 · 天蓝绒感小云精灵", "desc": "软萌可爱但偏儿童天气/打卡玩具风（4.08），与震撼 3D 奇观世界定位不符。", "variants": null, "isSvg00a": false, "avg": 4.08, "sd": 0.49, "top6": 0, "bot5": 3, "dims": {}, "scores": {"user": 4.2, "founder": 4.7, "vc": 3.8, "apple_id": 4.7, "genz": 3.7, "explorer": 3.4}, "quotes": [{"judge": "一线VC", "type": "bot", "score": 3.8, "reason": "廉价蓝云朵萌宠直接把空间计算终端拉低成儿童启蒙或天气宠物 App。"}, {"judge": "Z世代颜值", "type": "bot", "score": 3.7, "reason": "软萌宝宝蓝云朵像低龄儿童天气软件，和史诗级 3D 探索完全割裂。"}, {"judge": "探险/玩家", "type": "bot", "score": 3.4, "reason": "萌系小蓝云像低龄天气软件，放在史诗开放世界产品上极其违和。"}]}, {"rank": 40, "id": "Y03", "blindId": "#13", "origin": "orig", "rel": "./logo_v7/y03_folded_horizon_planes.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 Y03 · 双界折叠色片", "desc": "歪斜扁平红蓝色块（3.50），构图不对称且被多位评委误判为办公文档/SaaS 工具。", "variants": null, "isSvg00a": false, "avg": 3.5, "sd": 0.34, "top6": 0, "bot5": 5, "dims": {}, "scores": {"user": 3.9, "founder": 3.8, "vc": 3.5, "apple_id": 3.7, "genz": 3.0, "explorer": 3.1}, "quotes": [{"judge": "产品创始人", "type": "bot", "score": 3.8, "reason": "生硬扁平红蓝几何色块是典型的 SaaS 谜语图标，毫无 3D 空间或地球联想。"}, {"judge": "一线VC", "type": "bot", "score": 3.5, "reason": "歪斜扁平红蓝几何块像老派扫描仪，完全看不出 3D 空间与真实世界。"}, {"judge": "Apple质感", "type": "bot", "score": 3.7, "reason": "米白底扁平红蓝倾斜色块构图失衡，完全看不出与地球或 3D 世界的关系。"}, {"judge": "Z世代颜值", "type": "bot", "score": 3.0, "reason": "米色底红蓝扁平色块像十年前办公扫描工具或无聊 PPT 模板。"}, {"judge": "探险/玩家", "type": "bot", "score": 3.1, "reason": "歪斜扁平红蓝几何块像文具厂，完全看不懂和地球探索的关系。"}]}, {"rank": 41, "id": "D03", "blindId": "#04", "origin": "orig", "rel": "./logo_studio/dumbar_03_tempo_white.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 D03 · 瑞士极细经纬球标", "desc": "白底极细线框在 44px 小图直接糊成灰蜘蛛网，缺乏高级材质感（3.17）。", "variants": null, "isSvg00a": false, "avg": 3.17, "sd": 0.46, "top6": 0, "bot5": 5, "dims": {}, "scores": {"user": 2.6, "founder": 2.7, "vc": 3.9, "apple_id": 3.6, "genz": 3.2, "explorer": 3.0}, "quotes": [{"judge": "大众用户", "type": "bot", "score": 2.6, "reason": "白底细线圆圈缩成小图糊成一团灰蜘蛛网，看着像没画完的草稿，完全不知道是干嘛的。"}, {"judge": "产品创始人", "type": "bot", "score": 2.7, "reason": "白底细黑几何线框像未完成的数学草图，44px 糊成一团灰影，转化率归零。"}, {"judge": "Apple质感", "type": "bot", "score": 3.6, "reason": "白底细黑线几何球毫无景深，44px 下坍缩成一团模糊浅灰蛛网。"}, {"judge": "Z世代颜值", "type": "bot", "score": 3.2, "reason": "纯白底极细黑线框球在 44px 直接糊成灰蜘蛛网。"}, {"judge": "探险/玩家", "type": "bot", "score": 3.0, "reason": "白底超细线框像数学教具，44px 几乎糊到看不清。"}]}, {"rank": 42, "id": "00A", "blindId": "#08", "origin": "orig", "rel": "svg00a", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 00A · 圆润山丘百变精灵", "desc": "保留原三材质矢量（3.07）：6 位评委均指出低幼画风错位且严重撞脸宝可梦百变怪。", "variants": null, "isSvg00a": true, "avg": 3.07, "sd": 0.52, "top6": 0, "bot5": 6, "dims": {}, "scores": {"user": 3.3, "founder": 3.7, "vc": 2.2, "apple_id": 3.5, "genz": 3.1, "explorer": 2.6}, "quotes": [{"judge": "大众用户", "type": "bot", "score": 3.3, "reason": "像百变怪一样的扁平蓝胖史莱姆，太低幼，跟珠峰南极 3D 世界完全不搭边。"}, {"judge": "产品创始人", "type": "bot", "score": 3.7, "reason": "扁平微笑蓝泥怪严重错位成低龄宠物养成类 App（且撞脸百变怪）。"}, {"judge": "一线VC", "type": "bot", "score": 2.2, "reason": "公然撞车宝可梦百变怪触发致命 IP 侵权风险，且画风低幼。"}, {"judge": "Apple质感", "type": "bot", "score": 3.5, "reason": "扁平笑脸蓝色史莱姆像低幼宠物应用，与写实 3D 世界探索格格不入。"}, {"judge": "Z世代颜值", "type": "bot", "score": 3.1, "reason": "幼稚扁平笑脸史莱姆严重拉低 4K 大片级产品的逼格。"}, {"judge": "探险/玩家", "type": "bot", "score": 2.6, "reason": "扁平微笑蓝软糖像儿童喝水提醒，和珠峰极地 4K 探险完全不是一个次元。"}]}, {"rank": 43, "id": "S02", "blindId": "#27", "origin": "orig", "rel": "./logo_v5/s02_fluid_glyph_loop.webp", "cat": "orig", "catLabel": "★ 原 19 保留", "stage": "light", "light": true, "title": "★ 原 S02 · 一笔无限地球环", "desc": "白底细黑线框毫无立体质感与产品联想，6 位评委全票垫底（2.90）。", "variants": null, "isSvg00a": false, "avg": 2.9, "sd": 0.29, "top6": 0, "bot5": 6, "dims": {}, "scores": {"user": 2.8, "founder": 3.0, "vc": 2.9, "apple_id": 3.4, "genz": 2.4, "explorer": 2.9}, "quotes": [{"judge": "大众用户", "type": "bot", "score": 2.8, "reason": "纯白底配细黑线圆圈和无限符号，干瘪廉价，像随便凑数的办公小工具。"}, {"judge": "产品创始人", "type": "bot", "score": 3.0, "reason": "极简黑白无限符号套圆毫无产品指向性，撑不起旗舰消费级定位。"}, {"judge": "一线VC", "type": "bot", "score": 2.9, "reason": "撞车 Meta 无限环符号且只是廉价黑线框草图，毫无 3D 世界联想。"}, {"judge": "Apple质感", "type": "bot", "score": 3.4, "reason": "纯白底极简黑线圆套无限符号，零材质零光影，像免费 SVG 工具图标。"}, {"judge": "Z世代颜值", "type": "bot", "score": 2.4, "reason": "白底干瘪黑线圆圈和无限符号像没做完的免费素材，放首屏审美灾难。"}, {"judge": "探险/玩家", "type": "bot", "score": 2.9, "reason": "白底极简黑线圆环无限符像冷冰冰的企业物流标，毫无 3D 质感与探索联想。"}]}];
+    const JUDGES = [{"key": "user", "short": "大众用户", "role": "普通 iPhone 大众用户", "topStr": "R02(9.4) / R14(9.3) / R23(9.2)", "verdict": "普通 iPhone 用户最吃「一眼看懂在逛地球/进奇观世界」加上「通透高级质感」，R02(#32)（蓝金光环玻璃地球）、R14(#39)（雪山水晶球）和 R23(#22)（装地球的玻璃定位标）无论大图还是 44px 小图都是闭眼想放首屏的第一梯队。"}, {"key": "founder", "short": "产品创始人", "role": "消费级 App 创始人 / 产品总监", "topStr": "R02(9.1) / R05(9.0) / R09(8.9)", "verdict": "追求大众零门槛理解、全球化平台格局与顶级首屏转化率，首选 R02(#32) 或 R05(#38)；想主打「跨步进入异世界」的极致浪漫与仪式感，用 R09(#29) 或 R14(#39) 做 A/B 测试决胜。"}, {"key": "vc", "short": "一线VC", "role": "消费与空间计算一线 VC 合伙人", "topStr": "R02(9.3) / R03(9.0) / R05(8.8)", "verdict": "发版抢占 App Store 首页并向一线基金路演，直接押注 R02(#32) 做主旗舰图标，或将 R03(#21) 的多层平行地球作为最具商标壁垒的杀手锏；走空间 OS 级抽象符号路线选 R01(#41) 或 R09(#29)。"}, {"key": "apple_id", "short": "Apple质感", "role": "Apple 级图标与视觉质感总监", "topStr": "R14(9.3) / R09(9.2) / R05(9.1)", "verdict": "首选 R14(#39)（液态玻璃日照雪山球，最具 Apple Design Award 材质魔力）或 R09(#29)（多层玻璃光之传送门）；追求「一眼零理解成本的地球」选 R05(#38)、R03(#21) 或 R02(#32)，浅色工业设计路线唯一推荐 R24(#28)。"}, {"key": "genz", "short": "Z世代颜值", "role": "Z 世代颜值党与首屏用户", "topStr": "R14(9.3) / R09(9.2) / R02(9.1)", "verdict": "能让 Z 世代主动晒首屏的王牌集中在「深色通透光学玻璃 + 冰蓝暖金冷暖对比」，首选在 R14(#39)（把雪山世界装进水晶球）、R09(#29)（异世界玻璃传送门）和 R02(#32)（环绕光环玻璃地球）之间三选一。"}, {"key": "explorer", "short": "探险/玩家", "role": "全球探险家 × 开放世界玩家", "topStr": "R02(9.3) / R14(9.2) / R05(8.9)", "verdict": "首选气场与全球包容度最强的 R02(#32) 或极具风物史诗魂的 R14(#39)，概念表达最锋利的 R05(#38) 作为顶级备选，坚决淘汰低龄萌宠、扁平霓虹与白底干瘪线框。"}];
+    const JUDGE_META = [
+      { key:"user",     short:"大众用户",   full:"普通 iPhone 大众用户" },
+      { key:"founder",  short:"产品创始人", full:"消费级 App 创始人 / 产品总监" },
+      { key:"vc",       short:"一线VC",     full:"消费与空间计算一线 VC 合伙人" },
+      { key:"apple_id", short:"Apple质感",  full:"Apple 级图标与视觉质感总监" },
+      { key:"genz",     short:"Z世代颜值",  full:"Z 世代颜值党与首屏用户" },
+      { key:"explorer", short:"探险/玩家",  full:"全球探险家 × 开放世界玩家" }
+    ];
+    const DIM_LABELS = { clarity:"一眼看懂", memory:"记忆点", craft:"材质质感", symmetry:"对称秩序", home:"首屏吸睛" };
+
+    const PAIRS = [
+      { label:"星球光环系",     oldId:"NG05", newId:"R02", note:"加入真实微雕地球与冰蓝→暖金液态玻璃光环，0.3 秒秒懂全球 3D 探索" },
+      { label:"虚实表里 3D 系", oldId:"N03",  newId:"R05", note:"摆脱莫比乌斯撞车，直接中轴对称展示「半实体地球 × 半 3D 数字网格」" },
+      { label:"地平线玻璃球",   oldId:"C03",  newId:"R01", note:"拉正为绝对水平对称，玻璃折射厚度与视觉稳重度更进一步" },
+      { label:"双拱光门系",     oldId:"Y05",  newId:"R10", note:"彻底淘汰廉价粉蓝霓虹，重塑为冰蓝×暖金磨砂液态玻璃光门" },
+      { label:"四向罗盘星系",   oldId:"S03",  newId:"R17", note:"去除极星 Polestar 商标雷区，重塑为对称蓝金磨砂玻璃罗盘星" },
+      { label:"双菱晶核系",     oldId:"Z08",  newId:"R18", note:"告别廉价荧光粉，改用厚切蓝金光学玻璃菱形折射出璀璨晶核" }
+    ];
+
+    const COMBOS = [
+      {
+        badge:"★ 6/6 全票共识 · 全球平台旗舰",
+        title:"路线 A · 全球 3D 地球旗舰（深色 R02 × 浅色 R04 × 坐标 R23）",
+        desc:"大众 0 门槛秒懂、投资人认可百亿平台格局：深色默认主图标用总冠 R02（9.22），浅色/白底场景配 R04（7.73），地标打卡营销或副标配 R23（8.23）。",
+        ids:["R02","R04","R23"],
+        roles:["深色主 App 图标 (9.22)","浅色白底旗舰版 (7.73)","地标探索副标 (8.23)"]
+      },
+      {
+        badge:"Apple 质感 & Z 世代双 #1 · 浪漫奇观派",
+        title:"路线 B · 掌中微缩奇观世界（雪山球 R14 × 棱镜峰 R13 × 白瓷地球 R24）",
+        desc:"情绪感染力与颜值天花板：水晶球封存日照雪山 R14（9.00）直击产品珠峰/南极震撼实景，搭配蓝金棱镜山峰 R13（8.18）与浅色白瓷环地球 R24（Apple 9.0）。",
+        ids:["R14","R13","R24"],
+        roles:["水晶雪山主标 (9.00)","蓝金棱镜山峰 (8.18)","白瓷环浅色版 (Apple 9.0)"]
+      },
+      {
+        badge:"6/6 全票 Top 6 · 跨次元传送门派",
+        title:"路线 C · 推门踏入平行世界（深空光廊 R09 × 白瓷光廊 R12 × 蓝金双拱 R10）",
+        desc:"天然同时包容地球、二次元圣地与超现实世界，彻底告别卡通感：深色主图标用四重液态玻璃光廊 R09（8.85），浅色系统配珍珠白瓷光廊 R12（7.80），简洁版配 R10（8.12）。",
+        ids:["R09","R12","R10"],
+        roles:["深空玻璃光廊 (8.85)","珍珠白瓷浅色版 (7.80)","极简双拱版 (8.12)"]
+      },
+      {
+        badge:"硬核科技壁垒派 · 虚实 3D 引擎",
+        title:"路线 D · 现实重构 3D 引擎（表里球 R05 × 五层切片 R03 × 水平视界 R01）",
+        desc:"把「真实物理世界 → 3D 数字世界」的硬核壁垒一眼讲透：对称表里地球 R05（8.83）与最具商标壁垒的五层玻璃地球切片 R03（8.65），配 Vision Pro 级抽象球 R01（8.40）。",
+        ids:["R05","R03","R01"],
+        roles:["对称表里地球 (8.83)","五层地球切片 (8.65)","水平地平球 (8.40)"]
+      }
+    ];
+
+    const STORE_LOCK = "mocklife_v13_blind43_locks";
+    let activeView = "rank43";
+    let activeCat = "all";
+    let globalStage = "auto";
+    let brandName = "";
+    let simId = "R02";
+    let simWp = "night";
+    let hideRing = false;
+    let modalId = null;
+    const activeVariant = {};
+    let locked = (() => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(STORE_LOCK) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    })();
+
+    function esc(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function byId(id) { return ITEMS.find(x => x.id === id); }
+    function saveLocked() { try { localStorage.setItem(STORE_LOCK, JSON.stringify(locked)); } catch (_) {} }
+    function isLocked(id) { return locked.includes(id); }
+    function toggleLock(id) {
+      if (isLocked(id)) locked = locked.filter(x => x !== id);
+      else locked.push(id);
+      saveLocked();
+      renderAll();
+    }
+    function scClass(v) { return v >= 8.2 ? "sc-hi" : (v >= 6.0 ? "sc-mid" : "sc-lo"); }
+    function pillClass(v) { return v >= 8.0 ? "hi" : (v >= 6.0 ? "mid" : "lo"); }
+
+    function svg00aMarkup(mode, uid) {
+      const d = "M60 22 C72 22 79 30 83 39 C89 44 99 50 98 62 C97 73 90 79 92 86 C94 94 84 100 73 98 C66 96 63 93 60 93 C56 93 52 98 43 98 C32 98 24 91 25 82 C26 75 20 69 22 59 C24 48 34 45 40 38 C45 30 50 22 60 22 Z";
+      if (mode === "metallic") {
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#171B24"/><stop offset="100%" stop-color="#07090D"/></linearGradient><radialGradient id="${uid}m" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#FFF" stop-opacity=".92"/><stop offset="22%" stop-color="#B9DDF0"/><stop offset="58%" stop-color="#6FA8C8"/><stop offset="88%" stop-color="#497B9B"/><stop offset="100%" stop-color="#0B0E14"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}m)" stroke="#B9DDF0" stroke-opacity=".55" stroke-width="1.2"/><circle cx="49" cy="56" r="2.6" fill="#0B0E14"/><circle cx="71" cy="56" r="2.6" fill="#0B0E14"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#0B0E14" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+      }
+      if (mode === "glass") {
+        return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="20%" y1="0%" x2="80%" y2="100%"><stop offset="0%" stop-color="#131720"/><stop offset="100%" stop-color="#06080C"/></linearGradient><radialGradient id="${uid}g" cx="38%" cy="30%" r="68%"><stop offset="0%" stop-color="#FFF" stop-opacity=".6"/><stop offset="40%" stop-color="#B9DDF0" stop-opacity=".44"/><stop offset="78%" stop-color="#6FA8C8" stop-opacity=".34"/><stop offset="100%" stop-color="#E5B776" stop-opacity=".48"/></radialGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}g)" stroke="#B9DDF0" stroke-width="2"/><circle cx="49" cy="56" r="2.5" fill="#FFF" opacity=".88"/><circle cx="71" cy="56" r="2.5" fill="#FFF" opacity=".88"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#FFF" stroke-width="2.3" stroke-linecap="round" opacity=".88"/></svg>`;
+      }
+      return `<svg viewBox="0 0 120 120"><defs><linearGradient id="${uid}b" x1="15%" y1="0%" x2="85%" y2="100%"><stop offset="0%" stop-color="#FBF9F4"/><stop offset="100%" stop-color="#F1EEE6"/></linearGradient><linearGradient id="${uid}f" x1="20%" y1="10%" x2="80%" y2="95%"><stop offset="0%" stop-color="#B9DDF0"/><stop offset="48%" stop-color="#6FA8C8"/><stop offset="100%" stop-color="#497B9B"/></linearGradient></defs><rect width="120" height="120" fill="url(#${uid}b)"/><path d="${d}" fill="url(#${uid}f)"/><circle cx="49" cy="56" r="2.6" fill="#141619" opacity=".86"/><circle cx="71" cy="56" r="2.6" fill="#141619" opacity=".86"/><path d="M49 64.5 Q60 70.5 71 64.5" fill="none" stroke="#141619" stroke-width="2.5" stroke-linecap="round" opacity=".86"/></svg>`;
+    }
+
+    function iconMarkup(item, uid) {
+      if (item.isSvg00a) return svg00aMarkup(activeVariant[item.id] || "matte", uid);
+      let src = item.rel;
+      if (item.variants && activeVariant[item.id] && item.variants[activeVariant[item.id]]) src = item.variants[activeVariant[item.id]];
+      return `<img src="${src}" alt="${esc(item.title)}" loading="lazy" />`;
+    }
+
+    function scores6Html(item) {
+      return JUDGE_META.map(jm => {
+        const v = item.scores[jm.key];
+        return `<div class="sc-cell"><span>${jm.short}</span><b class="mono ${scClass(v)}">${v.toFixed(1)}</b></div>`;
+      }).join("");
+    }
+
+    function dims5Html(item) {
+      if (!item.dims || !Object.keys(item.dims).length) return "";
+      return Object.entries(DIM_LABELS).map(([k, lbl]) => item.dims[k] !== undefined
+        ? `<span class="d-tag mono">${lbl} <b>${item.dims[k].toFixed(1)}</b></span>` : ""
+      ).join("");
+    }
+
+    function leadQuote(item) {
+      const top = item.quotes.find(q => q.type === "top");
+      if (top) return { cls:"good", text:`<strong>${top.judge} (${top.score.toFixed(1)}):</strong> ${top.reason}` };
+      const bot = item.quotes.find(q => q.type === "bot");
+      if (bot) return { cls:"bad", text:`<strong>${bot.judge} (${bot.score.toFixed(1)}):</strong> ${bot.reason}` };
+      return { cls:"", text:`6 组评委盲测均分 <strong>${item.avg.toFixed(2)}</strong>（标准差 ±${item.sd.toFixed(2)}），点「上首屏」直接在真实 iPhone 桌面里对比。` };
+    }
+
+    function renderJudgesStrip() {
+      document.getElementById("judges-strip").innerHTML = JUDGES.map(j => `
+        <div class="agent-pill">
+          <div class="agent-head">
+            <span class="agent-role">${esc(j.short)}</span>
+            <span class="agent-top mono">${esc(j.topStr)}</span>
+          </div>
+          <div class="agent-quote">${esc(j.verdict)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderGrid() {
+      document.getElementById("tab-locked").textContent = `✓ 已锁定 (${locked.length})`;
+      const list = ITEMS.filter(x => {
+        if (activeCat === "all") return true;
+        if (activeCat === "top12") return x.rank <= 12;
+        if (activeCat === "new") return x.origin === "new";
+        if (activeCat === "orig") return x.origin === "orig";
+        if (activeCat === "light") return x.light;
+        if (activeCat === "locked") return isLocked(x.id);
+        return x.cat === activeCat;
+      });
+
+      const grid = document.getElementById("logo-grid");
+      if (!list.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:54px 20px;text-align:center;color:var(--muted);background:var(--panel);border:1px dashed rgba(255,255,255,.18);border-radius:18px;">尚未锁定任何候选方案，请点任意卡片上的「☆ 锁定收藏」。</div>`;
+        return;
+      }
+
+      const wm = brandName.trim();
+      grid.innerHTML = list.map((item, idx) => {
+        const st = globalStage === "auto" ? item.stage : globalStage;
+        const picked = isLocked(item.id);
+        const q = leadQuote(item);
+        const rankCls = item.rank <= 4 ? "top4" : (item.origin === "orig" ? "orig" : "");
+        const cardCls = (item.rank <= 4 ? " champ" : "") + (item.origin === "orig" ? " is-orig" : "") + (picked ? " picked" : "");
+
+        let varHtml = "";
+        if (item.variants) {
+          const cur = activeVariant[item.id] || Object.keys(item.variants)[0];
+          const labels = { dark:"碳黑", matte:"哑光", metal:"金属", glass:"玻璃" };
+          varHtml = `<div class="var-row"><span style="font-size:9.6px;color:var(--muted);">原材质:</span>` +
+            Object.keys(item.variants).map(k => `<button type="button" class="vbtn${cur===k?" active":""}" data-vid="${item.id}" data-vkey="${k}">${labels[k]||k}</button>`).join("") + `</div>`;
+        } else if (item.isSvg00a) {
+          const cur = activeVariant[item.id] || "matte";
+          const labels = { matte:"哑光", metallic:"金属", glass:"玻璃" };
+          varHtml = `<div class="var-row"><span style="font-size:9.6px;color:var(--muted);">原矢量:</span>` +
+            ["matte","metallic","glass"].map(k => `<button type="button" class="vbtn${cur===k?" active":""}" data-vid="${item.id}" data-vkey="${k}">${labels[k]}</button>`).join("") + `</div>`;
+        }
+
+        const d5 = dims5Html(item);
+        return `
+          <article class="card${cardCls}">
+            <div class="stage st-${st}" data-open="${item.id}" title="点击查看 6 位评委详细点评">
+              <span class="rank-tag mono ${rankCls}">#${item.rank} · ${item.id}</span>
+              <span class="score-pill mono ${pillClass(item.avg)}">${item.avg.toFixed(2)} 分</span>
+              <div class="ico-box hero squircle">${iconMarkup(item, `h-${item.id}-${idx}`)}</div>
+              <div class="side-col">
+                ${wm ? `<div class="wm-box"><strong>${esc(wm)}</strong><small class="mono">盲号 ${item.blindId}</small></div>`
+                      : `<span class="blind-chip mono">盲号 ${item.blindId}${item.top6 ? ` · ${item.top6}/6 Top6` : ""}</span>`}
+                <div class="mini-row">
+                  <div class="ico-box m44 squircle">${iconMarkup(item, `m-${item.id}-${idx}`)}</div>
+                  <div class="ico-box m18 squircle">${iconMarkup(item, `s-${item.id}-${idx}`)}</div>
+                </div>
+              </div>
+            </div>
+            <div class="body">
+              <div class="title-line">
+                <h3>${esc(item.title)}</h3>
+                <span class="t-chip${item.origin==="orig"?" orig":""}">${esc(item.catLabel)}</span>
+              </div>
+              <p class="desc">${esc(item.desc)}</p>
+              ${varHtml}
+              <div class="scores6">${scores6Html(item)}</div>
+              ${d5 ? `<div class="dims5">${d5}</div>` : ""}
+              <div class="verdict-line ${q.cls}">${q.text}</div>
+              <div class="acts">
+                <button type="button" class="pick-btn${picked?" on":""}" data-lock="${item.id}">${picked ? "✓ 已锁定" : "☆ 锁定收藏"}</button>
+                <button type="button" class="sim-btn" data-sim="${item.id}">📱 上首屏</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    const NEIGHBORS = [
+      { name:"Instagram", svg:`<svg viewBox="0 0 60 60"><defs><radialGradient id="ig" cx="25%" cy="95%" r="120%"><stop offset="0%" stop-color="#ffd600"/><stop offset="45%" stop-color="#ff0169"/><stop offset="100%" stop-color="#7638fa"/></radialGradient></defs><rect width="60" height="60" fill="url(#ig)"/><rect x="13" y="13" width="34" height="34" rx="10" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="30" cy="30" r="8.2" fill="none" stroke="#fff" stroke-width="3.6"/><circle cx="40.5" cy="19.5" r="2.2" fill="#fff"/></svg>` },
+      { name:"微信", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#07c160"/><ellipse cx="24" cy="27" rx="13" ry="10.5" fill="#fff"/><circle cx="20" cy="25.5" r="1.8" fill="#07c160"/><circle cx="28" cy="25.5" r="1.8" fill="#07c160"/><ellipse cx="37" cy="35" rx="11" ry="8.8" fill="#e8fff1"/><circle cx="34" cy="34" r="1.5" fill="#07c160"/><circle cx="40.5" cy="34" r="1.5" fill="#07c160"/></svg>` },
+      { name:"小红书", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ff2442"/><text x="30" y="34" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">小红书</text></svg>` },
+      { name:"Spotify", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#121212"/><circle cx="30" cy="30" r="19" fill="#1db954"/><path d="M20 25 Q30 21 40 26 M21.5 31.5 Q30 28.5 38.5 32.5 M23 37.5 Q30 35.5 37 38.5" fill="none" stroke="#121212" stroke-width="3" stroke-linecap="round"/></svg>` },
+      { name:"Leica", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#141416"/><circle cx="30" cy="30" r="19" fill="#e20613"/><text x="30" y="34" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="13">Leica</text></svg>` },
+      { name:"OURS", isOurs:true },
+      { name:"Maps", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#dbeafe"/><path d="M0 36 L60 18 L60 60 L0 60 Z" fill="#bbf7d0"/><path d="M18 0 L34 60" stroke="#fff" stroke-width="8"/><path d="M0 44 L60 22" stroke="#f59e0b" stroke-width="6"/><circle cx="30" cy="30" r="9" fill="#2563eb" stroke="#fff" stroke-width="2.5"/></svg>` },
+      { name:"Airbnb", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#ff385c"/><path d="M30 14 C35 23 44 33 41 41 C39 46 33 46 30 42 C27 46 21 46 19 41 C16 33 25 23 30 14 Z" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></svg>` },
+      { name:"Strava", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fc4c02"/><path d="M27 14 L38 35 L31.5 35 L27 26.5 L22.5 35 L16 35 Z" fill="#fff"/></svg>` },
+      { name:"Linear", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#101218"/><circle cx="30" cy="30" r="17" fill="#5e6ad2"/><path d="M16 32 L28 44 M18 24 L36 42 M24 18 L42 36" stroke="#101218" stroke-width="3.2" stroke-linecap="round"/></svg>` },
+      { name:"Photos", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><ellipse cx="30" cy="18" rx="6" ry="10" fill="#f97316" opacity=".88"/><ellipse cx="42" cy="30" rx="10" ry="6" fill="#22c55e" opacity=".88"/><ellipse cx="30" cy="42" rx="6" ry="10" fill="#3b82f6" opacity=".88"/><ellipse cx="18" cy="30" rx="10" ry="6" fill="#ec4899" opacity=".88"/></svg>` },
+      { name:"Notes", svg:`<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="60" height="16" fill="#facc15"/><line x1="10" y1="27" x2="50" y2="27" stroke="#e2e8f0" stroke-width="2.2"/><line x1="10" y1="37" x2="50" y2="37" stroke="#e2e8f0" stroke-width="2.2"/><line x1="10" y1="47" x2="40" y2="47" stroke="#e2e8f0" stroke-width="2.2"/></svg>` }
+    ];
+    const DOCK_ICONS = [
+      `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#22c55e"/><path d="M21 18 C25 18 26 23 24 26 C27 31 31 35 36 37 C39 35 43 36 43 41 C43 44 38 46 34 45 C24 42 17 34 15 24 C14 20 17 18 21 18 Z" fill="#fff"/></svg>`,
+      `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#0ea5e9"/><circle cx="30" cy="30" r="19" fill="#fff"/><polygon points="30,15 35,30 30,45 25,30" fill="#ef4444"/><polygon points="30,30 35,30 30,45 25,30" fill="#94a3b8"/></svg>`,
+      `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#18181b"/><rect x="13" y="21" width="34" height="24" rx="5" fill="#d4d4d8"/><circle cx="30" cy="33" r="7" fill="#18181b"/><rect x="23" y="16" width="14" height="6" rx="2" fill="#d4d4d8"/></svg>`,
+      `<svg viewBox="0 0 60 60"><rect width="60" height="60" fill="#22c55e"/><path d="M15 28 C15 20 22 15 30 15 C38 15 45 20 45 28 C45 36 38 41 30 41 C27 41 24 40 22 39 L15 44 L17 36 C16 34 15 31 15 28 Z" fill="#fff"/></svg>`
+    ];
+
+    function thumbBtn(item) {
+      return `<button type="button" class="sth${item.id===simId?" active":""}" data-pick-sim="${item.id}">
+        <div class="pic squircle">${iconMarkup(item, `th-${item.id}`)}</div>
+        <span class="mono">${item.id}</span>
+        <small class="mono">${item.avg.toFixed(2)}</small>
+      </button>`;
+    }
+
+    function renderSim() {
+      document.getElementById("sim-top12").innerHTML = ITEMS.filter(x => x.rank <= 12).map(thumbBtn).join("");
+      document.getElementById("sim-new-rest").innerHTML = ITEMS.filter(x => x.origin === "new" && x.rank > 12).map(thumbBtn).join("");
+      document.getElementById("sim-orig19").innerHTML = ITEMS.filter(x => x.origin === "orig").map(thumbBtn).join("");
+
+      const item = byId(simId) || ITEMS[0];
+      const lbl = brandName.trim() || item.id;
+      document.getElementById("iphone-screen").className = `iphone-screen wp-${simWp}`;
+      document.getElementById("toggle-ring").textContent = hideRing ? "✓ 已隐藏绿框（点此恢复）" : "🙈 隐藏绿框真盲看";
+
+      document.getElementById("ios-grid").innerHTML = NEIGHBORS.map(app => app.isOurs
+        ? `<div class="ios-app"><div class="ios-ic ours${hideRing?" blind-clean":""}">${iconMarkup(item, `ios-${item.id}`)}</div><div class="ios-lbl">${esc(lbl)}</div></div>`
+        : `<div class="ios-app"><div class="ios-ic">${app.svg}</div><div class="ios-lbl">${app.name}</div></div>`
+      ).join("");
+      document.getElementById("ios-dock").innerHTML = DOCK_ICONS.map(svg => `<div class="ios-ic" style="width:54px;height:54px;">${svg}</div>`).join("");
+
+      document.getElementById("sim-title").textContent = item.title;
+      document.getElementById("sim-sub").textContent = `五维盲测第 #${item.rank} / 43 · 匿名号 ${item.blindId} · 均分 ${item.avg.toFixed(2)} · ${item.top6}/6 进 Top 6`;
+      const lbtn = document.getElementById("sim-lock-btn");
+      lbtn.textContent = isLocked(item.id) ? "✓ 已锁定收藏" : "☆ 锁定收藏";
+      lbtn.classList.toggle("on", isLocked(item.id));
+      document.getElementById("sim-scores6").innerHTML = scores6Html(item);
+      document.getElementById("sim-dims5").innerHTML = dims5Html(item);
+
+      const sizes = [
+        { px:108, r:24, tag:"108px 商店" },
+        { px:60,  r:14, tag:"60px iOS 桌面" },
+        { px:44,  r:10, tag:"44px 搜索" },
+        { px:28,  r:7,  tag:"28px 设置" },
+        { px:16,  r:4,  tag:"16px 标签页" }
+      ];
+      document.getElementById("size-ladder").innerHTML = sizes.map(s => `
+        <div class="sz-item">
+          <div class="sz-box" style="width:${s.px}px;height:${s.px}px;border-radius:${s.r}px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);">
+            ${iconMarkup(item, `sz-${item.id}-${s.px}`)}
+          </div>
+          <span class="mono">${s.tag}</span>
+        </div>
+      `).join("");
+
+      document.getElementById("wm-color-ic").innerHTML = iconMarkup(item, `wmc-${item.id}`);
+      document.getElementById("wm-mono-ic").innerHTML = iconMarkup(item, `wmm-${item.id}`);
+      document.getElementById("store-ic").innerHTML = iconMarkup(item, `st-${item.id}`);
+      document.querySelectorAll(".wm-brand-txt").forEach(el => el.textContent = brandName.trim() || "3D EXPLORE");
+      document.getElementById("store-name").textContent = brandName.trim() || "App Store 今日推荐";
+
+      const q = leadQuote(item);
+      const sv = document.getElementById("sim-verdict");
+      sv.className = `verdict-line ${q.cls}`;
+      sv.innerHTML = q.text;
+    }
+
+    function renderPairs() {
+      document.getElementById("pair-grid").innerHTML = PAIRS.map(p => {
+        const o = byId(p.oldId), n = byId(p.newId);
+        const d = (n.avg - o.avg).toFixed(2);
+        return `
+          <div class="pair-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:12.5px;color:#fff;">${p.label}</strong>
+              <span class="mono" style="font-size:11px;font-weight:800;color:#34d399;">+${d} 分</span>
+            </div>
+            <div class="pair-vis">
+              <div class="pair-slot" data-sim="${o.id}">
+                <div class="pic squircle">${iconMarkup(o, `po-${o.id}`)}</div>
+                <span class="mono" style="color:#94a8c0;">原 ${o.id} · ${o.avg.toFixed(2)}</span>
+              </div>
+              <div class="pair-arrow">→</div>
+              <div class="pair-slot" data-sim="${n.id}">
+                <div class="pic squircle">${iconMarkup(n, `pn-${n.id}`)}</div>
+                <span class="mono" style="color:#6ee7b7;">新 ${n.id} · ${n.avg.toFixed(2)}</span>
+              </div>
+            </div>
+            <p style="font-size:11.2px;color:#9eb3cb;line-height:1.5;">${p.note}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCombos() {
+      document.getElementById("combo-grid").innerHTML = COMBOS.map((c, ci) => `
+        <div class="combo-card">
+          <div>
+            <span class="t-chip" style="display:inline-block;margin-bottom:7px;">${c.badge}</span>
+            <h3 style="font-size:15.5px;font-weight:800;color:#fff;margin-bottom:5px;">${c.title}</h3>
+            <p style="font-size:12px;color:#aac0d8;line-height:1.6;">${c.desc}</p>
+          </div>
+          <div class="combo-icons">
+            ${c.ids.map((id, idx) => {
+              const it = byId(id);
+              return `<div class="ci-slot" data-sim="${id}" title="点击直接送上 iPhone 首屏预览">
+                <div class="pic squircle">${iconMarkup(it, `cb-${ci}-${id}`)}</div>
+                <strong class="mono">${id} · ${it.avg.toFixed(2)}</strong>
+                <small>${c.roles[idx]}</small>
+              </div>`;
+            }).join("")}
+          </div>
+          <div class="acts">
+            <button type="button" class="pick-btn" data-lock-combo="${c.ids.join(",")}">☆ 一键锁定整套路线</button>
+            <button type="button" class="sim-btn" data-sim="${c.ids[0]}">📱 首屏体验主标</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      modalId = id;
+      const item = byId(id);
+      if (!item) return;
+      document.getElementById("m-title").textContent = item.title;
+      document.getElementById("m-sub").textContent = `五维盲测第 #${item.rank} / 43 · 匿名号 ${item.blindId} · 均分 ${item.avg.toFixed(2)} (±${item.sd.toFixed(2)}) · ${item.top6}/6 进 Top 6`;
+      document.getElementById("m-hero").innerHTML = iconMarkup(item, `mh-${id}`);
+
+      let varHtml = "";
+      if (item.variants) {
+        const cur = activeVariant[item.id] || Object.keys(item.variants)[0];
+        const labels = { dark:"碳黑原图", matte:"哑光原图", metal:"金属原图", glass:"玻璃原图" };
+        varHtml = Object.keys(item.variants).map(k => `<button type="button" class="vbtn${cur===k?" active":""}" data-vid="${item.id}" data-vkey="${k}">${labels[k]||k}</button>`).join("");
+      } else if (item.isSvg00a) {
+        const cur = activeVariant[item.id] || "matte";
+        const labels = { matte:"哑光矢量", metallic:"金属矢量", glass:"玻璃矢量" };
+        varHtml = ["matte","metallic","glass"].map(k => `<button type="button" class="vbtn${cur===k?" active":""}" data-vid="${item.id}" data-vkey="${k}">${labels[k]}</button>`).join("");
+      }
+      document.getElementById("m-variants").innerHTML = varHtml;
+
+      document.getElementById("m-micro").innerHTML = [60,44,28,16].map(px => `
+        <div class="sz-item">
+          <div class="sz-box squircle" style="width:${px}px;height:${px}px;">${iconMarkup(item, `mm-${id}-${px}`)}</div>
+          <span class="mono">${px}px</span>
+        </div>
+      `).join("");
+      document.getElementById("m-scores6").innerHTML = scores6Html(item);
+      document.getElementById("m-dims5").innerHTML = dims5Html(item);
+      document.getElementById("m-desc").textContent = item.desc;
+
+      const lbtn = document.getElementById("m-lock-btn");
+      lbtn.textContent = isLocked(id) ? "✓ 已锁定收藏" : "☆ 锁定收藏";
+      lbtn.classList.toggle("on", isLocked(id));
+
+      document.getElementById("m-reviews").innerHTML = JUDGE_META.map(jm => {
+        const v = item.scores[jm.key];
+        const q = item.quotes.find(x => x.judge === jm.short);
+        return `<div class="m-rev">
+          <div class="m-rev-top">
+            <strong>${jm.full}</strong>
+            <span class="mono ${scClass(v)}" style="font-size:12.5px;font-weight:800;">${v.toFixed(1)} / 10</span>
+          </div>
+          <p>${q ? esc(q.reason) : (v >= 8.0 ? "评委给出高分肯定，认为在一眼看懂度、高级材质质感、对称秩序与 44px 首屏效果上都很出色。" : (v >= 6.0 ? "评委给出中上评分，肯定视觉质感或创意，但在产品直觉关联或首屏记忆度上略逊于头名梯队。" : "评委给出较低评分，认为看不出与产品的直接联系，或材质显得干瘪、廉价、低幼。"))}</p>
+        </div>`;
+      }).join("");
+
+      document.getElementById("modal").hidden = false;
+    }
+
+    function updateTray() {
+      const txt = document.getElementById("tray-txt");
+      if (!locked.length) {
+        txt.innerHTML = "尚未锁定候选 · 点击任意方案（全新 24 款或保留原 19 款均可）上的「☆ 锁定」即可加入你的终选清单";
+      } else {
+        const labels = locked.map(id => {
+          const it = byId(id);
+          return it ? `${id} (#${it.rank} · ${it.avg.toFixed(2)})` : id;
+        }).join(" 、 ");
+        txt.innerHTML = `已锁定 <strong>${locked.length}</strong> 款终选：${esc(labels)}`;
+      }
+    }
+
+    function switchView(v) {
+      activeView = v;
+      document.querySelectorAll("#mode-tabs .mtab").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+      document.getElementById("exec-banner").hidden = (v !== "rank43");
+      document.querySelectorAll(".view-sec").forEach(sec => sec.hidden = sec.id !== `view-${v}`);
+      if (v === "sim") renderSim();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderAll() {
+      renderGrid();
+      renderSim();
+      renderPairs();
+      renderCombos();
+      updateTray();
+      if (modalId && !document.getElementById("modal").hidden) openModal(modalId);
+    }
+
+    document.getElementById("mode-tabs").addEventListener("click", e => { const b = e.target.closest(".mtab"); if (b) switchView(b.dataset.view); });
+    document.getElementById("cat-filters").addEventListener("click", e => {
+      const b = e.target.closest(".fbtn"); if (!b) return;
+      activeCat = b.dataset.cat;
+      document.querySelectorAll("#cat-filters .fbtn").forEach(x => x.classList.toggle("active", x === b));
+      renderGrid();
+    });
+    document.getElementById("g-stage").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      globalStage = b.dataset.stage;
+      document.querySelectorAll("#g-stage button").forEach(x => x.classList.toggle("active", x === b));
+      renderGrid();
+    });
+    document.getElementById("brand-input").addEventListener("input", e => { brandName = e.target.value; renderGrid(); renderSim(); });
+    document.getElementById("wp-seg").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      simWp = b.dataset.wp;
+      document.querySelectorAll("#wp-seg button").forEach(x => x.classList.toggle("active", x === b));
+      renderSim();
+    });
+    document.getElementById("toggle-ring").addEventListener("click", () => { hideRing = !hideRing; renderSim(); });
+    document.getElementById("sim-lock-btn").addEventListener("click", () => toggleLock(simId));
+    document.getElementById("sim-detail-btn").addEventListener("click", () => openModal(simId));
+    document.getElementById("m-close").addEventListener("click", () => { document.getElementById("modal").hidden = true; modalId = null; });
+    document.getElementById("m-lock-btn").addEventListener("click", () => { if (modalId) toggleLock(modalId); });
+    document.getElementById("m-sim-btn").addEventListener("click", () => {
+      if (!modalId) return;
+      simId = modalId;
+      document.getElementById("modal").hidden = true; modalId = null;
+      switchView("sim");
+    });
+    document.getElementById("modal").addEventListener("click", e => { if (e.target.id === "modal") { document.getElementById("modal").hidden = true; modalId = null; } });
+
+    document.body.addEventListener("click", e => {
+      const vbtn = e.target.closest("[data-vid]");
+      if (vbtn) { e.stopPropagation(); activeVariant[vbtn.dataset.vid] = vbtn.dataset.vkey; renderAll(); return; }
+      const lbtn = e.target.closest("[data-lock]");
+      if (lbtn) { toggleLock(lbtn.dataset.lock); return; }
+      const lc = e.target.closest("[data-lock-combo]");
+      if (lc) { lc.dataset.lockCombo.split(",").forEach(id => { if (!isLocked(id)) locked.push(id); }); saveLocked(); renderAll(); return; }
+      const sbtn = e.target.closest("[data-sim]");
+      if (sbtn) { simId = sbtn.dataset.sim; switchView("sim"); return; }
+      const ps = e.target.closest("[data-pick-sim]");
+      if (ps) { simId = ps.dataset.pickSim; renderSim(); return; }
+      const opn = e.target.closest("[data-open]");
+      if (opn) { openModal(opn.dataset.open); return; }
+    });
+
+    document.getElementById("tray-clear").addEventListener("click", () => { locked = []; saveLocked(); renderAll(); });
+    document.getElementById("tray-copy").addEventListener("click", async () => {
+      const btn = document.getElementById("tray-copy");
+      const out = locked.length
+        ? "我从 V13 43 款五维盲测中最终锁定的 Logo 候选：\n" + locked.map(id => {
+            const it = byId(id);
+            return it ? `- ${id}（五维盲测第 #${it.rank} 名 · 均分 ${it.avg.toFixed(2)} · ${it.title}）` : `- ${id}`;
+          }).join("\n")
+        : "我倾向 V13 盲测第一梯队：R02（蓝金光环地球 9.22）/ R14（水晶雪山球 9.00）/ R09（玻璃光廊 8.85）/ R05（表里地球 8.83）";
+      try { await navigator.clipboard.writeText(out); btn.textContent = "✓ 已复制清单！"; }
+      catch (_) { prompt("请复制你的终选清单：", out); }
+      setTimeout(() => btn.textContent = "复制终选清单发给 Agent", 1800);
+    });
+
+    renderJudgesStrip();
+    renderAll();
+  </script>
+</body>
+</html>
