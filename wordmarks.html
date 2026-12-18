@@ -276,6 +276,7 @@
         <small>对标 Anthropic / Gemini / SpaceX / Braun 纯文字标体系 · 10 款定制美术单文字标 + 12 种实时字体同屏试穿 + MockLife 品牌与商标深度体检</small>
       </div>
       <div class="top-acts">
+        <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 36 个名字真人听音室 →</a>
         <a class="nav-link" style="border-color:rgba(229,183,118,.55);background:rgba(229,183,118,.16);color:#fde68a;" href="./selected_logos.html">★ 已选 19 款专属质感页 →</a>
         <a class="nav-link" href="./all_logos.html">← 全部 49 款图形库</a>
         <a class="nav-link ghost" href="./index.html">官网展厅</a>
@@ -300,10 +301,11 @@
       <div class="sec-head" style="border-bottom-color:rgba(56,189,248,.18);">
         <div>
           <h2>二、实时单文字 Logo 字体试穿台（含 12 个 TikTok/Loopy 风格造词 + 10 个大厂史诗单字，12 风格同屏秒切）</h2>
-          <small>一键切换 Orbby / Peakoo / Swoopo / Zoopo / PikPo 等双商店零重名造词与 Terranic / Paralive 等单字，直观对比哪一个词在 12 种风格下最抓人</small>
+          <small>一键切换 Orbby / Peakoo / Swoopo / Zoopo / PikPo 等双商店零重名造词与 Terranic / Paralive 等单字，点 🔊 立刻听发音</small>
         </div>
         <div class="input-row">
           <input type="text" class="custom-input" id="custom-name" value="Orbby" maxlength="18" aria-label="输入任意英文品牌名" placeholder="输入任意英文名..." />
+          <button type="button" class="try-btn" id="btn-speak-cur" style="padding:7px 12px;font-size:12px;">🔊 听读音</button>
           <div class="seg" id="theme-seg">
             <button type="button" data-theme="auto" class="active">智能深浅</button>
             <button type="button" data-theme="dark">全碳黑</button>
@@ -638,6 +640,25 @@
       btn.textContent = "✓ 已复制";
       setTimeout(() => { btn.textContent = old; }, 1400);
     });
+
+    document.getElementById("btn-speak-cur").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((currentName || "Orbby").trim());
+        u.lang = "en-US";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    });
+
+    try {
+      const qName = new URLSearchParams(window.location.search).get("name");
+      if (qName && qName.trim()) {
+        currentName = qName.trim().slice(0, 18);
+        document.getElementById("custom-name").value = currentName;
+      }
+    } catch (_) {}
 
     renderBespoke();
     renderPills();

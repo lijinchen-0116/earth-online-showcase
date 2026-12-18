@@ -412,7 +412,8 @@
           <small>仅保留你亲手选出的全部 19 款入围 Logo · 全局 / 单卡实时切换 6 种质感、5 种色调、4 种展台（含 iOS 真实桌面）+ 点「4 质感对比」同屏细挑</small>
         </div>
         <div class="nav-acts">
-          <a class="nav-link" href="./wordmarks.html">✦ 单文字标 &amp; 造词命名台 →</a>
+          <a class="nav-link" style="border-color:rgba(52,211,153,.55);background:rgba(52,211,153,.16);color:#a7f3d0;" href="./names.html">🔊 36 个名字听音室 →</a>
+          <a class="nav-link" href="./wordmarks.html">✦ 单文字 12 风格 →</a>
           <a class="nav-link ghost" href="./all_logos.html">全部 49 款探索库</a>
           <a class="nav-link ghost" href="./index.html">官网展厅</a>
         </div>
@@ -458,6 +459,7 @@
           <span class="clabel">配对品牌名</span>
           <div class="name-pills" id="brand-pills"></div>
           <input type="text" class="brand-input" id="brand-input" value="Orbby" maxlength="16" aria-label="自定义配对品牌名" placeholder="输入自定义名..." />
+          <button type="button" class="npill" id="btn-speak-brand" style="border-color:rgba(56,189,248,.45);color:#bae6fd;" title="听当前品牌名英文发音">🔊 听读音</button>
         </div>
         <div class="ctrl-group">
           <div class="seg" id="wm-seg">
@@ -527,16 +529,18 @@
     const FINISH_KEYS = ["studio","matte","metallic","glass","oled","mono"];
 
     const BRAND_PRESETS = [
-      { name:"Orbby",    coin:true,  tip:"星球伙伴 · Loopy感" },
-      { name:"Peakoo",   coin:true,  tip:"登顶探界 · 软萌顺口" },
-      { name:"Swoopo",   coin:true,  tip:"滑翔俯冲 · 动能感" },
-      { name:"Zoopo",    coin:true,  tip:"穿梭地球 · 弹跳造词" },
-      { name:"PikPo",    coin:true,  tip:"TikTok式双拍造词" },
-      { name:"Rovvo",    coin:true,  tip:"漫游双V · 潮牌感" },
-      { name:"Tovvo",    coin:true,  tip:"极简双拍纯造词" },
-      { name:"Terranic", coin:false, tip:"大厂史诗单字" },
-      { name:"Paralive", coin:false, tip:"平行鲜活世界" },
-      { name:"Earthea",  coin:false, tip:"温柔行星史诗" },
+      { name:"Orbby",    coin:true,  tip:"奥比 · 星球伙伴" },
+      { name:"Peakoo",   coin:true,  tip:"皮库 · 登顶探界" },
+      { name:"Koomo",    coin:true,  tip:"库莫 · 云游地球" },
+      { name:"Woopo",    coin:true,  tip:"乌波 · 跃迁欢呼" },
+      { name:"Swoopo",   coin:true,  tip:"斯乌波 · 滑翔俯冲" },
+      { name:"Zoopo",    coin:true,  tip:"祖波 · 穿梭地球" },
+      { name:"PikPo",    coin:true,  tip:"皮克波 · TikTok双拍" },
+      { name:"Rovvo",    coin:true,  tip:"罗沃 · 漫游双V" },
+      { name:"Aerova",   coin:false, tip:"艾罗瓦 · 苍穹新星" },
+      { name:"Veravo",   coin:false, tip:"维拉沃 · 真实活力" },
+      { name:"Terranic", coin:false, tip:"特拉尼克 · 大厂史诗" },
+      { name:"Paralive", coin:false, tip:"帕拉莱夫 · 平行鲜活" },
       { name:"MockLife", coin:false, tip:"当前代号" }
     ];
 
@@ -1019,6 +1023,25 @@
       btn.textContent = "✓ 已复制到剪贴板";
       setTimeout(() => { btn.textContent = old; }, 1500);
     });
+
+    document.getElementById("btn-speak-brand").addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance((brandName || "Orbby").trim());
+        u.lang = "en-US";
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (_) {}
+    });
+
+    try {
+      const qBrand = new URLSearchParams(window.location.search).get("brand");
+      if (qBrand && qBrand.trim()) {
+        brandName = qBrand.trim().slice(0, 16);
+        document.getElementById("brand-input").value = brandName;
+      }
+    } catch (_) {}
 
     renderBrandPills();
     renderGrid();

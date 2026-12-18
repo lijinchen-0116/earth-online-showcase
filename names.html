@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="icon" href="data:," />
+  <title>36 个双商店零重名品牌 · 真人语音听音选名室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    [hidden] { display:none !important; }
+    :root {
+      --bg:#06080f; --panel:#0d121d; --card:#101625; --line:rgba(255,255,255,.10);
+      --fg:#f5f7fc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --gold:#e5b776; --pink:#f472b6;
+    }
+    body {
+      background:var(--bg); color:var(--fg);
+      font-family:"Inter",-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;
+      -webkit-font-smoothing:antialiased; padding-bottom:112px;
+    }
+    .mono { font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums; }
+
+    /* Top Sticky Studio Bar */
+    .topbar {
+      position:sticky; top:0; z-index:45;
+      background:rgba(7,10,17,.96); backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line); padding:12px 20px;
+    }
+    .top-in { max-width:1460px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+    .top-row { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .title-box h1 { font-size:17px; font-weight:750; letter-spacing:-.015em; }
+    .title-box small { display:block; font-size:11.5px; color:var(--muted); margin-top:2px; }
+    .nav-acts { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .nav-link {
+      border:1px solid rgba(111,220,255,.35); background:rgba(56,189,248,.12); color:#bae6fd;
+      text-decoration:none; font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px;
+      white-space:nowrap; transition:.15s;
+    }
+    .nav-link:hover { background:rgba(56,189,248,.24); color:#fff; }
+    .nav-link.gold { border-color:rgba(229,183,118,.55); background:rgba(229,183,118,.16); color:#fde68a; }
+    .nav-link.ghost { border-color:var(--line); background:rgba(255,255,255,.04); color:#cbd5e1; }
+
+    .ctrl-bar {
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding-top:8px; border-top:1px solid rgba(255,255,255,.07);
+    }
+    .ctrl-group { display:flex; align-items:center; gap:7px; flex-wrap:wrap; }
+    .clabel { font-size:10.5px; font-weight:700; color:#94a3b8; letter-spacing:.04em; }
+    .seg {
+      display:inline-flex; background:rgba(255,255,255,.045); border:1px solid rgba(255,255,255,.12);
+      border-radius:999px; padding:2px; gap:2px;
+    }
+    .seg button {
+      border:0; background:transparent; color:#94a3b8; font-size:11.2px; font-weight:650;
+      padding:4px 10px; border-radius:999px; cursor:pointer; transition:.14s; white-space:nowrap;
+    }
+    .seg button:hover { color:#fff; }
+    .seg button.active { background:#fff; color:#050810; font-weight:750; }
+
+    .play-all-btn {
+      border:0; background:linear-gradient(135deg,#38bdf8,#34d399); color:#04151f;
+      font-size:12px; font-weight:800; padding:6px 15px; border-radius:999px; cursor:pointer;
+      display:inline-flex; align-items:center; gap:6px; box-shadow:0 6px 20px rgba(56,189,248,.28);
+      transition:.16s;
+    }
+    .play-all-btn:hover { filter:brightness(1.08); transform:translateY(-1px); }
+    .play-all-btn.playing { background:linear-gradient(135deg,#fb7185,#f59e0b); color:#1a0608; }
+
+    /* Filters & Custom Speak Tester */
+    .wrap { max-width:1460px; margin:0 auto; padding:20px 20px 0; display:flex; flex-direction:column; gap:22px; }
+    .sub-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .filters { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .fbtn {
+      border:1px solid var(--line); background:rgba(255,255,255,.035); color:#cbd5e1;
+      font-size:11.5px; font-weight:650; padding:5px 12px; border-radius:999px; cursor:pointer; transition:.14s;
+    }
+    .fbtn:hover { background:rgba(255,255,255,.10); color:#fff; }
+    .fbtn.active { background:#fff; border-color:#fff; color:#050810; font-weight:750; }
+    .fbtn.ok { border-color:rgba(52,211,153,.42); color:#a7f3d0; }
+    .fbtn.ok.active { background:var(--ok); border-color:var(--ok); color:#042016; }
+
+    .try-box { display:flex; align-items:center; gap:6px; }
+    .try-input {
+      background:#090e19; border:1px solid rgba(255,255,255,.20); color:#fff;
+      font-size:12px; font-weight:650; padding:6px 12px; border-radius:999px; width:175px; outline:none;
+    }
+    .try-input:focus { border-color:var(--accent); }
+    .try-speak {
+      border:1px solid rgba(56,189,248,.45); background:rgba(56,189,248,.16); color:#e0f2fe;
+      font-size:11.5px; font-weight:700; padding:6px 12px; border-radius:999px; cursor:pointer;
+    }
+    .try-speak:hover { background:#38bdf8; color:#04111c; }
+
+    /* Category Sections */
+    .cat-block { display:flex; flex-direction:column; gap:13px; }
+    .cat-head {
+      display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      padding:10px 15px; border-radius:14px;
+      background:rgba(56,189,248,.07); border:1px solid rgba(56,189,248,.22);
+    }
+    .cat-head.cute { background:rgba(244,114,182,.08); border-color:rgba(244,114,182,.26); }
+    .cat-head.kinetic { background:rgba(52,211,153,.08); border-color:rgba(52,211,153,.26); }
+    .cat-head.trend { background:rgba(167,139,250,.08); border-color:rgba(167,139,250,.26); }
+    .cat-head.epic { background:rgba(229,183,118,.08); border-color:rgba(229,183,118,.28); }
+    .cat-head h2 { font-size:15px; font-weight:750; color:#fff; }
+    .cat-head span { font-size:11.5px; color:#94a3b8; }
+
+    .grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:14px; }
+
+    .ncard {
+      background:var(--card); border:1.5px solid var(--line); border-radius:18px;
+      padding:15px 16px; display:flex; flex-direction:column; gap:10px;
+      transition:.16s ease; position:relative;
+    }
+    .ncard:hover { border-color:rgba(111,220,255,.45); transform:translateY(-2px); }
+    .ncard.picked { border-color:var(--ok); box-shadow:0 0 0 1px rgba(52,211,153,.52); }
+    .ncard.speaking {
+      border-color:#38bdf8;
+      box-shadow:0 0 0 2px rgba(56,189,248,.45), 0 14px 34px rgba(56,189,248,.22);
+      background:linear-gradient(160deg, rgba(56,189,248,.13), #101625 65%);
+    }
+
+    .nc-top { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .brand-title { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+    .brand-word {
+      font-family:"Space Grotesk","Inter",sans-serif;
+      font-size:27px; font-weight:700; letter-spacing:-.025em; color:#fff; line-height:1.05;
+    }
+    .badge-new {
+      font-size:9.5px; font-weight:750; padding:2px 7px; border-radius:999px;
+      background:rgba(56,189,248,.18); color:#7dd3fc; border:1px solid rgba(56,189,248,.38);
+    }
+    .badge-star {
+      font-size:9.5px; font-weight:750; padding:2px 7px; border-radius:999px;
+      background:rgba(229,183,118,.18); color:#fde68a; border:1px solid rgba(229,183,118,.42);
+    }
+
+    .spk-btn {
+      flex:0 0 auto; width:44px; height:44px; border-radius:50%;
+      border:1.5px solid rgba(56,189,248,.48); background:rgba(56,189,248,.14); color:#e0f2fe;
+      font-size:18px; cursor:pointer; display:flex; align-items:center; justify-content:center;
+      transition:.15s;
+    }
+    .spk-btn:hover { background:#38bdf8; color:#04111c; transform:scale(1.06); }
+    .ncard.speaking .spk-btn {
+      background:#38bdf8; color:#04111c; animation:pulse 0.8s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { from { transform:scale(1); } to { transform:scale(1.12); } }
+
+    /* Pronunciation Pill Box */
+    .pron-box {
+      background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09);
+      border-radius:12px; padding:9px 11px;
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+    }
+    .pron-zh { font-size:15px; font-weight:750; color:#fde68a; }
+    .pron-en { font-size:12px; font-weight:700; color:#bae6fd; }
+    .pron-ipa { font-size:11.5px; color:#94a3b8; }
+
+    .nc-meta { font-size:11.6px; color:#cbd5e1; line-height:1.55; flex:1; }
+    .nc-meta strong { color:#fff; }
+    .store-ok {
+      font-size:10.5px; color:#6ee7b7; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    }
+    .logo-fit { color:#94a3b8; font-size:10.5px; }
+
+    .nc-acts { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px; }
+    .abtn {
+      border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.05); color:#e2e8f0;
+      font-size:11.2px; font-weight:650; padding:5px 10px; border-radius:999px; cursor:pointer;
+      text-decoration:none; transition:.14s; display:inline-flex; align-items:center; gap:4px;
+    }
+    .abtn:hover { background:rgba(255,255,255,.14); color:#fff; }
+    .abtn.fav { flex:1; justify-content:center; }
+    .abtn.fav.on { background:rgba(52,211,153,.22); border-color:var(--ok); color:#a7f3d0; }
+    .abtn.link { border-color:rgba(56,189,248,.32); color:#bae6fd; background:rgba(56,189,248,.09); }
+    .abtn.link:hover { background:rgba(56,189,248,.24); color:#fff; }
+
+    /* Bottom Sticky Tray */
+    .tray {
+      position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:60;
+      width:min(calc(100% - 28px), 1200px);
+      background:rgba(10,15,26,.96); border:1px solid rgba(52,211,153,.45); backdrop-filter:blur(16px);
+      border-radius:999px; padding:10px 16px;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      box-shadow:0 18px 46px rgba(0,0,0,.84);
+    }
+    .tray-txt { font-size:12.2px; color:#e2e8f0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .tray-txt strong { color:#6ee7b7; }
+    .tray-acts { display:flex; align-items:center; gap:7px; flex:0 0 auto; }
+    .tbtn {
+      border:1px solid rgba(255,255,255,.16); background:rgba(255,255,255,.06); color:#e2e8f0;
+      font-size:11.8px; font-weight:650; padding:6px 12px; border-radius:999px; cursor:pointer; white-space:nowrap;
+    }
+    .tbtn:hover { background:rgba(255,255,255,.15); color:#fff; }
+    .tbtn.primary { border:0; background:#fff; color:#050810; font-weight:750; padding:7px 16px; }
+
+    @media (max-width: 1120px) { .grid { grid-template-columns:repeat(2, 1fr); } }
+    @media (max-width: 680px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-in">
+      <div class="top-row">
+        <div class="title-box">
+          <h1>🔊 36 个双商店零重名品牌 · 真人语音听音选名室</h1>
+          <small>全员已过 Apple App Store + Google Play 双商店精确查重 · 每个名字均标「中文直觉谐音 + 英文音节 + IPA 音标」，点击 🔊 即可直接听读音，或点「一键连播」闭眼盲听筛选</small>
+        </div>
+        <div class="nav-acts">
+          <a class="nav-link gold" href="./selected_logos.html">★ 已选 19 款专属质感页 →</a>
+          <a class="nav-link" href="./wordmarks.html">✦ 单文字 12 风格试穿 →</a>
+          <a class="nav-link ghost" href="./all_logos.html">全部 49 款图形库</a>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <div class="ctrl-group">
+          <button type="button" class="play-all-btn" id="btn-play-all">▶ 一键连播当前列表（盲听试音）</button>
+          <span class="clabel" style="margin-left:6px;">口音</span>
+          <div class="seg" id="accent-seg">
+            <button type="button" data-lang="en-US" class="active">美式 US</button>
+            <button type="button" data-lang="en-GB">英式 UK</button>
+          </div>
+          <span class="clabel" style="margin-left:4px;">语速</span>
+          <div class="seg" id="rate-seg">
+            <button type="button" data-rate="0.72">慢速 0.72x</button>
+            <button type="button" data-rate="0.92" class="active">标准 0.92x</button>
+            <button type="button" data-rate="1.10">轻快 1.1x</button>
+          </div>
+        </div>
+
+        <div class="try-box">
+          <input type="text" class="try-input" id="custom-word" placeholder="输入任意词试听读音..." value="Orbby" maxlength="20" aria-label="输入任意英文词试听读音" />
+          <button type="button" class="try-speak" id="btn-custom-speak">🔊 试听</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="sub-bar">
+      <div class="filters" id="cat-filters">
+        <button type="button" class="fbtn active" data-cat="all">全部双商店零重名 (36)</button>
+        <button type="button" class="fbtn" data-cat="cute">1. 潮玩软萌 / Loopy 感 (10)</button>
+        <button type="button" class="fbtn" data-cat="kinetic">2. TikTok 双拍 / 滑翔动能 (9)</button>
+        <button type="button" class="fbtn" data-cat="trend">3. 极简潮流纯造词 (6)</button>
+        <button type="button" class="fbtn" data-cat="epic">4. 大厂史诗单字 (11)</button>
+        <button type="button" class="fbtn ok" data-cat="picked" id="tab-picked">♥ 只看我听中的 (0)</button>
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;">
+        <span style="color:#7dd3fc;font-weight:700;">NEW</span> = 本轮全新查重通过的 14 个新词 · 点「套入 19 款 Logo」立刻看图标合体效果
+      </div>
+    </div>
+
+    <div id="sections-root" style="display:flex;flex-direction:column;gap:26px;"></div>
+  </main>
+
+  <div class="tray">
+    <div class="tray-txt" id="tray-txt"></div>
+    <div class="tray-acts">
+      <button type="button" class="tbtn" id="btn-play-picked">🔊 只连播我收藏的</button>
+      <button type="button" class="tbtn" id="btn-clear">清空</button>
+      <button type="button" class="tbtn primary" id="btn-copy">复制我听中的名字清单</button>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { key:"cute",    cls:"cute",    title:"一、潮玩软萌 / Loopy 国民亲和流（10 个 · 圆润上口、零理解门槛）", sub:"最配 Y26 小云精灵、00A、Z08 与液态玻璃质感，中英文一读就会" },
+      { key:"kinetic", cls:"kinetic", title:"二、TikTok 爆破双拍 / 滑翔穿梭动能流（9 个 · 哒哒两拍、自带速度感）", sub:"最配 S01-B 掀角、C01-R、S03、NG05，口播洗脑记忆点拉满" },
+      { key:"trend",   cls:"trend",   title:"三、极简潮流纯造词 / 双字母潮牌流（6 个 · 无历史包袱、定义新品类）", sub:"最配 N03、P09-1、M03、D03 与纯文字大牌字标，像 Roblox / Roku" },
+      { key:"epic",    cls:"epic",    title:"四、Anthropic / Gemini / SpaceX 级大厂史诗单字流（11 个 · 全球融资气场）", sub:"最配纯文字 Wordmark、空间光学标与官网首屏，投资人一眼感知世界模型格局" }
+    ];
+
+    const NAMES = [
+      /* 1. Cute / Loopy (10) */
+      { name:"Orbby",  cat:"cute", star:true,  isNew:false, zh:"奥比",       syl:"OR-bee",     ipa:"/ˈɔːrbi/",     tts:"Orbee",    ety:"Orb（星球）+ Buddy（伙伴）", vibe:"像 Loopy / Kirby 一样圆润弹跳，全大写 ORBBY 也很高级，是目前呼声最高的国民级造词。", fit:"配 Y26 / 00A / Z08" },
+      { name:"Peakoo", cat:"cute", star:true,  isNew:false, zh:"皮库",       syl:"PEE-koo",    ipa:"/ˈpiːkuː/",    tts:"Peekoo",   ety:"Peak（登顶珠峰）+ Peek（探世界）+ Woo", vibe:"既有攀登雪山的基因，又有“推开窗户看世界”的俏皮可爱感，中英文一读就会。", fit:"配 Y26 / S01-B / Z08" },
+      { name:"Koomo",  cat:"cute", star:true,  isNew:true,  zh:"库莫",       syl:"KOO-moh",    ipa:"/ˈkuːmoʊ/",    tts:"Koomoh",   ety:"日语「云 Kumo」谐音 + 双 o 圆润字形", vibe:"读起来像一朵软绵绵的云，天然呼应“云游真实地球”与高空滑翔，字母视觉极对称！", fit:"配 Y26 / 00A / C01-R" },
+      { name:"Woopo",  cat:"cute", star:true,  isNew:true,  zh:"乌波",       syl:"WOO-poh",    ipa:"/ˈwuːpoʊ/",    tts:"Woopoh",   ety:"Woo!（出发惊叹声）+ Po（跃迁）", vibe:"开口就是一个愉悦的“Woo!”，特别像飞跃雪山或跳进新场景时的欢呼感，超级开心软萌。", fit:"配 Y26 / Y05 / S16" },
+      { name:"Loomby", cat:"cute", star:false, isNew:true,  zh:"鲁姆比",     syl:"LOOM-bee",   ipa:"/ˈluːmbi/",    tts:"Loombee",  ety:"Loom（编织世界）+ Buddy（伙伴）", vibe:"比 Loopy 多一点温润厚实感，像陪你探索真实地球的可爱小精灵名字。", fit:"配 Y26 / 00A / Y03" },
+      { name:"Skibby", cat:"cute", star:false, isNew:true,  zh:"斯基比",     syl:"SKIB-ee",    ipa:"/ˈskɪbi/",     tts:"Skibbee",  ety:"Ski（滑雪）+ Sky（天空）+ Buddy", vibe:"脆生生、轻快活泼的两拍读音，直连滑雪与飞天体验，年轻玩家极易上头。", fit:"配 Y26 / S16 / Z08" },
+      { name:"Floomo", cat:"cute", star:false, isNew:true,  zh:"弗鲁莫",     syl:"FLOO-moh",   ipa:"/ˈfluːmoʊ/",   tts:"Floomoh",  ety:"Float（漂浮滑翔）+ Mo（瞬间时刻）", vibe:"读音像微风托着滑翔伞慢慢浮起，柔滑梦幻，非常适合液态玻璃球视觉。", fit:"配 C01 / C01-R / Y26" },
+      { name:"Bimpo",  cat:"cute", star:false, isNew:false, zh:"宾波",       syl:"BIM-poh",    ipa:"/ˈbɪmpoʊ/",    tts:"Bimpoh",   ety:"纯双音节潮玩造词", vibe:"Pop Mart / 任天堂式俏皮圆润读音，毫无科技压迫感，适合泛娱乐大众出圈。", fit:"配 00A / Y26 / S16" },
+      { name:"ZooLo",  cat:"cute", star:false, isNew:false, zh:"祖洛",       syl:"ZOO-loh",    ipa:"/ˈzuːloʊ/",    tts:"Zooloh",   ety:"Zoom（缩放世界）+ Loop（循环漫游）", vibe:"Loopy 亲兄弟韵律，一听就轻快好玩，自带“随时在地球各处自由穿梭”的轻松感。", fit:"配 S02 / C01-R / Y26" },
+      { name:"Voopo",  cat:"cute", star:false, isNew:false, zh:"沃波",       syl:"VOO-poh",    ipa:"/ˈvuːpoʊ/",    tts:"Voopoh",   ety:"Voo（穿云气流声）+ Po（瞬间传送）", vibe:"自带“咻——啵！”任意门传送音效的纯造词，圆润顺口、极易做动画声效记忆。", fit:"配 C03 / Y05 / Y26" },
+
+      /* 2. Kinetic / TikTok Beat (9) */
+      { name:"PikPo",  cat:"kinetic", star:true,  isNew:false, zh:"皮克波",     syl:"PIK-poh",     ipa:"/ˈpɪkpoʊ/",    tts:"Pick poh",   ety:"Peak/Pick（选一座山/选个地方）+ Pop", vibe:"最像 TikTok 的哒哒两拍爆破音！短视频里念出来清脆利落，1 秒就能记住。", fit:"配 S01-B / Z08 / Y03" },
+      { name:"Swoopo", cat:"kinetic", star:true,  isNew:false, zh:"斯乌波",     syl:"SWOO-poh",    ipa:"/ˈswuːpoʊ/",   tts:"Swoopoh",    ety:"Swoop（高空滑翔俯冲）+ -o", vibe:"英文母语者一听就有“从峰顶滑翔俯冲”的画面与风声动能，辨识度极强。", fit:"配 S03 / NG05 / C01-R" },
+      { name:"Zoopo",  cat:"kinetic", star:true,  isNew:false, zh:"祖波",       syl:"ZOO-poh",     ipa:"/ˈzuːpoʊ/",    tts:"Zoopoh",     ety:"Zoom（拉近地球）+ Pop/Go", vibe:"“嗖”一下缩进真实世界的弹性爽感！两音节干脆响亮，全球各语种都零发音障碍。", fit:"配 Z08 / S01-B / Y05" },
+      { name:"Zooply", cat:"kinetic", star:true,  isNew:true,  zh:"祖普利",     syl:"ZOOP-lee",    ipa:"/ˈzuːpli/",    tts:"Zoop lee",   ety:"Zoom + Pop + -ly（像 Bitly / Calendly）", vibe:"比 Zoopo 多一分现代消费级硅谷 App 的丝滑灵动感，读起来轻快上扬。", fit:"配 Z08 / Y03 / S02" },
+      { name:"Glidio", cat:"kinetic", star:true,  isNew:true,  zh:"格莱迪欧",   syl:"GLIDE-ee-oh", ipa:"/ˈɡlaɪdioʊ/",  tts:"Glide ee oh",ety:"Glide（滑翔/漫游）+ -io（空间感）", vibe:"读起来丝滑飘逸、自带高空滑翔伞与全球地理漫游的轻快电台感！", fit:"配 C01-R / NS03 / D03" },
+      { name:"Glidby", cat:"kinetic", star:false, isNew:true,  zh:"格莱比",     syl:"GLIDE-bee",   ipa:"/ˈɡlaɪdbi/",   tts:"Glide bee",  ety:"Glide（滑翔）+ Buddy（伙伴）", vibe:"把滑翔的自由感和软萌的 -by 尾音合在一起，两拍利落又亲和。", fit:"配 Y26 / NS03 / S02" },
+      { name:"Joomo",  cat:"kinetic", star:false, isNew:false, zh:"朱莫",       syl:"JOO-moh",     ipa:"/ˈdʒuːmoʊ/",   tts:"Joomoh",     ety:"Jump/Zoom + Mo（Moment 瞬间）", vibe:"欢快饱满的年轻社区感造词，听感像随时跳进地球任意一个角落玩一圈。", fit:"配 Y05 / S16 / Z08" },
+      { name:"Terrapo",cat:"kinetic", star:false, isNew:true,  zh:"特拉波",     syl:"TEH-ruh-poh", ipa:"/ˈtɛrəpoʊ/",   tts:"Terra poh",  ety:"Terra（地球）+ Pop（跃出/潮玩）", vibe:"把“地球”大词和“Pop 潮玩感”完美揉在一起：既有格局，又绝不枯燥说教。", fit:"配 S01-B / Y03 / M03" },
+      { name:"Vivalo", cat:"kinetic", star:false, isNew:false, zh:"维瓦洛",     syl:"vih-VAH-loh", ipa:"/vɪˈvɑːloʊ/",  tts:"Vee vah loh",ety:"Viva（鲜活生命）+ Halo/Go", vibe:"三音节轻快上扬，带点拉丁阳光活力，非常适合全球化户外与轻社交社区。", fit:"配 Y03 / C01 / S16" },
+
+      /* 3. Minimal Trend Coinages (6) */
+      { name:"Rovvo",  cat:"trend", star:true,  isNew:false, zh:"罗沃",       syl:"ROV-oh",      ipa:"/ˈrɒvoʊ/",     tts:"Rovoh",      ety:"Rove（漫游探索）+ 双 v 速度感", vibe:"Roblox × Loopy 潮牌质感！念出来短促有力，双 v 字母做纯文字标天生酷帅。", fit:"配 S03 / M03 / 纯文字标" },
+      { name:"Tovvo",  cat:"trend", star:true,  isNew:false, zh:"托沃",       syl:"TOV-oh",      ipa:"/ˈtɒvoʊ/",     tts:"Tovoh",      ety:"5 字母极简纯造词（Roku / Toto 韵律）", vibe:"读音克制、圆润、干净，零既有语义包袱，特别适合打造成下一代硬件+空间潮牌。", fit:"配 N03 / P09-1 / D03" },
+      { name:"Zovvo",  cat:"trend", star:false, isNew:false, zh:"佐沃",       syl:"ZOV-oh",      ipa:"/ˈzɒvoʊ/",     tts:"Zovoh",      ety:"双 v 弹跳先锋纯造词", vibe:"Z 字母自带速度与 Z 世代先锋感，短促带电，适合视觉极酷的暗黑/光学路线。", fit:"配 Z08 / S03 / NG05" },
+      { name:"Kovvo",  cat:"trend", star:false, isNew:true,  zh:"科沃",       syl:"KOV-oh",      ipa:"/ˈkɒvoʊ/",     tts:"Kovoh",      ety:"硬朗极简双 v 潮流纯造词", vibe:"比 Tovvo 更硬朗一点，带点北欧/博朗工业设计的利落咬字感。", fit:"配 S01-B / M03 / S19" },
+      { name:"Liveno", cat:"trend", star:false, isNew:false, zh:"利维诺",     syl:"liv-EE-noh",  ipa:"/lɪˈviːnoʊ/",  tts:"Lih veenoh", ety:"Live（鲜活体验）+ Novo（全新）", vibe:"意为「全新鲜活人生」，6 字母优雅克制，听感像欧洲设计品牌。", fit:"配 N03 / D03 / 纯文字标" },
+      { name:"Mondivo",cat:"trend", star:false, isNew:false, zh:"蒙迪沃",     syl:"mon-DEE-voh", ipa:"/mɒnˈdiːvoʊ/", tts:"Mon deevoh", ety:"Monde（法/意语：世界）+ Vivo（活的）", vibe:"字面就是“活的世界”，元音饱满灵动，有 Spotify / Koto 级全球消费品味。", fit:"配 C01-R / Y03 / 纯文字标" },
+
+      /* 4. Global Epic Single-Word (11) */
+      { name:"Terranic", cat:"epic", star:true,  isNew:false, zh:"特拉尼克",   syl:"teh-RAN-ik",  ipa:"/təˈrænɪk/",   tts:"Ter ran ik",  ety:"Terra（地球）+ -ic（Anthropic 同构）", vibe:"最像 Anthropic 的行星级大厂名字！英文念出来极具世界模型权威感与史诗气场。", fit:"配 纯文字标 / S01-B / M03" },
+      { name:"Aerova",   cat:"epic", star:true,  isNew:true,  zh:"艾罗瓦",     syl:"eh-ROH-vuh",  ipa:"/ɛəˈroʊvə/",   tts:"Air oh va",   ety:"Aero（苍穹飞行）+ Nova（新星）", vibe:"本轮新挖掘的宝藏词！念出来极其顺滑大气，自带俯瞰地球与自由翱翔的顶级美感。", fit:"配 NS03 / NG05 / 纯文字标" },
+      { name:"Paralive", cat:"epic", star:true,  isNew:false, zh:"帕拉莱夫",   syl:"PA-ruh-laiv", ipa:"/ˈpærəlaɪv/",  tts:"Para live",   ety:"Parallel（平行）+ Alive（鲜活）", vibe:"MockLife 最精准的正向升级版：保留“平行世界/第二人生”内核，彻底甩掉 Mock 贬义。", fit:"配 Z08 / C01-R / 纯文字标" },
+      { name:"Earthea",  cat:"epic", star:true,  isNew:false, zh:"厄希娅",     syl:"UR-thee-uh",  ipa:"/ˈɜːrθiə/",    tts:"Er thee ah",  ety:"Earth（地球）+ Gaia / Area", vibe:"Gemini 级温柔又有未来感的全球大词，一听就知道是“活着的地球世界”。", fit:"配 C01 / C03 / 纯文字标" },
+      { name:"Veravo",   cat:"epic", star:true,  isNew:true,  zh:"维拉沃",     syl:"veh-RAH-voh", ipa:"/vəˈrɑːvoʊ/",  tts:"Ver ah voh",  ety:"Vera（拉丁语：真实）+ Bravo/Vivo", vibe:"本轮新词黑马！既强调“1:1 真实世界（Vera）”，又自带 Bravo 般的欢呼生命力。", fit:"配 S01-B / N03 / 纯文字标" },
+      { name:"Terroa",   cat:"epic", star:false, isNew:false, zh:"特罗娅",     syl:"teh-ROH-uh",  ipa:"/təˈroʊə/",    tts:"Ter roh ah",  ety:"Terra（大地）+ Roam（漫游）", vibe:"仅 6 字母！极简高级，带法式/北欧户外与艺术画册的静谧奢品气质。", fit:"配 P09-1 / D03 / 纯文字标" },
+      { name:"Verrano",  cat:"epic", star:false, isNew:true,  zh:"维拉诺",     syl:"veh-RAH-noh", ipa:"/vəˈrɑːnoʊ/",  tts:"Ver ah noh",  ety:"Vera（真实）+ Verano（夏日自由韵律）", vibe:"优雅松弛的高端生活方式发音，听起来像全球顶级旅行与探索品牌。", fit:"配 N03 / P09-1 / 纯文字标" },
+      { name:"Veraland", cat:"epic", star:false, isNew:false, zh:"维拉兰德",   syl:"VEH-ruh-land",ipa:"/ˈvɛrəlænd/",  tts:"Vera land",   ety:"Vera（真实）+ Land（大地）", vibe:"180° 把 Mock（假）反转为 Vera（真），直接传达“真实可玩的大地”。", fit:"配 M03 / S03 / 纯文字标" },
+      { name:"Novterra", cat:"epic", star:false, isNew:true,  zh:"诺夫特拉",   syl:"nov-TEH-ruh", ipa:"/nɒvˈtɛrə/",   tts:"Nov terra",   ety:"Nova（新生）+ Terra（地球）", vibe:"“新地球”——简洁硬核、科幻史诗感极强，投资人一听秒懂世界模型愿景。", fit:"配 NG05 / M03 / 纯文字标" },
+      { name:"Livterra", cat:"epic", star:false, isNew:false, zh:"利夫特拉",   syl:"liv-TEH-ruh", ipa:"/lɪvˈtɛrə/",   tts:"Liv terra",   ety:"Live（体验/生活）+ Terra（地球）", vibe:"直白好懂：“在真实地球上活出另一种体验”，中美用户零理解成本。", fit:"配 S01-B / C01-R / 纯文字标" },
+      { name:"Horizic",  cat:"epic", star:false, isNew:false, zh:"霍里齐克",   syl:"hoh-RIZ-ik",  ipa:"/həˈrɪzɪk/",   tts:"Ho riz ik",   ety:"Horizon（地平线）+ -ic", vibe:"7 字母锋利科技单字，呼应登顶远眺、地平线与高空滑翔。", fit:"配 C03 / S03 / 纯文字标" }
+    ];
+
+    const STORE_KEY = "mocklife_audio_names_v1";
+    let picked = new Set((() => {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+        if (Array.isArray(s)) return s;
+      } catch (_) {}
+      return [];
+    })());
+
+    let activeCat = "all";
+    let accentLang = "en-US";
+    let speechRate = 0.92;
+    let speakingName = null;
+    let autoPlaying = false;
+    let autoTimer = null;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      cachedVoices = window.speechSynthesis.getVoices() || [];
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function pickBestVoice(lang) {
+      if (!cachedVoices.length) loadVoices();
+      const target = lang.toLowerCase();
+      const exact = cachedVoices.filter(v => (v.lang || "").toLowerCase().replace("_","-").startsWith(target));
+      const preferred = exact.find(v => /Samantha|Alex|Daniel|Google|Natural|Aria|Guy|Jenny|Karen|Moira|Serena/i.test(v.name));
+      return preferred || exact[0] || cachedVoices.find(v => (v.lang || "").toLowerCase().startsWith("en")) || null;
+    }
+
+    function stopAutoPlay() {
+      autoPlaying = false;
+      if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      setSpeakingCard(null);
+      const btn = document.getElementById("btn-play-all");
+      btn.classList.remove("playing");
+      btn.textContent = "▶ 一键连播当前列表（盲听试音）";
+    }
+
+    function setSpeakingCard(name) {
+      speakingName = name;
+      document.querySelectorAll(".ncard").forEach(el => {
+        el.classList.toggle("speaking", Boolean(name && el.dataset.name === name));
+      });
+    }
+
+    function speakText(text, cardName, rateOverride, onDone) {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (_) {}
+      }
+      setSpeakingCard(cardName || null);
+
+      if (!("speechSynthesis" in window)) {
+        setTimeout(() => { setSpeakingCard(null); if (onDone) onDone(); }, 700);
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = accentLang;
+      utter.rate = rateOverride || speechRate;
+      utter.pitch = 1.02;
+      const v = pickBestVoice(accentLang);
+      if (v) utter.voice = v;
+
+      let finished = false;
+      const done = () => {
+        if (finished) return;
+        finished = true;
+        if (speakingName === cardName) setSpeakingCard(null);
+        if (onDone) onDone();
+      };
+      utter.onend = done;
+      utter.onerror = done;
+      try {
+        window.speechSynthesis.speak(utter);
+      } catch (_) {
+        done();
+      }
+      // Safety fallback in headless / muted environments where onend may not fire
+      setTimeout(done, 2600);
+    }
+
+    function startQueue(list) {
+      stopAutoPlay();
+      if (!list.length) return;
+      autoPlaying = true;
+      const btn = document.getElementById("btn-play-all");
+      btn.classList.add("playing");
+      btn.textContent = `■ 停止连播（共 ${list.length} 个）`;
+
+      let idx = 0;
+      const next = () => {
+        if (!autoPlaying || idx >= list.length) {
+          stopAutoPlay();
+          return;
+        }
+        const item = list[idx++];
+        const card = document.querySelector(`.ncard[data-name="${item.name}"]`);
+        if (card) card.scrollIntoView({ behavior:"smooth", block:"nearest" });
+        speakText(item.tts || item.name, item.name, speechRate, () => {
+          if (!autoPlaying) return;
+          autoTimer = setTimeout(next, 650);
+        });
+      };
+      next();
+    }
+
+    function savePicked() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify([...picked])); } catch (_) {}
+    }
+
+    function getVisibleNames() {
+      return NAMES.filter(n => {
+        if (activeCat === "all") return true;
+        if (activeCat === "picked") return picked.has(n.name);
+        return n.cat === activeCat;
+      });
+    }
+
+    function cardHtml(item) {
+      const on = picked.has(item.name);
+      const spk = speakingName === item.name;
+      return `
+        <article class="ncard${on ? " picked" : ""}${spk ? " speaking" : ""}" data-name="${item.name}">
+          <div class="nc-top">
+            <div class="brand-title">
+              <span class="brand-word">${item.name}</span>
+              ${item.star ? `<span class="badge-star">★ 主推</span>` : ""}
+              ${item.isNew ? `<span class="badge-new">NEW</span>` : ""}
+            </div>
+            <button type="button" class="spk-btn" data-speak="${item.name}" title="点击真人语音试听 ${item.name}" aria-label="试听 ${item.name}">🔊</button>
+          </div>
+
+          <div class="pron-box">
+            <span class="pron-zh">读音：${item.zh}</span>
+            <span class="pron-en mono">${item.syl}</span>
+            <span class="pron-ipa mono">${item.ipa}</span>
+          </div>
+
+          <div class="nc-meta">
+            <strong>造词逻辑：</strong>${item.ety}<br />
+            ${item.vibe}
+          </div>
+
+          <div class="store-ok">
+            <span>🟢 Apple + Google 双商店零重名</span>
+            <span class="logo-fit">${item.fit}</span>
+          </div>
+
+          <div class="nc-acts">
+            <button type="button" class="abtn" data-slow="${item.name}" title="0.7x 慢速拆听">🐢 慢读</button>
+            <button type="button" class="abtn fav${on ? " on" : ""}" data-toggle="${item.name}">${on ? "♥ 已听中收藏" : "♡ 听着不错"}</button>
+            <a class="abtn link" href="./selected_logos.html?brand=${encodeURIComponent(item.name)}">配19款Logo →</a>
+            <a class="abtn link" href="./wordmarks.html?name=${encodeURIComponent(item.name)}">单文字 →</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderAll() {
+      document.getElementById("tab-picked").textContent = `♥ 只看我听中的 (${picked.size})`;
+      const root = document.getElementById("sections-root");
+
+      if (activeCat === "picked" && picked.size === 0) {
+        root.innerHTML = `<div style="padding:56px 20px;text-align:center;color:#94a3b8;background:#0d121d;border:1px dashed rgba(255,255,255,.16);border-radius:18px;">还没有收藏听中的名字。点击任意卡片右上角 🔊 试听读音，喜欢的点「♡ 听着不错」即可收录！</div>`;
+        updateTray();
+        return;
+      }
+
+      root.innerHTML = CATEGORIES.map(c => {
+        const items = NAMES.filter(n => {
+          if (n.cat !== c.key) return false;
+          if (activeCat === "all") return true;
+          if (activeCat === "picked") return picked.has(n.name);
+          return activeCat === c.key;
+        });
+        if (!items.length) return "";
+        return `
+          <section class="cat-block">
+            <div class="cat-head ${c.cls}">
+              <h2>${c.title}</h2>
+              <span>${c.sub}</span>
+            </div>
+            <div class="grid">${items.map(cardHtml).join("")}</div>
+          </section>
+        `;
+      }).join("");
+
+      updateTray();
+    }
+
+    function updateTray() {
+      const arr = [...picked];
+      const txt = document.getElementById("tray-txt");
+      if (!arr.length) {
+        txt.innerHTML = `共 <strong>36</strong> 个双商店零重名候选（含 14 个本轮新词）· 点击任意 🔊 听读音，或点左上角「▶ 一键连播」盲听筛选`;
+      } else {
+        const detail = arr.map(n => {
+          const obj = NAMES.find(x => x.name === n);
+          return obj ? `${obj.name}(${obj.zh})` : n;
+        }).join("、");
+        txt.innerHTML = `已听中收藏 <strong>${arr.length}</strong> 个名字 → ${detail}`;
+      }
+    }
+
+    document.addEventListener("click", e => {
+      const spk = e.target.closest("[data-speak]");
+      if (spk) {
+        stopAutoPlay();
+        const item = NAMES.find(x => x.name === spk.dataset.speak);
+        if (item) speakText(item.tts || item.name, item.name, speechRate);
+        return;
+      }
+      const slw = e.target.closest("[data-slow]");
+      if (slw) {
+        stopAutoPlay();
+        const item = NAMES.find(x => x.name === slw.dataset.slow);
+        if (item) speakText(item.tts || item.name, item.name, 0.68);
+        return;
+      }
+      const tog = e.target.closest("[data-toggle]");
+      if (tog) {
+        const name = tog.dataset.toggle;
+        if (picked.has(name)) picked.delete(name); else picked.add(name);
+        savePicked();
+        renderAll();
+        return;
+      }
+      const catBtn = e.target.closest("#cat-filters button");
+      if (catBtn) {
+        stopAutoPlay();
+        activeCat = catBtn.dataset.cat;
+        document.querySelectorAll("#cat-filters button").forEach(b => b.classList.toggle("active", b === catBtn));
+        renderAll();
+        return;
+      }
+      const acc = e.target.closest("#accent-seg button");
+      if (acc) {
+        accentLang = acc.dataset.lang;
+        document.querySelectorAll("#accent-seg button").forEach(b => b.classList.toggle("active", b === acc));
+        return;
+      }
+      const rt = e.target.closest("#rate-seg button");
+      if (rt) {
+        speechRate = parseFloat(rt.dataset.rate) || 0.92;
+        document.querySelectorAll("#rate-seg button").forEach(b => b.classList.toggle("active", b === rt));
+        return;
+      }
+    });
+
+    document.getElementById("btn-play-all").addEventListener("click", () => {
+      if (autoPlaying) { stopAutoPlay(); return; }
+      startQueue(getVisibleNames());
+    });
+
+    document.getElementById("btn-play-picked").addEventListener("click", () => {
+      const list = NAMES.filter(n => picked.has(n.name));
+      if (!list.length) {
+        startQueue(NAMES.filter(n => n.star));
+        return;
+      }
+      startQueue(list);
+    });
+
+    document.getElementById("btn-custom-speak").addEventListener("click", () => {
+      stopAutoPlay();
+      const val = (document.getElementById("custom-word").value || "").trim();
+      if (val) speakText(val, null, speechRate);
+    });
+    document.getElementById("custom-word").addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        stopAutoPlay();
+        const val = (e.target.value || "").trim();
+        if (val) speakText(val, null, speechRate);
+      }
+    });
+
+    document.getElementById("btn-clear").addEventListener("click", () => {
+      picked.clear(); savePicked(); renderAll();
+    });
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const arr = [...picked];
+      const text = arr.length
+        ? `我听中收藏的品牌名（${arr.length} 个）：` + arr.map(n => {
+            const obj = NAMES.find(x => x.name === n);
+            return obj ? `${obj.name} [${obj.zh} / ${obj.syl}]` : n;
+          }).join(", ")
+        : "暂未勾选，请先点卡片上的「♡ 听着不错」";
+      try { await navigator.clipboard.writeText(text); } catch (_) {}
+      const btn = document.getElementById("btn-copy");
+      const old = btn.textContent;
+      btn.textContent = "✓ 已复制名字清单";
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
