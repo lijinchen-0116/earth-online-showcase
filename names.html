@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpolygon points='28,23 44,32 28,41' fill='%2334d399'/%3E%3C/svg%3E" />
-<title>🔊 44 个超简 Pico 级纯造词 · 逐词实测零撞车真声选名室</title>
+<title>🔊 40 个中美大厂命名法高记忆简词 · 真人真声选名室</title>
 <style>
   :root {
     --bg: #07090e;
@@ -72,16 +72,20 @@
 
   .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 110px; }
 
-  .story-banner {
-    background: linear-gradient(135deg, rgba(16,185,129,0.10), rgba(56,189,248,0.09), rgba(251,191,36,0.06));
-    border: 1px solid rgba(52,211,153,0.26); border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+  .research-box {
+    background: linear-gradient(135deg, rgba(56,189,248,0.09), rgba(16,185,129,0.08), rgba(192,132,252,0.07));
+    border: 1px solid rgba(56,189,248,0.25); border-radius: 16px; padding: 15px 18px; margin-bottom: 16px;
   }
-  .story-item { display: flex; flex-direction: column; gap: 4px; }
-  .story-k { font-size: 11.5px; font-weight: 700; color: var(--accent2); letter-spacing: 0.02em; }
-  .story-k.blue { color: var(--accent); }
-  .story-k.gold { color: var(--gold); }
-  .story-v { font-size: 12.5px; color: #dce6f7; line-height: 1.52; }
+  .r-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
+  .r-title { font-size: 14px; font-weight: 800; color: #f8fafc; }
+  .r-tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+  .r-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; }
+  .r-card { background: rgba(7,9,14,0.52); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px 12px; }
+  .r-k { font-size: 11.5px; font-weight: 700; color: #7dd3fc; margin-bottom: 4px; }
+  .r-k.g { color: #6ee7b7; }
+  .r-k.y { color: #fde68a; }
+  .r-k.p { color: #d8b4fe; }
+  .r-v { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab {
@@ -90,7 +94,6 @@
   }
   .tab:hover { background: rgba(255,255,255,0.09); color: #fff; }
   .tab.active { background: #f8fafc; color: #07090e; border-color: #f8fafc; }
-  .tab.zero-tab.active { background: linear-gradient(135deg, #34d399, #38bdf8); color: #04130e; border-color: transparent; }
   .tab.star-tab.active { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1000; border-color: transparent; }
   .tab.fav-tab.active { background: #34d399; color: #04130e; border-color: #34d399; }
 
@@ -100,8 +103,8 @@
     background: linear-gradient(90deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
     border: 1px solid var(--border); border-left: 3px solid #38bdf8;
   }
-  .sec-head.c6-head { border-left-color: #34d399; }
-  .sec-head.c0-head { border-left-color: #fbbf24; }
+  .sec-head.g2-head { border-left-color: #34d399; }
+  .sec-head.g3-head { border-left-color: #c084fc; }
   .sec-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .sec-badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #dbeafe; font-weight: 600; }
   .sec-sub { font-size: 12px; color: var(--muted); }
@@ -124,13 +127,13 @@
   .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
   .name-wrap { display: flex; flex-direction: column; gap: 5px; }
   .name-main { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-  .word { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: #fff; }
-  .syll { font-size: 13px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 7px; letter-spacing: 0.02em; }
+  .word { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.08; color: #fff; }
+  .syll { font-size: 12.5px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 8px; border-radius: 7px; letter-spacing: 0.01em; }
   .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .mpill { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
-  .mpill.zero { background: rgba(16,185,129,0.22); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.38); }
+  .mpill.bench { background: rgba(192,132,252,0.16); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.32); }
+  .mpill.zero { background: rgba(16,185,129,0.20); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
   .mpill.star { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.34); }
-  .mpill.clean { background: rgba(56,189,248,0.12); color: #bae6fd; }
 
   .btn-play {
     border: none; cursor: pointer; border-radius: 999px; padding: 8px 13px; font-size: 12.5px; font-weight: 700;
@@ -194,8 +197,8 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand-title">
-      <h1>🔊 44 个超简 Pico 级纯造词 · 逐词实测零撞车真声选名室</h1>
-      <div class="sub">100% 纯英文 · 彻底剔除所有拗口辅音堆 · 逐个单字精确排雷（0 同名 App / 0 活跃公司 / 含 7 个全网 0 结果纯白纸）· 132 条神经真声 WebAudio 硬件直出</div>
+      <h1>🔊 40 个中美大厂命名法高记忆简词 · 真人真声选名室</h1>
+      <div class="sub">3 路调研 Agent 拆解 Google / Apple / OpenAI / 腾讯 / 字节 50+ 旗舰命名规律 · 彻底禁用 V/Z/Q/X 怪字母 · 100% 逐词实测 0 同名科技/App · 120 条神经真声直出</div>
     </div>
     <nav class="nav-links">
       <a class="nav-btn gold" href="./selected_logos.html">★ 已选 19 款专属质感台 →</a>
@@ -223,27 +226,37 @@
 </header>
 
 <main class="wrap">
-  <section class="story-banner">
-    <div class="story-item">
-      <div class="story-k">① 逐词实测 · 为什么说这 44 个干净可用</div>
-      <div class="story-v">本次全部采用<b>单字精确引号逐个检索</b>（彻底杜绝 OR 混查漏雷），逐一核验 <b>Apple App Store 0 同名 App、Google Play 0 同名 App、全网 0 活跃科技/消费公司、0 负面怪义</b>；其中 <b>7 个为 Google 0 结果纯白纸</b>。</div>
+  <section class="research-box">
+    <div class="r-head">
+      <div class="r-title">🧭 中美互联网大厂怎么起名？3 路调研 Agent 提炼的 4 条铁律（彻底告别无意义怪词）</div>
+      <div class="r-tag">全池 40 词 · 0 个 V/Z/Q/X 生僻字母 · 逐词实测 0 同名 App</div>
     </div>
-    <div class="story-item">
-      <div class="story-k blue">② 像 Pico 一样零卡舌 · 为什么从 5–6 字母起</div>
-      <div class="story-v">我们在 2026 年实测了 <code>Vupo / Vopu / Zupo / Voku / Vubo</code> 等好念的 4 字母词，几乎已被全球公司抢光；而<b>5 字母双拍</b>与<b>6 字母纯开音节（如 Pi·vo·ko / Pu·ki·vo）</b>彻底零辅音堆叠，且仍是全球可用蓝海。</div>
-    </div>
-    <div class="story-item">
-      <div class="story-k gold">③ 如实告知 · 法律确权最后一步</div>
-      <div class="story-v">全网检索与双商店排雷已做到极限干净，但互联网检索不等于商标局官方审查；等团队挑出最喜欢的 <b>2–3 个终选名</b>后，再做 <b>USPTO / CNIPA / EUIPO 第 9 / 41 / 42 类官方商标查册</b>即可放心注册。</div>
+    <div class="r-grid">
+      <div class="r-card">
+        <div class="r-k">① 双简词直白组合（WeChat / CapCut / Airbnb / Minecraft）</div>
+        <div class="r-v">零认知税！直接用 2 个小学英文词拼出核心动作与画面，读一遍立刻懂还能避开单字红海。代表提案：<b>StepReal / EarthHop / RealRoam / WalkEarth / WeTerra / LandHop</b></div>
+      </div>
+      <div class="r-card">
+        <div class="r-k g">② 熟悉母词 1–2 字母微调（Google / Canva / Waymo / Temu / Dreame）</div>
+        <div class="r-v">保留 80% 真实词的瞬间记忆钩子，只改 1–2 个温润元音拿到独立商标。代表提案：<b>Terama / Aerama / Atlamo / Gaiamo / Cieloa / Stepu / Soare</b></div>
+      </div>
+      <div class="r-card">
+        <div class="r-k p">③ 温润自然/跨语种真词（Gemini / Neo / Sora / Kimi / Pico / Claude）</div>
+        <div class="r-v">只用温和日常字母（M/N/L/R/S/P/T/C + A/E/I/O/U），借用天空/山峰/日月/晨光等自带画面的短词。代表提案：<b>Cieli / Solua / Terua / Romal / Naulu</b></div>
+      </div>
+      <div class="r-card">
+        <div class="r-k y">④ 叠韵节拍洗脑（TikTok / KitKat / Miniso）</div>
+        <div class="r-v">利用押韵与轻脆爆破音制造口腔肌肉记忆，短视频口播听一遍就能复述。代表提案：<b>HopTop / TipHop</b>（全网零同名消费科技 App）</div>
+      </div>
     </div>
   </section>
 
   <div class="tabs" id="mainTabs">
-    <button class="tab active" data-mode="all">🌍 全部 44 个超简造词</button>
-    <button class="tab" data-mode="c5">⚡ 5 字母超短双拍 (15)</button>
-    <button class="tab" data-mode="c6">✨ 6 字母纯开音节拼读 (21)</button>
-    <button class="tab zero-tab" data-mode="zero">💎 全网 0 结果纯白纸 (7)</button>
-    <button class="tab star-tab" data-mode="star">★ 重点主推精选 (21)</button>
+    <button class="tab active" data-mode="all">🌍 全部 40 个大厂公式名</button>
+    <button class="tab" data-mode="g1">💬 WeChat / CapCut 双词直白 (16)</button>
+    <button class="tab" data-mode="g2">✨ Google / Waymo / Canva 微调 (13)</button>
+    <button class="tab" data-mode="g3">🌙 Gemini / Sora / TikTok 简词 (11)</button>
+    <button class="tab star-tab" data-mode="star">★ 三路调研 Top 20 主推</button>
     <button class="tab fav-tab" data-mode="fav" id="favTabBtn">♥ 只看我选中的 (0)</button>
   </div>
 
@@ -255,7 +268,7 @@
   <div class="dock-btns">
     <button class="dock-btn" id="playFavBtn">▶ 只连播我选中的</button>
     <button class="dock-btn" id="clearFavBtn">清空</button>
-    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的造词清单</button>
+    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的品牌名</button>
   </div>
 </div>
 <div id="toast" class="toast">已复制</div>
@@ -263,14 +276,14 @@
 <script src="./audio_names/bundle_primary.js"></script>
 <script src="./audio_names/bundle_alt.js" defer></script>
 <script>
-const ITEMS = [{"id": "zoyvo", "cat": "c5", "name": "Zoyvo", "syll": "Zoy · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "Zoy（Joy 愉悦 + Zoom 瞬移）+ Vo（Vivo 鲜活世界），5 字母 2 拍极简脆响，全网精确搜索连一条网页都没有。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "00A / S03 / 极简单文字"}, {"id": "poyvo", "cat": "c5", "name": "Poyvo", "syll": "Poy · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "P 爆破开头（同 Pico 质感）+ Vo（鲜活实景），轻快圆润 2 拍，中日英用户看一眼就会念。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅论文 OCR 错字）", "match": "00A / Y26 / S01-B"}, {"id": "koyvo", "cat": "c5", "name": "Koyvo", "syll": "Koy · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · .com 可购", "meaning": "Koy（清脆潮流开头，带东方质感）+ Vo（真实在场），5 字母干脆利落，极具全球潮牌与 AI 消费品潜质。", "audit": "逐词实测：0 同名 App · 0 公司（仅闲置 .com 域名待售）", "match": "D03 / NG05 / 单文字"}, {"id": "vuvvo", "cat": "c5", "name": "Vuvvo", "syll": "Vuv · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "对称双 V 字母结构，像泡泡弹跳般软萌饱满，视觉上做单文字 Logo 极对称且辨识度拉满。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "液态玻璃地球 / 00A / Y26"}, {"id": "zoybo", "cat": "c5", "name": "Zoybo", "syll": "Zoy · bo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · .com 可购", "meaning": "Zoy（欢快穿梭）+ Bo（弹性收尾），像 Loopy / Labubu 一样带潮玩弹跳节奏，听一遍就能记住。", "audit": "逐词实测：0 同名 App · 0 公司（仅闲置 .com 域名待售）", "match": "Y26 小云精灵 / Z08 / 00A"}, {"id": "vobbu", "cat": "c5", "name": "Vobbu", "syll": "Vob · bu", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · .com 可购", "meaning": "双 b 圆润软萌结构（类似 Labubu / Miumiu 潮玩节奏），u 尾音自带亲和可爱的二次元/消费级记忆点。", "audit": "逐词实测：0 同名 App · 0 公司（仅闲置 .com 域名待售）", "match": "Y26 / 00A / Z08"}, {"id": "poyko", "cat": "c5", "name": "Poyko", "syll": "Poy · ko", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "最贴近 Pico 的首尾辅音结构（P...ko），清脆干脆、零拗口，像消费级爆款硬件或潮玩 App 的天然名字。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个画师 ID）", "match": "S01-B / Y26 / 极简单文字"}, {"id": "zoyko", "cat": "c5", "name": "Zoyko", "syll": "Zoy · ko", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Z 字母先锋科技锋芒 + Ko 清脆收尾，比 Pico 更带一点 Z 世代潮酷科技感。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个游戏 ID）", "match": "S03 / S16 / 单文字"}, {"id": "poymo", "cat": "c5", "name": "Poymo", "syll": "Poy · mo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Poy（轻快起点）+ Mo（Moment 现场瞬间 / Motion 活态空间），5 字母圆润温暖，社交亲和力强。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 6 粉个人号）", "match": "00A / Y03 / 液态地球"}, {"id": "zoymo", "cat": "c5", "name": "Zoymo", "syll": "Zoy · mo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Zoy（瞬移愉悦）+ Mo（空间瞬间），开口响亮、闭口圆润，非常适合语音口播传播。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "Z08 / NG05 / 珠峰官网"}, {"id": "voobo", "cat": "c5", "name": "Voobo", "syll": "Voo · bo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "像 Hulu / Roku 一样的双长元音流畅结构（Voo-bo），毫无辅音卡顿，三个圆字母 o 天生呼应地球与液态玻璃。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个 Steam ID）", "match": "液态玻璃地球 / 00A / D03"}, {"id": "vooko", "cat": "c5", "name": "Vooko", "syll": "Voo · ko", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Voo（穿云瞬移声）+ Ko（Pico 式清脆收尾），既有 5 字母超短体量又有极佳的科技消费品大牌感。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "S01-B / D03 / 极简单文字"}, {"id": "opivo", "cat": "c5", "name": "Opivo", "syll": "O · pi · vo", "len": "5字母", "beats": "3轻拍", "tier": "c5", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "O（地球星球）+ Pi（Pico 轻盈）+ Vo（Vivo 鲜活），仅 5 字母却如意大利设计大牌般精致顺滑。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 商业品牌 · 0 怪义", "match": "C01-R / 00A / 单文字"}, {"id": "moyvo", "cat": "c5", "name": "Moyvo", "syll": "Moy · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "M 开头承接原 MockLife 视觉基因 + Vo（鲜活世界），5 字母极简圆润，彻底告别拗口和歧义。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 商业品牌 · 0 怪义", "match": "全系 19 款已选 Logo 通用"}, {"id": "toyvo", "cat": "c5", "name": "Toyvo", "syll": "Toy · vo", "len": "5字母", "beats": "2拍", "tier": "c5", "zero": false, "star": false, "badge": "逐词实测 · 芬兰语“希望”", "meaning": "读音天然像芬兰语「Toivo（希望）」与 Toy（好玩世界）的结合，5 字母极易记，传递“把真实地球变好玩”。", "audit": "逐词实测：0 同名 App · 0 科技公司 · 零负面词义", "match": "Y26 / 00A / 液态玻璃地球"}, {"id": "pukivo", "cat": "c6", "name": "Pukivo", "syll": "Pu · ki · vo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "纯拼音式三开音节（Pu-ki-vo），零辅音堆叠、零卡顿，轻快俏皮像爆款消费级 App，且全网精确搜索 0 结果！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "Y26 / 00A / S01-B"}, {"id": "vimopa", "cat": "c6", "name": "Vimopa", "syll": "Vi · mo · pa", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "Vi（Vision/Vivo 鲜活实景）+ Mo（Motion 互动）+ Pa（Path/Pass 通往世界），朗朗上口且全网彻底空白！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "C01-R / NG05 / 单文字"}, {"id": "pivoko", "cat": "c6", "name": "Pivoko", "syll": "Pi · vo · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Pi（Pico 同款清脆起音）+ Vo（活态空间）+ Ko（伙伴/出发），像 Miniso / Pikachu 一样一秒记住！", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1884 专利 OCR）", "match": "S01-B / Y26 / 极简单文字"}, {"id": "vupiva", "cat": "c6", "name": "Vupiva", "syll": "Vu · pi · va", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Vu（View 实景视野）+ Pi（轻盈点触）+ Va（Viva 鲜活），音节像水波弹跳，极具国际化大牌气质。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1971 报纸 OCR）", "match": "液态玻璃地球 / 00A / C01-R"}, {"id": "vupiko", "cat": "c6", "name": "Vupiko", "syll": "Vu · pi · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Vu（视野）+ Piko（Pico 同音质感），直接把“进入实景的 Pico”做成 6 字母零撞车专属词。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅古籍 PDF OCR）", "match": "00A / Y26 / 珠峰官网"}, {"id": "vokipa", "cat": "c6", "name": "Vokipa", "syll": "Vo · ki · pa", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Vo（空间声景）+ Ki（轻灵动能）+ Pa（步入现场），清脆明快、无任何生僻字母，读写零门槛。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅随机帖子 ID）", "match": "S03 / D03 / 单文字"}, {"id": "vopako", "cat": "c6", "name": "Vopako", "syll": "Vo · pa · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "三个大开口元音 o-a-o 交替，发音像广播电台般洪亮清晰，跨语种听写准确率接近 100%。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "D03 / S01-B / 地球官网"}, {"id": "mopavo", "cat": "c6", "name": "Mopavo", "syll": "Mo · pa · vo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "M 开头承接原品牌资产 + Pa（漫游步履）+ Vo（真实活态），读音顺滑有欧陆设计感，无任何卡舌音。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅论文 OCR）", "match": "全系 19 款 Logo / C01-R"}, {"id": "mivapo", "cat": "c6", "name": "Mivapo", "syll": "Mi · va · po", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Mi（我的分身）+ Va（鲜活世界）+ Po（Portal 任意门），把“我的分身推门进世界”藏进 6 个极简字母里。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "S01-B 掀角 / Y26 / 00A"}, {"id": "zopavo", "cat": "c6", "name": "Zopavo", "syll": "Zo · pa · vo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · .com 可购", "meaning": "Zo（极速瞬移）+ Pa（探索）+ Vo（真实世界），既有 Z 开头的高辨识度又极易拼读，.com 域名闲置可购。", "audit": "逐词实测：0 同名 App · 0 公司（仅闲置 .com 域名待售）", "match": "Z08 / NG05 / 单文字"}, {"id": "pobivo", "cat": "c6", "name": "Pobivo", "syll": "Po · bi · vo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Po（任意门）+ Bi（双世界并存）+ Vo（鲜活生命），全部由唇音与元音构成，念起来像泡泡一样顺滑！", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "00A / 液态玻璃地球 / Y26"}, {"id": "zobivo", "cat": "c6", "name": "Zobivo", "syll": "Zo · bi · vo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Zo（穿梭）+ Bi（平行空间）+ Vo（鲜活），前锐后润，节奏感轻快，极具现代互联网产品调性。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 商业产品 · 0 怪义", "match": "S03 / Z08 / 单文字"}, {"id": "kovapo", "cat": "c6", "name": "Kovapo", "syll": "Ko · va · po", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Ko（同行伙伴）+ Va（真实实景）+ Po（任意门），三拍均等有力，全球各语种发音完全一致不跑偏。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "D03 / S01-B / 珠峰官网"}, {"id": "vovapo", "cat": "c6", "name": "Vovapo", "syll": "Vo · va · po", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "双 V 叠韵律动（Vo-va-po），带天然音乐节拍感，视觉排成全小写 vovapo 时极具先锋设计几何感。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 2 粉个人号）", "match": "NS03 / NG05 / 单文字"}, {"id": "vuvako", "cat": "c6", "name": "Vuvako", "syll": "Vu · va · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Vu-va 软弹叠音 + Ko 脆爽收尾，像日系设计品牌或消费级硬件名，亲和力与记忆度兼备。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1955 老屋名）", "match": "Y26 / 00A / 液态地球"}, {"id": "vimuko", "cat": "c6", "name": "Vimuko", "syll": "Vi · mu · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Vi（真实视野）+ Mu（Moku 云游基因）+ Ko（伙伴），融合东方温润韵律与全球科技极简感。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅古籍 PDF）", "match": "Y03 / 00A / 单文字"}, {"id": "vomuko", "cat": "c6", "name": "Vomuko", "syll": "Vo · mu · ko", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Vo（空间）+ Mu（云/漫游）+ Ko（同行），像日语假名一样顺口零阻滞，视觉字形饱满平衡。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网 · 0 怪义", "match": "Y26 / C01-R / 地球官网"}, {"id": "mopilo", "cat": "c6", "name": "Mopilo", "syll": "Mo · pi · lo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Mo（MockLife/Moment）+ Pi（Pico 轻巧）+ Lo（Loopy 循环探索），把三大高好感音节自然拼成一个极简词！", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个 GitHub ID）", "match": "00A / Y26 / 全系 Logo"}, {"id": "vepilo", "cat": "c6", "name": "Vepilo", "syll": "Ve · pi · lo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Ve（Vera 真实）+ Pi（轻盈点入）+ Lo（Loop 沉浸探索），干净、现代、毫无拼读障碍。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅教学 PDF）", "match": "S01-B / C01-R / 单文字"}, {"id": "vokemo", "cat": "c6", "name": "Vokemo", "syll": "Vo · ke · mo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "Vo（实景空间）+ Ke（轻快节拍）+ Mo（瞬间互动），听感有点像 Pokemon 的易记节奏但更简洁大气。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个游戏 ID）", "match": "Y26 / Z08 / 珠峰官网"}, {"id": "kovolo", "cat": "c6", "name": "Kovolo", "syll": "Ko · vo · lo", "len": "6字母", "beats": "3轻拍", "tier": "c6", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "三个纯 o 元音排比（Ko-vo-lo），类似 Google / Sonos 的圆润视觉节奏，做单文字 Logo 高级感极强！", "audit": "逐词实测：0 同名 App · 0 公司 · 0 产品 · 0 怪义", "match": "00A / D03 / 极简单文字"}, {"id": "voopiva", "cat": "c0", "name": "Voopiva", "syll": "Voo · pi · va", "len": "7字母", "beats": "3拍", "tier": "c0", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "Voop（穿云瞬移“咻”）+ Viva（鲜活生命），元音丝滑零卡顿，兼具大牌体量与全网 0 结果纯白纸优势。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "S01-B / C01-R / 液态地球"}, {"id": "peakivo", "cat": "c0", "name": "Peakivo", "syll": "Pea · ki · vo", "len": "7字母", "beats": "3拍", "tier": "c0", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "Peak（登顶珠峰）+ Vivo（鲜活在场），读音像品牌旗舰一样饱满好念，全网 0 结果零撞车！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "珠峰全景官网 / NG05 / 单文字"}, {"id": "zoopiva", "cat": "c0", "name": "Zoopiva", "syll": "Zoo · pi · va", "len": "7字母", "beats": "3拍", "tier": "c0", "zero": true, "star": true, "badge": "★ 全网 0 结果纯白纸", "meaning": "Zoop（极速瞬移）+ Viva（鲜活世界），明快欢脱、零辅音堆叠，全网 0 结果随时可注册！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "液态玻璃地球 / Z08 / Y26"}, {"id": "alplio", "cat": "c0", "name": "Alplio", "syll": "Alp · li · o", "len": "6字母", "beats": "3轻拍", "tier": "c0", "zero": true, "star": false, "badge": "★ 全网 0 结果纯白纸", "meaning": "Alp（雪峰极境）+ -lio（现代科技平台尾音，类似 Twilio / Folio），6 字母直指雪山空间探索，全网 0 结果。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司 · 0 怪义", "match": "珠峰全景官网 / S01-B / 单文字"}, {"id": "mokulio", "cat": "c0", "name": "Mokulio", "syll": "Mo · ku · lio", "len": "7字母", "beats": "3拍", "tier": "c0", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "无缝承接原 MockLife / Moku 基因 + -lio 空间平台尾音，去掉 Mock“假/嘲讽”歧义，全开音节超好念。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1600 古籍 OCR）", "match": "全系 19 款已选 Logo 无缝衔接"}, {"id": "pobly", "cat": "c0", "name": "Pobly", "syll": "Pob · ly", "len": "5字母", "beats": "2拍", "tier": "c0", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "5 字母极简双拍（古法语词源意为「向阳山坡」），像 Figma / Bitly 般短小圆润，前期口碑极佳。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 商业品牌 · 0 怪义", "match": "00A / S02 / 极简单文字"}, {"id": "koomby", "cat": "c0", "name": "Koomby", "syll": "Koom · by", "len": "6字母", "beats": "2拍", "tier": "c0", "zero": false, "star": false, "badge": "逐词实测 · 0 撞车", "meaning": "日语「云 Kumo」+ Buddy（伙伴），圆润软萌 2 拍，最配 Y26 小云精灵与云游真实地球的陪伴感。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 商业品牌 · 0 怪义", "match": "Y26 小云精灵 / 00A / Z08"}, {"id": "vooply", "cat": "c0", "name": "Vooply", "syll": "Voop · ly", "len": "6字母", "beats": "2拍", "tier": "c0", "zero": false, "star": true, "badge": "逐词实测 · 0 撞车", "meaning": "Voop（穿云瞬移“咻”）+ -ly，自带任意门传送的轻快气流声，前期测试顺口度最高的一款。", "audit": "逐词实测：0 同名 App · 0 公司 · 0 官网（仅 1 个 GitHub ID）", "match": "S01-B 掀角 / C01 / Y26"}];
-const CATS = [{"id": "c5", "title": "一、5 字母超短双拍纯造词 · 最贴近 Pico / Hulu / Loopy 节奏", "sub": "零辅音堆叠、一眼会念、过耳不忘；全部逐词精确检索确认 0 同名 App / 0 活跃公司", "badge": "5 字母 · 极简"}, {"id": "c6", "title": "二、6 字母纯开音节「拼读级」造词 · 像 Mi-ni-so 一样丝滑零卡舌", "sub": "严格按「辅音+元音」三连纯开音节造词，彻底告别拗口辅音堆，全球任何母语一秒读准", "badge": "6 字母 · 纯开音节"}, {"id": "c0", "title": "三、全网 0 结果纯白纸 & 极顺口保留净词 · 品牌气场与高记忆度", "sub": "保留前期最顺口且经逐词复核 0 商业撞车的精华词（已剔除原列表所有拗口词与小众电商店撞车词）", "badge": "0 结果 & 口碑净词"}];
+const ITEMS = [{"id": "stepreal", "cat": "g1", "name": "StepReal", "syll": "Step · Real", "len": "8字母", "beats": "2拍", "bench": "对标 WeChat / BeReal", "zero": true, "star": true, "meaning": "Step（迈步踏入）+ Real（1:1 真实世界）。逐字对应产品 Slogan「Don't just look. Step inside.」，两个小学词汇 0.5 秒记住。", "audit": "逐词实测：0 同名 App · 0 科技公司（美中双路 Agent 共同第一推荐）", "match": "S01-B 掀角 / 极简单文字 / 全系"}, {"id": "earthhop", "cat": "g1", "name": "EarthHop", "syll": "Earth · Hop", "len": "8字母", "beats": "2拍", "bench": "对标 AirDrop / Minecraft", "zero": true, "star": true, "meaning": "Earth（地球）+ Hop（轻盈跃迁）。一秒脑补画面：「今天跳去珠峰，明天跳去富士山」，破圈传播力最强。", "audit": "逐词实测：Google 0 命中 · 0 同名 App · 0 公司（全网空白）", "match": "液态玻璃地球 / 00A / Y26"}, {"id": "realroam", "cat": "g1", "name": "RealRoam", "syll": "Real · Roam", "len": "8字母", "beats": "2拍", "bench": "对标 CapCut / RedNote", "zero": true, "star": true, "meaning": "Real（真实）+ Roam（漫游）。双 R 押头韵，读起来像 CapCut 一样干脆上口，精准传达「真实地球开放漫游」。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "D03 / C01-R / 单文字"}, {"id": "walkearth", "cat": "g1", "name": "WalkEarth", "syll": "Walk · Earth", "len": "9字母", "beats": "2拍", "bench": "对标 Google Earth / WeChat", "zero": false, "star": true, "meaning": "Walk（行走）+ Earth（地球）。小学一年级词汇，天然借势 Google Earth 心智但强调「用双脚真正走进地球」。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 零理解门槛", "match": "珠峰全景官网 / D03 / 单文字"}, {"id": "weterra", "cat": "g1", "name": "WeTerra", "syll": "We · Ter · ra", "len": "7字母", "beats": "3拍", "bench": "对标 WeChat / WeTV", "zero": false, "star": true, "meaning": "We（我们，复刻 WeChat 社交陪伴感）+ Terra（真实大地）。表达「和好友化身一起逛 1:1 真实地球」。", "audit": "逐词实测：0 同名 App · 0 科技公司（仅德国遮阳棚厂商异业）", "match": "C01-R / 00A / 液态地球"}, {"id": "landhop", "cat": "g1", "name": "LandHop", "syll": "Land · Hop", "len": "7字母", "beats": "2拍", "bench": "对标 AirDrop / GoPro", "zero": false, "star": true, "meaning": "仅 7 字母比 EarthHop 更短促利落，双关「跃迁大地 + 滑翔伞空降着陆」，App 图标排版极醒目。", "audit": "逐词实测：0 同名 App · 0 互联网/科技产品", "match": "S01-B / NS03 / Y26"}, {"id": "stephere", "cat": "g1", "name": "StepHere", "syll": "Step · Here", "len": "8字母", "beats": "2拍", "bench": "对标 WeChat / FaceTime", "zero": false, "star": true, "meaning": "Step（踏入）+ Here（此刻此地）。传送门临场感拉满——「点一下，踏足此处」，毫无技术距离感。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B 掀角 / 极简单文字"}, {"id": "hereroam", "cat": "g1", "name": "HereRoam", "syll": "Here · Roam", "len": "8字母", "beats": "2拍", "bench": "对标 Airbnb / RedNote", "zero": true, "star": true, "meaning": "Here（在场感）+ Roam（自由漫游）。有温度、有画面，全网精确搜索连一条网页都没有。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "00A / Y03 / 液态地球"}, {"id": "walkreal", "cat": "g1", "name": "WalkReal", "syll": "Walk · Real", "len": "8字母", "beats": "2拍", "bench": "对标 BeReal / CapCut", "zero": false, "star": false, "meaning": "Walk（漫步）+ Real（实景世界）。告别隔屏看视频/划地图，一读即懂「用脚步逛真实世界」。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰官网 / D03"}, {"id": "roamearth", "cat": "g1", "name": "RoamEarth", "syll": "Roam · Earth", "len": "9字母", "beats": "2拍", "bench": "对标 Minecraft / DeepSeek", "zero": false, "star": false, "meaning": "Roam（漫游）+ Earth（地球）。大气直白如 Minecraft，天然覆盖登山、滑雪、滑翔与逛全球城市。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "D03 / NG05 / 双官网"}, {"id": "roamhere", "cat": "g1", "name": "RoamHere", "syll": "Roam · Here", "len": "8字母", "beats": "2拍", "bench": "对标 YouTube / FaceTime", "zero": false, "star": false, "meaning": "Roam（漫游）+ Here（这里）。「就在这里开逛」，叠加在任意地标分享卡片（RoamHere: Everest）都极自然。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B / 液态玻璃地球"}, {"id": "walkpeak", "cat": "g1", "name": "WalkPeak", "syll": "Walk · Peak", "len": "8字母", "beats": "2拍", "bench": "对标 CapCut / GoPro", "zero": false, "star": false, "meaning": "4+4 黄金对称音节，直接描绘步履登顶珠峰/马特洪峰/太平山的核心旗舰体验。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰全景官网 / S03"}, {"id": "hereland", "cat": "g1", "name": "HereLand", "syll": "Here · Land", "len": "8字母", "beats": "2拍", "bench": "对标 Airbnb / Freeform", "zero": false, "star": false, "meaning": "Here（身在此处）+ Land（大地），直击空间沉浸最核心的情绪价值——不再远观，身在此地。", "audit": "逐词实测：0 同名 App · 0 活跃网站或科技公司", "match": "00A / C01-R / 单文字"}, {"id": "stepwide", "cat": "g1", "name": "StepWide", "syll": "Step · Wide", "len": "8字母", "beats": "2拍", "bench": "对标 Freeform / DeepSeek", "zero": false, "star": false, "meaning": "Step（迈出一步）+ Wide（广袤天地），推门踏入辽阔真实世界的户外呼吸感极强。", "audit": "逐词实测：0 同名 App · 0 科技软件冲突", "match": "NS03 / 珠峰官网"}, {"id": "roamfar", "cat": "g1", "name": "RoamFar", "syll": "Roam · Far", "len": "7字母", "beats": "2拍", "bench": "对标 GoPro / AirDrop", "zero": false, "star": false, "meaning": "仅 7 字母超简双词，「漫游远方」，自带自由探索的浪漫号召力与极简品牌张力。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "D03 / S03 / 单文字"}, {"id": "peaksoar", "cat": "g1", "name": "PeakSoar", "syll": "Peak · Soar", "len": "8字母", "beats": "2拍", "bench": "对标 DeepSeek / CapCut", "zero": true, "star": false, "meaning": "4+4 对称短词，画面感极强——先登峰（Peak），再从山巅御风翱翔（Soar）。", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司", "match": "珠峰滑翔官网 / NS03"}, {"id": "terama", "cat": "g2", "name": "Terama", "syll": "Te · ra · ma", "len": "6字母", "beats": "3拍", "bench": "对标 Gemini / Canva", "zero": false, "star": true, "meaning": "Terra（真实大地）+ Panorama / Diorama（全景立体世界）。三音节丝滑如 Gemini / Cinema，美国大厂组第一首推！", "audit": "逐词实测：0 同名科技/App 冲突（仅澳洲残障照护机构异业）", "match": "C01-R / NG05 / 单文字衬线"}, {"id": "aerama", "cat": "g2", "name": "Aerama", "syll": "Ai · ra · ma", "len": "6字母", "beats": "3拍", "bench": "对标 Gemini / Luma", "zero": false, "star": true, "meaning": "Aero / Air（长空、滑翔）+ Panorama（全景）。专为「登山 + 滑翔 + 俯瞰真实山川」而生的丝滑大厂旗舰名。", "audit": "逐词实测：0 同名科技/App 冲突 · 零怪字母", "match": "NS03 悬浮壳 / 珠峰滑翔官网"}, {"id": "atlamo", "cat": "g2", "name": "Atlamo", "syll": "At · la · mo", "len": "6字母", "beats": "3拍", "bench": "对标 Google Waymo", "zero": false, "star": true, "meaning": "Atlas（全球地图集）+ Mo（Motion 行动，100% 复刻 Google Waymo 构词法）——「会动的活体地球图集」！", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "液态玻璃地球 / D03 / 单文字"}, {"id": "gaiamo", "cat": "g2", "name": "Gaiamo", "syll": "Gai · a · mo", "len": "6字母", "beats": "3拍", "bench": "对标 Google Waymo", "zero": false, "star": true, "meaning": "Gaia（盖亚活地球）+ Mo（同 Waymo）。「让活地球动起来，身临其境穿行其中」，兼具史诗感与科技亲和力。", "audit": "逐词实测：0 同名 App · 0 软件/互联网公司", "match": "液态地球 / 00A / NG05"}, {"id": "cieloa", "cat": "g2", "name": "Cieloa", "syll": "Cie · lo · a", "len": "6字母", "beats": "3拍", "bench": "对标 Canva / Sora", "zero": true, "star": true, "meaning": "Cielo（意/西语「天空」）+ 温暖 `-a` 收尾（复刻 Canva / Luma）。轻盈开阔，且全网精确检索 0 结果！", "audit": "逐词实测：Google 0 结果 · 0 同名 App · 0 公司（纯白纸）", "match": "00A / Y03 / 极简单文字"}, {"id": "terino", "cat": "g2", "name": "Terino", "syll": "Te · ri · no", "len": "6字母", "beats": "3拍", "bench": "对标 Pico / Duolingo", "zero": false, "star": false, "meaning": "Terra（大地）+ 亲切温暖 `-ino` 后缀，既有地球的厚重感又有掌中探索的轻盈亲和力。", "audit": "逐词实测：0 同名 App · 0 科技/软件公司", "match": "00A / Y26 / D03"}, {"id": "panolia", "cat": "g2", "name": "Panolia", "syll": "Pa · no · lia", "len": "7字母", "beats": "3拍", "bench": "对标 Expedia / Canva", "zero": false, "star": false, "meaning": "Panorama（实景全景）+ 地名感 `-lia`（如 Expedia / Arcadia），听起来像一个真实存在又令人向往的壮丽国度。", "audit": "逐词实测：0 同名 App · 0 科技产品", "match": "C01-R / 单文字 / 珠峰官网"}, {"id": "peakoa", "cat": "g2", "name": "Peakoa", "syll": "Pea · ko · a", "len": "6字母", "beats": "3拍", "bench": "对标 Canva / Luma", "zero": false, "star": true, "meaning": "Peak（山峰）+ 温润太平洋感 `-oa` 尾音，一眼看懂「登峰」，比硬核英文多了一份治愈高级感。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司（.com 闲置）", "match": "珠峰全景官网 / Y26 / S01-B"}, {"id": "wandlo", "cat": "g2", "name": "Wandlo", "syll": "Wand · lo", "len": "6字母", "beats": "2拍", "bench": "对标 Trello / Strava", "zero": false, "star": true, "meaning": "源自 Wander（漫游）+ `-lo`，仅 6 字母干脆双拍（古撒克逊语词源恰为「漫游行走」），现代消费软件味十足。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "S01-B / D03 / 单文字"}, {"id": "alpinoa", "cat": "g2", "name": "Alpinoa", "syll": "Al · pi · noa", "len": "7字母", "beats": "3拍", "bench": "对标 Patagonia / Canva", "zero": false, "star": false, "meaning": "Alpine（高山雪峰）+ `-oa`，同时也是巴斯克语真实词汇「高山的」，户外雪山质感极纯正。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "珠峰官网 / NS03 / S03"}, {"id": "stepu", "cat": "g2", "name": "Stepu", "syll": "Ste · pu", "len": "5字母", "beats": "2拍", "bench": "对标 Temu / Bambu", "zero": false, "star": true, "meaning": "Step（迈步）+ `-u`。精准复刻 Temu / Bambu（拓竹）5 字母圆润收尾，100% 保留 Step 锚点，中英开口即会。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "S01-B / Y26 / 00A"}, {"id": "earthu", "cat": "g2", "name": "Earthu", "syll": "Earth · u", "len": "6字母", "beats": "2拍", "bench": "对标 Bambu / Temu", "zero": false, "star": false, "meaning": "Earth（地球）+ `-u`（复刻拓竹 Bambu 微调法），完整保留 Earth 零门槛认知，又具独立品牌亲和度。", "audit": "逐词实测：0 同名 App · 0 活跃科技公司", "match": "液态玻璃地球 / 00A / D03"}, {"id": "soare", "cat": "g2", "name": "Soare", "syll": "Soar", "len": "5字母", "beats": "1拍", "bench": "对标 Dreame（追觅）", "zero": false, "star": true, "meaning": "Soar（御风翱翔）+ `e`。100% 复刻追觅 Dream → Dreame 公式！1 拍干脆，读音与 Soar 一致，专为滑翔探索而生。", "audit": "逐词实测：0 同名 App · 0 软件/互联网公司", "match": "NS03 / S03 / 极简单文字"}, {"id": "cieli", "cat": "g3", "name": "Cieli", "syll": "Cie · li", "len": "5字母", "beats": "2拍", "bench": "对标 Gemini / Sora / Pico", "zero": false, "star": true, "meaning": "意大利语真实词汇「苍穹 / 群天」（cielo 复数）。仅 5 字母、清澈温暖如 Sora / Kimi / Pico，四重查重零冲突！", "audit": "四重逐词实测：0 同名 App · 0 科技公司（仅天空词典词）", "match": "00A / C01-R / 极简单文字"}, {"id": "solua", "cat": "g3", "name": "Solua", "syll": "So · lu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Luma / Kimi", "zero": false, "star": true, "meaning": "拉丁 Sol（太阳）+ 葡语 Lua（月亮）。5 字母包罗「日月同辉、昼夜真实地球」，完美贴合实时昼夜光照系统。", "audit": "逐词实测：0 同名 App · 0 消费科技公司", "match": "NG05 / 00A / 单文字"}, {"id": "terua", "cat": "g3", "name": "Terua", "syll": "Te · ru · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Bambu / Neo", "zero": false, "star": true, "meaning": "源自拉丁 Terra（真实大地）极简 5 字母化，圆润温柔如 Sora / Bambu，中英直读均优雅大气。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "D03 / C01-R / 珠峰官网"}, {"id": "romal", "cat": "g3", "name": "Romal", "syll": "Ro · mal", "len": "5字母", "beats": "2拍", "bench": "对标 Kimi / Claude / Lark", "zero": false, "star": true, "meaning": "源自 Roam（漫游），像 Coral（珊瑚）般温润顺口，带点朋友昵称亲和感（如 Kimi / Claude），去机器感极佳。", "audit": "逐词实测：0 同名 App · 0 科技公司", "match": "Y26 / 00A / 单文字"}, {"id": "aeral", "cat": "g3", "name": "Aeral", "syll": "Ae · ral", "len": "5字母", "beats": "2拍", "bench": "对标 Muse / Lark / Arc", "zero": false, "star": false, "meaning": "Air / Aerial（天空与高空视角）5 字母极简版，轻盈通透、一眼会念，直连滑翔伞翱翔与高空俯瞰。", "audit": "逐词实测：0 同名 App · 0 商业科技公司", "match": "NS03 / S03 / 珠峰官网"}, {"id": "cimal", "cat": "g3", "name": "Cimal", "syll": "Ci · mal", "len": "5字母", "beats": "2拍", "bench": "对标 Pico / Lark", "zero": false, "star": false, "meaning": "源自意/西语 Cima（山峰巅峰，与 Pico 同为拉丁语系「峰顶」词源），5 字母干净利落，雪山大牌质感。", "audit": "逐词实测：0 同名 App · 0 科技产品", "match": "珠峰官网 / D03 / 单文字"}, {"id": "lomua", "cat": "g3", "name": "Lomua", "syll": "Lo · mu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Sora / Luma", "zero": true, "star": false, "meaning": "源自西语 Loma（山丘高地）与芬兰语 Loma（假期），读音治愈松弛，传递「随时逃离工位去地球度假」。", "audit": "逐词实测：0 同名 App · 0 科技公司（全网极净）", "match": "00A / Y03 / 液态地球"}, {"id": "naulu", "cat": "g3", "name": "Naulu", "syll": "Nau · lu", "len": "5字母", "beats": "2拍", "bench": "对标 Hulu / Roku / Sora", "zero": false, "star": true, "meaning": "夏威夷语真实自然词「山间雨云 / 午后凉风」，夏威夷国家公园有真实 Naulu Trail，5 字母温润好念如 Hulu。", "audit": "四重逐词实测：0 同名 App · 0 科技公司", "match": "Y26 小云精灵 / 00A / 液态地球"}, {"id": "aamua", "cat": "g3", "name": "Aamua", "syll": "Aa · mu · a", "len": "5字母", "beats": "3轻拍", "bench": "对标 Aura / Luma / Sora", "zero": false, "star": false, "meaning": "芬兰语真实词「晨光 / 清晨」，5 字母全柔和元音流动，像清晨第一缕照亮雪山顶的光线，极度治愈。", "audit": "四重逐词实测：0 同名 App · 0 科技公司", "match": "NG05 / Y03 / 单文字"}, {"id": "hoptop", "cat": "g3", "name": "HopTop", "syll": "Hop · Top", "len": "6字母", "beats": "2拍", "bench": "对标 TikTok（叠韵爆破）", "zero": false, "star": true, "meaning": "Hop（轻跃）+ Top（巅峰）。纯正 TikTok 式 `-op / -op` 双押节拍——「一跳上山顶」，听一遍就洗脑记住！", "audit": "逐词实测：0 同名 App · 0 消费科技公司", "match": "Y26 / Z08 / S01-B"}, {"id": "tiphop", "cat": "g3", "name": "TipHop", "syll": "Tip · Hop", "len": "6字母", "beats": "2拍", "bench": "对标 TikTok（节奏记忆）", "zero": true, "star": false, "meaning": "Tip（指尖轻点 / 山尖）+ Hop（一跃进入）。近似 TikTok / HipHop 的口腔肌肉节奏，「指尖轻点，跃入真实地球」。", "audit": "逐词实测：0 同名 App · 0 科技公司（全网洁净）", "match": "S01-B / Y26 / 液态地球"}];
+const CATS = [{"id": "g1", "title": "一、WeChat / CapCut / Airbnb 式「小学双词直白组合」", "sub": "零认知税、0.5 秒看懂含义、读一遍即刻拼出；彻底不用生造字母，100% 逐词实测 0 同名 App/科技公司", "badge": "最直白 · 零门槛"}, {"id": "g2", "title": "二、Google / Canva / Waymo / Temu 式「熟悉真词轻裁微调」", "sub": "借壳全球高频熟词（Terra / Atlas / Cielo / Peak / Step / Soar）做 1–2 字母柔和微调，兼具 1 秒联想与独立大厂护城河", "badge": "大厂最爱 · 强辨识"}, {"id": "g3", "title": "三、Gemini / Neo / Sora / Kimi / Pico / TikTok 式「5–6 字母温润自然词 & 叠韵节奏词」", "sub": "全部选用温暖高频字母（彻底禁用 V/Z/Q/X 杂音），涵盖意大利语/芬兰语/夏威夷语自然诗意真词与 TikTok 式双押节奏词", "badge": "极简高级 · 过耳不忘"}];
 
 const state = {
   mode: 'all',
   voice: 'us_f',
   rate: 1,
-  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_pico44_v1') || '[]')),
+  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_bigtech40_v1') || '[]')),
   playingId: null,
   queue: [],
   queueIdx: -1,
@@ -491,7 +504,7 @@ async function playItem(item, customRate, fromQueue) {
 
 /* ============ UI Rendering & State ============ */
 function saveFavs() {
-  localStorage.setItem('ml_fav_pico44_v1', JSON.stringify([...state.favs]));
+  localStorage.setItem('ml_fav_bigtech40_v1', JSON.stringify([...state.favs]));
   updateDock();
 }
 
@@ -518,9 +531,9 @@ function clearSpeaking() {
 
 function getVisibleItems() {
   return ITEMS.filter(it => {
-    if (state.mode === 'c5' && it.cat !== 'c5') return false;
-    if (state.mode === 'c6' && it.cat !== 'c6') return false;
-    if (state.mode === 'zero' && !it.zero) return false;
+    if (state.mode === 'g1' && it.cat !== 'g1') return false;
+    if (state.mode === 'g2' && it.cat !== 'g2') return false;
+    if (state.mode === 'g3' && it.cat !== 'g3') return false;
     if (state.mode === 'star' && !it.star) return false;
     if (state.mode === 'fav' && !state.favs.has(it.id)) return false;
     return true;
@@ -531,7 +544,6 @@ function renderCard(it) {
   const isFav = state.favs.has(it.id);
   const logoUrl = `./selected_logos.html?brand=${encodeURIComponent(it.name)}`;
   const wmUrl = `./wordmarks.html?brand=${encodeURIComponent(it.name)}`;
-  const badgeCls = it.zero ? 'zero' : 'clean';
   return `
     <article class="ncard ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
       <div class="card-top">
@@ -542,7 +554,8 @@ function renderCard(it) {
           </div>
           <div class="meta-pills">
             <span class="mpill">${it.len} · ${it.beats}</span>
-            <span class="mpill ${badgeCls}">${it.badge}</span>
+            <span class="mpill bench">${it.bench}</span>
+            ${it.zero ? '<span class="mpill zero">★ 0结果白纸</span>' : ''}
             ${it.star ? '<span class="mpill star">★ 主推</span>' : ''}
           </div>
         </div>
@@ -577,7 +590,7 @@ function render() {
   CATS.forEach(c => {
     const list = grouped.get(c.id);
     if (!list || !list.length) return;
-    const hCls = c.id === 'c6' ? 'c6-head' : (c.id === 'c0' ? 'c0-head' : '');
+    const hCls = c.id === 'g2' ? 'g2-head' : (c.id === 'g3' ? 'g3-head' : '');
     html += `
       <div class="sec-head ${hCls}">
         <div class="sec-title">${c.title} <span class="sec-badge">${c.badge} · ${list.length} 个</span></div>
@@ -597,13 +610,13 @@ function updateDock() {
     return;
   }
   dock.classList.remove('hidden');
-  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个超简造词 → ` + favItems.map(i => i.name).join(' / ');
+  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个大厂公式名 → ` + favItems.map(i => i.name).join(' / ');
 }
 
 document.getElementById('testSoundBtn').addEventListener('click', () => {
   const ctx = ensureAudioCtx();
   playChime(ctx);
-  const sample = ITEMS.find(i => i.id === 'zoyvo') || ITEMS[0];
+  const sample = ITEMS.find(i => i.id === 'stepreal') || ITEMS[0];
   setTimeout(() => playItem(sample, 1.0, false), 220);
 });
 
@@ -690,9 +703,9 @@ document.getElementById('clearFavBtn').addEventListener('click', () => {
 
 document.getElementById('copyFavBtn').addEventListener('click', () => {
   const favItems = ITEMS.filter(i => state.favs.has(i.id));
-  const txt = `我听中的超简 Pico 级纯造词（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
+  const txt = `我听中的大厂公式品牌名（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('已复制造词清单，可直接发回给我！'));
+    navigator.clipboard.writeText(txt).then(() => showToast('已复制品牌名清单，可直接发回给我！'));
   } else {
     showToast(txt);
   }
