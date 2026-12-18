@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23fbbf24' stroke-width='5'/%3E%3Cpolygon points='28,23 44,32 28,41' fill='%2334d399'/%3E%3C/svg%3E" />
-<title>🏆 14 Agent 赛马 × 8 角色盲评投票榜 · 28 个 4–6 字母零否决短词真声室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1220'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2338bdf8' stroke-width='5'/%3E%3Cpolygon points='28,23 44,32 28,41' fill='%23fbbf24'/%3E%3C/svg%3E" />
+<title>⚡ 强愿景 × 眼前一亮 · 6 角色盲评全票榜（24 个 0 否决高光短名）</title>
 <style>
   :root {
     --bg: #07090e;
@@ -16,7 +16,6 @@
     --accent: #38bdf8;
     --accent2: #34d399;
     --gold: #fbbf24;
-    --rose: #fb7185;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
@@ -54,7 +53,7 @@
   .pill.active { background: #fff; color: #07090e; }
   .play-all {
     border: none; cursor: pointer; border-radius: 999px; padding: 7px 15px; font-size: 12.5px; font-weight: 700;
-    background: linear-gradient(135deg, #fbbf24, #34d399); color: #041019; display: inline-flex; align-items: center; gap: 6px;
+    background: linear-gradient(135deg, #fbbf24, #38bdf8); color: #041019; display: inline-flex; align-items: center; gap: 6px;
   }
   .play-all.playing { background: linear-gradient(135deg, #fb7185, #f59e0b); color: #fff; }
   .test-btn {
@@ -72,16 +71,16 @@
 
   .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 110px; }
 
-  .jury-banner {
-    background: linear-gradient(135deg, rgba(251,191,36,0.10), rgba(56,189,248,0.08), rgba(52,211,153,0.08));
-    border: 1px solid rgba(251,191,36,0.28); border-radius: 16px; padding: 15px 18px; margin-bottom: 16px;
+  .vision-banner {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(251,191,36,0.09), rgba(52,211,153,0.08));
+    border: 1px solid rgba(56,189,248,0.3); border-radius: 16px; padding: 15px 18px; margin-bottom: 16px;
   }
-  .jb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .jb-title { font-size: 14.5px; font-weight: 800; color: #fef3c7; }
-  .jb-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(16,185,129,0.16); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
-  .role-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .rchip { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(7,9,14,0.62); border: 1px solid rgba(255,255,255,0.11); color: #e2e8f0; }
-  .jb-note { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+  .vb-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .vb-title { font-size: 14.5px; font-weight: 800; color: #f8fafc; }
+  .vb-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.4); }
+  .vb-body { font-size: 12.5px; color: #dbe6f7; line-height: 1.56; }
+  .vb-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .vbp { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(7,9,14,0.62); border: 1px solid rgba(255,255,255,0.12); color: #e2e8f0; }
 
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; align-items: center; }
   .tab {
@@ -113,7 +112,7 @@
     padding: 14px 15px; cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
     display: flex; flex-direction: column; gap: 9px; position: relative;
   }
-  .ncard.top3 { border-color: rgba(251,191,36,0.38); background: linear-gradient(160deg, rgba(251,191,36,0.07), #101522 55%); }
+  .ncard.top4 { border-color: rgba(251,191,36,0.42); background: linear-gradient(160deg, rgba(251,191,36,0.08), #101522 55%); }
   .ncard:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.45); background: var(--card-hi); }
   .ncard.speaking {
     border-color: #34d399 !important;
@@ -133,7 +132,8 @@
   .syll { font-size: 12px; font-weight: 700; color: #7dd3fc; background: rgba(56,189,248,0.12); padding: 2px 7px; border-radius: 7px; }
   .meta-pills { display: flex; gap: 5px; flex-wrap: wrap; }
   .mpill { font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,0.06); color: #cbd5e1; }
-  .mpill.score { background: rgba(251,191,36,0.16); color: #fde68a; border: 1px solid rgba(251,191,36,0.34); }
+  .mpill.score { background: rgba(251,191,36,0.18); color: #fde68a; border: 1px solid rgba(251,191,36,0.38); }
+  .mpill.pillar { background: rgba(192,132,252,0.16); color: #e9d5ff; border: 1px solid rgba(192,132,252,0.34); }
   .mpill.zero { background: rgba(16,185,129,0.18); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.32); }
 
   .btn-play {
@@ -145,7 +145,7 @@
 
   .voters-row { display: flex; flex-wrap: wrap; gap: 4px; }
   .vtag { font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; background: rgba(56,189,248,0.11); color: #bae6fd; border: 1px solid rgba(56,189,248,0.22); }
-  .meaning { font-size: 12.3px; color: #dce6f5; line-height: 1.5; }
+  .spark { font-size: 12.5px; color: #e2ecfc; line-height: 1.52; }
   .quote { font-size: 11.8px; color: #fef08a; background: rgba(251,191,36,0.07); border-left: 2px solid #fbbf24; padding: 6px 9px; border-radius: 0 8px 8px 0; line-height: 1.48; }
   .audit-row {
     display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
@@ -208,8 +208,8 @@
 <header class="topbar">
   <div class="top-row">
     <div class="brand-title">
-      <h1>🏆 14 Agent 赛马 × 8 角色盲评投票总榜 · 28 个 4–6 字母零否决短词</h1>
-      <div class="sub">6 路命名工坊从 400+ 实时查重中筛出 64 个 4–6 字母短词 → 8 位不同角色独立匿名盲评打分 → 淘汰全部跨文化雷词，仅留 28 个「0 否决 · 0 同名 App」真声直出</div>
+      <h1>⚡ 强愿景 × 眼前一亮 · 6 角色盲评全票榜（24 个 0 否决高光短名）</h1>
+      <div class="sub">彻底告别“平庸护肤品风”，100% 锚定「个人数字分身 MySim × 1:1 可塑真实地球体验场 × 从看见世界到走进世界」真实愿景 · 5 路创意总监共创 → 6 角色盲评全票封神</div>
     </div>
     <nav class="nav-links">
       <a class="nav-btn gold" href="./selected_logos.html">★ 已选 19 款专属质感台 →</a>
@@ -218,7 +218,7 @@
     </nav>
   </div>
   <div class="controls">
-    <button id="playAllBtn" class="play-all">▶ 按票数榜连播当前列表</button>
+    <button id="playAllBtn" class="play-all">▶ 按全票榜连播当前列表</button>
     <button id="testSoundBtn" class="test-btn">🔔 试音测试</button>
     <div class="ctrl-group">
       <span class="ctrl-lbl">英文声线</span>
@@ -237,39 +237,37 @@
 </header>
 
 <main class="wrap">
-  <section class="jury-banner">
-    <div class="jb-top">
-      <div class="jb-title">🗳️ 8 位独立角色大陪审团（完全盲评 · 每人排 Top 12 计 12→1 分 + 一票否决 5 个雷词）</div>
-      <div class="jb-badge">全部严格 4–6 字母 · 0 一票否决 · 0 同名科技/App</div>
+  <section class="vision-banner">
+    <div class="vb-top">
+      <div class="vb-title">🎯 为什么这一版真正有了“眼前一亮”的记忆炸点？（彻底锚定 `project-brief.md` 真实愿景）</div>
+      <div class="vb-badge">史上首次 5 个名字拿下 6/6 全票通过 · 0 否决</div>
     </div>
-    <div class="role-chips">
-      <span class="rchip">💼 硅谷顶级 VC 合伙人</span>
-      <span class="rchip">📱 中国 00 后小红书用户</span>
-      <span class="rchip">🎮 欧美 Gen-Z 社交玩家</span>
-      <span class="rchip">🍎 苹果 / 字节级品牌总监</span>
-      <span class="rchip">🚀 亿级增长与传播专家</span>
-      <span class="rchip">🏔️ 硬核登山滑翔户外玩家</span>
-      <span class="rchip">✒️ Koto / COLLINS 字体设计师</span>
-      <span class="rchip">😈 魔鬼挑刺官 / 路人秒记测试</span>
+    <div class="vb-body">
+      告别跟任何行业都能混用的空壳词（如 Solua/Karso），这一轮 <b>11 个 Agent（5 位愿景总监 + 6 位跨界盲评官）</b> 全部死扣我们真正的产品灵魂：<b>「以人为中心的 AI 互动内容平台：派你的持续个人分身（MySim）走进 1:1 真实可塑地球，体验现实中太贵、太远、太危险的人生挑战——Don't just look. Step inside.」</b>。最终 <b>IfReal（59分·6/6全票）</b>、<b>PinLeap（53分·6/6全票·0结果）</b>、<b>Unglass（48分·投资人&amp;品牌双料#1）</b>、<b>AltYou（43分·6/6全票·中国00后#1）</b>、<b>TapDive（35分·路人#1）</b>、<b>AltDay（6/6全票）</b>、<b>PlayFar（6/6全票）</b>、<b>SimOut</b> 杀出重围！
     </div>
-    <div class="jb-note">
-      <b>跨角色盲评立大功：</b>不仅票选出 <b>Solua（54分·5/8票）</b>、<b>Soare（34分）</b>、<b>Karso（33分）</b>、4 字母黑马 <b>Woru（30分·VC#1）</b>、<b>Visten（29分）</b>、<b>Atlor（25分）</b>、<b>Skylis（23分）</b>、<b>HopTop（22分·路人#1）</b>，还精准揪出了单视角极易漏掉的致命跨文化社死雷词（如 <s>Nyima</s> 中文谐音“尼玛”、<s>Kummo</s> 英语 NSFW 俚语、<s>Pikmu</s> 贬义词 “pick-me”、<s>Glayd</s> 美国除臭剂等，详见文末避雷榜）。
+    <div class="vb-pills">
+      <span class="vbp">🧭 创始人/愿景官</span>
+      <span class="vbp">💼 硅谷消费AI投资人</span>
+      <span class="vbp">📱 中国00后种草官</span>
+      <span class="vbp">🎮 欧美Gen-Z原生玩家</span>
+      <span class="vbp">🍎 苹果/字节品牌增长总监</span>
+      <span class="vbp">😈 魔鬼路人秒记考官</span>
     </div>
   </section>
 
   <div class="tabs" id="mainTabs">
-    <button class="tab active" data-mode="all">🏆 全部 28 个零否决上榜短词</button>
-    <button class="tab gold-tab" data-mode="top10">🥇 共识十强殿堂 (#1–#10)</button>
-    <button class="tab" data-mode="short5">⚡ 极短 4–5 字母精选 (16)</button>
-    <button class="tab" data-mode="viral">🚀 增长 &amp; 路人秒记榜 (6)</button>
+    <button class="tab active" data-mode="all">⚡ 全部 24 个零否决高光短名</button>
+    <button class="tab gold-tab" data-mode="t1">🥇 全票封神八强 (#1–#8)</button>
+    <button class="tab" data-mode="twin">🪞 个人分身 / 平行人生线 (8)</button>
+    <button class="tab" data-mode="portal">🚪 破屏而入 / 地球体验场线 (16)</button>
     <button class="tab fav-tab" data-mode="fav" id="favTabBtn">♥ 只看我选中的 (0)</button>
   </div>
 
   <div id="content"></div>
 
   <div class="sec-head veto">
-    <div class="sec-title">⚠️ 大陪审团「一票否决」避雷警示榜 <span class="sec-badge" style="color:#fecdd3;background:rgba(244,63,94,0.2);">已自动淘汰 · 透明复盘</span></div>
-    <div class="sec-sub">以下名字虽有部分创意分，但被特定角色一票否决（跨文化社死 / 搜不到 / 撞大品牌），坚决不放进推荐池</div>
+    <div class="sec-title">⚠️ 6 角色盲评「救命排雷榜」 <span class="sec-badge" style="color:#fecdd3;background:rgba(244,63,94,0.2);">已自动淘汰 · 透明复盘</span></div>
+    <div class="sec-sub">以下创意虽有亮点，但被对应角色精准揪出致命商标/谐音/拼写/语序暗雷，坚决踢出推荐池</div>
   </div>
   <div class="veto-grid" id="vetoGrid"></div>
 </main>
@@ -279,7 +277,7 @@
   <div class="dock-btns">
     <button class="dock-btn" id="playFavBtn">▶ 只连播我选中的</button>
     <button class="dock-btn" id="clearFavBtn">清空</button>
-    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的终选短词</button>
+    <button class="dock-btn primary" id="copyFavBtn">一键复制我选中的高光短名</button>
   </div>
 </div>
 <div id="toast" class="toast">已复制</div>
@@ -287,15 +285,15 @@
 <script src="./audio_names/bundle_primary.js"></script>
 <script src="./audio_names/bundle_alt.js" defer></script>
 <script>
-const ITEMS = [{"rank": 1, "id": "solua", "tier": "top10", "name": "Solua", "syll": "So · lu · a", "len": "5字母", "pts": 54, "votes": 5, "voters": ["品牌总监#1", "字体设计师#1", "中国00后#2", "欧美Gen-Z#3", "硅谷VC#4"], "meaning": "拉丁 Sol（太阳）+ 葡语 Lua（月亮 / 谐音 Soul），5 字母承载真实地球的昼夜交替与灵魂温度，Sora/Muse 同梯队殿堂感。", "quote": "「中轴 l 将左右流动的 So 与 ua 完美对分，零下行部，纯黑屏上的教科书级旗舰字标；放在 App Store 图标下与 Sora 同级。」— 品牌总监 & 字体设计师双料 #1", "audit": "逐词实测：0 同名 App · 0 消费科技公司 · 8 角色 0 否决", "match": "NG05 / 00A / 单文字"}, {"rank": 2, "id": "soare", "tier": "top10", "name": "Soare", "syll": "Soar", "len": "5字母", "pts": 34, "votes": 5, "voters": ["品牌总监#3", "户外玩家#5", "字体设计师#5", "中国00后#8", "欧美Gen-Z#10"], "meaning": "Soar（御风翱翔）+ e（复刻追觅 Dream→Dreame），1 拍干脆兼具日照与滑翔自由张力，纯等高小写字形极具杂志高级感。", "quote": "「既有英语 Soar 翱翔的空气动力学张力，又像杂志级极简字标，山顶滑翔起飞的自由感扑面而来。」— 品牌总监 #3 & 户外玩家 #5", "audit": "逐词实测：0 同名 App · 0 互联网/软件公司 · 0 否决", "match": "NS03 / S03 / 极简单文字"}, {"rank": 3, "id": "karso", "tier": "top10", "name": "Karso", "syll": "Kar · so", "len": "5字母", "pts": 33, "votes": 5, "voters": ["户外玩家#3", "欧美Gen-Z#5", "品牌总监#6", "硅谷VC#8", "中国00后#10"], "meaning": "源自 Karst（喀斯特地貌奇峰峡谷）+ O（地球/透镜），5 字母干脆硬朗，如 Koto 雕塑极简与阿尔卑斯户外潮牌的结合。", "quote": "「5 字母干脆利落零歧义，有户外潮牌加游戏平台的酷劲，喊朋友上线完全不尬。」— 户外玩家 #3 & 欧美 Gen-Z #5", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "D03 / S03 / 珠峰官网"}, {"rank": 4, "id": "woru", "tier": "top10", "name": "Woru", "syll": "Wo · ru", "len": "4字母", "pts": 30, "votes": 5, "voters": ["硅谷VC#1", "中国00后#6", "品牌总监#7", "字体设计师#9", "欧美Gen-Z#12"], "meaning": "全场唯一 4 字母超级黑马！英文暗含 World + You，中文神契合「我入（Step inside）」，对标 Pico / Sora / Temu 极简四字格局。", "quote": "「全场最接近 Sora/Pico 的 4 字母现象级潜质——英文 World+You、中文“我入”，放投决会和手机首屏都极具统治力！」— 硅谷 VC 合伙人 #1", "audit": "逐词实测：0 同名 App · 0 科技/软件品牌 · 0 否决", "match": "全系 19 款 Logo / S01-B 掀角"}, {"rank": 5, "id": "visten", "tier": "top10", "name": "Visten", "syll": "Vis · ten", "len": "6字母", "pts": 29, "votes": 5, "voters": ["欧美Gen-Z#4", "品牌总监#4", "硅谷VC#7", "路人秒记官#10", "户外玩家#11"], "meaning": "Vista（壮阔实景视野）+ Enter（步入其中），同时也是挪威绝美 Lomsdal–Visten 国家公园真名，苹果级克制大牌感。", "quote": "「把 Vista 提炼为克制高级的 6 字母旗舰词，发音拼写零门槛，拥有苹果级生态平台的信任感。」— 欧美 Gen-Z #4 & 品牌总监 #4", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / 珠峰官网 / 单文字"}, {"rank": 6, "id": "atlor", "tier": "top10", "name": "Atlor", "syll": "At · lor", "len": "5字母", "pts": 25, "votes": 4, "voters": ["硅谷VC#3", "欧美Gen-Z#7", "字体设计师#7", "品牌总监#10"], "meaning": "Atlas（全球地图集）+ Explore（探索）凝练为 5 字母品类定义词，不锁死在雪山，直接认领整个 1:1 真实地球。", "quote": "「一听就是 Atlas+Explore 的品类定义者气场，路演 Deck 上极具说服力和全球扩张性。」— 硅谷 VC 合伙人 #3", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "D03 / NG05 / 液态地球"}, {"rank": 7, "id": "skylis", "tier": "top10", "name": "Skylis", "syll": "Sky · lis", "len": "6字母", "pts": 23, "votes": 4, "voters": ["路人秒记官#2", "中国00后#4", "硅谷VC#11", "增长专家#12"], "meaning": "Sky（蓝天长空）+ Iris（天空之瞳）/ Atlas，一眼秒认 Sky、读音清透顺滑，同时讨好普通路人、小红书审美党与增长口播。", "quote": "「一眼看见 Sky 就秒认，既有 Sora 级大牌顺耳感，又完全不用猜怎么发音，山系户外和拍照党都会爱！」— 路人秒记官 #2 & 中国 00 后 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 00A / 珠峰滑翔"}, {"rank": 8, "id": "hoptop", "tier": "top10", "name": "HopTop", "syll": "Hop · Top", "len": "6字母", "pts": 22, "votes": 3, "voters": ["路人秒记官#1", "增长专家#5", "中国00后#11"], "meaning": "Hop（轻跃）+ Top（巅峰），纯正 TikTok 式 `-op/-op` 双押节拍——「一跳登顶」，小学生一秒念对、听一遍洗脑半小时！", "quote": "「全场最魔性的双押王炸！100% 首试拼写准确率，跟 TikTok 一样自带节拍器，天生适合短视频裂变！」— 路人秒记官 #1 & 增长专家 #5", "audit": "逐词实测：0 同名 App · 0 消费科技公司 · 0 否决", "match": "Y26 / Z08 / S01-B"}, {"rank": 9, "id": "hopfar", "tier": "top10", "name": "HopFar", "syll": "Hop · Far", "len": "6字母", "pts": 21, "votes": 2, "voters": ["增长专家#1", "路人秒记官#4"], "meaning": "Hop（轻轻一跳）+ Far（抵达远方）——极简 6 字母反差幽默，从沙发一跳直达珠峰或涩谷，播客 1.2x 倍速听写准确率 95%+！", "quote": "「两个小学三字母词零同音坑，听一遍几乎 100% 搜中且天然动词化（HopFar to Tokyo），是裂变短链的终极形态。」— 亿级增长专家 #1", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B 掀角 / 液态地球"}, {"rank": 10, "id": "cieli", "tier": "top10", "name": "Cieli", "syll": "Cie · li", "len": "5字母", "pts": 19, "votes": 3, "voters": ["字体设计师#2", "品牌总监#8", "户外玩家#10"], "meaning": "意大利语真实诗意词「苍穹 / 群天」（cielo 复数），5 字母空灵通透，小写 `cieli` 负空间宛如 Anthropic/Apple 级编辑美学。", "quote": "「开口 C 暗合剥开传送门意象，小写双 i 圆点对称托举 el，负空间空灵通透，极简编辑诗意拉满。」— Koto/COLLINS 字体设计师 #2", "audit": "四重逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / C01-R / 单文字衬线"}, {"rank": 11, "id": "cloumi", "tier": "mid", "name": "Cloumi", "syll": "Clou · mi", "len": "6字母", "pts": 18, "votes": 4, "voters": ["中国00后#3", "路人秒记官#8", "欧美Gen-Z#11", "字体设计师#12"], "meaning": "Cloud（云朵）+ Kimi/Homie（亲密伙伴），把 Y26 小云精灵直接做成软萌又洋气的 6 字母社交平台名，4 位评委同时青睐。", "quote": "「云端+mi 太戳 00 后了，带点库洛米和 Kimi 的轻盈软萌感，带小分身逛地球一听就想拉闺蜜一起下！」— 中国 00 后小红书用户 #3", "audit": "逐词实测：0 同名 App · 0 AI/科技品牌 · 0 否决", "match": "Y26 小云精灵 / 00A"}, {"rank": 12, "id": "koidu", "tier": "mid", "name": "Koidu", "syll": "Koy · du", "len": "5字母", "pts": 18, "votes": 3, "voters": ["户外玩家#4", "字体设计师#6", "品牌总监#11"], "meaning": "爱沙尼亚语真实诗意词「破晓 / 第一缕晨光」，5 字母双音节如 Kimi/Sora 般温润明亮，精准击中凌晨冲顶雪脊迎来曙光的震撼。", "quote": "「北欧语境里的破晓，精准击中凌晨顶着头灯冲顶、在雪脊迎来第一缕冷冽晨光时燃爆肾上腺素的瞬间。」— 硬核户外玩家 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NG05 / 珠峰全景官网"}, {"rank": 13, "id": "foven", "tier": "mid", "name": "Foven", "syll": "Fo · ven", "len": "5字母", "pts": 18, "votes": 3, "voters": ["硅谷VC#2", "品牌总监#9", "字体设计师#10"], "meaning": "Fovea（人眼视网膜中心凹 / 3D 注视点渲染词根）+ Haven（可步入的栖息地），5 字母拥有 Figma / Notion 级建筑雕塑感。", "quote": "「顶级空间计算品牌的教科书级命名，暗藏 fovea 光学深度与 haven 社交归属，格局直逼百亿美金平台。」— 硅谷 VC 合伙人 #2", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / 单文字 / 液态地球"}, {"rank": 14, "id": "nollu", "tier": "mid", "name": "Nollu", "syll": "Nol · lu", "len": "5字母", "pts": 18, "votes": 2, "voters": ["字体设计师#3", "中国00后#5"], "meaning": "5 字母韩系/北欧极简潮牌美学，首尾 `n` 与 `u` 呈 180° 旋转镜像，中间双 `ll` 雕塑感极强，且 `nollu.com` 待售可购！", "quote": "「首尾 n 与 u 构成 180° 镜像呼应，极简潮牌味太正了，图标放手机桌面看着就很有品味！」— 字体设计师 #3 & 中国 00 后 #5", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "00A / Y26 / 极简单文字"}, {"rank": 15, "id": "archop", "tier": "mid", "name": "ArcHop", "syll": "Arc · Hop", "len": "6字母", "pts": 16, "votes": 4, "voters": ["增长专家#7", "欧美Gen-Z#8", "硅谷VC#10", "路人秒记官#11"], "meaning": "Arc（划过地球的弧线 / 滑翔伞翼弧）+ Hop（轻跃抵达），仅 6 字母同时拿到 4 个不同角色投票，动作画面干净利落。", "quote": "「两个短音节干脆利落，没有奇怪拼写，既有飞跃地球的弧线画面感，又完全好搜好记。」— 4 位跨界评委共同入围", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B / NS03 / 液态地球"}, {"rank": 16, "id": "romlo", "tier": "mid", "name": "Romlo", "syll": "Rom · lo", "len": "5字母", "pts": 13, "votes": 3, "voters": ["欧美Gen-Z#6", "硅谷VC#9", "字体设计师#11"], "meaning": "Roam（漫游）+ Globe/Halo 凝练为 5 字母，双 `o` 视觉对称温润，带着 Miro / Loom / Pico 同款消费软件松弛高级感。", "quote": "「5 字母双拍平衡顺耳，欧美原生语感自然流畅，同时兼具硅谷消费科技字标的高级轮廓。」— 欧美 Gen-Z #6 & 硅谷 VC #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / D03 / 单文字"}, {"rank": 17, "id": "firnel", "tier": "mid", "name": "Firnel", "syll": "Fir · nel", "len": "6字母", "pts": 12, "votes": 1, "voters": ["户外玩家#1"], "meaning": "神级双关：Firn（阿尔卑斯高海拔冰川粒雪）+ Fresnel（3D 光学菲涅尔反射方程），硬核登山滑雪玩家全场 #1，且全网 0 结果！", "quote": "「直击滑雪登山圈核心词 Firn（冰川粒雪），冷冽专业自带阿尔卑斯硬核装备质感，瞬间想起冰爪咬雪的爽感！」— 硬核户外玩家 #1", "audit": "逐词实测：Google 0 精确结果 · 0 App · 0 公司（纯白纸）", "match": "珠峰全景官网 / S03 / 单文字"}, {"rank": 18, "id": "tuule", "tier": "mid", "name": "Tuule", "syll": "Too · le", "len": "5字母", "pts": 11, "votes": 2, "voters": ["户外玩家#7", "字体设计师#8"], "meaning": "爱沙尼亚语真实诗意词「山风 / 阿尔卑斯清风」，5 字母轻盈通透，精准传递滑翔伞御风起飞与雪山清风体感。", "quote": "「小写 tuule 排版极简摩登，一读就有高海拔御风滑翔的通透呼吸感。」— 户外玩家 #7 & 字体设计师 #8", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "NS03 悬浮壳 / 珠峰官网"}, {"rank": 19, "id": "atmir", "tier": "mid", "name": "Atmir", "syll": "At · mir", "len": "5字母", "pts": 9, "votes": 2, "voters": ["品牌总监#5", "户外玩家#12"], "meaning": "Atlas（地球）+ Mirar（西/拉丁语“惊叹凝视”，同 miracle / Miro），暗藏大气层与世界之镜韵味，极克制凌厉。", "quote": "「暗藏 Atmosphere、Admire 与世界之镜的精密韵味，具备顶尖空间计算硬件与影像品牌的永恒高级感。」— 品牌总监 #5", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "NG05 / S03 / 单文字"}, {"rank": 20, "id": "peblu", "tier": "mid", "name": "Peblu", "syll": "Peb · lu", "len": "5字母", "pts": 9, "votes": 2, "voters": ["硅谷VC#5", "中国00后#12"], "meaning": "Pebble（山石）+ Blue（暗淡蓝点地球）+ Lulu，对标 World Labs 的 Marble（弹珠），温暖好捏且 `peblu.com` 待售可购！", "quote": "「最具爆款黑马潜质的 C 端品牌（对标 World Labs 的 Marble），暗合暗淡蓝点又兼具亲和力。」— 硅谷 VC 合伙人 #5", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "液态玻璃地球 / 00A / Y26"}, {"rank": 21, "id": "toroam", "tier": "more", "name": "ToRoam", "syll": "To · Roam", "len": "6字母", "pts": 9, "votes": 1, "voters": ["增长专家#4"], "meaning": "动词即品牌（Ready ToRoam?），邀请链接 `toroam.app/everest` 天然像一句旅行邀请函，增长专家力荐 #4。", "quote": "「自然英文短语零理解门槛，邀请短链天然像一句探索邀请，非常适合旅行与生活方式博主扩散。」— 亿级增长专家 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B / D03"}, {"rank": 22, "id": "sormo", "tier": "more", "name": "Sormo", "syll": "Sor · mo", "len": "5字母", "pts": 6, "votes": 1, "voters": ["中国00后#7"], "meaning": "Soar（翱翔）+ Motion（自由移动），5 字母顺口呼应 Sora，中英双语零拼写偏差。", "quote": "「5 个字母好读好拼，既有 Sora 的空灵感，又带一点跃动的活力。」— 中国 00 后小红书用户 #7", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 00A"}, {"rank": 23, "id": "maunga", "tier": "more", "name": "Maunga", "syll": "Maun · ga", "len": "6字母", "pts": 5, "votes": 1, "voters": ["户外玩家#8"], "meaning": "毛利语真实词「圣山 / 巍峨群峰」，厚重温暖、充满对真实自然山峰的敬意。", "quote": "「真实地理文化词根，厚重有尺度感，与 1:1 真实雪山探索高度共鸣。」— 硬核户外玩家 #8", "audit": "四重逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "珠峰全景官网 / D03"}, {"rank": 24, "id": "airlen", "tier": "more", "name": "Airlen", "syll": "Air · len", "len": "6字母", "pts": 4, "votes": 1, "voters": ["路人秒记官#9"], "meaning": "Air（空气/长空）+ Lens（透镜）——「一面由空气构成的透镜，推开直接走进实景」。", "quote": "「Air 开头毫无门槛，后面接 len 清爽利落，听着像正经大厂出品，完全不怪。」— 路人秒记官 #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / C01-R / 单文字"}, {"rank": 25, "id": "picolu", "tier": "more", "name": "Picolu", "syll": "Pi · co · lu", "len": "6字母", "pts": 4, "votes": 1, "voters": ["中国00后#9"], "meaning": "Pico（微小/山峰）+ Lulu，像把微缩活地球揣进口袋的日系潮玩风，`picolu.com` 待售可购。", "quote": "「俏皮又顺口，有任天堂加东京潮玩的可爱高级感。」— 中国 00 后小红书用户 #9", "audit": "逐词实测：0 同名 App · 0 科技公司（.com 域名待售）", "match": "Y26 / 00A / Z08"}, {"rank": 26, "id": "monru", "tier": "more", "name": "Monru", "syll": "Mon · ru", "len": "5字母", "pts": 4, "votes": 1, "voters": ["欧美Gen-Z#9"], "meaning": "Mont（阿尔卑斯山峰）+ ru（中文谐音“入”），5 字母欧陆质感兼具中文“一步入山”。", "quote": "「短促有型，5 字母欧美语感不尬，很有现代户外探索 App 味儿。」— 欧美 Gen-Z #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "D03 / S01-B"}, {"rank": 27, "id": "hopgeo", "tier": "more", "name": "HopGeo", "syll": "Hop · Geo", "len": "6字母", "pts": 3, "votes": 1, "voters": ["增长专家#10"], "meaning": "Hop（轻跃进入）+ Geo（真实地球），6 字母直白传递“跃入真实地理世界”，拼写无歧义。", "quote": "「6 字母实词组合，听写准确率高，一眼传递全球实景跳点探索。」— 亿级增长专家 #10", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "液态地球 / D03"}, {"rank": 28, "id": "soarto", "tier": "more", "name": "SoarTo", "syll": "Soar · To", "len": "6字母", "pts": 2, "votes": 1, "voters": ["增长专家#11"], "meaning": "Soar（翱翔）+ To（直达某地），如 “SoarTo Everest”，天然适合作为行动口号与分享水印。", "quote": "「兼具飞翔画面感与目的地直达语境，适合视频水印传播。」— 亿级增长专家 #11", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NS03 / 珠峰官网"}];
-const VETOED = [{"name": "Kummo", "votes": "原得 27 分 (3/8票)", "killer": "欧美 Gen-Z 一票否决", "reason": "在中国 00 后和 VC 眼中很可爱，但欧美大学生指出发音致命撞车英语 NSFW 俚语「cum-」，Discord 语音里根本没法正经念！"}, {"name": "Nyima", "votes": "原得 16 分 (3/8票)", "killer": "中国 00 后 + 路人官双否决", "reason": "藏语本意「太阳」，但中文互联网第一眼必读成「尼玛」，发小红书评论区瞬间笑到社死！"}, {"name": "PeakYo", "votes": "原得 7 分 (1/8票)", "killer": "5 位评委集体一票否决", "reason": "VC / 欧美 Gen-Z / 品牌总监 / 户外 / 设计师 5 路齐批“中年强行玩梗、把品牌锁死在廉价潮牌”。"}, {"name": "Rylm / Wyrp", "votes": "仅 0–1 票", "killer": "4–6 位评委集体一票否决", "reason": "强行删元音装酷，路人盯 3 秒张不开嘴，播客口播听完 95% 去搜 Realm / Warp，帮别人白引流！"}, {"name": "PopZip / Boppu", "votes": "0–2 票", "killer": "品牌总监 + 户外 + 设计师否决", "reason": "PopZip 像压缩软件/碳酸汽水，Boppu 英文尾音直出 “poo” 且过于幼童塑料感。"}, {"name": "Pikmu / Glayd / Guzto", "votes": "0 票", "killer": "硅谷 VC 合伙人一票否决", "reason": "Pikmu 撞英语贬义热词 “pick-me”；Glayd 撞美国除臭剂 Glade；Guzto 撞硅谷百亿独角兽 Gusto。"}];
-const VIRAL_IDS = new Set(['hoptop', 'hopfar', 'skylis', 'archop', 'toroam', 'hopgeo', 'soarto', 'cloumi']);
+const ITEMS = [{"rank": 1, "id": "ifreal", "tier": "t1", "pillar": "愿景：平行成真", "name": "IfReal", "syll": "If · Real", "len": "6字母", "pts": 59, "votes": "6/6全票", "voters": ["欧美Gen-Z#1", "硅谷投资人#2", "魔鬼路人#2", "创始人#3", "品牌增长总监#4", "中国00后#7"], "spark": "BeReal 的天才级时代接棒者！「What if it were real?（如果这一切是真的呢？）」——把白日梦与 1:1 真实地球物理世界焊死，且踩中欧美 Gen-Z「for real (fr)」肌肉记忆。", "quote": "「精准卡位 BeReal 下一代社交心智，6 个字母零门槛，越念越觉得创始人脑子真灵！」— 6 位跨界评委全票通过", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "00A / S01-B / 极简单文字"}, {"rank": 2, "id": "pinleap", "tier": "t1", "pillar": "愿景：破屏跃入", "name": "PinLeap", "syll": "Pin · Leap", "len": "7字母", "pts": 53, "votes": "6/6全票", "voters": ["品牌增长总监#2", "中国00后#3", "创始人#4", "欧美Gen-Z#5", "魔鬼路人#5", "硅谷投资人#6"], "spark": "最懂地图与攻略党的神级画面！「别光在地图上插 Pin 收藏吃灰了——点一枚坐标针，纵身一跃（Leap）进入 1:1 真实世界！」且全网 Google 精确搜索 0 结果。", "quote": "「把 1:1 真实地球坐标与纵身跃入挑战不可能焊死，播客听一遍 100% 搜得中，画面秒出！」— 6 位评委全票通过", "audit": "逐词实测：Google 0 结果纯白纸 · 0 App · 0 公司", "match": "S01-B 掀角 / 液态地球 / 单文字"}, {"rank": 3, "id": "unglass", "tier": "t1", "pillar": "愿景：砸碎冷屏", "name": "Unglass", "syll": "Un · glass", "len": "7字母", "pts": 48, "votes": "5/6高票", "voters": ["硅谷投资人#1", "品牌增长总监#1", "创始人#2", "魔鬼路人#4", "欧美Gen-Z#9"], "spark": "苹果发布会级品类宣言！「拆掉 20 年手机那层冷玻璃」——所有平台都让你隔着玻璃刷视频，而我们砸碎第四面墙，让你亲身走进真实地球（Unglass the world. Step inside.）。", "quote": "「一击击穿全行业痛点的百亿消费级顿悟感，放上苹果黑白官网堪称十年级品类定义者！」— 硅谷投资人 & 品牌总监双料 #1", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "纯黑极简官网 / NG05 / 单文字"}, {"rank": 4, "id": "altyou", "tier": "t1", "pillar": "愿景：个人分身", "name": "AltYou", "syll": "Alt · You", "len": "6字母", "pts": 43, "votes": "6/6全票", "voters": ["中国00后#1", "品牌增长总监#3", "魔鬼路人#6", "创始人#7", "欧美Gen-Z#7", "硅谷投资人#11"], "spark": "直击 MySim 核心！「Alt（小号/平行身份）+ You（真实的你）」——现实里在工位打工，平行世界里的 AltYou 带着你的真实体能与习惯替你登顶珠峰、畅游东京！", "quote": "「直接封神！00 后秒懂的平行分身梗，6 字母黄金对称字标，发小红书自带爆款基因！」— 中国 00 后 #1 & 6/6 全票", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / Y26 / 极简单文字"}, {"rank": 5, "id": "tapdive", "tier": "t1", "pillar": "愿景：破屏跃入", "name": "TapDive", "syll": "Tap · Dive", "len": "7字母", "pts": 35, "votes": "4/6高票", "voters": ["魔鬼路人#1", "中国00后#2", "品牌增长总监#6", "欧美Gen-Z#8"], "spark": "极致两拍交互爽感！「指尖轻点（Tap）屏幕，一头扎进（Dive）真实地球！」听着就像抖音神级转场卡点，看一眼 3 秒烙进脑子，零解释成本。", "quote": "「动作感绝杀！俩小学词汇拼出超强画面感，看一遍 3 秒烙进脑子，完全不用解释！」— 魔鬼路人 #1 & 中国 00 后 #2", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "液态玻璃地球 / S01-B"}, {"rank": 6, "id": "altday", "tier": "t1", "pillar": "愿景：平行人生", "name": "AltDay", "syll": "Alt · Day", "len": "6字母", "pts": 29, "votes": "6/6全票", "voters": ["欧美Gen-Z#4", "品牌增长总监#7", "魔鬼路人#8", "中国00后#9", "硅谷投资人#10", "创始人#11"], "spark": "「按下键盘 Alt 键，在地球另一端过一段平行的一天！」巧妙绕开沉重的元宇宙，把现实周三下午的枯燥一键切换成阿尔卑斯滑雪或涩谷漫步。", "quote": "「精准踩中 Gen-Z 高频词 alt，像在真实地球开一天平行人生体验卡，清爽耐看！」— 双总监共创 & 6/6 全票通过", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "00A / Y03 / 单文字"}, {"rank": 7, "id": "playfar", "tier": "t1", "pillar": "愿景：地球游乐场", "name": "PlayFar", "syll": "Play · Far", "len": "7字母", "pts": 26, "votes": "6/6全票", "voters": ["中国00后#5", "品牌增长总监#5", "硅谷投资人#9", "魔鬼路人#10", "欧美Gen-Z#11", "创始人#12"], "spark": "直击「把真实地球变成你和朋友的线上游乐场」！用最温暖的两个小学词汇传递「买不起机票？今晚拉朋友去远方尽情撒欢（Play far beyond your zip code）」！", "quote": "「温暖、开阔且天然自带全球社交游乐场格局，口播转化率近乎满分，6 位评委全票入围！」— 品牌总监 #5 & 中国 00 后 #5", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "Y26 小云精灵 / 00A / 液态地球"}, {"rank": 8, "id": "simout", "tier": "t1", "pillar": "愿景：个人分身", "name": "SimOut", "syll": "Sim · Out", "len": "6字母", "pts": 26, "votes": "4/6高票", "voters": ["欧美Gen-Z#3", "硅谷投资人#7", "创始人#8", "品牌增长总监#8"], "spark": "原代号 MySim 的潮酷十倍进化！完美贴合美式口语「hang out / chill out / play it out」——「今晚一起去东京 SimOut 吗？把一场高风险冒险完整演练出来！」", "quote": "「把 MySim 捏成动词，完美贴合 hang out 节奏，wanna SimOut in Tokyo 对欧美玩家零门槛！」— 欧美 Gen-Z #3", "audit": "逐词实测：0 同名 App · 0 消费级科技公司 · 0 否决", "match": "D03 / S03 / 单文字"}, {"rank": 9, "id": "offpin", "tier": "t2", "pillar": "愿景：终结平面地图", "name": "OffPin", "syll": "Off · Pin", "len": "6字母", "pts": 18, "votes": "3/6票", "voters": ["硅谷投资人#4", "欧美Gen-Z#6", "品牌增长总监#11"], "spark": "直接宣判谷歌地图 20 年「二维图钉时代」的终结！别只停在平面地图的一颗死图钉上——走出图钉（Off the Pin），落进真实 3D 街道与山峰。", "quote": "「极具潮流与反叛张力的消费科技范儿，宣判二维图钉时代终结！」— 硅谷投资人 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B / D03 / 极简单文字"}, {"rank": 10, "id": "popthru", "tier": "t2", "pillar": "愿景：穿屏而入", "name": "PopThru", "syll": "Pop · Thru", "len": "7字母", "pts": 17, "votes": "2/6票", "voters": ["欧美Gen-Z#2", "魔鬼路人#7"], "spark": "地道美式口语「pop thru（顺路闪现/啵一声穿屏）」！自带 Drive-Thru 全民记忆和 Snapchat 般轻快弹性，Discord 喊人开黑极顺口。", "quote": "「地道美式口语自带松弛潮感，啵一声穿屏而入，Discord 喊朋友上线极顺口！」— 欧美 Gen-Z #2", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "Y26 / Z08 / 液态地球"}, {"rank": 11, "id": "offpic", "tier": "t2", "pillar": "愿景：走出平面照片", "name": "OffPic", "syll": "Off · Pic", "len": "6字母", "pts": 9, "votes": "1/6票", "voters": ["中国00后#4"], "spark": "直接向 Instagram 平面照片时代叫板！「走出照片（Step off the picture），直接走进风景里！」6 字母零门槛，小红书种草文案张口就来。", "quote": "「走出照片、走进风景，6 字母零门槛一眼懂，完美踩中从看见世界到走进世界！」— 中国 00 后 #4", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B 掀角 / 极简单文字"}, {"rank": 12, "id": "twinon", "tier": "t2", "pillar": "愿景：开启分身", "name": "TwinOn", "syll": "Twin · On", "len": "6字母", "pts": 8, "votes": "3/6票", "voters": ["品牌增长总监#9", "中国00后#11", "魔鬼路人#11"], "spark": "两位创意总监不约而同共创！「Twin（数字孪生）+ On（开机上线，呼应 Game On! & Try it on）」——一键激活你的活体分身闯地球！", "quote": "「开启孪生开关，节奏脆、画面明确，对标 Gemini 双子意象但多了一份一键启动的爽感！」— 3 位评委入围", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "C01-R / 00A / 单文字"}, {"rank": 13, "id": "stunto", "tier": "t2", "pillar": "愿景：现实特技替身", "name": "Stunto", "syll": "Stun · to", "len": "6字母", "pts": 8, "votes": "2/6票", "voters": ["硅谷投资人#8", "欧美Gen-Z#10"], "spark": "让人会心一笑的天才隐喻：**Stunt Double（特技替身）**！你的 MySim 就是你在真实世界里的特技替身——替你去扛高海拔、严寒与风险，让你零代价先体验极限爽感！", "quote": "「把个人数字分身比作你的现实特技替身，好玩、英雄感十足，极具 Pico/Duolingo 级消费魅力。」— 投资人 #8 & 欧美玩家 #10", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "Y26 / Z08 / 珠峰官网"}, {"rank": 14, "id": "mirbox", "tier": "t2", "pillar": "愿景：镜像地球沙盒", "name": "Mirbox", "syll": "Mir · box", "len": "6字母", "pts": 8, "votes": "1/6票", "voters": ["硅谷投资人#5"], "spark": "空间计算与游戏史上两大史诗意象合体：**Mirror World（1:1 镜像地球）+ Sandbox（可塑游乐沙盒）**！自带 Xbox / Roblox 级百亿平台想象力。", "quote": "「镜像地球与 Roblox 级沙盒生态完美合体，天生自带百亿美金空间计算与 UGC 估值想象力。」— 硅谷投资人 #5", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "D03 / NG05 / 单文字"}, {"rank": 15, "id": "coego", "tier": "t2", "pillar": "愿景：共生第二自我", "name": "CoEgo", "syll": "Co · Ego", "len": "5字母", "pts": 7, "votes": "2/6票", "voters": ["创始人#9", "品牌增长总监#10"], "spark": "全场最短 5 字母高级大牌感！「Co（共生/同行）+ Ego（Alter Ego 第二自我）」——不是冷冰冰的捏脸号，而是越长越像你的共生第二自我！", "quote": "「5 字母双元音丝滑高级，既有 Gemini/Neo 级消费 AI 气质，又精准锁死个人共生分身哲学。」— 创始人 #9 & 品牌总监 #10", "audit": "逐词实测：0 同名 App · 0 AI/科技公司 · 0 否决", "match": "C01-R / 极简单文字 / NG05"}, {"rank": 16, "id": "meroam", "tier": "t2", "pillar": "愿景：分身漫游地球", "name": "MeRoam", "syll": "Me · Roam", "len": "6字母", "pts": 7, "votes": "1/6票", "voters": ["创始人#6"], "spark": "6 字母精准串联两大支柱：「Me（我的个人分身）+ Roam（自由漫游 1:1 真实开放地球）」，松弛、浪漫、零地形局限。", "quote": "「把个人分身与开放地球自由漫游合并成 6 字母，大气顺口、格局不受限。」— 创始人 #6", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "液态玻璃地球 / 00A / D03"}, {"rank": 17, "id": "neoyou", "tier": "t3", "pillar": "愿景：新生分身", "name": "NeoYou", "syll": "Neo · You", "len": "6字母", "pts": 7, "votes": "1/6票", "voters": ["中国00后#6"], "spark": "直接致敬《黑客帝国》Neo + You：现实中你受限于机票与体能，在 NeoYou 里挣脱物理束缚、闯遍真实地球！", "quote": "「致敬 Neo 的酷感加上 You 的自我归属，音节清脆、对称好记。」— 中国 00 后 #6", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "NG05 / S03 / 单文字"}, {"rank": 18, "id": "meflip", "tier": "t3", "pillar": "愿景：翻转进镜面", "name": "MeFlip", "syll": "Me · Flip", "len": "6字母", "pts": 4, "votes": "2/6票", "voters": ["中国00后#10", "魔鬼路人#12"], "spark": "「咔哒一翻，切进镜子另一面的分身视角！」绝佳 App 启动动效灵感：手机画面像镜面翻转，镜头直落 1:1 真实地球。", "quote": "「咔哒一下切换人生的爽感，年轻、顺嘴、记忆点干脆。」— 魔鬼路人 #12 & 中国 00 后 #10", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "S01-B 掀角 / C01-R"}, {"rank": 19, "id": "mapstep", "tier": "t3", "pillar": "愿景：踏进地图", "name": "MapStep", "syll": "Map · Step", "len": "7字母", "pts": 4, "votes": "1/6票", "voters": ["魔鬼路人#9"], "spark": "直球之王！「地图不再用来俯视，而是用双脚一脚踏进去（Step onto the Map）！」零理解门槛。", "quote": "「一脚踏进地图，直球之王，零理解门槛，听完一遍绝对忘不掉。」— 魔鬼路人 #9", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "D03 / 珠峰全景官网"}, {"rank": 20, "id": "tryrun", "tier": "t3", "pillar": "愿景：人生试跑预演", "name": "TryRun", "syll": "Try · Run", "len": "6字母", "pts": 0, "votes": "双总监共创·0否决", "voters": ["CD2 人生预演#1", "CD5 超级隐喻#2"], "spark": "两位创意总监独立撞衫的巧思！源自英语高频词「Trial Run（试跑/预演）」——人生没有草稿纸，但可以先派分身在真实世界跑一次 TryRun！", "quote": "「TryRun Everest before you book the flight —— 天然动词化，中英双语 0.5 秒懂！」— 两位总监同时力荐且 0 否决", "audit": "逐词实测：0 同名 App · 0 消费级科技公司 · 0 否决", "match": "S01-B / D03 / 极简单文字"}, {"rank": 21, "id": "youstep", "tier": "t3", "pillar": "愿景：对标YouTube", "name": "YouStep", "syll": "You · Step", "len": "7字母", "pts": 0, "votes": "愿景特推·0否决", "voters": ["CD2 人生预演#3"], "spark": "一句话向全世界讲透产品定位：「在 YouTube 上，你隔着屏幕看别人活；在 YouStep 上，你亲自迈步走进去！」", "quote": "「直接承接 YouTube 的全球心智，跟 Don't just look. Step inside. 贴合度 100%。」— 0 否决洁净备选", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "S01-B 掀角 / 全系通用"}, {"rank": 22, "id": "altout", "tier": "t3", "pillar": "愿景：放分身闯世界", "name": "AltOut", "syll": "Alt · Out", "len": "6字母", "pts": 0, "votes": "双关特推·0否决", "voters": ["CD1 个人分身#5"], "spark": "绝妙双关：「Alt + Out（把平行分身放出去闯真实地球）」× 谐音「All Out（全力以赴、彻底放飞）」！", "quote": "「Send your Alt Out, go All Out! 短促有力、极具冒险爽感。」— 0 否决洁净备选", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "S03 / 珠峰官网"}, {"rank": 23, "id": "youhop", "tier": "t3", "pillar": "愿景：全民闪现游乐场", "name": "YouHop", "syll": "You · Hop", "len": "6字母", "pts": 0, "votes": "国民特推·0否决", "voters": ["CD1 个人分身#10"], "spark": "You（国民级锚点）+ Hop（一跳直达地球任意 1:1 实景游乐场），6 字母零门槛、口语传播力拉满。", "quote": "「无需机票签证，点一下 YouHop 进全球各地和朋友一起玩，老少皆宜。」— 0 否决洁净备选", "audit": "逐词实测：0 同名 App · 0 科技公司 · 0 否决", "match": "00A / Y26 / 液态地球"}, {"rank": 24, "id": "livtwo", "tier": "t3", "pillar": "愿景：双重真实人生", "name": "LivTwo", "syll": "Liv · Two", "len": "6字母", "pts": 0, "votes": "基因特推·0否决", "voters": ["CD1 个人分身#6"], "spark": "原代号 MockLife 的极简 6 字母升级版：「同一时间，活出两段真实人生（Live Two）」——比 Second Life 短一半、现代十倍。", "quote": "「既延续了第二人生基因，又彻底去掉了 Mock 的虚假贬义。」— 0 否决洁净备选", "audit": "逐词实测：0 同名 App · 0 活跃科技公司 · 0 否决", "match": "C01-R / 单文字"}];
+const VETOED = [{"name": "Livdit", "votes": "原得 19 分 (3/6票)", "killer": "品牌增长总监一票否决", "reason": "创意确实很聪明（Lived it，对标 Reddit），但强行删掉 e 会导致播客/短视频口播 70% 用户搜错流失，且视觉酷似山寨 Reddit。"}, {"name": "SlipIn", "votes": "原得 11 分 (2/6票)", "killer": "硅谷消费AI投资人一票否决", "reason": "路人觉得顺口，但投资人瞬间抓出两大死穴：正面撞车斯凯奇 Skechers Slip-ins 商标 + 英文语境带强烈色情擦边歧义！"}, {"name": "Pinhol", "votes": "0 票", "killer": "5 位评委集体一票否决", "reason": "中国 00 后一眼联想到「针孔摄像头」社死翻车；且强行砍掉尾字母 e 必拼错，狭小暗窥意象完全背离辽阔地球。"}, {"name": "Holdek / Diorma / Erthon", "votes": "1–12 分", "killer": "中国00后 + 品牌增长总监 + 魔鬼路人联手否决", "reason": "典型「故意少写字母装洋气」坑（Holodeck/Diorama/Earth 强行截断），听一遍十个人里九个拼错，Diorma 甚至在英文里擦边拉肚子、中文念像“迪奥妈”。"}, {"name": "BoldGo / DoWild / LifeTry", "votes": "0–6 分", "killer": "欧美 Gen-Z 原生玩家一票否决", "reason": "典型中式英语语序（英语母语者只说 Go Bold / Go Wild，不说 BoldGo / DoWild），在 Discord 语音频道喊出口直接社死。"}, {"name": "Modorb / Orbmo / Terclay / Unpeek", "votes": "0 票", "killer": "创始人 + 投资人 + 路人联手否决", "reason": "Modorb 像指环王反派“魔多”；Terclay 像乡村陶艺课；Unpeek 像防窥膜；Orbmo 退回无意义拼接。"}];
+const TWIN_IDS = new Set(['altyou', 'altday', 'simout', 'twinon', 'stunto', 'coego', 'neoyou', 'altout', 'livtwo']);
 
 const state = {
   mode: 'all',
   voice: 'us_f',
   rate: 1,
-  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_jury28_v1') || '[]')),
+  favs: new Set(JSON.parse(localStorage.getItem('ml_fav_wow24_v1') || '[]')),
   playingId: null,
   queue: [],
   queueIdx: -1,
@@ -308,89 +306,52 @@ const statusEl = document.getElementById('audioStatus');
 
 /* ============ Bulletproof Web Audio API + HTTPS MP3 Engine ============ */
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
-let audioCtx = null;
-let currentSource = null;
-let currentHtmlAudio = null;
-const decodedCache = new Map();
-const blobUrlCache = new Map();
-let queueTimer = null;
+let audioCtx = null, currentSource = null, currentHtmlAudio = null, queueTimer = null;
+const decodedCache = new Map(), blobUrlCache = new Map();
 
-function setStatus(msg, isErr) {
-  statusEl.textContent = msg;
-  statusEl.classList.toggle('err', !!isErr);
-}
-
+function setStatus(msg, isErr) { statusEl.textContent = msg; statusEl.classList.toggle('err', !!isErr); }
 function ensureAudioCtx() {
   if (!AudioCtx) return null;
   if (!audioCtx) audioCtx = new AudioCtx();
   if (audioCtx.state === 'suspended') { try { audioCtx.resume(); } catch (_) {} }
-  try {
-    const b = audioCtx.createBuffer(1, 1, 22050);
-    const s = audioCtx.createBufferSource();
-    s.buffer = b; s.connect(audioCtx.destination); s.start(0);
-  } catch (_) {}
+  try { const b = audioCtx.createBuffer(1, 1, 22050), s = audioCtx.createBufferSource(); s.buffer = b; s.connect(audioCtx.destination); s.start(0); } catch (_) {}
   return audioCtx;
 }
-
 function b64ToBytes(b64) {
   const clean = b64.includes(',') ? b64.split(',')[1] : b64;
-  const bin = atob(clean);
-  const bytes = new Uint8Array(bin.length);
+  const bin = atob(clean), bytes = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
   return bytes;
 }
-
 function decodeBufferCompat(ctx, arrayBuf) {
   return new Promise((resolve, reject) => {
-    try {
-      const res = ctx.decodeAudioData(arrayBuf.slice(0), resolve, reject);
-      if (res && typeof res.then === 'function') res.then(resolve, reject);
-    } catch (e) { reject(e); }
+    try { const res = ctx.decodeAudioData(arrayBuf.slice(0), resolve, reject); if (res && typeof res.then === 'function') res.then(resolve, reject); }
+    catch (e) { reject(e); }
   });
 }
-
 async function getDecodedAudio(ctx, key) {
   if (decodedCache.has(key)) return decodedCache.get(key);
   let arrayBuf = null;
-  if (window.AUDIO_B64 && window.AUDIO_B64[key]) {
-    arrayBuf = b64ToBytes(window.AUDIO_B64[key]).buffer;
-  } else {
-    const resp = await fetch('./audio_names/' + key + '.mp3');
-    if (!resp.ok) throw new Error('HTTP ' + resp.status);
-    arrayBuf = await resp.arrayBuffer();
-  }
+  if (window.AUDIO_B64 && window.AUDIO_B64[key]) { arrayBuf = b64ToBytes(window.AUDIO_B64[key]).buffer; }
+  else { const resp = await fetch('./audio_names/' + key + '.mp3'); if (!resp.ok) throw new Error('HTTP ' + resp.status); arrayBuf = await resp.arrayBuffer(); }
   const audioBuf = await decodeBufferCompat(ctx, arrayBuf);
-  const ch = audioBuf.getChannelData(0);
-  let peak = 0;
-  for (let i = 0; i < ch.length; i += 8) {
-    const v = Math.abs(ch[i]);
-    if (v > peak) peak = v;
-  }
+  const ch = audioBuf.getChannelData(0); let peak = 0;
+  for (let i = 0; i < ch.length; i += 8) { const v = Math.abs(ch[i]); if (v > peak) peak = v; }
   const entry = { buffer: audioBuf, duration: audioBuf.duration, peak };
   decodedCache.set(key, entry);
   return entry;
 }
-
 function stopActiveAudio() {
   clearTimeout(queueTimer);
-  if (currentSource) {
-    try { currentSource.onended = null; currentSource.stop(); } catch (_) {}
-    currentSource = null;
-  }
-  if (currentHtmlAudio) {
-    try { currentHtmlAudio.onended = null; currentHtmlAudio.pause(); } catch (_) {}
-    currentHtmlAudio = null;
-  }
+  if (currentSource) { try { currentSource.onended = null; currentSource.stop(); } catch (_) {} currentSource = null; }
+  if (currentHtmlAudio) { try { currentHtmlAudio.onended = null; currentHtmlAudio.pause(); } catch (_) {} currentHtmlAudio = null; }
 }
-
 function playChime(ctx) {
   if (!ctx) return;
   const now = ctx.currentTime;
   [523.25, 783.99].forEach((freq, idx) => {
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+    const osc = ctx.createOscillator(), gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(freq, now + idx * 0.09);
     gain.gain.setValueAtTime(0.001, now + idx * 0.09);
     gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.015);
     gain.gain.exponentialRampToValueAtTime(0.0008, now + idx * 0.09 + 0.14);
@@ -398,133 +359,81 @@ function playChime(ctx) {
     osc.start(now + idx * 0.09); osc.stop(now + idx * 0.09 + 0.15);
   });
 }
-
 function handlePlaybackDone(token) {
   if (token !== state.playToken) return;
   clearSpeaking();
   if (state.queue.length && state.queueIdx >= 0) {
     state.queueIdx++;
-    if (state.queueIdx < state.queue.length) {
-      queueTimer = setTimeout(() => playItem(state.queue[state.queueIdx], state.rate, true), 380);
-    } else {
-      stopQueue();
-      setStatus('🔊 连播完成 · 点击任意卡片可单听', false);
-    }
+    if (state.queueIdx < state.queue.length) queueTimer = setTimeout(() => playItem(state.queue[state.queueIdx], state.rate, true), 380);
+    else { stopQueue(); setStatus('🔊 连播完成 · 点击任意卡片可单听', false); }
   }
 }
-
 function playHtmlFallback(key, label, rate, token) {
   return new Promise((resolve, reject) => {
     let srcUrl = './audio_names/' + key + '.mp3';
     if (window.AUDIO_B64 && window.AUDIO_B64[key] && location.protocol === 'file:') {
-      if (!blobUrlCache.has(key)) {
-        const blob = new Blob([b64ToBytes(window.AUDIO_B64[key])], { type: 'audio/mpeg' });
-        blobUrlCache.set(key, URL.createObjectURL(blob));
-      }
+      if (!blobUrlCache.has(key)) blobUrlCache.set(key, URL.createObjectURL(new Blob([b64ToBytes(window.AUDIO_B64[key])], { type: 'audio/mpeg' })));
       srcUrl = blobUrlCache.get(key);
     }
-    const a = new Audio(srcUrl);
-    a.playbackRate = rate;
-    currentHtmlAudio = a;
-    a.onended = () => handlePlaybackDone(token);
-    a.onerror = () => reject(new Error('HTML5 Audio error'));
+    const a = new Audio(srcUrl); a.playbackRate = rate; currentHtmlAudio = a;
+    a.onended = () => handlePlaybackDone(token); a.onerror = () => reject(new Error('HTML5 Audio error'));
     const p = a.play();
-    if (p && p.then) {
-      p.then(() => { setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve(); }).catch(reject);
-    } else {
-      setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve();
-    }
+    if (p && p.then) p.then(() => { setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve(); }).catch(reject);
+    else { setStatus(`🔊 正在播放 ${label} · HTTPS MP3`, false); resolve(); }
   });
 }
-
 async function playItem(item, customRate, fromQueue) {
   if (!fromQueue) stopQueue();
-  stopActiveAudio();
-  clearSpeaking();
-  const token = ++state.playToken;
-  const rate = customRate || state.rate;
-  const key = item.id + '_' + state.voice;
-
+  stopActiveAudio(); clearSpeaking();
+  const token = ++state.playToken, rate = customRate || state.rate, key = item.id + '_' + state.voice;
   state.playingId = item.id;
   const card = document.querySelector(`.ncard[data-id="${item.id}"]`);
-  if (card) {
-    card.classList.add('speaking');
-    if (fromQueue) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-
+  if (card) { card.classList.add('speaking'); if (fromQueue) card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   const ctx = ensureAudioCtx();
   setStatus(`⏳ 解码真声 ${item.name}...`, false);
-
   try {
     if (!ctx) throw new Error('No WebAudio');
     if (ctx.state === 'suspended') await ctx.resume();
     const entry = await getDecodedAudio(ctx, key);
     if (token !== state.playToken) return;
-    const src = ctx.createBufferSource();
-    src.buffer = entry.buffer;
-    src.playbackRate.value = rate;
-    const gain = ctx.createGain();
-    gain.gain.value = 1.0;
-    src.connect(gain); gain.connect(ctx.destination);
-    currentSource = src;
-    src.onended = () => handlePlaybackDone(token);
-    src.start(0);
+    const src = ctx.createBufferSource(); src.buffer = entry.buffer; src.playbackRate.value = rate;
+    const gain = ctx.createGain(); gain.gain.value = 1.0;
+    src.connect(gain); gain.connect(ctx.destination); currentSource = src;
+    src.onended = () => handlePlaybackDone(token); src.start(0);
     const pct = Math.round(entry.peak * 100);
     setStatus(`🔊 正在播放 #${item.rank} ${item.name} (${item.syll}) · WebAudio · ${entry.duration.toFixed(2)}s · 峰值 ${pct}%`, false);
     window.__LAST_PLAY__ = { id: item.id, name: item.name, key, engine: 'WebAudio', duration: entry.duration, peak: entry.peak, ctxState: ctx.state };
     return;
   } catch (err) {
     if (token !== state.playToken) return;
-    try {
-      await playHtmlFallback(key, item.name, rate, token);
-      return;
-    } catch (err2) {
-      clearSpeaking();
-      setStatus(`⚠ 播放被浏览器拦截，请确认设备未静音并再点一次`, true);
-    }
+    try { await playHtmlFallback(key, item.name, rate, token); return; }
+    catch (_) { clearSpeaking(); setStatus(`⚠ 播放被浏览器拦截，请确认设备未静音并再点一次`, true); }
   }
 }
 
-/* ============ UI Rendering & State ============ */
-function saveFavs() {
-  localStorage.setItem('ml_fav_jury28_v1', JSON.stringify([...state.favs]));
-  updateDock();
-}
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  clearTimeout(showToast._tid);
-  showToast._tid = setTimeout(() => t.classList.remove('show'), 2200);
-}
-function stopQueue() {
-  clearTimeout(queueTimer);
-  state.queue = []; state.queueIdx = -1;
-  playAllBtn.classList.remove('playing');
-  playAllBtn.textContent = '▶ 按票数榜连播当前列表';
-}
-function clearSpeaking() {
-  state.playingId = null;
-  document.querySelectorAll('.ncard.speaking').forEach(el => el.classList.remove('speaking'));
-}
-
+/* ============ UI ============ */
+function saveFavs() { localStorage.setItem('ml_fav_wow24_v1', JSON.stringify([...state.favs])); updateDock(); }
+function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(showToast._tid); showToast._tid = setTimeout(() => t.classList.remove('show'), 2200); }
+function stopQueue() { clearTimeout(queueTimer); state.queue = []; state.queueIdx = -1; playAllBtn.classList.remove('playing'); playAllBtn.textContent = '▶ 按全票榜连播当前列表'; }
+function clearSpeaking() { state.playingId = null; document.querySelectorAll('.ncard.speaking').forEach(el => el.classList.remove('speaking')); }
 function getVisibleItems() {
   return ITEMS.filter(it => {
-    if (state.mode === 'top10' && it.rank > 10) return false;
-    if (state.mode === 'short5' && it.name.length > 5) return false;
-    if (state.mode === 'viral' && !VIRAL_IDS.has(it.id)) return false;
+    if (state.mode === 't1' && it.tier !== 't1') return false;
+    if (state.mode === 'twin' && !TWIN_IDS.has(it.id)) return false;
+    if (state.mode === 'portal' && TWIN_IDS.has(it.id)) return false;
     if (state.mode === 'fav' && !state.favs.has(it.id)) return false;
     return true;
   });
 }
-
 function renderCard(it) {
   const isFav = state.favs.has(it.id);
   const logoUrl = `./selected_logos.html?brand=${encodeURIComponent(it.name)}`;
   const wmUrl = `./wordmarks.html?brand=${encodeURIComponent(it.name)}`;
   const rCls = it.rank === 1 ? 'r1' : (it.rank === 2 ? 'r2' : (it.rank === 3 ? 'r3' : ''));
   const medal = it.rank === 1 ? '🥇 #1' : (it.rank === 2 ? '🥈 #2' : (it.rank === 3 ? '🥉 #3' : '#' + it.rank));
+  const scoreTxt = it.pts > 0 ? `${it.pts} 分 · ${it.votes}` : it.votes;
   return `
-    <article class="ncard ${it.rank <= 3 ? 'top3' : ''} ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
+    <article class="ncard ${it.rank <= 4 ? 'top4' : ''} ${isFav ? 'fav' : ''} ${state.playingId === it.id ? 'speaking' : ''}" data-id="${it.id}">
       <div class="card-top">
         <div class="name-wrap">
           <div class="name-main">
@@ -533,15 +442,15 @@ function renderCard(it) {
             <span class="syll">${it.syll}</span>
           </div>
           <div class="meta-pills">
-            <span class="mpill score">${it.pts} 分 · ${it.votes}/8 评委投票</span>
-            <span class="mpill">${it.len}</span>
-            <span class="mpill zero">✓ 0 否决</span>
+            <span class="mpill score">${scoreTxt}</span>
+            <span class="mpill pillar">${it.pillar}</span>
+            <span class="mpill zero">${it.len} · 0否决</span>
           </div>
         </div>
         <button class="btn-play" data-action="play">▶ 听真声</button>
       </div>
       <div class="voters-row">${it.voters.map(v => `<span class="vtag">👍 ${v}</span>`).join('')}</div>
-      <div class="meaning">${it.meaning}</div>
+      <div class="spark">${it.spark}</div>
       <div class="quote">${it.quote}</div>
       <div class="audit-row">
         <span class="audit-ok">● ${it.audit}</span>
@@ -555,27 +464,17 @@ function renderCard(it) {
       </div>
     </article>`;
 }
-
 function render() {
   const vis = getVisibleItems();
-  if (!vis.length) {
-    contentEl.innerHTML = `<div style="padding:50px 20px;text-align:center;color:var(--muted);">当前列表暂无名字，点击任意卡片上的「♡ 听着不错」即可加入心水清单。</div>`;
-    return;
-  }
-  if (state.mode !== 'all') {
-    contentEl.innerHTML = `<div class="grid">${vis.map(renderCard).join('')}</div>`;
-    return;
-  }
-  const t1 = vis.filter(i => i.tier === 'top10');
-  const t2 = vis.filter(i => i.tier === 'mid');
-  const t3 = vis.filter(i => i.tier === 'more');
+  if (!vis.length) { contentEl.innerHTML = `<div style="padding:50px 20px;text-align:center;color:var(--muted);">当前列表暂无名字，点击任意卡片上的「♡ 听着不错」即可加入心水清单。</div>`; return; }
+  if (state.mode !== 'all') { contentEl.innerHTML = `<div class="grid">${vis.map(renderCard).join('')}</div>`; return; }
+  const g1 = vis.filter(i => i.tier === 't1'), g2 = vis.filter(i => i.tier === 't2'), g3 = vis.filter(i => i.tier === 't3');
   let html = '';
-  if (t1.length) html += `<div class="sec-head"><div class="sec-title">🥇 第一梯队 · 跨角色共识十强殿堂 (#1–#10) <span class="sec-badge">最高共识 · 0 否决</span></div><div class="sec-sub">同时赢得投资人、品牌总监、年轻玩家、设计师或增长专家跨界认可的 4–6 字母核心候选</div></div><div class="grid">${t1.map(renderCard).join('')}</div>`;
-  if (t2.length) html += `<div class="sec-head s2"><div class="sec-title">✨ 第二梯队 · 细分王牌与高辨识黑马 (#11–#20) <span class="sec-badge">特色鲜明 · 0 否决</span></div><div class="sec-sub">在潮玩亲和（Cloumi/Nollu/Peblu）、硬核雪山光学（Firnel/Koidu/Tuule）或深科技（Foven/Atmir）维度表现炸裂</div></div><div class="grid">${t2.map(renderCard).join('')}</div>`;
-  if (t3.length) html += `<div class="sec-head s3"><div class="sec-title">🧭 第三梯队 · 其余零否决入围短词 (#21–#28) <span class="sec-badge">4–6 字母 · 0 撞车</span></div><div class="sec-sub">均获得至少 1 位专业评委 Top 12 投票且全员 0 否决的洁净备选</div></div><div class="grid">${t3.map(renderCard).join('')}</div>`;
+  if (g1.length) html += `<div class="sec-head"><div class="sec-title">🥇 第一梯队 · 6 角色跨界全票封神八强 (#1–#8) <span class="sec-badge">5 个 6/6 全票通过 · 0 否决</span></div><div class="sec-sub">创始人、硅谷 VC、中美 00 后、品牌增长总监与魔鬼路人共同拍案叫绝的超级记忆点名字</div></div><div class="grid">${g1.map(renderCard).join('')}</div>`;
+  if (g2.length) html += `<div class="sec-head s2"><div class="sec-title">⚡ 第二梯队 · 强愿景锋芒与绝妙隐喻 (#9–#16) <span class="sec-badge">0 否决 · 记忆点鲜明</span></div><div class="sec-sub">终结二维图钉（OffPin）、走出照片（OffPic）、现实特技替身（Stunto）、镜像沙盒（Mirbox）、共生自我（CoEgo）</div></div><div class="grid">${g2.map(renderCard).join('')}</div>`;
+  if (g3.length) html += `<div class="sec-head s3"><div class="sec-title">🧭 第三梯队 · 零否决强愿景特推 (#17–#24) <span class="sec-badge">0 同名 App · 0 否决</span></div><div class="sec-sub">含双总监独立共创的 TryRun、对标 YouTube 的 YouStep、双关 All Out 的 AltOut 等洁净高光备选</div></div><div class="grid">${g3.map(renderCard).join('')}</div>`;
   contentEl.innerHTML = html;
 }
-
 document.getElementById('vetoGrid').innerHTML = VETOED.map(v => `
   <div class="vcard">
     <div class="vtop"><span class="vname">${v.name}</span><span class="vkiller">${v.killer}</span></div>
@@ -589,18 +488,13 @@ function updateDock() {
   const dock = document.getElementById('dock');
   if (!favItems.length) { dock.classList.add('hidden'); return; }
   dock.classList.remove('hidden');
-  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个短词 → ` + favItems.map(i => `#${i.rank} ${i.name}`).join(' / ');
+  document.getElementById('dockInfo').textContent = `已听中 ${favItems.length} 个高光短名 → ` + favItems.map(i => `#${i.rank} ${i.name}`).join(' / ');
 }
-
-document.getElementById('testSoundBtn').addEventListener('click', () => {
-  const ctx = ensureAudioCtx(); playChime(ctx);
-  setTimeout(() => playItem(ITEMS[0], 1.0, false), 220);
-});
+document.getElementById('testSoundBtn').addEventListener('click', () => { const ctx = ensureAudioCtx(); playChime(ctx); setTimeout(() => playItem(ITEMS[0], 1.0, false), 220); });
 document.getElementById('mainTabs').addEventListener('click', e => {
   const btn = e.target.closest('.tab'); if (!btn) return;
   document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active'); state.mode = btn.dataset.mode;
-  stopActiveAudio(); stopQueue(); render();
+  btn.classList.add('active'); state.mode = btn.dataset.mode; stopActiveAudio(); stopQueue(); render();
 });
 document.querySelectorAll('[data-voice]').forEach(btn => btn.addEventListener('click', () => {
   document.querySelectorAll('[data-voice]').forEach(b => b.classList.remove('active'));
@@ -614,39 +508,31 @@ document.querySelectorAll('[data-rate]').forEach(btn => btn.addEventListener('cl
 playAllBtn.addEventListener('click', () => {
   if (state.queue.length) { stopActiveAudio(); clearSpeaking(); stopQueue(); setStatus('⏹ 已停止连播', false); return; }
   const vis = getVisibleItems(); if (!vis.length) return;
-  state.queue = vis; state.queueIdx = 0;
-  playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
+  state.queue = vis; state.queueIdx = 0; playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
   playItem(state.queue[0], state.rate, true);
 });
 contentEl.addEventListener('click', e => {
   if (e.target.closest('[data-action="link"]')) return;
   const card = e.target.closest('.ncard'); if (!card) return;
   const item = ITEMS.find(i => i.id === card.dataset.id); if (!item) return;
-  const actEl = e.target.closest('[data-action]');
-  const act = actEl ? actEl.dataset.action : 'play';
-  if (act === 'fav') {
-    if (state.favs.has(item.id)) state.favs.delete(item.id); else state.favs.add(item.id);
-    saveFavs(); render();
-  } else if (act === 'slow') { playItem(item, 0.78, false); }
-  else { playItem(item, state.rate, false); }
+  const actEl = e.target.closest('[data-action]'), act = actEl ? actEl.dataset.action : 'play';
+  if (act === 'fav') { if (state.favs.has(item.id)) state.favs.delete(item.id); else state.favs.add(item.id); saveFavs(); render(); }
+  else if (act === 'slow') playItem(item, 0.78, false);
+  else playItem(item, state.rate, false);
 });
 document.getElementById('playFavBtn').addEventListener('click', () => {
   const favItems = ITEMS.filter(i => state.favs.has(i.id)); if (!favItems.length) return;
-  state.queue = favItems; state.queueIdx = 0;
-  playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
+  state.queue = favItems; state.queueIdx = 0; playAllBtn.classList.add('playing'); playAllBtn.textContent = '⏹ 停止连播';
   playItem(state.queue[0], state.rate, true);
 });
 document.getElementById('clearFavBtn').addEventListener('click', () => { state.favs.clear(); saveFavs(); render(); });
 document.getElementById('copyFavBtn').addEventListener('click', () => {
   const favItems = ITEMS.filter(i => state.favs.has(i.id));
-  const txt = `我从 8 角色大陪审团票选榜中选定的 4–6 字母短词（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(() => showToast('已复制终选清单，可直接发回给我！'));
-  } else { showToast(txt); }
+  const txt = `我从强愿景 6 角色盲评榜中选中的高光品牌名（共 ${favItems.length} 个）：` + favItems.map(i => i.name).join('、');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => showToast('已复制高光选名清单，可直接发回给我！'));
+  else showToast(txt);
 });
-
-updateDock();
-render();
+updateDock(); render();
 </script>
 </body>
 </html>
