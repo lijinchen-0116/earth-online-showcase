@@ -223,7 +223,7 @@
         top: 62px; bottom: auto; left: 0; right: 0;
         height: 53svh; min-height: 330px; max-height: 470px;
       }
-      .vid-layer video { object-fit: cover; object-position: 54% 48% !important; }
+      .vid-layer video { object-fit: cover; object-position: var(--ox, 50%) var(--oy, 46%) !important; }
       .hero-scrim {
         background:
           linear-gradient(180deg, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.28) 62px, rgba(0,0,0,0.0) 118px, rgba(0,0,0,0.0) calc(62px + 37svh), rgba(0,0,0,1) calc(62px + 53svh), rgba(0,0,0,1) 100%);
@@ -245,12 +245,12 @@
        HERO: PURE 16:9 FULLSCREEN REAL-MOTION TWO-VIDEO CINEMA
        ========================================================================= -->
   <section class="hero" id="top">
-    <div class="vid-layer active" id="vl-0" style="--ox:60%;--oy:46%;">
+    <div class="vid-layer active" id="vl-0" style="--ox:50%;--oy:48%;">
       <video id="hv-0" autoplay muted loop playsinline preload="auto" poster="./assets_v6/everest_bridge_poster.webp">
         <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
       </video>
     </div>
-    <div class="vid-layer" id="vl-1" style="--ox:58%;--oy:48%;">
+    <div class="vid-layer" id="vl-1" style="--ox:46%;--oy:46%;">
       <video id="hv-1" muted loop playsinline preload="auto" poster="./assets_v6/skjervoy_orcas_poster.webp">
         <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
       </video>
@@ -264,7 +264,7 @@
         <span>MOCKLIFE <em>寰行</em></span>
       </a>
       <nav class="nav-links">
-        <a href="#film-ev" class="nav-hide-m" id="nl-ev">珠峰冰梯</a>
+        <a href="#film-ev" class="nav-hide-m" id="nl-ev">珠峰绝顶</a>
         <a href="#film-orca" class="nav-hide-m" id="nl-or">北极虎鲸</a>
         <a href="#access" id="nl-ac">申请内测</a>
         <button type="button" id="btn-lang">EN</button>
@@ -274,7 +274,7 @@
     <div class="hero-bottom">
       <div class="manifesto">
         <h1 class="serif" id="hero-h1">步入真实地球</h1>
-        <p id="hero-sub">源自真实引擎实时录制。昆布冰川，海拔 5,950 米。</p>
+        <p id="hero-sub">源自真实地球空间实景。珠穆朗玛绝顶，海拔 8,848 米。</p>
         <div class="cta-row">
           <button type="button" class="btn-primary" id="btn-enter">进入实时世界 →</button>
           <a class="link-ghost" href="#film-ev" id="btn-watch">观看两段实片</a>
@@ -283,7 +283,7 @@
 
       <div class="reel-nav" aria-label="Two Real-Time Worlds">
         <button type="button" class="r-step active" data-v="0">
-          <span class="r-lbl" id="rl-0">01 · 珠峰冰梯实境</span>
+          <span class="r-lbl" id="rl-0">01 · 珠峰绝顶云海</span>
           <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
         </button>
         <button type="button" class="r-step" data-v="1">
@@ -308,8 +308,8 @@
 
     <section class="film-sec" id="film-ev">
       <div class="film-head">
-        <h3 class="serif" id="fe-t">01 · 珠穆朗玛昆布冰裂缝</h3>
-        <span>27.9938° N · 86.8712° E · +5,950 M</span>
+        <h3 class="serif" id="fe-t">01 · 珠穆朗玛绝顶雪脊</h3>
+        <span>27.9881° N · 86.9250° E · +8,848 M</span>
       </div>
       <div class="film-frame">
         <video autoplay muted loop playsinline controls preload="metadata" poster="./assets_v6/everest_bridge_poster.webp">
@@ -317,7 +317,7 @@
         </video>
       </div>
       <div class="film-foot">
-        <span id="fe-cap">红衣探险者握持牵引绳，在横跨幽蓝冰缝的铝梯上稳步前行，阴影随步伐掠过高海拔雪原与吹雪。</span>
+        <span id="fe-cap">红衣探险者立于世界之巅雪脊，高海拔干冷雪粉掠过脚下，万峰与云海在喜马拉雅群山间缓慢翻涌。</span>
         <a class="link-ghost" href="#top" data-jump="0" id="fe-top">全屏播放 ↑</a>
       </div>
     </section>
@@ -373,7 +373,7 @@
 
     <footer class="foot-bar">
       <span>MOCKLIFE 寰行 · REAL-TIME SPATIAL EARTH</span>
-      <span>EVEREST +5,950M · SKJERVØY −8M</span>
+      <span>EVEREST +8,848M · SKJERVØY −8M</span>
     </footer>
   </main>
 
@@ -393,8 +393,8 @@
     const FILMS = [
       {
         zhH1: '步入真实地球', enH1: 'Step Into Real Earth',
-        zhSub: '源自真实引擎实时录制。昆布冰川，海拔 5,950 米。',
-        enSub: 'Recorded live from our real-time engine. Khumbu Icefall, 5,950 m.',
+        zhSub: '源自真实地球空间实景。珠穆朗玛绝顶，海拔 8,848 米。',
+        enSub: 'Real-Earth spatial cinema. Everest Summit Ridge, 8,848 m.',
         dur: 6000
       },
       {
@@ -407,16 +407,16 @@
 
     const I18N = {
       zh: {
-        'nl-ev': '珠峰冰梯', 'nl-or': '北极虎鲸', 'nl-ac': '申请内测',
+        'nl-ev': '珠峰绝顶', 'nl-or': '北极虎鲸', 'nl-ac': '申请内测',
         'btn-enter': '进入实时世界 →', 'btn-watch': '观看两段实片',
-        'rl-0': '01 · 珠峰冰梯实境', 'rl-1': '02 · 挪威虎鲸峡湾', 'btn-lang': 'EN',
+        'rl-0': '01 · 珠峰绝顶云海', 'rl-1': '02 · 挪威虎鲸峡湾', 'btn-lang': 'EN',
         'st-h2': '人物怎么走，鲸鱼怎么游，<br />每一帧都忠于实时世界。',
-        'st-p': 'MockLife 寰行正在构建可实时步入的真实地球。这里的每一段画面都并非脱离产品的概念 CG——登山者的每一次跨步与动态阴影，母子虎鲸与鱼群的每一次转向，均与真实引擎 1:1 对应。',
-        'fe-t': '01 · 珠穆朗玛昆布冰裂缝',
-        'fe-cap': '红衣探险者握持牵引绳，在横跨幽蓝冰缝的铝梯上稳步前行，阴影随步伐掠过高海拔雪原与吹雪。',
+        'st-p': 'MockLife 寰行正在构建可实时步入的真实地球。这里的每一段画面都源自真实地貌与引擎空间——从海拔 8,848 米的珠峰雪脊，到挪威斯凯沃伊母子虎鲸掠过的极海光影。',
+        'fe-t': '01 · 珠穆朗玛绝顶雪脊',
+        'fe-cap': '红衣探险者立于世界之巅雪脊，高海拔干冷雪粉掠过脚下，万峰与云海在喜马拉雅群山间缓慢翻涌。',
         'fe-top': '全屏播放 ↑',
         'fo-t': '02 · 挪威斯凯沃伊峡湾',
-        'fo-cap': '母鲸、幼鲸与同伴穿过极夜冬日下的银鲱饵球，海面碎光与深海暗流沿脊背自然流淌。',
+        'fo-cap': '母鲸与幼鲸在极地海面碎光下并肩巡游，柔和焦散与银鲱群在深蓝峡湾中自然流淌。',
         'fo-top': '全屏播放 ↑',
         'pr-h3': '同帧对照：实时引擎与电影光影',
         'ac-h2': '亲身步入真实地球',
@@ -427,16 +427,16 @@
         'md-btn': '立即预约', 'm-close': '返回影院 ✕'
       },
       en: {
-        'nl-ev': 'Khumbu Ladder', 'nl-or': 'Arctic Orcas', 'nl-ac': 'Early Access',
+        'nl-ev': 'Everest Summit', 'nl-or': 'Arctic Orcas', 'nl-ac': 'Early Access',
         'btn-enter': 'Enter Live World →', 'btn-watch': 'Watch Both Films',
-        'rl-0': '01 · Khumbu Ladder', 'rl-1': '02 · Skjervøy Orcas', 'btn-lang': '中',
+        'rl-0': '01 · Everest Summit', 'rl-1': '02 · Skjervøy Orcas', 'btn-lang': '中',
         'st-h2': 'Every step, every dive.<br />Faithful to our real-time world.',
-        'st-p': 'MockLife is building a real Earth you can step inside. Nothing here is detached concept CG—every footstep across the Khumbu ladder, every cast shadow, and every turn of the three-orca pod is locked 1:1 to our live spatial engine.',
-        'fe-t': '01 · Everest Khumbu Crevasse',
-        'fe-cap': 'Holding live guide ropes over a deep sapphire crevasse, the explorer crosses the aluminum ladder as shadows track across windblown snow.',
+        'st-p': 'MockLife is building a real Earth you can step inside. From the 8,848 m Everest summit ridge to mother and calf orcas gliding beneath refracted Norwegian Arctic daylight.',
+        'fe-t': '01 · Everest Summit Ridge',
+        'fe-cap': 'Standing atop the 8,848 m snow ridge as dry Himalayan spindrift sweeps past the summit and clouds drift across the valleys below.',
         'fe-top': 'Play Fullscreen ↑',
         'fo-t': '02 · Skjervøy Arctic Fjord',
-        'fo-cap': 'Mother, calf, and companion orca sweep through a swirling silver baitball beneath refracted polar daylight.',
+        'fo-cap': 'Mother and calf orca glide gracefully beneath refracted polar daylight while scattered silver herring shimmer in clear fjord currents.',
         'fo-top': 'Play Fullscreen ↑',
         'pr-h3': 'Same Frame: Live Engine & Cinema Light',
         'ac-h2': 'Step Inside Real Earth',
