@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V21 · 雕塑旗舰版 Logo 终选工作台</title>
+<style>
+  :root{--bg:#0a0c12;--panel:#121621;--card:#171c29;--border:#252d40;--text:#f2f5fc;--muted:#93a0ba;--accent:#ff6b4a;--gold:#ffb84d;--blue:#3c7cff;--danger:#e5485d}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  header{border-bottom:1px solid var(--border);background:linear-gradient(180deg,#151b2a,#0c0f17);padding:20px 24px}
+  .wrap{max-width:1460px;margin:0 auto}
+  h1{font-size:24px;font-weight:800;letter-spacing:-0.02em}
+  h1 .ver{color:var(--accent);margin-right:8px}
+  .sub{font-size:13px;color:var(--muted);margin-top:5px;max-width:920px}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:15px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 14px}
+  .stat b{font-size:19px;color:#fff;display:block}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  .layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;padding:22px 24px 68px;max-width:1460px;margin:0 auto;align-items:start}
+  section{min-width:0}
+  aside.sim{position:sticky;top:16px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .sim-bar{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .seg{display:flex;background:#1b2130;border-radius:8px;padding:2px;gap:2px}
+  .seg button{border:0;background:transparent;color:#97a2ba;font-size:11px;padding:4px 8px;border-radius:6px;cursor:pointer}
+  .seg button.on{background:#344160;color:#fff;font-weight:600}
+  .phone{width:270px;height:520px;margin:0 auto;border-radius:42px;border:5px solid #2d3345;background:radial-gradient(circle at 28% 14%,#2d3b5f 0%,#121622 62%,#080a0f 100%);padding:16px 18px 14px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 24px 60px rgba(0,0,0,.55);transition:background .3s}
+  .phone.light{background:radial-gradient(circle at 24% 12%,#dfedff 0%,#eef3fb 55%,#d4e1f7 100%);border-color:#c6d0e3}
+  .phone.sunset{background:linear-gradient(165deg,#35225c 0%,#b8426f 48%,#ff9e5b 100%);border-color:#3a284e}
+  .phone.obsidian{background:radial-gradient(circle at 50% 25%,#1b202e 0%,#06070a 75%);border-color:#262b38}
+  .island{width:88px;height:22px;border-radius:14px;background:#050608;margin:0 auto 14px}
+  .status{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:rgba(255,255,255,.9);margin:-32px 6px 22px}
+  .phone.light .status{color:#181c28}
+  .home-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .ic{width:50px;height:50px;border-radius:12px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff}
+  .ic img{width:100%;height:100%;object-fit:cover;display:block}
+  .ic.focus{outline:2.5px solid var(--gold);outline-offset:3px}
+  .lbl{font-size:10.5px;color:rgba(255,255,255,.9);max-width:56px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .phone.light .lbl{color:rgba(18,22,34,.85)}
+  .dock{display:flex;justify-content:space-around;padding:10px;border-radius:22px;background:rgba(255,255,255,.15);backdrop-filter:blur(12px)}
+  .phone.light .dock{background:rgba(255,255,255,.6)}
+  .dock .ic{width:46px;height:46px;border-radius:11px}
+  .lbl-edit{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted)}
+  .lbl-edit input{flex:1;background:#1a2030;border:1px solid var(--border);border-radius:8px;padding:5px 9px;color:#fff;font-size:12px}
+  .detail{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+  .d-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .d-id{font-size:17px;font-weight:800;color:var(--gold)}
+  .d-pill{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700}
+  .p4{background:rgba(255,107,74,.2);color:#ff9476;border:1px solid rgba(255,107,74,.45)}
+  .p3{background:rgba(60,124,255,.2);color:#8eb5ff;border:1px solid rgba(60,124,255,.45)}
+  .pv{background:rgba(229,72,93,.2);color:#ff8ea0;border:1px solid rgba(229,72,93,.45)}
+  .pk{background:rgba(255,184,77,.16);color:#ffd280;border:1px solid rgba(255,184,77,.35)}
+  .d-nm{font-size:13.5px;font-weight:700}
+  .d-desc{font-size:12px;color:var(--muted)}
+  .d-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:2px}
+  .d-scores div{background:#121620;border:1px solid var(--border);border-radius:6px;padding:4px 2px;text-align:center;font-size:10px;color:var(--muted)}
+  .d-scores b{display:block;font-size:12px;color:#fff}
+  .acts{display:flex;gap:8px;margin-top:4px}
+  .btn{flex:1;border:0;border-radius:9px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+  .btn-star{background:#232a3d;color:#edf1fa}.btn-star.on{background:#e58b28;color:#fff}
+  .btn-copy{background:var(--blue);color:#fff}
+  .block{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:18px}
+  .b-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .b-title h2{font-size:16px;font-weight:800}
+  .b-title span{font-size:12px;color:var(--muted)}
+  .k-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+  .k-card{background:var(--card);border:1px solid #353d54;border-radius:12px;padding:8px 6px;text-align:center;cursor:pointer;transition:.15s}
+  .k-card:hover,.k-card.active{border-color:var(--gold);transform:translateY(-2px)}
+  .k-card img{width:64px;height:64px;border-radius:15px;display:block;margin:0 auto 6px;object-fit:cover}
+  .k-card b{font-size:11.5px;display:block}
+  .k-card small{font-size:9.5px;color:var(--muted);display:block;margin-top:1px}
+  .toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tab{border:1px solid var(--border);background:var(--card);color:#b7c1d6;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:12px;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:8px;transition:.15s}
+  .card:hover{border-color:#4c5c85;transform:translateY(-2px)}
+  .card.active{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,184,77,.35)}
+  .card.sweep{background:#221912;border-color:#8a5a26}
+  .card.veto{border-color:#682b37;background:#1c1419}
+  .card-img{width:116px;height:116px;border-radius:26px;margin:4px auto 0;display:block;object-fit:cover;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+  .mini-row{display:flex;justify-content:center;gap:8px}
+  .mini{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .mini.dk{background:#0e1017;border:1px solid #2b3142}
+  .mini.lt{background:#fff;border:1px solid #d5dceb}
+  .mini img{width:28px;height:28px;border-radius:6px;object-fit:cover}
+  .c-meta{display:flex;justify-content:space-between;align-items:center}
+  .c-id{font-size:14px;font-weight:800}
+  .c-sc{font-size:11.5px;font-weight:700;color:#8eb5ff}
+  .c-sc.gold{color:#ff9b6a}
+  .c-nm{font-size:12px;color:#dbe2f0;font-weight:600}
+  .c-sub{font-size:11px;color:var(--muted);line-height:1.35}
+  .c-flag{font-size:10.5px;color:#ff8ea0;background:rgba(229,72,93,.15);border-radius:6px;padding:3px 6px}
+  .c-warn{font-size:10.5px;color:#ffd085;background:rgba(255,184,77,.12);border-radius:6px;padding:3px 6px}
+  .badge{position:absolute;top:8px;left:8px;font-size:10px;padding:2px 6px;border-radius:6px;font-weight:800}
+  .b4{background:var(--accent);color:#fff}.b3{background:var(--blue);color:#fff}.bv{background:var(--danger);color:#fff}
+  .star-btn{position:absolute;top:7px;right:7px;width:26px;height:26px;border-radius:50%;border:1px solid #353e56;background:rgba(12,15,22,.82);color:#9aa5bd;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .star-btn.on{color:var(--gold);border-color:var(--gold)}
+  .picks-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#161b28;border:1px solid #3b4766;border-radius:999px;padding:8px 14px 8px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.55);z-index:20}
+  .picks-bar.hide{display:none}
+  .picks-bar span{font-size:12.5px;color:#e8ecf6}
+  .picks-bar button{border:0;background:var(--accent);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;cursor:pointer}
+  .toast{position:fixed;top:18px;right:20px;background:#1f8a5b;color:#fff;padding:8px 14px;border-radius:10px;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s;z-index:30}
+  .toast.show{opacity:1}
+  @media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}aside.sim{position:static}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><span class="ver">V21</span>雕塑旗舰版 Logo 终选工作台（App Store / Google Play 头部语系）</h1>
+  <p class="sub">按你在 V20 亲选的 <b>B05 · D02 · D06 · D08</b>（叠加 V18 五款，合计 <b>9 款已锁定保留</b>），全新推出 <b>48 款 100% 纯 AI 光栅精绘雕塑旗舰方案</b>（暗夜流金 / 故障色散 / 液态钛金 / 丝滑彩带 / 宝石饱和场 / 光学琉璃）。全量对照 12 款真实 App Store Top-100 原图标盲测，<b>K02 创 21 版历史最高 9.43 分（4 评委全票第 #1）</b>。</p>
+  <div class="stats">
+    <div class="stat"><b>48 / 48 款</b><span>100% 纯 AI 精绘雕塑质感</span></div>
+    <div class="stat"><b>9 款已锁定</b><span>V18 五款 + V20 四款置顶</span></div>
+    <div class="stat"><b>9.43 / 10</b><span>K02 创全票第一历史最高分</span></div>
+    <div class="stat"><b>5 款 4/4 全票</b><span>K02 · K06 · I02 · K04 · G04</span></div>
+  </div>
+</div></header>
+
+<div class="layout">
+  <aside class="sim">
+    <div class="sim-bar"><span>iPhone 16 Pro 桌面模拟</span>
+      <div class="seg" id="wpSeg"><button data-wp="dark" class="on">深</button><button data-wp="light">浅</button><button data-wp="sunset">暮</button><button data-wp="obsidian">曜</button></div>
+    </div>
+    <div class="phone" id="phone"><div><div class="island"></div><div class="status"><span>9:41</span><span>5G · 100%</span></div><div class="home-grid" id="homeGrid"></div></div><div class="dock" id="dock"></div></div>
+    <div class="lbl-edit"><span>桌面名称</span><input id="appLabel" value="探索" maxlength="10"></div>
+    <div class="detail">
+      <div class="d-head"><span class="d-id" id="dId">K02</span><span class="d-pill p4" id="dPill">4/4 全票 · 9.43</span></div>
+      <div class="d-nm" id="dNm">绯红熔岩·莫比</div>
+      <div class="d-desc" id="dDesc"></div>
+      <div class="d-scores" id="dScores"></div>
+      <div id="dFlag"></div>
+      <div class="acts"><button class="btn btn-star" id="dStar">☆ 收藏此款</button><button class="btn btn-copy" id="dCopy">复制已选</button></div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="block">
+      <div class="b-title"><h2>已锁定保留的 9 款原版（全程置顶）</h2><span>V18 五款（S02-G02 / S02-10 / S02-R1C / S16-03 / D22-G01）+ V20 四款（B05 / D02 / D06 / D08）</span></div>
+      <div class="k-row" id="keeperRow"></div>
+    </div>
+    <div class="block">
+      <div class="toolbar">
+        <div class="tabs" id="tabs"></div>
+        <label class="toggle"><input type="checkbox" id="hideVeto"> 隐藏撞脸/隐身预警款 (9)</label>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="picks-bar hide" id="picksBar"><span id="picksTxt">已选 0 款</span><button id="picksCopy">一键复制清单</button></div>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const DATA = {"keepers": [{"id": "S02-G02", "name": "无限经纬环·白底黑标", "src": "logo_v21/keepers/s02_g02.webp", "note": "V18 保留 · 白底高对比"}, {"id": "S02-10", "name": "开口双环·瑞士极简", "src": "logo_v21/keepers/s02_10.webp", "note": "V18 保留 · 黄金比例"}, {"id": "S02-R1C", "name": "钛黑浮雕·暗夜原版", "src": "logo_v21/keepers/s02_r1c.webp", "note": "V18 保留 · 暗夜浮雕"}, {"id": "S16-03", "name": "三彩丝带·珐琅同心圆", "src": "logo_v21/keepers/s16_03.webp", "note": "V18 保留 · 暖彩同心"}, {"id": "D22-G01", "name": "点阵红道·暗夜徽章", "src": "logo_v21/keepers/d22_g01.webp", "note": "V18 保留 · 点阵红道"}, {"id": "B05", "name": "白底渐变·拱峰环", "src": "logo_v21/keepers/b05.webp", "note": "V20 保留 · 丝滑渐变"}, {"id": "D02", "name": "故障双色·无限环", "src": "logo_v21/keepers/d02.webp", "note": "V20 保留 · 青红错位"}, {"id": "D06", "name": "黑金丝带·登升∞", "src": "logo_v21/keepers/d06.webp", "note": "V20 保留 · 暗金∞"}, {"id": "D08", "name": "钛黑双环·软垫浮", "src": "logo_v21/keepers/d08.webp", "note": "V20 保留 · 高光钛金"}], "items": [{"id": "G01", "blind": "S27", "name": "流金莫比乌斯", "fam": "G", "desc": "暗夜拉丝香槟金莫比乌斯环", "ref": "D06 旗舰材质升级 · 顺滑高级", "src": "logo_v21/g01.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "", "veto": false, "rank": null}, {"id": "G02", "blind": "S05", "name": "曜石日食双环", "fam": "G", "desc": "哑光碳黑×拉丝香槟金双环扣", "ref": "静奢硬件质感 · 脱离∞套路", "src": "logo_v21/g02.webp", "votes": 3, "mean": 7.03, "comp": 5.28, "j": [6.7, 0, 7.5, 6.9], "flag": "", "veto": false, "rank": 11}, {"id": "G03", "blind": "S21", "name": "玫瑰金斜切∞", "fam": "G", "desc": "暖玫瑰金立体斜向管状∞", "ref": "D06 暖金孪生款", "src": "logo_v21/g03.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta 玫瑰金∞", "veto": false, "rank": null}, {"id": "G04", "blind": "S48", "name": "黑金折纸环", "fam": "G", "desc": "建筑级S折拉丝金圆徽", "ref": "全票4/4 · 极强34px金属反差", "src": "logo_v21/g04.webp", "votes": 4, "mean": 7.5, "comp": 7.5, "j": [7.2, 8.8, 7.3, 6.7], "flag": "内部略带 S 字母读感(提示)", "veto": false, "rank": 5}, {"id": "G05", "blind": "S46", "name": "熔铜天穹球", "fam": "G", "desc": "磨砂碳黑球体配赤铜斜带", "ref": "硬核原创 · 无撞脸包袱", "src": "logo_v21/g05.webp", "votes": 2, "mean": 7.6, "comp": 3.8, "j": [0, 0, 7.6, 7.6], "flag": "", "veto": false, "rank": 15}, {"id": "G06", "blind": "S22", "name": "香槟星轨双弧", "fam": "G", "desc": "正交拉丝金双轨道与金珠", "ref": "精致对称 · 略偏原子符", "src": "logo_v21/g06.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "略似 React/金币符", "veto": true, "rank": null}, {"id": "G07", "blind": "S32", "name": "黑金编织结", "fam": "G", "desc": "曜石石墨外环×香槟金∞编织", "ref": "S02 × D06 融合款", "src": "logo_v21/g07.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta ∞ 构图", "veto": false, "rank": null}, {"id": "G08", "blind": "S01", "name": "暗夜琥珀弦", "fam": "G", "desc": "纯黑底熔融琥珀折射光环", "ref": "3/4高分 · 光学温暖高级", "src": "logo_v21/g08.webp", "votes": 3, "mean": 8.03, "comp": 6.02, "j": [7.8, 8.1, 8.2, 0], "flag": "", "veto": false, "rank": 7}, {"id": "H01", "blind": "S39", "name": "青红双轨∞", "fam": "H", "desc": "纯白立体∞配青红故障色散边", "ref": "D02 纯净精修 · 偏Meta×TikTok", "src": "logo_v21/h01.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "撞脸 Meta+TikTok∞", "veto": true, "rank": null}, {"id": "H02", "blind": "S12", "name": "棱镜色散环", "fam": "H", "desc": "透明光学玻璃圆环配细微彩虹色散", "ref": "3/4上榜 · 精密镜头气质", "src": "logo_v21/h02.webp", "votes": 3, "mean": 7.53, "comp": 5.65, "j": [6.9, 7.8, 7.9, 0], "flag": "", "veto": false, "rank": 10}, {"id": "H03", "blind": "S02", "name": "双频折跃弧", "fam": "H", "desc": "电光蓝青×珊瑚粉交织光束环", "ref": "动感强 · 交叉略密", "src": "logo_v21/h03.webp", "votes": 1, "mean": 7.1, "comp": 1.77, "j": [0, 7.1, 0, 0], "flag": "", "veto": false, "rank": 21}, {"id": "H04", "blind": "S14", "name": "光谱脉冲球", "fam": "H", "desc": "青紫珊瑚4道波浪形成发光球", "ref": "色彩饱满 · 略偏音频视觉", "src": "logo_v21/h04.webp", "votes": 1, "mean": 7.0, "comp": 1.75, "j": [7.0, 0, 0, 0], "flag": "", "veto": false, "rank": 22}, {"id": "H05", "blind": "S37", "name": "电光绿紫S环", "fam": "H", "desc": "酸薄荷×电紫双带立体编织", "ref": "Linear×Spotify 暗夜感", "src": "logo_v21/h05.webp", "votes": 2, "mean": 7.35, "comp": 3.67, "j": [7.4, 7.3, 0, 0], "flag": "", "veto": false, "rank": 16}, {"id": "H06", "blind": "S33", "name": "冰蓝错位门", "fam": "H", "desc": "粗白圆环配S波地平线与色散边", "ref": "剪影Top5级 · 去色散即原创王", "src": "logo_v21/h06.webp", "votes": 1, "mean": 6.5, "comp": 1.62, "j": [6.5, 0, 0, 0], "flag": "撞脸 TikTok 色散边(去边Top5)", "veto": false, "rank": 24}, {"id": "H07", "blind": "S41", "name": "极光激光结", "fam": "H", "desc": "青紫粉透光玻璃三叶结", "ref": "Raycast光学暗夜韵味", "src": "logo_v21/h07.webp", "votes": 1, "mean": 7.9, "comp": 1.98, "j": [0, 7.9, 0, 0], "flag": "", "veto": false, "rank": 18}, {"id": "H08", "blind": "S40", "name": "赤道色散球", "fam": "H", "desc": "大颗稀疏点阵球配青红双点赤道", "ref": "D22 × D02 破格实验", "src": "logo_v21/h08.webp", "votes": 2, "mean": 7.7, "comp": 3.85, "j": [0, 0, 8.9, 6.5], "flag": "", "veto": false, "rank": 14}, {"id": "I01", "blind": "S36", "name": "液态汞双环", "fam": "I", "desc": "镜面液态铬汞倾斜∞", "ref": "极未来金属感 · 偏Meta∞", "src": "logo_v21/i01.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta 液态∞", "veto": false, "rank": null}, {"id": "I02", "blind": "S07", "name": "钛银莫比乌斯", "fam": "I", "desc": "喷砂5级钛金属倒角莫比乌斯", "ref": "4/4全票 #3 · 苹果发布会质感", "src": "logo_v21/i02.webp", "votes": 4, "mean": 8.6, "comp": 8.6, "j": [8.0, 9.2, 9.3, 7.9], "flag": "", "veto": false, "rank": 3}, {"id": "I03", "blind": "S17", "name": "枪灰S02精铣", "fam": "I", "desc": "CNC精铣枪灰铂金S02浮雕", "ref": "D08×S02-R1C 究极形态", "src": "logo_v21/i03.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "", "veto": false, "rank": null}, {"id": "I04", "blind": "S18", "name": "暗银星盘环", "fam": "I", "desc": "双钛银轨道环抱蓝宝石球芯", "ref": "精致但略近React原子符", "src": "logo_v21/i04.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "略似 React 原子符", "veto": true, "rank": null}, {"id": "I05", "blind": "S26", "name": "陶瓷白浮雕∞", "fam": "I", "desc": "暖白瓷浮雕S02柔和天光影", "ref": "极简建筑感 · 浅底略隐身", "src": "logo_v21/i05.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "暖白浮雕浅底隐身", "veto": true, "rank": null}, {"id": "I06", "blind": "S20", "name": "黑陶瓷切面球", "fam": "I", "desc": "钢琴黑瓷球斜切镜银赤道缝", "ref": "Grok暗黑极简 · 略似螺丝槽", "src": "logo_v21/i06.webp", "votes": 1, "mean": 7.2, "comp": 1.8, "j": [0, 0, 0, 7.2], "flag": "黑底略似螺丝槽", "veto": false, "rank": 20}, {"id": "I07", "blind": "S15", "name": "拉丝钢三叶结", "fam": "I", "desc": "拉丝不锈钢精铣三角三叶结", "ref": "Apple Craft 8.7 · 影调极真", "src": "logo_v21/i07.webp", "votes": 1, "mean": 8.7, "comp": 2.17, "j": [0, 8.7, 0, 0], "flag": "", "veto": false, "rank": 17}, {"id": "I08", "blind": "S09", "name": "钛黑赤道点", "fam": "I", "desc": "暗钛铣削表盘嵌徕卡红微珠", "ref": "工业发烧友最爱 · 略偏镜头", "src": "logo_v21/i08.webp", "votes": 2, "mean": 7.9, "comp": 3.95, "j": [0, 0, 8.5, 7.3], "flag": "", "veto": false, "rank": 13}, {"id": "J01", "blind": "S11", "name": "丝带三角门", "fam": "J", "desc": "纯白底蓝青金粉立体软三角环", "ref": "B05 进阶版 · 柔和轻盈", "src": "logo_v21/j01.webp", "votes": 1, "mean": 7.5, "comp": 1.88, "j": [0, 7.5, 0, 0], "flag": "", "veto": false, "rank": 19}, {"id": "J02", "blind": "S03", "name": "流光无限带", "fam": "J", "desc": "纯白底蓝紫粉橘丝滑折带∞", "ref": "高完成度但强撞Meta渐变", "src": "logo_v21/j02.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta 渐变∞", "veto": true, "rank": null}, {"id": "J03", "blind": "S30", "name": "晨曦圆环折", "fam": "J", "desc": "纯白底青绿金粉拧转莫比乌斯圆", "ref": "清新愉悦 · 偏通用设计包", "src": "logo_v21/j03.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "", "veto": false, "rank": null}, {"id": "J04", "blind": "S19", "name": "双翼交叠弧", "fam": "J", "desc": "纯白底蓝紫×珊瑚透明双环交叠", "ref": "清透晶莹 · 略偏SaaS", "src": "logo_v21/j04.webp", "votes": 1, "mean": 6.6, "comp": 1.65, "j": [6.6, 0, 0, 0], "flag": "", "veto": false, "rank": 23}, {"id": "J05", "blind": "S44", "name": "彩虹地平结", "fam": "J", "desc": "纯白底蓝青金红漆面球形绳结", "ref": "鲜亮活泼 · 偏Google/玩具", "src": "logo_v21/j05.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Google/玩具感", "veto": true, "rank": null}, {"id": "J06", "blind": "S10", "name": "极光水滴环", "fam": "J", "desc": "纯白底青蓝紫珊瑚斜向飞环", "ref": "流畅现代 · 偏Copilot系", "src": "logo_v21/j06.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Copilot/SaaS 丝带", "veto": false, "rank": null}, {"id": "J07", "blind": "S16", "name": "三彩编织球", "fam": "J", "desc": "纯白底珊瑚金蓝立体三带S球", "ref": "S16-03 3D搪瓷 · 偏Chrome色", "src": "logo_v21/j07.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Chrome/三色条纹", "veto": true, "rank": null}, {"id": "J08", "blind": "S06", "name": "冰川双轨丝", "fam": "J", "desc": "纯白底青靛极简双弧配蓝珠", "ref": "干净克制 · 偏企业工具", "src": "logo_v21/j08.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "", "veto": false, "rank": null}, {"id": "K01", "blind": "S35", "name": "电光钴蓝·银环", "fam": "K", "desc": "钴蓝天青场×珍珠银立体∞", "ref": "质感爆棚但强撞Meta蓝", "src": "logo_v21/k01.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "撞脸 Meta 蓝底∞", "veto": true, "rank": null}, {"id": "K02", "blind": "S34", "name": "绯红熔岩·莫比", "fam": "K", "desc": "暖珊瑚熔岩场×哑光白瓷莫比环", "ref": "4/4全票 #1 · 9.43 历史最高", "src": "logo_v21/k02.webp", "votes": 4, "mean": 9.43, "comp": 9.43, "j": [9.3, 9.6, 9.6, 9.2], "flag": "", "veto": false, "rank": 1}, {"id": "K03", "blind": "S28", "name": "深靛极光·玻璃结", "fam": "K", "desc": "靛紫青极光场×冰透玻璃∞结", "ref": "氛围极美 · 偏Meta/AI", "src": "logo_v21/k03.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta 玻璃∞", "veto": false, "rank": null}, {"id": "K04", "blind": "S43", "name": "翡翠深海·流金弧", "fam": "K", "desc": "深翡翠绒场×玻璃球配拉丝金轨", "ref": "4/4全票 #4 · 稀缺高级色", "src": "logo_v21/k04.webp", "votes": 4, "mean": 8.55, "comp": 8.55, "j": [8.6, 8.6, 8.4, 8.6], "flag": "", "veto": false, "rank": 4}, {"id": "K05", "blind": "S25", "name": "魅紫星云·镜面环", "fam": "K", "desc": "紫外洋红场×镜白立体双轨道环", "ref": "3/4上榜 · Discord级反差", "src": "logo_v21/k05.webp", "votes": 3, "mean": 7.73, "comp": 5.8, "j": [8.4, 7.7, 0, 7.1], "flag": "", "veto": false, "rank": 8}, {"id": "K06", "blind": "S13", "name": "暮蓝琥珀·切面球", "fam": "K", "desc": "暮蓝暖橙场×斜切珍珠白球体", "ref": "4/4全票 #2 · 2秒极简神作", "src": "logo_v21/k06.webp", "votes": 4, "mean": 8.88, "comp": 8.88, "j": [9.0, 8.4, 9.1, 9.0], "flag": "", "veto": false, "rank": 2}, {"id": "K07", "blind": "S23", "name": "曜石蓝莓·虹彩∞", "fam": "K", "desc": "午夜靛黑场×青紫粉发光流体∞", "ref": "暗黑颜值炸裂 · 略偏Meta∞", "src": "logo_v21/k07.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏 Meta 虹彩∞", "veto": false, "rank": null}, {"id": "K08", "blind": "S08", "name": "朱砂黑曜·日食环", "fam": "K", "desc": "黑红微晕场×朱红金炽热日食环", "ref": "3/4上榜 · 34px 极度抢眼", "src": "logo_v21/k08.webp", "votes": 3, "mean": 7.67, "comp": 5.75, "j": [7.6, 0, 8.0, 7.4], "flag": "", "veto": false, "rank": 9}, {"id": "L01", "blind": "S04", "name": "白底冰晶环", "fam": "L", "desc": "纯白底厚水晶折射圆环", "ref": "近看极美 · 浅底34px发淡", "src": "logo_v21/l01.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "纯白透明环浅底发淡", "veto": false, "rank": null}, {"id": "L02", "blind": "S31", "name": "暗夜虹彩透镜", "fam": "L", "desc": "纯黑底烟熏水晶折射彩光莫比环", "ref": "大图惊艳 · 34px光斑略碎", "src": "logo_v21/l02.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "碎晶34px略噪", "veto": false, "rank": null}, {"id": "L03", "blind": "S29", "name": "琉璃S02冰塑", "fam": "L", "desc": "深海蓝黑场×冰透3D玻璃S02", "ref": "S02 的 VisionOS 巅峰形态", "src": "logo_v21/l03.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "", "veto": false, "rank": null}, {"id": "L04", "blind": "S47", "name": "珍珠虹光扭结", "fam": "L", "desc": "纯白底珠光母贝虹彩∞结", "ref": "温柔高级 · 白底34px隐身", "src": "logo_v21/l04.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "白底浅色 34px 隐身", "veto": true, "rank": null}, {"id": "L05", "blind": "S24", "name": "黑曜霓虹玻璃", "fam": "L", "desc": "纯黑底烟熏玻璃青橙侧边勾光∞", "ref": "极酷赛博玻璃 · 偏Meta×TikTok", "src": "logo_v21/l05.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "偏暗黑 TikTok∞", "veto": false, "rank": null}, {"id": "L06", "blind": "S42", "name": "极光棱镜菱环", "fam": "L", "desc": "深蓝黑底切面水晶菱形方环", "ref": "3/4上榜 · 稀缺非圆形剪影", "src": "logo_v21/l06.webp", "votes": 3, "mean": 8.03, "comp": 6.03, "j": [0, 9.0, 8.7, 6.4], "flag": "", "veto": false, "rank": 6}, {"id": "L07", "blind": "S45", "name": "晨雾琥珀镜", "fam": "L", "desc": "暖白底琥珀×蔚蓝磨砂玻璃双环", "ref": "温润优雅 · 浅底偏淡", "src": "logo_v21/l07.webp", "votes": 0, "mean": null, "comp": 0.0, "j": [0, 0, 0, 0], "flag": "浅底淡色偏虚", "veto": false, "rank": null}, {"id": "L08", "blind": "S38", "name": "液态光球切环", "fam": "L", "desc": "纯黑底烟熏黑琉璃球配虹彩细环", "ref": "极简宇宙感 · 黑底融球体", "src": "logo_v21/l08.webp", "votes": 2, "mean": 8.0, "comp": 4.0, "j": [0, 0, 7.8, 8.2], "flag": "", "veto": false, "rank": 12}], "top10": ["K02", "K06", "I02", "K04", "G04", "L06", "G08", "K05", "K08", "H02"]};
+let wp='dark', tab='top', cur='K02', hideVeto=false;
+const picks = new Set();
+const allItems = [...DATA.keepers.map(k=>({...k, fam:'K9', votes:0, mean:null, j:[0,0,0,0], veto:false, flag:'', ref:k.note, desc:k.note})), ...DATA.items];
+const byId = Object.fromEntries(allItems.map(x=>[x.id, x]));
+const TABS = [
+  ['top','盲测 Top 10'],['sweep','4/4 全票 (5)'],['all','全部 48 新方案'],
+  ['G','G · 暗夜流金 (8)'],['H','H · 故障色散 (8)'],['I','I · 液态钛金 (8)'],
+  ['J','J · 丝滑彩带 (8)'],['K','K · 宝石饱和 (8)'],['L','L · 光学琉璃 (8)'],
+];
+const NB = [
+  ['相机','linear-gradient(135deg,#434857,#1d2028)',''],['地图','linear-gradient(135deg,#3fd68a,#1b88ff)',''],
+  ['相册','linear-gradient(135deg,#ffd35c,#ff5e7e)',''],['日历','linear-gradient(135deg,#fff,#e6ebf5)','19'],
+  ['天气','linear-gradient(135deg,#48b8ff,#1e6bff)',''],['备忘','linear-gradient(135deg,#ffe26a,#ffb833)',''],
+  ['音乐','linear-gradient(135deg,#ff4d6d,#ff2e55)',''],['消息','linear-gradient(135deg,#4be674,#16b850)',''],
+  ['邮件','linear-gradient(135deg,#2dbaff,#0e74ff)',''],['设置','linear-gradient(135deg,#8f98ab,#4e5668)',''],
+  ['时钟','linear-gradient(135deg,#181b22,#090a0d)',''],['钱包','linear-gradient(135deg,#20232b,#0f1116)',''],
+  ['指南针','linear-gradient(135deg,#2d313d,#11131a)',''],['播客','linear-gradient(135deg,#b45bff,#722ed1)',''],
+  ['健康','linear-gradient(135deg,#fff5f7,#ffe1e8)','♥'],
+];
+function renderKeepers(){
+  document.getElementById('keeperRow').innerHTML = DATA.keepers.map(k=>`<div class="k-card ${cur===k.id?'active':''}" data-id="${k.id}"><img src="${k.src}" alt="${k.id}"><b>${k.id}</b><small>${k.note}</small></div>`).join('');
+  document.querySelectorAll('.k-card').forEach(el=>el.onclick=()=>{cur=el.dataset.id;updateAll();});
+}
+function renderSim(){
+  document.getElementById('phone').className = 'phone ' + (wp==='dark'?'':wp);
+  const lbl = document.getElementById('appLabel').value.trim() || '探索';
+  const hg = document.getElementById('homeGrid'); hg.innerHTML=''; let ni=0;
+  for(let i=0;i<16;i++){
+    const d=document.createElement('div'); d.className='tile';
+    if(i===5) d.innerHTML=`<div class="ic focus"><img src="${byId[cur].src}" alt="${cur}"></div><div class="lbl">${lbl}</div>`;
+    else {const [nm,bg,tx]=NB[ni++%NB.length]; d.innerHTML=`<div class="ic" style="background:${bg};color:${tx==='♥'?'#ff3b5c':(tx?'#1e2433':'#fff')}">${tx}</div><div class="lbl">${nm}</div>`;}
+    hg.appendChild(d);
+  }
+  document.getElementById('dock').innerHTML = `<div class="ic" style="background:linear-gradient(135deg,#3cd66b,#13a84a)"></div><div class="ic"><img src="${byId[cur].src}" alt="${cur}"></div><div class="ic" style="background:linear-gradient(135deg,#36a8ff,#1e5bff)"></div><div class="ic" style="background:linear-gradient(135deg,#232630,#0f1116)"></div>`;
+  const it = byId[cur];
+  document.getElementById('dId').textContent = it.id;
+  const pill = document.getElementById('dPill');
+  if(it.fam==='K9'){pill.textContent='已锁定原版';pill.className='d-pill pk';}
+  else if(it.votes===4){pill.textContent=`4/4 全票 · ${it.mean.toFixed(2)}`;pill.className='d-pill p4';}
+  else if(it.veto){pill.textContent='撞脸/隐身预警';pill.className='d-pill pv';}
+  else if(it.votes>0){pill.textContent=`${it.votes}/4 上榜 · ${it.mean.toFixed(2)}`;pill.className='d-pill p3';}
+  else {pill.textContent='未入 Top 14';pill.className='d-pill';}
+  document.getElementById('dNm').textContent = it.name;
+  document.getElementById('dDesc').textContent = it.desc;
+  const jn=['ASO','Apple','Pro用户','VC'];
+  document.getElementById('dScores').innerHTML = it.fam==='K9'?'':it.j.map((v,i)=>`<div>${jn[i]}<b>${v?v.toFixed(1):'—'}</b></div>`).join('');
+  document.getElementById('dFlag').innerHTML = it.flag ? `<div class="${it.veto?'c-flag':'c-warn'}">${it.flag}</div>` : '';
+  const ds=document.getElementById('dStar');
+  ds.textContent=picks.has(cur)?'★ 已收藏此款':'☆ 收藏此款'; ds.className='btn btn-star'+(picks.has(cur)?' on':'');
+}
+function renderTabs(){
+  document.getElementById('tabs').innerHTML = TABS.map(([k,l])=>`<button class="tab ${tab===k?'on':''}" data-t="${k}">${l}</button>`).join('');
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{tab=b.dataset.t;renderTabs();renderGrid();});
+}
+function getList(){
+  let arr = tab==='top'?DATA.top10.map(id=>byId[id]):tab==='sweep'?DATA.items.filter(x=>x.votes===4):tab==='all'?DATA.items:DATA.items.filter(x=>x.fam===tab);
+  if(hideVeto) arr = arr.filter(x=>!x.veto);
+  return arr;
+}
+function renderGrid(){
+  document.getElementById('grid').innerHTML = getList().map(it=>{
+    const cls = ['card', cur===it.id?'active':'', it.votes===4?'sweep':'', it.veto?'veto':''].join(' ');
+    const badge = it.votes===4?'<span class="badge b4">4/4全票</span>':it.veto?'<span class="badge bv">撞脸/隐身</span>':it.votes>=3?`<span class="badge b3">${it.votes}/4票</span>`:'';
+    const sc = it.votes>0?`<span class="c-sc ${it.votes===4?'gold':''}">#${it.rank} · ${it.mean.toFixed(2)}</span>`:'<span class="c-sc" style="color:#6c7791">未入14</span>';
+    const fl = it.flag?`<div class="${it.veto?'c-flag':'c-warn'}">${it.flag}</div>`:'';
+    return `<div class="${cls}" data-id="${it.id}">${badge}<button class="star-btn ${picks.has(it.id)?'on':''}" data-star="${it.id}">${picks.has(it.id)?'★':'☆'}</button><img class="card-img" src="${it.src}" alt="${it.id}" loading="lazy"><div class="mini-row"><div class="mini dk"><img src="${it.src}" alt=""></div><div class="mini lt"><img src="${it.src}" alt=""></div></div><div class="c-meta"><span class="c-id">${it.id}</span>${sc}</div><div class="c-nm">${it.name}</div><div class="c-sub">${it.ref}</div>${fl}</div>`;
+  }).join('');
+  document.querySelectorAll('#grid .card').forEach(el=>el.onclick=(e)=>{if(e.target.dataset.star)return;cur=el.dataset.id;updateAll();});
+  document.querySelectorAll('[data-star]').forEach(b=>b.onclick=(e)=>{e.stopPropagation();const id=b.dataset.star;picks.has(id)?picks.delete(id):picks.add(id);updateAll();});
+}
+function updatePicksBar(){
+  const bar=document.getElementById('picksBar');
+  if(!picks.size){bar.classList.add('hide');return;}
+  bar.classList.remove('hide'); document.getElementById('picksTxt').textContent=`已选 ${picks.size} 款：${[...picks].join('、')}`;
+}
+function copyPicks(){
+  const arr=[...picks], txt=arr.length?`我从 V21 雕塑旗舰版终选台选中了：${arr.join('、')}`:`V21 当前预览：${cur}`;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  const t=document.getElementById('toast'); t.textContent='已复制：'+txt; t.className='toast show'; setTimeout(()=>t.className='toast',2200);
+}
+function updateAll(){renderKeepers();renderSim();renderGrid();updatePicksBar();}
+document.querySelectorAll('#wpSeg button').forEach(b=>b.onclick=()=>{wp=b.dataset.wp;document.querySelectorAll('#wpSeg button').forEach(x=>x.className=x===b?'on':'');renderSim();});
+document.getElementById('appLabel').oninput=renderSim;
+document.getElementById('hideVeto').onchange=(e)=>{hideVeto=e.target.checked;renderGrid();};
+document.getElementById('dStar').onclick=()=>{picks.has(cur)?picks.delete(cur):picks.add(cur);updateAll();};
+document.getElementById('dCopy').onclick=copyPicks;
+document.getElementById('picksCopy').onclick=copyPicks;
+renderTabs(); updateAll();
+</script>
+</body>
+</html>
