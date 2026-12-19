@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>V18 · 四大创意机构 × 消费者盲评突破终选台（124款全集高清版）</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#090d14;--panel:#111722;--card:#171f2e;--line:#263348;
+  --gold:#ebd2a4;--red:#d8452c;--ivory:#f4efe4;--muted:#93a5be;--cyan:#78c8e6;
+}
+body{background:var(--bg);color:var(--ivory);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Display","Helvetica Neue",sans-serif;min-height:100vh}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(11,15,22,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{font-size:18px;font-weight:700;letter-spacing:.3px;color:var(--ivory)}
+.brand p{font-size:12px;color:var(--gold);margin-top:3px}
+.navtabs{display:flex;gap:8px;flex-wrap:wrap}
+.ntab{border:1px solid var(--line);background:#151d2b;color:#c9d5e6;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:10px;cursor:pointer;transition:.15s}
+.ntab:hover{border-color:var(--gold);color:#fff}
+.ntab.active{background:linear-gradient(135deg,#ebd2a4,#d0ae74);color:#0f141e;border-color:transparent}
+.ntab.fav.active{background:linear-gradient(135deg,#e45b43,#c6351d);color:#fff}
+
+section{min-width:0}
+.layout{max-width:1660px;margin:0 auto;padding:20px 24px 60px;display:grid;grid-template-columns:1fr 330px;gap:22px;align-items:start}
+@media(max-width:1060px){.layout{grid-template-columns:1fr;padding:14px}.sidebar{position:static!important}}
+
+.banner{background:linear-gradient(135deg,#161f30,#101723);border:1px solid rgba(235,210,164,.35);border-radius:16px;padding:16px 20px;margin-bottom:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.bstat{background:rgba(10,14,22,.55);border:1px solid #222e42;border-radius:11px;padding:11px 13px}
+.bstat h3{font-size:11.5px;color:var(--gold);font-weight:700;margin-bottom:4px}
+.bstat p{font-size:11.5px;color:#b5c5db;line-height:1.45}
+
+.sec-h{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sec-h h2{font-size:16px;font-weight:700;color:var(--ivory)}
+.sec-h span{font-size:12px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;cursor:pointer;transition:.16s;position:relative;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:#536b90;transform:translateY(-2px)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(235,210,164,.42);background:#1c2638}
+.card.crown{border-color:rgba(216,69,44,.8)}
+.cvisual{display:flex;align-items:center;gap:12px}
+.sq{border-radius:22.5%;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.15);flex-shrink:0;background:#0d121a}
+.sq img{width:100%;height:100%;object-fit:cover;display:block}
+.pills48{display:flex;flex-direction:column;gap:6px}
+.p48{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.p48.dk{background:#080b10;border:1px solid #222d3e}
+.p48.lt{background:#f2f4f8;border:1px solid #d5dce6}
+.p48 .sq{width:34px;height:34px;box-shadow:0 2px 6px rgba(0,0,0,.28)}
+.ctitle{font-size:13.5px;font-weight:700;color:var(--ivory)}
+.cid{font-size:11px;font-weight:700;color:var(--gold);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.bdg{font-size:10.5px;padding:2px 7px;border-radius:6px;font-weight:700}
+.bdg.crown{background:var(--red);color:#fff}
+.bdg.gold{background:rgba(235,210,164,.2);color:var(--gold)}
+.bdg.cyan{background:rgba(120,200,230,.18);color:var(--cyan)}
+.bdg.r2{background:rgba(235,210,164,.14);color:#e6c992}
+.bdg.old{background:#202938;color:#8a9cb5}
+.cdesc{font-size:11.5px;color:#a5b6ce;line-height:1.45}
+.cverdict{font-size:11px;color:var(--gold);line-height:1.4;background:rgba(10,14,22,.45);border-radius:8px;padding:6px 8px}
+.fbtn{position:absolute;top:11px;right:11px;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(9,13,20,.72);color:#8fa2bd;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.fbtn.on{background:var(--red);color:#fff;border-color:transparent}
+
+/* Left-Original -> Right-ALL-Variants Matrix */
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;overflow:hidden}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;background:#131a27;border-bottom:1px solid #222e42}
+.mhead h3{font-size:14px;font-weight:700}
+.mhead span{font-size:12px;color:var(--gold)}
+.mbody{display:flex;align-items:stretch}
+.morig{width:142px;flex-shrink:0;padding:14px 10px;background:#0e141f;border-right:2px solid rgba(235,210,164,.48);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;cursor:pointer;text-align:center}
+.morig:hover{background:#151e2e}
+.morig.sel{box-shadow:inset 0 0 0 2px var(--gold)}
+.morig .olbl{font-size:12px;font-weight:700;color:var(--gold)}
+.morig .osub{font-size:10.5px;color:var(--muted)}
+.mstrip{flex:1;min-width:0;display:flex;gap:10px;padding:12px 14px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#3a4c6a transparent}
+.mstrip::-webkit-scrollbar{height:7px}
+.mstrip::-webkit-scrollbar-thumb{background:#3a4c6a;border-radius:4px}
+.vc{width:118px;flex-shrink:0;background:#111722;border:1px solid #243146;border-radius:12px;padding:9px 7px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;position:relative;transition:.13s}
+.vc:hover{border-color:#607ba3;transform:translateY(-1px)}
+.vc.v18{background:#1a2234;border-color:rgba(235,210,164,.55)}
+.vc.crown{border-color:var(--red)}
+.vc.sel{border-color:var(--gold);box-shadow:0 0 0 2px rgba(235,210,164,.45);background:#202b40}
+.vc .vid{font-size:11px;font-weight:700;color:var(--ivory);text-align:center}
+.vc.v18 .vid{color:var(--gold)}
+.vc .vsh{font-size:10.5px;color:#9eb0c8;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
+.vc .fbtn{width:22px;height:22px;font-size:11px;top:5px;right:5px}
+
+/* Sticky Right iPhone 16 Pro Simulator */
+.sidebar{position:sticky;top:86px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sctrl{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.pills{display:flex;gap:5px}
+.pill{border:1px solid var(--line);background:#172132;color:#b8c7dc;font-size:11.5px;font-weight:600;padding:5px 9px;border-radius:8px;cursor:pointer}
+.pill.on{background:var(--gold);color:#0f141e;border-color:transparent}
+.namein{width:76px;background:#0d131d;border:1px solid var(--line);color:var(--ivory);font-size:11.5px;padding:5px 7px;border-radius:8px;text-align:center}
+
+.phone-box{display:flex;justify-content:center}
+.phone{width:258px;height:386px;border-radius:38px;border:5px solid #2b3648;box-shadow:0 16px 38px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.12);padding:13px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;transition:background .25s}
+.phone.dark{background:radial-gradient(circle at 24% 18%,#294068 0%,#121b2d 52%,#080c14 100%);color:#f4f7fb}
+.phone.light{background:linear-gradient(160deg,#dce8f8 0%,#f2ece3 54%,#e7d6c6 100%);color:#141a24}
+.pstatus{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;padding:0 6px}
+.island{width:72px;height:18px;background:#05070a;border-radius:12px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px 8px;margin-top:6px}
+.papp{display:flex;flex-direction:column;align-items:center;gap:4px}
+.papp .plbl{font-size:10px;font-weight:600;max-width:52px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.phone.light .papp .plbl{text-shadow:none;color:#1b222e}
+.dummy{width:46px;height:46px;border-radius:22.5%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;color:#fff;box-shadow:0 3px 9px rgba(0,0,0,.28)}
+.pdock{height:60px;border-radius:18px;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-around;padding:0 10px}
+.phone.light .pdock{background:rgba(255,255,255,.55)}
+
+.insp{background:#0d131d;border:1px solid #222f43;border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.insp-h{display:flex;align-items:center;gap:10px}
+.insp-t{font-size:13.5px;font-weight:700;color:var(--gold)}
+.insp-s{font-size:11px;color:var(--cyan);margin-top:2px}
+.insp-p{font-size:12px;color:#b8c7dc;line-height:1.5}
+.actbtn{width:100%;border:none;border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;cursor:pointer}
+.actbtn.gold{background:var(--gold);color:#0f141e}
+.actbtn.red{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand">
+    <h1>V18 · 四大创意机构 × 消费者盲评突破终选台（124款全集高清版）</h1>
+    <p>16款全新原创突破 + 9大现有模板29款V18深度升级 + 79款历史变体零删减保留 · 点击任意图标即时真机上屏</p>
+  </div>
+  <nav class="navtabs" id="navtabs"></nav>
+</header>
+
+<main class="layout">
+  <section>
+    <div class="banner">
+      <div class="bstat"><h3>🏛 4 家顶级创意机构联合诊断</h3><p>Pentagram × Wolff Olins、LoveFrom × Linear、COLLINS × Koto + 消费者组、TE × Dumbar × 原研哉深度审读真实产品后共创。</p></div>
+      <div class="bstat"><h3>🧪 4 位独立暗盒盲评 (B01–B45)</h3><p>品牌总监、Apple工艺评委、Z世代旅拍用户、80-App主流投资人打乱暗盒盲评：#1 <b>S01B-V18-1 (9.76)</b>、#2 <b>NEW-14 (9.34)</b>、#3 <b>NEW-06 (9.14)</b>。</p></div>
+      <div class="bstat"><h3>📐 左原版 → 右全变体零删减</h3><p>保留全部 79 款历史变体并在每行最前高亮追加 V18 新突破；00A 按要求保持原版不做优化。</p></div>
+    </div>
+    <div id="stage"></div>
+  </section>
+
+  <aside class="sidebar">
+    <div class="sctrl">
+      <div class="pills">
+        <button class="pill on" id="wpDark" onclick="setWp('dark')">深色壁纸</button>
+        <button class="pill" id="wpLight" onclick="setWp('light')">浅色壁纸</button>
+        <button class="pill on" id="cmpBtn" onclick="toggleCmp()">原版对照</button>
+      </div>
+      <input class="namein" id="appLabel" value="探索" oninput="renderPhone()"/>
+    </div>
+    <div class="phone-box">
+      <div class="phone dark" id="phone">
+        <div class="pstatus"><span>9:41</span><div class="island"></div><span>5G</span></div>
+        <div class="pgrid" id="pgrid"></div>
+        <div class="pdock" id="pdock"></div>
+      </div>
+    </div>
+    <div class="insp" id="insp"></div>
+  </aside>
+</main>
+
+<script>
+const DATA = {"new_originals":[{"id":"NEW-14","title_zh":"临门红点取景器","title_en":"The Threshold Viewfinder","agency":"Teenage Engineering","score":9.34,"votes":4,"crowns":2,"badge":"👑全票封神 9.34","btype":"crown","desc":"喷砂钛灰机身上偏心内凹3:2光学取景窗，一颗高光凸起朱砂红实体点直接骑跨金属窗框——一半在现实、一半已在远方。","verdict_zh":"[Brand Director] 拉丝金属取景窗盛放地平线+朱红快门点，博朗与徕卡级永恒器物感，48px识别力全场断层第一。","all_comments":["[Brand Director] 拉丝金属取景窗盛放地平线+朱红快门点，博朗与徕卡级永恒器物感，48px识别力全场断层第一。","[Apple Craft Judge] 纯粹Dieter Rams/Leica喷砂铝合金一体化机身，CNC取景窗+哑光红快门+Contact AO，深浅壁纸48px双冠王。","[Gen-Z Travel Consumer] Teenage Engineering工业风太时髦！哑光银机身+落日小窗+立体朱红快门键。","[Mass Consumer & Investor] 拉丝银极简机身+日落取景窗+朱红快门键，Dieter Rams工业风在满屏扁平图标里极抓眼。"],"img":"./logo_v18/new_14.webp"},{"id":"NEW-06","title_zh":"象牙拍立得之窗","title_en":"The Living Field-Frame","agency":"LoveFrom","score":9.14,"votes":4,"crowns":1,"badge":"👑全票封神 9.14","btype":"crown","desc":"MockLife 标志性窄白边拍立得升格为深凹立体天窗，窗内逆光雪峰闪耀，右下跨边压印饱满无字朱砂双环波浪邮戳。","verdict_zh":"[Brand Director] 美术馆装裱级窄白边雪山配朱砂波浪邮戳，实体收藏质感极佳。","all_comments":["[Brand Director] 美术馆装裱级窄白边雪山配朱砂波浪邮戳，实体收藏质感极佳。","[Apple Craft Judge] 画廊级45度斜切厚卡纸装裱锐利雪山，跨坡朱红邮戳真实压边光影。","[Gen-Z Travel Consumer] 美术馆画框奶油白底配清晰雪山+右下克制朱砂邮戳直接戳中魂，放iPhone第一屏绝配。","[Mass Consumer & Investor] 装裱画框雪山照叠加朱红邮戳，产品意思一秒明了，画廊纪念品质感好。"],"img":"./logo_v18/new_06.webp"},{"id":"NEW-01","title_zh":"现场之窗","title_en":"The Living Aperture","agency":"Pentagram","score":8.97,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.97","btype":"gold","desc":"微微倾斜的棉白拍立得取景框关不住真实世界的晨光，温暖地球地平光直接溢出框外，一点朱砂测光点定格此刻记忆。","verdict_zh":"[Brand Director] 微倾窄白边拍立得把地球地平线收进掌心，活地球与带回纪念合二为一，48px双桌面皆如宝石。","all_comments":["[Brand Director] 微倾窄白边拍立得把地球地平线收进掌心，活地球与带回纪念合二为一，48px双桌面皆如宝石。","[Apple Craft Judge] 微倾白框拍立得浮于深邃底面，48px毫秒级辨识且零杂讯，同时命中地球+拍立得。","[Mass Consumer & Investor] 把地球拍成拍立得带回来的直觉极佳，白框加弧形日出地平线48px极易辨认。"],"img":"./logo_v18/new_01.webp"},{"id":"NEW-10","title_zh":"活着的拍立得·朱红邮戳","title_en":"The Living Polaroid Stamp","agency":"COLLINS × Koto","score":8.97,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.97","btype":"gold","desc":"京都暮蓝底上微倾7°的棉白拍立得，雪峰竟然冲破白边跃出画外（3D破框），右下角盖着温润无字朱砂圆戳。","verdict_zh":"[Brand Director] 斜置雪山拍立得叠加朱砂邮戳，精准命中产品纪念闭环，48px深蓝底极清亮。","all_comments":["[Brand Director] 斜置雪山拍立得叠加朱砂邮戳，精准命中产品纪念闭环，48px深蓝底极清亮。","[Gen-Z Travel Consumer] 最直给讨喜的产品表达！深蓝底微斜雪山拍立得+朱砂邮戳，一秒懂漫步实景+纪念。","[Mass Consumer & Investor] 全场产品心智命中率最高：深蓝底微倾雪山纪念照+朱红邮戳，下载转化极强。"],"img":"./logo_v18/new_10.webp"},{"id":"NEW-08","title_zh":"时空折光门","title_en":"The Refracted Threshold","agency":"LoveFrom","score":8.74,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.74","btype":"gold","desc":"詹姆斯·特瑞尔式黑曜石拱门，真实黄金时刻晨光如光毯般倾泻到你脚下石面，一步跨过即抵京都、珠峰或佩特拉。","verdict_zh":"[Brand Director] 暗调空间尽头金色晨光拱门，诗意传递推门步入异地实景。","all_comments":["[Brand Director] 暗调空间尽头金色晨光拱门，诗意传递推门步入异地实景。","[Gen-Z Travel Consumer] 电影海报级光影氛围！暗调拱门透出温柔晨光，暗黑高级感拉满必放首屏。","[Mass Consumer & Investor] 暗室望向阳光的拱门意象克制高级，48px中心高光穿透力强。"],"img":"./logo_v18/new_08.webp"},{"id":"NEW-09","title_zh":"地平线上的光门","title_en":"The Horizon Door","agency":"COLLINS × Koto","score":8.57,"votes":2,"crowns":1,"badge":"✨2/4好评 8.57","btype":"cyan","desc":"暮蓝玫金天际线上敞开28°的拱门，门内亮着晴朗冰蓝雪峰，暖金光毯向指尖倾泻而来，极具点按魔力。","verdict_zh":"[Gen-Z Travel Consumer] 小红书最爱的蓝调时刻+落日橘粉配色！发光任意门投下金色小径，浪漫逃离感极强。","all_comments":["[Gen-Z Travel Consumer] 小红书最爱的蓝调时刻+落日橘粉配色！发光任意门投下金色小径，浪漫逃离感极强。","[Mass Consumer & Investor] 一秒看懂随时瞬移走进全球实景！暮光紫橙+发光拱门与金色光毯，48px如宝石般跳脱。"],"img":"./logo_v18/new_09.webp"},{"id":"NEW-05","title_zh":"光圈地平线","title_en":"The Aperture Horizon","agency":"LoveFrom","score":8.04,"votes":2,"crowns":1,"badge":"✨2/4好评 8.04","btype":"cyan","desc":"哑光黑曜钛徕卡镜筒配45°拉丝砂金倒角，凸面蓝宝石镜片深处映出澄澈雪山黄金地平线，2点位朱砂红漆点凝聚旅拍仪式感。","verdict_zh":"[Apple Craft Judge] Leica/Halide级黑阳极+拉丝黄铜镜筒，弧面镀膜镜片折射雪山与金色地平线。","all_comments":["[Apple Craft Judge] Leica/Halide级黑阳极+拉丝黄铜镜筒，弧面镀膜镜片折射雪山与金色地平线。","[Gen-Z Travel Consumer] 质感极精致的黑金相机镜头，镜片里清晰映出日落雪山，出片专业度拉满。"],"img":"./logo_v18/new_05.webp"},{"id":"NEW-15","title_zh":"90° 穿屏折痕","title_en":"The 90° Dimension Fold","agency":"Studio Dumbar","score":8.03,"votes":1,"crowns":0,"badge":"V18新 · 8.0","btype":"r2","desc":"二维黑曜屏幕平面在中线骤然90°折入右侧暖白三维透视地面，朱砂砂金轨迹击中折痕后一头扎向远方地平线。","verdict_zh":"[Brand Director] 黑白对半配朱红金线折出地平线，纯正瑞士现代主义大师级标志。","all_comments":["[Brand Director] 黑白对半配朱红金线折出地平线，纯正瑞士现代主义大师级标志。"],"img":"./logo_v18/new_15.webp"},{"id":"NEW-11","title_zh":"掌中折纸山海","title_en":"The Pop-Up Horizon Fold","agency":"COLLINS × Koto","score":7.95,"votes":1,"crowns":0,"badge":"V18新 · 8.0","btype":"r2","desc":"Airbnb/Figma级超级图形：暖棉白底上珊瑚橙与冰川青折纸双翼如立体旅行书展开，中间托起一轮暖沙金朝阳。","verdict_zh":"[Mass Consumer & Investor] 纯正十亿美元消费大厂超符号：珊瑚红与冰川青折纸山谷托起旭日，48px锐度拉满。","all_comments":["[Mass Consumer & Investor] 纯正十亿美元消费大厂超符号：珊瑚红与冰川青折纸山谷托起旭日，48px锐度拉满。"],"img":"./logo_v18/new_11.webp"},{"id":"NEW-07","title_zh":"随身罗盘石","title_en":"The Pocket Meridian Stone","agency":"LoveFrom","score":7.9,"votes":1,"crowns":0,"badge":"V18新 · 7.9","btype":"r2","desc":"CNC黑曜石凹碗与充液蓝宝石表镜之下，38°蓄势待发的朱砂×暖沙金双面棱切磁针投出悬浮清影，随时指向下一段远行。","verdict_zh":"[Apple Craft Judge] 哑光黑曜石内凹表盘配红银立体指针，48px干净利落。","all_comments":["[Apple Craft Judge] 哑光黑曜石内凹表盘配红银立体指针，48px干净利落。"],"img":"./logo_v18/new_07.webp"},{"id":"NEW-03","title_zh":"立体山河戳","title_en":"The Relief Stamp","agency":"Pentagram","score":7.85,"votes":1,"crowns":0,"badge":"V18新 · 7.8","btype":"r2","desc":"5层建筑感棉白素瓷等高浮雕，一条真正可步行穿行的蜿蜒峡谷小径直抵一枚高亮朱砂方瓷印，串联步行与邮戳留念。","verdict_zh":"[Brand Director] 米白立体等高线肌理点缀朱砂方印，兼具京都美学与地理叙事。","all_comments":["[Brand Director] 米白立体等高线肌理点缀朱砂方印，兼具京都美学与地理叙事。"],"img":"./logo_v18/new_03.webp"},{"id":"NEW-04","title_zh":"穿界日食门","title_en":"The Eclipse Portal","agency":"Pentagram","score":7.6,"votes":0,"crowns":0,"badge":"V18新突破","btype":"r2","desc":"偏心黑曜玄武岩圆盘掩映冰蓝至暖沙金破晓裂隙，45°光学棱镜切面象征拨动地球后瞬时穿越次元边界。","verdict_zh":"4家机构新鲜突破变体（Pentagram）。","all_comments":[],"img":"./logo_v18/new_04.webp"},{"id":"NEW-12","title_zh":"双镜小山灵","title_en":"The Wonder-Seeker Companion","agency":"Koto × Nintendo","score":7.6,"votes":0,"crowns":0,"badge":"V18新突破","btype":"r2","desc":"纪念碑谷级素瓷雪峰云灵角色，佩戴复古黄铜护目镜——左镜映出珊瑚日出山峰，右镜映出极地极光冰蓝。","verdict_zh":"4家机构新鲜突破变体（Koto × Nintendo）。","all_comments":[],"img":"./logo_v18/new_12.webp"},{"id":"NEW-13","title_zh":"地平线匙孔","title_en":"The Horizon Keyhole","agency":"Kenya Hara × Dumbar","score":7.6,"votes":1,"crowns":0,"badge":"V18新 · 7.6","btype":"r2","desc":"博物馆级双色视觉双关：62%暖棉纸天空配38%黑曜大地，一眼看是解锁秘境的钥匙孔，再看是通往旭日地平线的漫步长路。","verdict_zh":"[Brand Director] 极简黑白负空间构图，白色透视步道直抵黑色圆门，零渐变小尺寸无敌。","all_comments":["[Brand Director] 极简黑白负空间构图，白色透视步道直抵黑色圆门，零渐变小尺寸无敌。"],"img":"./logo_v18/new_13.webp"},{"id":"NEW-02","title_zh":"此刻在此","title_en":"The Standing Shadow","agency":"Pentagram","score":7.2,"votes":0,"crowns":0,"badge":"V18新突破","btype":"r2","desc":"拒绝上帝视角旁观：唯一极简行者立于黄金分割地球雪脊之上，拉出修长暖金透视长影，宣告「你正身在现场」。","verdict_zh":"4家机构新鲜突破变体（Pentagram）。","all_comments":[],"img":"./logo_v18/new_02.webp"},{"id":"NEW-16","title_zh":"游离之影 / 异地日晷","title_en":"The Displaced Shadow","agency":"Kenya Hara","score":6.8,"votes":0,"crowns":0,"badge":"V18新突破","btype":"r2","desc":"原研哉式诗意留白：实心黑曜圆球静浮左上，它的赤金透明长影却跨越极细地平弧落在万里之外，诠释「身在此处，影在异境」。","verdict_zh":"4家机构新鲜突破变体（Kenya Hara）。","all_comments":[],"img":"./logo_v18/new_16.webp"}],"top_leaderboard":[{"id":"S01B-V18-1","parent":"S01-B","title_zh":"纯纸卷角破晓渊","agency":"Kenya Hara × Turrell","score":9.76,"votes":4,"crowns":3,"badge":"👑全票封神 9.76","btype":"crown","desc":"彻底消灭素材风景贴图！厚磅暖棉纸大幅斜卷45%，露出纯黑曜宇宙与一道冰蓝至暖金的地球破晓弧光反照纸背。","verdict_zh":"[Brand Director] 轻掀温润纸页一角露出宇宙级地球晨光，殿堂级平面张力。","img":"./logo_v18/s01b_v18_1.webp"},{"id":"NEW-14","parent":"NEW","title_zh":"临门红点取景器","agency":"Teenage Engineering","score":9.34,"votes":4,"crowns":2,"badge":"👑全票封神 9.34","btype":"crown","desc":"喷砂钛灰机身上偏心内凹3:2光学取景窗，一颗高光凸起朱砂红实体点直接骑跨金属窗框——一半在现实、一半已在远方。","verdict_zh":"[Brand Director] 拉丝金属取景窗盛放地平线+朱红快门点，博朗与徕卡级永恒器物感，48px识别力全场断层第一。","img":"./logo_v18/new_14.webp"},{"id":"NEW-06","parent":"NEW","title_zh":"象牙拍立得之窗","agency":"LoveFrom","score":9.14,"votes":4,"crowns":1,"badge":"👑全票封神 9.14","btype":"crown","desc":"MockLife 标志性窄白边拍立得升格为深凹立体天窗，窗内逆光雪峰闪耀，右下跨边压印饱满无字朱砂双环波浪邮戳。","verdict_zh":"[Brand Director] 美术馆装裱级窄白边雪山配朱砂波浪邮戳，实体收藏质感极佳。","img":"./logo_v18/new_06.webp"},{"id":"NEW-01","parent":"NEW","title_zh":"现场之窗","agency":"Pentagram","score":8.97,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.97","btype":"gold","desc":"微微倾斜的棉白拍立得取景框关不住真实世界的晨光，温暖地球地平光直接溢出框外，一点朱砂测光点定格此刻记忆。","verdict_zh":"[Brand Director] 微倾窄白边拍立得把地球地平线收进掌心，活地球与带回纪念合二为一，48px双桌面皆如宝石。","img":"./logo_v18/new_01.webp"},{"id":"NEW-10","parent":"NEW","title_zh":"活着的拍立得·朱红邮戳","agency":"COLLINS × Koto","score":8.97,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.97","btype":"gold","desc":"京都暮蓝底上微倾7°的棉白拍立得，雪峰竟然冲破白边跃出画外（3D破框），右下角盖着温润无字朱砂圆戳。","verdict_zh":"[Brand Director] 斜置雪山拍立得叠加朱砂邮戳，精准命中产品纪念闭环，48px深蓝底极清亮。","img":"./logo_v18/new_10.webp"},{"id":"D02-V18-1","parent":"D02","title_zh":"冠蓝狮雪峰表盘","agency":"LoveFrom × Horology","score":8.95,"votes":4,"crowns":0,"badge":"🏆4/4推荐 8.95","btype":"gold","desc":"下沉黑曜表圈内置拉丝沙金×玑镂雪白马特洪峰浮雕，下映镜面黑曜水波与唯一一颗高光朱砂大明火珐琅太阳。","verdict_zh":"[Brand Director] 深黑金属取景环框住雪峰与朱红红日，微型实景箱庭感强。","img":"./logo_v18/d02_v18_1.webp"},{"id":"NEW-08","parent":"NEW","title_zh":"时空折光门","agency":"LoveFrom","score":8.74,"votes":3,"crowns":1,"badge":"🏆3/4推荐 8.74","btype":"gold","desc":"詹姆斯·特瑞尔式黑曜石拱门，真实黄金时刻晨光如光毯般倾泻到你脚下石面，一步跨过即抵京都、珠峰或佩特拉。","verdict_zh":"[Brand Director] 暗调空间尽头金色晨光拱门，诗意传递推门步入异地实景。","img":"./logo_v18/new_08.webp"},{"id":"S16-V18-1","parent":"S16","title_zh":"孔版印护照邮戳","agency":"Kenya Hara × Dumbar","score":8.6,"votes":3,"crowns":0,"badge":"🏆3/4推荐 8.60","btype":"gold","desc":"厚磅暖棉纸上朱砂红圆章与三道破出右缘的普鲁士靛蓝等高波纹，真实Risograph双滚筒叠印暗梅紫微错位。","verdict_zh":"[Brand Director] 米白纸底上朱砂同心邮戳与靛蓝波浪邮痕交错，高端旅行出版物气场。","img":"./logo_v18/s16_v18_1.webp"},{"id":"NEW-09","parent":"NEW","title_zh":"地平线上的光门","agency":"COLLINS × Koto","score":8.57,"votes":2,"crowns":1,"badge":"✨2/4好评 8.57","btype":"cyan","desc":"暮蓝玫金天际线上敞开28°的拱门，门内亮着晴朗冰蓝雪峰，暖金光毯向指尖倾泻而来，极具点按魔力。","verdict_zh":"[Gen-Z Travel Consumer] 小红书最爱的蓝调时刻+落日橘粉配色！发光任意门投下金色小径，浪漫逃离感极强。","img":"./logo_v18/new_09.webp"},{"id":"C03-V18-3","parent":"C03","title_zh":"陶瓷日出水晶球","agency":"COLLINS × LoveFrom","score":8.54,"votes":2,"crowns":1,"badge":"✨2/4好评 8.54","btype":"cyan","desc":"博物馆棉象牙素瓷浅碟承托高折光水晶球，球内折射金色晨曦雪峰并在瓷碟上洒下流动琥珀焦散光池。","verdict_zh":"[Apple Craft Judge] 全场光学材质巅峰：哑光象牙瓷凹碟托起实心水晶球与瓷面金色折射焦散。","img":"./logo_v18/c03_v18_3.webp"},{"id":"D02-V18-3","parent":"D02","title_zh":"掐丝景泰蓝孤峰","agency":"Pentagram × COLLINS","score":8.52,"votes":3,"crowns":0,"badge":"🏆3/4推荐 8.52","btype":"gold","desc":"深岩板海军蓝上仅矗立一座不对称安塞尔·亚当斯式孤峰：珊瑚金受光面×午夜靛背光面，极细沙金掐丝切分。","verdict_zh":"[Brand Director] 日照金山马特洪峰配细腻金线在深夜蓝底雕塑感惊人。","img":"./logo_v18/d02_v18_3.webp"},{"id":"S02-V18-2","parent":"S02","title_zh":"徕卡双镜光学腔","agency":"LoveFrom × TE","score":8.18,"votes":2,"crowns":0,"badge":"✨2/4好评 8.18","btype":"cyan","desc":"CNC黑曜钛底板配45°砂金倒角8字腔体，嵌两枚凸面蓝宝石镜片（左暮蓝AR镀膜/右雪山暖金焦散）+2点位徕卡朱红点。","verdict_zh":"[Apple Craft Judge] 哑光碳黑Leica M双黄铜环双目立体光学镜头，冷暖镀膜对照+右上经典红点。","img":"./logo_v18/s02_v18_2.webp"},{"id":"NEW-05","parent":"NEW","title_zh":"光圈地平线","agency":"LoveFrom","score":8.04,"votes":2,"crowns":1,"badge":"✨2/4好评 8.04","btype":"cyan","desc":"哑光黑曜钛徕卡镜筒配45°拉丝砂金倒角，凸面蓝宝石镜片深处映出澄澈雪山黄金地平线，2点位朱砂红漆点凝聚旅拍仪式感。","verdict_zh":"[Apple Craft Judge] Leica/Halide级黑阳极+拉丝黄铜镜筒，弧面镀膜镜片折射雪山与金色地平线。","img":"./logo_v18/new_05.webp"},{"id":"NEW-15","parent":"NEW","title_zh":"90° 穿屏折痕","agency":"Studio Dumbar","score":8.03,"votes":1,"crowns":0,"badge":"V18新 · 8.0","btype":"r2","desc":"二维黑曜屏幕平面在中线骤然90°折入右侧暖白三维透视地面，朱砂砂金轨迹击中折痕后一头扎向远方地平线。","verdict_zh":"[Brand Director] 黑白对半配朱红金线折出地平线，纯正瑞士现代主义大师级标志。","img":"./logo_v18/new_15.webp"},{"id":"NEW-11","parent":"NEW","title_zh":"掌中折纸山海","agency":"COLLINS × Koto","score":7.95,"votes":1,"crowns":0,"badge":"V18新 · 8.0","btype":"r2","desc":"Airbnb/Figma级超级图形：暖棉白底上珊瑚橙与冰川青折纸双翼如立体旅行书展开，中间托起一轮暖沙金朝阳。","verdict_zh":"[Mass Consumer & Investor] 纯正十亿美元消费大厂超符号：珊瑚红与冰川青折纸山谷托起旭日，48px锐度拉满。","img":"./logo_v18/new_11.webp"},{"id":"C03-V18-2","parent":"C03","title_zh":"牛眼光学水准仪","agency":"Teenage Engineering","score":7.92,"votes":1,"crowns":0,"badge":"V18新 · 7.9","btype":"r2","desc":"暖棉象牙底嵌枪灰表圈，深北冰洋蓝液面中悬浮一颗略偏心的立体晶透水泡与极细朱砂准星，赋予鲜活物理重力感。","verdict_zh":"[Apple Craft Judge] 温润哑光骨瓷底板深嵌蓝宝石水准镜组，高饱和钴蓝镜心吸睛。","img":"./logo_v18/c03_v18_2.webp"},{"id":"NEW-07","parent":"NEW","title_zh":"随身罗盘石","agency":"LoveFrom","score":7.9,"votes":1,"crowns":0,"badge":"V18新 · 7.9","btype":"r2","desc":"CNC黑曜石凹碗与充液蓝宝石表镜之下，38°蓄势待发的朱砂×暖沙金双面棱切磁针投出悬浮清影，随时指向下一段远行。","verdict_zh":"[Apple Craft Judge] 哑光黑曜石内凹表盘配红银立体指针，48px干净利落。","img":"./logo_v18/new_07.webp"},{"id":"NEW-03","parent":"NEW","title_zh":"立体山河戳","agency":"Pentagram","score":7.85,"votes":1,"crowns":0,"badge":"V18新 · 7.8","btype":"r2","desc":"5层建筑感棉白素瓷等高浮雕，一条真正可步行穿行的蜿蜒峡谷小径直抵一枚高亮朱砂方瓷印，串联步行与邮戳留念。","verdict_zh":"[Brand Director] 米白立体等高线肌理点缀朱砂方印，兼具京都美学与地理叙事。","img":"./logo_v18/new_03.webp"}],"rows":[{"tmpl":"S02","title":"S02 · 一笔无限地球环（新增5款光学/器物突破 + 保留全部37款）","orig":{"id":"ORIG_S02","label":"S02 原版","sub":"原版占比39%","img":"./logo_v5/s02_fluid_glyph_loop.webp"},"v18_count":5,"variants":[{"id":"S02-V18-2","grp":"v18","short":"徕卡双镜光学腔","badge":"✨2/4好评 8.18","btype":"cyan","score":8.18,"votes":2,"crowns":0,"agency":"LoveFrom × TE","desc":"CNC黑曜钛底板配45°砂金倒角8字腔体，嵌两枚凸面蓝宝石镜片（左暮蓝AR镀膜/右雪山暖金焦散）+2点位徕卡朱红点。 | 盲评：[Apple Craft Judge] 哑光碳黑Leica M双黄铜环双目立体光学镜头，冷暖镀膜对照+右上经典红点。","img":"./logo_v18/s02_v18_2.webp"},{"id":"S02-V18-1","grp":"v18","short":"23.4°太阳日行迹","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"告别对称Meta无限环！改用地球真实23.4°倾斜非对称太阳日行迹8字，冰川暮蓝钛翻转暖沙金黄铜，中腰镶朱砂坐标点。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/s02_v18_1.webp"},{"id":"S02-V18-3","grp":"v18","short":"有田白瓷嵌漆盘","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"LoveFrom × Kenya Hara","desc":"窑烧博物馆象牙白瓷盘保留S02圆盘基因，深凹纯黑8字轨道中心架起高光朱砂大漆立交桥并投下锐利接触阴影。 | 盲评：4家机构新鲜突破变体（LoveFrom × Kenya Hara）。","img":"./logo_v18/s02_v18_3.webp"},{"id":"S02-V18-5","grp":"v18","short":"暮蓝破晓双界镜","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"COLLINS × Koto","desc":"温润棉象牙哑光陶底上，深暮靛蓝与破晓珊瑚琥珀厚切玻璃环温柔交叠，中央透出暖桃金混色焦散+右上朱砂小星点。 | 盲评：4家机构新鲜突破变体（COLLINS × Koto）。","img":"./logo_v18/s02_v18_5.webp"},{"id":"S02-V18-4","grp":"v18","short":"高折铅晶焦散环","badge":"V18新突破","btype":"r2","score":6.8,"votes":0,"crowns":0,"agency":"LoveFrom × Linear","desc":"零实色填充！高折射透明光学铅晶8字环落在微车削黑曜石盘上，纯靠菲涅尔边缘高光与投影在暗盘上的暖沙金焦散勾勒轮廓。 | 盲评：4家机构新鲜突破变体（LoveFrom × Linear）。","img":"./logo_v18/s02_v18_4.webp"},{"id":"S02-G01","grp":"geo","short":"φ²:φ:1黄金纯线","badge":"黄金基准","btype":"gold","desc":"严格遵循 R:d:r = φ²:φ:1 (d+r=R 严格内切，公切角 38.17°) 纯数学重建，占比 72%，48px 极清。","img":"./logo_v17/s02_g01.webp"},{"id":"S02-G02","grp":"geo","short":"中心光学穿插","badge":"穿插拓扑","btype":"gold","desc":"在严格 φ²:φ:1 几何中心引入瑞士光学留白断口，零渐变呈现上下穿插空间感。","img":"./logo_v17/s02_g02.webp"},{"id":"S02-G03","grp":"geo","short":"23.4°地轴倾环","badge":"图案变化","btype":"cyan","desc":"将内环旋转至地球真实地轴倾角 23.4° 并做中心穿插，从静态符号升维为动态行星运转。","img":"./logo_v17/s02_g03.webp"},{"id":"S02-G04","grp":"geo","short":"光学变宽缎带","badge":"线条美学","btype":"cyan","desc":"借鉴 Airbnb/Meta 光学收细法：交叉口收窄至 42px 防糊团，外弧舒展至 76px 富有张力。","img":"./logo_v17/s02_g04.webp"},{"id":"S02-G05","grp":"geo","short":"破界敞口入口","badge":"图案变化","btype":"gold","desc":"外环对称开启两处 55° 呼吸入口直通内部无限环，象征「跨入真实世界」，辨识度极强且零撞脸。","img":"./logo_v17/s02_g05.webp"},{"id":"S02-G06","grp":"geo","short":"黄金双环透镜","badge":"图案变化","btype":"cyan","desc":"用两个与外圆内切的 φ 黄金圆互锁交汇出中央视界透镜（Vesica Portal），建筑级极简秩序。","img":"./logo_v17/s02_g06.webp"},{"id":"S02-G07","grp":"geo","short":"苹果超椭圆同构","badge":"图案变化","btype":"cyan","desc":"外环采用与 iOS 图标外框同构的超椭圆曲线（n=3.2），与系统桌面融为原生旗舰气场。","img":"./logo_v17/s02_g07.webp"},{"id":"S02-G08","grp":"geo","short":"实心负空间雕切","badge":"图底反转","btype":"gold","desc":"Spotify/Beats 实心标法：76% 实心圆盘中干净雕出 15° 倾斜黄金无限穿插负空间，小图杀手。","img":"./logo_v17/s02_g08.webp"},{"id":"S02-G09","grp":"geo","short":"偏心经纬双轨","badge":"图案变化","btype":"cyan","desc":"在黄金无限环背后叠加一条浅色经线椭圆，用纯 2D 瑞士线条瞬间勾出 3D 球体体积感。","img":"./logo_v17/s02_g09.webp"},{"id":"S02-G10","grp":"geo","short":"120°三叶空间结","badge":"升维图案","btype":"gold","desc":"OpenAI×S02 升维演进：二叶 ∞ 升级为 120° 光学居中三叶循环结，彻底摆脱 Meta 雷同风险。","img":"./logo_v17/s02_g10.webp"},{"id":"S02-P01","grp":"cmf","short":"苹果液态玻璃环","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G02 数学坐标！iOS 26 液态玻璃折射与冰蓝边缘高光，零线条畸变。","img":"./logo_v17/s02_p01.webp"},{"id":"S02-P02","grp":"cmf","short":"徕卡CNC原色钛","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G05 破界入口！徕卡/iPhone Pro 级 CNC 喷砂原色钛倒角，质感炸裂。","img":"./logo_v17/s02_p02.webp"},{"id":"S02-P03","grp":"cmf","short":"博朗瓷砖朱红倾","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G03 23.4° 倾环！Dieter Rams 哑光暖白瓷底嵌石墨黑与信号朱红珐琅。","img":"./logo_v17/s02_p03.webp"},{"id":"S02-P04","grp":"cmf","short":"碳黑×18K金双环","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G06 双环透镜！哑光碳黑金属与 18K 拉丝香槟金互锁，腕表级工艺。","img":"./logo_v17/s02_p04.webp"},{"id":"S02-P05","grp":"cmf","short":"赤陶珊瑚负雕盘","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G08 负空间圆盘！Airbnb 级高辨识哑光赤陶珊瑚圆盘内嵌暖白穿插通道。","img":"./logo_v17/s02_p05.webp"},{"id":"S02-P06","grp":"cmf","short":"曜石铂金三叶结","badge":"蓝图质感","btype":"r2","desc":"严格锁死 S02-G10 120° 三叶结！深曜石板底上的拉丝暖铂金精密穿插环。","img":"./logo_v17/s02_p06.webp"},{"id":"S02-M01","grp":"cmf","short":"分层蓝晶玻璃矢","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量分层渲染的 Apple 深海蓝磨砂玻璃版 S02-G02，支持无损缩放与动态图标分层。","img":"./logo_v17/s02_m01.webp"},{"id":"S02-M02","grp":"cmf","short":"矢量博朗朱红倾","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量暖白底石墨黑×博朗朱红 23.4° 倾环，极简干净、印刷/系统图标零损耗。","img":"./logo_v17/s02_m02.webp"},{"id":"S02-M03","grp":"cmf","short":"克莱因蓝破界矢","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量国际克莱因蓝配纯白破界敞口环（S02-G05），手机首屏吸睛力极强。","img":"./logo_v17/s02_m03.webp"},{"id":"S02-M04","grp":"cmf","short":"矢量黑曜香槟钛","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量无接缝香槟钛光泽渐变渲染在光学变宽带（S02-G04）上，优雅凌厉。","img":"./logo_v17/s02_m04.webp"},{"id":"S02-M05","grp":"cmf","short":"松绿陶白负雕矢","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量北欧建筑松绿底配暖白圆盘负空间雕切（S02-G08），沉静高级。","img":"./logo_v17/s02_m05.webp"},{"id":"S02-M06","grp":"cmf","short":"午夜落日三叶矢","badge":"矢量分层","btype":"cyan","desc":"100% 纯矢量深空蓝底配日落橙金三叶空间结（S02-G10），冷暖撞色鲜明。","img":"./logo_v17/s02_m06.webp"},{"id":"S02-10","grp":"v16","short":"瑞士粗线象牙","badge":"你认可","btype":"gold","rel":"./logo_v16/s02_10.webp","desc":"此前保留：忠实原版黑白基因并将占比放大至 74%，线条干净利落。","img":"./logo_v16/s02_10.webp"},{"id":"S02-11","grp":"v16","short":"瑞士粗线极黑","badge":"V16留","btype":"old","rel":"./logo_v16/s02_11.webp","desc":"此前保留：暗黑反色极简纯线版。","img":"./logo_v16/s02_11.webp"},{"id":"S02-01","grp":"v16","short":"博朗暖瓷黑橘","badge":"V16留","btype":"old","rel":"./logo_v16/s02_01.webp","desc":"此前保留：V16 盲测 S02 #1（暖瓷炭黑雕塑配赤陶橘桥）。","img":"./logo_v16/s02_01.webp"},{"id":"S02-02","grp":"v16","short":"午夜日落金橙","badge":"V16留","btype":"old","rel":"./logo_v16/s02_02.webp","desc":"此前保留：V16 R2 深蓝底日落金橙 3D 环。","img":"./logo_v16/s02_02.webp"},{"id":"S02-03","grp":"v16","short":"白瓷棱镜光桥","badge":"V16留","btype":"old","rel":"./logo_v16/s02_03.webp","desc":"此前保留：V16 R2 哑光白瓷浮雕配蓝金透明光桥。","img":"./logo_v16/s02_03.webp"},{"id":"S02-04","grp":"v16","short":"CNC香槟钛曜石","badge":"V16留","btype":"old","rel":"./logo_v16/s02_04.webp","desc":"此前保留：V16 拉丝香槟钛黑底版。","img":"./logo_v16/s02_04.webp"},{"id":"S02-05","grp":"v16","short":"松林绿米白橘","badge":"V16留","btype":"old","rel":"./logo_v16/s02_05.webp","desc":"此前保留：V16 R2 深森松绿底暖米白橘陶浮雕。","img":"./logo_v16/s02_05.webp"},{"id":"S02-06","grp":"v16","short":"赤陶珊瑚旗舰","badge":"V16留","btype":"old","rel":"./logo_v16/s02_06.webp","desc":"此前保留：V16 暖珊瑚底白浮雕。","img":"./logo_v16/s02_06.webp"},{"id":"S02-07","grp":"v16","short":"英伦墨绿18K金","badge":"V16留","btype":"old","rel":"./logo_v16/s02_07.webp","desc":"此前保留：V16 墨绿表盘配拉丝金环。","img":"./logo_v16/s02_07.webp"},{"id":"S02-08","grp":"v16","short":"液态玻璃冰蓝","badge":"V16留","btype":"old","rel":"./logo_v16/s02_08.webp","desc":"此前保留：V16 浅底清透冰蓝液态玻璃。","img":"./logo_v16/s02_08.webp"},{"id":"S02-09","grp":"v16","short":"黑底白×朱红轨","badge":"V16留","btype":"old","rel":"./logo_v16/s02_09.webp","desc":"此前保留：V16 黑底白环×朱红双轨穿插。","img":"./logo_v16/s02_09.webp"},{"id":"S02-R1A","grp":"v16","short":"R1钴蓝极简","badge":"R1全留","btype":"old","desc":"R1 完整恢复：克莱因蓝底纯白线条尝试。","img":"./logo_v17/s02_r1a.webp"},{"id":"S02-R1B","grp":"v16","short":"R1深空霓虹","badge":"R1全留","btype":"old","desc":"R1 完整恢复：OLED 纯黑发光霓虹蓝尝试。","img":"./logo_v17/s02_r1b.webp"},{"id":"S02-R1C","grp":"v16","short":"R1深石板浮雕","badge":"R1全留","btype":"old","desc":"R1 完整恢复：深黑石板同色暗浮雕尝试。","img":"./logo_v17/s02_r1c.webp"},{"id":"S02-R1D","grp":"v16","short":"R1祖母绿负雕","badge":"R1全留","btype":"old","desc":"R1 完整恢复：早期祖母绿圆盘负空间尝试。","img":"./logo_v17/s02_r1d.webp"}]},{"tmpl":"C03","title":"C03 · 地平线棱镜行星","orig":{"id":"ORIG_C03","label":"C03 原版","sub":"原版占比59%","img":"./logo_studio/collins_03_horizon.webp"},"v18_count":3,"variants":[{"id":"C03-V18-3","grp":"v18","short":"陶瓷日出水晶球","badge":"✨2/4好评 8.54","btype":"cyan","score":8.54,"votes":2,"crowns":1,"agency":"COLLINS × LoveFrom","desc":"博物馆棉象牙素瓷浅碟承托高折光水晶球，球内折射金色晨曦雪峰并在瓷碟上洒下流动琥珀焦散光池。 | 盲评：[Apple Craft Judge] 全场光学材质巅峰：哑光象牙瓷凹碟托起实心水晶球与瓷面金色折射焦散。","img":"./logo_v18/c03_v18_3.webp"},{"id":"C03-V18-2","grp":"v18","short":"牛眼光学水准仪","badge":"V18新 · 7.9","btype":"r2","score":7.92,"votes":1,"crowns":0,"agency":"Teenage Engineering","desc":"暖棉象牙底嵌枪灰表圈，深北冰洋蓝液面中悬浮一颗略偏心的立体晶透水泡与极细朱砂准星，赋予鲜活物理重力感。 | 盲评：[Apple Craft Judge] 温润哑光骨瓷底板深嵌蓝宝石水准镜组，高饱和钴蓝镜心吸睛。","img":"./logo_v18/c03_v18_2.webp"},{"id":"C03-V18-1","grp":"v18","short":"蔡司三层蓝宝石","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"铣削黑曜钛凹槽托起三层厚切蓝宝石玻璃，0.8mm光缝与真实折射错位托出炽暖沙金雪山地平线与熔金焦散。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/c03_v18_1.webp"},{"id":"C03-G01","grp":"cmf","short":"日光苹果水晶棱","badge":"V17新","btype":"r2","desc":"全新日光版 Apple Liquid Glass 分裂水晶穹顶，干净通透、白天桌面极抓眼。","img":"./logo_v17/c03_g01.webp"},{"id":"C03-01","grp":"v16","short":"曜石晶穹76%","badge":"盲测总冠","btype":"gold","rel":"./logo_v16/c03_01.webp","desc":"保留：V16 消费者盲测总第 1（7.92 · 0 瑕疵）。","img":"./logo_v16/c03_01.webp"},{"id":"C03-02","grp":"v16","short":"白瓷琥珀棱镜","badge":"盲测亚军","btype":"gold","rel":"./logo_v16/c03_02.webp","desc":"保留：V16 消费者盲测总第 2（7.89 · 静奢白瓷）。","img":"./logo_v16/c03_02.webp"},{"id":"C03-03","grp":"v16","short":"缎钛壳×光环","badge":"极客#1","btype":"gold","rel":"./logo_v16/c03_03.webp","desc":"保留：V16 极客 9.6 & 全球 9.4 双第一。","img":"./logo_v16/c03_03.webp"}]},{"tmpl":"S16","title":"S16 · 70s 三色彩带地球环","orig":{"id":"ORIG_S16","label":"S16 原版","sub":"原版带隙偏窄","img":"./logo_v5/s16_retro_space_worm.webp"},"v18_count":3,"variants":[{"id":"S16-V18-1","grp":"v18","short":"孔版印护照邮戳","badge":"🏆3/4推荐 8.60","btype":"gold","score":8.6,"votes":3,"crowns":0,"agency":"Kenya Hara × Dumbar","desc":"厚磅暖棉纸上朱砂红圆章与三道破出右缘的普鲁士靛蓝等高波纹，真实Risograph双滚筒叠印暗梅紫微错位。 | 盲评：[Brand Director] 米白纸底上朱砂同心邮戳与靛蓝波浪邮痕交错，高端旅行出版物气场。","img":"./logo_v18/s16_v18_1.webp"},{"id":"S16-V18-2","grp":"v18","short":"三道雕塑漆艺带","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"将繁杂六条纹精简为仅三条平行雕塑S形丝带：拉丝暖沙金、高光朱砂大漆、半透冰川蓝玻璃，利落零杂乱。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/s16_v18_2.webp"},{"id":"S16-V18-3","grp":"v18","short":"暮色冰川珐琅流","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"COLLINS × Koto","desc":"午夜蓝哑光底上落日珊瑚、暖沙金、冰川松石三道顺滑窑烧珐琅流带卷出地平线漩涡+暖金探索光点。 | 盲评：4家机构新鲜突破变体（COLLINS × Koto）。","img":"./logo_v18/s16_v18_3.webp"},{"id":"S16-G01","grp":"geo","short":"瑞士等距深蓝丝印","badge":"V17新","btype":"r2","desc":"全新瑞士等宽几何三彩带深蓝底精修，48px 零粘连。","img":"./logo_v17/s16_g01.webp"},{"id":"S16-01","grp":"v16","short":"景泰蓝金边带","badge":"0瑕疵","btype":"gold","rel":"./logo_v16/s16_01.webp","desc":"保留：奶油陶底香槟金掐丝三色琉璃带。","img":"./logo_v16/s16_01.webp"},{"id":"S16-02","grp":"v16","short":"午夜深空NASA","badge":"白领#1","btype":"gold","rel":"./logo_v16/s16_02.webp","desc":"保留：一线白领 #1（9.5）深蓝撞橙金。","img":"./logo_v16/s16_02.webp"},{"id":"S16-03","grp":"v16","short":"瑞士复古粗带","badge":"V16留","btype":"old","rel":"./logo_v16/s16_03.webp","desc":"保留：加粗带体与 3:1 间隙象牙纸版。","img":"./logo_v16/s16_03.webp"}]},{"tmpl":"S01-B","title":"S01-B · 黄金掀角世界入口","orig":{"id":"ORIG_S01B","label":"S01-B 原版","sub":"原版内置双圆角","img":"./logo_final5/s01_matte.jpg"},"v18_count":3,"variants":[{"id":"S01B-V18-1","grp":"v18","short":"纯纸卷角破晓渊","badge":"👑全票封神 9.76","btype":"crown","score":9.76,"votes":4,"crowns":3,"agency":"Kenya Hara × Turrell","desc":"彻底消灭素材风景贴图！厚磅暖棉纸大幅斜卷45%，露出纯黑曜宇宙与一道冰蓝至暖金的地球破晓弧光反照纸背。 | 盲评：[Brand Director] 轻掀温润纸页一角露出宇宙级地球晨光，殿堂级平面张力。","img":"./logo_v18/s01b_v18_1.webp"},{"id":"S01B-V18-3","grp":"v18","short":"七分实景三分邮角","badge":"V18新 · 7.8","btype":"r2","score":7.85,"votes":1,"crowns":0,"agency":"COLLINS × Koto","desc":"翻转旧版比例！70%霍克尼×新海诚式日照雪峰与宝石冰川湖，仅右上30%留作暖棉白邮票齿孔揭角。 | 盲评：[Gen-Z Travel Consumer] 一眼治愈的瑞士碧湖雪山明信片+撕页折角，清新明媚直接唤醒旅行欲。","img":"./logo_v18/s01b_v18_3.webp"},{"id":"S01B-V18-2","grp":"v18","short":"磨砂蓝宝石折光","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"100%无缝满幅4mm厚切磨砂深蓝宝石玻璃折起一角，底层黄金晨光山脊穿透磨砂厚边与钻石倒角迸发次表面散射。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/s01b_v18_2.webp"},{"id":"S01B-G01","grp":"cmf","short":"磨砂玻璃峡湾大掀","badge":"V17新","btype":"r2","desc":"全新 Apple Liquid Glass 磨砂玻璃全出血掀角，露出金色日照峡湾。","img":"./logo_v17/s01b_g01.webp"},{"id":"S01B-01","grp":"v16","short":"暖砂纸60%大掀","badge":"R2 9.3","btype":"gold","rel":"./logo_v16/s01b_01.webp","desc":"保留：R2 全出血去杂点 60% 大掀角。","img":"./logo_v16/s01b_01.webp"},{"id":"S01B-02","grp":"v16","short":"冰晶磨砂雪峰","badge":"女性#1","btype":"gold","rel":"./logo_v16/s01b_02.webp","desc":"保留：女性用户全场 #1（9.4）。","img":"./logo_v16/s01b_02.webp"},{"id":"S01B-03","grp":"v16","short":"黑曜缎钛金网","badge":"3D 9.0","btype":"old","rel":"./logo_v16/s01b_03.webp","desc":"保留：拉丝黑钛卷开露出 3D 金青地形网。","img":"./logo_v16/s01b_03.webp"},{"id":"S01B-R1","grp":"v16","short":"R1暖纸日照雪山","badge":"R1全留","btype":"old","desc":"R1 完整恢复：首轮暖纸掀角版，保留对比。","img":"./logo_v17/s01b_r1.webp"}]},{"tmpl":"D02","title":"D02 · 翠绿山海向量徽章","orig":{"id":"ORIG_D02","label":"D02 原版","sub":"原版50%+3细浪","img":"./logo_v14/d02.webp"},"v18_count":3,"variants":[{"id":"D02-V18-1","grp":"v18","short":"冠蓝狮雪峰表盘","badge":"🏆4/4推荐 8.95","btype":"gold","score":8.95,"votes":4,"crowns":0,"agency":"LoveFrom × Horology","desc":"下沉黑曜表圈内置拉丝沙金×玑镂雪白马特洪峰浮雕，下映镜面黑曜水波与唯一一颗高光朱砂大明火珐琅太阳。 | 盲评：[Brand Director] 深黑金属取景环框住雪峰与朱红红日，微型实景箱庭感强。","img":"./logo_v18/d02_v18_1.webp"},{"id":"D02-V18-3","grp":"v18","short":"掐丝景泰蓝孤峰","badge":"🏆3/4推荐 8.52","btype":"gold","score":8.52,"votes":3,"crowns":0,"agency":"Pentagram × COLLINS","desc":"深岩板海军蓝上仅矗立一座不对称安塞尔·亚当斯式孤峰：珊瑚金受光面×午夜靛背光面，极细沙金掐丝切分。 | 盲评：[Brand Director] 日照金山马特洪峰配细腻金线在深夜蓝底雕塑感惊人。","img":"./logo_v18/d02_v18_3.webp"},{"id":"D02-V18-2","grp":"v18","short":"测绘师黄铜水准标","badge":"V18新 · 7.6","btype":"r2","score":7.57,"votes":1,"crowns":0,"agency":"TE × Braun","desc":"真实山巅大地测绘黄铜圆标被一道利落斜向山谷线劈开，冲压嵌填唯一一枚朱砂红三角测量凹腔。 | 盲评：[Apple Craft Judge] 放射拉丝香槟钛圆盘斜切缝与阳极红三角，Braun/LoveFrom精密仪器工艺。","img":"./logo_v18/d02_v18_2.webp"},{"id":"D02-G01","grp":"geo","short":"瑞士几何单浪红日","badge":"纯矢量新","btype":"cyan","desc":"全新纯数学矢量重建！暖白底墨绿等宽建筑线+陶土红日，72% 饱满占比。","img":"./logo_v17/d02_g01.webp"},{"id":"D02-01","grp":"v16","short":"松绿陶釉纸雕","badge":"0瑕疵","btype":"gold","rel":"./logo_v16/d02_01.webp","desc":"保留：松绿陶釉立体纸雕山海。","img":"./logo_v16/d02_01.webp"},{"id":"D02-02","grp":"v16","short":"建筑森绿橘日","badge":"旅拍#1","btype":"gold","rel":"./logo_v16/d02_02.webp","desc":"保留：旅拍 #1（9.3）+ 实用派 #1（8.6）。","img":"./logo_v16/d02_02.webp"},{"id":"D02-03","grp":"v16","short":"曜石冰薄荷标","badge":"V16留","btype":"old","rel":"./logo_v16/d02_03.webp","desc":"保留：无框暗黑冰薄荷北欧风。","img":"./logo_v16/d02_03.webp"}]},{"tmpl":"D22","title":"D22 · Nothing 点阵 LED 地球","orig":{"id":"ORIG_D22","label":"D22 原版","sub":"原版17×17略密","img":"./logo_v14/d22.webp"},"v18_count":3,"variants":[{"id":"D22-V18-2","grp":"v18","short":"阳极铝盲文山峰钉","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"TE × LoveFrom","desc":"喷砂棉白钛色铝板CNC铣削稀疏8×8深浅物理圆窝塑出对角山脊，山巅立着一颗高光凸起朱砂红硬件定位钉。 | 盲评：4家机构新鲜突破变体（TE × LoveFrom）。","img":"./logo_v18/d22_v18_2.webp"},{"id":"D22-V18-1","grp":"v18","short":"3DGS 高斯光斑球","badge":"V18新突破","btype":"r2","score":7.2,"votes":0,"crowns":0,"agency":"Pentagram × Spark 3DGS","desc":"直接致敬 MockLife 底层 Spark 3DGS！大小渐变的光学摄影散景光斑在黑曜虚空中凝结成暖金×冰蓝生命地球。 | 盲评：4家机构新鲜突破变体（Pentagram × Spark 3DGS）。","img":"./logo_v18/d22_v18_1.webp"},{"id":"D22-V18-3","grp":"v18","short":"琉璃52境星盘","badge":"V18新突破","btype":"r2","score":6.8,"votes":0,"crowns":0,"agency":"COLLINS × Koto","desc":"午夜丝绒上稀疏7×7背光半透琉璃晶珠拼出极光青、京都琥珀、珊瑚玫瑰地球弧光，顶端悬一颗暖沙金灯塔晶珠。 | 盲评：4家机构新鲜突破变体（COLLINS × Koto）。","img":"./logo_v18/d22_v18_3.webp"},{"id":"D22-G01","grp":"geo","short":"数学球光11×11黑","badge":"纯矢量新","btype":"cyan","desc":"全新纯数学球面朗伯光衰 11×11 点阵 + 16.8% 呼吸边距 + 水平信号红赤道！","img":"./logo_v17/d22_g01.webp"},{"id":"D22-G02","grp":"geo","short":"数学博朗暖陶点阵","badge":"纯矢量新","btype":"cyan","desc":"全新纯数学暖白陶瓷底球面点阵，日光桌面同样极锐。","img":"./logo_v17/d22_g02.webp"},{"id":"D22-01","grp":"v16","short":"CNC水平红赤道","badge":"R2留白","btype":"r2","rel":"./logo_v16/d22_01.webp","desc":"保留：R2 实体 CNC 玻璃面板水平红赤道。","img":"./logo_v16/d22_01.webp"},{"id":"D22-02","grp":"v16","short":"疏阵3D球光OLED","badge":"Z世9.0","btype":"gold","rel":"./logo_v16/d22_02.webp","desc":"保留：R2 补足 10% 边距 OLED 点阵。","img":"./logo_v16/d22_02.webp"},{"id":"D22-03","grp":"v16","short":"博朗暖陶实体","badge":"Z世8.5","btype":"old","rel":"./logo_v16/d22_03.webp","desc":"保留：实体暖陶微孔面板点阵。","img":"./logo_v16/d22_03.webp"},{"id":"D22-R1","grp":"v16","short":"R1玻璃斜红杠版","badge":"R1全留","btype":"old","desc":"R1 完整恢复：首轮玻璃点阵带斜红线版，完整保留对照。","img":"./logo_v17/d22_r1.webp"}]},{"tmpl":"S03","title":"S03 · 锐利斜切星芒","orig":{"id":"ORIG_S03","label":"S03 原版","sub":"原版斜缝有细刺","img":"./logo_v5/s03_razor_star_slash.webp"},"v18_count":3,"variants":[{"id":"S03-V18-1","grp":"v18","short":"徕卡裂像对焦光隙","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Teenage Engineering","desc":"彻底消灭AI四角星！四块喷砂黑钛体块挤压12%对角错切十字裂像对焦缝，黄金时刻日光如刀锋般透缝倾泻。 | 盲评：4家机构新鲜突破变体（Teenage Engineering）。","img":"./logo_v18/s03_v18_1.webp"},{"id":"S03-V18-3","grp":"v18","short":"烟熏蓝宝石黎明裂","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"LoveFrom × Turrell","desc":"厚重烟熏黑曜蓝宝石玻璃块在32°倾角被一道光学裂隙干脆劈开，炽暖沙金与琥珀体积光穿晶壁折射涌出。 | 盲评：4家机构新鲜突破变体（LoveFrom × Turrell）。","img":"./logo_v18/s03_v18_3.webp"},{"id":"S03-V18-2","grp":"v18","short":"百达翡丽太妃磁针","badge":"V18新 · 7.1","btype":"r2","score":7.12,"votes":1,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"放射拉丝黑曜表盘内悬停一枚32°双面棱切太妃剑形指南针：朱砂珐琅北刃×拉丝暖沙金南刃，一眼即识出发探索。 | 盲评：[Apple Craft Judge] Apple Watch Ultra制表级放射拉丝金属表盘，但易与原生指南针重叠。","img":"./logo_v18/s03_v18_2.webp"},{"id":"S03-G01","grp":"geo","short":"黄金象牙纯黑锐切","badge":"纯矢量新","btype":"cyan","desc":"全新纯数学内凹星芒 + 23.4° 洁净斜切负空间，零杂刺零噪点。","img":"./logo_v17/s03_g01.webp"},{"id":"S03-G02","grp":"geo","short":"曜黑冷暖光棱斜切","badge":"纯矢量新","btype":"r2","desc":"全新暗黑银钛星芒中央贯穿一道冰蓝→日落橙极细光学裂隙！","img":"./logo_v17/s03_g02.webp"},{"id":"S03-01","grp":"v16","short":"CNC钛香槟斜缝","badge":"极客8.2","btype":"gold","rel":"./logo_v16/s03_01.webp","desc":"保留：CNC 倒角拉丝钛香槟缝。","img":"./logo_v16/s03_01.webp"},{"id":"S03-02","grp":"v16","short":"液态钻切星芒","badge":"3D 8.5","btype":"old","rel":"./logo_v16/s03_02.webp","desc":"保留：高折射钻切晶面星芒。","img":"./logo_v16/s03_02.webp"},{"id":"S03-03","grp":"v16","short":"皇家钴蓝扁平","badge":"V16留","btype":"old","rel":"./logo_v16/s03_03.webp","desc":"保留：深皇家蓝底纯白扁平锐星。","img":"./logo_v16/s03_03.webp"}]},{"tmpl":"D03","title":"D03 · 瑞士经纬轨道球","orig":{"id":"ORIG_D03","label":"D03 原版","sub":"原版50%极细线","img":"./logo_studio/dumbar_03_tempo_white.webp"},"v18_count":3,"variants":[{"id":"D03-V18-3","grp":"v18","short":"日光丝带环行核心","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"COLLINS × Koto","desc":"珊瑚红、暖沙金、冰川蓝三条温润陶瓷质感雕塑丝带轻盈环抱暖奶油金太阳核心，外轨轻旋一枚棉白微珠。 | 盲评：4家机构新鲜突破变体（COLLINS × Koto）。","img":"./logo_v18/d03_v18_3.webp"},{"id":"D03-V18-2","grp":"v18","short":"黑曜晶核双环浑天仪","badge":"V18新突破","btype":"r2","score":7.2,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"极度克制的奢华减法：仅用拉丝冷钛与暖金黄铜两道刀锋倾环轻拥镜面深靛黑曜晶球，嵌唯一朱砂红航点珠。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/d03_v18_2.webp"},{"id":"D03-V18-1","grp":"v18","short":"瑞士引力经纬透镜","badge":"V18新突破","btype":"r2","score":6.4,"votes":0,"crowns":0,"agency":"Kenya Hara × Dumbar","desc":"告别1998浏览器地球！稀疏粗壮棉白瑞士经纬网围绕偏心炽暖朱金坐标球剧烈引力隆起，寓意落脚即见立体世界。 | 盲评：4家机构新鲜突破变体（Kenya Hara × Dumbar）。","img":"./logo_v18/d03_v18_1.webp"},{"id":"D03-G01","grp":"geo","short":"黄金三轨穿插白底","badge":"纯矢量新","btype":"cyan","desc":"全新纯数学 R:R/φ 三轨穿插经纬球，克莱因蓝主轨带洁净留白跨桥。","img":"./logo_v17/d03_g01.webp"},{"id":"D03-G02","grp":"geo","short":"黄金三轨暗黑熔光","badge":"纯矢量新","btype":"r2","desc":"全新暗黑钛银三轨配天青→落日橙渐变主轨，几何精密感拉满！","img":"./logo_v17/d03_g02.webp"},{"id":"D03-01","grp":"v16","short":"粗体雕塑钴蓝轨","badge":"R2加粗","btype":"gold","rel":"./logo_v16/d03_01.webp","desc":"保留：R2 2× 加粗立体钴蓝轨。","img":"./logo_v16/d03_01.webp"},{"id":"D03-02","grp":"v16","short":"曜黑天青熔橙轨","badge":"V16留","btype":"old","rel":"./logo_v16/d03_02.webp","desc":"保留：74% 暗屏发光轨道球。","img":"./logo_v16/d03_02.webp"},{"id":"D03-03","grp":"v16","short":"拉丝钛水晶陀螺","badge":"极客7.8","btype":"old","rel":"./logo_v16/d03_03.webp","desc":"保留：CNC 钛环×水晶芯陀螺仪。","img":"./logo_v16/d03_03.webp"},{"id":"D03-R1","grp":"v16","short":"R1瑞士细线象牙蓝","badge":"R1全留","btype":"old","desc":"R1 完整恢复：首轮优雅细线版，保留供筛选。","img":"./logo_v17/d03_r1.webp"}]},{"tmpl":"S19","title":"S19 · 荧光示波地球波（全去外框）","orig":{"id":"ORIG_S19","label":"S19 原版","sub":"原版带厚CRT框","img":"./logo_v5/s19_crt_phosphor_globe.webp"},"v18_count":3,"variants":[{"id":"S19-V18-2","grp":"v18","short":"瑞士金线蓝宝石等高","badge":"V18新突破","btype":"r2","score":7.6,"votes":0,"crowns":0,"agency":"Pentagram × LoveFrom","desc":"深黑曜蓝宝石表镜下五道暖沙金与冰川白等高环优雅隆起成立体山峰浮雕，正中嵌一颗锐利朱砂红峰顶信标。 | 盲评：4家机构新鲜突破变体（Pentagram × LoveFrom）。","img":"./logo_v18/s19_v18_2.webp"},{"id":"S19-V18-3","grp":"v18","short":"斯凯尔沃伊极光丝绸","badge":"V18新突破","btype":"r2","score":7.2,"votes":0,"crowns":0,"agency":"COLLINS × Koto","desc":"取材挪威斯凯尔沃伊极夜：三道半透柔光真丝极光波脊由冰川青渐入暮光紫，波峰勾勒阳光暖沙金轮廓光。 | 盲评：4家机构新鲜突破变体（COLLINS × Koto）。","img":"./logo_v18/s19_v18_3.webp"},{"id":"S19-V18-1","grp":"v18","short":"雪峰脉动单线金迹","badge":"V18新突破","btype":"r2","score":6.8,"votes":0,"crowns":0,"agency":"Teenage Engineering","desc":"彻底清除黑客荧光绿！一根暖沙金单线优雅拉升为不对称阿尔卑斯双峰脉动轮廓，配冰青水波倒影与朱砂峰顶光点。 | 盲评：4家机构新鲜突破变体（Teenage Engineering）。","img":"./logo_v18/s19_v18_1.webp"},{"id":"S19-G01","grp":"geo","short":"数学无框双峰荧光","badge":"纯矢量新","btype":"r2","desc":"全新纯数学无框荧光经纬球 + 双频高锐度雪山示波峰，48px 极其通透。","img":"./logo_v17/s19_g01.webp"},{"id":"S19-01","grp":"v16","short":"无框高纯荧光球","badge":"R2去网","btype":"gold","rel":"./logo_v16/s19_01.webp","desc":"保留：R2 彻底去 CRT 外框并清空杂网版。","img":"./logo_v16/s19_01.webp"},{"id":"S19-02","grp":"v16","short":"无框青绿×琥珀","badge":"极客7.9","btype":"gold","rel":"./logo_v16/s19_02.webp","desc":"保留：双通道青绿经纬+琥珀山脊波。","img":"./logo_v16/s19_02.webp"},{"id":"S19-03","grp":"v16","short":"无框极简雪脊波","badge":"极客7.5","btype":"old","rel":"./logo_v16/s19_03.webp","desc":"保留：高反差炽白雪脊单波。","img":"./logo_v16/s19_03.webp"},{"id":"S19-R1","grp":"v16","short":"R1无框微网格版","badge":"R1全留","btype":"old","desc":"R1 完整恢复：首轮无框带复古示波底网版。","img":"./logo_v17/s19_r1.webp"}]},{"tmpl":"00A","title":"00A · 圆润山丘百变精灵（原样保留不做优化）","orig":{"id":"00A","label":"00A 原版","sub":"按要求不做优化","isSvg":true,"mat":"matte","img":"./logo_v18/00a_matte.webp"},"v18_count":0,"variants":[{"id":"00A-MATTE","grp":"keep","short":"原版·哑光暖陶","badge":"原样保留","btype":"cyan","isSvg":true,"mat":"matte","desc":"00A 原版默认哑光暖陶材质。","img":"./logo_v18/00a_matte.webp"},{"id":"00A-METAL","grp":"keep","short":"原版·液态金属","badge":"原样保留","btype":"cyan","isSvg":true,"mat":"metallic","desc":"00A 原版液态银蓝金属材质。","img":"./logo_v18/00a_metallic.webp"},{"id":"00A-GLASS","grp":"keep","short":"原版·通透玻璃","badge":"原样保留","btype":"cyan","isSvg":true,"mat":"glass","desc":"00A 原版深底通透玻璃材质。","img":"./logo_v18/00a_glass.webp"}]}],"counts":{"new_originals":16,"v18_upgrades":29,"prior_preserved":79,"grand_total":124}};
+const BY_ID = {};
+const PARENT_ORIG = {};
+
+DATA.new_originals.forEach(it => {
+  BY_ID[it.id] = { id: it.id, title: it.title_zh, badge: it.badge, btype: it.btype, agency: it.agency, score: it.score, votes: it.votes, desc: it.desc, verdict: it.verdict_zh, img: it.img, parent: "NEW" };
+});
+DATA.rows.forEach(r => {
+  const o = r.orig;
+  BY_ID[o.id] = { id: o.id, title: o.label || (r.tmpl + " 原版"), badge: "原版模板", btype: "old", agency: "原版基准", desc: r.title, img: o.img, parent: r.tmpl };
+  r.variants.forEach(v => {
+    BY_ID[v.id] = { id: v.id, title: v.short, badge: v.badge || "保留", btype: v.btype || "old", agency: v.agency || (v.grp==="geo"?"V17黄金数学":v.grp==="cmf"?"V17蓝图质感":"历史保留"), score: v.score, votes: v.votes, desc: v.desc, img: v.img, parent: r.tmpl, grp: v.grp };
+    PARENT_ORIG[v.id] = o.id;
+  });
+});
+
+let curTab = "new";
+let curId = "S01B-V18-1";
+let wp = "dark";
+let showCmp = true;
+const favs = new Set(["S01B-V18-1","NEW-14","NEW-06","NEW-01","NEW-10","D02-V18-1"]);
+
+function sqImg(id, px) {
+  const it = BY_ID[id];
+  return `<div class="sq" style="width:${px}px;height:${px}px"><img src="${it ? it.img : ''}" alt="${id}" loading="lazy"/></div>`;
+}
+
+function renderTabs() {
+  const tabs = [
+    ["new", "🌟 全新原创突破批 (16款)"],
+    ["top", "🏆 4盲评高分榜 (Top 18)"],
+    ["matrix", "📐 左原版→右全变体 (10行·108款)"],
+    ["s02", "🔥 S02 专项全集 (42款)"],
+    ["fav", `⭐ 我的终选 (${favs.size})`]
+  ];
+  document.getElementById("navtabs").innerHTML = tabs.map(([k, lbl]) =>
+    `<button class="ntab ${k==='fav'?'fav':''} ${curTab===k?'active':''}" onclick="setTab('${k}')">${lbl}</button>`
+  ).join("");
+}
+
+function setTab(t){ curTab=t; renderTabs(); renderStage(); }
+function selIcon(id){ curId=id; renderStage(); renderPhone(); renderInsp(); }
+function toggleFav(id, ev){
+  if(ev) ev.stopPropagation();
+  if(favs.has(id)) favs.delete(id); else favs.add(id);
+  renderTabs(); renderStage(); renderInsp();
+}
+function setWp(m){
+  wp=m;
+  document.getElementById("wpDark").classList.toggle("on", m==="dark");
+  document.getElementById("wpLight").classList.toggle("on", m==="light");
+  const p=document.getElementById("phone");
+  p.classList.toggle("dark", m==="dark"); p.classList.toggle("light", m==="light");
+}
+function toggleCmp(){
+  showCmp=!showCmp;
+  document.getElementById("cmpBtn").classList.toggle("on", showCmp);
+  renderPhone();
+}
+
+function fullCard(it, showParent=false) {
+  const isSel = curId===it.id, isCr = it.btype==="crown", fOn = favs.has(it.id);
+  return `<div class="card ${isSel?'sel':''} ${isCr?'crown':''}" onclick="selIcon('${it.id}')">
+    <button class="fbtn ${fOn?'on':''}" onclick="toggleFav('${it.id}',event)">${fOn?'♥':'♡'}</button>
+    <div class="cvisual">
+      ${sqImg(it.id, 96)}
+      <div class="pills48">
+        <div class="p48 dk" title="深色桌面48px">${sqImg(it.id, 34)}</div>
+        <div class="p48 lt" title="浅色桌面48px">${sqImg(it.id, 34)}</div>
+      </div>
+    </div>
+    <div>
+      <div class="cid"><span>${it.id}${showParent && it.parent!=='NEW' ? ' · '+it.parent : ''}</span><span class="bdg ${it.btype||'r2'}">${it.badge||'V18'}</span></div>
+      <div class="ctitle">${it.title_zh || it.title}</div>
+    </div>
+    <div class="cdesc">${it.desc}</div>
+    ${it.verdict_zh ? `<div class="cverdict">${it.verdict_zh}</div>` : ''}
+  </div>`;
+}
+
+function matrixRow(r) {
+  const o = r.orig;
+  return `<div class="mrow">
+    <div class="mhead">
+      <h3>${r.title}</h3>
+      <span>${r.v18_count ? '新增 +'+r.v18_count+' 款 V18 突破 · ' : ''}右栏共 ${r.variants.length} 款（零删减）</span>
+    </div>
+    <div class="mbody">
+      <div class="morig ${curId===o.id?'sel':''}" onclick="selIcon('${o.id}')">
+        ${sqImg(o.id, 88)}
+        <div class="olbl">${o.label || r.tmpl+'原版'}</div>
+        <div class="osub">点击上机对比</div>
+      </div>
+      <div class="mstrip">
+        ${r.variants.map(v => {
+          const isV18 = v.grp==="v18", fOn = favs.has(v.id);
+          return `<div class="vc ${isV18?'v18':''} ${v.btype==='crown'?'crown':''} ${curId===v.id?'sel':''}" onclick="selIcon('${v.id}')">
+            <button class="fbtn ${fOn?'on':''}" onclick="toggleFav('${v.id}',event)">${fOn?'♥':'♡'}</button>
+            ${sqImg(v.id, 78)}
+            <div class="vid">${v.id}</div>
+            <div class="vsh">${v.short}</div>
+            <span class="bdg ${v.btype||'old'}">${v.badge||'保留'}</span>
+          </div>`;
+        }).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderStage() {
+  const el = document.getElementById("stage");
+  if (curTab === "new") {
+    el.innerHTML = `<div class="sec-h"><h2>🌟 全新原创突破批（16 款 · 4 家顶级机构共创）</h2><span>每款含深/浅双桌面 48px 实测缩略图，按 4 位盲评综合分排序</span></div>
+      <div class="grid">${DATA.new_originals.map(it => fullCard(it, false)).join("")}</div>`;
+  } else if (curTab === "top") {
+    el.innerHTML = `<div class="sec-h"><h2>🏆 4 位独立盲评综合高分榜（Top 18）</h2><span>6 款全新原创 + 6 款老模板升级共同包揽前 12 名</span></div>
+      <div class="grid">${DATA.top_leaderboard.map(it => fullCard(it, true)).join("")}</div>`;
+  } else if (curTab === "matrix") {
+    el.innerHTML = `<div class="sec-h"><h2>📐 左原版固定 → 右横滑全部变体（10 行 · 108 款零删减）</h2><span>红金框为 V18 最新突破，后接 V17/V16/R1 全部历史尝试</span></div>
+      ${DATA.rows.map(matrixRow).join("")}`;
+  } else if (curTab === "s02") {
+    const s02 = DATA.rows[0];
+    el.innerHTML = `<div class="sec-h"><h2>🔥 S02 专项全集（原版 + 42 款变体）</h2><span>前 5 款为 V18 太阳日行迹 / 徕卡双镜 / 有田白瓷 / 铅晶 / 双界镜突破</span></div>
+      ${matrixRow(s02)}
+      <div class="grid">${s02.variants.map(v => fullCard({id:v.id, title_zh:v.short, badge:v.badge, btype:v.btype, desc:v.desc, parent:"S02"}, false)).join("")}</div>`;
+  } else {
+    const list = Array.from(favs).map(id => BY_ID[id]).filter(Boolean);
+    el.innerHTML = `<div class="sec-h"><h2>⭐ 我的终选清单（${list.length} 款）</h2>
+      <button class="pill on" onclick="copyFavs()">📋 复制我的终选编号发回对话</button></div>
+      <div class="grid">${list.map(it => fullCard({id:it.id, title_zh:it.title, badge:it.badge, btype:it.btype, desc:it.desc, verdict_zh:it.verdict, parent:it.parent}, true)).join("")}</div>`;
+  }
+}
+
+function copyFavs(){
+  const txt = "我从 V18 终选台选定了以下图标：" + Array.from(favs).join("、");
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+  alert("已复制：" + txt);
+}
+
+function renderPhone() {
+  const lbl = (document.getElementById("appLabel").value || "探索").trim();
+  const origId = PARENT_ORIG[curId];
+  const dummies = [
+    ["微信","#2aae67","微"],["小红书","#ff2442","红"],["照片","#4d94ff","☀"],["相机","#39414f","◎"],
+    ["地图","#2fb67d","↗"],["音乐","#fa2d48","♫"],["设置","#67717f","⚙"],["天气","#3b8eea","☁"],
+    ["抖音","#15181e","♪"],["备忘","#f0b429","✎"]
+  ];
+  const slots = [{type:"d",d:dummies[0]},{type:"d",d:dummies[1]},{type:"sel",id:curId,lbl:lbl}];
+  if (showCmp && origId) slots.push({type:"sel",id:origId,lbl:"原版"});
+  else slots.push({type:"d",d:dummies[2]});
+  for(let i=3;i<11;i++) if(slots.length<12) slots.push({type:"d",d:dummies[i%dummies.length]});
+
+  document.getElementById("pgrid").innerHTML = slots.map(s => s.type==="sel"
+    ? `<div class="papp">${sqImg(s.id, 46)}<div class="plbl">${s.lbl}</div></div>`
+    : `<div class="papp"><div class="dummy" style="background:${s.d[1]}">${s.d[2]}</div><div class="plbl">${s.d[0]}</div></div>`
+  ).join("");
+
+  document.getElementById("pdock").innerHTML = `
+    <div class="dummy" style="width:42px;height:42px;background:#20c965">☎</div>
+    <div class="dummy" style="width:42px;height:42px;background:#2f8df6">🧭</div>
+    ${sqImg(curId, 42)}
+    <div class="dummy" style="width:42px;height:42px;background:#242c38">✉</div>`;
+}
+
+function renderInsp() {
+  const it = BY_ID[curId]; if(!it) return;
+  const fOn = favs.has(it.id);
+  document.getElementById("insp").innerHTML = `
+    <div class="insp-h">
+      ${sqImg(it.id, 54)}
+      <div>
+        <div class="insp-t">${it.id} · ${it.title}</div>
+        <div class="insp-s">${it.agency || ''}${it.score ? ' · 4盲评 '+it.score.toFixed(2)+'分 ('+it.votes+'/4票)' : ''}</div>
+      </div>
+    </div>
+    <div class="insp-p">${it.desc}</div>
+    ${it.verdict ? `<div class="cverdict">${it.verdict}</div>` : ''}
+    <button class="actbtn ${fOn?'red':'gold'}" onclick="toggleFav('${it.id}')">${fOn?'♥ 已加入我的终选（点击移出）':'♡ 加入我的终选清单'}</button>`;
+}
+
+renderTabs(); renderStage(); renderPhone(); renderInsp();
+</script>
+</body>
+</html>
