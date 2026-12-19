@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <link rel="icon" href="data:," />
+  <title>MockLife 寰行 — 雪脊穿海 · 珠峰 × 虎鲸 8K 空间穿境旗舰 (W1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #05080f;
+      --ink: #f4f8ff;
+      --muted: rgba(226, 238, 255, 0.72);
+      --dim: rgba(206, 224, 248, 0.48);
+      --amber: #f4a950;
+      --cyan: #38d9f5;
+      --hair: rgba(255, 255, 255, 0.14);
+      --glass: rgba(7, 12, 22, 0.46);
+    }
+    html, body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: clip; scroll-behavior: smooth;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .syne { font-family: "Syne", -apple-system, sans-serif; }
+
+    /* =======================================================
+       ACT I & II: FULL-BLEED 100SVH WEBGL CINEMA PORTAL STAGE
+       ======================================================= */
+    .stage-wrap {
+      position: relative; width: 100%; height: 100svh; min-height: 620px;
+      overflow: hidden; background: #04070d;
+    }
+    #portal-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+    }
+    /* Soft perimeter scrims ONLY — 85% center stays 100% razor-sharp unobstructed 8K */
+    .scrim-top {
+      position: absolute; top: 0; left: 0; right: 0; height: 132px; pointer-events: none; z-index: 2;
+      background: linear-gradient(180deg, rgba(4, 8, 16, 0.68) 0%, rgba(4, 8, 16, 0.22) 55%, rgba(4, 8, 16, 0) 100%);
+    }
+    .scrim-bot {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 220px; pointer-events: none; z-index: 2;
+      background: linear-gradient(0deg, rgba(4, 8, 16, 0.86) 0%, rgba(4, 8, 16, 0.40) 52%, rgba(4, 8, 16, 0) 100%);
+    }
+
+    /* Perimeter Navigation Bar */
+    .hud-top {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 12;
+      padding: max(18px, env(safe-area-inset-top)) clamp(16px, 3.6vw, 44px) 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+      font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .brand img {
+      width: 26px; height: 26px; border-radius: 6px; object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .realm-switch {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px;
+      background: rgba(6, 11, 20, 0.56); backdrop-filter: blur(14px);
+      border: 1px solid var(--hair); border-radius: 999px;
+    }
+    .r-pill {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 6px 14px; border-radius: 999px; font-size: 11.5px; font-weight: 500;
+      letter-spacing: 0.04em; transition: all .22s ease; white-space: nowrap;
+    }
+    .r-pill:hover { color: #fff; }
+    .r-pill.active[data-realm="everest"] {
+      background: rgba(244, 169, 80, 0.18); color: #ffe4bc;
+      box-shadow: inset 0 0 0 1px rgba(244, 169, 80, 0.52);
+    }
+    .r-pill.active[data-realm="orca"] {
+      background: rgba(56, 217, 245, 0.18); color: #d4f8ff;
+      box-shadow: inset 0 0 0 1px rgba(56, 217, 245, 0.52);
+    }
+
+    .hud-top-right {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .altimeter {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px;
+      background: rgba(6, 11, 20, 0.56); backdrop-filter: blur(14px);
+      border: 1px solid var(--hair); border-radius: 999px; font-size: 11.5px;
+    }
+    .alt-dot {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--amber);
+      box-shadow: 0 0 10px var(--amber); transition: background .3s, box-shadow .3s;
+    }
+    .stage-wrap.is-orca .alt-dot { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+    .alt-val { color: #fff; font-weight: 600; letter-spacing: 0.03em; }
+    .alt-sub { color: var(--dim); font-size: 10.5px; }
+    .ghost-btn {
+      border: 1px solid var(--hair); background: rgba(6, 11, 20, 0.44); backdrop-filter: blur(12px);
+      color: var(--muted); padding: 6px 11px; border-radius: 999px; font-size: 11px;
+      cursor: pointer; transition: all .18s; letter-spacing: 0.06em;
+    }
+    .ghost-btn:hover { color: #fff; border-color: rgba(255,255,255,0.38); }
+
+    /* Center Spatial Jump Telemetry Overlay (only flashes cleanly during the 1.35s warp!) */
+    .warp-telemetry {
+      position: absolute; inset: 0; z-index: 15; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      opacity: 0; transform: scale(0.94); transition: opacity .22s ease, transform .35s ease;
+    }
+    .warp-telemetry.visible { opacity: 1; transform: scale(1); }
+    .warp-alt-big {
+      font-size: clamp(34px, 6.2vw, 72px); font-weight: 600; letter-spacing: -0.02em;
+      color: #fff; text-shadow: 0 4px 36px rgba(56, 217, 245, 0.65);
+    }
+    .warp-delta {
+      font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase;
+      color: #c8f4ff; background: rgba(5, 12, 24, 0.55); padding: 5px 14px; border-radius: 999px;
+      border: 1px solid rgba(56, 217, 245, 0.42);
+    }
+
+    /* Upper-Left Editorial Headline (clean, ultra-minimal, never blocks climber/orca!) */
+    .hero-copy {
+      position: absolute; left: clamp(18px, 3.8vw, 48px); top: clamp(78px, 11vh, 118px);
+      z-index: 8; max-width: min(680px, 90vw); pointer-events: none;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 10.5px;
+      letter-spacing: 0.18em; text-transform: uppercase; color: rgba(235, 244, 255, 0.82);
+      margin-bottom: 10px; text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+    }
+    .kicker i { width: 18px; height: 1px; background: var(--amber); display: inline-block; transition: background .4s; }
+    .stage-wrap.is-orca .kicker i { background: var(--cyan); }
+    .hero-copy h1 {
+      font-size: clamp(28px, 4.1vw, 54px); font-weight: 400; line-height: 1.08;
+      letter-spacing: -0.02em; color: #fff; text-wrap: balance;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.52);
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .hero-copy p {
+      margin-top: 10px; font-size: clamp(12.5px, 1.1vw, 14px); color: rgba(238, 245, 255, 0.84);
+      line-height: 1.55; max-width: 390px; text-shadow: 0 2px 14px rgba(0,0,0,0.68);
+    }
+
+    /* Bottom Perimeter HUD: Left Vantage Caption + Center Warp Portal Trigger + Right Leica 1:1 Proof Toggle */
+    .hud-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 0 clamp(16px, 3.8vw, 48px) max(20px, env(safe-area-inset-bottom));
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: end; gap: 16px;
+    }
+
+    /* Left: Shot caption + hairline progress ticks */
+    .vantage-box { display: flex; flex-direction: column; gap: 8px; max-width: 380px; }
+    .vantage-coord { font-size: 10.5px; letter-spacing: 0.13em; color: rgba(220, 236, 255, 0.72); }
+    .vantage-title { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -0.01em; }
+    .vantage-ticks { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+    .tick-btn {
+      position: relative; flex: 1; max-width: 68px; height: 22px; background: none; border: 0;
+      cursor: pointer; display: flex; align-items: center; padding: 0;
+    }
+    .tick-track {
+      width: 100%; height: 2px; background: rgba(255,255,255,0.22); border-radius: 2px; overflow: hidden;
+    }
+    .tick-fill {
+      height: 100%; width: 0%; background: var(--amber); transition: background .3s;
+    }
+    .stage-wrap.is-orca .tick-fill { background: var(--cyan); }
+    .tick-btn.done .tick-fill { width: 100%; opacity: 0.55; }
+    .tick-btn:hover .tick-track { background: rgba(255,255,255,0.45); }
+
+    /* Center: Signature "穿穿就下一个场景" Portal Trigger */
+    .portal-cta-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .portal-btn {
+      position: relative; border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(8, 16, 28, 0.58); backdrop-filter: blur(18px);
+      color: #fff; padding: 11px 22px; border-radius: 999px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.04em;
+      box-shadow: 0 8px 34px rgba(0, 0, 0, 0.42), 0 0 24px rgba(56, 217, 245, 0.16);
+      transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+      white-space: nowrap; min-height: 44px;
+    }
+    .portal-btn:hover {
+      transform: translateY(-2px); border-color: rgba(56, 217, 245, 0.85);
+      background: rgba(10, 22, 38, 0.78);
+      box-shadow: 0 12px 42px rgba(0, 0, 0, 0.55), 0 0 32px rgba(56, 217, 245, 0.35);
+    }
+    .portal-ring {
+      width: 18px; height: 18px; border-radius: 50%;
+      border: 1.5px solid var(--cyan); display: grid; place-items: center; font-size: 11px;
+      animation: pulseRing 2.2s infinite ease-in-out;
+    }
+    .stage-wrap.is-orca .portal-ring { border-color: var(--amber); }
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 217, 245, 0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(56, 217, 245, 0); }
+    }
+    .portal-sub { font-size: 10px; letter-spacing: 0.14em; color: rgba(220, 236, 255, 0.62); }
+
+    /* Right: Leica-Style 1:1 Engine Raw <-> 8K Proof Toggle + Auto/Pause */
+    .proof-box {
+      display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+    }
+    .proof-row { display: flex; align-items: center; gap: 8px; }
+    .dual-toggle {
+      display: inline-flex; align-items: center; padding: 3px;
+      background: rgba(6, 11, 20, 0.64); backdrop-filter: blur(16px);
+      border: 1px solid var(--hair); border-radius: 999px;
+    }
+    .dt-btn {
+      border: 0; background: transparent; color: var(--muted); cursor: pointer;
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 500;
+      transition: all .2s; white-space: nowrap; min-height: 32px;
+    }
+    .dt-btn.active { background: #fff; color: #060911; font-weight: 600; }
+    .proof-note {
+      font-size: 10px; color: rgba(210, 228, 250, 0.64); letter-spacing: 0.04em; text-align: right;
+    }
+
+    /* =======================================================
+       ACT III: OBSIDIAN PROOF DECK & 7-VANTAGE INSPECTOR
+       ======================================================= */
+    .deck {
+      position: relative; background: linear-gradient(180deg, #05080f 0%, #070c16 100%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: clamp(56px, 8vw, 108px) clamp(18px, 4.5vw, 56px);
+    }
+    .deck-in { max-width: 1320px; margin: 0 auto; }
+    .deck-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      flex-wrap: wrap; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .deck-head span { font-size: 11px; letter-spacing: 0.18em; color: var(--cyan); display: block; margin-bottom: 10px; }
+    .deck-head h2 { font-size: clamp(26px, 3.2vw, 44px); font-weight: 400; line-height: 1.12; }
+    .deck-head p { max-width: 480px; font-size: 13.5px; color: var(--muted); line-height: 1.68; }
+
+    .realm-block { margin-top: 44px; }
+    .rb-bar {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+      flex-wrap: wrap; margin-bottom: 20px;
+    }
+    .rb-bar h3 { font-size: 19px; font-weight: 500; display: inline-flex; align-items: center; gap: 10px; }
+    .rb-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .rb-bar small { font-size: 11px; letter-spacing: 0.12em; color: var(--dim); }
+
+    .shot-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .shot-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+    .scard {
+      background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 8px; overflow: hidden; display: flex; flex-direction: column;
+      transition: border-color .22s, transform .22s; cursor: pointer;
+    }
+    .scard:hover { border-color: rgba(56, 217, 245, 0.45); transform: translateY(-3px); }
+    .scard-img {
+      position: relative; aspect-ratio: 16/9; overflow: hidden; background: #03060c;
+    }
+    .scard-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .scard:hover .scard-img img { transform: scale(1.04); }
+    .scard-img img.raw-layer {
+      position: absolute; inset: 0; opacity: 0; transition: opacity .35s ease;
+    }
+    .scard.show-raw .scard-img img.raw-layer { opacity: 1; }
+    .scard-tag {
+      position: absolute; top: 8px; left: 8px; font-size: 9.5px; letter-spacing: 0.1em;
+      padding: 3px 8px; border-radius: 4px; background: rgba(4, 8, 16, 0.78);
+      border: 1px solid rgba(255,255,255,0.16); color: #fff;
+    }
+    .scard-body { padding: 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .scard-body strong { font-size: 13.5px; font-weight: 600; color: #fff; }
+    .scard-body p { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+    .scard-foot {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .mini-btn {
+      border: 1px solid rgba(255,255,255,0.18); background: transparent; color: #dbeafe;
+      padding: 4px 9px; border-radius: 4px; font-size: 10.5px; cursor: pointer;
+    }
+    .mini-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+    /* Beta Access Footer */
+    .beta-strip {
+      margin-top: 64px; padding: clamp(28px, 4vw, 44px); border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: radial-gradient(circle at 12% 20%, rgba(56,217,245,0.12), transparent 55%), rgba(255,255,255,0.02);
+      display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    }
+    .beta-strip h3 { font-size: clamp(22px, 2.5vw, 32px); font-weight: 400; margin-bottom: 6px; }
+    .beta-strip p { font-size: 13px; color: var(--muted); max-width: 520px; }
+    .beta-form { display: flex; gap: 10px; flex-wrap: wrap; }
+    .beta-form input {
+      background: rgba(4, 8, 16, 0.8); border: 1px solid rgba(255,255,255,0.2);
+      color: #fff; padding: 11px 16px; border-radius: 999px; font-size: 13px; min-width: 240px; outline: none;
+    }
+    .beta-form input:focus { border-color: var(--cyan); }
+    .beta-form button {
+      border: 0; background: #fff; color: #05080f; padding: 11px 22px; border-radius: 999px;
+      font-size: 13px; font-weight: 600; cursor: pointer; min-height: 44px;
+    }
+
+    /* =======================================================
+       RESPONSIVE MOBILE (390px iPhone First Safeguard)
+       ======================================================= */
+    @media (max-width: 980px) {
+      .shot-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .shot-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hud-bot { grid-template-columns: 1fr; gap: 12px; }
+      .portal-cta-wrap { order: -1; align-items: flex-start; }
+      .proof-box { align-items: flex-start; }
+      .proof-note { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .hud-top { flex-wrap: wrap; padding-top: 10px; gap: 7px; }
+      #btn-auto { display: none; }
+      .realm-switch { order: 3; width: 100%; justify-content: center; }
+      .r-pill { flex: 1; text-align: center; padding: 6px 8px; font-size: 11px; }
+      .alt-sub { display: none; }
+      .hero-copy { top: 122px; max-width: 90vw; }
+      .hero-copy h1 { font-size: 29px; }
+      .hero-copy p { font-size: 12.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .vantage-title { font-size: 13.5px; }
+      .portal-sub { display: none; }
+      .portal-btn { width: 100%; justify-content: center; font-size: 12.5px; }
+      .proof-note { display: none; }
+      .dual-toggle { width: fit-content; }
+      .shot-grid-4, .shot-grid-3 { grid-template-columns: 1fr; }
+      .beta-form, .beta-form input, .beta-form button { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <section class="stage-wrap" id="stage">
+    <canvas id="portal-canvas"></canvas>
+    <div class="scrim-top"></div>
+    <div class="scrim-bot"></div>
+
+    <!-- Top Perimeter Telemetry HUD -->
+    <header class="hud-top">
+      <a class="brand" href="#deck">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE · <em style="font-style:normal;font-weight:500;">寰行</em></span>
+      </a>
+
+      <nav class="realm-switch" aria-label="Realm Selector">
+        <button type="button" class="r-pill active" data-realm="everest" id="btn-realm-ev">01 珠穆朗玛 +8,848m</button>
+        <button type="button" class="r-pill" data-realm="orca" id="btn-realm-orca">02 挪威虎鲸 −18m</button>
+      </nav>
+
+      <div class="hud-top-right">
+        <div class="altimeter mono">
+          <span class="alt-dot"></span>
+          <span class="alt-val" id="hud-alt">+8,848 m</span>
+          <span class="alt-sub" id="hud-temp">−29°C · CAS 8K</span>
+        </div>
+        <button type="button" class="ghost-btn mono" id="btn-auto">AUTO ●</button>
+        <button type="button" class="ghost-btn mono" id="btn-lang">EN</button>
+      </div>
+    </header>
+
+    <!-- Spatial Warp Peak Telemetry Flash -->
+    <div class="warp-telemetry" id="warp-tel">
+      <div class="warp-alt-big mono" id="warp-alt-big">+8,848 m</div>
+      <div class="warp-delta mono" id="warp-delta">Δ −8,856 m · SPATIAL JUMP</div>
+    </div>
+
+    <!-- Minimal Upper-Left Brand Headline -->
+    <div class="hero-copy">
+      <div class="kicker mono"><i></i><span id="hero-kicker">01 / SAGARMĀTHĀ · 可进入的真实地球</span></div>
+      <h1 class="serif" id="hero-h1">地球之巅，此刻在场</h1>
+      <p id="hero-sub">无需繁琐操作，静赏 8K 实景空间自动漫游；一键或轻滑，从珠峰冰脊直穿北极圈深海与虎鲸同行。</p>
+    </div>
+
+    <!-- Bottom Perimeter Control Rail -->
+    <footer class="hud-bot">
+      <div class="vantage-box">
+        <div class="vantage-coord mono" id="v-coord">27.9881° N · 86.9250° E · O₂ 33%</div>
+        <div class="vantage-title" id="v-title">珠穆朗玛绝顶 · 8,848m 云海雪脊</div>
+        <div class="vantage-ticks" id="v-ticks"></div>
+      </div>
+
+      <div class="portal-cta-wrap">
+        <button type="button" class="portal-btn" id="btn-warp">
+          <span class="portal-ring">↓</span>
+          <span id="btn-warp-txt">穿越云海 · 潜入极海</span>
+        </button>
+        <span class="portal-sub mono" id="btn-warp-sub">STEP THROUGH · +8,848m ⟶ −8m</span>
+      </div>
+
+      <div class="proof-box">
+        <div class="proof-row">
+          <div class="dual-toggle" role="group" aria-label="Render Quality Proof">
+            <button type="button" class="dt-btn" id="btn-raw">实机原画</button>
+            <button type="button" class="dt-btn active" id="btn-hd">● 8K 超分实景</button>
+          </div>
+        </div>
+        <div class="proof-note mono" id="proof-note">非预渲染播片 · 浏览器实时 3D 空间坐标 1:1 驱动</div>
+      </div>
+    </footer>
+  </section>
+
+  <!-- Below-the-Fold 7-Vantage Photorealism Proof & Beta Portal -->
+  <section class="deck" id="deck">
+    <div class="deck-in">
+      <div class="deck-head">
+        <div>
+          <span class="mono" id="dk-kicker">DUAL-TRUTH PIPELINE · 实机 3D 骨架 × 8K 写实超分 × WEBGL CAS 实时锐化</span>
+          <h2 class="serif" id="dk-h2">七个黄金坐标，1:1 像素锁死进化</h2>
+        </div>
+        <p id="dk-p">每一帧均直接采样自 MockLife 真实可走 3D 场景，经多 Agent 逐帧诊断材质/天空盒/冰川次表面散射与鲸皮焦散短板后完成 8K 写实重构，并由实时 WebGL CAS 锐化与体积光赋予在场呼吸感。点击任意卡片即刻穿入全屏。</p>
+      </div>
+
+      <div class="realm-block">
+        <div class="rb-bar">
+          <h3><span class="rb-dot" style="background:var(--amber);"></span><span id="rb-ev-t">第一境 · 珠穆朗玛峰 4 个实拍黄金点位</span></h3>
+          <small class="mono">ALT +5,364m — +8,848m · CLICK TO WARP</small>
+        </div>
+        <div class="shot-grid-4" id="grid-ev"></div>
+      </div>
+
+      <div class="realm-block">
+        <div class="rb-bar">
+          <h3><span class="rb-dot" style="background:var(--cyan);"></span><span id="rb-orca-t">第二境 · 挪威斯凯沃伊北极虎鲸 3 个实拍黄金点位</span></h3>
+          <small class="mono">DEPTH −8m — −18m · 69.9°N ARCTIC FJORD</small>
+        </div>
+        <div class="shot-grid-3" id="grid-orca"></div>
+      </div>
+
+      <div class="beta-strip">
+        <div>
+          <h3 class="serif" id="beta-h">可进入的真实地球，即将开放内测</h3>
+          <p id="beta-p">留下邮箱获取 MockLife 寰行 iOS & Web 空间引擎首批测试资格，用你的真人分身登顶 8,848m 珠峰并潜入北极峡湾。</p>
+        </div>
+        <form class="beta-form" id="beta-form">
+          <input type="email" id="beta-email" placeholder="name@studio.com" required />
+          <button type="submit" id="beta-btn">申请进入实时现场 →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { R8_EVEREST_SHOTS, R8_ORCA_SHOTS, mountPortalCinema } from './assets_r8/cinema_warp_core.js';
+
+    const qs = new URLSearchParams(location.search);
+    let lang = qs.get('lang') === 'en' ? 'en' : 'zh';
+    let currentRealm = 'everest';
+    let shotIdx = 0;
+    let autoPlay = true;
+    let shotStartMs = performance.now();
+    let warping = false;
+    let wheelCooldown = 0;
+
+    const stage = document.getElementById('stage');
+    const canvas = document.getElementById('portal-canvas');
+    const engine = mountPortalCinema(canvas, {
+      initialShotA: R8_EVEREST_SHOTS[0],
+      initialShotB: R8_ORCA_SHOTS[0],
+      initialMix: 0,
+      warpType: 0,
+      casStrength: 0.44
+    });
+
+    function getList(realm = currentRealm) {
+      return realm === 'everest' ? R8_EVEREST_SHOTS : R8_ORCA_SHOTS;
+    }
+    function curShot() {
+      return getList()[shotIdx] || getList()[0];
+    }
+
+    function fmtAlt(n) {
+      const r = Math.round(n);
+      if (r > 0) return '+' + r.toLocaleString('en-US') + ' m';
+      if (r < 0) return '−' + Math.abs(r).toLocaleString('en-US') + ' m';
+      return '0 m';
+    }
+
+    function syncCopy() {
+      const s = curShot();
+      const isEv = currentRealm === 'everest';
+      stage.classList.toggle('is-orca', !isEv);
+      document.getElementById('btn-realm-ev').classList.toggle('active', isEv);
+      document.getElementById('btn-realm-orca').classList.toggle('active', !isEv);
+      document.getElementById('btn-realm-ev').textContent = lang === 'zh' ? '01 珠穆朗玛 +8,848m' : '01 EVEREST +8,848m';
+      document.getElementById('btn-realm-orca').textContent = lang === 'zh' ? '02 挪威虎鲸 −18m' : '02 SKJERVØY ORCAS −18m';
+
+      document.getElementById('hud-alt').textContent = s.alt;
+      document.getElementById('hud-temp').textContent = `${s.temp} · ${engine.getRawMode() ? 'RAW 3D' : 'CAS 8K'}`;
+      document.getElementById('v-coord').textContent = `${s.coord} · ${s.extra}`;
+      document.getElementById('v-title').textContent = lang === 'zh' ? s.zhTitle : s.enTitle;
+
+      if (isEv) {
+        document.getElementById('hero-kicker').textContent = lang === 'zh'
+          ? '01 / SAGARMĀTHĀ · 可进入的真实地球'
+          : '01 / SAGARMĀTHĀ · REAL EARTH, NOW ENTERABLE';
+        document.getElementById('hero-h1').textContent = lang === 'zh' ? '地球之巅，此刻在场' : '8,848m. Stand Here.';
+        document.getElementById('hero-sub').textContent = lang === 'zh'
+          ? '无需繁琐操作，静赏 8K 实景空间自动漫游；一键或轻滑，从珠峰冰脊直穿北极圈深海与虎鲸同行。'
+          : 'Effortless 8K spatial presence — glide across Everest’s knife-edge ridge, then pierce straight into Arctic waters.';
+        document.getElementById('btn-warp-txt').textContent = lang === 'zh' ? '穿越云海 · 潜入极海' : 'Pierce Through → Arctic Orcas';
+        document.getElementById('btn-warp-sub').textContent = 'STEP THROUGH · +8,848m ⟶ −8m';
+        document.querySelector('.portal-ring').textContent = '↓';
+      } else {
+        document.getElementById('hero-kicker').textContent = lang === 'zh'
+          ? '02 / SKJERVØY ARCTIC · 北极圈实景深潜'
+          : '02 / SKJERVØY ARCTIC · 69°N LIVE OCEAN';
+        document.getElementById('hero-h1').textContent = lang === 'zh' ? '极海深处，与鲸同行' : '69°N. Beneath the Ice.';
+        document.getElementById('hero-sub').textContent = lang === 'zh'
+          ? '穿越 8,856 米垂直落差直抵挪威北极峡湾，在实时折射焦散与极地天窗光束中与虎鲸母子同行。'
+          : 'Plunge 8,856 meters from the roof of the world straight into living Norwegian fjords with wild orcas.';
+        document.getElementById('btn-warp-txt').textContent = lang === 'zh' ? '破水跃升 · 重返珠峰' : 'Breach Surface → +8,848m Everest';
+        document.getElementById('btn-warp-sub').textContent = 'BREACH SURFACE · −18m ⟶ +8,848m';
+        document.querySelector('.portal-ring').textContent = '↑';
+      }
+
+      document.getElementById('btn-raw').textContent = lang === 'zh' ? '实机原画' : 'Engine Raw';
+      document.getElementById('btn-hd').textContent = lang === 'zh' ? '● 8K 超分实景' : '● 8K Photoreal';
+      document.getElementById('proof-note').textContent = lang === 'zh'
+        ? '非预渲染播片 · 浏览器实时 3D 空间坐标 1:1 驱动'
+        : 'Zero stock footage · Locked 1:1 to live browser 3D geometry';
+      document.getElementById('btn-lang').textContent = lang === 'zh' ? 'EN' : '中';
+
+      document.getElementById('dk-h2').textContent = lang === 'zh' ? '七个黄金坐标，1:1 像素锁死进化' : 'Seven Iconic Coordinates, Locked 1:1';
+      document.getElementById('rb-ev-t').textContent = lang === 'zh' ? '第一境 · 珠穆朗玛峰 4 个实拍黄金点位' : 'Act I · Mount Everest — 4 Surveyed Vantages';
+      document.getElementById('rb-orca-t').textContent = lang === 'zh' ? '第二境 · 挪威斯凯沃伊北极虎鲸 3 个实拍黄金点位' : 'Act II · Skjervøy Arctic Orcas — 3 Underwater Vantages';
+      document.getElementById('beta-h').textContent = lang === 'zh' ? '可进入的真实地球，即将开放内测' : 'Real Earth. Enterable Soon.';
+      document.getElementById('beta-btn').textContent = lang === 'zh' ? '申请进入实时现场 →' : 'Request Live Access →';
+      renderTicks();
+      renderCards();
+    }
+
+    function renderTicks() {
+      const list = getList();
+      const wrap = document.getElementById('v-ticks');
+      wrap.innerHTML = list.map((s, i) => `
+        <button type="button" class="tick-btn ${i < shotIdx ? 'done' : ''} ${i === shotIdx ? 'active' : ''}" data-idx="${i}" title="${lang === 'zh' ? s.zhTitle : s.enTitle}">
+          <span class="tick-track"><span class="tick-fill" id="tf-${i}" style="width:${i < shotIdx ? 100 : 0}%"></span></span>
+        </button>
+      `).join('');
+    }
+
+    function renderCards() {
+      const mk = (s, realm, i) => `
+        <article class="scard" data-card-realm="${realm}" data-card-idx="${i}">
+          <div class="scard-img">
+            <img src="${s.hd}" alt="${s.enTitle}" loading="lazy" />
+            <img class="raw-layer" src="${s.raw}" alt="${s.enTitle} raw" loading="lazy" />
+            <span class="scard-tag mono">${s.alt} · 8K</span>
+          </div>
+          <div class="scard-body">
+            <strong>${lang === 'zh' ? s.zhTitle : s.enTitle}</strong>
+            <p>${lang === 'zh' ? s.zhFix : s.enFix}</p>
+            <div class="scard-foot">
+              <button type="button" class="mini-btn" data-peek="1">${lang === 'zh' ? '对照原画' : 'Peek Raw'}</button>
+              <button type="button" class="mini-btn" data-jump="1">${lang === 'zh' ? '穿入此景 ↗' : 'Warp Here ↗'}</button>
+            </div>
+          </div>
+        </article>
+      `;
+      document.getElementById('grid-ev').innerHTML = R8_EVEREST_SHOTS.map((s, i) => mk(s, 'everest', i)).join('');
+      document.getElementById('grid-orca').innerHTML = R8_ORCA_SHOTS.map((s, i) => mk(s, 'orca', i)).join('');
+    }
+
+    function jumpTo(targetRealm, targetIdx, forceHyperWarp = false, userOverride = false) {
+      if (warping && !userOverride) return;
+      const fromShot = curShot();
+      const realmChanged = targetRealm !== currentRealm;
+      currentRealm = targetRealm;
+      shotIdx = targetIdx;
+      const toShot = curShot();
+      shotStartMs = performance.now();
+
+      if (realmChanged || forceHyperWarp) {
+        warping = true;
+        const tel = document.getElementById('warp-tel');
+        const big = document.getElementById('warp-alt-big');
+        const dlt = document.getElementById('warp-delta');
+        const diff = toShot.altNum - fromShot.altNum;
+        dlt.textContent = `Δ ${diff < 0 ? '−' : '+'}${Math.abs(diff).toLocaleString('en-US')} m · SPATIAL WARP`;
+        tel.classList.add('visible');
+
+        engine.triggerTransition(toShot, 0, 1250, {
+          centerX: 0.5, centerY: 0.5,
+          onProgress: (p) => {
+            const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+            const curAlt = fromShot.altNum + (toShot.altNum - fromShot.altNum) * ease;
+            big.textContent = fmtAlt(curAlt);
+            document.getElementById('hud-alt').textContent = fmtAlt(curAlt);
+          },
+          onDone: () => {
+            tel.classList.remove('visible');
+            warping = false;
+            shotStartMs = performance.now();
+            syncCopy();
+          }
+        });
+      } else {
+        warping = true;
+        engine.triggerTransition(toShot, 3, 720, {
+          onDone: () => {
+            warping = false;
+            shotStartMs = performance.now();
+            syncCopy();
+          }
+        });
+      }
+    }
+
+    // Autonomous Multi-Second Cinema Loop (ZERO user operation required!)
+    function cinemaLoop() {
+      requestAnimationFrame(cinemaLoop);
+      if (warping || !autoPlay) return;
+      const s = curShot();
+      const elapsed = performance.now() - shotStartMs;
+      const pct = Math.min(100, (elapsed / s.durMs) * 100);
+      const fill = document.getElementById(`tf-${shotIdx}`);
+      if (fill) fill.style.width = `${pct.toFixed(1)}%`;
+
+      if (elapsed >= s.durMs) {
+        const list = getList();
+        if (shotIdx + 1 < list.length) {
+          jumpTo(currentRealm, shotIdx + 1, false, false);
+        } else {
+          // Completed all vantage points in current realm -> AUTOMATICALLY PIERCE INTO NEXT REALM!
+          jumpTo(currentRealm === 'everest' ? 'orca' : 'everest', 0, true, false);
+        }
+      }
+    }
+    cinemaLoop();
+
+    // Controls (always override any active auto-crossfade immediately!)
+    document.getElementById('btn-realm-ev').addEventListener('click', () => jumpTo('everest', 0, currentRealm !== 'everest', true));
+    document.getElementById('btn-realm-orca').addEventListener('click', () => jumpTo('orca', 0, currentRealm !== 'orca', true));
+    document.getElementById('btn-warp').addEventListener('click', () => {
+      jumpTo(currentRealm === 'everest' ? 'orca' : 'everest', 0, true, true);
+    });
+    document.getElementById('v-ticks').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-idx]');
+      if (b) jumpTo(currentRealm, Number(b.dataset.idx), false, true);
+    });
+    document.getElementById('btn-auto').addEventListener('click', () => {
+      autoPlay = !autoPlay;
+      shotStartMs = performance.now();
+      document.getElementById('btn-auto').textContent = autoPlay ? 'AUTO ●' : 'PAUSED';
+    });
+    document.getElementById('btn-raw').addEventListener('click', () => {
+      engine.setRawMode(true);
+      document.getElementById('btn-raw').classList.add('active');
+      document.getElementById('btn-hd').classList.remove('active');
+      document.getElementById('hud-temp').textContent = `${curShot().temp} · RAW 3D`;
+    });
+    document.getElementById('btn-hd').addEventListener('click', () => {
+      engine.setRawMode(false);
+      document.getElementById('btn-hd').classList.add('active');
+      document.getElementById('btn-raw').classList.remove('active');
+      document.getElementById('hud-temp').textContent = `${curShot().temp} · CAS 8K`;
+    });
+    document.getElementById('btn-lang').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      syncCopy();
+    });
+
+    // Deck Card Interactions (Peek Raw 1:1 or Warp straight into stage!)
+    document.getElementById('deck').addEventListener('click', (e) => {
+      const card = e.target.closest('.scard');
+      if (!card) return;
+      if (e.target.closest('[data-peek]')) {
+        e.stopPropagation();
+        card.classList.toggle('show-raw');
+        const btn = card.querySelector('[data-peek]');
+        const isRaw = card.classList.contains('show-raw');
+        card.querySelector('.scard-tag').textContent = `${card.dataset.cardRealm === 'everest' ? R8_EVEREST_SHOTS[card.dataset.cardIdx].alt : R8_ORCA_SHOTS[card.dataset.cardIdx].alt} · ${isRaw ? 'RAW 3D' : '8K'}`;
+        btn.textContent = isRaw ? (lang === 'zh' ? '返回 8K' : 'Back to 8K') : (lang === 'zh' ? '对照原画' : 'Peek Raw');
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      jumpTo(card.dataset.cardRealm, Number(card.dataset.cardIdx), true);
+    });
+
+    // Quick wheel gesture at top of Everest pierces straight to Orcas before scrolling to deck!
+    window.addEventListener('wheel', (e) => {
+      if (window.scrollY > 12 || warping) return;
+      const now = performance.now();
+      if (now < wheelCooldown) return;
+      if (e.deltaY > 36 && currentRealm === 'everest') {
+        e.preventDefault();
+        wheelCooldown = now + 1500;
+        jumpTo('orca', 0, true);
+      }
+    }, { passive: false });
+
+    document.getElementById('beta-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const b = document.getElementById('beta-btn');
+      b.textContent = lang === 'zh' ? '✓ 已登记首批内测坐标' : '✓ Coordinates Reserved';
+      document.getElementById('beta-email').value = '';
+    });
+
+    window.addEventListener('message', (ev) => {
+      if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) {
+        lang = ev.data.lang === 'en' ? 'en' : 'zh';
+        syncCopy();
+      }
+    });
+
+    syncCopy();
+  </script>
+</body>
+</html>

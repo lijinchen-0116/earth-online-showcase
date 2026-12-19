@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#05080f" />
+  <link rel="icon" href="data:," />
+  <title>MockLife 寰行 — 冰海瞳孔 · 珠峰 × 虎鲸纵深穿屏长卷 (W2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #05080f; --ink: #f4f8ff; --muted: rgba(226, 238, 255, 0.74);
+      --dim: rgba(204, 222, 246, 0.48); --amber: #f4a950; --cyan: #38d9f5;
+      --hair: rgba(255, 255, 255, 0.14);
+    }
+    html, body {
+      background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: clip;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+    .mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+
+    /* =======================================================
+       360VH REVERSIBLE SCROLL-DRIVEN SDF IRIS PORTAL TRACK
+       ======================================================= */
+    .scroll-track { position: relative; width: 100%; height: 340vh; background: #04070d; }
+    .sticky-stage {
+      position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; background: #04070d;
+    }
+    #aperture-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .scrim-t {
+      position: absolute; top: 0; left: 0; right: 0; height: 140px; pointer-events: none; z-index: 2;
+      background: linear-gradient(180deg, rgba(4,8,16,0.74), transparent);
+    }
+    .scrim-tl {
+      position: absolute; top: 0; left: 0; width: min(680px, 88vw); height: 340px; pointer-events: none; z-index: 3;
+      background: radial-gradient(ellipse at 12% 18%, rgba(4, 10, 20, 0.72) 0%, rgba(4, 10, 20, 0.34) 50%, rgba(4, 10, 20, 0) 78%);
+    }
+    .scrim-b {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 220px; pointer-events: none; z-index: 2;
+      background: linear-gradient(0deg, rgba(4,8,16,0.88) 0%, rgba(4,8,16,0.36) 55%, transparent 100%);
+    }
+
+    /* Top Bar */
+    .nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 12;
+      padding: max(16px, env(safe-area-inset-top)) clamp(16px, 3.6vw, 44px) 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: #fff;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    }
+    .brand img { width: 25px; height: 25px; border-radius: 6px; object-fit: cover; border: 1px solid rgba(255,255,255,0.22); }
+    .nav-r { display: flex; align-items: center; gap: 10px; }
+    .pill-alt {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: rgba(6,11,20,0.62); backdrop-filter: blur(14px); border: 1px solid var(--hair);
+      font-size: 11.5px; color: #fff;
+    }
+    .dot-alt { width: 6px; height: 6px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .pill-btn {
+      border: 1px solid var(--hair); background: rgba(6,11,20,0.54); backdrop-filter: blur(12px);
+      color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 11px; cursor: pointer;
+    }
+    .pill-btn:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
+
+    /* Right Vertical Spatial Elevation Rail inside frosted obsidian pill so it NEVER vanishes on snow */
+    .elev-rail {
+      position: absolute; right: clamp(14px, 2.2vw, 28px); top: 50%; transform: translateY(-50%);
+      z-index: 10; display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 12px 7px; border-radius: 999px;
+      background: rgba(5, 10, 20, 0.58); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .rail-lbl { font-size: 9.5px; letter-spacing: 0.14em; color: rgba(235,244,255,0.84); writing-mode: vertical-rl; }
+    .rail-bar { width: 2px; height: 140px; background: rgba(255,255,255,0.24); border-radius: 2px; position: relative; }
+    .rail-thumb {
+      position: absolute; left: -3px; top: 0%; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--cyan); box-shadow: 0 0 14px var(--cyan); transform: translateY(-50%);
+    }
+
+    /* Editorial Chapter Overlay (crossfades smoothly with aperture 0 -> 1!) */
+    .chapter {
+      position: absolute; left: clamp(18px, 3.8vw, 52px); top: clamp(78px, 11vh, 118px);
+      z-index: 8; max-width: min(680px, 88vw); pointer-events: none;
+      transition: opacity .35s ease;
+    }
+    .chapter.portal-dim { opacity: 0.88; }
+    .ch-k { font-size: 10.5px; letter-spacing: 0.18em; color: rgba(232,244,255,0.88); margin-bottom: 8px; text-transform: uppercase; text-shadow: 0 2px 10px rgba(0,0,0,0.8); }
+    .chapter h1 {
+      font-size: clamp(28px, 4.1vw, 54px); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em;
+      text-wrap: balance; text-shadow: 0 4px 28px rgba(0,0,0,0.75);
+    }
+    .chapter p {
+      margin-top: 10px; font-size: 13.5px; color: rgba(240,247,255,0.90); line-height: 1.56;
+      max-width: 410px; text-wrap: balance; text-shadow: 0 2px 16px rgba(0,0,0,0.85);
+    }
+
+    /* Center-Lower Aperture Badge positioned cleanly BELOW the Orca belly (never covers whale!) */
+    .iris-badge {
+      position: absolute; left: 50%; top: 76%; transform: translate(-50%, -50%);
+      z-index: 9; pointer-events: none; text-align: center; opacity: 0; transition: opacity .25s ease;
+    }
+    .iris-badge.show { opacity: 1; }
+    .iris-badge strong {
+      display: block; font-size: clamp(22px, 2.8vw, 34px); font-weight: 500;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.85);
+    }
+    .iris-badge span {
+      display: inline-block; margin-top: 5px; padding: 4px 12px; border-radius: 999px;
+      background: rgba(4, 10, 20, 0.68); border: 1px solid rgba(56, 217, 245, 0.5);
+      font-size: 10.5px; letter-spacing: 0.16em; color: #ccf7ff;
+    }
+
+    /* Bottom Dock */
+    .dock {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 0 clamp(16px, 3.8vw, 48px) max(20px, env(safe-area-inset-bottom));
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+    }
+    .shot-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(6,11,20,0.58); backdrop-filter: blur(12px);
+      color: var(--muted); padding: 7px 12px; border-radius: 999px; font-size: 11px; cursor: pointer;
+      transition: all .18s; min-height: 36px;
+    }
+    .chip:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+    .chip.active { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+
+    .dock-mid { display: flex; align-items: center; gap: 10px; }
+    .glide-btn {
+      border: 1px solid rgba(56, 217, 245, 0.55); background: rgba(7, 18, 32, 0.72); backdrop-filter: blur(16px);
+      color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    .glide-btn:hover { background: rgba(14, 34, 56, 0.85); border-color: var(--cyan); }
+
+    .raw-switch {
+      display: inline-flex; width: fit-content; padding: 3px; border-radius: 999px;
+      background: rgba(6,11,20,0.68); border: 1px solid var(--hair); backdrop-filter: blur(14px);
+    }
+    .rs-b {
+      border: 0; background: transparent; color: var(--muted); padding: 6px 11px;
+      border-radius: 999px; font-size: 11px; cursor: pointer; min-height: 32px; white-space: nowrap;
+    }
+    .rs-b.active { background: #fff; color: #05080f; font-weight: 600; }
+
+    .mob-realm-bar { display: none; }
+
+    /* =======================================================
+       BELOW TRACK: INTERACTIVE 1:1 REALISM SPLIT COMPARISON
+       ======================================================= */
+    .compare-sec {
+      background: #060a12; border-top: 1px solid rgba(255,255,255,0.08);
+      padding: clamp(56px, 8vw, 104px) clamp(18px, 4.5vw, 56px);
+    }
+    .cmp-in { max-width: 1280px; margin: 0 auto; }
+    .cmp-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px;
+      flex-wrap: wrap; margin-bottom: 34px;
+    }
+    .cmp-head span { font-size: 11px; letter-spacing: 0.16em; color: var(--cyan); display: block; margin-bottom: 8px; }
+    .cmp-head h2 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 400; line-height: 1.12; }
+    .cmp-head p { max-width: 480px; font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+
+    .cmp-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .ctab {
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.03);
+      color: var(--muted); padding: 8px 14px; border-radius: 999px; font-size: 12px; cursor: pointer;
+    }
+    .ctab.active { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+
+    .ba-stage {
+      position: relative; width: 100%; aspect-ratio: 16/9; max-height: 680px;
+      border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.14);
+      user-select: none; touch-action: pan-y; cursor: ew-resize; background: #03060c;
+    }
+    .ba-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+    .ba-raw-wrap {
+      position: absolute; inset: 0; clip-path: inset(0 50% 0 0);
+    }
+    .ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: rgba(255,255,255,0.9);
+      box-shadow: 0 0 18px rgba(56,217,245,0.85); pointer-events: none;
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 42px; height: 42px; border-radius: 50%; background: rgba(5,10,20,0.84);
+      border: 1.5px solid #fff; color: #fff; display: grid; place-items: center; font-size: 13px;
+      pointer-events: none; box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+    .ba-lbl {
+      position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(5,10,20,0.72); border: 1px solid rgba(255,255,255,0.18);
+      font-size: 10.5px; letter-spacing: 0.12em; color: #fff; pointer-events: none;
+    }
+    .ba-lbl.l { left: 14px; }
+    .ba-lbl.r { right: 14px; border-color: rgba(56,217,245,0.48); color: #ccf7ff; }
+    .ba-cap {
+      margin-top: 14px; display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .elev-rail { display: none; }
+      .chapter { top: 70px; max-width: 90vw; }
+      .chapter h1 { font-size: 30px; }
+      .chapter p { font-size: 12.5px; }
+      .dock { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+      .shot-chips { display: none; }
+      .mob-realm-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      }
+      .mob-pills { display: inline-flex; gap: 4px; padding: 3px; border-radius: 999px; background: rgba(6,11,20,0.68); border: 1px solid var(--hair); }
+      .mp-b { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; border-radius: 999px; font-size: 11px; cursor: pointer; min-height: 32px; }
+      .mp-b.active { background: #fff; color: #05080f; font-weight: 600; }
+      .dock-mid { width: 100%; }
+      .glide-btn { width: 100%; justify-content: center; }
+      .raw-switch { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="scroll-track" id="track">
+    <div class="sticky-stage">
+      <canvas id="aperture-canvas"></canvas>
+      <div class="scrim-t"></div>
+      <div class="scrim-tl"></div>
+      <div class="scrim-b"></div>
+
+      <header class="nav">
+        <a class="brand" href="#compare">
+          <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+          <span>MOCKLIFE · <em style="font-style:normal;font-weight:500;">寰行</em></span>
+        </a>
+        <div class="nav-r">
+          <div class="pill-alt mono">
+            <span class="dot-alt" id="dot-alt"></span>
+            <span id="nav-alt">+8,848 m</span>
+          </div>
+          <button type="button" class="pill-btn mono" id="btn-lang">EN</button>
+        </div>
+      </header>
+
+      <div class="elev-rail mono" aria-hidden="true">
+        <span class="rail-lbl">+8,848M</span>
+        <div class="rail-bar"><div class="rail-thumb" id="rail-thumb"></div></div>
+        <span class="rail-lbl">−18M</span>
+      </div>
+
+      <div class="chapter" id="chapter">
+        <div class="ch-k mono" id="ch-k">01 / EVEREST +8,848 m · 向下滚动穿入极海</div>
+        <h1 class="serif" id="ch-h1">可进入的真实地球</h1>
+        <p id="ch-p">向下滚动，一道冰蓝折射瞳孔在珠峰冰裂缝中央缓缓张开——身体直接穿过雪山，坠入北极圈 69.9°N 虎鲸峡湾。</p>
+      </div>
+
+      <div class="iris-badge" id="iris-badge">
+        <strong class="mono" id="iris-alt">+4,120 m</strong>
+        <span class="mono">REFRACTIVE PORTAL · 穿入北极峡湾</span>
+      </div>
+
+      <footer class="dock">
+        <div class="shot-chips" id="shot-chips"></div>
+        <!-- Clean 2-row Mobile Bar (zero truncated chips, zero empty void!) -->
+        <div class="mob-realm-bar">
+          <div class="mob-pills">
+            <button type="button" class="mp-b active" id="mp-ev">珠峰</button>
+            <button type="button" class="mp-b" id="mp-orca">北极虎鲸</button>
+          </div>
+          <div class="mob-pills">
+            <button type="button" class="mp-b" id="mp-raw">实机原画</button>
+            <button type="button" class="mp-b active" id="mp-hd">● 8K</button>
+          </div>
+        </div>
+        <div class="dock-mid">
+          <button type="button" class="glide-btn" id="btn-auto-glide">
+            <span id="glide-ic">↓</span>
+            <span id="glide-txt">自动穿屏 · 从珠峰潜入虎鲸海</span>
+          </button>
+        </div>
+        <div class="raw-switch">
+          <button type="button" class="rs-b" id="rs-raw">实机原画</button>
+          <button type="button" class="rs-b active" id="rs-hd">● 8K 超分</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Below-the-fold Interactive 1:1 Engine Raw <-> 8K Photorealism Proof -->
+  <section class="compare-sec" id="compare">
+    <div class="cmp-in">
+      <div class="cmp-head">
+        <div>
+          <span class="mono">1:1 GEOMETRY LOCK · 实机 3D 骨架 VS 8K 写实超分对照</span>
+          <h2 class="serif" id="cmp-h2">拖动光学标尺，检验每一毫米真实进化</h2>
+        </div>
+        <p id="cmp-p">左侧为 MockLife 浏览器实时运行的真实 3D 引擎原画，右侧为多 Agent 逐帧诊断后经 Google Banana + WebGL CAS 锐化重构的 8K 实景——人物、山脊、铝梯、虎鲸母子像素级 1:1 锁定。</p>
+      </div>
+
+      <div class="cmp-tabs" id="cmp-tabs"></div>
+
+      <div class="ba-stage" id="ba-stage">
+        <img id="ba-hd" src="./assets_r8/ev_summit_hd.webp" alt="8K Photoreal" />
+        <div class="ba-raw-wrap" id="ba-raw-wrap">
+          <img id="ba-raw" src="./assets_r8/ev_summit_raw.webp" alt="Engine Raw 3D" />
+        </div>
+        <div class="ba-line" id="ba-line"></div>
+        <div class="ba-knob" id="ba-knob">⇄</div>
+        <span class="ba-lbl l mono" id="ba-l">LIVE 3D ENGINE RAW · 实机原画</span>
+        <span class="ba-lbl r mono" id="ba-r">8K PHOTOREAL + CAS · 写实超分</span>
+      </div>
+      <div class="ba-cap">
+        <span id="ba-fix-txt"></span>
+        <span class="mono" style="color:var(--cyan);">1:1 PIXEL-LOCKED · ZERO STOCK FOOTAGE</span>
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { R8_EVEREST_SHOTS, R8_ORCA_SHOTS, ALL_R8_SHOTS, mountPortalCinema } from './assets_r8/cinema_warp_core.js';
+
+    const qs = new URLSearchParams(location.search);
+    let lang = qs.get('lang') === 'en' ? 'en' : 'zh';
+    let evIdx = 0;
+    let orcaIdx = 0;
+    let aperture = 0.0;
+    let autoGliding = false;
+    let glideDir = 1;
+    let lastAutoCycleMs = performance.now();
+
+    const canvas = document.getElementById('aperture-canvas');
+    const engine = mountPortalCinema(canvas, {
+      initialShotA: R8_EVEREST_SHOTS[0],
+      initialShotB: R8_ORCA_SHOTS[0],
+      initialMix: 0.0,
+      warpType: 1.0, // SDF Refractive Iris Portal!
+      casStrength: 0.44
+    });
+
+    function fmtAlt(n) {
+      const r = Math.round(n);
+      return r > 0 ? `+${r.toLocaleString('en-US')} m` : (r < 0 ? `−${Math.abs(r).toLocaleString('en-US')} m` : '0 m');
+    }
+
+    function updateApertureUI(p) {
+      aperture = Math.max(0, Math.min(1, p));
+      // Slight gentle resting breath aperture peek (0.04) if at very top? Keep 0 pure Everest, open cleanly on scroll!
+      engine.setAperture(aperture, 0.50, 0.50);
+
+      const evS = R8_EVEREST_SHOTS[evIdx];
+      const orS = R8_ORCA_SHOTS[orcaIdx];
+      const curAlt = evS.altNum + (orS.altNum - evS.altNum) * aperture;
+      document.getElementById('nav-alt').textContent = fmtAlt(curAlt);
+      document.getElementById('iris-alt').textContent = fmtAlt(curAlt);
+      const dot = document.getElementById('dot-alt');
+      dot.style.background = aperture > 0.5 ? 'var(--cyan)' : 'var(--amber)';
+      dot.style.boxShadow = aperture > 0.5 ? '0 0 10px var(--cyan)' : '0 0 10px var(--amber)';
+      document.getElementById('rail-thumb').style.top = `${(aperture * 100).toFixed(1)}%`;
+
+      const badge = document.getElementById('iris-badge');
+      badge.classList.toggle('show', aperture > 0.14 && aperture < 0.72);
+      document.getElementById('chapter').classList.toggle('portal-dim', aperture > 0.18 && aperture < 0.70);
+
+      const inOrca = aperture > 0.35;
+      document.getElementById('mp-ev')?.classList.toggle('active', !inOrca);
+      document.getElementById('mp-orca')?.classList.toggle('active', inOrca);
+
+      document.getElementById('ch-k').textContent = inOrca
+        ? (lang === 'zh' ? `02 / SKJERVØY ${orS.alt} · 向上滚动重返珠峰` : `02 / SKJERVØY ${orS.alt} · SCROLL UP FOR EVEREST`)
+        : (lang === 'zh' ? `01 / EVEREST ${evS.alt} · 向下滚动穿入极海` : `01 / EVEREST ${evS.alt} · SCROLL TO PIERCE INTO ARCTIC`);
+      document.getElementById('ch-h1').textContent = inOrca
+        ? (lang === 'zh' ? '极海深处，与鲸同行' : '69°N. Beneath the Ice.')
+        : (lang === 'zh' ? '可进入的真实地球' : 'Real Earth. Enterable.');
+      document.getElementById('ch-p').textContent = inOrca
+        ? (lang === 'zh' ? orS.zhCap : orS.enCap)
+        : (lang === 'zh' ? evS.zhCap : evS.enCap);
+
+      document.getElementById('glide-ic').textContent = inOrca ? '↑' : '↓';
+      document.getElementById('glide-txt').textContent = inOrca
+        ? (lang === 'zh' ? '破水穿屏 · 重返珠峰之巅' : 'Breach Back → Everest Summit')
+        : (lang === 'zh' ? '自动穿屏 · 从珠峰潜入虎鲸海' : 'Auto-Pierce → Arctic Orcas');
+    }
+
+    function renderChips() {
+      const chips = [
+        ...R8_EVEREST_SHOTS.map((s, i) => ({ realm: 'everest', idx: i, lbl: lang === 'zh' ? `珠峰 ${s.idx}` : `EV ${s.idx}` })),
+        ...R8_ORCA_SHOTS.map((s, i) => ({ realm: 'orca', idx: i, lbl: lang === 'zh' ? `虎鲸 ${s.idx}` : `ORCA ${s.idx}` })),
+      ];
+      document.getElementById('shot-chips').innerHTML = chips.map(c => {
+        const active = (aperture <= 0.35 && c.realm === 'everest' && c.idx === evIdx)
+                    || (aperture > 0.35 && c.realm === 'orca' && c.idx === orcaIdx);
+        return `<button type="button" class="chip mono ${active ? 'active' : ''}" data-cr="${c.realm}" data-ci="${c.idx}">${c.lbl}</button>`;
+      }).join('');
+    }
+
+    function computeScrollAperture() {
+      const track = document.getElementById('track');
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const raw = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      // Hold pure Everest (0..0.14), smoothly dilate SDF iris portal (0.14..0.82), hold pure Orcas (0.82..1.0)
+      const mapped = Math.max(0, Math.min(1, (raw - 0.12) / 0.70));
+      updateApertureUI(mapped);
+      renderChips();
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!autoGliding) computeScrollAperture();
+    }, { passive: true });
+
+    // Subtle auto-cycling of vantage shots every 6.8s so resting screen stays alive effortlessly!
+    setInterval(() => {
+      if (performance.now() - lastAutoCycleMs < 6800) return;
+      lastAutoCycleMs = performance.now();
+      if (aperture <= 0.35) {
+        evIdx = (evIdx + 1) % R8_EVEREST_SHOTS.length;
+        engine.setSlotA(R8_EVEREST_SHOTS[evIdx]);
+      } else {
+        orcaIdx = (orcaIdx + 1) % R8_ORCA_SHOTS.length;
+        engine.setSlotB(R8_ORCA_SHOTS[orcaIdx]);
+      }
+      updateApertureUI(aperture);
+      renderChips();
+    }, 1000);
+
+    // 1-Click Smooth Auto-Pierce Scroll Ride!
+    document.getElementById('btn-auto-glide').addEventListener('click', () => {
+      const track = document.getElementById('track');
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      const targetY = aperture > 0.5 ? 0 : Math.round(maxScroll * 0.90);
+      autoGliding = true;
+      const startY = window.scrollY;
+      const startT = performance.now();
+      const dur = 1850;
+      function anim() {
+        const t = Math.min(1, (performance.now() - startT) / dur);
+        const e = t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2;
+        window.scrollTo(0, startY + (targetY - startY) * e);
+        computeScrollAperture();
+        if (t < 1) requestAnimationFrame(anim);
+        else autoGliding = false;
+      }
+      anim();
+    });
+
+    function setRawUi(on) {
+      engine.setRawMode(on);
+      document.getElementById('rs-raw').classList.toggle('active', on);
+      document.getElementById('rs-hd').classList.toggle('active', !on);
+      document.getElementById('mp-raw')?.classList.toggle('active', on);
+      document.getElementById('mp-hd')?.classList.toggle('active', !on);
+    }
+    document.getElementById('mp-ev')?.addEventListener('click', () => {
+      evIdx = (evIdx + 1) % R8_EVEREST_SHOTS.length;
+      engine.setSlotA(R8_EVEREST_SHOTS[evIdx]);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateApertureUI(0);
+    });
+    document.getElementById('mp-orca')?.addEventListener('click', () => {
+      const track = document.getElementById('track');
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({ top: Math.round(maxScroll * 0.90), behavior: 'smooth' });
+    });
+    document.getElementById('mp-raw')?.addEventListener('click', () => setRawUi(true));
+    document.getElementById('mp-hd')?.addEventListener('click', () => setRawUi(false));
+
+    document.getElementById('shot-chips').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cr]');
+      if (!b) return;
+      lastAutoCycleMs = performance.now();
+      const track = document.getElementById('track');
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      if (b.dataset.cr === 'everest') {
+        evIdx = Number(b.dataset.ci);
+        engine.setSlotA(R8_EVEREST_SHOTS[evIdx]);
+        if (aperture > 0.35) window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        orcaIdx = Number(b.dataset.ci);
+        engine.setSlotB(R8_ORCA_SHOTS[orcaIdx]);
+        if (aperture < 0.65) window.scrollTo({ top: Math.round(maxScroll * 0.90), behavior: 'smooth' });
+      }
+      updateApertureUI(aperture);
+      renderChips();
+    });
+
+    document.getElementById('rs-raw').addEventListener('click', () => setRawUi(true));
+    document.getElementById('rs-hd').addEventListener('click', () => setRawUi(false));
+
+    // Interactive Below-Fold 1:1 Before/After Drag Comparison
+    let cmpIdx = 0;
+    let splitPct = 42;
+    function setSplit(pct) {
+      splitPct = Math.max(4, Math.min(96, pct));
+      document.getElementById('ba-raw-wrap').style.clipPath = `inset(0 ${(100 - splitPct).toFixed(2)}% 0 0)`;
+      document.getElementById('ba-line').style.left = `${splitPct.toFixed(2)}%`;
+      document.getElementById('ba-knob').style.left = `${splitPct.toFixed(2)}%`;
+    }
+    function renderCompare() {
+      const s = ALL_R8_SHOTS[cmpIdx];
+      document.getElementById('ba-hd').src = s.hd;
+      document.getElementById('ba-raw').src = s.raw;
+      document.getElementById('ba-fix-txt').textContent = lang === 'zh' ? s.zhFix : s.enFix;
+      document.getElementById('cmp-tabs').innerHTML = ALL_R8_SHOTS.map((x, i) => `
+        <button type="button" class="ctab ${i === cmpIdx ? 'active' : ''}" data-cidx="${i}">
+          ${lang === 'zh' ? x.zhTitle.split(' · ')[0] : x.enTitle.split(' · ')[0]} (${x.alt})
+        </button>
+      `).join('');
+    }
+    document.getElementById('cmp-tabs').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-cidx]');
+      if (b) { cmpIdx = Number(b.dataset.cidx); renderCompare(); }
+    });
+    const baStage = document.getElementById('ba-stage');
+    let draggingBa = false;
+    function updateBaPointer(e) {
+      const r = baStage.getBoundingClientRect();
+      const x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+      setSplit((x / Math.max(r.width, 1)) * 100);
+    }
+    baStage.addEventListener('pointerdown', (e) => { draggingBa = true; updateBaPointer(e); });
+    window.addEventListener('pointermove', (e) => { if (draggingBa) updateBaPointer(e); });
+    window.addEventListener('pointerup', () => { draggingBa = false; });
+
+    function syncLang() {
+      document.getElementById('btn-lang').textContent = lang === 'zh' ? 'EN' : '中';
+      document.getElementById('rs-raw').textContent = lang === 'zh' ? '实机原画' : 'Engine Raw';
+      document.getElementById('rs-hd').textContent = lang === 'zh' ? '● 8K 超分' : '● 8K HD';
+      document.getElementById('cmp-h2').textContent = lang === 'zh' ? '拖动光学标尺，检验每一毫米真实进化' : 'Drag the Optical Ruler · Verify 1:1 Fidelity';
+      updateApertureUI(aperture);
+      renderChips();
+      renderCompare();
+    }
+    document.getElementById('btn-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; syncLang(); });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) {
+        lang = ev.data.lang === 'en' ? 'en' : 'zh'; syncLang();
+      }
+    });
+
+    setSplit(42);
+    syncLang();
+  </script>
+</body>
+</html>
