@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <meta name="theme-color" content="#000000" />
-  <meta name="description" content="MockLife 寰行：用一张自拍生成你的真实数字分身，亲身攀登珠峰、潜入北极峡湾与虎鲸同游、骑行多洛米蒂，邀请重要的人同行。" />
+  <meta name="description" content="MockLife 寰行：连接真实体能与个人数字分身，步入可亲手操控的真实地球 3D 场景。面向首批内测用户开放预约与客户端下载。" />
   <link rel="icon" href="data:," />
-  <title>MockLife 寰行 · 你的数字分身，步入真实地球</title>
+  <title>MockLife 寰行 · 步入真实地球 3D 世界</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
@@ -18,21 +18,21 @@
       color-scheme: dark;
       --bg: #000000;
       --surface: #0b0c10;
-      --surface-hover: #14161c;
+      --surface-hover: #14161d;
       --ink: #ffffff;
       --sub: rgba(255, 255, 255, 0.78);
-      --dim: rgba(255, 255, 255, 0.58);
+      --dim: rgba(255, 255, 255, 0.56);
       --line: rgba(255, 255, 255, 0.14);
-      --line-strong: rgba(255, 255, 255, 0.34);
+      --line-hover: rgba(255, 255, 255, 0.42);
 
-      /* Strict 2-family font system + 3-size body scale below hero */
+      /* Strictly 2 font families + 3-size body scale below hero (all >= 13px) */
       --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
       --t-h2: clamp(28px, 3.2vw, 44px);
       --t-body: 15.5px;
       --t-sm: 13px;
 
-      --pad-x: clamp(22px, 4.4vw, 56px);
+      --pad-x: clamp(20px, 4.4vw, 56px);
       --max-w: 1240px;
     }
 
@@ -41,7 +41,7 @@
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: var(--t-body);
-      line-height: 1.65;
+      line-height: 1.62;
       -webkit-font-smoothing: antialiased;
       overflow-x: clip;
       scroll-behavior: smooth;
@@ -55,25 +55,23 @@
     }
 
     /* =========================================================================
-       NAVIGATION: FRAMELESS OVER HERO, SUBTLE GLASS BAR WHEN SCROLLED
+       NAVIGATION: FRAMELESS OVER HERO, TRANSLUCENT BAR ON SCROLL
        ========================================================================= */
     .top-nav {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 40;
-      padding: max(20px, env(safe-area-inset-top)) var(--pad-x) 16px;
+      padding: max(18px, env(safe-area-inset-top)) var(--pad-x) 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid transparent;
       background-color: transparent;
       text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
-      transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease, padding 0.28s ease;
+      transition: background-color 0.28s ease, border-color 0.28s ease, backdrop-filter 0.28s ease;
     }
     .top-nav.scrolled {
-      padding-top: max(14px, env(safe-area-inset-top));
-      padding-bottom: 14px;
-      background-color: rgba(0, 0, 0, 0.80);
+      background-color: rgba(0, 0, 0, 0.82);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom-color: var(--line);
@@ -83,7 +81,7 @@
     .wordmark {
       display: inline-flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       text-decoration: none;
       color: var(--ink);
       font-size: var(--t-sm);
@@ -99,7 +97,7 @@
       object-fit: cover;
       flex-shrink: 0;
     }
-    .wordmark span em {
+    .wordmark em {
       font-style: normal;
       font-weight: 400;
       opacity: 0.74;
@@ -109,7 +107,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(18px, 2.6vw, 34px);
+      gap: clamp(16px, 2.4vw, 32px);
     }
     .nav-links a,
     .nav-links button {
@@ -120,7 +118,6 @@
       font-family: var(--font-sans);
       font-size: var(--t-sm);
       font-weight: 400;
-      letter-spacing: 0.02em;
       cursor: pointer;
       white-space: nowrap;
       transition: color 0.2s ease;
@@ -129,7 +126,7 @@
     .nav-links button:hover { color: var(--ink); }
 
     /* =========================================================================
-       SECTION 1: FULLSCREEN LIVING CINEMA HERO (100SVH)
+       BEAT 1: FULLSCREEN 3-REEL LIVING CINEMA HERO (100SVH)
        ========================================================================= */
     .hero {
       position: relative;
@@ -146,7 +143,7 @@
       opacity: 0;
       z-index: 1;
       pointer-events: none;
-      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .vid-layer.active {
       opacity: 1;
@@ -167,8 +164,8 @@
       z-index: 3;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.18) 18%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, 0.84) 100%),
-        radial-gradient(ellipse 72% 58% at 14% 88%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0) 76%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.16) 18%, rgba(0, 0, 0, 0) 34%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.86) 100%),
+        radial-gradient(ellipse 72% 58% at 14% 88%, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0) 76%);
     }
 
     .hero-bottom {
@@ -182,7 +179,7 @@
       gap: 36px;
     }
 
-    .manifesto { max-width: 720px; }
+    .manifesto { max-width: 680px; }
     .manifesto h1 {
       font-size: clamp(36px, 5vw, 68px);
       font-weight: 400;
@@ -193,21 +190,21 @@
       text-shadow: 0 6px 36px rgba(0, 0, 0, 0.52);
     }
     .manifesto p {
-      margin-top: 14px;
+      margin-top: 12px;
       font-size: var(--t-body);
       font-weight: 300;
-      line-height: 1.64;
+      line-height: 1.58;
       color: rgba(255, 255, 255, 0.88);
-      max-width: 540px;
+      max-width: 500px;
       text-wrap: balance;
       text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
     }
 
     .cta-row {
-      margin-top: 26px;
+      margin-top: 24px;
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
       flex-wrap: wrap;
     }
 
@@ -215,7 +212,7 @@
       border: 0;
       background: #ffffff;
       color: #000000;
-      padding: 12px 26px;
+      padding: 12px 24px;
       border-radius: 999px;
       font-family: var(--font-sans);
       font-size: var(--t-body);
@@ -250,40 +247,51 @@
     }
     .link-ghost:hover { color: var(--ink); border-bottom-color: var(--ink); }
 
-    /* Two-Reel Hairline Switcher */
+    /* Right-aligned 3-Reel Hairline Switcher + quiet honest caption */
+    .reel-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .reel-note {
+      font-size: var(--t-sm);
+      color: rgba(255, 255, 255, 0.56);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+    }
     .reel-nav {
       display: flex;
       align-items: flex-end;
-      gap: 24px;
-      flex-shrink: 0;
+      gap: 18px;
     }
     .r-step {
       background: none;
       border: 0;
-      padding: 10px 0 0;
+      padding: 8px 0 0;
       cursor: pointer;
       text-align: left;
-      width: clamp(128px, 11vw, 164px);
+      width: clamp(92px, 8.6vw, 122px);
       display: flex;
       flex-direction: column;
-      gap: 9px;
-      color: rgba(255, 255, 255, 0.68);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.46);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
       transition: color 0.22s ease;
     }
-    .r-step:hover,
+    .r-step:hover { color: rgba(255, 255, 255, 0.82); }
     .r-step.active { color: var(--ink); }
     .r-lbl {
       font-family: var(--font-sans);
       font-size: var(--t-sm);
       font-weight: 400;
-      letter-spacing: 0.02em;
       white-space: nowrap;
     }
+    .r-step.active .r-lbl { font-weight: 500; }
     .r-bar {
       width: 100%;
       height: 1.5px;
-      background: rgba(255, 255, 255, 0.30);
+      background: rgba(255, 255, 255, 0.26);
       overflow: hidden;
     }
     .r-fill {
@@ -293,53 +301,175 @@
     }
 
     /* =========================================================================
-       SHARED SECTION LAYOUT & CONNECTED SEGMENTED CONTROLS
+       BEAT 2: REAL INTERACTIVE 3D APP PROOF (UNEDITED IN-APP CAPTURE)
        ========================================================================= */
     .editorial { background: var(--bg); color: var(--ink); }
 
-    .section {
+    .product-sec {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: clamp(80px, 10vw, 128px) var(--pad-x) 0;
-      scroll-margin-top: 24px;
+      padding: clamp(72px, 9vw, 116px) var(--pad-x) 0;
+      scroll-margin-top: 32px;
     }
 
-    .sec-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-      margin-bottom: clamp(28px, 3.6vw, 44px);
+    .product-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: clamp(28px, 4.5vw, 64px);
+      align-items: center;
     }
-    .sec-head-copy { max-width: 600px; }
-    .sec-head h2 {
+
+    .product-copy h2 {
       font-size: var(--t-h2);
       font-weight: 400;
-      line-height: 1.18;
+      line-height: 1.16;
       letter-spacing: -0.02em;
       text-wrap: balance;
     }
-    .sec-head p {
+    .product-copy > p {
       margin-top: 12px;
       font-size: var(--t-body);
       font-weight: 300;
       color: var(--sub);
-      line-height: 1.68;
     }
 
-    /* Connected Segmented Control (Replaces button soup / pill walls) */
-    .seg-control {
+    /* Hairline interactive scene selector (replaces bulky card walls) */
+    .scene-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+    }
+    .scene-item {
+      background: none;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--dim);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .scene-item:hover { color: rgba(255, 255, 255, 0.85); }
+    .scene-item[aria-selected="true"] {
+      color: var(--ink);
+      border-bottom-color: rgba(255, 255, 255, 0.48);
+    }
+    .scene-item strong {
+      font-family: var(--font-sans);
+      font-size: var(--t-body);
+      font-weight: 500;
+      line-height: 1.35;
+    }
+    .scene-item span {
+      font-family: var(--font-sans);
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.5;
+    }
+    .scene-item[aria-selected="true"] span { color: var(--sub); }
+
+    .roadmap-note {
+      margin-top: 18px;
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.55;
+    }
+
+    /* Right column: 1:1 crisp unedited in-app runtime viewport */
+    .app-stage figure { margin: 0; }
+    .app-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 10px;
+      background: #06080b;
+      border: 1px solid var(--line);
+    }
+    .app-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease;
+    }
+    .app-layer.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .app-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .app-layer[data-app-panel="1"] img {
+      object-fit: contain;
+    }
+    .app-caption {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: var(--t-sm);
+      color: var(--dim);
+    }
+    .app-caption strong {
+      font-weight: 400;
+      color: var(--sub);
+    }
+
+    /* =========================================================================
+       BEAT 3: UNIFIED BETA HUB (WAITLIST LEFT + APPROVED CLIENT DOWNLOADS RIGHT)
+       ========================================================================= */
+    .beta-hub {
+      max-width: var(--max-w);
+      margin: clamp(72px, 9vw, 116px) auto 0;
+      padding: clamp(56px, 7vw, 84px) var(--pad-x) clamp(56px, 7vw, 84px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: clamp(32px, 5vw, 68px);
+      align-items: start;
+      scroll-margin-top: 56px;
+    }
+
+    /* Left: Frictionless Waitlist Application */
+    .waitlist-pane h2 {
+      font-size: var(--t-h2);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .waitlist-pane > p {
+      margin-top: 10px;
+      font-size: var(--t-body);
+      font-weight: 300;
+      color: var(--sub);
+      max-width: 440px;
+    }
+
+    /* 1-Tap Connected Platform Selector */
+    .platform-seg {
+      margin-top: 24px;
       display: inline-flex;
-      align-items: stretch;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 4px;
+      padding: 3px;
       gap: 2px;
-      max-width: 100%;
     }
-    .seg-btn {
+    .plat-btn {
       background: transparent;
       border: 0;
       border-radius: 999px;
@@ -347,292 +477,62 @@
       font-family: var(--font-sans);
       font-size: var(--t-sm);
       font-weight: 400;
-      padding: 9px 18px;
-      min-height: 38px;
+      padding: 8px 18px;
+      min-height: 36px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.22s ease, color 0.22s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
-    .seg-btn:hover { color: var(--ink); }
-    .seg-btn[aria-selected="true"] {
+    .plat-btn:hover { color: var(--ink); }
+    .plat-btn[aria-checked="true"] {
       background: #ffffff;
       color: #000000;
       font-weight: 500;
     }
 
-    /* =========================================================================
-       SECTION 2: DIGITAL SELF TRANSFORMATION (REAL PERSON -> RECOGNIZABLE AVATAR)
-       ========================================================================= */
-    .avatar-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.333fr);
-      gap: clamp(18px, 2.6vw, 32px);
-      align-items: start;
-    }
-
-    .media-col figure { margin: 0; }
-    .media-frame {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-      background: var(--surface);
-      border-radius: 6px;
-    }
-    .media-frame--real { aspect-ratio: 4 / 3; }
-    .media-frame--world { aspect-ratio: 16 / 9; }
-
-    .swap-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.55s ease;
-    }
-    .swap-layer.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .swap-layer img,
-    .swap-layer video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .media-frame--real img { object-position: 50% 24%; }
-
-    .media-caption {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .media-caption strong {
-      font-size: var(--t-body);
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .media-caption span {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.55;
-    }
-
-    .stage-arrow {
+    /* Single-Row Capsule Email Bar */
+    .email-bar {
+      margin-top: 16px;
+      max-width: 480px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      color: var(--dim);
-      align-self: center;
-      padding-bottom: 58px;
-      user-select: none;
-    }
-    .stage-arrow svg {
-      width: 24px;
-      height: 24px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.5;
-    }
-
-    /* Three Quiet Value Columns (Whitespace & hairline only, zero card cages) */
-    .pillars {
-      margin-top: clamp(44px, 5.5vw, 68px);
-      padding-top: clamp(30px, 4vw, 44px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(24px, 4vw, 48px);
-    }
-    .pillar h3 {
-      font-size: var(--t-body);
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 8px;
-    }
-    .pillar p {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.68;
-    }
-
-    /* =========================================================================
-       SECTION 3: REAL EARTH INTERACTIVE WORLD STAGE (3 DESTINATIONS, 1 CANVAS)
-       ========================================================================= */
-    .world-stage {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: var(--surface);
-      border-radius: 6px;
-    }
-    .world-layer {
-      position: absolute;
-      inset: 0;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.65s ease;
-    }
-    .world-layer.active {
-      opacity: 1;
-      pointer-events: auto;
-    }
-    .world-layer video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .play-toggle {
-      position: absolute;
-      right: 16px;
-      bottom: 16px;
-      z-index: 4;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: var(--ink);
-      border-radius: 999px;
-      padding: 7px 14px;
-      min-height: 36px;
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .play-toggle:hover {
-      background: rgba(0, 0, 0, 0.84);
-      border-color: rgba(255, 255, 255, 0.56);
-    }
-
-    .world-foot {
-      margin-top: 18px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-    .world-foot-copy { max-width: 720px; }
-    .world-foot-copy h3 {
-      font-size: var(--t-body);
-      font-weight: 500;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-    .world-foot-copy p {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.65;
-    }
-
-    /* =========================================================================
-       SECTION 4: EARLY ACCESS WAITLIST CONVERSION & MINIMAL FOOTER
-       ========================================================================= */
-    .access {
-      max-width: var(--max-w);
-      margin: clamp(88px, 11vw, 136px) auto 0;
-      padding: clamp(56px, 8vw, 88px) var(--pad-x) clamp(56px, 8vw, 88px);
-      border-top: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-      gap: clamp(32px, 5vw, 72px);
-      align-items: start;
-      scroll-margin-top: 56px;
-    }
-    .access-copy h2 {
-      font-size: var(--t-h2);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      text-wrap: balance;
-    }
-    .access-copy p {
-      margin-top: 14px;
-      font-size: var(--t-body);
-      font-weight: 300;
-      color: var(--sub);
-      max-width: 460px;
-      line-height: 1.68;
-    }
-
-    .waitlist-form {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      max-width: 500px;
-      width: 100%;
-    }
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .field-label {
-      font-size: var(--t-sm);
-      font-weight: 400;
-      color: var(--dim);
-    }
-    .field-input,
-    .field-select {
-      width: 100%;
       background: var(--surface);
       border: 1px solid var(--line);
-      border-radius: 8px;
+      border-radius: 999px;
+      padding: 4px 4px 4px 20px;
+      gap: 8px;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .email-bar:focus-within {
+      border-color: rgba(255, 255, 255, 0.62);
+      background: var(--surface-hover);
+    }
+    .email-bar input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: 0;
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: var(--t-body);
-      padding: 13px 15px;
-      min-height: 48px;
+      padding: 10px 0;
       outline: none;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .field-select {
-      appearance: none;
-      -webkit-appearance: none;
-      padding-right: 40px;
-      cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.72)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 14px center;
-      background-size: 14px 14px;
-    }
-    .field-input::placeholder { color: rgba(255, 255, 255, 0.40); }
-    .field-input:focus,
-    .field-select:focus {
-      border-color: rgba(255, 255, 255, 0.72);
-      background: var(--surface-hover);
-    }
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .form-actions {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      margin-top: 4px;
-    }
-    .form-note {
-      font-size: var(--t-sm);
-      color: var(--dim);
-      font-weight: 300;
+    .email-bar input::placeholder { color: rgba(255, 255, 255, 0.40); }
+    .email-bar .btn-primary {
+      min-height: 44px;
+      padding: 10px 22px;
+      flex-shrink: 0;
     }
 
     .waitlist-done {
+      margin-top: 22px;
+      max-width: 480px;
       border-top: 1px solid var(--line);
-      padding-top: 20px;
+      padding-top: 18px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
     .waitlist-done strong {
       font-size: var(--t-body);
@@ -642,13 +542,169 @@
     .waitlist-done p {
       font-size: var(--t-sm);
       color: var(--sub);
-      line-height: 1.65;
+      line-height: 1.6;
     }
 
+    .partner-line {
+      margin-top: 18px;
+      font-size: var(--t-sm);
+      color: var(--dim);
+      font-weight: 300;
+    }
+    .partner-line a {
+      color: var(--sub);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.30);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .partner-line a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+    /* Right: Approved Beta Client Download Dock (Apple/Linear Monochrome Spec) */
+    .download-pane {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(24px, 4vw, 52px);
+      scroll-margin-top: 72px;
+    }
+    .download-pane h3 {
+      font-size: clamp(20px, 2vw, 24px);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .download-pane > p {
+      margin-top: 6px;
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--dim);
+    }
+
+    .wx-tip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: var(--t-sm);
+      color: var(--sub);
+      line-height: 1.5;
+    }
+
+    .client-list {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .client-row {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 13px 16px;
+      min-height: 58px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: var(--font-sans);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .client-row:hover {
+      border-color: var(--line-hover);
+      background: var(--surface-hover);
+    }
+    .client-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+    .client-icon {
+      width: 20px;
+      height: 20px;
+      color: rgba(255, 255, 255, 0.88);
+      flex-shrink: 0;
+    }
+    .client-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .client-meta strong {
+      font-size: var(--t-body);
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .client-meta span {
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--dim);
+      line-height: 1.3;
+    }
+    .client-action {
+      font-size: var(--t-sm);
+      color: var(--sub);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .client-row[data-live="true"] .client-action {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .download-feedback {
+      margin-top: 12px;
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--sub);
+      line-height: 1.55;
+      min-height: 20px;
+    }
+
+    /* Optional Invite Code Bar (only shown if BETA_CONFIG.verifyEndpoint is configured) */
+    .code-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+    .code-bar input {
+      flex: 1;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--t-sm);
+      outline: none;
+    }
+    .code-bar input:focus { border-color: rgba(255, 255, 255, 0.56); }
+    .code-bar button {
+      background: transparent;
+      border: 1px solid var(--line-hover);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--t-sm);
+      padding: 9px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .code-bar button:hover { background: var(--surface-hover); border-color: var(--ink); }
+
+    /* Minimal Legitimate Footer */
     .foot-bar {
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 24px var(--pad-x) max(30px, env(safe-area-inset-bottom));
+      padding: 22px var(--pad-x) max(28px, env(safe-area-inset-bottom));
       border-top: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
@@ -660,86 +716,37 @@
     }
 
     /* =========================================================================
-       NATIVE <dialog> QUICK RESERVATION MODAL
-       ========================================================================= */
-    dialog.reserve-dialog {
-      margin: auto;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 12px;
-      background: #08090d;
-      color: var(--ink);
-      width: min(500px, calc(100% - 32px));
-      max-width: 500px;
-      overflow: visible;
-    }
-    dialog.reserve-dialog::backdrop {
-      background: rgba(0, 0, 0, 0.84);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    .dialog-inner {
-      padding: clamp(24px, 4vw, 38px);
-    }
-    .dialog-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-    .dialog-head h3 {
-      font-size: clamp(24px, 2.8vw, 32px);
-      font-weight: 400;
-      line-height: 1.15;
-    }
-    .dialog-close {
-      background: none;
-      border: 0;
-      color: var(--dim);
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 8px;
-      cursor: pointer;
-      transition: color 0.2s ease;
-    }
-    .dialog-close:hover { color: var(--ink); }
-    .dialog-sub {
-      font-size: var(--t-sm);
-      color: var(--sub);
-      line-height: 1.65;
-      margin-bottom: 22px;
-    }
-
-    /* =========================================================================
        RESPONSIVE BREAKPOINTS
        ========================================================================= */
     @media (max-width: 960px) {
       .hero-bottom { flex-direction: column; align-items: flex-start; gap: 22px; }
-      .reel-nav { width: 100%; }
-      .r-step { flex: 1; width: auto; }
-      .avatar-stage {
-        grid-template-columns: 1fr;
-        gap: 20px;
+      .reel-col { width: 100%; align-items: flex-start; }
+      .reel-nav { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .r-step { width: auto; }
+
+      .product-grid { grid-template-columns: 1fr; gap: 28px; }
+      .app-stage { order: -1; }
+
+      .beta-hub { grid-template-columns: 1fr; gap: 36px; }
+      .download-pane {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 32px;
       }
-      .stage-arrow {
-        padding-bottom: 0;
-        transform: rotate(90deg);
-      }
-      .pillars { grid-template-columns: 1fr; gap: 24px; }
-      .access { grid-template-columns: 1fr; gap: 32px; }
     }
 
     @media (max-width: 640px) {
+      /* Seamless full-bleed top mobile cinema — zero 60px cut line, zero middle dead void */
       .hero { min-height: 100svh; background: #000; }
       .vid-layer {
-        top: 60px;
+        top: 0;
         bottom: auto;
         left: 0;
         right: 0;
-        height: 46svh;
-        min-height: 290px;
-        max-height: 396px;
+        height: 58svh;
+        min-height: 360px;
+        max-height: 520px;
       }
       .vid-layer video {
         object-fit: cover;
@@ -748,11 +755,12 @@
       .hero-scrim {
         background: linear-gradient(
           180deg,
-          rgba(0, 0, 0, 0.90) 0%,
-          rgba(0, 0, 0, 0.26) 60px,
-          rgba(0, 0, 0, 0) 114px,
-          rgba(0, 0, 0, 0) calc(60px + 32svh),
-          rgba(0, 0, 0, 1) calc(60px + 46svh),
+          rgba(0, 0, 0, 0.64) 0%,
+          rgba(0, 0, 0, 0.14) 16%,
+          rgba(0, 0, 0, 0) 28%,
+          rgba(0, 0, 0, 0) 40%,
+          rgba(0, 0, 0, 0.92) 55%,
+          rgba(0, 0, 0, 1) 60%,
           rgba(0, 0, 0, 1) 100%
         );
       }
@@ -760,38 +768,48 @@
       .nav-hide-m { display: none; }
       .hero-bottom { padding: 0 20px max(26px, env(safe-area-inset-bottom)); gap: 20px; }
       .manifesto h1 { font-size: 34px; line-height: 1.12; }
-      .manifesto p { font-size: 14.5px; line-height: 1.58; margin-top: 10px; }
+      .manifesto p { font-size: 14.5px; margin-top: 10px; }
       .cta-row { margin-top: 18px; gap: 16px; }
       .btn-primary { padding: 11px 22px; font-size: 14.5px; min-height: 44px; }
-      .seg-control {
+
+      .platform-seg {
         width: 100%;
-        border-radius: 12px;
         display: grid;
-        grid-auto-flow: column;
-        grid-auto-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
       }
-      .seg-btn {
-        border-radius: 9px;
-        padding: 9px 10px;
-        white-space: normal;
-        line-height: 1.25;
-        text-align: center;
+      .plat-btn { text-align: center; padding: 8px 10px; }
+
+      .email-bar {
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 12px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+        gap: 10px;
       }
-      .field-row { grid-template-columns: 1fr; }
-      .waitlist-form .btn-primary { width: 100%; }
-      .world-foot { gap: 14px; }
-      .play-toggle { right: 10px; bottom: 10px; padding: 5px 12px; min-height: 32px; }
+      .email-bar:focus-within { background: transparent; border: 0; }
+      .email-bar input {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 13px 15px;
+        min-height: 48px;
+      }
+      .email-bar input:focus { border-color: rgba(255, 255, 255, 0.62); }
+      .email-bar .btn-primary { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       html, body { scroll-behavior: auto; }
       .vid-layer,
-      .swap-layer,
-      .world-layer,
+      .app-layer,
       .top-nav,
       .btn-primary,
       .link-ghost,
-      .seg-btn { transition: none; }
+      .scene-item,
+      .plat-btn,
+      .client-row { transition: none; }
     }
   </style>
 </head>
@@ -802,25 +820,30 @@
       <span>MOCKLIFE <em>寰行</em></span>
     </a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="#avatar" class="nav-hide-m" id="nl-av">数字分身</a>
-      <a href="#worlds" class="nav-hide-m" id="nl-wo">真实世界</a>
+      <a href="#product" class="nav-hide-m" id="nl-pr">实机体验</a>
       <a href="#access" id="nl-ac">申请内测</a>
+      <a href="#download" id="nl-dl">下载客户端</a>
       <button type="button" id="btn-lang" aria-label="Switch language">EN</button>
     </nav>
   </header>
 
   <!-- =========================================================================
-       SECTION 1: FULLSCREEN LIVING CINEMA HERO
+       BEAT 1: FULL-BLEED 3-REEL LIVING CINEMA HERO
        ========================================================================= -->
   <section class="hero" id="top">
-    <div class="vid-layer active" id="vl-0" style="--ox:50%;--oy:46%;--ox-m:50%;--oy-m:44%;">
+    <div class="vid-layer active" id="vl-0" style="--ox:50%;--oy:46%;--ox-m:50%;--oy-m:42%;">
       <video id="hv-0" autoplay muted loop playsinline preload="auto" poster="./assets_v6/everest_bridge_poster.webp">
         <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
       </video>
     </div>
-    <div class="vid-layer" id="vl-1" style="--ox:50%;--oy:48%;--ox-m:44%;--oy-m:48%;">
-      <video id="hv-1" muted loop playsinline preload="auto" poster="./assets_v6/skjervoy_orcas_poster.webp">
+    <div class="vid-layer" id="vl-1" style="--ox:50%;--oy:48%;--ox-m:44%;--oy-m:44%;">
+      <video id="hv-1" muted loop playsinline preload="metadata" poster="./assets_v6/skjervoy_orcas_poster.webp">
         <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="vid-layer" id="vl-2" style="--ox:50%;--oy:52%;--ox-m:44%;--oy-m:52%;">
+      <video id="hv-2" muted loop playsinline preload="metadata" poster="./assets_v6/dolomites_sella_poster.webp">
+        <source src="./assets_v6/dolomites_sella_cinema.mp4" type="video/mp4" />
       </video>
     </div>
 
@@ -829,163 +852,100 @@
     <div class="hero-bottom">
       <div class="manifesto">
         <h1 class="serif" id="hero-h1">你的数字分身，步入真实地球</h1>
-        <p id="hero-sub">一张自拍生成你的真实分身，亲自攀越珠峰冰川悬梯，站上 8,848 米雪脊。</p>
+        <p id="hero-sub">连接你的真实体能，亲手操控分身攀越珠峰冰川、站上 8,848 米雪脊。</p>
         <div class="cta-row">
-          <button type="button" class="btn-primary" id="btn-enter">申请首批内测 →</button>
-          <a class="link-ghost" href="#avatar" id="btn-how">看看本人如何变成数字分身 ↓</a>
+          <a class="btn-primary" href="#access" id="btn-apply">申请首批内测 →</a>
+          <a class="link-ghost" href="#download" id="btn-dl">已有资格？下载客户端 ↓</a>
         </div>
       </div>
 
-      <div class="reel-nav" role="tablist" aria-label="Hero cinema scenes">
-        <button type="button" class="r-step active" role="tab" aria-selected="true" data-v="0">
-          <span class="r-lbl" id="rl-0">珠峰攀登与登顶</span>
-          <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
-        </button>
-        <button type="button" class="r-step" role="tab" aria-selected="false" data-v="1">
-          <span class="r-lbl" id="rl-1">北极人鲸同游</span>
-          <span class="r-bar"><span class="r-fill" id="rf-1"></span></span>
-        </button>
+      <div class="reel-col">
+        <span class="reel-note" id="reel-note">概念影像 · Concept Reel</span>
+        <div class="reel-nav" role="tablist" aria-label="World vision reels">
+          <button type="button" class="r-step active" role="tab" aria-selected="true" data-v="0">
+            <span class="r-lbl" id="rl-0">珠穆朗玛</span>
+            <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
+          </button>
+          <button type="button" class="r-step" role="tab" aria-selected="false" data-v="1">
+            <span class="r-lbl" id="rl-1">挪威虎鲸</span>
+            <span class="r-bar"><span class="r-fill" id="rf-1"></span></span>
+          </button>
+          <button type="button" class="r-step" role="tab" aria-selected="false" data-v="2">
+            <span class="r-lbl" id="rl-2">多洛米蒂</span>
+            <span class="r-bar"><span class="r-fill" id="rf-2"></span></span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
 
   <main class="editorial">
     <!-- =========================================================================
-         SECTION 2: YOUR DIGITAL SELF (REAL PERSON -> RECOGNIZABLE AVATAR)
+         BEAT 2: REAL INTERACTIVE 3D APP PROOF (UNEDITED CAPTURE)
          ========================================================================= -->
-    <section class="section" id="avatar">
-      <div class="sec-head">
-        <div class="sec-head-copy">
-          <h2 class="serif" id="av-h2">走进风景里的，就是你自己</h2>
-          <p id="av-sub">不必学习建模，也不是卡通替身。拍下一张日常照片，你的神态、轮廓与个人印记就会直接进入真实地球场景，亲自攀登、潜游，也能邀请重要的人并肩同行。</p>
+    <section class="product-sec" id="product">
+      <div class="product-grid">
+        <div class="product-copy">
+          <h2 class="serif" id="pr-h2">走进实景 3D，由你亲手操控</h2>
+          <p id="pr-sub">同步 Apple Health 与运动轨迹，用你的真实体能穿行 26+ 实景 3D 空间。</p>
+
+          <div class="scene-list" role="tablist" aria-label="Live app captures">
+            <button type="button" class="scene-item" role="tab" aria-selected="true" data-app="0">
+              <strong id="sc-0-t">优胜美地酋长岩 · 体能骑行与下车漫步</strong>
+              <span id="sc-0-d">实时体力同步、公路骑行，随时停靠摇杆走入实景。</span>
+            </button>
+            <button type="button" class="scene-item" role="tab" aria-selected="false" data-app="1">
+              <strong id="sc-1-t">珠峰昆布冰川 · 亲手控梯与雪山登顶</strong>
+              <span id="sc-1-d">实拍空间过冰缝调重心，登顶后可滑雪或滑翔伞下撤。</span>
+            </button>
+            <button type="button" class="scene-item" role="tab" aria-selected="false" data-app="2">
+              <strong id="sc-2-t">马尔代夫水屋 · 出海潜游与空间拍立得</strong>
+              <span id="sc-2-d">实景水屋换装出海、珊瑚礁潜游，定格坐标分享给好友。</span>
+            </button>
+          </div>
+
+          <p class="roadmap-note" id="pr-road">内测已支持实时 3D 探索与真实体能映射 · 个人真容分身与多人同行持续研发中</p>
         </div>
 
-        <div class="seg-control" role="tablist" aria-label="Select person">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-person="maya" id="tab-maya">Maya · 28 岁</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-person="dad" id="tab-dad">老林 · 68 岁父亲</button>
-        </div>
-      </div>
-
-      <div class="avatar-stage">
-        <div class="media-col">
+        <div class="app-stage">
           <figure>
-            <div class="media-frame media-frame--real">
-              <div class="swap-layer active" data-person-real="maya">
-                <img src="./assets_v6/avatar_maya_real.webp" alt="Maya sitting on her sofa on a rainy evening looking at her phone" loading="lazy" />
+            <div class="app-frame">
+              <div class="app-layer active" data-app-panel="0">
+                <img src="./assets_mocklife/inapp_avatar.webp" alt="MockLife in-app live 3D Yosemite El Capitan meadow with virtual joystick, stamina HUD, parked bike and avatar" loading="lazy" />
               </div>
-              <div class="swap-layer" data-person-real="dad">
-                <img src="./assets_v6/avatar_dad_real.webp" alt="68-year-old father Old Lin sitting on an autumn park bench wearing a light grey knit scarf" loading="lazy" />
+              <div class="app-layer" data-app-panel="1">
+                <img src="./assets_r6/inapp_khumbu_bridge.webp" alt="MockLife in-app live 3DGS Khumbu Icefall ladder crossing with directional balance controls" loading="lazy" />
+              </div>
+              <div class="app-layer" data-app-panel="2">
+                <img src="./assets_r6/inapp_water_villa.webp" alt="MockLife in-app Maldives Soneva Jani water villa 3D spatial scene" loading="lazy" />
               </div>
             </div>
-            <figcaption class="media-caption">
-              <strong id="av-real-t">现实中的本人</strong>
-              <span id="av-real-d">雨夜客厅里，用手机拍下一张日常自拍，生成自己的数字分身。</span>
+            <figcaption class="app-caption">
+              <strong id="app-cap-l">实机运行画面 · 优胜美地酋长岩草甸</strong>
+              <span id="app-cap-r">WebGPU / 3DGS · 实机界面直出</span>
             </figcaption>
           </figure>
-        </div>
-
-        <div class="stage-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </div>
-
-        <div class="media-col">
-          <figure>
-            <div class="media-frame media-frame--world">
-              <div class="swap-layer active" data-person-world="maya">
-                <video id="av-vid-maya" muted loop playsinline preload="metadata" poster="./assets_v6/avatar_maya_world_poster.webp">
-                  <source src="./assets_v6/avatar_maya_world.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="swap-layer" data-person-world="dad">
-                <video id="av-vid-dad" muted loop playsinline preload="metadata" poster="./assets_v6/avatar_dad_world_poster.webp">
-                  <source src="./assets_v6/avatar_dad_world.mp4" type="video/mp4" />
-                </video>
-              </div>
-            </div>
-            <figcaption class="media-caption">
-              <strong id="av-world-t">进入真实地球的数字分身</strong>
-              <span id="av-world-d">同一张脸，此刻正在珠峰昆布冰川拉绳攀登，并把远方的父亲拉进同一片阳光雪脊。</span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar">
-          <h3 id="p1-t">一眼认出是你</h3>
-          <p id="p1-d">根据你的真实照片重建数字分身，保留眉眼、神情与日常特征，站在雪山或海底依然像你本人。</p>
-        </div>
-        <div class="pillar">
-          <h3 id="p2-t">亲身行动，不止观看</h3>
-          <p id="p2-d">不是播放一段风景短片，而是由你的分身亲自跨梯攀登、潜入深海与虎鲸同游、迎风驰骋山道。</p>
-        </div>
-        <div class="pillar">
-          <h3 id="p3-t">把重要的人一起带去</h3>
-          <p id="p3-d">发一条邀请，远隔千里的父母或挚友也能化作各自的数字分身，走进同一场日出与云海。</p>
         </div>
       </div>
     </section>
 
     <!-- =========================================================================
-         SECTION 3: REAL EARTH DESTINATIONS (SINGLE CLEAN INTERACTIVE STAGE)
+         BEAT 3: LASTING BETA HUB (WAITLIST + APPROVED iOS / ANDROID / WEB DOWNLOAD)
          ========================================================================= -->
-    <section class="section" id="worlds">
-      <div class="sec-head">
-        <div class="sec-head-copy">
-          <h2 class="serif" id="wo-h2">首批开放的真实地球目的地</h2>
-          <p id="wo-sub">从高海拔冰川雪脊到北极极夜海峡，再到阿尔卑斯高山公路，挑选你想先让分身出发的地方。</p>
-        </div>
+    <section class="beta-hub" id="access">
+      <div class="waitlist-pane">
+        <h2 class="serif" id="ac-h2">申请首批内测</h2>
+        <p id="ac-p">内测分批发放，选择你的设备并留下邮箱，开放后第一时间发送专属入口。</p>
 
-        <div class="seg-control" role="tablist" aria-label="Select destination">
-          <button type="button" class="seg-btn" role="tab" aria-selected="true" data-world="0" id="wt-0">珠穆朗玛</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-world="1" id="wt-1">挪威虎鲸峡湾</button>
-          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-world="2" id="wt-2">多洛米蒂山道</button>
-        </div>
-      </div>
+        <form id="ac-form">
+          <div class="platform-seg" role="radiogroup" aria-label="Preferred device">
+            <button type="button" class="plat-btn" role="radio" aria-checked="true" data-plat="ios">iOS</button>
+            <button type="button" class="plat-btn" role="radio" aria-checked="false" data-plat="android">Android</button>
+            <button type="button" class="plat-btn" role="radio" aria-checked="false" data-plat="web">Web</button>
+          </div>
 
-      <div class="world-stage">
-        <div class="world-layer active" data-world-panel="0">
-          <video id="wv-0" muted loop playsinline preload="metadata" poster="./assets_v6/everest_bridge_poster.webp">
-            <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="world-layer" data-world-panel="1">
-          <video id="wv-1" muted loop playsinline preload="metadata" poster="./assets_v6/skjervoy_orcas_poster.webp">
-            <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div class="world-layer" data-world-panel="2">
-          <video id="wv-2" muted loop playsinline preload="metadata" poster="./assets_v6/dolomites_sella_poster.webp">
-            <source src="./assets_v6/dolomites_sella_cinema.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <button type="button" class="play-toggle" id="world-play-btn" aria-pressed="false">暂停画面</button>
-      </div>
-
-      <div class="world-foot">
-        <div class="world-foot-copy">
-          <h3 id="wo-cur-t">珠穆朗玛 · 冰川攀梯与雪脊登顶</h3>
-          <p id="wo-cur-d">一步步踩过昆布冰川悬空铝梯，翻越雪坡，在海拔 8,848 米的晴朗云海之上回望喜马拉雅群峰。</p>
-        </div>
-        <a class="link-ghost" href="#access" id="wo-cta">预约先去这一站 →</a>
-      </div>
-    </section>
-
-    <!-- =========================================================================
-         SECTION 4: EARLY ACCESS WAITLIST CONVERSION
-         ========================================================================= -->
-    <section class="access" id="access">
-      <div class="access-copy">
-        <h2 class="serif" id="ac-h2">现在，换你的分身出发</h2>
-        <p id="ac-p">MockLife 寰行即将向首批内测用户开放 iOS 与 Web 体验。留下邮箱与首选目的地，内测资格开启后第一时间发送你的专属邀请。</p>
-      </div>
-
-      <div>
-        <form class="waitlist-form" id="ac-form">
-          <div class="field-group">
-            <label class="field-label" for="ac-email" id="lbl-email">接收邀请的邮箱</label>
+          <div class="email-bar">
             <input
-              class="field-input"
               type="email"
               id="ac-email"
               name="email"
@@ -993,338 +953,296 @@
               placeholder="name@example.com"
               required
             />
-          </div>
-
-          <div class="field-row">
-            <div class="field-group">
-              <label class="field-label" for="ac-platform" id="lbl-platform">优先体验设备</label>
-              <select class="field-select" id="ac-platform" name="platform">
-                <option value="ios">iOS 手机优先</option>
-                <option value="web">桌面 Web 优先</option>
-                <option value="both">两者都想体验</option>
-              </select>
-            </div>
-
-            <div class="field-group">
-              <label class="field-label" for="ac-dest" id="lbl-dest">最想先去的目的地</label>
-              <select class="field-select" id="ac-dest" name="destination">
-                <option value="everest">珠穆朗玛 · 攀登与登顶</option>
-                <option value="orca">挪威峡湾 · 人鲸同游</option>
-                <option value="dolomites">多洛米蒂 · 高山骑行</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-actions">
-            <button type="submit" class="btn-primary" id="ac-btn">申请首批内测 →</button>
-            <span class="form-note" id="ac-note">仅用于发送内测邀请，不会推送垃圾邮件。</span>
+            <button type="submit" class="btn-primary" id="ac-btn">申请内测 →</button>
           </div>
         </form>
 
         <div class="waitlist-done" id="ac-done" hidden>
-          <strong id="ac-done-t">已登记首批内测申请</strong>
+          <strong id="ac-done-t">已登记内测申请</strong>
           <p id="ac-done-d"></p>
           <div>
             <button type="button" class="link-ghost" id="ac-edit">修改预约信息</button>
           </div>
         </div>
+
+        <p class="partner-line" id="partner-line" hidden></p>
+      </div>
+
+      <div class="download-pane" id="download">
+        <h3 class="serif" id="dl-h3">已有内测资格，下载客户端</h3>
+        <p id="dl-sub">已过审用户，请选择对应设备安装或进入。</p>
+
+        <div class="wx-tip" id="wx-tip" hidden></div>
+
+        <div class="client-list" id="client-list">
+          <button type="button" class="client-row" data-client="ios">
+            <span class="client-left">
+              <svg class="client-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
+              <span class="client-meta">
+                <strong>iOS</strong>
+                <span id="cl-ios-sub">iPhone · iOS 17+</span>
+              </span>
+            </span>
+            <span class="client-action" id="cl-ios-act">定向内测中</span>
+          </button>
+
+          <button type="button" class="client-row" data-client="android">
+            <span class="client-left">
+              <svg class="client-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+              <span class="client-meta">
+                <strong>Android</strong>
+                <span id="cl-and-sub">Android 11+ · 客户端</span>
+              </span>
+            </span>
+            <span class="client-action" id="cl-and-act">适配排期中</span>
+          </button>
+
+          <button type="button" class="client-row" data-client="web">
+            <span class="client-left">
+              <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+              <span class="client-meta">
+                <strong>Web</strong>
+                <span id="cl-web-sub">Chrome / Safari · WebGPU</span>
+              </span>
+            </span>
+            <span class="client-action" id="cl-web-act">内测通道筹备中</span>
+          </button>
+        </div>
+
+        <form class="code-bar" id="code-form" hidden>
+          <input type="text" id="code-input" placeholder="输入内测邀请码" autocomplete="off" />
+          <button type="submit" id="code-btn">验证</button>
+        </form>
+
+        <p class="download-feedback" id="dl-feedback" aria-live="polite"></p>
       </div>
     </section>
 
     <footer class="foot-bar">
-      <span id="ft-l">MOCKLIFE 寰行 · 你的真实地球数字分身</span>
-      <span id="ft-r">首批内测预约开放中 · iOS &amp; Web</span>
+      <span id="ft-l">© 2026 MOCKLIFE 寰行 · 实时 3D 真实地球</span>
+      <span id="ft-r">体能与肖像数据仅用于本人授权体验 · iOS / Android / Web</span>
     </footer>
   </main>
 
-  <!-- Native <dialog> for instant Hero CTA conversion -->
-  <dialog class="reserve-dialog" id="reserve-dialog" aria-labelledby="md-h3">
-    <div class="dialog-inner">
-      <div class="dialog-head">
-        <h3 class="serif" id="md-h3">申请 MockLife 首批内测</h3>
-        <button type="button" class="dialog-close" id="md-close" aria-label="关闭">✕</button>
-      </div>
-      <p class="dialog-sub" id="md-p">用一张自拍生成你的真实数字分身，率先步入珠峰、挪威虎鲸峡湾与多洛米蒂。留下邮箱，首批通道开启时直接发送邀请。</p>
-
-      <form class="waitlist-form" id="m-form">
-        <div class="field-group">
-          <label class="field-label" for="m-email" id="ml-email">邮箱地址</label>
-          <input
-            class="field-input"
-            type="email"
-            id="m-email"
-            name="email"
-            autocomplete="email"
-            placeholder="name@example.com"
-            required
-          />
-        </div>
-        <div class="field-group">
-          <label class="field-label" for="m-dest" id="ml-dest">最想先去的目的地</label>
-          <select class="field-select" id="m-dest" name="destination">
-            <option value="everest">珠穆朗玛 · 攀登与登顶</option>
-            <option value="orca">挪威峡湾 · 人鲸同游</option>
-            <option value="dolomites">多洛米蒂 · 高山骑行</option>
-          </select>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn-primary" id="md-btn">提交内测申请 →</button>
-        </div>
-      </form>
-
-      <div class="waitlist-done" id="m-done" hidden>
-        <strong id="m-done-t">已登记首批内测申请</strong>
-        <p id="m-done-d"></p>
-      </div>
-    </div>
-  </dialog>
-
   <script>
+    /* =========================================================================
+       BETA_CONFIG — Single source of truth for going live with zero HTML edits.
+       Fill in real endpoints / URLs when TestFlight, APK, Web Beta or Webhook go live.
+       ========================================================================= */
+    const BETA_CONFIG = {
+      waitlistEndpoint: null, // e.g. 'https://formspree.io/f/xxxx' or CloudBase function URL
+      verifyEndpoint: null,   // e.g. 'https://api.mocklife.xxx/beta/verify'
+      contactEmail: null,     // e.g. 'founders@mocklife.xxx' (renders investor/partner contact line)
+      clients: {
+        ios:     { status: 'invited', url: null, zhLabel: '定向内测中',     enLabel: 'Invite-only' },
+        android: { status: 'soon',    url: null, zhLabel: '适配排期中',     enLabel: 'In development' },
+        web:     { status: 'soon',    url: null, zhLabel: '内测通道筹备中', enLabel: 'Opening soon' }
+      }
+    };
+
     const FILMS = [
       {
         zhH1: '你的数字分身，步入真实地球',
         enH1: 'Your Digital Self, Inside Real Earth',
-        zhSub: '一张自拍生成你的真实分身，亲自攀越珠峰冰川悬梯，站上 8,848 米雪脊。',
-        enSub: 'Turn one selfie into your recognizable avatar. Cross the Khumbu Icefall ladders and stand atop the 8,848 m Everest ridge.',
+        zhSub: '连接你的真实体能，亲手操控分身攀越珠峰冰川、站上 8,848 米雪脊。',
+        enSub: 'Powered by your real fitness. Climb the Khumbu Icefall and stand atop Everest at 8,848 m.',
         dur: 7790
       },
       {
         zhH1: '潜入极地深海，与虎鲸同游',
         enH1: 'Dive Into Arctic Light Beside Orcas',
-        zhSub: '不必隔着屏幕旁观，让你的数字分身亲身下潜挪威峡湾，与十米母子虎鲸并肩掠过深海碎光。',
-        enSub: 'Do not just watch from afar. Dive as yourself into Norway’s Skjervøy fjord and swim alongside mother and calf orcas.',
+        zhSub: '以你的个人分身潜入极地光柱，在真实海洋尺度里与虎鲸并肩巡游。',
+        enSub: 'Step beneath refracted polar daylight and swim at true ocean scale alongside wild orcas.',
         dur: 7790
+      },
+      {
+        zhH1: '迎风驰骋多洛米蒂',
+        enH1: 'Carve the Dolomites, Above the Clouds',
+        zhSub: '在意大利塞拉山口压弯爬坡，随时下车，用摇杆走入阿尔卑斯实景。',
+        enSub: 'Ride Italy’s Passo Sella switchbacks and hop off anytime to walk inside real 3D terrain.',
+        dur: 6400
       }
     ];
 
-    const PEOPLE = {
-      maya: {
-        zhRealT: '现实中的本人',
-        enRealT: 'In Everyday Life',
-        zhRealD: '雨夜客厅里，用手机拍下一张日常自拍，生成自己的数字分身。',
-        enRealD: 'Sitting on a sofa on a rainy evening, capturing a single everyday selfie.',
-        zhWorldT: '进入真实地球的数字分身',
-        enWorldT: 'Her Digital Self on Everest',
-        zhWorldD: '同一张脸，此刻正在珠峰昆布冰川拉绳攀登，并把远方的父亲拉进同一片阳光雪脊。',
-        enWorldD: 'The exact same face climbing the Khumbu rope line and standing beside her father in sunlit snow.'
-      },
-      dad: {
-        zhRealT: '现实中的本人',
-        enRealT: 'In Everyday Life',
-        zhRealD: '秋日公园长椅上，收下女儿发来的同行邀请，戴着熟悉的灰围巾一键生成分身。',
-        enRealD: 'Sitting on an autumn park bench with his cane, accepting his daughter’s invitation with one tap.',
-        zhWorldT: '进入真实地球的数字分身',
-        enWorldT: 'His Digital Self on Everest',
-        zhWorldD: '还是那条灰围巾和那张笑脸，此刻不再拄拐，正在珠峰冰川雪坡上亲手拉绳前行。',
-        enWorldD: 'The same warm smile and light-grey knit scarf, climbing the sunlit Everest slope without his cane.'
-      }
-    };
-
-    const WORLDS = [
+    const APP_SCENES = [
       {
-        key: 'everest',
-        zhT: '珠穆朗玛 · 冰川攀梯与雪脊登顶',
-        enT: 'Mount Everest · Icefall Climb & Summit Ridge',
-        zhD: '一步步踩过昆布冰川悬空铝梯，翻越雪坡，在海拔 8,848 米的晴朗云海之上回望喜马拉雅群峰。',
-        enD: 'Step across suspended aluminum ladders over the Khumbu crevasse and emerge onto the sunlit 8,848 m Himalayan summit.'
+        zhCap: '实机运行画面 · 优胜美地酋长岩草甸',
+        enCap: 'Live App Capture · Yosemite El Capitan Meadow'
       },
       {
-        key: 'orca',
-        zhT: '挪威斯凯沃伊 · 极地深海人鲸同游',
-        enT: 'Skjervøy Fjord · Swim Alongside Arctic Orcas',
-        zhD: '与同伴一同潜入挪威北极峡湾的折射光柱，在十米母子虎鲸优雅掠过头顶时并肩同游。',
-        enD: 'Dive with a companion into refracted Arctic sunbeams and glide beneath wild mother and calf orcas in clear fjord waters.'
+        zhCap: '实机运行画面 · 珠峰昆布冰川实拍空间',
+        enCap: 'Live App Capture · Everest Khumbu Icefall Space'
       },
       {
-        key: 'dolomites',
-        zhT: '意大利多洛米蒂 · 高山公路迎风骑行',
-        enT: 'Italian Dolomites · Passo Sella Alpine Ride',
-        zhD: '在塞拉山口的晴空与白云岩绝壁下压弯爬坡，让你的数字分身亲身驶过欧洲最美高山盘山路。',
-        enD: 'Carve sunlit switchbacks beneath the towering limestone spires of Passo Sella on Europe’s iconic alpine pass.'
+        zhCap: '实机运行画面 · 马尔代夫水屋 3D 空间',
+        enCap: 'Live App Capture · Maldives Water Villa 3D'
       }
     ];
 
     const I18N = {
       zh: {
-        'nl-av': '数字分身',
-        'nl-wo': '真实世界',
+        'nl-pr': '实机体验',
         'nl-ac': '申请内测',
+        'nl-dl': '下载客户端',
         'btn-lang': 'EN',
-        'btn-enter': '申请首批内测 →',
-        'btn-how': '看看本人如何变成数字分身 ↓',
-        'rl-0': '珠峰攀登与登顶',
-        'rl-1': '北极人鲸同游',
-        'av-h2': '走进风景里的，就是你自己',
-        'av-sub': '不必学习建模，也不是卡通替身。拍下一张日常照片，你的神态、轮廓与个人印记就会直接进入真实地球场景，亲自攀登、潜游，也能邀请重要的人并肩同行。',
-        'tab-maya': 'Maya · 28 岁',
-        'tab-dad': '老林 · 68 岁父亲',
-        'p1-t': '一眼认出是你',
-        'p1-d': '根据你的真实照片重建数字分身，保留眉眼、神情与日常特征，站在雪山或海底依然像你本人。',
-        'p2-t': '亲身行动，不止观看',
-        'p2-d': '不是播放一段风景短片，而是由你的分身亲自跨梯攀登、潜入深海与虎鲸同游、迎风驰骋山道。',
-        'p3-t': '把重要的人一起带去',
-        'p3-d': '发一条邀请，远隔千里的父母或挚友也能化作各自的数字分身，走进同一场日出与云海。',
-        'wo-h2': '首批开放的真实地球目的地',
-        'wo-sub': '从高海拔冰川雪脊到北极极夜海峡，再到阿尔卑斯高山公路，挑选你想先让分身出发的地方。',
-        'wt-0': '珠穆朗玛',
-        'wt-1': '挪威虎鲸峡湾',
-        'wt-2': '多洛米蒂山道',
-        'wo-cta': '预约先去这一站 →',
-        'ac-h2': '现在，换你的分身出发',
-        'ac-p': 'MockLife 寰行即将向首批内测用户开放 iOS 与 Web 体验。留下邮箱与首选目的地，内测资格开启后第一时间发送你的专属邀请。',
-        'lbl-email': '接收邀请的邮箱',
-        'lbl-platform': '优先体验设备',
-        'lbl-dest': '最想先去的目的地',
-        'ac-btn': '申请首批内测 →',
-        'ac-note': '仅用于发送内测邀请，不会推送垃圾邮件。',
-        'ac-done-t': '已登记首批内测申请',
+        'btn-apply': '申请首批内测 →',
+        'btn-dl': '已有资格？下载客户端 ↓',
+        'reel-note': '概念影像 · Concept Reel',
+        'rl-0': '珠穆朗玛',
+        'rl-1': '挪威虎鲸',
+        'rl-2': '多洛米蒂',
+        'pr-h2': '走进实景 3D，由你亲手操控',
+        'pr-sub': '同步 Apple Health 与运动轨迹，用你的真实体能穿行 26+ 实景 3D 空间。',
+        'sc-0-t': '优胜美地酋长岩 · 体能骑行与下车漫步',
+        'sc-0-d': '实时体力同步、公路骑行，随时停靠摇杆走入实景。',
+        'sc-1-t': '珠峰昆布冰川 · 亲手控梯与雪山登顶',
+        'sc-1-d': '实拍空间过冰缝调重心，登顶后可滑雪或滑翔伞下撤。',
+        'sc-2-t': '马尔代夫水屋 · 出海潜游与空间拍立得',
+        'sc-2-d': '实景水屋换装出海、珊瑚礁潜游，定格坐标分享给好友。',
+        'pr-road': '内测已支持实时 3D 探索与真实体能映射 · 个人真容分身与多人同行持续研发中',
+        'app-cap-r': 'WebGPU / 3DGS · 实机界面直出',
+        'ac-h2': '申请首批内测',
+        'ac-p': '内测分批发放，选择你的设备并留下邮箱，开放后第一时间发送专属入口。',
+        'ac-btn': '申请内测 →',
+        'ac-done-t': '已登记内测申请',
         'ac-edit': '修改预约信息',
-        'ft-l': 'MOCKLIFE 寰行 · 你的真实地球数字分身',
-        'ft-r': '首批内测预约开放中 · iOS & Web',
-        'md-h3': '申请 MockLife 首批内测',
-        'md-p': '用一张自拍生成你的真实数字分身，率先步入珠峰、挪威虎鲸峡湾与多洛米蒂。留下邮箱，首批通道开启时直接发送邀请。',
-        'ml-email': '邮箱地址',
-        'ml-dest': '最想先去的目的地',
-        'md-btn': '提交内测申请 →',
-        'm-done-t': '已登记首批内测申请'
+        'dl-h3': '已有内测资格，下载客户端',
+        'dl-sub': '已过审用户，请选择对应设备安装或进入。',
+        'cl-ios-sub': 'iPhone · iOS 17+',
+        'cl-and-sub': 'Android 11+ · 客户端',
+        'cl-web-sub': 'Chrome / Safari · WebGPU',
+        'code-btn': '验证',
+        'ft-l': '© 2026 MOCKLIFE 寰行 · 实时 3D 真实地球',
+        'ft-r': '体能与肖像数据仅用于本人授权体验 · iOS / Android / Web'
       },
       en: {
-        'nl-av': 'Your Avatar',
-        'nl-wo': 'Real Worlds',
+        'nl-pr': 'Live App',
         'nl-ac': 'Early Access',
+        'nl-dl': 'Download',
         'btn-lang': '中',
-        'btn-enter': 'Request Early Access →',
-        'btn-how': 'See real self to digital avatar ↓',
-        'rl-0': 'Everest Climb & Summit',
-        'rl-1': 'Swim With Arctic Orcas',
-        'av-h2': 'The explorer inside the scene is you',
-        'av-sub': 'No 3D rigging, no cartoon presets. One everyday photo creates a recognizable digital self that climbs, dives, and shares real Earth with the people who matter most.',
-        'tab-maya': 'Maya · Age 28',
-        'tab-dad': 'Old Lin · Father, 68',
-        'p1-t': 'Unmistakably you',
-        'p1-d': 'Rebuilt from a single portrait to keep your real features and expression recognizable on every summit and dive.',
-        'p2-t': 'Active presence, not passive video',
-        'p2-d': 'Cross suspended glacier ladders, swim beneath wild orcas, and carve alpine switchbacks as yourself.',
-        'p3-t': 'Bring loved ones along',
-        'p3-d': 'Send one invite so parents or close friends join the exact same real-world scene side by side, regardless of distance.',
-        'wo-h2': 'First real Earth destinations',
-        'wo-sub': 'From high-altitude glacial ridges to Arctic fjords and alpine passes, choose where your digital self goes first.',
-        'wt-0': 'Mount Everest',
-        'wt-1': 'Skjervøy Orcas',
-        'wt-2': 'Dolomites Pass',
-        'wo-cta': 'Reserve this destination →',
-        'ac-h2': 'Now it is your turn to step in',
-        'ac-p': 'MockLife is opening first to early access explorers on iOS and Web. Leave your email and preferred destination for your invite.',
-        'lbl-email': 'Email address',
-        'lbl-platform': 'Preferred device',
-        'lbl-dest': 'First destination',
-        'ac-btn': 'Request Early Access →',
-        'ac-note': 'Used only for your early access invitation. No spam.',
-        'ac-done-t': 'Early access request recorded',
+        'btn-apply': 'Request Beta Access →',
+        'btn-dl': 'Already invited? Download ↓',
+        'reel-note': 'Concept Vision Reel',
+        'rl-0': 'Everest',
+        'rl-1': 'Arctic Orcas',
+        'rl-2': 'Dolomites',
+        'pr-h2': 'Real navigable 3D, under your control',
+        'pr-sub': 'Sync Apple Health or watch GPX tracks to drive real 3D stamina and pace across 26+ real Earth spaces.',
+        'sc-0-t': 'Yosemite El Capitan · Fitness Ride & Free Walk',
+        'sc-0-d': 'Live stamina HUD, road cycling, and hop-off joystick exploration.',
+        'sc-1-t': 'Everest Khumbu · Ladder Balance & Summit',
+        'sc-1-d': 'Balance across glacier ladders, reach 8,848 m, then ski or paraglide down.',
+        'sc-2-t': 'Maldives Water Villa · Reef Dive & Polaroid',
+        'sc-2-d': 'Launch from the villa deck, dive coral reefs, and share exact 3D viewpoints.',
+        'pr-road': 'Live in beta: real-time 3D spaces & fitness twin · In R&D: single-photo face likeness & co-travel',
+        'app-cap-r': 'WebGPU / 3DGS · Unedited UI',
+        'ac-h2': 'Request Beta Access',
+        'ac-p': 'Invites open in batches. Pick your device and leave your email for access.',
+        'ac-btn': 'Join Beta →',
+        'ac-done-t': 'Beta request saved',
         'ac-edit': 'Update details',
-        'ft-l': 'MOCKLIFE · Your Digital Self in Real Earth',
-        'ft-r': 'Early Access Waitlist Open · iOS & Web',
-        'md-h3': 'Request MockLife Early Access',
-        'md-p': 'Turn one selfie into your recognizable digital self and step into Everest, Skjervøy, and the Dolomites.',
-        'ml-email': 'Email address',
-        'ml-dest': 'First destination',
-        'md-btn': 'Join Waitlist →',
-        'm-done-t': 'Early access request recorded'
+        'dl-h3': 'Already invited? Get the app',
+        'dl-sub': 'For approved beta testers. Choose your platform to install or launch.',
+        'cl-ios-sub': 'iPhone · iOS 17+',
+        'cl-and-sub': 'Android 11+ · Beta App',
+        'cl-web-sub': 'Chrome / Safari · WebGPU',
+        'code-btn': 'Verify',
+        'ft-l': '© 2026 MOCKLIFE · Real-Time 3D Earth',
+        'ft-r': 'Fitness & portrait data used strictly with your consent · iOS / Android / Web'
       }
     };
 
-    const SELECT_LABELS = {
-      zh: {
-        platform: { ios: 'iOS 手机优先', web: '桌面 Web 优先', both: '两者都想体验' },
-        dest: {
-          everest: '珠穆朗玛 · 攀登与登顶',
-          orca: '挪威峡湾 · 人鲸同游',
-          dolomites: '多洛米蒂 · 高山骑行'
-        }
-      },
-      en: {
-        platform: { ios: 'iOS mobile first', web: 'Desktop Web first', both: 'Both iOS & Web' },
-        dest: {
-          everest: 'Mount Everest · Climb & Summit',
-          orca: 'Skjervøy Fjord · Swim With Orcas',
-          dolomites: 'Italian Dolomites · Alpine Ride'
-        }
-      }
-    };
-
-    const STORAGE_KEY = 'mocklife_waitlist_v6';
+    const STORAGE_KEY = 'mocklife_beta_hub_v7';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ua = navigator.userAgent || '';
+    const isWeChat = /MicroMessenger/i.test(ua);
+
+    function detectPlatform() {
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
+      if (/Android/i.test(ua)) return 'android';
+      return 'ios';
+    }
 
     let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
     let heroCur = 0;
     let heroStartMs = performance.now();
-    let personCur = 'maya';
-    let worldCur = 0;
-    let worldPaused = false;
-    let avatarVisible = false;
-    let worldsVisible = false;
+    let heroVisible = true;
+    let appCur = 0;
+    let selectedPlatform = detectPlatform();
 
-    function syncSelectOptions() {
-      const pMap = SELECT_LABELS[lang].platform;
-      const dMap = SELECT_LABELS[lang].dest;
-      const platSel = document.getElementById('ac-platform');
-      Array.from(platSel.options).forEach(opt => { if (pMap[opt.value]) opt.textContent = pMap[opt.value]; });
-      ['ac-dest', 'm-dest'].forEach(id => {
-        const sel = document.getElementById(id);
-        Array.from(sel.options).forEach(opt => { if (dMap[opt.value]) opt.textContent = dMap[opt.value]; });
+    function syncPlatformButtons() {
+      document.querySelectorAll('[data-plat]').forEach(btn => {
+        btn.setAttribute('aria-checked', String(btn.dataset.plat === selectedPlatform));
       });
     }
 
-    function syncPersonCopy() {
-      const p = PEOPLE[personCur];
-      document.getElementById('av-real-t').textContent = lang === 'zh' ? p.zhRealT : p.enRealT;
-      document.getElementById('av-real-d').textContent = lang === 'zh' ? p.zhRealD : p.enRealD;
-      document.getElementById('av-world-t').textContent = lang === 'zh' ? p.zhWorldT : p.enWorldT;
-      document.getElementById('av-world-d').textContent = lang === 'zh' ? p.zhWorldD : p.enWorldD;
-    }
+    function syncClientRows() {
+      const map = {
+        ios:     { el: document.getElementById('cl-ios-act'), cfg: BETA_CONFIG.clients.ios,     liveZh: 'TestFlight 安装 ↗', liveEn: 'Install TestFlight ↗' },
+        android: { el: document.getElementById('cl-and-act'), cfg: BETA_CONFIG.clients.android, liveZh: '下载安装包 ↓',      liveEn: 'Download APK ↓' },
+        web:     { el: document.getElementById('cl-web-act'), cfg: BETA_CONFIG.clients.web,     liveZh: '浏览器进入 ↗',      liveEn: 'Open Web Beta ↗' }
+      };
+      Object.keys(map).forEach(k => {
+        const { el, cfg, liveZh, liveEn } = map[k];
+        const row = document.querySelector(`[data-client="${k}"]`);
+        const isLive = Boolean(cfg && cfg.url);
+        row.dataset.live = String(isLive);
+        el.textContent = isLive
+          ? (lang === 'zh' ? liveZh : liveEn)
+          : (lang === 'zh' ? cfg.zhLabel : cfg.enLabel);
+      });
 
-    function syncWorldCopy() {
-      const w = WORLDS[worldCur];
-      document.getElementById('wo-cur-t').textContent = lang === 'zh' ? w.zhT : w.enT;
-      document.getElementById('wo-cur-d').textContent = lang === 'zh' ? w.zhD : w.enD;
-      const btn = document.getElementById('world-play-btn');
-      btn.setAttribute('aria-pressed', String(worldPaused));
-      if (lang === 'zh') btn.textContent = worldPaused ? '继续播放' : '暂停画面';
-      else btn.textContent = worldPaused ? 'Play' : 'Pause';
+      const wxTip = document.getElementById('wx-tip');
+      if (isWeChat) {
+        wxTip.hidden = false;
+        wxTip.textContent = lang === 'zh'
+          ? '微信内无法直接安装客户端，请点右上角「···」选择在默认浏览器打开。'
+          : 'Downloads are blocked inside WeChat. Tap ··· above and open in your browser.';
+      }
+
+      const codeForm = document.getElementById('code-form');
+      codeForm.hidden = !BETA_CONFIG.verifyEndpoint;
+      document.getElementById('code-input').placeholder = lang === 'zh' ? '输入内测邀请码' : 'Enter invite code';
+
+      const partnerLine = document.getElementById('partner-line');
+      if (BETA_CONFIG.contactEmail) {
+        partnerLine.hidden = false;
+        partnerLine.innerHTML = lang === 'zh'
+          ? `投资机构、媒体或场景合作，欢迎联系 <a href="mailto:${BETA_CONFIG.contactEmail}">${BETA_CONFIG.contactEmail}</a>`
+          : `Investors, press, or destination partners: <a href="mailto:${BETA_CONFIG.contactEmail}">${BETA_CONFIG.contactEmail}</a>`;
+      }
     }
 
     function renderWaitlistState() {
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) {}
-      const acForm = document.getElementById('ac-form');
-      const acDone = document.getElementById('ac-done');
-      const mForm = document.getElementById('m-form');
-      const mDone = document.getElementById('m-done');
+      const form = document.getElementById('ac-form');
+      const done = document.getElementById('ac-done');
 
       if (saved && saved.email) {
-        const dLabel = (SELECT_LABELS[lang].dest[saved.destination] || saved.destination);
-        const msg = lang === 'zh'
-          ? `已在本设备记下你的内测预约（${saved.email} · 首选：${dLabel}）。内测通道开放后，我们将按批次发送专属邀请。`
-          : `Saved on this device for ${saved.email} (first destination: ${dLabel}). Invites will roll out in batches when early access opens.`;
-        document.getElementById('ac-done-d').textContent = msg;
-        document.getElementById('m-done-d').textContent = msg;
-        acForm.hidden = true;
-        acDone.hidden = false;
-        mForm.hidden = true;
-        mDone.hidden = false;
+        const pLabel = saved.platform === 'ios' ? 'iOS' : (saved.platform === 'android' ? 'Android' : 'Web');
+        if (saved.synced) {
+          document.getElementById('ac-done-d').textContent = lang === 'zh'
+            ? `已收到你的 ${pLabel} 内测申请（${saved.email}），首批资格开放后将发送专属下载链接。`
+            : `Received your ${pLabel} beta request (${saved.email}). We will email your invite when your wave opens.`;
+        } else {
+          document.getElementById('ac-done-d').textContent = lang === 'zh'
+            ? `已在本设备暂存 ${pLabel} 预约意向（${saved.email}）。当前为静态演示页，正式服务端收集通道接通后将启用自动发码。`
+            : `Saved locally on this device for ${pLabel} (${saved.email}). Live backend submission will activate once the waitlist endpoint is connected.`;
+        }
+        form.hidden = true;
+        done.hidden = false;
       } else {
-        acForm.hidden = false;
-        acDone.hidden = true;
-        mForm.hidden = false;
-        mDone.hidden = true;
+        form.hidden = false;
+        done.hidden = true;
       }
     }
 
     function syncCopy() {
       document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
       document.title = lang === 'zh'
-        ? 'MockLife 寰行 · 你的数字分身，步入真实地球'
-        : 'MockLife · Your Digital Self Inside Real Earth';
+        ? 'MockLife 寰行 · 步入真实地球 3D 世界'
+        : 'MockLife · Step Into Real-Time 3D Earth';
 
       const f = FILMS[heroCur];
       document.getElementById('hero-h1').textContent = lang === 'zh' ? f.zhH1 : f.enH1;
@@ -1336,16 +1254,22 @@
         if (el) el.textContent = dict[id];
       });
 
-      syncSelectOptions();
-      syncPersonCopy();
-      syncWorldCopy();
+      const sc = APP_SCENES[appCur];
+      document.getElementById('app-cap-l').textContent = lang === 'zh' ? sc.zhCap : sc.enCap;
+
+      syncPlatformButtons();
+      syncClientRows();
       renderWaitlistState();
     }
 
-    /* Hero two-reel player */
+    /* Hero 3-Reel Controller (buffering-safe: only advances while active video is playing) */
+    let heroElapsedMs = 0;
+    let lastTickMs = performance.now();
+
     function selectHero(idx) {
       heroCur = (idx + FILMS.length) % FILMS.length;
-      heroStartMs = performance.now();
+      heroElapsedMs = 0;
+      lastTickMs = performance.now();
       FILMS.forEach((_, i) => {
         const layer = document.getElementById(`vl-${i}`);
         const vid = document.getElementById(`hv-${i}`);
@@ -1354,7 +1278,7 @@
         layer.classList.toggle('active', active);
         step.classList.toggle('active', active);
         step.setAttribute('aria-selected', String(active));
-        if (active) {
+        if (active && heroVisible) {
           vid.currentTime = 0;
           vid.play().catch(() => {});
         } else {
@@ -1365,97 +1289,50 @@
       syncCopy();
     }
 
-    function tickHero() {
+    function tickHero(now) {
       requestAnimationFrame(tickHero);
-      if (reduceMotion) return;
-      if (window.scrollY > window.innerHeight * 0.85) return;
-      const elapsed = performance.now() - heroStartMs;
+      const dt = Math.min(100, Math.max(0, now - lastTickMs));
+      lastTickMs = now;
+      if (reduceMotion || !heroVisible) return;
+      const activeVid = document.getElementById(`hv-${heroCur}`);
+      if (!activeVid || activeVid.paused || activeVid.readyState < 3) return;
+      heroElapsedMs += dt;
       const dur = FILMS[heroCur].dur;
-      document.getElementById(`rf-${heroCur}`).style.width = `${Math.min(100, (elapsed / dur) * 100).toFixed(1)}%`;
-      if (elapsed >= dur) selectHero(heroCur + 1);
+      document.getElementById(`rf-${heroCur}`).style.width = `${Math.min(100, (heroElapsedMs / dur) * 100).toFixed(1)}%`;
+      if (heroElapsedMs >= dur) selectHero(heroCur + 1);
     }
 
-    /* Avatar section switcher */
-    function selectPerson(key) {
-      personCur = key === 'dad' ? 'dad' : 'maya';
-      document.querySelectorAll('[data-person]').forEach(btn => {
-        btn.setAttribute('aria-selected', String(btn.dataset.person === personCur));
-      });
-      document.querySelectorAll('[data-person-real]').forEach(el => {
-        el.classList.toggle('active', el.dataset.personReal === personCur);
-      });
-      document.querySelectorAll('[data-person-world]').forEach(el => {
-        const active = el.dataset.personWorld === personCur;
-        el.classList.toggle('active', active);
-        const vid = el.querySelector('video');
-        if (vid) {
-          if (active && avatarVisible) {
-            vid.currentTime = 0;
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-          }
-        }
-      });
-      syncPersonCopy();
-    }
-
-    /* Worlds section switcher */
-    function syncWorldPlayback() {
-      WORLDS.forEach((_, i) => {
-        const vid = document.getElementById(`wv-${i}`);
-        if (!vid) return;
-        if (i === worldCur && worldsVisible && !worldPaused) {
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      });
-    }
-
-    function selectWorld(idx) {
-      worldCur = (idx + WORLDS.length) % WORLDS.length;
-      worldPaused = false;
-      document.querySelectorAll('[data-world]').forEach(btn => {
-        btn.setAttribute('aria-selected', String(Number(btn.dataset.world) === worldCur));
-      });
-      document.querySelectorAll('[data-world-panel]').forEach(panel => {
-        const active = Number(panel.dataset.worldPanel) === worldCur;
-        panel.classList.toggle('active', active);
-        const vid = panel.querySelector('video');
-        if (vid && active) vid.currentTime = 0;
-      });
-      syncWorldPlayback();
-      syncWorldCopy();
-    }
-
-    /* Visibility-aware video playback for below-the-fold sections */
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
+      const heroIO = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.target.id === 'avatar') {
-            avatarVisible = entry.isIntersecting;
-            const activeVid = document.querySelector(`[data-person-world="${personCur}"] video`);
-            if (activeVid) {
-              if (avatarVisible) activeVid.play().catch(() => {});
-              else activeVid.pause();
-            }
-          }
-          if (entry.target.id === 'worlds') {
-            worldsVisible = entry.isIntersecting;
-            syncWorldPlayback();
+          const wasVisible = heroVisible;
+          heroVisible = entry.isIntersecting;
+          const activeVid = document.getElementById(`hv-${heroCur}`);
+          if (heroVisible && !wasVisible) {
+            lastTickMs = performance.now();
+            if (activeVid) activeVid.play().catch(() => {});
+          } else if (!heroVisible && activeVid) {
+            activeVid.pause();
           }
         });
-      }, { threshold: 0.18 });
-      io.observe(document.getElementById('avatar'));
-      io.observe(document.getElementById('worlds'));
-    } else {
-      avatarVisible = true;
-      worldsVisible = true;
-      syncWorldPlayback();
+      }, { threshold: 0.15 });
+      heroIO.observe(document.getElementById('top'));
     }
 
-    /* Header glass backdrop on scroll */
+    /* Live App Proof Switcher */
+    function selectAppScene(idx) {
+      appCur = (idx + APP_SCENES.length) % APP_SCENES.length;
+      document.querySelectorAll('[data-app]').forEach(btn => {
+        btn.setAttribute('aria-selected', String(Number(btn.dataset.app) === appCur));
+      });
+      document.querySelectorAll('[data-app-panel]').forEach(panel => {
+        panel.classList.toggle('active', Number(panel.dataset.appPanel) === appCur);
+      });
+      const sc = APP_SCENES[appCur];
+      document.getElementById('app-cap-l').textContent = lang === 'zh' ? sc.zhCap : sc.enCap;
+    }
+
+    /* Header scroll backdrop */
     const topNav = document.getElementById('top-nav');
     function onScroll() {
       topNav.classList.toggle('scrolled', window.scrollY > 36);
@@ -1467,60 +1344,86 @@
     document.querySelectorAll('[data-v]').forEach(btn => {
       btn.addEventListener('click', () => selectHero(Number(btn.dataset.v)));
     });
-    document.querySelectorAll('[data-person]').forEach(btn => {
-      btn.addEventListener('click', () => selectPerson(btn.dataset.person));
+    document.querySelectorAll('[data-app]').forEach(btn => {
+      btn.addEventListener('click', () => selectAppScene(Number(btn.dataset.app)));
     });
-    document.querySelectorAll('[data-world]').forEach(btn => {
-      btn.addEventListener('click', () => selectWorld(Number(btn.dataset.world)));
-    });
-
-    document.getElementById('world-play-btn').addEventListener('click', () => {
-      worldPaused = !worldPaused;
-      syncWorldPlayback();
-      syncWorldCopy();
+    document.querySelectorAll('[data-plat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedPlatform = btn.dataset.plat;
+        syncPlatformButtons();
+      });
     });
 
-    document.getElementById('wo-cta').addEventListener('click', () => {
-      const destKey = WORLDS[worldCur].key;
-      document.getElementById('ac-dest').value = destKey;
-      document.getElementById('m-dest').value = destKey;
+    /* Hero CTA focuses email cleanly after smooth scroll */
+    document.getElementById('btn-apply').addEventListener('click', () => {
+      setTimeout(() => {
+        const input = document.getElementById('ac-email');
+        if (input && !document.getElementById('ac-form').hidden) input.focus({ preventScroll: true });
+      }, 450);
     });
 
-    /* Native <dialog> modal with light-dismiss */
-    const dialog = document.getElementById('reserve-dialog');
-    document.getElementById('btn-enter').addEventListener('click', () => {
-      document.getElementById('m-dest').value = heroCur === 1 ? 'orca' : 'everest';
-      renderWaitlistState();
-      if (typeof dialog.showModal === 'function') dialog.showModal();
-      else document.getElementById('access').scrollIntoView({ behavior: 'smooth' });
-    });
-    document.getElementById('md-close').addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
+    /* Client download rows: open real URL when live, otherwise honest status + pre-select platform */
+    document.querySelectorAll('[data-client]').forEach(row => {
+      row.addEventListener('click', () => {
+        const key = row.dataset.client;
+        const cfg = BETA_CONFIG.clients[key];
+        const fb = document.getElementById('dl-feedback');
+        if (cfg && cfg.url) {
+          window.open(cfg.url, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        selectedPlatform = key;
+        syncPlatformButtons();
+        const msgs = {
+          ios: {
+            zh: 'iOS 内测版当前通过受邀链接定向分发。已有资格请从邀请邮件打开，新用户已在左侧为你选中 iOS 预约。',
+            en: 'iOS beta is currently distributed via private invite link. Selected iOS on the waitlist for you.'
+          },
+          android: {
+            zh: 'Android 客户端正在适配排期中，已为你选中 Android，填写邮箱即可在首批开放时收到下载通知。',
+            en: 'Android client is in development. Selected Android on the waitlist so you get notified first.'
+          },
+          web: {
+            zh: 'Web 实景内测通道随批次定向开放，已为你选中 Web，登记邮箱优先获取访问入口。',
+            en: 'Web beta opens in waves. Selected Web on the waitlist for early access.'
+          }
+        };
+        fb.textContent = msgs[key][lang];
+        const input = document.getElementById('ac-email');
+        if (input && !document.getElementById('ac-form').hidden) input.focus({ preventScroll: true });
+      });
     });
 
-    function saveWaitlist(email, platform, destination) {
-      const payload = { email: email.trim(), platform, destination, ts: Date.now() };
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(payload)); } catch (_) {}
-      renderWaitlistState();
-    }
-
-    document.getElementById('ac-form').addEventListener('submit', (e) => {
+    /* Waitlist Submit (real fetch if BETA_CONFIG.waitlistEndpoint is set, honest local fallback otherwise) */
+    document.getElementById('ac-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      saveWaitlist(
-        document.getElementById('ac-email').value,
-        document.getElementById('ac-platform').value,
-        document.getElementById('ac-dest').value
-      );
-    });
+      const email = document.getElementById('ac-email').value.trim();
+      if (!email) return;
+      const btn = document.getElementById('ac-btn');
+      let synced = false;
 
-    document.getElementById('m-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      saveWaitlist(
-        document.getElementById('m-email').value,
-        document.getElementById('ac-platform').value || 'ios',
-        document.getElementById('m-dest').value
-      );
+      if (BETA_CONFIG.waitlistEndpoint) {
+        btn.disabled = true;
+        btn.textContent = lang === 'zh' ? '提交中…' : 'Sending…';
+        try {
+          const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ email, platform: selectedPlatform, source: 'official_beta_hub' })
+          });
+          synced = res.ok;
+        } catch (_) {
+          synced = false;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = I18N[lang]['ac-btn'];
+        }
+      }
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, platform: selectedPlatform, synced, ts: Date.now() }));
+      } catch (_) {}
+      renderWaitlistState();
     });
 
     document.getElementById('ac-edit').addEventListener('click', () => {
@@ -1542,7 +1445,7 @@
     });
 
     syncCopy();
-    tickHero();
+    requestAnimationFrame(tickHero);
   </script>
 </body>
 </html>
