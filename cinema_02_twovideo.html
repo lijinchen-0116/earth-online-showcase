@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="data:," />
+  <title>MockLife 寰行 — 双境实拍电影官网 · 珠峰 × 虎鲸 (V6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root {
+      --bg: #000000;
+      --ink: #ffffff;
+      --sub: rgba(255, 255, 255, 0.78);
+      --dim: rgba(255, 255, 255, 0.44);
+      --line: rgba(255, 255, 255, 0.14);
+    }
+    html, body {
+      background: var(--bg); color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
+      -webkit-font-smoothing: antialiased; overflow-x: clip; scroll-behavior: smooth;
+    }
+    .serif { font-family: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif; }
+
+    /* =========================================================================
+       HERO: PURE 100VW x 100SVH FULLSCREEN 16:9 REAL-MOTION VIDEO STAGE
+       Two authentic 1:1 MockLife demo videos, cinema-graded & enhanced.
+       Zero pill soup · Zero neon rings · Zero debug toggles · <= 4 elements.
+       ========================================================================= */
+    .hero {
+      position: relative; width: 100%; height: 100svh; min-height: 600px;
+      overflow: hidden; background: #000;
+    }
+    .vid-layer {
+      position: absolute; inset: 0; opacity: 0; z-index: 1;
+      transition: opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .vid-layer.active { opacity: 1; z-index: 2; pointer-events: auto; }
+    .vid-layer video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      object-position: var(--ox, 56%) var(--oy, 48%);
+    }
+
+    /* Ultra-clean directional cinema scrim strictly behind top nav & bottom copy */
+    .hero-scrim {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.64) 0%, rgba(0,0,0,0.22) 16%, rgba(0,0,0,0.0) 30%, rgba(0,0,0,0.0) 54%, rgba(0,0,0,0.78) 100%),
+        radial-gradient(ellipse 68% 54% at 14% 88%, rgba(0,0,0,0.64) 0%, rgba(0,0,0,0) 76%);
+    }
+
+    /* Element 1: Frameless Transparent Top Bar */
+    .top-nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+      padding: max(22px, env(safe-area-inset-top)) clamp(22px, 4.4vw, 56px) 16px;
+      display: flex; align-items: center; justify-content: space-between;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.68);
+    }
+    .wordmark {
+      display: inline-flex; align-items: center; gap: 11px; text-decoration: none; color: #fff;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase;
+    }
+    .wordmark img { width: 22px; height: 22px; border-radius: 5px; object-fit: cover; }
+    .wordmark em { font-style: normal; font-weight: 400; opacity: 0.72; letter-spacing: 0.14em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 34px); }
+    .nav-links a, .nav-links button {
+      background: none; border: 0; color: rgba(255,255,255,0.88); text-decoration: none;
+      font-size: 13px; font-weight: 400; letter-spacing: 0.03em; cursor: pointer;
+      transition: color .2s; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.72);
+    }
+    .nav-links a:hover, .nav-links button:hover { color: #fff; }
+
+    /* Elements 2, 3, 4: Monumental Copy + Single Primary CTA + 2 Minimal 1px Reel Bars */
+    .hero-bottom {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 0 clamp(22px, 4.4vw, 56px) max(30px, env(safe-area-inset-bottom));
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 36px;
+    }
+    .manifesto { max-width: 720px; }
+    .manifesto h1 {
+      font-size: clamp(36px, 5.2vw, 72px); font-weight: 400; line-height: 1.05;
+      letter-spacing: -0.025em; color: #fff; text-wrap: balance;
+      text-shadow: 0 6px 36px rgba(0, 0, 0, 0.5);
+    }
+    .manifesto p {
+      margin-top: 14px; font-size: clamp(14px, 1.18vw, 16px); font-weight: 300;
+      line-height: 1.62; color: rgba(255, 255, 255, 0.86); max-width: 500px;
+      text-wrap: balance; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.72);
+    }
+    .cta-row { margin-top: 26px; display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+    .btn-primary {
+      border: 0; background: #ffffff; color: #000000;
+      padding: 13px 28px; border-radius: 999px; font-size: 14px; font-weight: 500;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+      min-height: 46px; transition: transform .2s, opacity .2s;
+    }
+    .btn-primary:hover { transform: translateY(-1px); opacity: 0.92; }
+    .link-ghost {
+      background: none; border: 0; color: rgba(255,255,255,0.86); font-size: 13.5px;
+      font-weight: 400; cursor: pointer; text-decoration: none;
+      padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.36); transition: color .2s, border-color .2s;
+    }
+    .link-ghost:hover { color: #fff; border-bottom-color: #fff; }
+
+    /* Two-Film Hairline Switcher */
+    .reel-nav { display: flex; align-items: flex-end; gap: 22px; flex-shrink: 0; }
+    .r-step {
+      background: none; border: 0; padding: 8px 0 0; cursor: pointer; text-align: left;
+      width: clamp(112px, 9.6vw, 144px); display: flex; flex-direction: column; gap: 9px;
+      color: rgba(255,255,255,0.72); transition: color .25s;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.75);
+    }
+    .r-step:hover, .r-step.active { color: #fff; }
+    .r-lbl { font-size: 11.5px; font-weight: 400; letter-spacing: 0.04em; white-space: nowrap; }
+    .r-bar { width: 100%; height: 1.5px; background: rgba(255,255,255,0.34); overflow: hidden; }
+    .r-fill { width: 0%; height: 100%; background: #ffffff; }
+
+    /* =========================================================================
+       BELOW THE FOLD: PURE #000000 TWO-FILM SCREENING ROOM & ENGINE PROOF
+       ========================================================================= */
+    .editorial { background: #000; color: #fff; }
+    .statement {
+      max-width: 1180px; margin: 0 auto;
+      padding: clamp(84px, 11vw, 140px) clamp(22px, 4.4vw, 56px);
+      display: grid; grid-template-columns: 1.32fr 1fr; gap: clamp(28px, 5vw, 72px);
+      align-items: end; border-bottom: 1px solid var(--line);
+    }
+    .statement h2 { font-size: clamp(26px, 3.0vw, 42px); font-weight: 400; line-height: 1.24; letter-spacing: -0.02em; text-wrap: balance; }
+    .statement p { font-size: 15px; line-height: 1.78; color: var(--sub); font-weight: 300; }
+    .fact-line { margin-top: 20px; font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+
+    .film-sec {
+      max-width: 1320px; margin: 0 auto;
+      padding: clamp(72px, 9vw, 120px) clamp(22px, 4.4vw, 56px) 0;
+    }
+    .film-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 20px;
+      flex-wrap: wrap; margin-bottom: 22px;
+    }
+    .film-head h3 { font-size: clamp(24px, 2.8vw, 38px); font-weight: 400; letter-spacing: -0.015em; }
+    .film-head span { font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+
+    .film-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden;
+      background: #080a0f;
+    }
+    .film-frame video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .film-foot {
+      margin-top: 18px; display: flex; justify-content: space-between; align-items: baseline;
+      gap: 28px; color: var(--sub); font-size: 14px; font-weight: 300; line-height: 1.65;
+    }
+    .film-foot .link-ghost { flex-shrink: 0; white-space: nowrap; }
+
+    /* Minimal Brand-Grade Engine Fidelity Proof Band */
+    .proof-band {
+      max-width: 1320px; margin: clamp(88px, 11vw, 136px) auto 0;
+      padding: clamp(48px, 7vw, 76px) clamp(22px, 4.4vw, 56px) 0;
+      border-top: 1px solid var(--line);
+    }
+    .proof-head {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 28px;
+    }
+    .proof-head h3 { font-size: clamp(22px, 2.4vw, 32px); font-weight: 400; }
+    .proof-head span { font-size: 11.5px; letter-spacing: 0.14em; color: var(--dim); text-transform: uppercase; }
+    .proof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+    .proof-item figure { margin: 0; }
+    .proof-item img { width: 100%; aspect-ratio: 32 / 9; object-fit: cover; display: block; background: #0a0c10; }
+    .proof-item figcaption {
+      margin-top: 10px; display: flex; justify-content: space-between; font-size: 12px;
+      color: var(--dim); letter-spacing: 0.06em;
+    }
+
+    .access {
+      max-width: 1180px; margin: clamp(72px, 9vw, 112px) auto 0;
+      padding: clamp(56px, 8vw, 92px) clamp(22px, 4.4vw, 56px) max(56px, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 36px; flex-wrap: wrap;
+    }
+    .access h2 { font-size: clamp(28px, 3.4vw, 46px); font-weight: 400; line-height: 1.1; }
+    .access p { margin-top: 10px; font-size: 14.5px; color: var(--sub); font-weight: 300; max-width: 440px; }
+    .access-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .access-form input {
+      background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,0.34);
+      color: #fff; padding: 12px 4px; font-size: 14.5px; min-width: 240px; outline: none;
+    }
+    .access-form input:focus { border-bottom-color: #fff; }
+
+    .foot-bar {
+      max-width: 1180px; margin: 0 auto;
+      padding: 22px clamp(22px, 4.4vw, 56px) max(28px, env(safe-area-inset-bottom));
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      font-size: 11.5px; color: var(--dim); letter-spacing: 0.08em;
+    }
+
+    .modal {
+      position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-box { width: min(520px, 100%); border: 1px solid rgba(255,255,255,0.16); background: #080a0e; padding: clamp(28px, 4vw, 42px); }
+    .modal-box h3 { font-size: 28px; font-weight: 400; margin-bottom: 10px; }
+    .modal-box p { font-size: 14px; color: var(--sub); line-height: 1.68; margin-bottom: 24px; }
+    .modal-close { margin-top: 14px; background: none; border: 0; color: var(--dim); font-size: 12.5px; cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 22px; }
+      .reel-nav { width: 100%; }
+      .r-step { flex: 1; width: auto; }
+      .statement, .proof-grid { grid-template-columns: 1fr; }
+      .film-foot { flex-direction: column; gap: 10px; }
+    }
+    @media (max-width: 640px) {
+      /* Apple TV+ / A24 Obsidian Cinema Stage on Portrait iPhone:
+         keeps ENTIRE aluminum ladder AND full orca pod uncropped above the headline! */
+      .hero { min-height: 100svh; background: #000; }
+      .vid-layer {
+        top: 62px; bottom: auto; left: 0; right: 0;
+        height: 53svh; min-height: 330px; max-height: 470px;
+      }
+      .vid-layer video { object-fit: cover; object-position: 54% 48% !important; }
+      .hero-scrim {
+        background:
+          linear-gradient(180deg, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.28) 62px, rgba(0,0,0,0.0) 118px, rgba(0,0,0,0.0) calc(62px + 37svh), rgba(0,0,0,1) calc(62px + 53svh), rgba(0,0,0,1) 100%);
+      }
+      .top-nav { padding: max(18px, env(safe-area-inset-top)) 20px 12px; }
+      .nav-hide-m { display: none; }
+      .hero-bottom { padding: 0 20px max(28px, env(safe-area-inset-bottom)); gap: 22px; }
+      .manifesto h1 { font-size: 38px; }
+      .manifesto p { font-size: 14px; line-height: 1.55; }
+      .cta-row { margin-top: 20px; gap: 16px; }
+      .btn-primary { padding: 11px 22px; font-size: 13.5px; min-height: 44px; }
+      .r-lbl { font-size: 11.5px; }
+      .access-form, .access-form input, .access-form button { width: 100%; min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- =========================================================================
+       HERO: PURE 16:9 FULLSCREEN REAL-MOTION TWO-VIDEO CINEMA
+       ========================================================================= -->
+  <section class="hero" id="top">
+    <div class="vid-layer active" id="vl-0" style="--ox:60%;--oy:46%;">
+      <video id="hv-0" autoplay muted loop playsinline preload="auto" poster="./assets_v6/everest_bridge_poster.webp">
+        <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="vid-layer" id="vl-1" style="--ox:58%;--oy:48%;">
+      <video id="hv-1" muted loop playsinline preload="auto" poster="./assets_v6/skjervoy_orcas_poster.webp">
+        <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <div class="hero-scrim"></div>
+
+    <header class="top-nav">
+      <a class="wordmark" href="#top">
+        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife" />
+        <span>MOCKLIFE <em>寰行</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#film-ev" class="nav-hide-m" id="nl-ev">珠峰冰梯</a>
+        <a href="#film-orca" class="nav-hide-m" id="nl-or">北极虎鲸</a>
+        <a href="#access" id="nl-ac">申请内测</a>
+        <button type="button" id="btn-lang">EN</button>
+      </nav>
+    </header>
+
+    <div class="hero-bottom">
+      <div class="manifesto">
+        <h1 class="serif" id="hero-h1">步入真实地球</h1>
+        <p id="hero-sub">源自真实引擎实时录制。昆布冰川，海拔 5,950 米。</p>
+        <div class="cta-row">
+          <button type="button" class="btn-primary" id="btn-enter">进入实时世界 →</button>
+          <a class="link-ghost" href="#film-ev" id="btn-watch">观看两段实片</a>
+        </div>
+      </div>
+
+      <div class="reel-nav" aria-label="Two Real-Time Worlds">
+        <button type="button" class="r-step active" data-v="0">
+          <span class="r-lbl" id="rl-0">01 · 珠峰冰梯实境</span>
+          <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
+        </button>
+        <button type="button" class="r-step" data-v="1">
+          <span class="r-lbl" id="rl-1">02 · 挪威虎鲸峡湾</span>
+          <span class="r-bar"><span class="r-fill" id="rf-1"></span></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       BELOW THE FOLD: PURE #000000 TWO-FILM SCREENING ROOM & FIDELITY PROOF
+       ========================================================================= -->
+  <main class="editorial">
+    <section class="statement">
+      <h2 class="serif" id="st-h2">人物怎么走，鲸鱼怎么游，<br />每一帧都忠于实时世界。</h2>
+      <div>
+        <p id="st-p">MockLife 寰行正在构建可实时步入的真实地球。这里的每一段画面都并非脱离产品的概念 CG——登山者的每一次跨步与动态阴影，母子虎鲸与鱼群的每一次转向，均与真实引擎 1:1 对应。</p>
+        <div class="fact-line">REAL-TIME ENGINE CAPTURE · 1:1 MOTION · 24 FPS</div>
+      </div>
+    </section>
+
+    <section class="film-sec" id="film-ev">
+      <div class="film-head">
+        <h3 class="serif" id="fe-t">01 · 珠穆朗玛昆布冰裂缝</h3>
+        <span>27.9938° N · 86.8712° E · +5,950 M</span>
+      </div>
+      <div class="film-frame">
+        <video autoplay muted loop playsinline controls preload="metadata" poster="./assets_v6/everest_bridge_poster.webp">
+          <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="film-foot">
+        <span id="fe-cap">红衣探险者握持牵引绳，在横跨幽蓝冰缝的铝梯上稳步前行，阴影随步伐掠过高海拔雪原与吹雪。</span>
+        <a class="link-ghost" href="#top" data-jump="0" id="fe-top">全屏播放 ↑</a>
+      </div>
+    </section>
+
+    <section class="film-sec" id="film-orca">
+      <div class="film-head">
+        <h3 class="serif" id="fo-t">02 · 挪威斯凯沃伊峡湾</h3>
+        <span>69.9689° N · 20.9765° E · −8 M</span>
+      </div>
+      <div class="film-frame">
+        <video autoplay muted loop playsinline controls preload="metadata" poster="./assets_v6/skjervoy_orcas_poster.webp">
+          <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="film-foot">
+        <span id="fo-cap">母鲸、幼鲸与同伴穿过极夜冬日下的银鲱饵球，海面碎光与深海暗流沿脊背自然流淌。</span>
+        <a class="link-ghost" href="#top" data-jump="1" id="fo-top">全屏播放 ↑</a>
+      </div>
+    </section>
+
+    <!-- Honest Same-Frame Engine Comparison -->
+    <section class="proof-band" id="proof">
+      <div class="proof-head">
+        <h3 class="serif" id="pr-h3">同帧对照：实时引擎与电影光影</h3>
+        <span>SAME FRAME · EXACT MOTION</span>
+      </div>
+      <div class="proof-grid">
+        <article class="proof-item">
+          <figure>
+            <img src="./assets_v6/qa_bridge_before_after.webp" alt="Everest Engine vs Cinema Frame" loading="lazy" />
+            <figcaption id="pr-c0"><span>左：实时引擎直录原帧</span><span>右：高海拔影院光影输出</span></figcaption>
+          </figure>
+        </article>
+        <article class="proof-item">
+          <figure>
+            <img src="./assets_v6/qa_orca_before_after.webp" alt="Skjervoy Orca Engine vs Cinema Frame" loading="lazy" />
+            <figcaption id="pr-c1"><span>左：实时引擎直录原帧</span><span>右：极地深海影院光影输出</span></figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="access" id="access">
+      <div>
+        <h2 class="serif" id="ac-h2">亲身步入真实地球</h2>
+        <p id="ac-p">留下邮箱，优先获得 MockLife 寰行 Web 与 iOS 17+ 实时三维空间引擎首批体验资格。</p>
+      </div>
+      <form class="access-form" id="ac-form">
+        <input type="email" id="ac-email" placeholder="name@company.com" required />
+        <button type="submit" class="btn-primary" id="ac-btn">申请内测资格 →</button>
+      </form>
+    </section>
+
+    <footer class="foot-bar">
+      <span>MOCKLIFE 寰行 · REAL-TIME SPATIAL EARTH</span>
+      <span>EVEREST +5,950M · SKJERVØY −8M</span>
+    </footer>
+  </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <h3 class="serif" id="md-h3">预约进入实时 3D 现场</h3>
+      <p id="md-p">MockLife 寰行实时三维空间引擎正在面向首批受邀用户开放（支持 Web 与 iOS 17+）。留下邮箱，开放后第一时间发送专属入口。</p>
+      <form class="access-form" id="m-form">
+        <input type="email" placeholder="name@company.com" required style="flex:1;" />
+        <button type="submit" class="btn-primary" id="md-btn">立即预约</button>
+      </form>
+      <button type="button" class="modal-close" id="m-close">返回影院 ✕</button>
+    </div>
+  </div>
+
+  <script>
+    const FILMS = [
+      {
+        zhH1: '步入真实地球', enH1: 'Step Into Real Earth',
+        zhSub: '源自真实引擎实时录制。昆布冰川，海拔 5,950 米。',
+        enSub: 'Recorded live from our real-time engine. Khumbu Icefall, 5,950 m.',
+        dur: 6580
+      },
+      {
+        zhH1: '潜入北极深海', enH1: 'Beneath Arctic Light',
+        zhSub: '源自真实引擎实时录制。斯凯沃伊，海面下 8 米。',
+        enSub: 'Recorded live from our real-time engine. Skjervøy Fjord, −8 m.',
+        dur: 5580
+      }
+    ];
+
+    const I18N = {
+      zh: {
+        'nl-ev': '珠峰冰梯', 'nl-or': '北极虎鲸', 'nl-ac': '申请内测',
+        'btn-enter': '进入实时世界 →', 'btn-watch': '观看两段实片',
+        'rl-0': '01 · 珠峰冰梯实境', 'rl-1': '02 · 挪威虎鲸峡湾', 'btn-lang': 'EN',
+        'st-h2': '人物怎么走，鲸鱼怎么游，<br />每一帧都忠于实时世界。',
+        'st-p': 'MockLife 寰行正在构建可实时步入的真实地球。这里的每一段画面都并非脱离产品的概念 CG——登山者的每一次跨步与动态阴影，母子虎鲸与鱼群的每一次转向，均与真实引擎 1:1 对应。',
+        'fe-t': '01 · 珠穆朗玛昆布冰裂缝',
+        'fe-cap': '红衣探险者握持牵引绳，在横跨幽蓝冰缝的铝梯上稳步前行，阴影随步伐掠过高海拔雪原与吹雪。',
+        'fe-top': '全屏播放 ↑',
+        'fo-t': '02 · 挪威斯凯沃伊峡湾',
+        'fo-cap': '母鲸、幼鲸与同伴穿过极夜冬日下的银鲱饵球，海面碎光与深海暗流沿脊背自然流淌。',
+        'fo-top': '全屏播放 ↑',
+        'pr-h3': '同帧对照：实时引擎与电影光影',
+        'ac-h2': '亲身步入真实地球',
+        'ac-p': '留下邮箱，优先获得 MockLife 寰行 Web 与 iOS 17+ 实时三维空间引擎首批体验资格。',
+        'ac-btn': '申请内测资格 →',
+        'md-h3': '预约进入实时 3D 现场',
+        'md-p': 'MockLife 寰行实时三维空间引擎正在面向首批受邀用户开放（支持 Web 与 iOS 17+）。留下邮箱，开放后第一时间发送专属入口。',
+        'md-btn': '立即预约', 'm-close': '返回影院 ✕'
+      },
+      en: {
+        'nl-ev': 'Khumbu Ladder', 'nl-or': 'Arctic Orcas', 'nl-ac': 'Early Access',
+        'btn-enter': 'Enter Live World →', 'btn-watch': 'Watch Both Films',
+        'rl-0': '01 · Khumbu Ladder', 'rl-1': '02 · Skjervøy Orcas', 'btn-lang': '中',
+        'st-h2': 'Every step, every dive.<br />Faithful to our real-time world.',
+        'st-p': 'MockLife is building a real Earth you can step inside. Nothing here is detached concept CG—every footstep across the Khumbu ladder, every cast shadow, and every turn of the three-orca pod is locked 1:1 to our live spatial engine.',
+        'fe-t': '01 · Everest Khumbu Crevasse',
+        'fe-cap': 'Holding live guide ropes over a deep sapphire crevasse, the explorer crosses the aluminum ladder as shadows track across windblown snow.',
+        'fe-top': 'Play Fullscreen ↑',
+        'fo-t': '02 · Skjervøy Arctic Fjord',
+        'fo-cap': 'Mother, calf, and companion orca sweep through a swirling silver baitball beneath refracted polar daylight.',
+        'fo-top': 'Play Fullscreen ↑',
+        'pr-h3': 'Same Frame: Live Engine & Cinema Light',
+        'ac-h2': 'Step Inside Real Earth',
+        'ac-p': 'Join early access for the MockLife real-time 3D spatial engine on Web and iOS 17+.',
+        'ac-btn': 'Request Access →',
+        'md-h3': 'Reserve Live 3D Access',
+        'md-p': 'MockLife is opening gradually to invited explorers on Web and iOS 17+. Leave your email for your private link.',
+        'md-btn': 'Reserve Spot', 'm-close': 'Back to Cinema ✕'
+      }
+    };
+
+    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
+    let cur = 0;
+    let startMs = performance.now();
+
+    function syncCopy() {
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      const f = FILMS[cur];
+      document.getElementById('hero-h1').textContent = lang === 'zh' ? f.zhH1 : f.enH1;
+      document.getElementById('hero-sub').textContent = lang === 'zh' ? f.zhSub : f.enSub;
+      const dict = I18N[lang];
+      Object.keys(dict).forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === 'st-h2') el.innerHTML = dict[id];
+        else el.textContent = dict[id];
+      });
+      document.getElementById('pr-c0').innerHTML = lang === 'zh' ? '<span>左：实时引擎直录原帧</span><span>右：高海拔影院光影输出</span>' : '<span>Left: Live Engine Raw</span><span>Right: Cinema Light Pass</span>';
+      document.getElementById('pr-c1').innerHTML = lang === 'zh' ? '<span>左：实时引擎直录原帧</span><span>右：极地深海影院光影输出</span>' : '<span>Left: Live Engine Raw</span><span>Right: Polar Cinema Pass</span>';
+    }
+
+    function selectFilm(idx) {
+      cur = (idx + 2) % 2;
+      startMs = performance.now();
+      [0, 1].forEach(i => {
+        const layer = document.getElementById(`vl-${i}`);
+        const vid = document.getElementById(`hv-${i}`);
+        const step = document.querySelector(`[data-v="${i}"]`);
+        const active = i === cur;
+        layer.classList.toggle('active', active);
+        step.classList.toggle('active', active);
+        if (active) {
+          vid.currentTime = 0;
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+        document.getElementById(`rf-${i}`).style.width = active ? '0%' : (i < cur ? '100%' : '0%');
+      });
+      syncCopy();
+    }
+
+    function tick() {
+      requestAnimationFrame(tick);
+      if (window.scrollY > window.innerHeight * 0.9) return;
+      const elapsed = performance.now() - startMs;
+      const dur = FILMS[cur].dur;
+      document.getElementById(`rf-${cur}`).style.width = `${Math.min(100, (elapsed / dur) * 100).toFixed(1)}%`;
+      if (elapsed >= dur) selectFilm(cur + 1);
+    }
+
+    document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => selectFilm(Number(b.dataset.v))));
+    document.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => {
+      selectFilm(Number(el.dataset.jump));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }));
+
+    const modal = document.getElementById('modal');
+    document.getElementById('btn-enter').addEventListener('click', () => { modal.hidden = false; });
+    document.getElementById('m-close').addEventListener('click', () => { modal.hidden = true; });
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
+    ['ac-form', 'm-form'].forEach(fid => document.getElementById(fid).addEventListener('submit', (e) => {
+      e.preventDefault();
+      e.target.querySelector('button[type="submit"]').textContent = lang === 'zh' ? '✓ 已登记' : '✓ Reserved';
+      e.target.reset();
+    }));
+
+    document.getElementById('btn-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; syncCopy(); });
+    window.addEventListener('message', (ev) => {
+      if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) {
+        lang = ev.data.lang === 'en' ? 'en' : 'zh'; syncCopy();
+      }
+    });
+
+    syncCopy();
+    tick();
+  </script>
+</body>
+</html>
