@@ -257,12 +257,12 @@
       </div>
 
       <div class="exhibit">
-        <!-- ROUND-8 NEW FLAGSHIP TRIO: EVEREST x ORCAS -->
+        <!-- ROUND-8/9 NEW FLAGSHIP SUITE: V5 PURE CINEMA + W2/W1/W3 -->
         <div class="sec-label">
-          <h2 class="serif">最新 Round-8 · 珠峰 × 挪威虎鲸 8K 超分穿境旗舰（W2 冠军 · W1 · W3）</h2>
-          <span class="mono">BANANA 8K PHOTOREAL + FIDELITYFX CAS + SEAMLESS SPATIAL PORTAL WARP · ZERO-INPUT AUTO CINEMA</span>
+          <h2 class="serif">最新旗舰 · V5 Pure Cinema 零杂讯 16:9 电影官网 + W2 / W1 / W3</h2>
+          <span class="mono">8-AGENT CRITIQUE REBUILD · ARRI/IMAX KEYFRAMES · 16:9 VIDEO-READY · ZERO PILL SOUP</span>
         </div>
-        <div class="grid-3" id="dir-r8-grid"></div>
+        <div class="grid-2" id="dir-r8-grid"></div>
 
         <!-- Direction 1: Summit-to-Sea Dual Flagships -->
         <div class="sec-label" style="margin-top:64px;">
@@ -393,7 +393,8 @@
       <div class="vt-grp">
         <button type="button" class="fp-btn" id="fp-back">← 展馆</button>
         <span class="fp-sep"></span>
-        <button type="button" class="fp-btn" data-open="w2">W2·冰海瞳孔★</button>
+        <button type="button" class="fp-btn" data-open="v5">V5·零杂讯电影★</button>
+        <button type="button" class="fp-btn" data-open="w2">W2·冰海瞳孔</button>
         <button type="button" class="fp-btn" data-open="w1">W1·雪脊穿海</button>
         <button type="button" class="fp-btn" data-open="w3">W3·3D山体门户</button>
         <span class="fp-sep"></span>
@@ -422,31 +423,39 @@
   <button type="button" class="unhide-hint mono" id="unhide-btn" hidden>显示顶栏 [H]</button>
 
   <script>
-    // ROUND-8 EVEREST x SKJERVOY ORCAS 8K PORTAL-WARP FLAGSHIPS (W2 WINNER, W1, W3)
+    // ROUND-8/9 EVEREST x SKJERVOY ORCAS FLAGSHIPS (V5 PURE CINEMA + W2/W1/W3)
     const ORCA_R8 = [
       {
-        id: 'w2', code: 'W2 ★ 全票总冠军', dir: 'r8', crown: '🏆 三人盲审全票第 1 名 · 冰海折射瞳孔穿屏',
+        id: 'v5', code: 'V5 ★ 电影级零杂讯新标杆', dir: 'r8', crown: '🎬 8 位毒舌评审倒逼质变 · 均分 56 → 86.3 (+30.3)',
+        name: 'Pure Cinema 16:9 · Video-Ready Flagship', zh: '零杂讯 16:9 电影官网（支持即插实拍视频）', theme: 'dark',
+        dna: '4 帧 ARRI/IMAX 重绘关键帧 × 砍掉 92% 胶囊杂讯 × 原生 16:9 <video> 槽位',
+        r1: 86.3, r2: 90.0, scores: ['89', '86', '84', '—', '—'], rms: 'CINEMA',
+        img: './assets_r9/v5_preview.webp', src: './cinema_01_pure.html',
+        pitch: '彻底删掉全部 15 枚胶囊、原画/超分调试按钮与发光圆环，以 Apple / A24 / Sora 级零杂讯排版呈现 4 帧全新 ARRI 电影级重绘（黄金晨光珠峰、低角冰隙跨步、弧线母子虎鲸、银鲱漩涡），且已预埋原生 16:9 <video> 槽位，拿到 Veo 3 / Seedance 2.5 视频即可 1 分钟无损切换真动态电影。'
+      },
+      {
+        id: 'w2', code: 'W2 · 冰海瞳孔', dir: 'r8', crown: '冰海折射瞳孔穿屏 · 附 1:1 光学验真标尺',
         name: 'Aperture Horizon · SDF Iris Portal', zh: '冰海瞳孔 · 纵深滚动穿屏长卷', theme: 'dark',
         dna: '8K 珠峰 4 镜 × SDF 冰蓝液态折射瞳孔 × 8K 虎鲸 3 镜 × 1:1 拉尺验真',
         r1: 81.3, r2: 91.5, scores: ['81→92', '82→92', '81→91', '—', '—'], rms: '79.02',
         img: './assets_r8/w2_preview.webp', src: './everest_orca_02_aperture.html',
-        pitch: '三位评审一致全票首推：下滑或一键自动穿屏时，一道带菲涅尔折射色散的冰蓝瞳孔从珠峰冰裂缝中央张开，直接露出已开始游动的 8K 挪威虎鲸与 2K 焦散天光；往上滑可反向破水重返珠峰！下屏内置可拖动 1:1 实机原画 vs 8K 超分光学标尺。'
+        pitch: '下滑或一键自动穿屏时，一道带菲涅尔折射色散的冰蓝瞳孔从珠峰冰裂缝中央张开，直接露出已开始游动的 8K 挪威虎鲸与 2K 焦散天光；往上滑可反向破水重返珠峰！下屏内置可拖动 1:1 实机原画 vs 8K 超分光学标尺。'
       },
       {
-        id: 'w1', code: 'W1', dir: 'r8', crown: '🎬 零操作自动电影漫游 · 径向极速穿境',
+        id: 'w1', code: 'W1 · 雪脊穿海', dir: 'r8', crown: '零操作自动漫游 · 径向极速穿境',
         name: 'Chasm Plunge · Radial Hyper-Warp', zh: '雪脊穿海 · 径向极速空间跃迁版', theme: 'dark',
         dna: '零操作 6.8s 自动漫游 × 径向超空间穿境 × +8,848m ⟶ −8m 翻牌遥测',
         r1: 62.7, r2: 86.0, scores: ['65→87', '62→86', '61→85', '—', '—'], rms: '77.74',
         img: './assets_r8/w1_preview.webp', src: './everest_orca_01_warp.html',
-        pitch: '完全无需学习操作：打开即静赏 8K 珠峰 4 个黄金点位（登顶云海 / 昆布铝梯 / 蓝冰塔林 / 大本营）自动呼吸巡游，播完或一键即刻触发径向超空间穿境，海拔表从 +8,848m 狂飙直潜 −8m 挪威峡湾与虎鲸母子擦肩；右下角 1:1 实机原画开关一键验真。'
+        pitch: '完全无需学习操作：打开即静赏 8K 珠峰 4 个黄金点位自动呼吸巡游，播完或一键即刻触发径向超空间穿境，海拔表从 +8,848m 狂飙直潜 −8m 挪威峡湾与虎鲸母子擦肩。'
       },
       {
-        id: 'w3', code: 'W3', dir: 'r8', crown: '🏔 1:1 珠峰 3D 真地形 × 等高线深海波面直穿',
+        id: 'w3', code: 'W3 · 3D 山体门户', dir: 'r8', crown: '1:1 珠峰 3D 真地形 × 等高线深海波面直穿',
         name: 'Topographic Monolith · Contour Portal', zh: '1:1 3D 珠峰等高线山体 × 双境直穿门户', theme: 'dark',
         dna: 'V2/#11 1:1 珠峰 3D 地形 × 峰顶实时晶窗 × 等高线波面直潜虎鲸海',
         r1: 68.7, r2: 88.0, scores: ['59→85', '81→91', '66→88', '—', '—'], rms: '39.22',
         img: './assets_r8/w3_preview.webp', src: './everest_orca_03_monolith.html',
-        pitch: '直接延展你最认可的 1:1 3D 珠峰等高线山体与动态天气（旗云 / 日照金山 / 暴雪），山腰悬浮 8K 实景晶窗；点击直接穿入 8K 珠峰实景，再借发光等高线波面（+8,848m 琥珀 ⟶ 0m 冰霜 ⟶ −18m 极海青）一键直穿北极虎鲸峡湾。'
+        pitch: '直接延展 1:1 3D 珠峰等高线山体与动态天气（旗云 / 日照金山 / 暴雪），点击穿入 8K 珠峰实景，再借发光等高线波面一键直穿北极虎鲸峡湾。'
       }
     ];
 
