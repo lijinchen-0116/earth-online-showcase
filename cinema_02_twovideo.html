@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>MockLife 寰行 — 你的数字分身，步入真实地球</title>
-  <meta name="description" content="MockLife 寰行连接真实体能与个人数字分身，在移动端亲手攀登珠穆朗玛、潜行北极海域与骑行多洛米蒂。首期定向内测优先开放 iOS，Android 适配排期中。">
+  <meta name="description" content="MockLife 寰行连接真实体能与个人数字分身，在移动端 1:1 真实地球地形中亲手攀登珠穆朗玛、探索北极与阿尔卑斯。首期定向内测优先开放 iOS，Android 适配排期中。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MockLife 寰行 — 你的数字分身，步入真实地球">
   <meta property="og:description" content="连接真实体能与个人数字分身，在移动端亲手探索真实世界。首批定向内测申请开放中。">
@@ -17,10 +17,9 @@
   <style>
     :root {
       --bg: #000000;
-      --bg-darkroom: #08080A;
       --ink: #FFFFFF;
-      --ink-2: rgba(255, 255, 255, 0.74);
-      --ink-3: rgba(255, 255, 255, 0.46);
+      --ink-2: rgba(255, 255, 255, 0.76);
+      --ink-3: rgba(255, 255, 255, 0.48);
       --line: rgba(255, 255, 255, 0.12);
       --line-strong: rgba(255, 255, 255, 0.28);
       --vermilion: #D9381E;
@@ -56,7 +55,7 @@
       overflow-x: clip;
     }
 
-    img, video {
+    img, video, canvas {
       display: block;
       max-width: 100%;
     }
@@ -99,7 +98,7 @@
     }
 
     .nav.is-scrolled {
-      background: rgba(0, 0, 0, 0.88);
+      background: rgba(0, 0, 0, 0.86);
       -webkit-backdrop-filter: blur(14px);
       backdrop-filter: blur(14px);
       border-bottom-color: var(--line);
@@ -124,7 +123,7 @@
       font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
     }
 
     .brand-sep {
@@ -142,14 +141,14 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 36px;
       font-size: 13px;
       color: rgba(255, 255, 255, 0.86);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
     }
 
     .nav-links a {
-      transition: color 0.2s ease, opacity 0.2s ease;
+      transition: color 0.2s ease;
     }
 
     .nav-links a:hover {
@@ -165,9 +164,9 @@
       font-size: 12px;
       font-weight: 500;
       letter-spacing: 0.06em;
-      border: 1px solid rgba(255, 255, 255, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.44);
       border-radius: 2px;
-      background: rgba(0, 0, 0, 0.24);
+      background: rgba(0, 0, 0, 0.28);
       white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
@@ -179,7 +178,7 @@
     }
 
     /* ------------------------------------------------------------
-       ACT I — Full-Bleed Native 1080p Cinema Hero
+       SCREEN 1 — Full-Bleed Native 1080p Cinema Hero (One Thing Only)
        ------------------------------------------------------------ */
     .hero {
       position: relative;
@@ -208,7 +207,7 @@
       object-position: var(--desk-pos, 50% 50%);
       opacity: 0;
       transform: scale(1.032);
-      transition: opacity 0.78s var(--ease-cinema), transform 5.6s var(--ease-cinema);
+      transition: opacity 0.78s var(--ease-cinema), transform 6s var(--ease-cinema);
       will-change: opacity, transform;
       pointer-events: none;
     }
@@ -219,14 +218,13 @@
       z-index: 2;
     }
 
-    /* Disciplined edge-only cinema scrim guaranteeing AAA contrast over bright water/guardrails/snow */
     .hero-scrim {
       position: absolute;
       inset: 0;
       z-index: 3;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.24) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.88) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.24) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.90) 100%),
         radial-gradient(ellipse 72% 62% at 14% 88%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 50%, rgba(0, 0, 0, 0) 100%);
     }
 
@@ -281,7 +279,7 @@
       font-size: clamp(15px, 1.2vw, 17px);
       line-height: 1.68;
       color: rgba(255, 255, 255, 0.86);
-      max-width: 500px;
+      max-width: 490px;
       margin-bottom: 28px;
       text-shadow: 0 1px 14px rgba(0, 0, 0, 0.65);
     }
@@ -349,12 +347,12 @@
       flex: none;
     }
 
-    /* Bottom-right architectural chapter switcher (ONLY active track fills) */
+    /* Clean numberless scene switcher */
     .hero-rail {
       display: flex;
       align-items: flex-end;
-      gap: 22px;
-      min-width: 340px;
+      gap: 24px;
+      min-width: 300px;
     }
 
     .reel-btn {
@@ -369,7 +367,7 @@
       padding: 0 0 12px 0;
       cursor: pointer;
       position: relative;
-      color: rgba(255, 255, 255, 0.72);
+      color: rgba(255, 255, 255, 0.68);
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);
       transition: color 0.25s ease;
     }
@@ -379,19 +377,11 @@
       color: var(--ink);
     }
 
-    .reel-idx {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      margin-bottom: 4px;
-    }
-
     .reel-name {
       display: block;
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
     }
 
@@ -401,7 +391,7 @@
       right: 0;
       bottom: 0;
       height: 1px;
-      background: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.22);
       overflow: hidden;
     }
 
@@ -416,17 +406,124 @@
     }
 
     /* ------------------------------------------------------------
-       Shared Section Cadence
+       SCREEN 2 — Interactive Photoreal 1:1 3D Everest Relief & Contours
+                  + Real-Human Digital Self Stage
        ------------------------------------------------------------ */
-    .section {
-      padding-block: clamp(72px, 8.5vw, 120px);
+    .world-sec {
+      position: relative;
+      width: 100%;
+      height: calc(100svh - var(--nav-h));
+      min-height: 640px;
+      max-height: 980px;
+      background: #000000;
       border-top: 1px solid var(--line);
+      overflow: hidden;
       scroll-margin-top: var(--nav-h);
     }
 
-    .section--darkroom {
-      background: var(--bg-darkroom);
-      padding-block: clamp(64px, 6.5vw, 88px);
+    #everest-gl {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: pan-y;
+      z-index: 1;
+    }
+
+    #everest-gl:active {
+      cursor: grabbing;
+    }
+
+    /* Subtle edge vignette keeping overlay typography crisp without dimming the mountain */
+    .world-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 24%, rgba(0, 0, 0, 0) 70%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.44) 0%, rgba(0, 0, 0, 0) 36%);
+    }
+
+    /* Live SVG spatial hairline connecting Digital Self card to the 3D climbing beacon */
+    .world-tether {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    /* 3D projected live beacon on Everest ridge */
+    .ridge-pin {
+      position: absolute;
+      z-index: 4;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .ridge-pin.is-visible {
+      opacity: 1;
+    }
+
+    .ridge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      border: 1.5px solid #FFFFFF;
+      position: relative;
+      flex: none;
+    }
+
+    .ridge-dot::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 56, 30, 0.65);
+      animation: pin-pulse 2.4s var(--ease-cinema) infinite;
+    }
+
+    @keyframes pin-pulse {
+      0% { transform: scale(0.7); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .ridge-tag {
+      padding: 4px 10px;
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .world-ui {
+      position: relative;
+      z-index: 5;
+      height: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: clamp(24px, 3.8vh, 42px) var(--pad-x) clamp(24px, 3.5vh, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .world-head {
+      max-width: 460px;
+      pointer-events: auto;
     }
 
     .eyebrow {
@@ -435,256 +532,372 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-3);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .h2 {
-      font-size: clamp(28px, 3.5vw, 46px);
+      font-size: clamp(28px, 3.3vw, 44px);
       font-weight: 500;
-      line-height: 1.15;
+      line-height: 1.14;
       letter-spacing: -0.024em;
       color: var(--ink);
     }
 
-    .h2--quote-hang {
-      margin-left: -0.45em;
-    }
-
-    .body-copy {
-      font-size: 15px;
-      line-height: 1.78;
-      color: var(--ink-2);
-    }
-
-    .reveal {
-      opacity: 1;
-      transform: none;
-      transition: opacity 0.65s var(--ease-cinema), transform 0.65s var(--ease-cinema);
-    }
-
-    .js-ready .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-    }
-
-    .js-ready .reveal.is-in {
-      opacity: 1;
-      transform: none;
-    }
-
-    /* ------------------------------------------------------------
-       ACT II — Real Human & My Digital Self
-       ------------------------------------------------------------ */
-    .avatar-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(24px, 5vw, 80px);
-      align-items: end;
-      margin-bottom: clamp(40px, 5.5vw, 64px);
-    }
-
-    .cinema-plate {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #0A0A0C;
-      overflow: hidden;
-      position: relative;
-    }
-
-    .cinema-plate video,
-    .cinema-plate img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .plate-meta {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      padding-top: 14px;
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-
-    .plate-meta-tag {
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-      white-space: nowrap;
-    }
-
-    .diptych {
-      margin-top: clamp(44px, 6vw, 76px);
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(20px, 3vw, 36px);
-    }
-
-    .diptych-frame {
-      aspect-ratio: 16 / 9;
-      background: #0A0A0C;
-      overflow: hidden;
-      margin-bottom: 16px;
-    }
-
-    .diptych-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .diptych-label {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-3);
-      margin-bottom: 8px;
-    }
-
-    .diptych-title {
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-
-    .diptych-text {
-      font-size: 14px;
-      line-height: 1.72;
-      color: var(--ink-2);
-    }
-
-    .pillars {
-      margin-top: clamp(48px, 6vw, 80px);
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(24px, 4vw, 48px);
-    }
-
-    .pillar {
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
-    }
-
-    .pillar-num {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-3);
+    .world-head .h2 {
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.65);
       margin-bottom: 12px;
     }
 
-    .pillar-title {
-      font-size: 16px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-
-    .pillar-desc {
+    .world-desc {
       font-size: 14px;
-      line-height: 1.74;
-      color: var(--ink-2);
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.80);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.75);
     }
 
-    /* ------------------------------------------------------------
-       ACT III — 60-Second Sound-On Concept Film Theater (Strict 16:9)
-       ------------------------------------------------------------ */
-    .film-shell {
-      max-width: min(100%, calc(min(62svh, 580px) * 16 / 9));
-      margin-inline: auto;
-    }
-
-    .film-head {
+    .world-bottom {
       display: flex;
-      flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px 24px;
-      margin-bottom: clamp(24px, 3vw, 34px);
+      gap: 28px;
     }
 
-    .film-meta {
+    /* Frameless 1080p Digital Self Window anchored to the 3D Everest peak */
+    .avatar-dock {
+      width: clamp(290px, 27vw, 390px);
+      background: rgba(0, 0, 0, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      pointer-events: auto;
+    }
+
+    .avatar-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #08080A;
+      overflow: hidden;
+    }
+
+    .avatar-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-cap {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .avatar-cap-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .avatar-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .avatar-alt {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       letter-spacing: 0.08em;
       color: var(--ink-3);
     }
 
-    .film-poster-btn {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      padding: 0;
+    .avatar-cap-sub {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-2);
+    }
+
+    /* Minimal topographic mode switch */
+    .world-controls {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .world-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.62);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);
+    }
+
+    .mode-bar {
+      display: inline-flex;
+      border: 1px solid var(--line-strong);
+      background: rgba(0, 0, 0, 0.68);
+      border-radius: 2px;
+    }
+
+    .mode-btn {
+      height: 36px;
+      padding: 0 15px;
+      background: transparent;
       border: none;
-      background: #000000;
-      overflow: hidden;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.72);
       cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .film-poster-btn img {
+    .mode-btn + .mode-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .mode-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* ------------------------------------------------------------
+       SCREEN 3 — Ultra-Clean Beta Waitlist & iOS / Android Entry
+       ------------------------------------------------------------ */
+    .access-sec {
+      padding-block: clamp(72px, 9vw, 118px);
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
+    }
+
+    .access-col--right {
+      padding-left: clamp(0px, 4vw, 56px);
+      border-left: 1px solid var(--line);
+    }
+
+    .access-sub {
+      margin-top: 12px;
+      margin-bottom: 28px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 420px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      margin-bottom: 9px;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      margin-bottom: 22px;
+    }
+
+    .seg-btn {
+      height: 44px;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .input-wrap {
+      margin-bottom: 22px;
+    }
+
+    .input-wrap[hidden] {
+      display: none;
+    }
+
+    .line-input {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.9s var(--ease-cinema), opacity 0.35s ease;
-      opacity: 0.95;
+      height: 46px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      font-size: 16px;
+      color: var(--ink);
+      padding: 0 2px;
+      transition: border-color 0.2s ease;
     }
 
-    .film-poster-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.08) 46%, rgba(0, 0, 0, 0.28) 100%);
+    .line-input::placeholder {
+      color: var(--ink-3);
     }
 
-    .film-play-ring {
-      width: 68px;
-      height: 68px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.84);
-      background: rgba(0, 0, 0, 0.44);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.35s var(--ease-cinema), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    .line-input:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
     }
 
-    @media (hover: hover) {
-      .film-poster-btn:hover img {
-        transform: scale(1.018);
-        opacity: 0.88;
-      }
-
-      .film-poster-btn:hover .film-play-ring {
-        transform: scale(1.06);
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--bg);
-      }
+    .form-submit {
+      width: 100%;
+      height: 48px;
+      margin-top: 4px;
     }
 
-    .film-play-ring .play-tri {
-      border-top-width: 7px;
-      border-bottom-width: 7px;
-      border-left-width: 12px;
-      margin-left: 3px;
-    }
-
-    .film-note {
+    .form-status {
       margin-top: 14px;
+      min-height: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .form-status.is-error {
+      color: #FF7A66;
+    }
+
+    .wechat-notice {
+      display: none;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wechat-notice.is-visible {
+      display: block;
+    }
+
+    .dl-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .dl-row {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px 16px;
+      gap: 20px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dl-os {
+      font-size: 17px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .dl-spec {
       font-size: 13px;
       color: var(--ink-3);
     }
 
-    /* Native Full-Viewport Theater <dialog> (Never clips on 720p/768p laptops!) */
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 18px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: 2px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .dl-btn[hidden] {
+      display: none;
+    }
+
+    .dl-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .dl-btn.is-live {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .dl-btn.is-live:hover {
+      opacity: 0.86;
+    }
+
+    .dl-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ink-2);
+      white-space: nowrap;
+    }
+
+    .dl-badge[hidden] {
+      display: none;
+    }
+
+    .dl-footnote {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink-3);
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--line);
+      padding-block: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+    }
+
+    /* Native 60s Sound-On Concept Film Theater <dialog> */
     dialog.theater-dialog {
       width: min(1120px, 94vw, calc((90svh - 58px) * 16 / 9));
       max-width: none;
@@ -762,250 +975,6 @@
     }
 
     /* ------------------------------------------------------------
-       ACT IV — Strictly iOS & Android Beta Access & Client Guide
-       ------------------------------------------------------------ */
-    .access-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: clamp(40px, 6vw, 96px);
-      align-items: start;
-    }
-
-    .access-col--right {
-      padding-left: clamp(0px, 4vw, 56px);
-      border-left: 1px solid var(--line);
-    }
-
-    .access-sub {
-      margin-top: 14px;
-      margin-bottom: 32px;
-      font-size: 14px;
-      line-height: 1.72;
-      color: var(--ink-2);
-      max-width: 440px;
-    }
-
-    /* Preserves proper iOS / Android casing */
-    .field-label {
-      display: block;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      color: var(--ink-3);
-      margin-bottom: 10px;
-    }
-
-    .seg-group {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      margin-bottom: 24px;
-    }
-
-    .seg-btn {
-      height: 44px;
-      background: transparent;
-      border: none;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--ink-2);
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .seg-btn + .seg-btn {
-      border-left: 1px solid var(--line-strong);
-    }
-
-    .seg-btn[aria-pressed="true"] {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .input-wrap {
-      margin-bottom: 24px;
-    }
-
-    .input-wrap[hidden] {
-      display: none;
-    }
-
-    /* 16px prevents iOS Safari automatic viewport zoom on focus */
-    .line-input {
-      width: 100%;
-      height: 46px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line-strong);
-      border-radius: 0;
-      font-size: 16px;
-      color: var(--ink);
-      padding: 0 2px;
-      transition: border-color 0.2s ease;
-    }
-
-    .line-input::placeholder {
-      color: var(--ink-3);
-    }
-
-    .line-input:focus {
-      outline: none;
-      border-bottom-color: var(--ink);
-    }
-
-    .form-submit {
-      width: 100%;
-      height: 48px;
-      margin-top: 4px;
-    }
-
-    .form-status {
-      margin-top: 16px;
-      min-height: 22px;
-      font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink-2);
-    }
-
-    .form-status.is-error {
-      color: #FF7A66;
-    }
-
-    .wechat-notice {
-      display: none;
-      margin-bottom: 24px;
-      padding: 12px 14px;
-      border: 1px solid var(--line-strong);
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink-2);
-    }
-
-    .wechat-notice.is-visible {
-      display: block;
-    }
-
-    .dl-list {
-      border-top: 1px solid var(--line);
-    }
-
-    .dl-row {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .dl-row-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .dl-os {
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      margin-bottom: 4px;
-    }
-
-    .dl-spec {
-      font-size: 13px;
-      color: var(--ink-3);
-    }
-
-    .dl-steps {
-      list-style: none;
-      margin-top: 16px;
-      display: grid;
-      gap: 8px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink-2);
-    }
-
-    .dl-steps li {
-      display: flex;
-      gap: 10px;
-    }
-
-    .dl-step-n {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--ink-3);
-      padding-top: 2px;
-      flex: none;
-    }
-
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 40px;
-      padding: 0 18px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      border-radius: 2px;
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .dl-btn[hidden],
-    .dl-steps[hidden] {
-      display: none;
-    }
-
-    .dl-btn:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .dl-btn.is-live {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .dl-btn.is-live:hover {
-      opacity: 0.86;
-    }
-
-    .dl-footnote {
-      margin-top: 20px;
-      font-size: 13px;
-      line-height: 1.72;
-      color: var(--ink-3);
-    }
-
-    /* ------------------------------------------------------------
-       Footer
-       ------------------------------------------------------------ */
-    .footer {
-      border-top: 1px solid var(--line);
-      padding-block: 28px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-
-    .footer-brand {
-      font-family: var(--font-mono);
-      letter-spacing: 0.14em;
-    }
-
-    /* ------------------------------------------------------------
        Tablet & Mobile Responsive Architecture
        ------------------------------------------------------------ */
     @media (max-width: 960px) {
@@ -1021,19 +990,16 @@
       .hero-rail {
         min-width: 0;
         width: 100%;
-        max-width: 440px;
+        max-width: 400px;
       }
 
-      .avatar-head,
-      .diptych,
-      .pillars,
       .access-grid {
         grid-template-columns: minmax(0, 1fr);
       }
 
       .access-col--right {
         padding-left: 0;
-        padding-top: 40px;
+        padding-top: 38px;
         border-left: none;
         border-top: 1px solid var(--line);
       }
@@ -1049,7 +1015,6 @@
         border-bottom-color: var(--line);
       }
 
-      /* Full 100svh mobile hero with balanced 4:3 cinema viewport — zero dead black tail! */
       .hero {
         min-height: 100svh;
         padding-top: var(--nav-h);
@@ -1079,13 +1044,13 @@
         justify-content: center;
         align-items: stretch;
         padding: 18px var(--pad-x) max(28px, env(safe-area-inset-bottom, 28px));
-        gap: 28px;
+        gap: 26px;
       }
 
       .hero-rail {
         order: -1;
         max-width: none;
-        gap: 14px;
+        gap: 16px;
       }
 
       .hero-coord {
@@ -1116,33 +1081,65 @@
         width: 100%;
       }
 
-      /* Hug text width cleanly instead of stretching 350px like a broken divider */
       .btn-film-link {
         align-self: center;
         padding: 8px 4px;
       }
 
-      .film-play-ring {
-        width: 50px;
-        height: 50px;
+      /* Screen 2 Mobile: Clean stacked 3D Everest stage + Digital Self video */
+      .world-sec {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        padding-bottom: 48px;
       }
 
-      .film-play-ring .play-tri {
-        border-top-width: 6px;
-        border-bottom-width: 6px;
-        border-left-width: 10px;
+      #everest-gl {
+        position: relative;
+        width: 100%;
+        height: 320px;
+      }
+
+      .world-vignette,
+      .world-tether,
+      .ridge-pin {
+        display: none;
+      }
+
+      .world-ui {
+        height: auto;
+        padding: 20px var(--pad-x) 0;
+        gap: 24px;
+      }
+
+      .world-bottom {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+      }
+
+      .avatar-dock {
+        width: 100%;
+      }
+
+      .world-controls {
+        align-items: stretch;
+      }
+
+      .world-hint {
+        display: none;
+      }
+
+      .mode-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
       .esc-hint {
         display: none;
       }
 
-      .plate-meta {
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .dl-row-top {
+      .dl-row {
         flex-direction: column;
         align-items: flex-start;
         gap: 14px;
@@ -1158,10 +1155,9 @@
         scroll-behavior: auto;
       }
       .hero-reel,
-      .reveal,
-      .film-poster-btn img,
-      .film-play-ring {
+      .ridge-dot::after {
         transition: none !important;
+        animation: none !important;
         transform: none !important;
       }
     }
@@ -1169,7 +1165,7 @@
 </head>
 <body>
 
-  <!-- Flush Architectural Top Bar -->
+  <!-- Flush Top Bar -->
   <header class="nav" id="site-nav">
     <div class="nav-inner">
       <a class="brand" href="#hero" aria-label="MockLife 寰行首页">
@@ -1179,9 +1175,8 @@
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#hero">真实地球</a>
-        <a href="#avatar">我的分身</a>
-        <a href="#film">品牌概念片</a>
-        <a href="#access">内测与安装</a>
+        <a href="#world">数字分身</a>
+        <a href="#access">内测入口</a>
       </nav>
       <a class="nav-cta" href="#access">申请内测</a>
     </div>
@@ -1189,7 +1184,9 @@
 
   <main>
 
-    <!-- ACT I: Full-Bleed Native 1080p Cinema Hero -->
+    <!-- ============================================================
+         SCREEN 1 — Full-Bleed Native 1080p Cinema Hero (One Thing Only)
+         ============================================================ -->
     <section class="hero" id="hero" aria-label="MockLife 真实地球概念视觉">
       <div class="hero-stage" id="hero-stage">
         <video
@@ -1201,17 +1198,17 @@
           muted
           playsinline
           preload="auto"
-          aria-label="珠穆朗玛高海拔雪脊攀登概念视觉"></video>
+          aria-label="珠穆朗玛高海拔雪脊攀登"></video>
         <video
           class="hero-reel"
           data-reel="1"
-          style="--desk-pos: 55% 48%; --mob-pos: 56% 48%;"
+          style="--desk-pos: 52% 46%; --mob-pos: 50% 46%;"
           src="assets_v6/flagship_orca_1080p.mp4"
           poster="assets_v6/flagship_orca_poster.webp"
           muted
           playsinline
           preload="metadata"
-          aria-label="挪威北极海域与母子虎鲸自由潜同游概念视觉"></video>
+          aria-label="挪威北极冰海野生母子虎鲸巡游"></video>
         <video
           class="hero-reel"
           data-reel="2"
@@ -1221,15 +1218,15 @@
           muted
           playsinline
           preload="metadata"
-          aria-label="意大利多洛米蒂塞拉山口实景骑行概念视觉"></video>
+          aria-label="意大利多洛米蒂塞拉山口实景骑行"></video>
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
       <div class="hero-content">
         <div class="hero-copy">
-          <div class="hero-coord" id="hero-coord">
+          <div class="hero-coord">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="hero-coord-text">27.99° N · 86.93° E · 珠穆朗玛雪脊 · 概念视觉</span>
+            <span id="hero-coord-text">27.99° N · 86.93° E · 珠穆朗玛雪脊</span>
           </div>
           <h1 class="hero-title">你的数字分身，<br>步入真实地球。</h1>
           <p class="hero-lead">连接真实体能与个人数字分身，亲手攀登、潜行与骑行。首期定向内测优先开放 iOS，Android 适配排期中。</p>
@@ -1244,17 +1241,14 @@
 
         <div class="hero-rail" role="tablist" aria-label="切换实景篇章">
           <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
-            <span class="reel-idx">01</span>
             <span class="reel-name">珠穆朗玛</span>
             <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
-            <span class="reel-idx">02</span>
             <span class="reel-name">北极虎鲸</span>
             <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
-            <span class="reel-idx">03</span>
             <span class="reel-name">多洛米蒂</span>
             <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
           </button>
@@ -1262,120 +1256,86 @@
       </div>
     </section>
 
-    <!-- ACT II: Real Human & My Digital Self -->
-    <section class="section" id="avatar" aria-labelledby="avatar-heading">
-      <div class="container">
-        <div class="avatar-head reveal">
-          <div>
-            <p class="eyebrow">DIGITAL PRESENCE · 真人参与与数字分身</p>
-            <h2 class="h2" id="avatar-heading">走进风景里的，<br>就是你自己。</h2>
-          </div>
-          <p class="body-copy">寰行不是在屏幕里观看别人的旅行纪录片。你接入日常步行、骑行与心率数据，让属于自己的数字分身带着真实体力去攀登与潜行；后续内测批次也将支持邀请家人和朋友并肩步入同一片真实地球。</p>
-        </div>
+    <!-- ============================================================
+         SCREEN 2 — Interactive Photoreal 1:1 3D Everest Relief & Contours
+                    + Real-Human Digital Self
+         ============================================================ -->
+    <section class="world-sec" id="world" aria-labelledby="world-heading">
+      <canvas id="everest-gl" aria-label="1:1 珠穆朗玛实时三维地形与等高线测绘"></canvas>
+      <div class="world-vignette" aria-hidden="true"></div>
 
-        <figure class="reveal">
-          <div class="cinema-plate">
-            <video
-              id="avatar-video"
-              src="assets_v6/flagship_avatar_1080p.mp4"
-              poster="assets_v6/flagship_avatar_poster.webp"
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              aria-label="喜马拉雅高海拔雪脊上，个人数字分身与家人并肩同行概念演示"></video>
-          </div>
-          <figcaption class="plate-meta">
-            <span>喜马拉雅高海拔雪脊 · 个人数字分身与家人并肩同行</span>
-            <span class="plate-meta-tag">多人同行概念演示 · 后续批次开放</span>
-          </figcaption>
-        </figure>
+      <svg class="world-tether" id="world-tether" aria-hidden="true">
+        <line id="tether-line" x1="0" y1="0" x2="0" y2="0" stroke="rgba(255,255,255,0.28)" stroke-width="1" stroke-dasharray="3 4" opacity="0" />
+      </svg>
 
-        <div class="diptych reveal">
-          <figure>
-            <div class="diptych-frame">
-              <img src="assets_v6/flagship_real_maya.webp" width="1920" height="1080" loading="lazy" alt="夜晚雨窗前的沙发上，真实用户手持手机进入寰行世界">
-            </div>
-            <p class="diptych-label">REALITY · 现实出发</p>
-            <h3 class="diptych-title">从现实里的真实状态出发</h3>
-            <p class="diptych-text">无需专业穿戴硬件。在雨夜客厅、日常通勤或跑步结束后，接入你的 Apple Health 与运动轨迹，现实体能决定分身在世界里的耐力与节奏。</p>
-          </figure>
-
-          <figure>
-            <div class="diptych-frame">
-              <img src="assets_v6/flagship_real_dad.webp" width="1920" height="1080" loading="lazy" alt="秋雨公园长椅上的银发父亲手持手机，准备与女儿在珠峰同行">
-            </div>
-            <p class="diptych-label">TOGETHER · 跨越距离</p>
-            <h3 class="diptych-title">带重要的人，一起抵达远方</h3>
-            <p class="diptych-text">哪怕相隔城市，或身体已不便长途跋涉，也能在后续开放的多人同行版本里，通过数字分身于珠峰雪脊、挪威峡湾重新并肩前行。</p>
-          </figure>
-        </div>
-
-        <div class="pillars reveal">
-          <div class="pillar">
-            <p class="pillar-num">01 / STAMINA</p>
-            <h3 class="pillar-title">真实体能驱动</h3>
-            <p class="pillar-desc">已打通 Apple Health 与运动轨迹同步，日常步行、骑行与心率记录化为分身在真实地形里的步频与体力。</p>
-          </div>
-          <div class="pillar">
-            <p class="pillar-num">02 / REAL EARTH</p>
-            <h3 class="pillar-title">26+ 真实地理场景</h3>
-            <p class="pillar-desc">基于真实高程与地理影像构建，覆盖珠峰、多洛米蒂、挪威峡湾与海岛潜行，首期定向内测优先开放 iOS 端。</p>
-          </div>
-          <div class="pillar">
-            <p class="pillar-num">03 / BETA ROADMAP</p>
-            <h3 class="pillar-title">分身与多人同游分批开放</h3>
-            <p class="pillar-desc">首期开放单人实景探索与体能联动；个人肖像分身、多人实时同行与实景共创将在后续内测批次陆续开放。</p>
-          </div>
-        </div>
+      <div class="ridge-pin" id="ridge-pin" aria-hidden="true">
+        <span class="ridge-dot"></span>
+        <span class="ridge-tag" id="ridge-tag">我的分身 · 7,920M</span>
       </div>
-    </section>
 
-    <!-- ACT III: Intact 60-Second Sound-On Concept Film -->
-    <section class="section section--darkroom" id="film" aria-labelledby="film-heading">
-      <div class="container">
-        <div class="film-shell">
-          <div class="film-head reveal">
-            <div>
-              <p class="eyebrow">CONCEPT FILM · 完整品牌概念片</p>
-              <h2 class="h2 h2--quote-hang" id="film-heading">《借我站一下》</h2>
+      <div class="world-ui">
+        <div class="world-head">
+          <p class="eyebrow">1:1 REAL EARTH · 真实地形与数字分身</p>
+          <h2 class="h2" id="world-heading">走进山脊里的，<br>就是你自己。</h2>
+          <p class="world-desc">以 1:1 真实珠峰高程与卫星地貌构建可步入的世界。同步日常步行与心率数据，让个人数字分身带着真实体力去攀登，并在后续批次与重要的人并肩同行。</p>
+        </div>
+
+        <div class="world-bottom">
+          <div class="avatar-dock" id="avatar-dock">
+            <div class="avatar-frame">
+              <video
+                id="avatar-video"
+                src="assets_v6/flagship_avatar_1080p.mp4"
+                poster="assets_v6/flagship_avatar_poster.webp"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                aria-label="喜马拉雅高海拔雪脊上，个人数字分身与家人并肩同行"></video>
             </div>
-            <p class="film-meta">01:00 · 1080P 有声原片 · 简体中文字幕</p>
+            <div class="avatar-cap">
+              <div class="avatar-cap-top">
+                <span class="avatar-live">
+                  <span class="live-dot" aria-hidden="true"></span>
+                  <span>我的数字分身 · 真实体能驱动</span>
+                </span>
+                <span class="avatar-alt" id="avatar-alt">7,920M</span>
+              </div>
+              <p class="avatar-cap-sub">现实体能同步至真实山脊；肖像分身与多人同行分批开放。</p>
+            </div>
           </div>
 
-          <div class="reveal">
-            <button class="film-poster-btn" type="button" data-open-film aria-label="播放 60 秒完整有声品牌概念片《借我站一下》">
-              <img src="assets_v6/brand_film_poster.webp" width="1920" height="1080" loading="lazy" alt="《借我站一下》概念片剧照：攀登者独行在喜马拉雅冰川雪原与红色路标旗旁">
-              <span class="film-poster-overlay">
-                <span class="film-play-ring" aria-hidden="true"><span class="play-tri"></span></span>
-              </span>
-            </button>
-            <div class="film-note">
-              <span>关于两个陌生人如何用自己的体能，借对方站上珠峰的铝梯与巴黎的河桥。</span>
-              <span>点击全屏影院播放 · 建议开启声音</span>
+          <div class="world-controls">
+            <span class="world-hint">拖拽 360° 环视 1:1 珠峰 · 移动光标透视等高线</span>
+            <div class="mode-bar" role="group" aria-label="切换地形视觉模式">
+              <button class="mode-btn" type="button" data-terrain-mode="survey" aria-pressed="true">实景测绘</button>
+              <button class="mode-btn" type="button" data-terrain-mode="photo" aria-pressed="false">全山实景</button>
+              <button class="mode-btn" type="button" data-terrain-mode="contour" aria-pressed="false">等高线测绘</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT IV: Strictly iOS & Android Beta Access & Client Onboarding -->
-    <section class="section" id="access" aria-labelledby="access-heading">
+    <!-- ============================================================
+         SCREEN 3 — Clean Beta Waitlist & iOS / Android Client Entry
+         ============================================================ -->
+    <section class="access-sec" id="access" aria-labelledby="access-heading">
       <div class="container">
         <div class="access-grid">
-          <div class="reveal">
+          <div>
             <p class="eyebrow">CLOSED BETA · 定向内测申请</p>
             <h2 class="h2" id="access-heading">申请首批内测资格</h2>
-            <p class="access-sub">MockLife 寰行处于定向内测阶段，面向早期探索者、创作者与投资合作方按顺序分批发放移动客户端邀请名额。</p>
+            <p class="access-sub">面向早期探索者与投资合作方按顺序分批发放移动客户端邀请。</p>
 
             <form id="waitlist-form" novalidate>
-              <span class="field-label" id="platform-label">你的主力移动设备（仅支持 iOS / Android）</span>
+              <span class="field-label" id="platform-label">移动设备（仅支持 iOS / Android）</span>
               <div class="seg-group" role="group" aria-labelledby="platform-label">
                 <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
                 <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
               </div>
 
-              <span class="field-label" id="role-label">你的身份</span>
+              <span class="field-label" id="role-label">身份</span>
               <div class="seg-group" role="group" aria-labelledby="role-label">
                 <button class="seg-btn" type="button" data-role="explorer" aria-pressed="true">个人体验用户</button>
                 <button class="seg-btn" type="button" data-role="partner" aria-pressed="false">投资与合作交流</button>
@@ -1410,45 +1370,35 @@
             </form>
           </div>
 
-          <div class="access-col--right reveal" id="download">
-            <p class="eyebrow">MOBILE CLIENT · 移动端安装指引</p>
-            <h2 class="h2">已有内测资格？安装指引</h2>
-            <p class="access-sub">MockLife 寰行仅面向 iOS 与 Android 移动设备提供客户端体验。已获定向邀请的成员可按下方步骤完成安装。</p>
+          <div class="access-col--right" id="download">
+            <p class="eyebrow">MOBILE CLIENT · 移动端入口</p>
+            <h2 class="h2">已有资格，获取客户端</h2>
+            <p class="access-sub">MockLife 寰行仅支持 iOS 与 Android 移动设备。</p>
 
             <div class="wechat-notice" id="wechat-notice">
-              检测到当前在微信内打开。安装 iOS TestFlight 或 Android 安装包时，请点击右上角「···」并选择「在默认浏览器中打开」。
+              微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。
             </div>
 
             <div class="dl-list">
-              <div class="dl-row" id="ios-row">
-                <div class="dl-row-top">
-                  <div>
-                    <h3 class="dl-os">iOS 客户端（首期开放）</h3>
-                    <p class="dl-spec">iPhone · iOS 17 及以上 · TestFlight 定向分发</p>
-                  </div>
-                  <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
+              <div class="dl-row">
+                <div>
+                  <h3 class="dl-os">iOS 客户端</h3>
+                  <p class="dl-spec">iPhone · iOS 17+ · TestFlight 定向内测</p>
                 </div>
-                <ol class="dl-steps" id="ios-steps">
-                  <li><span class="dl-step-n">01</span><span>在 iPhone 的 App Store 下载苹果官方 TestFlight 应用。</span></li>
-                  <li><span class="dl-step-n">02</span><span>在 iPhone 上打开 MockLife 官方发送的内测邀请邮件。</span></li>
-                  <li><span class="dl-step-n">03</span><span>点击邮件内专属邀请链接，跳转 TestFlight 即可安装体验。</span></li>
-                </ol>
+                <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
+                <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
               </div>
 
               <div class="dl-row">
-                <div class="dl-row-top">
-                  <div>
-                    <h3 class="dl-os">Android 客户端（适配排期中）</h3>
-                    <p class="dl-spec">Android 12 及以上 · 即将开放首批移动端内测</p>
-                  </div>
-                  <button class="dl-btn" type="button" id="android-download-btn">预约首发通知</button>
+                <div>
+                  <h3 class="dl-os">Android 客户端</h3>
+                  <p class="dl-spec">Android 12+ · 适配排期中</p>
                 </div>
+                <button class="dl-btn" type="button" id="android-download-btn">预约首发通知</button>
               </div>
             </div>
 
-            <p class="dl-footnote">
-              暂未收到邀请邮件？请在左侧登记邮箱，我们将按申请顺序分批开放 TestFlight 与 Android 首批资格。
-            </p>
+            <p class="dl-footnote">已收到官方内测邮件的用户，请在 iPhone 上打开邮件内的 TestFlight 专属链接完成安装。</p>
           </div>
         </div>
       </div>
@@ -1459,7 +1409,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
-      <span>体能与肖像数据仅在本人明确授权下用于个人数字分身 · iOS &amp; Android</span>
+      <span>体能与肖像数据仅在本人明确授权下使用 · iOS &amp; Android</span>
     </div>
   </footer>
 
@@ -1477,396 +1427,752 @@
     </div>
   </dialog>
 
-  <script>
-    (() => {
-      'use strict';
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    import { loadEverestAssets, buildEverestGeometry } from './assets_3d/everest-dem.js';
 
-      /* ============================================================
-         SINGLE-SOURCE BETA CONFIGURATION (Strictly iOS & Android)
-         Paste live endpoints / install URLs here to activate immediately.
-         ============================================================ */
-      const BETA_CONFIG = {
-        waitlistEndpoint: null, // e.g. 'https://api.mocklife.app/v1/beta/apply'
-        iosUrl: null,           // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
-        androidUrl: null        // e.g. 'https://cdn.mocklife.app/releases/mocklife-beta.apk'
-      };
+    /* ============================================================
+       SINGLE-SOURCE BETA CONFIGURATION (Strictly iOS & Android)
+       ============================================================ */
+    const BETA_CONFIG = {
+      waitlistEndpoint: null, // e.g. 'https://api.mocklife.app/v1/beta/apply'
+      iosUrl: null,           // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
+      androidUrl: null        // e.g. 'https://cdn.mocklife.app/releases/mocklife-beta.apk'
+    };
 
-      const REELS = [
-        {
-          coord: '27.99° N · 86.93° E · 珠穆朗玛雪脊 · 概念视觉',
-          dur: 4.79
-        },
-        {
-          coord: '70.03° N · 20.97° E · 挪威斯凯尔沃伊 · 概念视觉',
-          dur: 5.21
-        },
-        {
-          coord: '46.51° N · 11.76° E · 意大利多洛米蒂 · 概念视觉',
-          dur: 4.00
-        }
-      ];
+    const REELS = [
+      { coord: '27.99° N · 86.93° E · 珠穆朗玛雪脊', dur: 4.79 },
+      { coord: '70.03° N · 20.97° E · 挪威斯凯尔沃伊', dur: 6.00 },
+      { coord: '46.51° N · 11.76° E · 意大利多洛米蒂', dur: 4.00 }
+    ];
 
-      document.documentElement.classList.add('js-ready');
+    /* ------------------------------------------------------------
+       1. Flush Top Bar scroll state
+       ------------------------------------------------------------ */
+    const nav = document.getElementById('site-nav');
+    const syncNav = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
 
-      /* ------------------------------------------------------------
-         1. Flush Top Bar scroll state
-         ------------------------------------------------------------ */
-      const nav = document.getElementById('site-nav');
-      const syncNav = () => {
-        nav.classList.toggle('is-scrolled', window.scrollY > 40);
-      };
-      syncNav();
-      window.addEventListener('scroll', syncNav, { passive: true });
+    /* ------------------------------------------------------------
+       2. Screen 1 — Native 1080p Hero Cinema Controller
+       ------------------------------------------------------------ */
+    const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
+    const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
+    const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
+    const coordText = document.getElementById('hero-coord-text');
+    const heroEl = document.getElementById('hero');
+    const worldEl = document.getElementById('world');
+    const avatarVideo = document.getElementById('avatar-video');
 
-      /* ------------------------------------------------------------
-         2. Native 1080p Hero Cinema Reel Controller
-         ------------------------------------------------------------ */
-      const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
-      const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
-      const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
-      const coordText = document.getElementById('hero-coord-text');
-      const heroEl = document.getElementById('hero');
-      const avatarVideo = document.getElementById('avatar-video');
+    let activeIdx = 0;
+    let heroVisible = true;
+    let worldVisible = false;
+    let dialogOpen = false;
+    let fallbackStart = performance.now();
 
-      let activeIdx = 0;
-      let heroVisible = true;
-      let avatarVisible = false;
-      let dialogOpen = false;
-      let rafId = 0;
-      let fallbackStart = performance.now();
+    const safePlay = (video, rate) => {
+      if (!video) return;
+      if (rate) {
+        try { video.playbackRate = rate; } catch (_) {}
+      }
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
 
-      const safePlay = (video, rate) => {
-        if (!video) return;
-        if (rate) {
-          try { video.playbackRate = rate; } catch (_) {}
-        }
-        const p = video.play();
-        if (p && typeof p.catch === 'function') p.catch(() => {});
-      };
-
-      const activateReel = (idx) => {
-        const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
-        activeIdx = nextIdx;
-        fallbackStart = performance.now();
-
-        reelVideos.forEach((v, i) => {
-          const on = i === nextIdx;
-          v.classList.toggle('is-active', on);
-          if (on) {
-            try { v.currentTime = 0; } catch (_) {}
-            if (heroVisible && !dialogOpen) safePlay(v, 0.85);
-          } else {
-            window.setTimeout(() => {
-              if (activeIdx !== i) v.pause();
-            }, 820);
-          }
-        });
-
-        const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
-        if (upcoming && upcoming.preload !== 'auto') {
-          upcoming.preload = 'auto';
-        }
-
-        reelButtons.forEach((btn, i) => {
-          const on = i === nextIdx;
-          btn.classList.toggle('is-active', on);
-          btn.setAttribute('aria-selected', on ? 'true' : 'false');
-        });
-
-        // Reset ALL progress bars; ONLY active chapter advances (zero active-state inversion)
-        reelFills.forEach((fill) => {
-          fill.style.transform = 'scaleX(0)';
-        });
-
-        if (coordText) {
-          coordText.textContent = REELS[nextIdx].coord;
-        }
-      };
-
-      reelButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const target = Number(btn.getAttribute('data-select-reel'));
-          if (!Number.isNaN(target)) activateReel(target);
-        });
-      });
+    const activateReel = (idx) => {
+      const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
+      activeIdx = nextIdx;
+      fallbackStart = performance.now();
 
       reelVideos.forEach((v, i) => {
-        v.addEventListener('ended', () => {
-          if (i === activeIdx && heroVisible && !dialogOpen) {
-            activateReel(activeIdx + 1);
+        const on = i === nextIdx;
+        v.classList.toggle('is-active', on);
+        if (on) {
+          try { v.currentTime = 0; } catch (_) {}
+          if (heroVisible && !dialogOpen) safePlay(v, 0.88);
+        } else {
+          window.setTimeout(() => {
+            if (activeIdx !== i) v.pause();
+          }, 820);
+        }
+      });
+
+      const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
+      if (upcoming && upcoming.preload !== 'auto') upcoming.preload = 'auto';
+
+      reelButtons.forEach((btn, i) => {
+        const on = i === nextIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      reelFills.forEach((fill) => {
+        fill.style.transform = 'scaleX(0)';
+      });
+
+      if (coordText) coordText.textContent = REELS[nextIdx].coord;
+    };
+
+    reelButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-select-reel'));
+        if (!Number.isNaN(target)) activateReel(target);
+      });
+    });
+
+    reelVideos.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === activeIdx && heroVisible && !dialogOpen) activateReel(activeIdx + 1);
+      });
+    });
+
+    const tickHero = (now) => {
+      if (heroVisible && !dialogOpen) {
+        const vid = reelVideos[activeIdx];
+        const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
+          ? vid.duration
+          : REELS[activeIdx].dur;
+        let ratio = 0;
+        if (vid && !vid.paused && vid.readyState >= 2) {
+          ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
+          if (vid.currentTime >= dur - 0.12) activateReel(activeIdx + 1);
+        } else {
+          ratio = Math.min(1, (now - fallbackStart) / ((dur / 0.88) * 1000));
+          if (ratio >= 1) activateReel(activeIdx + 1);
+        }
+        if (reelFills[activeIdx]) {
+          reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      }
+      window.requestAnimationFrame(tickHero);
+    };
+
+    activateReel(0);
+    window.requestAnimationFrame(tickHero);
+
+    /* ------------------------------------------------------------
+       3. Screen 2 — Photoreal 1:1 3D Everest Relief + Sub-Pixel Anti-Aliased
+                     Swisstopo/LIDAR Contours + Live Digital Self Route
+       ------------------------------------------------------------ */
+    const initEverest3D = async () => {
+      const canvas = document.getElementById('everest-gl');
+      if (!canvas) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: false,
+          powerPreference: 'high-performance'
+        });
+      } catch (_) {
+        return;
+      }
+
+      renderer.setClearColor(0x000000, 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 80);
+
+      let assets;
+      try {
+        assets = await loadEverestAssets('./assets_3d');
+      } catch (_) {
+        return;
+      }
+
+      const SPAN = 15.6;
+      const HEIGHT_SCALE = 3.55;
+      const FEATHER_IN = 0.33;
+      const FEATHER_OUT = 0.495;
+
+      const geo = buildEverestGeometry(assets, {
+        span: SPAN,
+        heightScale: HEIGHT_SCALE,
+        seg: 240,
+        featherInner: FEATHER_IN,
+        featherOuter: FEATHER_OUT
+      });
+
+      const sampleElev = (u, v) => {
+        const N = assets.N;
+        const fu = Math.max(0, Math.min(N - 1.001, u * (N - 1)));
+        const fv = Math.max(0, Math.min(N - 1.001, v * (N - 1)));
+        const x0 = Math.floor(fu), y0 = Math.floor(fv);
+        const fx = fu - x0, fy = fv - y0;
+        const i = y0 * N + x0;
+        const a = assets.elevNorm[i] * (1 - fx) + assets.elevNorm[i + 1] * fx;
+        const b = assets.elevNorm[i + N] * (1 - fx) + assets.elevNorm[i + N + 1] * fx;
+        return a * (1 - fy) + b * fy;
+      };
+
+      const smoothstepJs = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
+
+      const worldPointAtUV = (u, v, lift = 0.04) => {
+        const x = (u - 0.5) * SPAN;
+        const z = (v - 0.5) * SPAN;
+        const r = Math.hypot(u - 0.5, v - 0.5);
+        const mask = 1.0 - smoothstepJs(FEATHER_IN, FEATHER_OUT, r);
+        const e = sampleElev(u, v);
+        const y = (e - 0.14) * HEIGHT_SCALE * mask + lift;
+        const meters = Math.round(4232 + e * 4616.86);
+        return { pos: new THREE.Vector3(x, y, z), meters };
+      };
+
+      /* Photoreal Alpine Snow/Granite + Sub-Pixel fwidth() Topographic Contour Shader */
+      const uniforms = {
+        uOrtho: { value: assets.orthoTex },
+        uDetail: { value: assets.detailTex },
+        uMode: { value: 0.0 },        // 0 = Survey (Real + East/Cursor LIDAR), 1 = Pure Photo, 2 = Full Architectural Relief Contour
+        uTime: { value: 0.0 },
+        uFocusWorld: { value: new THREE.Vector3(1.2, 1.8, 0.2) },
+        uFocusActive: { value: 0.0 },
+        uBeaconPos: { value: new THREE.Vector3(0, 2, 0) }
+      };
+
+      const terrainMat = new THREE.ShaderMaterial({
+        uniforms,
+        extensions: { derivatives: true },
+        vertexShader: /* glsl */`
+          attribute float aElev;
+          attribute float aMask;
+          varying vec2 vUv;
+          varying float vElev;
+          varying float vMask;
+          varying vec3 vNormalW;
+          varying vec3 vWorldPos;
+
+          void main() {
+            vUv = uv;
+            vElev = aElev;
+            vMask = aMask;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldPos = wp.xyz;
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * wp;
           }
+        `,
+        fragmentShader: /* glsl */`
+          precision highp float;
+
+          uniform sampler2D uOrtho;
+          uniform sampler2D uDetail;
+          uniform float uMode;
+          uniform float uTime;
+          uniform vec3 uFocusWorld;
+          uniform float uFocusActive;
+          uniform vec3 uBeaconPos;
+
+          varying vec2 vUv;
+          varying float vElev;
+          varying float vMask;
+          varying vec3 vNormalW;
+          varying vec3 vWorldPos;
+
+          /* Screen-space anti-aliased hairline contour line */
+          float contourLine(float meters, float interval, float pxWidth) {
+            float x = meters / interval;
+            float fw = max(fwidth(x), 0.0006);
+            float dist = abs(fract(x - 0.5) - 0.5) / fw;
+            return 1.0 - smoothstep(pxWidth * 0.45, pxWidth * 0.45 + 1.05, dist);
+          }
+
+          vec3 acesToneMap(vec3 x) {
+            const float a = 2.51;
+            const float b = 0.03;
+            const float c = 2.43;
+            const float d = 0.59;
+            const float e = 0.14;
+            return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
+          }
+
+          void main() {
+            /* 1. Real 1792px Everest satellite orthophoto + tactile alpine micro-relief */
+            vec3 orthoSRGB = texture2D(uOrtho, vUv).rgb;
+            vec3 orthoLin = pow(max(orthoSRGB, vec3(0.0)), vec3(2.2));
+
+            /* Micro-normal perturbation from real rock/snow detail texture (eliminates plastic wax look) */
+            vec2 duv = vUv * 14.0;
+            float dC = texture2D(uDetail, duv).r;
+            float dX = texture2D(uDetail, duv + vec2(0.004, 0.0)).r;
+            float dY = texture2D(uDetail, duv + vec2(0.0, 0.004)).r;
+            vec3 microBump = vec3((dC - dX) * 2.2, 0.0, (dC - dY) * 2.2);
+            vec3 N = normalize(vNormalW + microBump * (0.28 + 0.35 * (1.0 - vNormalW.y)));
+
+            /* Natural slope-aware alpine rock/snow contrast */
+            float slope = 1.0 - clamp(N.y, 0.0, 1.0);
+            float snowHint = smoothstep(0.18, 0.72, dot(orthoLin, vec3(0.333))) * smoothstep(0.68, 0.24, slope);
+            vec3 rockTint = mix(vec3(0.06, 0.07, 0.09), orthoLin * 0.92, 0.72);
+            vec3 snowTint = mix(orthoLin * 1.08, vec3(0.86, 0.90, 0.96), 0.18);
+            vec3 albedo = mix(rockTint, snowTint, snowHint);
+            albedo *= (0.88 + 0.24 * dC);
+
+            /* 2. Realistic Golden-Dawn Himalayan Physical Lighting */
+            vec3 sunDir = normalize(vec3(0.76, 0.36, 0.52));
+            vec3 viewDir = normalize(cameraPosition - vWorldPos);
+            float ndl = max(dot(N, sunDir), 0.0);
+            /* Soft grazing rim & crisp valley ambient occlusion */
+            float ao = smoothstep(0.05, 0.58, vElev) * 0.72 + 0.28;
+            float fresnel = pow(1.0 - max(dot(N, viewDir), 0.0), 3.2);
+
+            vec3 sunLight = vec3(1.52, 1.24, 0.98) * pow(ndl, 1.08);
+            vec3 skyFill = vec3(0.11, 0.16, 0.26) * (0.35 + 0.65 * clamp(N.y, 0.0, 1.0)) * ao;
+            vec3 rimLight = vec3(0.55, 0.48, 0.42) * fresnel * smoothstep(0.32, 0.85, vElev) * 0.28;
+
+            vec3 photoCol = albedo * (sunLight + skyFill) + rimLight;
+
+            /* Subtle atmospheric glacial valley haze */
+            float valleyMist = smoothstep(0.34, 0.08, vElev) * 0.28;
+            photoCol = mix(photoCol, vec3(0.06, 0.08, 0.12), valleyMist);
+
+            /* 3. Museum-Grade Sub-Pixel Anti-Aliased Topographic Contours (100m minor, 500m index) */
+            float meters = 4232.0 + vElev * 4616.86;
+            float c100 = contourLine(meters, 100.0, 0.70);
+            float c500 = contourLine(meters, 500.0, 1.15);
+
+            /* Architectural dark basalt LIDAR relief surface (sculpted by real elevation lighting, never flat black) */
+            vec3 lidarBase = vec3(0.025, 0.030, 0.040) * (0.45 + 1.45 * ndl) * ao
+                           + vec3(0.03, 0.04, 0.06) * fresnel * 0.45;
+            vec3 contourInk = lidarBase
+              + vec3(0.78, 0.83, 0.90) * c100 * 0.24
+              + vec3(1.00, 0.95, 0.86) * c500 * 0.62;
+
+            /* 4. Organic Survey Mask:
+               Mode 0 (Survey): Sunlit peak stays photoreal, subtle LIDAR contour sweeps East Face + cursor lens
+               Mode 1 (Photo):  Pure photoreal 1:1 Everest (subtle contour only inside cursor lens)
+               Mode 2 (Contour): Full-mountain architectural dark-slate Swisstopo elevation sculpture */
+            float eastSweep = smoothstep(0.35, 3.6, vWorldPos.x + sin(vWorldPos.z * 0.45 + uTime * 0.28) * 0.55);
+            float cursorDist = length(vWorldPos.xz - uFocusWorld.xz);
+            float cursorLens = (1.0 - smoothstep(1.2, 3.2, cursorDist)) * uFocusActive;
+            float beaconGlow = 1.0 - smoothstep(0.08, 0.55, length(vWorldPos - uBeaconPos));
+
+            float surveyBlend = 0.0;
+            if (uMode < 0.5) {
+              surveyBlend = clamp(eastSweep * 0.72 + cursorLens * 0.85, 0.0, 0.92);
+            } else if (uMode < 1.5) {
+              surveyBlend = cursorLens * 0.65;
+            } else {
+              surveyBlend = 0.96;
+            }
+
+            /* Even on sunlit photoreal areas near the climbing beacon, etch delicate ultra-faint survey ticks */
+            vec3 col = mix(photoCol, contourInk, surveyBlend);
+            col += vec3(1.0, 0.96, 0.90) * c500 * (1.0 - surveyBlend) * (0.08 + beaconGlow * 0.24);
+
+            /* Subtle crisp warm spotlight directly beneath the live beacon (no broad pink stain) */
+            col += vec3(1.0, 0.88, 0.76) * beaconGlow * 0.08;
+
+            /* Seamless radial edge dissolution into pure #000000 obsidian */
+            float edgeFade = smoothstep(0.02, 0.36, vMask);
+            col *= edgeFade;
+
+            col = acesToneMap(col);
+            col = pow(col, vec3(1.0 / 2.2));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+
+      const terrainMesh = new THREE.Mesh(geo, terrainMat);
+      scene.add(terrainMesh);
+
+      /* 3D Climbing Route Spline along the real Khumbu -> South Col -> Everest Summit Ridge */
+      const pU = assets.peakU;
+      const pV = assets.peakV;
+      const routeUVs = [
+        [pU - 0.16, pV + 0.18],
+        [pU - 0.11, pV + 0.12],
+        [pU - 0.06, pV + 0.07],
+        [pU - 0.025, pV + 0.035],
+        [pU, pV]
+      ];
+      const routeSamples = [];
+      for (let s = 0; s < routeUVs.length - 1; s++) {
+        const [u0, v0] = routeUVs[s];
+        const [u1, v1] = routeUVs[s + 1];
+        const steps = 16;
+        for (let k = 0; k < steps; k++) {
+          const t = k / steps;
+          const u = u0 + (u1 - u0) * t;
+          const v = v0 + (v1 - v0) * t;
+          routeSamples.push(worldPointAtUV(u, v, 0.055));
+        }
+      }
+      routeSamples.push(worldPointAtUV(pU, pV, 0.06));
+
+      const routeGeo = new THREE.BufferGeometry().setFromPoints(routeSamples.map((s) => s.pos));
+      const routeMat = new THREE.LineBasicMaterial({
+        color: 0xffffff,
+        transparent: true,
+        opacity: 0.42
+      });
+      scene.add(new THREE.Line(routeGeo, routeMat));
+
+      /* Orbit & Pointer Interaction */
+      let yaw = 0.42;
+      let targetYaw = 0.42;
+      let pitch = 0.36;
+      let targetPitch = 0.36;
+      let dist = 9.4;
+      let dragging = false;
+      let lastX = 0, lastY = 0;
+
+      const raycaster = new THREE.Raycaster();
+      const pointerNDC = new THREE.Vector2();
+      let focusTarget = new THREE.Vector3(1.2, 1.8, 0.2);
+      let focusActiveTarget = 0.0;
+
+      canvas.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        canvas.setPointerCapture(e.pointerId);
+      });
+
+      canvas.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        pointerNDC.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+        pointerNDC.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+        if (dragging) {
+          const dx = e.clientX - lastX;
+          const dy = e.clientY - lastY;
+          lastX = e.clientX;
+          lastY = e.clientY;
+          targetYaw -= dx * 0.0045;
+          targetPitch = Math.max(0.20, Math.min(0.76, targetPitch + dy * 0.0032));
+        } else {
+          raycaster.setFromCamera(pointerNDC, camera);
+          const hit = raycaster.intersectObject(terrainMesh, false);
+          if (hit.length > 0) {
+            focusTarget.copy(hit[0].point);
+            focusActiveTarget = 1.0;
+          } else {
+            focusActiveTarget = 0.0;
+          }
+        }
+      });
+
+      const endDrag = () => { dragging = false; };
+      canvas.addEventListener('pointerup', endDrag);
+      canvas.addEventListener('pointercancel', endDrag);
+      canvas.addEventListener('pointerleave', () => {
+        dragging = false;
+        focusActiveTarget = 0.0;
+      });
+
+      /* Mode switch buttons */
+      const modeBtns = Array.from(document.querySelectorAll('[data-terrain-mode]'));
+      const modeMap = { survey: 0.0, photo: 1.0, contour: 2.0 };
+      modeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const m = btn.getAttribute('data-terrain-mode') || 'survey';
+          uniforms.uMode.value = modeMap[m] ?? 0.0;
+          modeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         });
       });
 
-      const tickProgress = (now) => {
-        if (heroVisible && !dialogOpen) {
-          const vid = reelVideos[activeIdx];
-          const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
-            ? vid.duration
-            : REELS[activeIdx].dur;
-          let ratio = 0;
-          if (vid && !vid.paused && vid.readyState >= 2) {
-            ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
-            if (vid.currentTime >= dur - 0.12) {
-              activateReel(activeIdx + 1);
-            }
+      const resize = () => {
+        const w = canvas.clientWidth || worldEl.clientWidth || 1440;
+        const h = canvas.clientHeight || worldEl.clientHeight || 800;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / Math.max(1, h);
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize);
+
+      const ridgePin = document.getElementById('ridge-pin');
+      const ridgeTag = document.getElementById('ridge-tag');
+      const avatarAlt = document.getElementById('avatar-alt');
+      const avatarDock = document.getElementById('avatar-dock');
+      const tetherLine = document.getElementById('tether-line');
+
+      const clock = new THREE.Clock();
+      let routeT = 0.68;
+
+      const renderFrame = () => {
+        window.requestAnimationFrame(renderFrame);
+        if (!worldVisible && clock.elapsedTime > 1.2) return;
+
+        const dt = Math.min(0.05, clock.getDelta());
+        const t = clock.elapsedTime;
+        uniforms.uTime.value = t;
+
+        /* Gentle ambient drift when idle */
+        if (!dragging) {
+          targetYaw += dt * 0.028;
+        }
+        yaw += (targetYaw - yaw) * 0.06;
+        pitch += (targetPitch - pitch) * 0.06;
+
+        /* Position camera so summit sits cleanly framed on both desktop & mobile */
+        const isMob = window.innerWidth <= 720;
+        const activeDist = isMob ? 11.6 : dist;
+        const target = isMob ? new THREE.Vector3(0.1, 1.55, 0.0) : new THREE.Vector3(-0.6, 1.30, 0.15);
+        camera.position.set(
+          target.x + activeDist * Math.cos(pitch) * Math.sin(yaw),
+          target.y + activeDist * Math.sin(pitch),
+          target.z + activeDist * Math.cos(pitch) * Math.cos(yaw)
+        );
+        camera.lookAt(target);
+
+        uniforms.uFocusWorld.value.lerp(focusTarget, 0.1);
+        uniforms.uFocusActive.value += (focusActiveTarget - uniforms.uFocusActive.value) * 0.08;
+
+        /* Animate live Digital Self beacon steadily ascending the real South Col -> Summit ridge */
+        routeT = 0.35 + ((t * 0.045) % 0.63);
+        const fIdx = routeT * (routeSamples.length - 1);
+        const i0 = Math.floor(fIdx);
+        const i1 = Math.min(routeSamples.length - 1, i0 + 1);
+        const frac = fIdx - i0;
+        const bPos = routeSamples[i0].pos.clone().lerp(routeSamples[i1].pos, frac);
+        const bMeters = Math.round(routeSamples[i0].meters + (routeSamples[i1].meters - routeSamples[i0].meters) * frac);
+        uniforms.uBeaconPos.value.copy(bPos);
+
+        renderer.render(scene, camera);
+
+        /* Project live 3D beacon to screen & draw subtle leader hairline from Digital Self card */
+        if (window.innerWidth > 720 && ridgePin && avatarDock && tetherLine) {
+          const proj = bPos.clone().project(camera);
+          const cw = worldEl.clientWidth;
+          const ch = worldEl.clientHeight;
+          const sx = (proj.x * 0.5 + 0.5) * cw;
+          const sy = (-proj.y * 0.5 + 0.5) * ch;
+          const inBounds = proj.z < 1 && sx > 180 && sx < cw - 120 && sy > 90 && sy < ch - 130;
+
+          if (inBounds) {
+            ridgePin.style.left = `${sx.toFixed(1)}px`;
+            ridgePin.style.top = `${sy.toFixed(1)}px`;
+            ridgePin.classList.add('is-visible');
+            const mText = `${bMeters.toLocaleString('en-US')}M`;
+            if (ridgeTag) ridgeTag.textContent = `我的分身 · ${mText}`;
+            if (avatarAlt) avatarAlt.textContent = mText;
+
+            const wRect = worldEl.getBoundingClientRect();
+            const dRect = avatarDock.getBoundingClientRect();
+            const ax = dRect.right - wRect.left;
+            const ay = dRect.top - wRect.top + 18;
+            tetherLine.setAttribute('x1', ax.toFixed(1));
+            tetherLine.setAttribute('y1', ay.toFixed(1));
+            tetherLine.setAttribute('x2', sx.toFixed(1));
+            tetherLine.setAttribute('y2', sy.toFixed(1));
+            tetherLine.setAttribute('opacity', sx > ax + 24 ? '1' : '0');
           } else {
-            ratio = Math.min(1, (now - fallbackStart) / ((dur / 0.85) * 1000));
-            if (ratio >= 1) activateReel(activeIdx + 1);
-          }
-          if (reelFills[activeIdx]) {
-            reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+            ridgePin.classList.remove('is-visible');
+            tetherLine.setAttribute('opacity', '0');
           }
         }
-        rafId = window.requestAnimationFrame(tickProgress);
       };
 
-      activateReel(0);
-      rafId = window.requestAnimationFrame(tickProgress);
+      renderFrame();
+    };
 
-      if ('IntersectionObserver' in window) {
-        const mediaIO = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.target === heroEl) {
-              heroVisible = entry.isIntersecting;
-              if (heroVisible && !dialogOpen) {
-                safePlay(reelVideos[activeIdx], 0.85);
-              } else {
-                reelVideos.forEach((v) => v.pause());
-              }
-            } else if (entry.target === avatarVideo) {
-              avatarVisible = entry.isIntersecting;
-              if (avatarVisible && !dialogOpen) {
-                safePlay(avatarVideo);
-              } else {
-                avatarVideo.pause();
-              }
-            }
-          });
-        }, { threshold: 0.15 });
+    initEverest3D();
 
-        mediaIO.observe(heroEl);
-        if (avatarVideo) mediaIO.observe(avatarVideo);
+    /* Viewport playback gating */
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === heroEl) {
+            heroVisible = entry.isIntersecting;
+            if (heroVisible && !dialogOpen) safePlay(reelVideos[activeIdx], 0.88);
+            else reelVideos.forEach((v) => v.pause());
+          } else if (entry.target === worldEl) {
+            worldVisible = entry.isIntersecting;
+            if (worldVisible && !dialogOpen) safePlay(avatarVideo);
+            else if (avatarVideo) avatarVideo.pause();
+          }
+        });
+      }, { threshold: 0.12 });
+      io.observe(heroEl);
+      io.observe(worldEl);
+    }
 
-        const revealEls = document.querySelectorAll('.reveal');
-        const revealIO = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              revealIO.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-        revealEls.forEach((el) => revealIO.observe(el));
+    /* ------------------------------------------------------------
+       4. 60-Second Sound-On Concept Film Theater Dialog
+       ------------------------------------------------------------ */
+    const filmDialog = document.getElementById('film-dialog');
+    const filmPlayer = document.getElementById('film-player');
+    const filmClose = document.getElementById('film-close');
+    const openFilmBtns = document.querySelectorAll('[data-open-film]');
+
+    const openTheater = () => {
+      if (!filmDialog) return;
+      dialogOpen = true;
+      reelVideos.forEach((v) => v.pause());
+      if (avatarVideo) avatarVideo.pause();
+
+      if (typeof filmDialog.showModal === 'function') {
+        if (!filmDialog.open) filmDialog.showModal();
       } else {
-        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+        filmDialog.setAttribute('open', '');
       }
 
-      /* ------------------------------------------------------------
-         3. Native <dialog> Sound-On 60s Brand Concept Film Theater
-         ------------------------------------------------------------ */
-      const filmDialog = document.getElementById('film-dialog');
-      const filmPlayer = document.getElementById('film-player');
-      const filmClose = document.getElementById('film-close');
-      const openFilmBtns = document.querySelectorAll('[data-open-film]');
-
-      const openTheater = () => {
-        if (!filmDialog) return;
-        dialogOpen = true;
-        reelVideos.forEach((v) => v.pause());
-        if (avatarVideo) avatarVideo.pause();
-
-        if (typeof filmDialog.showModal === 'function') {
-          if (!filmDialog.open) filmDialog.showModal();
-        } else {
-          filmDialog.setAttribute('open', '');
-        }
-
-        if (filmPlayer) {
-          filmPlayer.muted = false;
-          filmPlayer.volume = 1;
-          try { filmPlayer.currentTime = 0; } catch (_) {}
-          safePlay(filmPlayer);
-        }
-      };
-
-      const closeTheater = () => {
-        if (!filmDialog) return;
-        if (filmPlayer) {
-          filmPlayer.pause();
-          try { filmPlayer.currentTime = 0; } catch (_) {}
-        }
-        if (filmDialog.open && typeof filmDialog.close === 'function') {
-          filmDialog.close();
-        } else {
-          filmDialog.removeAttribute('open');
-        }
-        dialogOpen = false;
-        if (heroVisible) safePlay(reelVideos[activeIdx], 0.85);
-        if (avatarVisible && avatarVideo) safePlay(avatarVideo);
-      };
-
-      openFilmBtns.forEach((btn) => btn.addEventListener('click', openTheater));
-      if (filmClose) filmClose.addEventListener('click', closeTheater);
-      if (filmDialog) {
-        filmDialog.addEventListener('cancel', (e) => {
-          e.preventDefault();
-          closeTheater();
-        });
-        filmDialog.addEventListener('click', (e) => {
-          if (e.target === filmDialog) closeTheater();
-        });
+      if (filmPlayer) {
+        filmPlayer.muted = false;
+        filmPlayer.volume = 1;
+        try { filmPlayer.currentTime = 0; } catch (_) {}
+        safePlay(filmPlayer);
       }
+    };
 
-      /* ------------------------------------------------------------
-         4. Strictly iOS & Android Beta Waitlist & Client Onboarding
-         ------------------------------------------------------------ */
-      const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
-      const isWeChat = /MicroMessenger/i.test(ua);
+    const closeTheater = () => {
+      if (!filmDialog) return;
+      if (filmPlayer) {
+        filmPlayer.pause();
+        try { filmPlayer.currentTime = 0; } catch (_) {}
+      }
+      if (filmDialog.open && typeof filmDialog.close === 'function') filmDialog.close();
+      else filmDialog.removeAttribute('open');
 
-      let selectedPlatform = isAndroid ? 'android' : 'ios';
-      let selectedRole = 'explorer';
+      dialogOpen = false;
+      if (heroVisible) safePlay(reelVideos[activeIdx], 0.88);
+      if (worldVisible && avatarVideo) safePlay(avatarVideo);
+    };
 
-      const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
-      const roleBtns = Array.from(document.querySelectorAll('[data-role]'));
-      const orgWrap = document.getElementById('org-wrap');
-      const orgInput = document.getElementById('waitlist-org');
-      const emailInput = document.getElementById('waitlist-email');
-      const form = document.getElementById('waitlist-form');
-      const statusEl = document.getElementById('waitlist-status');
-      const submitBtn = document.getElementById('waitlist-submit');
+    openFilmBtns.forEach((btn) => btn.addEventListener('click', openTheater));
+    if (filmClose) filmClose.addEventListener('click', closeTheater);
+    if (filmDialog) {
+      filmDialog.addEventListener('cancel', (e) => { e.preventDefault(); closeTheater(); });
+      filmDialog.addEventListener('click', (e) => { if (e.target === filmDialog) closeTheater(); });
+    }
 
-      const syncSeg = (btns, attr, val) => {
-        btns.forEach((b) => {
-          b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
-        });
-      };
+    /* ------------------------------------------------------------
+       5. Screen 3 — Strictly iOS & Android Beta Waitlist & Client Entry
+       ------------------------------------------------------------ */
+    const ua = navigator.userAgent || '';
+    let selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios';
+    let selectedRole = 'explorer';
 
-      const syncRoleExtras = () => {
-        if (orgWrap) orgWrap.hidden = selectedRole !== 'partner';
-      };
+    const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
+    const roleBtns = Array.from(document.querySelectorAll('[data-role]'));
+    const orgWrap = document.getElementById('org-wrap');
+    const orgInput = document.getElementById('waitlist-org');
+    const emailInput = document.getElementById('waitlist-email');
+    const form = document.getElementById('waitlist-form');
+    const statusEl = document.getElementById('waitlist-status');
+    const submitBtn = document.getElementById('waitlist-submit');
 
-      syncSeg(platformBtns, 'data-platform', selectedPlatform);
-      syncSeg(roleBtns, 'data-role', selectedRole);
-      syncRoleExtras();
+    const syncSeg = (btns, attr, val) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'));
+    };
+    const syncRoleExtras = () => {
+      if (orgWrap) orgWrap.hidden = selectedRole !== 'partner';
+    };
 
-      platformBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedPlatform = btn.getAttribute('data-platform') || 'ios';
+    syncSeg(platformBtns, 'data-platform', selectedPlatform);
+    syncSeg(roleBtns, 'data-role', selectedRole);
+    syncRoleExtras();
+
+    platformBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedPlatform = btn.getAttribute('data-platform') || 'ios';
+        syncSeg(platformBtns, 'data-platform', selectedPlatform);
+      });
+    });
+
+    roleBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedRole = btn.getAttribute('data-role') || 'explorer';
+        syncSeg(roleBtns, 'data-role', selectedRole);
+        syncRoleExtras();
+      });
+    });
+
+    if (/MicroMessenger/i.test(ua)) {
+      const notice = document.getElementById('wechat-notice');
+      if (notice) notice.classList.add('is-visible');
+    }
+
+    const iosBtn = document.getElementById('ios-download-btn');
+    const iosBadge = document.getElementById('ios-badge');
+    if (BETA_CONFIG.iosUrl && iosBtn) {
+      iosBtn.hidden = false;
+      if (iosBadge) iosBadge.hidden = true;
+      iosBtn.addEventListener('click', () => window.open(BETA_CONFIG.iosUrl, '_blank', 'noopener,noreferrer'));
+    }
+
+    const androidBtn = document.getElementById('android-download-btn');
+    if (androidBtn) {
+      if (BETA_CONFIG.androidUrl) {
+        androidBtn.textContent = '下载 Android 内测版 →';
+        androidBtn.classList.add('is-live');
+        androidBtn.addEventListener('click', () => window.open(BETA_CONFIG.androidUrl, '_blank', 'noopener,noreferrer'));
+      } else {
+        androidBtn.addEventListener('click', () => {
+          selectedPlatform = 'android';
           syncSeg(platformBtns, 'data-platform', selectedPlatform);
-        });
-      });
-
-      roleBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          selectedRole = btn.getAttribute('data-role') || 'explorer';
-          syncSeg(roleBtns, 'data-role', selectedRole);
-          syncRoleExtras();
-        });
-      });
-
-      if (isWeChat) {
-        const notice = document.getElementById('wechat-notice');
-        if (notice) notice.classList.add('is-visible');
-      }
-
-      // iOS client install behavior: show live button ONLY when iosUrl is configured; otherwise show clean 3-step TestFlight guide
-      const iosBtn = document.getElementById('ios-download-btn');
-      const iosSteps = document.getElementById('ios-steps');
-      if (BETA_CONFIG.iosUrl && iosBtn) {
-        iosBtn.hidden = false;
-        if (iosSteps) iosSteps.hidden = true;
-        iosBtn.addEventListener('click', () => {
-          window.open(BETA_CONFIG.iosUrl, '_blank', 'noopener,noreferrer');
+          if (emailInput) {
+            emailInput.focus({ preventScroll: false });
+            emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          if (statusEl) {
+            statusEl.classList.remove('is-error');
+            statusEl.textContent = '已切换至 Android 设备登记，开放首日将通过邮件优先通知。';
+          }
         });
       }
+    }
 
-      // Android client install behavior
-      const androidBtn = document.getElementById('android-download-btn');
-      if (androidBtn) {
-        if (BETA_CONFIG.androidUrl) {
-          androidBtn.textContent = '下载 Android 内测版 →';
-          androidBtn.classList.add('is-live');
-          androidBtn.addEventListener('click', () => {
-            window.open(BETA_CONFIG.androidUrl, '_blank', 'noopener,noreferrer');
-          });
-        } else {
-          androidBtn.addEventListener('click', () => {
-            selectedPlatform = 'android';
-            syncSeg(platformBtns, 'data-platform', selectedPlatform);
-            if (emailInput) {
-              emailInput.focus({ preventScroll: false });
-              emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-            if (statusEl) {
-              statusEl.classList.remove('is-error');
-              statusEl.textContent = '已切换至 Android 设备登记，留下邮箱后将在开放首日优先发送内测邀请。';
-            }
-          });
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = (emailInput ? emailInput.value : '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          statusEl.classList.add('is-error');
+          statusEl.textContent = '请输入有效的电子邮箱地址。';
+          if (emailInput) emailInput.focus();
+          return;
         }
-      }
+        statusEl.classList.remove('is-error');
+        const payload = {
+          email,
+          platform: selectedPlatform,
+          role: selectedRole,
+          organization: (orgInput && selectedRole === 'partner') ? orgInput.value.trim() : '',
+          submittedAt: new Date().toISOString()
+        };
 
-      if (form) {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const email = (emailInput ? emailInput.value : '').trim();
-          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
-          if (!emailOk) {
+        if (BETA_CONFIG.waitlistEndpoint) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = '提交中…';
+          try {
+            const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            statusEl.textContent = `已收到 ${email}（${selectedPlatform === 'ios' ? 'iOS' : 'Android'}）的内测申请。`;
+            form.reset();
+            syncRoleExtras();
+          } catch (_) {
             statusEl.classList.add('is-error');
-            statusEl.textContent = '请输入有效的电子邮箱地址。';
-            if (emailInput) emailInput.focus();
-            return;
+            statusEl.textContent = '网络提交暂时失败，请稍后重试。';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '提交内测申请';
           }
-
-          statusEl.classList.remove('is-error');
-          const organization = (orgInput && selectedRole === 'partner') ? orgInput.value.trim() : '';
-          const payload = {
-            email,
-            platform: selectedPlatform,
-            role: selectedRole,
-            organization,
-            submittedAt: new Date().toISOString()
-          };
-
-          if (BETA_CONFIG.waitlistEndpoint) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = '提交中…';
-            try {
-              const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-              });
-              if (!res.ok) throw new Error('HTTP ' + res.status);
-              statusEl.textContent = `已收到 ${email}（${selectedPlatform === 'ios' ? 'iOS' : 'Android'}）的内测申请，资格确认后将发送邀请邮件。`;
-              form.reset();
-              syncRoleExtras();
-            } catch (_) {
-              statusEl.classList.add('is-error');
-              statusEl.textContent = '网络提交暂时失败，请稍后重试。';
-            } finally {
-              submitBtn.disabled = false;
-              submitBtn.textContent = '提交内测申请';
-            }
-          } else {
-            try {
-              const key = 'mocklife_beta_waitlist_v11';
-              const list = JSON.parse(window.localStorage.getItem(key) || '[]');
-              list.push(payload);
-              window.localStorage.setItem(key, JSON.stringify(list));
-            } catch (_) {}
-            const osLabel = selectedPlatform === 'ios' ? 'iOS (iPhone)' : 'Android';
-            const roleLabel = selectedRole === 'partner' ? '投资与合作交流' : '个人体验用户';
-            statusEl.textContent = `登记信息已暂存（${email} · ${osLabel} · ${roleLabel}）。当前为官网预览模式，正式邀请接口接入后将实时发送确认邮件。`;
-          }
-        });
-      }
-
-      window.addEventListener('beforeunload', () => {
-        if (rafId) window.cancelAnimationFrame(rafId);
+        } else {
+          try {
+            const key = 'mocklife_beta_waitlist_v12';
+            const list = JSON.parse(window.localStorage.getItem(key) || '[]');
+            list.push(payload);
+            window.localStorage.setItem(key, JSON.stringify(list));
+          } catch (_) {}
+          const osLabel = selectedPlatform === 'ios' ? 'iOS (iPhone)' : 'Android';
+          const roleLabel = selectedRole === 'partner' ? '投资与合作交流' : '个人体验用户';
+          statusEl.textContent = `登记信息已暂存（${email} · ${osLabel} · ${roleLabel}）。当前为官网预览模式，正式接口接入后将实时发送邀请邮件。`;
+        }
       });
-    })();
+    }
   </script>
 </body>
 </html>
