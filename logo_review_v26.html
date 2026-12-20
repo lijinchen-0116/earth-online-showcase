@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V26 全历史精选 Logo 完整矩阵 · 零漏项版（14组 / 22原版 / 72变体）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#090b0f;--panel:#11141c;--card:#151924;--line:#262c3d;--txt:#f4f3ef;--mut:#9aa5ba;--gold:#e5b776;--blue:#6FA8C8;--ext:#198d5d;--vec:#1c7aa8;--fus:#c4841c}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",sans-serif;line-height:1.45;min-height:100vh}
+  button{font-family:inherit;cursor:pointer;color:var(--txt)}
+  header{max-width:1520px;margin:0 auto;padding:24px 20px 10px}
+  .eyebrow{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--mut);font-size:14px;max-width:1100px}
+  .kpi-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .kpi{background:#121722;border:1px solid #283045;border-radius:10px;padding:6px 12px;font-size:12px;color:#cbd4e6}
+  .kpi strong{color:var(--gold);margin-right:4px}
+  .kpi.hl{border-color:#9e7e46;background:#1a1711;color:#f4e3c1}
+  .shell{max-width:1520px;margin:14px auto 52px;padding:0 20px;display:grid;grid-template-columns:348px minmax(0,1fr);gap:20px;align-items:start}
+  aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:11px}
+  .sim-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+  .sim-head h2{font-size:13px;font-weight:700;color:var(--txt)}
+  .wp-bar{display:flex;gap:4px}
+  .wp{border:1px solid #2e354a;background:#181e2c;color:#c3cde2;font-size:10.5px;font-weight:700;padding:3px 7px;border-radius:6px}
+  .wp.act{background:var(--gold);border-color:#f2cb8a;color:#111}
+  .mock-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .scn{position:relative;height:152px;border-radius:12px;overflow:hidden;background:#0a0c10 center/cover no-repeat;border:1px solid #2b3142}
+  .hdr-pill{position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:5px;background:rgba(10,12,15,.74);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);padding:3px 8px 3px 4px;border-radius:8px}
+  .hdr-pill img{width:24px;height:24px;border-radius:6px;display:block;object-fit:cover}
+  .hdr-pill span{font-size:10.5px;font-weight:600;color:#faf9f6;letter-spacing:.04em}
+  .spl-mark{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:48px;height:48px;border-radius:12px;overflow:hidden;box-shadow:0 0 22px rgba(229,183,118,.4);border:1.5px solid rgba(229,183,118,.7)}
+  .spl-mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag-b{position:absolute;bottom:6px;left:6px;font-size:9px;background:rgba(0,0,0,.62);padding:2px 6px;border-radius:5px;color:#eee}
+  .paper-bar{background:#f7f6f2;color:#141619;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border:1px solid #dcd7cc}
+  .pb-l{display:flex;align-items:center;gap:7px}
+  .pb-l img{width:22px;height:22px;border-radius:5px;display:block;object-fit:cover}
+  .pb-l span{font-size:11.5px;font-weight:700;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif;color:#141619}
+  .pb-r{font-size:10px;color:#666055}
+  .dock-box{background:#0c0f15;border:1px solid #282e3d;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
+  .dock-box.light{background:#edf1f7;border-color:#cbd3e3;color:#1c2230}
+  .dock-box.sunset{background:linear-gradient(135deg,#2a3354 0%,#b88a7a 100%);border-color:#58506b}
+  .dock-row{display:flex;justify-content:space-between;align-items:center}
+  .di{width:48px;height:48px;border-radius:11.5px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .di.hero{outline:2px solid var(--gold);outline-offset:2px}
+  .di img{width:100%;height:100%;object-fit:cover;display:block}
+  .cmp-line{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+  .dock-box.light .cmp-line{color:#495266}
+  .cmp-pair{display:flex;align-items:center;gap:6px}
+  .cmp-pair img{width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid rgba(229,183,118,.65)}
+  .lbl-row{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mut)}
+  .lbl-row input{flex:1;background:#0b0e14;border:1px solid #2d3344;border-radius:7px;padding:4px 8px;color:#fff;font-size:12px}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:9px}
+  .d-top{display:flex;gap:12px;align-items:center}
+  .d-logo{width:62px;height:62px;border-radius:14px;overflow:hidden;flex-shrink:0;border:1px solid rgba(229,183,118,.4)}
+  .d-logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .d-id{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--txt)}
+  .d-name{font-size:13px;font-weight:700;color:var(--gold);margin-top:2px}
+  .pill{font-size:10px;font-weight:800;padding:2px 6px;border-radius:5px;white-space:nowrap}
+  .pill.hot{background:var(--gold);color:#111}
+  .pill.new{background:#239c6d;color:#06120c}
+  .pill.nfus{background:#e09f3e;color:#120b02}
+  .pill.fus{background:var(--fus);color:#fff}
+  .pill.vec{background:var(--vec);color:#fff}
+  .pill.ext{background:var(--ext);color:#fff}
+  .pill.orig{background:#254b63;color:#d6eefa}
+  .d-desc{font-size:12px;color:#c2cbdc;line-height:1.45}
+  .scales{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--mut)}
+  .scales img{border-radius:6px;object-fit:cover;display:block}
+  .btns{display:flex;gap:7px}
+  .btn{flex:1;border:1px solid #303748;background:#1a2030;color:#f4f3ef;border-radius:8px;padding:8px 6px;font-size:12px;font-weight:700}
+  .btn.pri{background:var(--gold);border-color:#f2cb8a;color:#111}
+  .btn.fav{background:#2d2514;border-color:var(--gold);color:#ffd992}
+  section{min-width:0;display:flex;flex-direction:column;gap:14px}
+  .toolbar{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+  .tab-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tab{border:1px solid #2b3142;background:#171c28;color:#c2cce0;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px}
+  .tab.act{background:var(--gold);border-color:#f2cb8a;color:#111;font-weight:800}
+  .fam-pill{border:1px solid #2b3245;background:#131722;color:#aeb9cf;font-size:11px;font-weight:600;padding:4px 8px;border-radius:6px}
+  .fam-pill.act{border-color:var(--gold);background:#262015;color:var(--gold)}
+  .fam-pill.rec{border-color:#3a5670;color:#99cae6}
+  .fam-pill.rec.act{border-color:#6FA8C8;background:#182a38;color:#d6f0ff}
+  .matrix{display:flex;flex-direction:column;gap:16px}
+  .mrow{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .mrow.hi{border-color:#9e7e46;background:#141720}
+  .mrow.rec{border-color:#344e69}
+  .mrow.untouch{border-color:var(--blue);background:#121924}
+  .r-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .r-title{font-size:16px;font-weight:800;color:var(--txt)}
+  .r-sub{font-size:12.5px;color:var(--mut);margin-top:2px}
+  .r-body{display:grid;grid-template-columns:228px minmax(0,1fr);gap:14px;align-items:start}
+  .r-body.one{grid-template-columns:124px minmax(0,1fr)}
+  .orig-pane{background:#0d1018;border:1px solid #353e56;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+  .orig-pane .op-lbl{font-size:11px;font-weight:700;color:var(--gold)}
+  .orig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .orig-grid.single{grid-template-columns:1fr}
+  .ocard{background:transparent;border:1px solid transparent;border-radius:10px;padding:3px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--txt)}
+  .ocard:hover{border-color:#4b5675}
+  .ocard.sel{border-color:var(--blue);background:#162535}
+  .ocard img{width:100%;aspect-ratio:1/1;border-radius:18%;object-fit:cover;border:2px solid var(--gold);display:block}
+  .ocard span{font-size:11px;font-weight:700;color:var(--gold);text-align:center}
+  .vars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:10px;min-width:0}
+  .vcard{background:#0e121b;border:1px solid #262e42;border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:7px;cursor:pointer;text-align:left;position:relative;color:var(--txt);transition:border-color .15s,transform .12s}
+  .vcard:hover{border-color:#687494;transform:translateY(-1px)}
+  .vcard.hot{border-color:var(--gold);background:#1a1711}
+  .vcard.new{border-color:#2a7d5c}
+  .vcard.new.fus{border-color:#b38236}
+  .vcard.sel{outline:2px solid var(--gold);outline-offset:-1px}
+  .v-thumb{position:relative;width:100%;aspect-ratio:1/1;border-radius:20%;overflow:hidden;background:#080a0f}
+  .v-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .v-top{display:flex;align-items:center;justify-content:space-between;gap:4px}
+  .v-id{font-size:13.5px;font-weight:800;color:var(--txt)}
+  .vcard.hot .v-id{color:var(--gold)}
+  .v-nm{font-size:12px;font-weight:700;color:#e4e9f5;line-height:1.25}
+  .v-note{font-size:11px;color:#99a5bd;line-height:1.35}
+  .v-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:2px}
+  .v-mini{display:flex;gap:4px;align-items:center}
+  .v-mini img{border-radius:5px;object-fit:cover;display:block}
+  .star-btn{background:#181e2c;border:1px solid #30384f;color:#c3cde2;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+  .star-btn.on{background:#302612;border-color:var(--gold);color:#ffd885}
+  .untouch-card{background:#0e151f;border:1px dashed #476885;border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .untouch-card p{font-size:13px;color:#d6e1f2;line-height:1.5}
+  .untouch-card .warn{font-size:12px;color:var(--gold);background:#221c10;border:1px solid #594420;padding:8px 10px;border-radius:8px}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#111;font-size:13px;font-weight:800;padding:9px 14px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .toast.show{opacity:1}
+  footer{max-width:1520px;margin:0 auto 36px;padding:0 20px;color:var(--mut);font-size:12px;line-height:1.6}
+  @media(max-width:960px){
+    .shell{grid-template-columns:1fr;padding:0 12px}
+    aside{position:static}
+    header{padding:18px 12px 8px}
+    .r-body,.r-body.one{grid-template-columns:1fr}
+    .orig-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .orig-grid.single{grid-template-columns:120px}
+    .vars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">MockLife · 历史精选 Logo 全量回溯 &amp; 跨元素融合终选台 V26</div>
+  <h1>全历史 14 组精选 Logo 完整矩阵（零漏项 · 含 S02×B05 彩带 &amp; S02×D22 点阵）</h1>
+  <p class="sub">补回此前漏掉的 <strong>00A（原版封存不做优化）、S03、D03、C03、S19、D02(旧 V14)、D09(V14)</strong> 以及 S02/S16/D22 初版；并按你的要求直接在 Row 1 加入 <strong>S02×B05 多色彩带（F17/F18）</strong>、<strong>S02×D22 全点阵 LED（F19）</strong> 与 <strong>三重融合（F20）</strong>。所有图标无文字、不锁定品牌名，可直接搭配左侧真实 MockLife 3D 界面预览。</p>
+  <div class="kpi-row">
+    <span class="kpi"><strong>14</strong>个完整家族行</span>
+    <span class="kpi"><strong>22</strong>个历史原版全数归位</span>
+    <span class="kpi"><strong>72</strong>款演进变体（V25 48 + V26 新增 24）</span>
+    <span class="kpi hl"><strong>重点：</strong>F17 / F18（S02×B05 彩带）· F19（S02×D22 点阵）· F20（三合）</span>
+  </div>
+</header>
+
+<div class="shell">
+  <aside>
+    <div class="sim-head">
+      <h2>真实 MockLife 界面实装</h2>
+      <div class="wp-bar">
+        <button class="wp act" data-wp="dark">碳黑</button>
+        <button class="wp" data-wp="sunset">暮桃</button>
+        <button class="wp" data-wp="light">浅底</button>
+      </div>
+    </div>
+    <div class="mock-pair">
+      <div class="scn" style="background-image:url('logo_v26/ui/stream.webp')">
+        <div class="hdr-pill"><img id="imgHdr" alt=""><span id="lblHdr">探索</span></div>
+        <div class="tag-b">3D 实景顶栏</div>
+      </div>
+      <div class="scn" style="background-image:url('logo_v26/ui/globe.webp')">
+        <div class="spl-mark"><img id="imgSpl" alt=""></div>
+        <div class="tag-b">黑金地球启动</div>
+      </div>
+    </div>
+    <div class="paper-bar">
+      <div class="pb-l"><img id="imgPaper" alt=""><span id="lblPaper">探索 · 暖纸档案</span></div>
+      <span class="pb-r">#F7F6F2</span>
+    </div>
+    <div class="dock-box" id="dockBox">
+      <div class="dock-row">
+        <div class="di" style="background:linear-gradient(135deg,#2575fc,#6a11cb)">🗺</div>
+        <div class="di" style="background:linear-gradient(135deg,#ff7e5f,#feb47b)">📷</div>
+        <div class="di hero"><img id="imgDock" alt=""></div>
+        <div class="di" style="background:#1c1f27">⌘</div>
+      </div>
+      <div class="cmp-line">
+        <span id="cmpTxt">同族原版 → 当前对比</span>
+        <div class="cmp-pair">
+          <img id="imgCmpOrig" alt="">
+          <span>→</span>
+          <img id="imgCmpCur" alt="">
+        </div>
+      </div>
+    </div>
+    <div class="lbl-row">
+      <label for="lblInp">占位名：</label>
+      <input id="lblInp" value="探索" maxlength="10">
+    </div>
+    <div class="detail">
+      <div class="d-top">
+        <div class="d-logo"><img id="dImg" alt=""></div>
+        <div style="min-width:0;flex:1">
+          <div class="d-id"><span id="dId">F17</span><span class="pill hot" id="dTag">点名融合</span></div>
+          <div class="d-name" id="dName">S02 × B05 暖纸彩带</div>
+        </div>
+      </div>
+      <div class="d-desc" id="dNote"></div>
+      <div class="scales">
+        <img id="sc48" width="40" height="40" alt=""><span>40</span>
+        <img id="sc28" width="28" height="28" alt=""><span>28</span>
+        <img id="sc18" width="18" height="18" alt=""><span>18px 实测</span>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnFav">☆ 收藏短名单</button>
+        <button class="btn pri" id="btnCopy">复制编号 (0)</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="toolbar">
+      <div class="tab-row" id="tabs">
+        <button class="tab act" data-t="all">全部 14 组完整矩阵</button>
+        <button class="tab" data-t="new">本轮新增 24 款（含 S02×B05·D22）</button>
+        <button class="tab" data-t="rec">补回的 5 大家族</button>
+        <button class="tab" data-t="fus">跨界融合精选</button>
+        <button class="tab" data-t="vec">纯平矢量精选</button>
+        <button class="tab" data-t="fav">我的收藏 (<span id="favCnt">0</span>)</button>
+      </div>
+      <div class="tab-row" id="famTabs"></div>
+    </div>
+    <div class="matrix" id="matrix"></div>
+  </section>
+</div>
+
+<footer>
+  <p>说明：V26 全量资产存放于 <code>logo_v26/</code>，未改动 MockLife 主仓库与 V16–V25 历史页面。00A 按此前指令原版保留不做优化，诚实提醒其轮廓与「百变怪 Ditto」近似。部分细点阵（F34/F64）及精细陆地纹理（F73）在 24px 以下会略微柔和，可点击任意图标直接在左侧查看 40/28/18px 实测尺寸。</p>
+</footer>
+<div class="toast" id="toast">已复制到剪贴板</div>
+
+<script>
+const ROWS = [
+  {
+    "key": "00A",
+    "title": "00A · 冰川蓝笑脸原版（原版保留 · 不做优化）",
+    "sub": "你此前明确指定「00A 保留不做优化」· 零改动归档",
+    "badge": "原版封存",
+    "orig": "00a.webp",
+    "origs": [
+      {
+        "file": "00a.webp",
+        "label": "00A 原版"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": true,
+    "hi": false,
+    "variants": [],
+    "note": "注：轮廓与宝可梦「百变怪 Ditto」较近似，如后续走商用商标须留意 IP 风险。"
+  },
+  {
+    "key": "S02",
+    "title": "Row 1 · S02 连续双环家族（主攻核心 · 10 变体）",
+    "sub": "补齐全部 4 个历史原版 + 新增你点名的 S02×B05 彩带 & S02×D22 点阵 4 款",
+    "badge": "重点融合",
+    "orig": "s02_10.webp",
+    "origs": [
+      {
+        "file": "s02_orig.webp",
+        "label": "S02原版"
+      },
+      {
+        "file": "s02_10.webp",
+        "label": "S02-10"
+      },
+      {
+        "file": "s02_g02.webp",
+        "label": "S02-G02"
+      },
+      {
+        "file": "s02_r1c.webp",
+        "label": "S02-R1C"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": true,
+    "variants": [
+      {
+        "id": "E11",
+        "file": "e11.webp",
+        "name": "暖纸鎏金交点",
+        "kind": "ext",
+        "isNew": false,
+        "note": "V3 暖纸 #F7F6F2 + 炭黑加厚 + 鎏金节点"
+      },
+      {
+        "id": "E12",
+        "file": "e12.webp",
+        "name": "碳黑拉丝金",
+        "kind": "ext",
+        "isNew": false,
+        "note": "Cinema 碳黑 #0A0C0F + 拉丝香槟金精雕"
+      },
+      {
+        "id": "E13",
+        "file": "e13.webp",
+        "name": "冰川蓝瓷浮雕",
+        "kind": "ext",
+        "isNew": false,
+        "note": "V10 冰川蓝底 + 暖白低浮雕"
+      },
+      {
+        "id": "E14",
+        "file": "e14.webp",
+        "name": "纯平矢量加厚",
+        "kind": "vec",
+        "isNew": false,
+        "note": "S02-G02 放大 74%，16px Favicon 无敌"
+      },
+      {
+        "id": "E15",
+        "file": "e15.webp",
+        "name": "S02 × D22 点阵",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：稀疏大点外圆 + 信号红连续双环"
+      },
+      {
+        "id": "E16",
+        "file": "e16.webp",
+        "name": "S02 × K06 切面",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：暮桃天色珍珠盘斜切金缝"
+      },
+      {
+        "id": "F17",
+        "file": "f17.webp",
+        "name": "S02 × B05 暖纸彩带",
+        "kind": "fus",
+        "isNew": true,
+        "note": "按你要求融合：B05 多彩丝带渐变注入 S02-10 双环，白底通透",
+        "hot": true
+      },
+      {
+        "id": "F18",
+        "file": "f18.webp",
+        "name": "S02 × B05 碳黑3D丝缎",
+        "kind": "fus",
+        "isNew": true,
+        "note": "按你要求融合：碳黑 #0A0C0F 上立体缎面彩虹管，冲击力极强",
+        "hot": true
+      },
+      {
+        "id": "F19",
+        "file": "f19.webp",
+        "name": "S02 × D22 全点阵LED",
+        "kind": "fus",
+        "isNew": true,
+        "note": "按你要求融合：Nothing 点阵纯白圆点拼出 S02 双环 + 信号红交点",
+        "hot": true
+      },
+      {
+        "id": "F20",
+        "file": "f20.webp",
+        "name": "S02 × D22 × B05 三合",
+        "kind": "fus",
+        "isNew": true,
+        "note": "三重融合：B05 彩虹渐变 × D22 点阵圆点 × S02 双环骨架",
+        "hot": true
+      }
+    ]
+  },
+  {
+    "key": "D06",
+    "title": "Row 2 · D06 / D08 / D02(V20) 极简矢量族",
+    "sub": "保留 V20 选中的 3 枚极简矢量原版 · 6 款延展与融合",
+    "badge": "V25延展",
+    "orig": "d06.webp",
+    "origs": [
+      {
+        "file": "d06.webp",
+        "label": "D06"
+      },
+      {
+        "file": "d08.webp",
+        "label": "D08"
+      },
+      {
+        "file": "d02.webp",
+        "label": "D02(V20)"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E21",
+        "file": "e21.webp",
+        "name": "去黑扣流金环",
+        "kind": "ext",
+        "isNew": false,
+        "note": "去除原版中间黑扣，一气呵成香槟金"
+      },
+      {
+        "id": "E22",
+        "file": "e22.webp",
+        "name": "暖纸黑曜金棱",
+        "kind": "ext",
+        "isNew": false,
+        "note": "日间反相：哑光黑瓷 + 鎏金内切棱"
+      },
+      {
+        "id": "E23",
+        "file": "e23.webp",
+        "name": "钛钢鎏金倒角",
+        "kind": "ext",
+        "isNew": false,
+        "note": "延续 D08 钟表钢质感 + 暖金内倒角"
+      },
+      {
+        "id": "E24",
+        "file": "e24.webp",
+        "name": "冰蓝×金微错位",
+        "kind": "ext",
+        "isNew": false,
+        "note": "告别红青撞色，升级冰蓝×鎏金双轨"
+      },
+      {
+        "id": "E25",
+        "file": "e25.webp",
+        "name": "D06 × S02 双织",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：拉丝古铜螺旋外环 + 金色倾环"
+      },
+      {
+        "id": "E26",
+        "file": "e26.webp",
+        "name": "D08 × 拱廊门",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：暖纸石拱负形 + 金徽（留意碑感）（留意略似墓碑轮廓）"
+      }
+    ]
+  },
+  {
+    "key": "S16",
+    "title": "Row 3 · S16 太空环带家族",
+    "sub": "补回 S16 初版 + 保留 S16-03 · 6 款延展与融合",
+    "badge": "V25延展",
+    "orig": "s16_03.webp",
+    "origs": [
+      {
+        "file": "s16_orig.webp",
+        "label": "S16原版"
+      },
+      {
+        "file": "s16_03.webp",
+        "label": "S16-03"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E31",
+        "file": "e31.webp",
+        "name": "V3 暖纸朱金",
+        "kind": "ext",
+        "isNew": false,
+        "note": "去除旧纸噪点，炭黑×朱砂×鎏金三带"
+      },
+      {
+        "id": "E32",
+        "file": "e32.webp",
+        "name": "碳黑珐琅金边",
+        "kind": "ext",
+        "isNew": false,
+        "note": "冰川蓝×骨白×鎏金景泰蓝暗黑版"
+      },
+      {
+        "id": "E33",
+        "file": "e33.webp",
+        "name": "双带极简精简",
+        "kind": "vec",
+        "isNew": false,
+        "note": "4 细条合 2 粗带，小尺寸清晰度翻倍"
+      },
+      {
+        "id": "E34",
+        "file": "e34.webp",
+        "name": "冰蓝白瓷金釉",
+        "kind": "ext",
+        "isNew": false,
+        "note": "呼应马尔代夫海水与暖金阳光"
+      },
+      {
+        "id": "E35",
+        "file": "e35.webp",
+        "name": "S16 × D09 博朗",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：博朗米灰瓷盘 + 景泰蓝金线"
+      },
+      {
+        "id": "E36",
+        "file": "e36.webp",
+        "name": "S16 × S02 织环",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：把暖朱金双条织进 S02-10 路径"
+      }
+    ]
+  },
+  {
+    "key": "D22",
+    "title": "Row 4 · D22 点阵地球家族",
+    "sub": "补回 V14 D22 初版 + 保留 D22-G01 · 6 款延展与融合",
+    "badge": "V25延展",
+    "orig": "d22_g01.webp",
+    "origs": [
+      {
+        "file": "d22_v14_orig.webp",
+        "label": "D22(V14)"
+      },
+      {
+        "file": "d22_g01.webp",
+        "label": "D22-G01"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E41",
+        "file": "e41.webp",
+        "name": "粗点 7×7 鎏金",
+        "kind": "ext",
+        "isNew": false,
+        "note": "降密放大解决发糊，赤道改暖金"
+      },
+      {
+        "id": "E42",
+        "file": "e42.webp",
+        "name": "暖纸墨点赤道",
+        "kind": "ext",
+        "isNew": false,
+        "note": "日间反白版：Cosmos 克制 + 朱红赤道"
+      },
+      {
+        "id": "E43",
+        "file": "e43.webp",
+        "name": "博朗陶瓷嵌珠",
+        "kind": "ext",
+        "isNew": false,
+        "note": "黑石盘嵌骨白陶瓷珠 + 红珐琅赤道"
+      },
+      {
+        "id": "E44",
+        "file": "e44.webp",
+        "name": "冰海极光点阵",
+        "kind": "ext",
+        "isNew": false,
+        "note": "深海蓝底 + 冰蓝渐变 + 晨金赤道"
+      },
+      {
+        "id": "E45",
+        "file": "e45.webp",
+        "name": "D22 × K06 斜切",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：点阵球斜切 25°，切边亮暖金"
+      },
+      {
+        "id": "E46",
+        "file": "e46.webp",
+        "name": "D22 × H04 波点",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：金白冰蓝圆点沿 H04 波浪流动"
+      }
+    ]
+  },
+  {
+    "key": "B05",
+    "title": "Row 5 · B05 彩色丝带定位族",
+    "sub": "V20 彩色多色丝带核心来源 · 6 款延展与融合",
+    "badge": "彩带源头",
+    "orig": "b05.webp",
+    "origs": [
+      {
+        "file": "b05.webp",
+        "label": "B05原版"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E51",
+        "file": "e51.webp",
+        "name": "V3 冰蓝暖金",
+        "kind": "ext",
+        "isNew": false,
+        "note": "去糖果彩虹，升级冰川蓝×珠白×鎏金"
+      },
+      {
+        "id": "E52",
+        "file": "e52.webp",
+        "name": "碳黑拉丝金环",
+        "kind": "ext",
+        "isNew": false,
+        "note": "Cinema 黑曜底 + 缎面拉丝香槟金"
+      },
+      {
+        "id": "E53",
+        "file": "e53.webp",
+        "name": "白瓷浮雕金珠",
+        "kind": "ext",
+        "isNew": false,
+        "note": "同色白瓷微浮雕 + 中心一点古金珠"
+      },
+      {
+        "id": "E54",
+        "file": "e54.webp",
+        "name": "双色平涂矢量",
+        "kind": "vec",
+        "isNew": false,
+        "note": "单粗环 + 金色顶角，16px 秒认（留意略似许愿骨）"
+      },
+      {
+        "id": "E55",
+        "file": "e55.webp",
+        "name": "B05 × K06 托球",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：香槟金三角环怀抱斜切珍珠球"
+      },
+      {
+        "id": "E56",
+        "file": "e56.webp",
+        "name": "B05 × S02 连环",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：外三角流进冰蓝×鎏金 ∞ 中心"
+      }
+    ]
+  },
+  {
+    "key": "H04",
+    "title": "Row 6 · H04★ 光谱脉动环（V21 锚点）",
+    "sub": "V21 雕塑旗舰双核之一 · 6 款延展与融合",
+    "badge": "核心锚点",
+    "orig": "h04.webp",
+    "origs": [
+      {
+        "file": "h04.webp",
+        "label": "H04★"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E61",
+        "file": "e61.webp",
+        "name": "金白冰蓝去撞脸",
+        "kind": "ext",
+        "isNew": false,
+        "note": "告别 Scaniverse 彩虹，100% MockLife 色"
+      },
+      {
+        "id": "E62",
+        "file": "e62.webp",
+        "name": "暖纸黑陶金棱",
+        "kind": "ext",
+        "isNew": false,
+        "note": "哑光黑陶雕塑 + 擦金边，画廊气质"
+      },
+      {
+        "id": "E63",
+        "file": "e63.webp",
+        "name": "加粗 3 波雕塑",
+        "kind": "ext",
+        "isNew": false,
+        "note": "5 细带合并 3 厚带，24px 超清晰"
+      },
+      {
+        "id": "E64",
+        "file": "e64.webp",
+        "name": "纯平矢量双色",
+        "kind": "vec",
+        "isNew": false,
+        "note": "零渐变零发光，可直接刻在镜头盖"
+      },
+      {
+        "id": "E65",
+        "file": "e65.webp",
+        "name": "H04 × D22 红带",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：徕卡钛灰波纹 + 单条信号红带"
+      },
+      {
+        "id": "E66",
+        "file": "e66.webp",
+        "name": "H04 × K06 双锚",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：上半珍珠切盖 × 下半波纹球！"
+      }
+    ]
+  },
+  {
+    "key": "K06",
+    "title": "Row 7 · K06★ 切面地平球（V21 锚点）",
+    "sub": "V21 雕塑旗舰双核之一 · 6 款延展与融合",
+    "badge": "核心锚点",
+    "orig": "k06.webp",
+    "origs": [
+      {
+        "file": "k06.webp",
+        "label": "K06★"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E71",
+        "file": "e71.webp",
+        "name": "碳黑骨白金缝",
+        "kind": "ext",
+        "isNew": false,
+        "note": "Cinema 官方炭黑底 + 暖金内发光缝"
+      },
+      {
+        "id": "E72",
+        "file": "e72.webp",
+        "name": "暖纸黑瓷金棱",
+        "kind": "ext",
+        "isNew": false,
+        "note": "Paper 官方暖纸底 + 黑曜瓷球嵌金圈"
+      },
+      {
+        "id": "E73",
+        "file": "e73.webp",
+        "name": "冰川晨曦天色",
+        "kind": "ext",
+        "isNew": false,
+        "note": "延续原版氛围，调至冰川蓝→暖金曙光"
+      },
+      {
+        "id": "E74",
+        "file": "e74.webp",
+        "name": "极简两笔矢量",
+        "kind": "vec",
+        "isNew": false,
+        "note": "纯圆斜切 + 细金线（留意微药丸感）（留意略似胶囊）"
+      },
+      {
+        "id": "E75",
+        "file": "e75.webp",
+        "name": "K06 × 金环轨道",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：纤细香槟金子午环绕切面珍珠"
+      },
+      {
+        "id": "E76",
+        "file": "e76.webp",
+        "name": "K06 × S16 丝带",
+        "kind": "fus",
+        "isNew": false,
+        "note": "融合：暖朱金三色丝带穿过切缝！"
+      }
+    ]
+  },
+  {
+    "key": "S01B",
+    "title": "Row 8 · S01-B 揭开地球角",
+    "sub": "历史经典揭角母体 · 6 款延展与融合",
+    "badge": "V25延展",
+    "orig": "s01_b.webp",
+    "origs": [
+      {
+        "file": "s01_b.webp",
+        "label": "S01-B"
+      }
+    ],
+    "isRec": false,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "E81",
+        "file": "e81.webp",
+        "name": "满幅金网格精修",
+        "kind": "ext",
+        "isNew": false,
+        "note": "去掉原版白边框，42% 卷角露金网格（浅壁纸需细边衬托）"
+      },
+      {
+        "id": "E82",
+        "file": "e82.webp",
+        "name": "碳黑掀角露曙光",
+        "kind": "ext",
+        "isNew": false,
+        "note": "夜间反相：撕开黑纸露出金×冰蓝晨曦"
+      },
+      {
+        "id": "E83",
+        "file": "e83.webp",
+        "name": "极简双笔金点标",
+        "kind": "vec",
+        "isNew": false,
+        "note": "延续 V24 M01 思路，纯平 16px 无敌"
+      },
+      {
+        "id": "E84",
+        "file": "e84.webp",
+        "name": "S01-B × H04",
+        "kind": "fus",
+        "isNew": false,
+        "note": "终极融合：掀开暖纸露出 H04 波纹球！（浅壁纸需细边衬托）"
+      },
+      {
+        "id": "E85",
+        "file": "e85.webp",
+        "name": "S01-B × K06",
+        "kind": "fus",
+        "isNew": false,
+        "note": "终极融合：掀开暖纸露出 K06 切面球！（浅壁纸需细边衬托）"
+      },
+      {
+        "id": "E86",
+        "file": "e86.webp",
+        "name": "S01-B × S02-10",
+        "kind": "fus",
+        "isNew": false,
+        "note": "终极融合：掀开暖纸露出金色 S02 双环！（浅壁纸需细边衬托）"
+      }
+    ]
+  },
+  {
+    "key": "S03",
+    "title": "Row 9 · S03 锋刃星芒（本轮补回 + 4 新款）",
+    "sub": "历史漏项补回（#12 选中）· 延伸暖纸/钛金 + 融合 B05 彩带 / D22 点阵",
+    "badge": "补回+新增",
+    "orig": "s03_orig.webp",
+    "origs": [
+      {
+        "file": "s03_orig.webp",
+        "label": "S03原版"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "F31",
+        "file": "f31.webp",
+        "name": "暖纸墨星金刃",
+        "kind": "ext",
+        "isNew": true,
+        "note": "V3 暖纸底 #F7F6F2 + 墨黑锋星 + 鎏金斜切刃"
+      },
+      {
+        "id": "F32",
+        "file": "f32.webp",
+        "name": "拉丝钛金熔刃",
+        "kind": "ext",
+        "isNew": true,
+        "note": "莱卡精密拉丝钛质感 + 熔金切缝，高奢硬朗"
+      },
+      {
+        "id": "F33",
+        "file": "f33.webp",
+        "name": "S03 × B05 彩虹光刃",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：釉白瓷星 + B05 流动彩虹斜切光刃"
+      },
+      {
+        "id": "F34",
+        "file": "f34.webp",
+        "name": "S03 × D22 点阵星芒",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：OLED 点阵星芒 + 信号红斜切（24px 以下略柔）"
+      }
+    ]
+  },
+  {
+    "key": "D03",
+    "title": "Row 10 · D03 轨道线框地球（本轮补回 + 4 新款）",
+    "sub": "历史漏项补回（#12 选中）· 延伸浑天仪 + 融合 B05 / K06",
+    "badge": "补回+新增",
+    "orig": "d03_orig.webp",
+    "origs": [
+      {
+        "file": "d03_orig.webp",
+        "label": "D03原版"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "F41",
+        "file": "f41.webp",
+        "name": "暖纸墨线金纬",
+        "kind": "vec",
+        "isNew": true,
+        "note": "V3 暖纸底加粗墨线轨道 + 鎏金经纬椭圆"
+      },
+      {
+        "id": "F42",
+        "file": "f42.webp",
+        "name": "碳黑金蓝浑天仪",
+        "kind": "ext",
+        "isNew": true,
+        "note": "碳黑舞台香槟金 + 冰川蓝轨道，仪式感拉满"
+      },
+      {
+        "id": "F43",
+        "file": "f43.webp",
+        "name": "D03 × B05 多彩玻璃环",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：4 道加厚 B05 半透明多彩玻璃轨道环"
+      },
+      {
+        "id": "F44",
+        "file": "f44.webp",
+        "name": "D03 × K06 珍珠浑天仪",
+        "kind": "fus",
+        "isNew": true,
+        "note": "S+ 融合：金色 D03 浑天环怀抱 K06 切面珍珠球"
+      }
+    ]
+  },
+  {
+    "key": "C03",
+    "title": "Row 11 · C03 光学切片透镜球（本轮补回 + 4 新款）",
+    "sub": "历史漏项补回（#12 选中）· 延伸光学玻璃 + 融合 B05 / S02",
+    "badge": "补回+新增",
+    "orig": "c03_orig.webp",
+    "origs": [
+      {
+        "file": "c03_orig.webp",
+        "label": "C03原版"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "F51",
+        "file": "f51.webp",
+        "name": "碳黑金蓝光学镜",
+        "kind": "ext",
+        "isNew": true,
+        "note": "碳黑光学晶体切片 + 鎏金/冰川蓝折射核心"
+      },
+      {
+        "id": "F52",
+        "file": "f52.webp",
+        "name": "暖纸烟晶铜透镜",
+        "kind": "ext",
+        "isNew": true,
+        "note": "博物馆暖纸底烟晶半球 + 哑光黄铜透镜"
+      },
+      {
+        "id": "F53",
+        "file": "f53.webp",
+        "name": "C03 × B05 棱镜彩虹核",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：光学玻璃壳内嵌 B05 棱镜彩虹核心"
+      },
+      {
+        "id": "F54",
+        "file": "f54.webp",
+        "name": "C03 × S02 晶球藏金环",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：双层水晶半球内嵌鎏金 S02-10 连续环"
+      }
+    ]
+  },
+  {
+    "key": "S19",
+    "title": "Row 12 · S19 线框山浪地球（本轮补回 + 4 新款）",
+    "sub": "历史漏项补回（#12 选中）· 去外框精修 + 融合 B05 / D22",
+    "badge": "补回+新增",
+    "orig": "s19_orig.webp",
+    "origs": [
+      {
+        "file": "s19_orig.webp",
+        "label": "S19原版"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "F61",
+        "file": "f61.webp",
+        "name": "无框碳黑冰蓝峰",
+        "kind": "ext",
+        "isNew": true,
+        "note": "去 CRT 外框，冰蓝纬网 + 鎏金双峰山浪"
+      },
+      {
+        "id": "F62",
+        "file": "f62.webp",
+        "name": "暖纸墨网金浪峰",
+        "kind": "vec",
+        "isNew": true,
+        "note": "编辑部暖纸墨网地球 + 鎏金等高线山浪"
+      },
+      {
+        "id": "F63",
+        "file": "f63.webp",
+        "name": "S19 × B05 彩虹山脊波",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：碳黑银网 + B05 彩虹渐变山脊绸带"
+      },
+      {
+        "id": "F64",
+        "file": "f64.webp",
+        "name": "S19 × D22 点阵信号峰",
+        "kind": "fus",
+        "isNew": true,
+        "note": "融合：OLED 点阵球 + 信号红山峰波纹（小尺寸略柔）"
+      }
+    ]
+  },
+  {
+    "key": "D02D09",
+    "title": "Row 13 · D02(旧 V14) & D09(V14) 复古徽章双星（本轮补回 + 4 新款）",
+    "sub": "历史漏项补回（#12 D02旧松翠 + #6 D09博朗景泰蓝）· 各延展 2 款",
+    "badge": "补回+新增",
+    "orig": "d09_orig.webp",
+    "origs": [
+      {
+        "file": "d02_v14_orig.webp",
+        "label": "D02(旧V14)"
+      },
+      {
+        "file": "d09_orig.webp",
+        "label": "D09(V14)"
+      }
+    ],
+    "isRec": true,
+    "isUntouch": false,
+    "hi": false,
+    "variants": [
+      {
+        "id": "F71",
+        "file": "f71.webp",
+        "name": "D02旧 · 松翠金日",
+        "kind": "ext",
+        "isNew": true,
+        "note": "松翠底精修山峰浪纹 + 鎏金旭日圆徽"
+      },
+      {
+        "id": "F72",
+        "file": "f72.webp",
+        "name": "D02旧 · 暖纸墨峰金浪",
+        "kind": "vec",
+        "isNew": true,
+        "note": "V3 暖纸墨线雪峰 + 古金海浪，极简耐看"
+      },
+      {
+        "id": "F73",
+        "file": "f73.webp",
+        "name": "D09 · 博朗珐琅简明",
+        "kind": "ext",
+        "isNew": true,
+        "note": "博朗米灰景泰蓝简化版（22px 下大陆纹理略细）"
+      },
+      {
+        "id": "F74",
+        "file": "f74.webp",
+        "name": "D09 × S02 珐琅胸针",
+        "kind": "fus",
+        "isNew": true,
+        "note": "宝藏融合：博朗米灰珐琅材质重塑 S02-10 双环胸针"
+      }
+    ]
+  }
+];
+
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('mocklife_logo_v26_favs') || '[]'); } catch(e){}
+let curTab = 'all';
+let curFam = null;
+let curSel = null;
+
+function saveFavs(){ try { localStorage.setItem('mocklife_logo_v26_favs', JSON.stringify(favs)); } catch(e){} }
+function showToast(msg){
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1500);
+}
+function tagInfo(v){
+  if(v.hot) return {t:'点名融合', cls:'hot'};
+  if(v.isNew && v.kind==='fus') return {t:'新增融合', cls:'nfus'};
+  if(v.isNew) return {t:'新增延展', cls:'new'};
+  if(v.kind==='fus') return {t:'融合', cls:'fus'};
+  if(v.kind==='vec') return {t:'矢量', cls:'vec'};
+  return {t:'延展', cls:'ext'};
+}
+function updateCounts(){
+  document.getElementById('favCnt').textContent = favs.length;
+  document.getElementById('btnCopy').textContent = `复制编号 (${favs.length})`;
+  if(curSel){
+    const on = favs.includes(curSel.id);
+    const b = document.getElementById('btnFav');
+    b.textContent = on ? '★ 已收藏' : '☆ 收藏短名单';
+    b.className = 'btn ' + (on ? 'fav' : '');
+  }
+}
+function selectItem(obj){
+  curSel = obj;
+  const src = 'logo_v26/' + obj.src;
+  const osrc = 'logo_v26/originals/' + obj.orig;
+  ['imgHdr','imgSpl','imgPaper','imgDock','dImg','sc48','sc28','sc18','imgCmpCur'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.src = src;
+  });
+  document.getElementById('imgCmpOrig').src = osrc;
+  document.getElementById('cmpTxt').textContent = obj.isOrig ? '当前查看历史原版' : '同族原版 → 当前对比';
+  document.getElementById('dId').textContent = obj.id;
+  document.getElementById('dName').textContent = obj.name;
+  document.getElementById('dNote').textContent = obj.note;
+  const dt = document.getElementById('dTag');
+  dt.textContent = obj.tag; dt.className = 'pill ' + obj.tagCls;
+  document.querySelectorAll('.vcard.sel,.ocard.sel').forEach(e=>e.classList.remove('sel'));
+  const hit = document.querySelector(`[data-pick="${obj.id}"]`);
+  if(hit) hit.classList.add('sel');
+  updateCounts();
+}
+function toggleFav(id){
+  const i = favs.indexOf(id);
+  if(i>=0) favs.splice(i,1); else favs.push(id);
+  saveFavs(); updateCounts(); render();
+}
+function renderFamTabs(){
+  const bar = document.getElementById('famTabs');
+  bar.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'fam-pill' + (!curFam && curTab==='all' ? ' act' : '');
+  allBtn.textContent = '全家族';
+  allBtn.onclick = ()=>{ curFam = null; curTab = 'all'; syncTabBtns(); renderFamTabs(); render(); };
+  bar.appendChild(allBtn);
+  ROWS.forEach(r=>{
+    const b = document.createElement('button');
+    b.className = 'fam-pill' + (r.isRec ? ' rec' : '') + (curFam===r.key ? ' act' : '');
+    b.textContent = r.key==='D02D09' ? 'D02旧·D09' : (r.key==='S01B' ? 'S01-B' : r.key);
+    b.onclick = ()=>{ curFam = r.key; curTab = 'fam'; syncTabBtns(); renderFamTabs(); render(); };
+    bar.appendChild(b);
+  });
+}
+function syncTabBtns(){
+  document.querySelectorAll('#tabs .tab').forEach(b=>b.classList.toggle('act', b.dataset.t===curTab));
+}
+function render(){
+  const host = document.getElementById('matrix');
+  host.innerHTML = '';
+  let list = ROWS;
+  if(curTab==='fam' && curFam) list = ROWS.filter(r=>r.key===curFam);
+  else if(curTab==='new') list = ROWS.map(r=>({...r, variants:r.variants.filter(v=>v.isNew)})).filter(r=>r.variants.length>0);
+  else if(curTab==='rec') list = ROWS.filter(r=>r.isRec);
+  else if(curTab==='fus') list = ROWS.map(r=>({...r, variants:r.variants.filter(v=>v.kind==='fus')})).filter(r=>r.variants.length>0);
+  else if(curTab==='vec') list = ROWS.map(r=>({...r, variants:r.variants.filter(v=>v.kind==='vec')})).filter(r=>r.variants.length>0);
+  else if(curTab==='fav'){
+    list = ROWS.map(r=>({
+      ...r,
+      origs: r.origs,
+      variants: r.variants.filter(v=>favs.includes(v.id))
+    })).filter(r=>r.variants.length>0 || r.origs.some(o=>favs.includes('ORIG-'+o.file.replace('.webp',''))));
+    if(!list.length){
+      host.innerHTML = '<div class="mrow"><p class="r-sub">还没有收藏任何图标。点击任意卡片右下角的「☆ 收藏」加入你的终选短名单。</p></div>';
+      return;
+    }
+  }
+  list.forEach((r, ri)=>{
+    const sec = document.createElement('article');
+    sec.className = 'mrow' + (r.isUntouch ? ' untouch' : (r.hi ? ' hi' : (r.isRec ? ' rec' : '')));
+    const bCls = r.isUntouch ? 'orig' : (r.hi ? 'hot' : (r.isRec ? 'new' : 'vec'));
+    const origHtml = r.origs.map(o=>{
+      const oid = 'ORIG-' + o.file.replace('.webp','');
+      const sel = curSel && curSel.id===oid ? ' sel' : '';
+      return `<button class="ocard${sel}" data-pick="${oid}" data-rk="${r.key}" data-file="${o.file}" data-lbl="${o.label}"><img src="logo_v26/originals/${o.file}" alt="${o.label}" loading="${ri<3?'eager':'lazy'}"><span>${o.label}</span></button>`;
+    }).join('');
+    let rightHtml = '';
+    if(r.isUntouch){
+      rightHtml = `<div class="untouch-card"><p>已按你第 12 轮的明确要求 <strong>「00A 这个保留不做优化」</strong> 完整归档，未生成变体或改动造型。点击左侧图标仍可在手机界面与顶栏中预览。</p><div class="warn">${r.note}</div></div>`;
+    } else {
+      rightHtml = `<div class="vars-grid">` + r.variants.map(v=>{
+        const ti = tagInfo(v);
+        const on = favs.includes(v.id);
+        const sel = curSel && curSel.id===v.id ? ' sel' : '';
+        return `<div class="vcard ${v.hot?'hot':''} ${v.isNew?'new':''} ${v.kind}${sel}" data-pick="${v.id}" data-rk="${r.key}">
+          <div class="v-thumb"><img src="logo_v26/${v.file}" alt="${v.id} ${v.name}" loading="${ri<2?'eager':'lazy'}"></div>
+          <div class="v-top"><span class="v-id">${v.id}</span><span class="pill ${ti.cls}">${ti.t}</span></div>
+          <div class="v-nm">${v.name}</div>
+          <div class="v-note">${v.note}</div>
+          <div class="v-foot">
+            <div class="v-mini"><img src="logo_v26/${v.file}" width="22" height="22" alt=""><img src="logo_v26/${v.file}" width="15" height="15" alt=""></div>
+            <button class="star-btn ${on?'on':''}" data-fav="${v.id}">${on?'★ 已选':'☆ 收藏'}</button>
+          </div>
+        </div>`;
+      }).join('') + `</div>`;
+    }
+    sec.innerHTML = `<div class="r-head"><div><div class="r-title">${r.title}</div><div class="r-sub">${r.sub}</div></div><span class="pill ${bCls}">${r.badge}</span></div>
+      <div class="r-body ${r.origs.length===1?'one':''}">
+        <div class="orig-pane"><div class="op-lbl">历史原版 (${r.origs.length})</div><div class="orig-grid ${r.origs.length===1?'single':''}">${origHtml}</div></div>
+        ${rightHtml}
+      </div>`;
+    host.appendChild(sec);
+  });
+  host.querySelectorAll('.vcard').forEach(el=>{
+    el.onclick = (e)=>{
+      if(e.target.closest('.star-btn')) return;
+      const vid = el.dataset.pick;
+      const r = ROWS.find(x=>x.key===el.dataset.rk);
+      const v = r.variants.find(x=>x.id===vid);
+      const ti = tagInfo(v);
+      selectItem({id:v.id, src:v.file, orig:r.orig, name:v.name, note:v.note, tag:ti.t, tagCls:ti.cls, isOrig:false});
+    };
+  });
+  host.querySelectorAll('.star-btn').forEach(btn=>{
+    btn.onclick = (e)=>{ e.stopPropagation(); toggleFav(btn.dataset.fav); };
+  });
+  host.querySelectorAll('.ocard').forEach(btn=>{
+    btn.onclick = ()=>{
+      const r = ROWS.find(x=>x.key===btn.dataset.rk);
+      selectItem({id:btn.dataset.pick, src:'originals/'+btn.dataset.file, orig:btn.dataset.file, name:btn.dataset.lbl+'（历史原版）', note:r.note || r.sub, tag:'历史原版', tagCls:'orig', isOrig:true});
+    };
+  });
+}
+
+document.querySelectorAll('.wp').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.wp').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');
+  document.getElementById('dockBox').className = 'dock-box' + (b.dataset.wp==='dark'?'':' '+b.dataset.wp);
+});
+document.querySelectorAll('#tabs .tab').forEach(b=>b.onclick=()=>{
+  curTab = b.dataset.t; curFam = null; syncTabBtns(); renderFamTabs(); render();
+});
+document.getElementById('lblInp').oninput = (e)=>{
+  const v = e.target.value.trim() || '探索';
+  document.getElementById('lblHdr').textContent = v;
+  document.getElementById('lblPaper').textContent = v + ' · 暖纸档案';
+};
+document.getElementById('btnFav').onclick = ()=>{ if(curSel) toggleFav(curSel.id); };
+document.getElementById('btnCopy').onclick = ()=>{
+  const txt = favs.length ? 'MockLife V26 Logo 短名单：' + favs.join('、') : '尚未收藏图标（当前预览：' + (curSel?curSel.id:'') + '）';
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+  showToast(favs.length ? `已复制 ${favs.length} 个编号` : '请先点击 ☆ 收藏');
+};
+
+renderFamTabs();
+render();
+selectItem({id:'F17', src:'f17.webp', orig:'s02_10.webp', name:'S02 × B05 暖纸彩带', note:'点名融合：B05 多彩丝带渐变注入 S02-10 双环，白底通透极佳', tag:'点名融合', tagCls:'hot', isOrig:false});
+</script>
+</body>
+</html>
