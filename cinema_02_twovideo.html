@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>MockLife 寰行 — 你的数字分身，步入真实地球</title>
-  <meta name="description" content="同步日常步数与心率，在手机里的 1:1 真实地球中，亲手操控你的数字分身攀登珠穆朗玛、骑越阿尔卑斯。首批定向内测优先开放 iOS，Android 适配排期中。">
+  <meta name="description" content="同步日常步数与心率，在手机里的 1:1 真实地球中，亲手操控你的数字分身攀登珠峰冰瀑、潜入地球极境。首批定向内测优先开放 iOS，Android 适配排期中。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MockLife 寰行 — 你的数字分身，步入真实地球">
   <meta property="og:description" content="同步日常步数与心率，把现实里的每一步换算为数字分身在 1:1 真实珠峰上的真实海拔。">
-  <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/flagship_everest_poster.webp">
+  <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/flagship_everest_ladder_poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets_v6/flagship_everest_poster.webp">
+  <link rel="preload" as="image" href="assets_v6/flagship_everest_ladder_poster.webp">
   <style>
     :root {
       --bg: #000000;
@@ -405,20 +405,20 @@
     }
 
     /* ------------------------------------------------------------
-       BEAT 2 — Effort-to-Altitude 1:1 Everest Engine (100% Causal!)
+       BEAT 2 — Full-Bleed 126km 1:1 Everest Engine + Live Leica Joystick
        Conquered altitude = golden sunlit alpine relief
        Unconquered altitude = dark basalt Swisstopo contours
        ------------------------------------------------------------ */
     .climb-sec {
       position: relative;
       width: 100%;
-      height: calc(100svh - var(--nav-h));
-      min-height: 660px;
-      max-height: 980px;
-      background: #000000;
+      height: 100svh;
+      min-height: 740px;
+      max-height: 1080px;
+      background: #06080d;
       border-top: 1px solid var(--line);
       overflow: hidden;
-      scroll-margin-top: var(--nav-h);
+      scroll-margin-top: 0;
     }
 
     .climb-stage {
@@ -443,9 +443,234 @@
       inset: 0;
       z-index: 2;
       pointer-events: none;
+      transition: opacity 0.45s var(--ease-cinema);
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.64) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.84) 100%),
-        radial-gradient(ellipse 52% 48% at 15% 22%, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.30) 62%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0.44) 6%, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, 0) 78%, rgba(0, 0, 0, 0.54) 91%, #000000 100%),
+        radial-gradient(ellipse 40% 34% at 15% 22%, rgba(4, 8, 16, 0.62) 0%, rgba(4, 8, 16, 0.24) 58%, rgba(4, 8, 16, 0) 100%);
+    }
+
+    /* Real Leica Carbon-Glass Joystick (Live Control inside Beat 2 & Fullscreen!) */
+    .joy-dock {
+      position: absolute;
+      left: max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
+      bottom: 224px;
+      z-index: 8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      pointer-events: auto;
+      transition: bottom 0.45s var(--ease-cinema), left 0.45s var(--ease-cinema);
+    }
+
+    .joy-base {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.04) 0%, rgba(10, 14, 22, 0.56) 66%, rgba(0, 0, 0, 0.78) 100%);
+      -webkit-backdrop-filter: blur(14px) saturate(120%);
+      backdrop-filter: blur(14px) saturate(120%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.88;
+      cursor: grab;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Invisible 16px expanded touch hit zone (MockLife V10 ergonomics) */
+    .joy-base::after {
+      content: "";
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+    }
+
+    .joy-base:hover,
+    .joy-base.is-dragging {
+      opacity: 1;
+      border-color: rgba(255, 255, 255, 0.68);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.09), 0 12px 32px rgba(0, 0, 0, 0.58);
+    }
+
+    .joy-base.is-dragging {
+      cursor: grabbing;
+    }
+
+    .joy-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      pointer-events: none;
+    }
+
+    .joy-tick {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.36);
+      pointer-events: none;
+    }
+
+    .joy-tick--n {
+      top: 5px;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      transform: translateX(-50%);
+      background: var(--vermilion);
+      box-shadow: 0 0 6px rgba(217, 56, 30, 0.72);
+    }
+
+    .joy-tick--s {
+      bottom: 5px;
+      left: 50%;
+      width: 1px;
+      height: 5px;
+      transform: translateX(-50%);
+    }
+
+    .joy-tick--w {
+      left: 5px;
+      top: 50%;
+      width: 5px;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .joy-tick--e {
+      right: 5px;
+      top: 50%;
+      width: 5px;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    .joy-puck {
+      position: relative;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.98), rgba(216, 222, 232, 0.82));
+      border: 1px solid rgba(255, 255, 255, 0.90);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.62);
+      pointer-events: none;
+      transform: translate3d(0, 0, 0);
+      transition: transform 280ms cubic-bezier(0.22, 1.28, 0.36, 1);
+      will-change: transform;
+    }
+
+    .joy-base.is-dragging .joy-puck,
+    .joy-base.is-key-active .joy-puck {
+      transition: none;
+    }
+
+    .joy-base.is-idle-hint .joy-puck {
+      animation: joy-nudge 3.2s var(--ease-cinema) 0.8s 2;
+    }
+
+    @keyframes joy-nudge {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      38% { transform: translate3d(0, -7px, 0); }
+      62% { transform: translate3d(0, -7px, 0); }
+    }
+
+    .joy-caption {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(5, 8, 14, 0.58);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.82);
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+    }
+
+    .joy-dock.is-used .joy-caption {
+      opacity: 0.62;
+    }
+
+    /* Fullscreen Immersive HUD (Desktop & iOS Safari Safe — zero scroll reflow!) */
+    .climb-imm-hud {
+      position: fixed;
+      inset: max(18px, env(safe-area-inset-top, 18px)) var(--pad-x) auto var(--pad-x);
+      z-index: 65;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.35s var(--ease-cinema), transform 0.35s var(--ease-cinema), visibility 0.35s ease;
+    }
+
+    .climb-imm-hud > * {
+      pointer-events: none;
+    }
+
+    .climb-sec.is-immersive .climb-imm-hud > * {
+      pointer-events: auto;
+    }
+
+    .imm-pill {
+      padding: 6px 12px;
+      background: rgba(5, 8, 14, 0.68);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.90);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100vw - 160px);
+    }
+
+    /* Keep .climb-sec in normal flow so scrollY NEVER jumps; promote .climb-stage to viewport! */
+    .climb-sec.is-immersive .climb-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100vw;
+      height: 100dvh;
+    }
+
+    .climb-sec.is-immersive #everest-gl {
+      touch-action: none;
+    }
+
+    .climb-sec.is-immersive .climb-vignette,
+    .climb-sec.is-immersive .climb-ui {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .climb-sec.is-immersive .climb-ui * {
+      pointer-events: none !important;
+    }
+
+    .climb-sec.is-immersive .climb-imm-hud {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .climb-sec.is-immersive .joy-dock {
+      bottom: max(34px, env(safe-area-inset-bottom, 34px));
     }
 
     /* 3D-projected camp elevation markers on the real South Col route */
@@ -589,11 +814,12 @@
       height: 100%;
       max-width: var(--max-w);
       margin-inline: auto;
-      padding: clamp(24px, 3.8vh, 40px) var(--pad-x) clamp(22px, 3.2vh, 34px);
+      padding: calc(var(--nav-h) + clamp(18px, 2.8vh, 32px)) var(--pad-x) clamp(20px, 3vh, 30px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       pointer-events: none;
+      transition: opacity 0.4s var(--ease-cinema);
     }
 
     .climb-top {
@@ -601,6 +827,40 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 24px;
+    }
+
+    .climb-top-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      pointer-events: auto;
+      flex: none;
+    }
+
+    .climb-fs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 32px;
+      padding: 0 12px;
+      background: rgba(5, 8, 14, 0.66);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.94);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .climb-fs-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
     }
 
     .climb-head {
@@ -650,7 +910,9 @@
     /* Bottom Effort-to-Altitude Instrument Console */
     .effort-console {
       width: 100%;
-      background: rgba(0, 0, 0, 0.84);
+      background: rgba(5, 8, 14, 0.74);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 2px;
       pointer-events: auto;
@@ -1287,26 +1549,56 @@
         padding: 8px 4px;
       }
 
-      /* Mobile Beat 2: Tight single-viewport loop — eyes on 3D Everest + thumb on effort scrubber! */
+      /* Mobile Beat 2: Full-Bleed 126km 3D Everest + Live Thumb Joystick + Frosted Console */
       .climb-sec {
-        height: auto;
-        min-height: calc(100svh - var(--nav-h));
-        max-height: none;
+        height: 100svh;
+        min-height: 720px;
+        max-height: 960px;
         display: flex;
         flex-direction: column;
-        padding: 18px 0 28px;
+        justify-content: space-between;
+        padding: calc(var(--nav-h) + 12px) 0 max(16px, env(safe-area-inset-bottom, 16px));
       }
 
       .climb-stage {
-        position: relative;
-        inset: auto;
-        order: 2;
+        position: absolute;
+        inset: 0;
         width: 100%;
-        height: 318px;
+        height: 100%;
       }
 
       .climb-vignette {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 76%, #000000 100%);
+        background:
+          linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.32) 16%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.62) 84%, #000000 100%);
+      }
+
+      .joy-dock {
+        left: 16px;
+        bottom: 248px;
+        gap: 6px;
+      }
+
+      .climb-sec.is-immersive .joy-dock {
+        left: 20px;
+        bottom: max(28px, env(safe-area-inset-bottom, 28px));
+      }
+
+      .joy-base {
+        width: 80px;
+        height: 80px;
+      }
+
+      .joy-ring-inner {
+        inset: 12px;
+      }
+
+      .joy-puck {
+        width: 32px;
+        height: 32px;
+      }
+
+      .joy-kbd {
+        display: none;
       }
 
       /* Keep the live real-human avatar pin VISIBLE on mobile 3D Everest! */
@@ -1324,17 +1616,27 @@
       }
 
       .climb-ui {
-        display: contents;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: 0;
       }
 
       .climb-top {
-        order: 1;
-        padding: 0 var(--pad-x) 8px;
+        padding: 0 var(--pad-x);
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .climb-head .eyebrow {
+        margin-bottom: 6px;
+        font-size: 10px;
       }
 
       .climb-head .h2 {
-        font-size: 27px;
-        margin-bottom: 6px;
+        font-size: 24px;
+        margin-bottom: 0;
       }
 
       .climb-desc,
@@ -1342,12 +1644,21 @@
         display: none;
       }
 
+      .climb-fs-btn {
+        height: 30px;
+        padding: 0 10px;
+        font-size: 10px;
+      }
+
       .effort-console {
-        order: 3;
         width: auto;
-        margin: 0 var(--pad-x);
-        border: none;
-        background: transparent;
+        margin: 0 12px;
+        padding: 10px 14px 12px;
+        background: rgba(5, 8, 14, 0.72);
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 3px;
       }
 
       .console-bar {
@@ -1355,16 +1666,16 @@
       }
 
       .console-readout {
-        padding: 8px 0 12px;
+        padding: 2px 0 10px;
         border-bottom: 1px solid var(--line);
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        gap: 12px;
+        gap: 10px;
       }
 
       .alt-big {
-        font-size: 26px;
+        font-size: 24px;
         margin-bottom: 0;
       }
 
@@ -1380,8 +1691,8 @@
       }
 
       .console-controls {
-        padding: 12px 0 0;
-        gap: 12px;
+        padding: 10px 0 0;
+        gap: 10px;
       }
 
       .preset-row {
@@ -1389,7 +1700,7 @@
       }
 
       .preset-btn {
-        height: 42px;
+        height: 38px;
       }
 
       .preset-btn:nth-child(3) {
@@ -1421,7 +1732,8 @@
         scroll-behavior: auto;
       }
       .hero-reel,
-      .ridge-anchor::after {
+      .ridge-anchor::after,
+      .joy-base.is-idle-hint .joy-puck {
         transition: none !important;
         animation: none !important;
         transform: none !important;
@@ -1440,8 +1752,8 @@
         <span class="brand-cn">寰行</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#hero">实景与分身</a>
-        <a href="#climb">体能攀登</a>
+        <a href="#hero">极境与分身</a>
+        <a href="#climb">3D 操控与攀登</a>
         <a href="#access">申请内测</a>
       </nav>
       <a class="nav-cta" href="#access">申请内测</a>
@@ -1451,40 +1763,40 @@
   <main>
 
     <!-- ============================================================
-         BEAT 1 — Real-Human Digital Self in Real Earth (Zero Empty Clips)
+         BEAT 1 — Unreachable Real-Earth Extremes × Real-Human Digital Self
          ============================================================ -->
-    <section class="hero" id="hero" aria-label="MockLife 真实地球与个人数字分身">
+    <section class="hero" id="hero" aria-label="MockLife 真实地球极境与个人数字分身">
       <div class="hero-stage" id="hero-stage">
         <video
           class="hero-reel is-active"
           data-reel="0"
-          style="--desk-pos: 58% 42%; --mob-pos: 62% 38%;"
-          src="assets_v6/flagship_everest_1080p.mp4"
-          poster="assets_v6/flagship_everest_poster.webp"
+          style="--desk-pos: 58% 46%; --mob-pos: 58% 44%;"
+          src="assets_v6/flagship_everest_ladder_1080p.mp4"
+          poster="assets_v6/flagship_everest_ladder_poster.webp"
           muted
           playsinline
           preload="auto"
-          aria-label="你的数字分身在珠穆朗玛高海拔雪脊实景攀登"></video>
+          aria-label="你的数字分身踏着冰爪跨越珠穆朗玛昆布冰瀑悬空铝梯"></video>
         <video
           class="hero-reel"
           data-reel="1"
-          style="--desk-pos: 46% 52%; --mob-pos: 38% 55%;"
-          src="assets_v6/flagship_dolomites_1080p.mp4"
-          poster="assets_v6/flagship_dolomites_poster.webp"
+          style="--desk-pos: 54% 48%; --mob-pos: 54% 48%;"
+          src="assets_v6/flagship_orca_divers_1080p.mp4"
+          poster="assets_v6/flagship_orca_divers_poster.webp"
           muted
           playsinline
           preload="metadata"
-          aria-label="你的数字分身在意大利多洛米蒂塞拉山口实景骑行"></video>
+          aria-label="北极深海阳光下，两位真人潜泳者与巨型野生虎鲸母子共游"></video>
         <video
           class="hero-reel"
           data-reel="2"
           style="--desk-pos: 50% 34%; --mob-pos: 50% 32%;"
-          src="assets_v6/flagship_avatar_1080p.mp4"
-          poster="assets_v6/flagship_avatar_poster.webp"
+          src="assets_v6/flagship_avatar_clean_1080p.mp4"
+          poster="assets_v6/flagship_avatar_clean_poster.webp"
           muted
           playsinline
           preload="metadata"
-          aria-label="在喜马拉雅金色雪脊上与重要的人并肩同行"></video>
+          aria-label="在喜马拉雅金色晨曦雪脊上与重要的人并肩同行"></video>
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
@@ -1492,10 +1804,10 @@
         <div class="hero-copy">
           <div class="hero-coord">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="hero-coord-text">珠穆朗玛雪脊 · 你的数字分身实景攀登</span>
+            <span id="hero-coord-text">珠穆朗玛昆布冰瀑 · 你的数字分身跨越万丈冰缝</span>
           </div>
           <h1 class="hero-title">你的数字分身，<br>步入真实地球。</h1>
-          <p class="hero-lead">同步日常步数与心率，在手机里的 1:1 真实地球中，亲手操控你的数字分身去爬珠峰、骑越阿尔卑斯。</p>
+          <p class="hero-lead">同步日常步数与心率，把现实里的每一步，化作数字分身走向珠峰冰瀑与深海极境的真实力量。</p>
           <div class="hero-actions">
             <a class="btn-primary" href="#access">申请首批内测</a>
             <button class="btn-film-link" type="button" data-open-film>
@@ -1505,13 +1817,13 @@
           </div>
         </div>
 
-        <div class="hero-rail" role="tablist" aria-label="切换场景与分身">
+        <div class="hero-rail" role="tablist" aria-label="切换极境场景与分身">
           <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
-            <span class="reel-name">珠峰攀登</span>
+            <span class="reel-name">珠峰冰瀑</span>
             <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
-            <span class="reel-name">多洛米蒂骑行</span>
+            <span class="reel-name">北极虎鲸</span>
             <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
@@ -1523,12 +1835,12 @@
     </section>
 
     <!-- ============================================================
-         BEAT 2 — Effort-to-Altitude 1:1 3D Everest Engine
-         Slide real-world fitness -> awaken conquered Everest elevation live!
+         BEAT 2 — Full-Bleed 126km 1:1 3D Everest Engine + Real Leica Joystick
+         Push the live joystick or slide real-world fitness -> climb & illuminate Everest live!
          ============================================================ -->
     <section class="climb-sec" id="climb" aria-labelledby="climb-heading">
       <div class="climb-stage" id="climb-stage">
-        <canvas id="everest-gl" aria-label="1:1 珠穆朗玛真实高程体能攀登推演"></canvas>
+        <canvas id="everest-gl" aria-label="1:1 珠穆朗玛真实高程全画幅体能攀登与摇杆操控引擎"></canvas>
         <div class="climb-vignette" aria-hidden="true"></div>
 
         <!-- Real South Col Camp Elevation Anchors -->
@@ -1561,16 +1873,51 @@
           <span class="ridge-stem"></span>
           <span class="ridge-anchor"></span>
         </div>
+
+        <!-- Live Leica Carbon-Glass Joystick (Drives real 3D ridge ascent & 360° orbit!) -->
+        <div class="joy-dock" id="joy-dock">
+          <div
+            class="joy-base"
+            id="everest-joy"
+            role="slider"
+            tabindex="0"
+            aria-label="珠峰实景摇杆：向上推沿南坡攀登，左右推环视山脊"
+            aria-valuemin="5364"
+            aria-valuemax="8848"
+            aria-valuenow="6400">
+            <span class="joy-ring-inner" aria-hidden="true"></span>
+            <span class="joy-tick joy-tick--n" aria-hidden="true"></span>
+            <span class="joy-tick joy-tick--s" aria-hidden="true"></span>
+            <span class="joy-tick joy-tick--w" aria-hidden="true"></span>
+            <span class="joy-tick joy-tick--e" aria-hidden="true"></span>
+            <span class="joy-puck" id="joy-puck" aria-hidden="true"></span>
+          </div>
+          <span class="joy-caption" id="joy-caption">推杆攀登<span class="joy-kbd"> · WASD</span></span>
+        </div>
+      </div>
+
+      <!-- Fullscreen Immersive Mode Top HUD -->
+      <div class="climb-imm-hud" id="climb-imm-hud" aria-hidden="true">
+        <span class="imm-pill" id="imm-alt-pill">6,400M · 西冰斗 · C2 营地 · 推杆攀登</span>
+        <button class="climb-fs-btn is-exit" type="button" id="climb-fs-exit">退出全屏 ✕</button>
       </div>
 
       <div class="climb-ui">
         <div class="climb-top">
           <div class="climb-head">
-            <p class="eyebrow">1:1 REAL EARTH · 真实体能驱动</p>
+            <p class="eyebrow">1:1 REAL EARTH · 实景摇杆与体能驱动</p>
             <h2 class="h2" id="climb-heading">现实里的每一步，<br>都在珠峰换算海拔。</h2>
-            <p class="climb-desc">同步 Apple 健康步数与心率，现实里的每一公里都会唤醒对应的珠峰海拔——已征服处亮起晨光，未抵达处保持测绘等高线。</p>
+            <p class="climb-desc">同步 Apple 健康步数与心率，或直接推动左下角摇杆操控分身沿真实珠峰南坡攀登——已征服处亮起晨光，未抵达处保持测绘等高线。</p>
           </div>
-          <span class="climb-hint">拖动下方体能滑轨 · 拖拽 360° 环视</span>
+          <div class="climb-top-right">
+            <span class="climb-hint">推左下摇杆攀登 · 拖拽 360° 环视</span>
+            <button class="climb-fs-btn" type="button" id="climb-fs-toggle" aria-pressed="false">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/>
+              </svg>
+              <span>全屏山景</span>
+            </button>
+          </div>
         </div>
 
         <div class="effort-console" id="effort-console">
@@ -1678,8 +2025,8 @@
             <p class="access-sub">MockLife 寰行仅面向 iOS 与 Android 移动设备，首期定向内测包含以下体验：</p>
 
             <ul class="scope-list">
-              <li><span class="scope-dot" aria-hidden="true"></span><span>1:1 真实珠穆朗玛主线首发，多洛米蒂等更多实景路线分批上线</span></li>
-              <li><span class="scope-dot" aria-hidden="true"></span><span>同步 Apple 健康步行、骑行与心率数据驱动分身耐力</span></li>
+              <li><span class="scope-dot" aria-hidden="true"></span><span>1:1 真实珠穆朗玛主线首发，深海珊瑚礁、挪威峡湾绝壁等更多地球极境分批上线</span></li>
+              <li><span class="scope-dot" aria-hidden="true"></span><span>同步 Apple 健康步行、骑行与心率数据驱动分身耐力，并支持摇杆实景操控</span></li>
               <li><span class="scope-dot" aria-hidden="true"></span><span>个人肖像分身生成与亲友多人实时同行随内测批次解锁</span></li>
             </ul>
 
@@ -1749,9 +2096,9 @@
     };
 
     const REELS = [
-      { coord: '珠穆朗玛雪脊 · 你的数字分身实景攀登', dur: 4.79 },
-      { coord: '意大利多洛米蒂 · 你的数字分身实景骑行', dur: 4.00 },
-      { coord: '喜马拉雅金色雪脊 · 后续批次支持亲友并肩同行', dur: 8.00 }
+      { coord: '珠穆朗玛昆布冰瀑 · 你的数字分身跨越万丈冰缝', dur: 6.00, rate: 0.90 },
+      { coord: '挪威北极圈 · 与野生虎鲸深海同游（远期生态路线）', dur: 4.00, rate: 0.78 },
+      { coord: '喜马拉雅金色雪脊 · 后续批次支持亲友并肩同行', dur: 3.29, rate: 0.76 }
     ];
 
     /* ------------------------------------------------------------
@@ -1797,7 +2144,7 @@
         v.classList.toggle('is-active', on);
         if (on) {
           try { v.currentTime = 0; } catch (_) {}
-          if (heroVisible && !dialogOpen) safePlay(v, 0.88);
+          if (heroVisible && !dialogOpen) safePlay(v, REELS[nextIdx].rate || 0.88);
         } else {
           window.setTimeout(() => {
             if (activeIdx !== i) v.pause();
@@ -1845,7 +2192,8 @@
           ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
           if (vid.currentTime >= dur - 0.12) activateReel(activeIdx + 1);
         } else {
-          ratio = Math.min(1, (now - fallbackStart) / ((dur / 0.88) * 1000));
+          const rRate = REELS[activeIdx].rate || 0.88;
+          ratio = Math.min(1, (now - fallbackStart) / ((dur / rRate) * 1000));
           if (ratio >= 1) activateReel(activeIdx + 1);
         }
         if (reelFills[activeIdx]) {
@@ -1882,11 +2230,52 @@
         return;
       }
 
-      renderer.setClearColor(0x000000, 1);
+      renderer.setClearColor(0x06080d, 1);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 90);
+      const camera = new THREE.PerspectiveCamera(34, 16 / 9, 0.1, 180);
+
+      /* ACES-matched Himalayan Stratospheric Dawn Sky Dome (zero black void at horizon) */
+      const skyGeo = new THREE.SphereGeometry(130, 32, 20);
+      const skyMat = new THREE.ShaderMaterial({
+        side: THREE.BackSide,
+        depthWrite: false,
+        vertexShader: /* glsl */`
+          varying vec3 vDir;
+          void main() {
+            vDir = normalize(position);
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: /* glsl */`
+          precision highp float;
+          varying vec3 vDir;
+          vec3 acesToneMap(vec3 x) {
+            return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+          }
+          void main() {
+            vec3 d = normalize(vDir);
+            float h = clamp(d.y, 0.0, 1.0);
+            vec3 sunDir = normalize(vec3(-0.62, 0.34, 0.70));
+            float sunScatter = pow(max(dot(d, sunDir), 0.0), 4.0) * smoothstep(0.45, 0.0, h);
+
+            vec3 horizonCol = vec3(0.011, 0.018, 0.032) + vec3(0.026, 0.016, 0.010) * sunScatter;
+            vec3 midSkyCol  = vec3(0.005, 0.009, 0.019);
+            vec3 zenithCol  = vec3(0.0012, 0.0022, 0.005);
+
+            vec3 col = mix(horizonCol, midSkyCol, smoothstep(0.0, 0.18, h));
+            col = mix(col, zenithCol, smoothstep(0.14, 0.52, h));
+
+            col = acesToneMap(col);
+            col = pow(col, vec3(1.0 / 2.2));
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `
+      });
+      const skyDome = new THREE.Mesh(skyGeo, skyMat);
+      skyDome.renderOrder = -1;
+      scene.add(skyDome);
 
       let assets;
       try {
@@ -1931,46 +2320,108 @@
       };
 
       const SPAN = 15.6;
-      const HEIGHT_SCALE = 3.25;
-      const FEATHER_IN = 0.34;
-      const FEATHER_OUT = 0.495;
-      const SEG = 272;
+      const CORE_HALF = SPAN * 0.5;   // 7.8 => 22.4 km 1:1 true Everest DEM core
+      const EXT_HALF = 44.0;          // ±44.0 => 88.0 world units ≈ 126.4 km full Himalayan range
+      const HEIGHT_SCALE = 3.35;
+      const CORE_FRAC = 0.68;         // 68% vertices concentrated on 1:1 Everest DEM
+      const CORE_BLEND_IN = 0.42;     // <= 0.42 is 100% pure DEM (covers all 8 South Col route nodes, max=0.31)
+      const CORE_BLEND_OUT = 0.56;
+      const isMobInit = window.innerWidth <= 720;
+      const SEG = isMobInit ? 200 : 288;
+
+      /* Deterministic 5-octave domain-warped Ridged Multifractal Himalayan range (clamped <= 7,740m) */
+      const hash2 = (x, z) => {
+        const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      };
+      const vnoise2 = (x, z) => {
+        const ix = Math.floor(x), iz = Math.floor(z);
+        const fx = x - ix, fz = z - iz;
+        const ux = fx * fx * (3 - 2 * fx), uz = fz * fz * (3 - 2 * fz);
+        const a = hash2(ix, iz), b = hash2(ix + 1, iz);
+        const c = hash2(ix, iz + 1), d = hash2(ix + 1, iz + 1);
+        return (a + (b - a) * ux) + ((c + (d - c) * ux) - (a + (b - a) * ux)) * uz;
+      };
+      const ridgedHimalaya = (x, z) => {
+        const wx = x + (vnoise2(x * 0.085 + 3.1, z * 0.085 - 1.7) - 0.5) * 4.2;
+        const wz = z + (vnoise2(x * 0.085 - 5.4, z * 0.085 + 2.9) - 0.5) * 4.2;
+        let sum = 0, amp = 0.52, freq = 0.19, weight = 1.0;
+        for (let i = 0; i < 5; i++) {
+          let n = 1.0 - Math.abs(vnoise2(wx * freq + i * 11.3, wz * freq - i * 7.1) * 2.0 - 1.0);
+          n = n * n * weight;
+          weight = Math.max(0.28, Math.min(1.0, n * 1.75));
+          sum += n * amp;
+          freq *= 2.06;
+          amp *= 0.49;
+        }
+        const macro = 0.5 + 0.5 * Math.sin(x * 0.11 + z * 0.085) * Math.cos(z * 0.095 - x * 0.06);
+        const radial = Math.hypot(x, z);
+        const farBase = smoothstepJs(20.0, 44.0, radial) * 0.11;
+        return Math.max(0.04, Math.min(0.76, 0.08 + sum * 0.56 + macro * 0.12 + farBase));
+      };
+
+      /* C1-continuous non-linear radial coordinate map (zero seam between 1:1 core and 126km range) */
+      const mapCoord = (t01) => {
+        const s = t01 * 2.0 - 1.0;
+        const a = Math.abs(s);
+        if (a <= CORE_FRAC) return Math.sign(s) * (a / CORE_FRAC) * CORE_HALF;
+        const uExt = (a - CORE_FRAC) / (1.0 - CORE_FRAC);
+        const outerSpan = EXT_HALF - CORE_HALF;
+        const linSlope = (CORE_HALF / CORE_FRAC) * (1.0 - CORE_FRAC);
+        const dist = CORE_HALF + linSlope * uExt + (outerSpan - linSlope) * Math.pow(uExt, 2.05);
+        return Math.sign(s) * dist;
+      };
+
+      const sampleExtended = (x, z) => {
+        const u = x / SPAN + 0.5;
+        const v = z / SPAN + 0.5;
+        const edgeDist = Math.max(Math.abs(u - 0.5), Math.abs(v - 0.5));
+        const uc = Math.max(0.004, Math.min(0.996, u));
+        const vc = Math.max(0.004, Math.min(0.996, v));
+        const eCore = sampleBicubic(uc, vc);
+        if (edgeDist <= CORE_BLEND_IN) {
+          return { e: eCore, coreMask: 1.0, u, v };
+        }
+        const blend = smoothstepJs(CORE_BLEND_IN, CORE_BLEND_OUT, edgeDist);
+        const eFar = ridgedHimalaya(x, z);
+        const e = eCore * (1.0 - blend) + eFar * blend;
+        const coreMask = 1.0 - smoothstepJs(0.42, 0.495, edgeDist);
+        return { e, coreMask, u, v };
+      };
 
       const count = (SEG + 1) * (SEG + 1);
       const positions = new Float32Array(count * 3);
       const uvs = new Float32Array(count * 2);
       const aElev = new Float32Array(count);
-      const aMask = new Float32Array(count);
+      const aCoreMask = new Float32Array(count);
 
       let ptr = 0, uptr = 0, idx = 0;
       for (let iy = 0; iy <= SEG; iy++) {
-        const v = iy / SEG;
+        const z = mapCoord(iy / SEG);
         for (let ix = 0; ix <= SEG; ix++) {
-          const u = ix / SEG;
-          const x = (u - 0.5) * SPAN;
-          const z = (v - 0.5) * SPAN;
-          const r = Math.hypot(u - 0.5, v - 0.5);
-          const mask = 1.0 - smoothstepJs(FEATHER_IN, FEATHER_OUT, r);
-          const e = sampleBicubic(u, v);
-          const y = (e - 0.14) * HEIGHT_SCALE * mask;
+          const x = mapCoord(ix / SEG);
+          const { e, coreMask, u, v } = sampleExtended(x, z);
+          const y = (e - 0.14) * HEIGHT_SCALE;
           positions[ptr] = x;
           positions[ptr + 1] = y;
           positions[ptr + 2] = z;
           uvs[uptr] = u;
           uvs[uptr + 1] = 1.0 - v;
           aElev[idx] = e;
-          aMask[idx] = mask;
+          aCoreMask[idx] = coreMask;
           ptr += 3; uptr += 2; idx++;
         }
       }
-      const indices = [];
+      const indices = new Uint32Array(SEG * SEG * 6);
+      let k = 0;
       for (let iy = 0; iy < SEG; iy++) {
         for (let ix = 0; ix < SEG; ix++) {
           const a = iy * (SEG + 1) + ix;
           const b = a + 1;
           const c = a + (SEG + 1);
           const d = c + 1;
-          indices.push(a, c, b, b, c, d);
+          indices[k++] = a; indices[k++] = c; indices[k++] = b;
+          indices[k++] = b; indices[k++] = c; indices[k++] = d;
         }
       }
 
@@ -1978,22 +2429,20 @@
       geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
       geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2));
       geo.setAttribute('aElev', new THREE.BufferAttribute(aElev, 1));
-      geo.setAttribute('aMask', new THREE.BufferAttribute(aMask, 1));
-      geo.setIndex(indices);
+      geo.setAttribute('aCoreMask', new THREE.BufferAttribute(aCoreMask, 1));
+      geo.setIndex(new THREE.BufferAttribute(indices, 1));
       geo.computeVertexNormals();
 
       const worldPointAtUV = (u, v, lift = 0.024) => {
         const x = (u - 0.5) * SPAN;
         const z = (v - 0.5) * SPAN;
-        const r = Math.hypot(u - 0.5, v - 0.5);
-        const mask = 1.0 - smoothstepJs(FEATHER_IN, FEATHER_OUT, r);
         const e = sampleBicubic(u, v);
-        const y = (e - 0.14) * HEIGHT_SCALE * mask + lift;
+        const y = (e - 0.14) * HEIGHT_SCALE + lift;
         const meters = Math.round(4232 + e * 4616.86);
         return { pos: new THREE.Vector3(x, y, z), meters };
       };
 
-      /* Leica / Swisstopo Causal Elevation Shader — zero broken 14x tex_2, zero stretched mud */
+      /* Full-Bleed Leica / Swisstopo 126km Causal Elevation Shader */
       const uniforms = {
         uOrtho: { value: assets.orthoTex },
         uClimbedMeters: { value: 5364.0 },
@@ -2005,17 +2454,17 @@
         extensions: { derivatives: true },
         vertexShader: /* glsl */`
           attribute float aElev;
-          attribute float aMask;
+          attribute float aCoreMask;
           varying vec2 vUv;
           varying float vElev;
-          varying float vMask;
+          varying float vCoreMask;
           varying vec3 vNormalW;
           varying vec3 vWorldPos;
 
           void main() {
             vUv = uv;
             vElev = aElev;
-            vMask = aMask;
+            vCoreMask = aCoreMask;
             vec4 wp = modelMatrix * vec4(position, 1.0);
             vWorldPos = wp.xyz;
             vNormalW = normalize(mat3(modelMatrix) * normal);
@@ -2031,11 +2480,10 @@
 
           varying vec2 vUv;
           varying float vElev;
-          varying float vMask;
+          varying float vCoreMask;
           varying vec3 vNormalW;
           varying vec3 vWorldPos;
 
-          /* World-space procedural granite & snowdrift fBM (zero steep-slope UV stretching!) */
           float hash21(vec2 p) {
             p = fract(p * vec2(123.34, 456.21));
             p += dot(p, p + 45.32);
@@ -2081,67 +2529,75 @@
           }
 
           void main() {
-            /* Analytical world-space micro-relief (sharp crisp crags on steep walls, silky snow on ridges) */
+            vec3 toCam = cameraPosition - vWorldPos;
+            float camDist = length(toCam);
+            vec3 viewDir = toCam / max(camDist, 0.0001);
+            vec3 viewRay = -viewDir;
+
+            /* 1) World-space alpine granite/snow micro-relief with distance attenuation */
             vec2 wp = vWorldPos.xz * 2.6 + vec2(vWorldPos.y * 0.65);
             float nC = fbm(wp);
             float nX = fbm(wp + vec2(0.06, 0.0));
             float nZ = fbm(wp + vec2(0.0, 0.06));
-            vec3 microN = normalize(vNormalW + vec3((nC - nX) * 1.15, 0.0, (nC - nZ) * 1.15) * 0.42);
+            float bumpAtten = 1.0 - smoothstep(14.0, 44.0, camDist) * 0.72;
+            vec3 microN = normalize(vNormalW + vec3((nC - nX) * 1.15, 0.0, (nC - nZ) * 1.15) * (0.42 * bumpAtten));
 
             float slope = 1.0 - clamp(microN.y, 0.0, 1.0);
             float meters = 4232.0 + vElev * 4616.86;
 
-            /* Refined Leica-monochrome alpine snow/granite albedo + gentle orthophoto luminance only on flat snow */
-            vec3 orthoSRGB = texture2D(uOrtho, vUv).rgb;
+            /* 2) Leica alpine granite & snow albedo (uOrtho guarded strictly by vCoreMask) */
+            vec2 cUv = clamp(vUv, vec2(0.006), vec2(0.994));
+            vec3 orthoSRGB = texture2D(uOrtho, cUv).rgb;
             float orthoLum = dot(pow(max(orthoSRGB, vec3(0.0)), vec3(2.2)), vec3(0.299, 0.587, 0.114));
-            float snowMask = smoothstep(0.58, 0.14, slope) * smoothstep(0.14, 0.55, vElev + (nC - 0.5) * 0.14);
-            vec3 granite = vec3(0.055, 0.062, 0.078) * (0.75 + 0.50 * nC);
-            vec3 snow = mix(vec3(0.76, 0.80, 0.87), vec3(0.92, 0.90, 0.88), orthoLum * 0.45);
-            vec3 albedo = mix(granite, snow, clamp(snowMask * 0.88 + orthoLum * (1.0 - slope) * 0.22, 0.0, 1.0));
+            float snowMask = smoothstep(0.58, 0.14, slope) * smoothstep(0.12, 0.54, vElev + (nC - 0.5) * 0.14);
+            vec3 granite = vec3(0.055, 0.064, 0.082) * (0.75 + 0.50 * nC);
+            vec3 snow = mix(vec3(0.76, 0.81, 0.88), vec3(0.92, 0.90, 0.88), orthoLum * 0.45 * vCoreMask);
+            float snowBlend = clamp(snowMask * 0.88 + orthoLum * (1.0 - slope) * 0.22 * vCoreMask, 0.0, 1.0);
+            vec3 albedo = mix(granite, snow, snowBlend);
 
-            /* Low-angle warm Himalayan dawn sunlight + deep stratospheric twilight shadow */
+            /* 3) Himalayan low-angle golden dawn key light + stratospheric alpine sky */
             vec3 sunDir = normalize(vec3(-0.62, 0.34, 0.70));
-            vec3 viewDir = normalize(cameraPosition - vWorldPos);
             float ndl = max(dot(microN, sunDir), 0.0);
             float ao = smoothstep(0.04, 0.55, vElev) * 0.74 + 0.26;
             float fresnel = pow(1.0 - max(dot(microN, viewDir), 0.0), 3.4);
 
             vec3 dawnSun = vec3(1.56, 1.24, 0.94) * pow(ndl, 1.06);
-            vec3 alpineSky = vec3(0.09, 0.14, 0.24) * (0.36 + 0.64 * clamp(microN.y, 0.0, 1.0)) * ao;
+            vec3 alpineSky = vec3(0.10, 0.16, 0.27) * (0.36 + 0.64 * clamp(microN.y, 0.0, 1.0)) * ao;
             vec3 rimGlow = vec3(0.75, 0.58, 0.42) * fresnel * smoothstep(0.25, 0.88, vElev) * 0.30;
-
             vec3 conqueredCol = albedo * (dawnSun + alpineSky) + rimGlow;
 
-            /* Dark basalt Swisstopo architectural relief sculpture for unconquered elevation */
-            float c100 = contourLine(meters, 100.0, 0.68);
-            float c500 = contourLine(meters, 500.0, 1.15);
-            vec3 basaltBase = vec3(0.022, 0.027, 0.036) * (0.40 + 1.55 * ndl) * ao
+            /* 4) Dark basalt Swisstopo contours (distance-attenuated against far moire) */
+            float c100 = contourLine(meters, 100.0, 0.68) * (1.0 - smoothstep(18.0, 34.0, camDist));
+            float c500 = contourLine(meters, 500.0, 1.15) * (1.0 - smoothstep(26.0, 50.0, camDist) * 0.75);
+            vec3 basaltBase = vec3(0.024, 0.031, 0.044) * (0.42 + 1.55 * ndl) * ao
                             + vec3(0.45, 0.36, 0.28) * fresnel * pow(ndl, 0.6) * 0.14;
             vec3 unconqueredCol = basaltBase
-              + vec3(0.80, 0.85, 0.92) * c100 * 0.17
+              + vec3(0.80, 0.86, 0.94) * c100 * 0.17
               + vec3(1.00, 0.94, 0.85) * c500 * 0.52;
 
-            /* CAUSAL ELEVATION SLICE:
-               meters <= uClimbedMeters -> Awakened sunlit alpine relief
-               meters >  uClimbedMeters -> Dark sculpted Swisstopo contours */
+            /* 5) Causal Elevation Slice */
             float unconquered = smoothstep(uClimbedMeters - 45.0, uClimbedMeters + 55.0, meters);
             vec3 col = mix(conqueredCol, unconqueredCol, unconquered * 0.96);
-
-            /* Subtle 500m elevation hairline kept softly on sunlit conquered snow */
             col += vec3(1.0, 0.96, 0.90) * c500 * (1.0 - unconquered) * 0.09;
 
-            /* Razor-sharp 1.15px active altitude survey ring right at uClimbedMeters */
             float ringDist = abs(meters - uClimbedMeters) / max(fwidth(meters), 0.6);
-            float activeRing = 1.0 - smoothstep(0.55, 1.75, ringDist);
+            float activeRing = (1.0 - smoothstep(0.55, 1.75, ringDist)) * mix(0.22, 1.0, vCoreMask);
             col = mix(col, vec3(1.0, 0.94, 0.84), activeRing * 0.86);
 
-            /* Delicate warm spotlight right beneath the climbing avatar beacon */
             float beaconGlow = 1.0 - smoothstep(0.06, 0.45, length(vWorldPos - uBeaconPos));
             col += vec3(1.0, 0.86, 0.72) * beaconGlow * 0.10;
 
-            /* Seamless radial dissolution into pure #000000 obsidian */
-            float edgeFade = smoothstep(0.02, 0.36, vMask);
-            col *= edgeFade;
+            /* 6) Glacial valley mist for layered Himalayan depth */
+            float valleyMist = smoothstep(0.30, 0.05, vElev) * smoothstep(10.0, 34.0, camDist) * 0.42;
+            vec3 valleyCol = vec3(0.022, 0.034, 0.056);
+            col = mix(col, valleyCol, valleyMist);
+
+            /* 7) 120km Aerial perspective haze matching Sky Dome horizon 1:1 (NO black island edge!) */
+            float aerialFog = smoothstep(14.0, 56.0, camDist);
+            aerialFog = aerialFog * aerialFog * (3.0 - 2.0 * aerialFog);
+            float sunScatter = pow(max(dot(viewRay, sunDir), 0.0), 4.0);
+            vec3 horizonFogCol = vec3(0.011, 0.018, 0.032) + vec3(0.026, 0.016, 0.010) * sunScatter;
+            col = mix(col, horizonFogCol, aerialFog * 0.96);
 
             col = acesToneMap(col);
             col = pow(col, vec3(1.0 / 2.2));
@@ -2273,65 +2729,276 @@
         });
       });
 
-      /* Kala Patthar Southwest Hero Camera + Smooth 360 Orbit */
-      let yaw = -1.256;       // -72 deg (unobstructed Kala Patthar SW view!)
-      let targetYaw = -1.256;
-      let pitch = 0.455;      // 26 deg
-      let targetPitch = 0.455;
+      /* Kala Patthar Southwest Hero Camera + Fullscreen Immersive Mode + Live Leica Joystick */
+      let yaw = -1.24, targetYaw = -1.24;
+      let pitch = window.innerWidth <= 720 ? 0.46 : 0.42;
+      let targetPitch = pitch;
+      let isImmersive = false;
+      let immersiveBlend = 0.0;
+      let zoomOffset = 0.0;
+      let targetZoomOffset = 0.0;
+
+      /* Live Leica Carbon-Glass Joystick (Pointer + Keyboard WASD/Arrow) */
+      const joyDock = document.getElementById('joy-dock');
+      const joyBase = document.getElementById('everest-joy');
+      const joyPuck = document.getElementById('joy-puck');
+      let joyPointerId = null;
+      let joyVecX = 0.0;
+      let joyVecY = 0.0;
+      let joyUsed = false;
+      const keysDown = new Set();
+
+      const markJoyInteracted = () => {
+        userHasInteracted = true;
+        if (!joyUsed) {
+          joyUsed = true;
+          if (joyBase) joyBase.classList.remove('is-idle-hint');
+          if (joyDock) {
+            window.setTimeout(() => joyDock.classList.add('is-used'), 900);
+          }
+        }
+      };
+
+      const setPuckVisual = (nx, ny) => {
+        if (!joyPuck || !joyBase) return;
+        const maxR = (joyBase.clientWidth || 92) * 0.30;
+        joyPuck.style.transform = `translate3d(${(nx * maxR).toFixed(1)}px, ${(-ny * maxR).toFixed(1)}px, 0)`;
+      };
+
+      const updateJoyFromClient = (clientX, clientY) => {
+        if (!joyBase) return;
+        const rect = joyBase.getBoundingClientRect();
+        const cx = rect.left + rect.width * 0.5;
+        const cy = rect.top + rect.height * 0.5;
+        const maxR = rect.width * 0.32;
+        const dx = clientX - cx;
+        const dy = clientY - cy;
+        const dist = Math.hypot(dx, dy);
+        const clamped = Math.min(dist, maxR);
+        const norm = maxR > 0 ? clamped / maxR : 0;
+        if (norm < 0.07) {
+          joyVecX = 0;
+          joyVecY = 0;
+          setPuckVisual(0, 0);
+          return;
+        }
+        const scale = ((norm - 0.07) / 0.93) / Math.max(dist, 0.001);
+        joyVecX = dx * scale;
+        joyVecY = -dy * scale; // Upward push = positive climb!
+        const visRatio = clamped / Math.max(dist, 0.001);
+        setPuckVisual((dx * visRatio) / maxR, (-dy * visRatio) / maxR);
+      };
+
+      if (joyBase) {
+        joyBase.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          joyPointerId = e.pointerId;
+          joyBase.classList.add('is-dragging');
+          markJoyInteracted();
+          try { joyBase.setPointerCapture(e.pointerId); } catch (_) {}
+          updateJoyFromClient(e.clientX, e.clientY);
+        });
+
+        joyBase.addEventListener('pointermove', (e) => {
+          if (e.pointerId !== joyPointerId) return;
+          e.stopPropagation();
+          updateJoyFromClient(e.clientX, e.clientY);
+        });
+
+        const releaseJoy = (e) => {
+          if (e.pointerId !== joyPointerId) return;
+          joyPointerId = null;
+          joyVecX = 0;
+          joyVecY = 0;
+          joyBase.classList.remove('is-dragging');
+          setPuckVisual(0, 0);
+        };
+        joyBase.addEventListener('pointerup', releaseJoy);
+        joyBase.addEventListener('pointercancel', releaseJoy);
+      }
+
+      /* Desktop WASD / Arrow Keys physically deflect the Leica puck & climb Everest */
+      const NAV_KEYS = new Set(['KeyW', 'KeyS', 'KeyA', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isImmersive) {
+          setImmersive(false);
+          return;
+        }
+        if (!NAV_KEYS.has(e.code)) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || dialogOpen) return;
+        if (!climbVisible && !isImmersive) return;
+        if (e.code.startsWith('Arrow')) e.preventDefault();
+        keysDown.add(e.code);
+        markJoyInteracted();
+      });
+      window.addEventListener('keyup', (e) => {
+        keysDown.delete(e.code);
+      });
+      window.addEventListener('blur', () => {
+        keysDown.clear();
+      });
+
+      /* Fullscreen Immersive Mode Toggle (iOS Safari Safe CSS Viewport Takeover) */
+      const fsToggleBtn = document.getElementById('climb-fs-toggle');
+      const fsExitBtn = document.getElementById('climb-fs-exit');
+      const immHud = document.getElementById('climb-imm-hud');
+      const immAltPill = document.getElementById('imm-alt-pill');
+
+      const setImmersive = (on) => {
+        isImmersive = Boolean(on);
+        climbEl.classList.toggle('is-immersive', isImmersive);
+        document.body.style.overflow = isImmersive ? 'hidden' : '';
+        if (fsToggleBtn) fsToggleBtn.setAttribute('aria-pressed', String(isImmersive));
+        if (immHud) immHud.setAttribute('aria-hidden', String(!isImmersive));
+        if (isImmersive) {
+          targetPitch = window.innerWidth <= 720 ? 0.42 : 0.38;
+          targetYaw = -1.20;
+          targetZoomOffset = 0.0;
+        } else {
+          targetPitch = window.innerWidth <= 720 ? 0.46 : 0.42;
+          targetYaw = -1.24;
+          targetZoomOffset = 0.0;
+        }
+        resize();
+      };
+
+      if (fsToggleBtn) fsToggleBtn.addEventListener('click', () => setImmersive(!isImmersive));
+      if (fsExitBtn) fsExitBtn.addEventListener('click', () => setImmersive(false));
+
+      /* Canvas 360° Orbit + Immersive Wheel & 2-Finger Pinch Zoom (Never hijacks page scroll!) */
       let dragging = false;
+      let orbitPointerId = null;
       let lastX = 0, lastY = 0;
+      const activeCanvasPointers = new Map();
+      let lastPinchDist = 0;
 
       canvas.addEventListener('pointerdown', (e) => {
-        dragging = true;
-        lastX = e.clientX;
-        lastY = e.clientY;
-        canvas.setPointerCapture(e.pointerId);
+        activeCanvasPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeCanvasPointers.size === 2 && isImmersive) {
+          const pts = Array.from(activeCanvasPointers.values());
+          lastPinchDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          dragging = false;
+        } else if (!dragging) {
+          dragging = true;
+          orbitPointerId = e.pointerId;
+          lastX = e.clientX;
+          lastY = e.clientY;
+        }
+        try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       canvas.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
+        if (activeCanvasPointers.has(e.pointerId)) {
+          activeCanvasPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (activeCanvasPointers.size === 2 && isImmersive) {
+          const pts = Array.from(activeCanvasPointers.values());
+          const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (lastPinchDist > 0) {
+            targetZoomOffset = Math.max(-3.6, Math.min(7.5, targetZoomOffset - (d - lastPinchDist) * 0.025));
+          }
+          lastPinchDist = d;
+          return;
+        }
+        if (!dragging || e.pointerId !== orbitPointerId) return;
         const dx = e.clientX - lastX;
         const dy = e.clientY - lastY;
         lastX = e.clientX;
         lastY = e.clientY;
         targetYaw -= dx * 0.0046;
-        targetPitch = Math.max(0.22, Math.min(0.76, targetPitch + dy * 0.0032));
+        const minPitch = isImmersive ? 0.16 : 0.24;
+        const maxPitch = isImmersive ? 0.92 : 0.72;
+        targetPitch = Math.max(minPitch, Math.min(maxPitch, targetPitch + dy * 0.0032));
       });
 
-      const endDrag = () => { dragging = false; };
-      canvas.addEventListener('pointerup', endDrag);
-      canvas.addEventListener('pointercancel', endDrag);
+      const endCanvasPointer = (e) => {
+        activeCanvasPointers.delete(e.pointerId);
+        if (e.pointerId === orbitPointerId) {
+          dragging = false;
+          orbitPointerId = null;
+        }
+        if (activeCanvasPointers.size < 2) lastPinchDist = 0;
+      };
+      canvas.addEventListener('pointerup', endCanvasPointer);
+      canvas.addEventListener('pointercancel', endCanvasPointer);
+
+      canvas.addEventListener('wheel', (e) => {
+        if (!isImmersive) return;
+        e.preventDefault();
+        targetZoomOffset = Math.max(-3.6, Math.min(7.5, targetZoomOffset + e.deltaY * 0.006));
+      }, { passive: false });
 
       const resize = () => {
         const w = stageEl.clientWidth || 1440;
-        const h = stageEl.clientHeight || 800;
+        const h = stageEl.clientHeight || 860;
         renderer.setSize(w, h, false);
-        camera.fov = window.innerWidth <= 720 ? 34 : 29;
+        const mob = window.innerWidth <= 720;
+        camera.fov = mob ? (44 + immersiveBlend * 2) : (34 + immersiveBlend * 2);
         camera.aspect = w / Math.max(1, h);
         camera.updateProjectionMatrix();
       };
       resize();
       window.addEventListener('resize', resize);
+      if ('ResizeObserver' in window) {
+        new ResizeObserver(() => resize()).observe(stageEl);
+      }
 
       const clock = new THREE.Clock();
       const totalIndices = climbedTubeGeo.index ? climbedTubeGeo.index.count : 0;
 
       const renderFrame = () => {
         window.requestAnimationFrame(renderFrame);
-        if (!climbVisible && clock.elapsedTime > 1.0) return;
+        if (!climbVisible && !isImmersive && clock.elapsedTime > 1.0) return;
 
         const dt = Math.min(0.05, clock.getDelta());
 
-        /* Trigger smooth one-time entrance climb when user enters Beat 2 */
-        if (climbVisible && !entranceStarted) {
+        /* Trigger smooth one-time entrance climb + subtle 2-cycle joystick breath */
+        if ((climbVisible || isImmersive) && !entranceStarted) {
           entranceStarted = true;
           if (!userHasInteracted) {
             currentProgress = 0.0;
             targetProgress = effortC2 / 1000;
+            if (joyBase && !joyUsed) joyBase.classList.add('is-idle-hint');
           }
         }
 
-        const lerpSpeed = userHasInteracted ? 0.14 : Math.min(1, dt * 2.2);
+        /* Combine Pointer Joystick + Desktop WASD/Arrow Keys */
+        let keyX = 0, keyY = 0;
+        if (keysDown.has('KeyW') || keysDown.has('ArrowUp')) keyY += 1;
+        if (keysDown.has('KeyS') || keysDown.has('ArrowDown')) keyY -= 1;
+        if (keysDown.has('KeyD') || keysDown.has('ArrowRight')) keyX += 1;
+        if (keysDown.has('KeyA') || keysDown.has('ArrowLeft')) keyX -= 1;
+        const keyMag = Math.hypot(keyX, keyY);
+        if (keyMag > 1) { keyX /= keyMag; keyY /= keyMag; }
+
+        const usingKeys = joyPointerId === null && keyMag > 0.01;
+        if (joyBase) joyBase.classList.toggle('is-key-active', usingKeys);
+        if (usingKeys) setPuckVisual(keyX, keyY);
+        else if (joyPointerId === null && joyUsed) setPuckVisual(0, 0);
+
+        const inX = joyPointerId !== null ? joyVecX : keyX;
+        const inY = joyPointerId !== null ? joyVecY : keyY;
+
+        if (Math.abs(inY) > 0.001) {
+          const nextP = Math.max(0, Math.min(1, targetProgress + inY * 0.28 * dt));
+          targetProgress = nextP;
+          const clamped = Math.round(nextP * 1000);
+          if (rangeInput) {
+            rangeInput.value = String(clamped);
+            rangeInput.style.setProperty('--pct', `${(clamped / 10).toFixed(1)}%`);
+          }
+          presetBtns.forEach((b) => {
+            const v = Number(b.getAttribute('data-effort'));
+            b.setAttribute('aria-pressed', Math.abs(v - clamped) <= 22 ? 'true' : 'false');
+          });
+        }
+        if (Math.abs(inX) > 0.001) {
+          targetYaw -= inX * 1.45 * dt;
+        }
+
+        const lerpSpeed = (joyPointerId !== null || usingKeys) ? 0.24 : (userHasInteracted ? 0.14 : Math.min(1, dt * 2.2));
         currentProgress += (targetProgress - currentProgress) * lerpSpeed;
 
         const fIdx = currentProgress * ROUTE_COUNT;
@@ -2346,20 +3013,35 @@
         uniforms.uClimbedMeters.value = currentProgress >= 0.995 ? 8855.0 : bMeters;
         uniforms.uBeaconPos.value.copy(bPos);
 
-        /* Clip conquered bright tube cleanly right at avatar position */
         const drawCount = Math.max(0, Math.floor((currentProgress * ROUTE_COUNT) * 6 * 6));
         climbedTubeGeo.setDrawRange(0, Math.min(totalIndices, drawCount));
 
-        /* Subtle micro-camera follow toward summit as user climbs higher */
-        yaw += (targetYaw - yaw) * 0.07;
-        pitch += (targetPitch - pitch) * 0.07;
+        /* Smooth Full-Bleed Camera + Immersive Blend */
+        immersiveBlend += ((isImmersive ? 1.0 : 0.0) - immersiveBlend) * Math.min(1, dt * 6.5);
+        zoomOffset += (targetZoomOffset - zoomOffset) * 0.10;
+        yaw += (targetYaw - yaw) * 0.08;
+        pitch += (targetPitch - pitch) * 0.08;
 
         const isMob = window.innerWidth <= 720;
-        const baseDist = isMob ? 15.6 : 13.8;
-        const activeDist = baseDist * (1.0 - currentProgress * 0.075);
-        const target = isMob
-          ? new THREE.Vector3(-1.35 + currentProgress * 0.75, 1.38 + currentProgress * 0.25, 0.25)
-          : new THREE.Vector3(-2.15 + currentProgress * 0.85, 0.82 + currentProgress * 0.28, -0.55);
+        const desiredFov = isMob ? (44 + immersiveBlend * 2) : (34 + immersiveBlend * 2);
+        if (Math.abs(camera.fov - desiredFov) > 0.05) {
+          camera.fov = desiredFov;
+          camera.updateProjectionMatrix();
+        }
+
+        const p = currentProgress;
+        const baseDistNorm = isMob ? 13.8 : 10.8;
+        const baseDistImm  = isMob ? 11.8 : 9.6;
+        const baseDist = baseDistNorm + (baseDistImm - baseDistNorm) * immersiveBlend;
+        const activeDist = Math.max(6.2, baseDist * (1.0 - p * 0.075) + zoomOffset * immersiveBlend);
+
+        const tgtNorm = isMob
+          ? new THREE.Vector3(-1.70 + p * 1.15, 0.68 + p * 0.36, 0.12 + p * 0.14)
+          : new THREE.Vector3(-2.00 + p * 1.00, 0.85 + p * 0.47, -0.45 + p * 0.25);
+        const tgtImm = isMob
+          ? new THREE.Vector3(-1.25 + p * 0.95, 1.08 + p * 0.28, 0.15 + p * 0.10)
+          : new THREE.Vector3(-1.15 + p * 0.80, 1.28 + p * 0.26, 0.00 + p * 0.12);
+        const target = tgtNorm.lerp(tgtImm, immersiveBlend);
 
         camera.position.set(
           target.x + activeDist * Math.cos(pitch) * Math.sin(yaw),
@@ -2367,6 +3049,7 @@
           target.z + activeDist * Math.cos(pitch) * Math.cos(yaw)
         );
         camera.lookAt(target);
+        skyDome.position.copy(camera.position);
 
         renderer.render(scene, camera);
 
@@ -2374,21 +3057,34 @@
         const formattedM = bMeters.toLocaleString('en-US');
         if (consoleAlt) consoleAlt.textContent = formattedM;
         if (ridgeAlt) ridgeAlt.textContent = `${formattedM}M`;
+        if (joyBase) joyBase.setAttribute('aria-valuenow', String(bMeters));
         const info = campInfoForMeters(bMeters);
         if (consoleCamp) consoleCamp.textContent = info.name;
         if (consoleStats) {
           const gain = Math.max(0, bMeters - 5364);
           consoleStats.textContent = `+${gain.toLocaleString('en-US')}M 爬升 · 含氧 ${info.o2}% · ${info.bpm} BPM`;
         }
+        if (immAltPill) {
+          const shortCamp = info.name.split(' · ')[0];
+          immAltPill.textContent = isMob
+            ? `${formattedM}M · ${shortCamp}`
+            : `${formattedM}M · ${info.name} · 推杆攀登 / 拖拽环视 / 滚轮缩放`;
+        }
 
-        /* Project Live Avatar Beacon & 4 Camp Anchors on BOTH Desktop and Mobile */
+        /* Project Live Avatar Beacon & 4 Camp Anchors with Exact Badge & Joystick Collision Avoidance */
         const cw = stageEl.clientWidth;
         const ch = stageEl.clientHeight;
+        const pinTopPad = isImmersive ? 68 : (isMob ? 136 : 92);
+        const pinBotPad = isImmersive ? 48 : (isMob ? 236 : 190);
+
+        let avX = -999, avY = -999;
         if (ridgePin) {
-          const p = bPos.clone().project(camera);
-          const sx = Math.max(72, Math.min(cw - 72, (p.x * 0.5 + 0.5) * cw));
-          const sy = Math.max(58, Math.min(ch - (isMob ? 24 : 158), (-p.y * 0.5 + 0.5) * ch));
-          if (p.z < 1) {
+          const proj = bPos.clone().project(camera);
+          const sx = Math.max(72, Math.min(cw - 72, (proj.x * 0.5 + 0.5) * cw));
+          const sy = Math.max(pinTopPad, Math.min(ch - pinBotPad, (-proj.y * 0.5 + 0.5) * ch));
+          if (proj.z < 1) {
+            avX = sx;
+            avY = sy;
             ridgePin.style.left = `${sx.toFixed(1)}px`;
             ridgePin.style.top = `${sy.toFixed(1)}px`;
             ridgePin.classList.add('is-visible');
@@ -2397,17 +3093,27 @@
           }
         }
 
+        let joyCx = -999, joyCy = -999;
+        if (joyBase) {
+          const sr = stageEl.getBoundingClientRect();
+          const jr = joyBase.getBoundingClientRect();
+          joyCx = jr.left - sr.left + jr.width * 0.5;
+          joyCy = jr.top - sr.top + jr.height * 0.5;
+        }
+
         CAMPS.forEach((c) => {
           if (!c.el) return;
-          if (isMob && c.sampleIdx !== 0 && c.sampleIdx !== ROUTE_COUNT) {
+          if (isMob && !isImmersive && c.sampleIdx !== 0 && c.sampleIdx !== ROUTE_COUNT) {
             c.el.classList.remove('is-visible');
             return;
           }
           const cp = routeSamples[c.sampleIdx].pos.clone().project(camera);
           const cx = (cp.x * 0.5 + 0.5) * cw;
           const cy = (-cp.y * 0.5 + 0.5) * ch;
-          const distToAvatar = ridgePin ? Math.hypot(cx - parseFloat(ridgePin.style.left || 0), cy - parseFloat(ridgePin.style.top || 0)) : 999;
-          const ok = cp.z < 1 && cx > 60 && cx < cw - 90 && cy > 46 && cy < ch - (isMob ? 26 : 165) && distToAvatar > 64;
+          /* Clear the full floating avatar pill above (avX, avY) so 8,848M never overlaps avatar badge */
+          const hitsAvatarPill = Math.abs(cx - avX) < 138 && cy > avY - 68 && cy < avY + 26;
+          const distToJoy = Math.hypot(cx - joyCx, cy - joyCy);
+          const ok = cp.z < 1 && cx > 60 && cx < cw - 90 && cy > pinTopPad - 20 && cy < ch - pinBotPad + 16 && !hitsAvatarPill && distToJoy > 84;
           c.el.classList.toggle('is-visible', ok);
           c.el.classList.toggle('is-reached', bMeters >= c.meters - 40);
           if (ok) {
@@ -2428,7 +3134,7 @@
         entries.forEach((entry) => {
           if (entry.target === heroEl) {
             heroVisible = entry.isIntersecting;
-            if (heroVisible && !dialogOpen) safePlay(reelVideos[activeIdx], 0.88);
+            if (heroVisible && !dialogOpen) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.88);
             else reelVideos.forEach((v) => v.pause());
           } else if (entry.target === climbEl) {
             climbVisible = entry.isIntersecting;
@@ -2473,7 +3179,7 @@
       if (filmDialog.open && typeof filmDialog.close === 'function') filmDialog.close();
       else filmDialog.removeAttribute('open');
       dialogOpen = false;
-      if (heroVisible) safePlay(reelVideos[activeIdx], 0.88);
+      if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.88);
     };
 
     openFilmBtns.forEach((btn) => btn.addEventListener('click', openTheater));
