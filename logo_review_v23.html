@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V23 平行宇宙与互动内容平台对标 · 59 款 Logo 评审台</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#090b10;--panel:#11141e;--card:#151926;--line:#252c3f;--txt:#eef2fb;--mut:#9aa7c2;--acc:#3b7dff;--gold:#f0be4a;--ok:#169c67;--warn:#a6363f}
+  body{background:radial-gradient(circle at 20% 0%,#151b2c 0%,var(--bg) 52%);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text","Segoe UI",sans-serif;line-height:1.45;min-height:100vh}
+  header{max-width:1440px;margin:0 auto;padding:24px 20px 14px}
+  .eyebrow{font-size:12px;font-weight:700;color:#7fb0ff;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--mut);font-size:14px;max-width:980px}
+  .research-grid{max-width:1440px;margin:12px auto 0;padding:0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .r-card{background:rgba(20,25,38,.88);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .r-card h3{font-size:13.5px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+  .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+  .r-card p{font-size:12px;color:#b8c3da;line-height:1.55}
+  .r-card p strong{color:#fff}
+  .shell{max-width:1440px;margin:16px auto 40px;padding:0 20px;display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+  aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .sim-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+  .sim-head h2{font-size:12.5px;font-weight:700}
+  .wp-bar{display:flex;gap:3px;flex-wrap:nowrap}
+  .wp{border:1px solid #2e364d;background:#181e2d;color:#aab6d0;font-size:10.5px;font-weight:600;padding:3px 6px;border-radius:6px;cursor:pointer}
+  .wp.act{background:var(--acc);border-color:#5b94ff;color:#fff}
+  .phone{width:286px;margin:0 auto;border-radius:42px;border:8px solid #2b3142;padding:16px 16px 14px;background:radial-gradient(circle at 25% 12%,#2c3d66 0%,#141928 55%,#090b10 100%);box-shadow:0 24px 55px rgba(0,0,0,.55);display:flex;flex-direction:column;justify-content:space-between;min-height:472px;transition:background .25s,border-color .25s}
+  .phone.light{background:radial-gradient(circle at 20% 10%,#d8ecff 0%,#f0f4fa 55%,#dae4f6 100%);border-color:#c6cfdf}
+  .phone.sunset{background:linear-gradient(180deg,#1d2442 0%,#543860 44%,#d88f76 82%,#efc59c 100%);border-color:#44425c}
+  .phone.oled{background:#000;border-color:#262a35}
+  .island{width:92px;height:24px;background:#040508;border-radius:14px;margin:0 auto 18px}
+  .ios-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px}
+  .slot{display:flex;flex-direction:column;align-items:center;gap:5px}
+  .ic{width:52px;height:52px;border-radius:12.5px;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font-size:21px;color:#fff}
+  .ic img{width:100%;height:100%;object-fit:cover;display:block}
+  .ic.hero{outline:2px solid rgba(255,214,102,.9);outline-offset:2px}
+  .lbl{font-size:10px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.45);max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .phone.light .lbl{color:rgba(16,22,36,.88);text-shadow:none}
+  .dock{margin-top:20px;background:rgba(255,255,255,.14);backdrop-filter:blur(16px);border-radius:22px;padding:10px 12px;display:flex;justify-content:space-between}
+  .phone.light .dock{background:rgba(255,255,255,.65)}
+  .label-row{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+  .label-row input{flex:1;background:#0e121c;border:1px solid #2b3348;border-radius:8px;padding:5px 8px;color:#fff;font-size:12px}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .d-top{display:flex;gap:12px;align-items:center}
+  .d-ic{width:64px;height:64px;border-radius:15px;overflow:hidden;flex-shrink:0;background:#0c0e14}
+  .d-ic img{width:100%;height:100%;object-fit:cover}
+  .d-meta{min-width:0;flex:1}
+  .d-id{font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .pill{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px}
+  .d-title{font-size:12.5px;color:#d6def0;margin-top:2px}
+  .d-scores{font-size:11px;color:#9eb0cf;background:#0e121b;padding:7px 9px;border-radius:8px;line-height:1.5}
+  .d-flags{font-size:11px;color:#ff9f94;background:rgba(166,54,63,.16);border:1px solid rgba(255,120,120,.28);padding:7px 9px;border-radius:8px;line-height:1.45}
+  .btns{display:flex;gap:8px}
+  .btn{flex:1;border:1px solid #303952;background:#1a2132;color:#eef2fc;border-radius:9px;padding:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .btn.pri{background:var(--gold);border-color:#ffd46c;color:#111}
+  section{min-width:0;display:flex;flex-direction:column;gap:16px}
+  .keepers-box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .keepers-box h2{font-size:15px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .keepers-box h2 span{font-size:11.5px;color:var(--mut);font-weight:500}
+  .k-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+  .k-card{background:#161b29;border:1px solid #2b344b;border-radius:12px;padding:7px;text-align:center;cursor:pointer;transition:transform .12s,border-color .12s}
+  .k-card:hover{transform:translateY(-2px);border-color:#5a7cc4}
+  .k-card.gold{border:2px solid var(--gold);background:#1f1d18}
+  .k-card.sel{box-shadow:0 0 0 2px var(--acc)}
+  .k-card img{width:62px;height:62px;border-radius:14px;display:block;margin:0 auto 5px;object-fit:cover}
+  .k-card b{display:block;font-size:11px;color:#fff}
+  .k-card small{font-size:10px;color:#99a8c4}
+  .k-card.gold small{color:#ffd978}
+  .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .tab{border:1px solid #2b344b;background:#171c2b;color:#b2bed6;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer}
+  .tab.act{background:var(--acc);border-color:#5c94ff;color:#fff}
+  .chk{margin-left:auto;font-size:12px;color:#c0cae0;display:flex;align-items:center;gap:6px;cursor:pointer;user-select:none}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:11px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:#506a9e}
+  .card.sel{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);background:#171e30}
+  .card.win4{border-color:#1f9d68}
+  .card.risk{border-color:#7c333b}
+  .c-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .c-id{font-size:13px;font-weight:800}
+  .c-img{width:100%;aspect-ratio:1/1;border-radius:22.4%;overflow:hidden;position:relative;background:#0a0c12}
+  .c-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .star-btn{position:absolute;top:7px;right:7px;border:none;background:rgba(10,12,18,.78);color:#ffd25e;width:26px;height:26px;border-radius:8px;font-size:14px;cursor:pointer}
+  .micro{display:flex;align-items:center;gap:6px}
+  .m-pill{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .m-pill.d{background:#080a0f;border:1px solid #262c3c}
+  .m-pill.l{background:#f0f3f8;border:1px solid #d4dbe8}
+  .m-pill img{width:30px;height:30px;border-radius:7px;object-fit:cover}
+  .m-sc{font-size:11px;color:#b8c4de;margin-left:auto;text-align:right;line-height:1.25}
+  .c-tit{font-size:12px;font-weight:700;color:#eef2fb}
+  .c-note{font-size:11px;color:#93a2be;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .c-note.warn{color:#ff9e92}
+  .insights{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ins-item{background:#141926;border:1px solid #232a3c;border-radius:10px;padding:9px 11px;font-size:11.5px;color:#bac5dc;line-height:1.45}
+  .ins-item b{display:block;color:#ffd87a;margin-bottom:3px;font-size:12px}
+  footer{max-width:1440px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:#7885a0}
+  @media(max-width:980px){
+    .research-grid{grid-template-columns:1fr}
+    .shell{grid-template-columns:1fr}
+    aside{position:static}
+    .insights{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">V23 · 平行宇宙与互动内容平台对标 + 全新 48 款</div>
+  <h1>59 款 Icon 全量评审台（11 保留 + 48 新品 · 零隐藏诚实盲测）</h1>
+  <p class="sub">基于 2026-12 实时抓取的 <b>48 款真实同类平台图标</b>（平行宇宙 / 互动内容 / 空间记忆与旅行）与 World Labs / Genie / Spatial Worlds 生态研究，再经 <b>4 位独立评委对照 12 款真实头部竞品随机盲测</b>。所有变体均保留可见并标注撞脸、SaaS 套路与日用品误读警示。本页不含任何竞品原图。</p>
+</header>
+
+<div class="research-grid">
+  <div class="r-card"><h3><span class="dot" style="background:#3b7dff"></span>平行宇宙 / 3D 世界（16 款调研）</h3><p>反例：ZEPETO / 蛋仔 / 原神等满屏角色脸显“手游感”。标杆：<strong>Roblox</strong>（斜方单核）、<strong>Monument Valley</strong>（建筑诗意）、<strong>Spatial Worlds</strong>（暗底光门）。<strong>空位：</strong>暖青、琥珀与暮桃色域极度稀缺。</p></div>
+  <div class="r-card"><h3><span class="dot" style="background:#d95a88"></span>互动内容平台（16 款调研）</h3><p>赢家：<strong>Spotify</strong>（纯黑强弧）、<strong>Substack</strong>（烈橙旗帜）、<strong>Suno</strong>（晚霞渐变）、<strong>星野</strong>（黑底双金星）。结论：头部内容平台全靠<strong>0.1s 轮廓 + 强色带</strong>，无复杂微缩道具、无多余文字。</p></div>
+  <div class="r-card"><h3><span class="dot" style="background:#1ca370"></span>空间记忆 / 旅行（16 款调研）</h3><p>标杆：<strong>Bump</strong>（3D 虹彩张力）、<strong>Cosmos</strong>（白底极简点）、<strong>Flighty</strong>（拉丝钛金属）。警示：<strong>Scaniverse</strong> 同心彩虹圈极近 H04，需留意区隔；本轮盲测证实<strong>建筑门廊 + 微缩世界玻璃舱</strong>完胜。</p></div>
+</div>
+
+<div class="shell">
+  <aside>
+    <div class="sim-head">
+      <h2>iPhone 16 Pro 实景模拟</h2>
+      <div class="wp-bar">
+        <button class="wp act" data-wp="dark">深海</button>
+        <button class="wp" data-wp="sunset">暮桃</button>
+        <button class="wp" data-wp="oled">纯黑</button>
+        <button class="wp" data-wp="light">浅底</button>
+      </div>
+    </div>
+    <div class="phone" id="phone">
+      <div><div class="island"></div><div class="ios-grid" id="simGrid"></div></div>
+      <div class="dock" id="simDock"></div>
+    </div>
+    <div class="label-row">
+      <span>图标下暂定名：</span>
+      <input id="appLabel" value="探索" maxlength="8" placeholder="未定名">
+    </div>
+    <div class="detail">
+      <div class="d-top">
+        <div class="d-ic"><img id="dImg" src="" alt=""></div>
+        <div class="d-meta">
+          <div class="d-id"><span id="dId">T05</span><span class="pill" id="dPill"></span></div>
+          <div class="d-title" id="dTitle"></div>
+        </div>
+      </div>
+      <div class="d-scores" id="dScores"></div>
+      <div class="d-flags" id="dFlags" style="display:none"></div>
+      <div class="btns">
+        <button class="btn" id="btnStar">☆ 收藏此款</button>
+        <button class="btn pri" id="btnCopy">复制短名单 (0)</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="keepers-box">
+      <h2>已锁定保留 11 款 <span>点击即上机预览 · 金框为 V21 创始人核心锚点 H04 / K06</span></h2>
+      <div class="k-row" id="keepersRow"></div>
+    </div>
+
+    <div class="toolbar" id="tabs">
+      <button class="tab act" data-tab="top">盲测 Top 10</button>
+      <button class="tab" data-tab="all">全部 48 新品</button>
+      <button class="tab" data-tab="PRL">S 平行切片</button>
+      <button class="tab" data-tab="PRT">T 氛围门廊</button>
+      <button class="tab" data-tab="WVE">U 空间波层</button>
+      <button class="tab" data-tab="MON">V 倾斜方碑</button>
+      <button class="tab" data-tab="SPL">W 点阵星群</button>
+      <button class="tab" data-tab="HYB">X 空间融合</button>
+      <label class="chk"><input type="checkbox" id="hideRisk">隐藏高风险（警示 ≥ 3 票）</label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="insights" id="insights"></div>
+  </section>
+</div>
+
+<footer>
+  数据诚实说明：4 位独立评委在完全盲号（P01–P48）且顶部置入 12 款真实头部竞品图标的条件下独立打分；MockLife 仓库与历史 V16–V22 页面均未改动。
+</footer>
+
+<script>
+const ITEMS = [{"id": "S02-G02", "isKeeper": true, "gold": false, "ver": "V18", "family": "KEEP", "img": "logo_v23/keepers/s02_g02.webp", "title": "双环木金浮雕", "note": "V18 锁定保留 · 经典双环浮雕", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "S02-10", "isKeeper": true, "gold": false, "ver": "V18", "family": "KEEP", "img": "logo_v23/keepers/s02_10.webp", "title": "双环比例精修", "note": "V18 锁定保留 · 比例精修标杆", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "S02-R1C", "isKeeper": true, "gold": false, "ver": "V18", "family": "KEEP", "img": "logo_v23/keepers/s02_r1c.webp", "title": "双环暖金变体", "note": "V18 锁定保留 · 暖金质感", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "S16-03", "isKeeper": true, "gold": false, "ver": "V18", "family": "KEEP", "img": "logo_v23/keepers/s16_03.webp", "title": "缎带徽章珐琅", "note": "V18 锁定保留 · 珐琅缎带", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "D22-G01", "isKeeper": true, "gold": false, "ver": "V18", "family": "KEEP", "img": "logo_v23/keepers/d22_g01.webp", "title": "点阵红赤道", "note": "V18 锁定保留 · 先锋点阵 LED", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "B05", "isKeeper": true, "gold": false, "ver": "V20", "family": "KEEP", "img": "logo_v23/keepers/b05.webp", "title": "白底彩弧定位", "note": "V20 锁定保留 · 白底彩弧", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "D02", "isKeeper": true, "gold": false, "ver": "V20", "family": "KEEP", "img": "logo_v23/keepers/d02.webp", "title": "深青极简峰弧", "note": "V20 锁定保留 · 深青峰弧", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "D06", "isKeeper": true, "gold": false, "ver": "V20", "family": "KEEP", "img": "logo_v23/keepers/d06.webp", "title": "黑曜双轨微光", "note": "V20 锁定保留 · 黑曜双轨", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "D08", "isKeeper": true, "gold": false, "ver": "V20", "family": "KEEP", "img": "logo_v23/keepers/d08.webp", "title": "冷银光学星芒", "note": "V20 锁定保留 · 冷银星芒", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "H04", "isKeeper": true, "gold": true, "ver": "V21", "family": "KEEP", "img": "logo_v23/keepers/h04.webp", "title": "黑曜光谱波纹球", "note": "V21 创始人核心锚点 · 留意 Scaniverse 近似度", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "K06", "isKeeper": true, "gold": true, "ver": "V21", "family": "KEEP", "img": "logo_v23/keepers/k06.webp", "title": "暮桃切面珍珠球", "note": "V21 创始人核心锚点 · V23 X01 沿用同色带", "votes": 0, "avg": 0, "flagCount": 0, "rank": 999, "pid": "", "scores": {}, "notes": {}, "flags": []}, {"id": "T05", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t05.webp", "title": "孔雀青白瓷长廊暖阳门", "note": "深青白拱门暖金光核，避开纯黑/宝蓝红海且质感远胜Spatial", "votes": 4, "avg": 9.0, "flagCount": 0, "rank": 1, "pid": "P04", "scores": {"ASO": 9.1, "Apple": 8.9, "User": 9.1, "VC": 8.9}, "notes": {"ASO": "深青白拱门暖金光核，避开纯黑/宝蓝红海且质感远胜Spatial", "Apple": "深墨绿白拱门引向暖光，灰泥光影克制高级", "User": "深青白拱门透暖光：纪念碑谷审美，双底像精品", "VC": "深青叠层白拱门暖光：0.1秒跨入真实平行世界，可扁平化"}, "flags": []}, {"id": "V05", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v05.webp", "title": "琥珀橙冰晶方封碧浪雪峰", "note": "独占竞品空缺亮琥珀橙，玻璃封碧浪冷暖互补，深浅双底38px截停力极强", "votes": 4, "avg": 8.78, "flagCount": 0, "rank": 2, "pid": "P23", "scores": {"ASO": 9.3, "Apple": 8.2, "User": 9.4, "VC": 8.2}, "notes": {"ASO": "独占竞品空缺亮琥珀橙，玻璃封碧浪冷暖互补，深浅双底38px截停力极强", "Apple": "琥珀底晶透方封碧浪，焦散通透略带俏皮感", "User": "橘底玻璃海浪立方：色彩炸裂，放Dock秒杀全场", "VC": "亮橙倾斜水晶封碧浪：掌中纪念品爆表，略难扁平化"}, "flags": []}, {"id": "T08", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t08.webp", "title": "晨桃石青拱块晴空门洞", "note": "暖桃天幕压深石拱与蓝天，0.1秒高对比零字母误读", "votes": 4, "avg": 8.4, "flagCount": 0, "rank": 3, "pid": "P32", "scores": {"ASO": 8.6, "Apple": 8.6, "User": 8.0, "VC": 8.4}, "notes": {"ASO": "暖桃天幕压深石拱与蓝天，0.1秒高对比零字母误读", "Apple": "暖桃暮光下玄石拱门框晴空，构图从容零喧哗", "User": "柔粉天空黑石拱门：Kinfolk独立杂志时髦感", "VC": "暖桃天色深石拱蓝天：Airbnb/Monument级十年生命力"}, "flags": []}, {"id": "X03", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x03.webp", "title": "靛暮水晶方封赤陶沙丘", "note": "靛紫暮色封沙丘玻璃方，避开撞脸且深框浅底利落", "votes": 4, "avg": 8.4, "flagCount": 0, "rank": 4, "pid": "P21", "scores": {"ASO": 8.1, "Apple": 9.1, "User": 9.3, "VC": 7.1}, "notes": {"ASO": "靛紫暮色封沙丘玻璃方，避开撞脸且深框浅底利落", "Apple": "深靛底晶透玻璃方封暖铜沙丘，博物馆标本级质感", "User": "暮紫玻璃沙丘立方：博物馆级光影，第一眼想点开", "VC": "靛紫玻璃封沙丘：文艺高级但38px略暗闷"}, "flags": []}, {"id": "X01", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x01.webp", "title": "暮光桃紫珍珠波拱海平窗", "note": "暮蓝到暖桃渐变稀缺，软白框嵌海平面直击记忆窗口心智", "votes": 4, "avg": 8.28, "flagCount": 0, "rank": 5, "pid": "P17", "scores": {"ASO": 8.8, "Apple": 7.1, "User": 8.6, "VC": 8.6}, "notes": {"ASO": "暮蓝到暖桃渐变稀缺，软白框嵌海平面直击记忆窗口心智", "Apple": "暮色白拱窗映海景，温软但白框略显充气发绵", "User": "落日海平线白拱舷窗：治愈浪漫有出发冲动", "VC": "暮色舷窗海平面：真实旅行记忆窗景亲和力高"}, "flags": []}, {"id": "T02", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t02.webp", "title": "深蓝钛窗斜照金色沙丘", "note": "斜金属窗嵌沙漠光影贴合记忆，但灰调略冷偏相框", "votes": 4, "avg": 7.9, "flagCount": 0, "rank": 6, "pid": "P01", "scores": {"ASO": 7.8, "Apple": 8.4, "User": 8.2, "VC": 7.2}, "notes": {"ASO": "斜金属窗嵌沙漠光影贴合记忆，但灰调略冷偏相框", "Apple": "拉丝金属微斜窗嵌沙丘，倒角与光影扎实", "User": "斜金属画框沙漠窗：精致克制放Dock有品位", "VC": "斜金属框沙漠景：贴切但硬件边框易显过时"}, "flags": []}, {"id": "X06", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x06.webp", "title": "白瓷玄武地形×虹玻双界盘", "note": "半黑等高线+半透玻璃品味最高，但浅底白框融边", "votes": 3, "avg": 8.53, "flagCount": 1, "rank": 7, "pid": "P35", "scores": {"ASO": 8.0, "Apple": 9.3, "User": 8.3}, "notes": {"ASO": "半黑等高线+半透玻璃品味最高，但浅底白框融边", "Apple": "哑光黑岩等高线拼光学玻璃半球，材质对撞全场最佳", "User": "半黑地形半玻璃盘：虚实融合极妙，略像半块奥利奥"}, "flags": [{"judge": "VC", "type": "weak", "note": "38px略像太极/奥利奥"}]}, {"id": "V04", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v04.webp", "title": "米白玄武岩四阶金顶方塔", "note": "黑阶梯塔金顶剪影鲜明，略近Monument Valley", "votes": 3, "avg": 7.67, "flagCount": 1, "rank": 8, "pid": "P19", "scores": {"ASO": 7.4, "Apple": 8.0, "User": 7.6}, "notes": {"ASO": "黑阶梯塔金顶剪影鲜明，略近Monument Valley", "Apple": "哑光玄石阶梯塔配金顶，具雕塑秩序偏冷峻", "User": "金顶黑阶梯塔：雕塑遗迹高级，浅底略融"}, "flags": [{"judge": "VC", "type": "risk", "note": "金字塔易联想传销/共济会"}]}, {"id": "T03", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t03.webp", "title": "象牙陶土三阶深渊天光", "note": "陶土回廊映蓝核避开竞品色域，浅底外框微融边", "votes": 3, "avg": 7.4, "flagCount": 1, "rank": 9, "pid": "P36", "scores": {"ASO": 7.6, "Apple": 7.6, "VC": 7.0}, "notes": {"ASO": "陶土回廊映蓝核避开竞品色域，浅底外框微融边", "Apple": "哑光赤陶同心回纹凹框映天光，质感温润", "VC": "陶土同心洞蓝光：温暖有纵深但小尺寸像地漏"}, "flags": [{"judge": "User", "type": "object", "note": "烟灰缸/地漏/甜甜圈"}]}, {"id": "S06", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s06.webp", "title": "朱红等轴平行双板裂谷", "note": "高饱和橘橙纯白双板截停力极强，微带文档/演示SaaS感", "votes": 2, "avg": 8.1, "flagCount": 2, "rank": 10, "pid": "P47", "scores": {"ASO": 8.4, "VC": 7.8}, "notes": {"ASO": "高饱和橘橙纯白双板截停力极强，微带文档/演示SaaS感", "VC": "高饱和橘红双白板：气场足但需防书本/文件夹误读"}, "flags": [{"judge": "Apple", "type": "generic", "note": "文档文件夹SaaS"}, {"judge": "User", "type": "object", "note": "电子书/文件夹"}]}, {"id": "U04", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u04.webp", "title": "绯红三叠白瓷涌浪山脊", "note": "红底白浪具大厂质感，但珊瑚红撞Airbnb/Polarsteps", "votes": 2, "avg": 7.55, "flagCount": 2, "rank": 11, "pid": "P33", "scores": {"ASO": 8.3, "VC": 6.8}, "notes": {"ASO": "红底白浪具大厂质感，但珊瑚红撞Airbnb/Polarsteps", "VC": "珊瑚白浪明快无风险，但偏冲浪/牙膏缺深度"}, "flags": [{"judge": "Apple", "type": "generic", "note": "常规浪花撞红"}, {"judge": "User", "type": "object", "note": "鲜奶油/牙膏泡沫"}]}, {"id": "W06", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w06.webp", "title": "石青九凸白陶落日赤珠", "note": "灰底3x3陶瓷球雕塑感强，但灰调货架冲击偏弱", "votes": 2, "avg": 7.5, "flagCount": 2, "rank": 12, "pid": "P13", "scores": {"ASO": 7.5, "Apple": 7.5}, "notes": {"ASO": "灰底3x3陶瓷球雕塑感强，但灰调货架冲击偏弱", "Apple": "灰底3x3瓷白球配赤陶单球，棚拍光影工业秩序"}, "flags": [{"judge": "User", "type": "object", "note": "药板/制冰格/鸡蛋托"}, {"judge": "VC", "type": "object", "note": "九宫格/药盒"}]}, {"id": "X02", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x02.webp", "title": "黑曜陶球光谱S谷裂光", "note": "黑曜球裂极光缝：Linear/VisionOS暗黑酷感", "votes": 1, "avg": 8.9, "flagCount": 3, "rank": 13, "pid": "P02", "scores": {"User": 8.9}, "notes": {"User": "黑曜球裂极光缝：Linear/VisionOS暗黑酷感"}, "flags": [{"judge": "ASO", "type": "generic", "note": "AI/外设黑球彩缝"}, {"judge": "Apple", "type": "generic", "note": "AI球撞Scaniverse色谱"}, {"judge": "VC", "type": "object", "note": "智能音箱/旋钮"}]}, {"id": "T01", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t01.webp", "title": "黑曜拱门碧青极光雾窗", "note": "黑底青绿传送门：科幻神秘感一眼进异世界", "votes": 1, "avg": 8.5, "flagCount": 3, "rank": 14, "pid": "P26", "scores": {"User": 8.5}, "notes": {"User": "黑底青绿传送门：科幻神秘感一眼进异世界"}, "flags": [{"judge": "ASO", "type": "clone", "note": "撞Spatial暗绿拱门"}, {"judge": "Apple", "type": "craft", "note": "暗黑科幻霓虹雾门"}, {"judge": "VC", "type": "risk", "note": "纯黑青门偏墓碑/地牢"}]}, {"id": "X04", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x04.webp", "title": "石墨白瓷掩食碧青极光盘", "note": "暗底白球青晕：双重世界/日食克制耐久", "votes": 1, "avg": 8.0, "flagCount": 3, "rank": 15, "pid": "P41", "scores": {"VC": 8.0}, "notes": {"VC": "暗底白球青晕：双重世界/日食克制耐久"}, "flags": [{"judge": "ASO", "type": "generic", "note": "月相/开关按钮"}, {"judge": "Apple", "type": "craft", "note": "廉价开关光晕"}, {"judge": "User", "type": "boring", "note": "暗黑开关/水煮蛋"}]}, {"id": "U02", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u02.webp", "title": "白瓷四层虹彩磨砂地貌", "note": "四层半透微澜玻璃地形切片，透光细腻贴合3D", "votes": 1, "avg": 7.8, "flagCount": 3, "rank": 16, "pid": "P28", "scores": {"Apple": 7.8}, "notes": {"Apple": "四层半透微澜玻璃地形切片，透光细腻贴合3D"}, "flags": [{"judge": "ASO", "type": "generic", "note": "GIS/UI图层模板"}, {"judge": "User", "type": "weak", "note": "湿巾/洗碗海绵"}, {"judge": "VC", "type": "saas", "note": "GIS图层技术栈"}]}, {"id": "U07", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u07.webp", "title": "暮蓝海玻璃四层霞光地层", "note": "深靛半透叠层地貌：光影通透高级略像图层", "votes": 1, "avg": 7.8, "flagCount": 3, "rank": 17, "pid": "P38", "scores": {"User": 7.8}, "notes": {"User": "深靛半透叠层地貌：光影通透高级略像图层"}, "flags": [{"judge": "ASO", "type": "generic", "note": "图层SaaS模板"}, {"judge": "Apple", "type": "generic", "note": "模板化AI图层"}, {"judge": "VC", "type": "saas", "note": "云架构/GIS套路"}]}, {"id": "W04", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w04.webp", "title": "朱红七珠渐跃金顶星途", "note": "橘红白点跃金点：旅程明快但偏轨迹图表", "votes": 1, "avg": 7.6, "flagCount": 3, "rank": 18, "pid": "P42", "scores": {"VC": 7.6}, "notes": {"VC": "橘红白点跃金点：旅程明快但偏轨迹图表"}, "flags": [{"judge": "ASO", "type": "clone", "note": "挤入Airbnb红且像图表"}, {"judge": "Apple", "type": "generic", "note": "平庸图表红点"}, {"judge": "User", "type": "weak", "note": "心率进度条"}]}, {"id": "X08", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x08.webp", "title": "宝蓝黑镜赤金破晓弧光", "note": "电光蓝框暗黑日蚀弧：酷帅抢眼略抽象", "votes": 1, "avg": 7.5, "flagCount": 3, "rank": 19, "pid": "P15", "scores": {"User": 7.5}, "notes": {"User": "电光蓝框暗黑日蚀弧：酷帅抢眼略抽象"}, "flags": [{"judge": "ASO", "type": "clone", "note": "双框嵌套撞Roblox蓝"}, {"judge": "Apple", "type": "craft", "note": "硬套双框橙弧弱"}, {"judge": "VC", "type": "weak", "note": "双框冗余略像信用卡"}]}, {"id": "W01", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w01.webp", "title": "象牙九点黑山红日星群", "note": "奶白黑点配红点：Cosmos杂志感，浅底边缘弱", "votes": 1, "avg": 7.4, "flagCount": 3, "rank": 20, "pid": "P10", "scores": {"VC": 7.4}, "notes": {"VC": "奶白黑点配红点：Cosmos杂志感，浅底边缘弱"}, "flags": [{"judge": "ASO", "type": "clone", "note": "近Cosmos点阵且浅底融边"}, {"judge": "Apple", "type": "weak", "note": "散点图浅底丢边"}, {"judge": "User", "type": "weak", "note": "散点图浅底融化"}]}, {"id": "S04", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s04.webp", "title": "白瓷蓝珊瑚交叠菱镜", "note": "青蓝珊瑚磨砂菱形交叠，透叠着色优雅偏SaaS", "votes": 1, "avg": 7.3, "flagCount": 3, "rank": 21, "pid": "P20", "scores": {"Apple": 7.3}, "notes": {"Apple": "青蓝珊瑚磨砂菱形交叠，透叠着色优雅偏SaaS"}, "flags": [{"judge": "ASO", "type": "generic", "note": "SaaS翻译/文档叠卡"}, {"judge": "User", "type": "boring", "note": "PPT叠层/银行卡"}, {"judge": "VC", "type": "saas", "note": "SaaS协作/PPT"}]}, {"id": "T04", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t04.webp", "title": "炭钛菱形裂口极地冰原", "note": "以太坊/宝石", "votes": 0, "avg": 0.0, "flagCount": 3, "rank": 22, "pid": "P07", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "以太坊/宝石"}, {"judge": "User", "type": "clone", "note": "模拟人生/以太坊"}, {"judge": "VC", "type": "risk", "note": "加密代币/游戏宝石"}]}, {"id": "U05", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u05.webp", "title": "松绿薄荷缎带山峰孤弧", "note": "易读作A/回收/VPN", "votes": 0, "avg": 0.0, "flagCount": 3, "rank": 23, "pid": "P18", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "letter", "note": "易读作A/回收/VPN"}, {"judge": "User", "type": "clone", "note": "环保回收标"}, {"judge": "VC", "type": "saas", "note": "回收标/VPN"}]}, {"id": "V08", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v08.webp", "title": "绛紫丝绒珊瑚菱体镀铬腰", "note": "加密/骰子八面体", "votes": 0, "avg": 0.0, "flagCount": 3, "rank": 24, "pid": "P29", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "加密/骰子八面体"}, {"judge": "User", "type": "object", "note": "陀螺/香水瓶盖"}, {"judge": "VC", "type": "object", "note": "陀螺/游戏掉落"}]}, {"id": "W08", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w08.webp", "title": "象牙包豪斯十点彩峰阵", "note": "近Cosmos彩点/台球架", "votes": 0, "avg": 0.0, "flagCount": 3, "rank": 25, "pid": "P14", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "clone", "note": "近Cosmos彩点/台球架"}, {"judge": "User", "type": "object", "note": "桌球三角架"}, {"judge": "VC", "type": "clone", "note": "台球架/SaaS节点"}]}, {"id": "S01", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s01.webp", "title": "黑曜双层冷暖平行玻面", "note": "滤镜卡片模板", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 26, "pid": "P37", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "滤镜卡片模板"}, {"judge": "Apple", "type": "generic", "note": "黑底叠卡失衡"}, {"judge": "User", "type": "boring", "note": "VPN/滤镜模板"}, {"judge": "VC", "type": "saas", "note": "SaaS模板"}]}, {"id": "S02", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s02.webp", "title": "钴蓝陶白×暖橘叠层瓦片", "note": "撞Roblox蓝+双卡工具", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 27, "pid": "P34", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "clone", "note": "撞Roblox蓝+双卡工具"}, {"judge": "Apple", "type": "clone", "note": "撞脸Roblox色相"}, {"judge": "User", "type": "boring", "note": "办公双卡扫描"}, {"judge": "VC", "type": "saas", "note": "便签/闪卡/银行卡"}]}, {"id": "S03", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s03.webp", "title": "拉丝钛金属晨曦裂隙双板", "note": "耳机盒/充电宝", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 28, "pid": "P22", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "耳机盒/充电宝"}, {"judge": "Apple", "type": "object", "note": "充电宝/耳机盒"}, {"judge": "User", "type": "object", "note": "充电宝/耳机盒"}, {"judge": "VC", "type": "object", "note": "SSD/充电宝"}]}, {"id": "S05", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s05.webp", "title": "午夜三层二向色扇面玻片", "note": "图层工具细框", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 29, "pid": "P16", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "图层工具细框"}, {"judge": "Apple", "type": "generic", "note": "廉价幻灯片感"}, {"judge": "User", "type": "boring", "note": "Figma图层管理"}, {"judge": "VC", "type": "saas", "note": "Figma图层"}]}, {"id": "S07", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s07.webp", "title": "松绿拉丝银板荧光缝隙", "note": "扫码器/电竞块", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 30, "pid": "P45", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "扫码器/电竞块"}, {"judge": "Apple", "type": "craft", "note": "赛博刀片/电池感"}, {"judge": "User", "type": "boring", "note": "雷蛇/剃须刀片"}, {"judge": "VC", "type": "saas", "note": "扫描仪/电竞"}]}, {"id": "S08", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRL", "img": "logo_v23/s08.webp", "title": "暮光桃紫珍珠波切双片", "note": "咖啡豆/肺叶/牙齿", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 31, "pid": "P25", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "咖啡豆/肺叶/牙齿"}, {"judge": "Apple", "type": "object", "note": "咖啡豆/牙齿/肺叶"}, {"judge": "User", "type": "weird", "note": "大白牙/咖啡豆/屁股"}, {"judge": "VC", "type": "risk", "note": "牙齿/咖啡豆/大脑"}]}, {"id": "T06", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t06.webp", "title": "群青倾斜白框极光视窗", "note": "撞脸Roblox蓝白斜框", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 32, "pid": "P09", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "clone", "note": "撞脸Roblox蓝白斜框"}, {"judge": "Apple", "type": "clone", "note": "撞脸Roblox蓝白斜框"}, {"judge": "User", "type": "clone", "note": "撞Roblox+肥皂盒"}, {"judge": "VC", "type": "clone", "note": "撞Roblox蓝白斜框"}]}, {"id": "T07", "isKeeper": false, "gold": false, "ver": "V23", "family": "PRT", "img": "logo_v23/t07.webp", "title": "黑曜三联光隙平行门", "note": "音频/播客竖条", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 33, "pid": "P40", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "音频/播客竖条"}, {"judge": "Apple", "type": "generic", "note": "音频/AI语音柱"}, {"judge": "User", "type": "clone", "note": "录音笔/AI语音"}, {"judge": "VC", "type": "saas", "note": "播客/AI语音"}]}, {"id": "U01", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u01.webp", "title": "黑曜光谱四重地形波带", "note": "音乐/VPN波浪", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 34, "pid": "P12", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "音乐/VPN波浪"}, {"judge": "Apple", "type": "generic", "note": "音频波浪条"}, {"judge": "User", "type": "object", "note": "音乐均衡器/培根"}, {"judge": "VC", "type": "saas", "note": "均衡器/VPN"}]}, {"id": "U03", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u03.webp", "title": "暗灰三叠钛波青光碟层", "note": "数据库/服务器磁盘", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 35, "pid": "P44", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "数据库/服务器磁盘"}, {"judge": "Apple", "type": "object", "note": "IT数据库/服务器"}, {"judge": "User", "type": "object", "note": "数据库/服务器磁盘"}, {"judge": "VC", "type": "saas", "note": "SQL数据库图标"}]}, {"id": "U06", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u06.webp", "title": "黑曜左下紫银声波扩散弧", "note": "近Spotify/WiFi弧波", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 36, "pid": "P08", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "clone", "note": "近Spotify/WiFi弧波"}, {"judge": "Apple", "type": "generic", "note": "SaaS信号波"}, {"judge": "User", "type": "clone", "note": "WiFi信号图标"}, {"judge": "VC", "type": "saas", "note": "Wi-Fi/播客弧"}]}, {"id": "U08", "isKeeper": false, "gold": false, "ver": "V23", "family": "WVE", "img": "logo_v23/u08.webp", "title": "骨瓷阴刻等高波阶赤线", "note": "浅底融成灰污渍", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 37, "pid": "P30", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "weak", "note": "浅底融成灰污渍"}, {"judge": "Apple", "type": "weak", "note": "浅底近乎隐身"}, {"judge": "User", "type": "weak", "note": "脏灰坑/地漏"}, {"judge": "VC", "type": "weak", "note": "浅底融成灰白糊"}]}, {"id": "V01", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v01.webp", "title": "钴蓝倾斜白块暖金地平缝", "note": "路由器/便当盒", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 38, "pid": "P43", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "路由器/便当盒"}, {"judge": "Apple", "type": "generic", "note": "白肥皂块硬件"}, {"judge": "User", "type": "object", "note": "嫩豆腐/棉花糖/香皂"}, {"judge": "VC", "type": "object", "note": "路由器/快递盒"}]}, {"id": "V02", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v02.webp", "title": "黑曜拉丝六棱钛金属方碑", "note": "五金螺母", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 39, "pid": "P27", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "五金螺母"}, {"judge": "Apple", "type": "object", "note": "五金螺母/螺栓"}, {"judge": "User", "type": "object", "note": "五金螺母"}, {"judge": "VC", "type": "saas", "note": "开发者螺母/芯片"}]}, {"id": "V03", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v03.webp", "title": "靛蓝虹彩扭面琉璃菱碑", "note": "NFT玻璃方块", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 40, "pid": "P06", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "generic", "note": "NFT玻璃方块"}, {"judge": "Apple", "type": "generic", "note": "Web3泡泡糖方块"}, {"judge": "User", "type": "boring", "note": "Web3塑料糖块"}, {"judge": "VC", "type": "risk", "note": "NFT/Web3廉价模板"}]}, {"id": "V06", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v06.webp", "title": "黑瓷倾块熔岩光裂棱角", "note": "深底消失且裂纹压抑", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 41, "pid": "P03", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "weak", "note": "深底消失且裂纹压抑"}, {"judge": "Apple", "type": "weak", "note": "黑底消失偏破坏"}, {"judge": "User", "type": "weird", "note": "摔裂手机黑膜"}, {"judge": "VC", "type": "risk", "note": "熔岩裂痕像灾害报错"}]}, {"id": "V07", "isKeeper": false, "gold": false, "ver": "V23", "family": "MON", "img": "logo_v23/v07.webp", "title": "冰白三联蓝宝折面山脊块", "note": "易读作企业字母M", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 42, "pid": "P24", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "letter", "note": "易读作企业字母M"}, {"judge": "Apple", "type": "generic", "note": "拼出字母M风险"}, {"judge": "User", "type": "clone", "note": "Mac壁纸/蓝M"}, {"judge": "VC", "type": "clone", "note": "强绑定字母M"}]}, {"id": "W02", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w02.webp", "title": "黑曜七芒流金星弧跃升", "note": "撞脸星野金星点", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 43, "pid": "P11", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "clone", "note": "撞脸星野金星点"}, {"judge": "Apple", "type": "clone", "note": "撞脸星野金星"}, {"judge": "User", "type": "clone", "note": "撞星野+AI星星"}, {"judge": "VC", "type": "clone", "note": "撞星野金星"}]}, {"id": "W03", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w03.webp", "title": "钴蓝十二枚玻珠星团球", "note": "38px碎泡泡", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 44, "pid": "P46", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "weak", "note": "38px碎泡泡"}, {"judge": "Apple", "type": "generic", "note": "肥皂泡/弹珠"}, {"judge": "User", "type": "weird", "note": "泡泡龙/病毒分子"}, {"judge": "VC", "type": "weak", "note": "病毒分子/泡泡龙"}]}, {"id": "W05", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w05.webp", "title": "黑曜四乘四阳极点阵峰波", "note": "38px糊成像素噪点", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 45, "pid": "P39", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "weak", "note": "38px糊成像素噪点"}, {"judge": "Apple", "type": "generic", "note": "反光弹珠噪点"}, {"judge": "User", "type": "weird", "note": "药盒/算盘珠"}, {"judge": "VC", "type": "weak", "note": "38px糊成彩灯噪点"}]}, {"id": "W07", "isKeeper": false, "gold": false, "ver": "V23", "family": "SPL", "img": "logo_v23/w07.webp", "title": "松绿六枚独立珠峰柔光球", "note": "台球摆球架", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 46, "pid": "P48", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "台球摆球架"}, {"judge": "Apple", "type": "generic", "note": "台球阵/Cosmos"}, {"judge": "User", "type": "object", "note": "台球厅开球阵"}, {"judge": "VC", "type": "clone", "note": "标准台球开球架"}]}, {"id": "X05", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x05.webp", "title": "晚霞紫橙白瓷波浪镂窗", "note": "波浪线易读作S/~", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 47, "pid": "P05", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "letter", "note": "波浪线易读作S/~"}, {"judge": "Apple", "type": "generic", "note": "笔记SaaS微撞Roblox"}, {"judge": "User", "type": "object", "note": "创可贴/牙膏抹痕"}, {"judge": "VC", "type": "object", "note": "语音备忘录/创可贴"}]}, {"id": "X07", "isKeeper": false, "gold": false, "ver": "V23", "family": "HYB", "img": "logo_v23/x07.webp", "title": "午夜双壁白碑峡谷曙光", "note": "双塔/暂停键敏感", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 48, "pid": "P31", "scores": {}, "notes": {}, "flags": [{"judge": "ASO", "type": "object", "note": "双塔/暂停键敏感"}, {"judge": "Apple", "type": "object", "note": "双塔/机箱误读"}, {"judge": "User", "type": "weird", "note": "双子塔/9·11敏感雷区"}, {"judge": "VC", "type": "risk", "note": "9/11双子塔全球红线"}]}];
+const INSIGHTS = {"ASO": "12款参照竞品呈现严重的“6席纯黑霓虹/科技、2席宝蓝、2席珊瑚红”扎堆格局。真正具备品类领头羊潜质的是抢占空白暖色与暮色深青领地、且把“真实地标/平行世界门户/记忆标本”做成强剪影单核的方案（首推P23、P04、P17与P32）。", "Apple": "优胜者（P35、P21、P04、P32、P01）以哑光玄石、灰泥、拉丝金属与克制光学玻璃打造‘可触摸的真实地貌与平行视界’；其余多数沉溺于Roblox蓝套壳、发光胶囊与五金螺母等陈词滥调。", "User": "让我在iPhone Dock忍不住秒点的是P23/P21「把微缩世界封进玻璃舱」和P04/P26/P17「推门望向异地」的空间魔法。大批双卡片、螺母、服务器以及双子塔（P31）、牙齿（P25）联想非常劝退。", "VC": "超半数方案陷进SaaS图层、音频波纹、Crypto玻璃或硬件外壳套路。真正能支撑百亿美元消费级空间平台、与Airbnb/Roblox/Monument并肩的是温暖建筑门户（首推P04，其次P17/P32；P23瞬时记忆最强但需防玩具感）。"};
+const NEUTRALS = [
+  {n:'日历',bg:'#1b202c',g:'12'}, {n:'时钟',bg:'#14171f',g:'◷'}, {n:'备忘',bg:'#d9b24c',g:'≡'},
+  {n:'相机',bg:'#2c3240',g:'◉'}, {n:'天气',bg:'#2f72bd',g:'☼'}, {n:'地图',bg:'#2c8e6b',g:'⌖'},
+  {n:'音乐',bg:'#d94957',g:'♪'}, {n:'设置',bg:'#4e5566',g:'⚙'}, {n:'相册',bg:'#2c3650',g:'❖'},
+  {n:'书架',bg:'#cb7c3e',g:'▤'}, {n:'邮件',bg:'#3474e0',g:'✉'}
+];
+let wp = 'dark', tab = 'top', hideRisk = false, selId = 'T05';
+const stars = new Set();
+
+function pill(it){
+  if (it.isKeeper) return it.gold ? ['核心保留 '+it.ver,'#f0be4a','#111'] : ['锁定保留 '+it.ver,'#2c3852','#e2eaf8'];
+  if (it.votes === 4) return ['4/4全票 · '+it.avg.toFixed(2), '#128557', '#ecfff6'];
+  if (it.votes === 3) return ['3/4票 · '+it.avg.toFixed(2), '#2166b8', '#eef6ff'];
+  if (it.votes === 2) return ['2/4票 · '+it.avg.toFixed(2), '#8d6218', '#fff5de'];
+  if (it.flagCount >= 3) return ['警示 '+it.flagCount+'/4', '#9e2f38', '#ffe7ea'];
+  if (it.votes === 1) return ['1/4票 · '+it.avg.toFixed(2), '#4d586e', '#e5eaf5'];
+  return ['0/4票', '#343b49', '#b8c2d6'];
+}
+
+function renderSim(){
+  const phone = document.getElementById('phone');
+  phone.className = 'phone' + (wp==='dark'?'':' '+wp);
+  const it = ITEMS.find(x => x.id === selId) || ITEMS[0];
+  const lbl = (document.getElementById('appLabel').value || '探索').trim();
+  let h = '';
+  for (let i=0;i<12;i++){
+    if (i===5){
+      h += `<div class="slot"><div class="ic hero"><img src="${it.img}" alt="${it.id}"></div><div class="lbl">${lbl}</div></div>`;
+    } else {
+      const nb = NEUTRALS[i>5?i-1:i];
+      h += `<div class="slot"><div class="ic" style="background:${nb.bg}">${nb.g}</div><div class="lbl">${nb.n}</div></div>`;
+    }
+  }
+  document.getElementById('simGrid').innerHTML = h;
+  document.getElementById('simDock').innerHTML = [
+    `<div class="ic" style="background:#2d8f6b">✆</div>`,
+    `<div class="ic hero"><img src="${it.img}" alt="${it.id}"></div>`,
+    `<div class="ic" style="background:#2f6ef7">◎</div>`,
+    `<div class="ic" style="background:#d94a58">♪</div>`
+  ].join('');
+  document.getElementById('dImg').src = it.img;
+  document.getElementById('dId').textContent = it.id + (it.pid ? ` (${it.pid})` : '');
+  const [pt, bg, fg] = pill(it);
+  const dp = document.getElementById('dPill');
+  dp.textContent = pt; dp.style.background = bg; dp.style.color = fg;
+  document.getElementById('dTitle').textContent = it.title;
+  const ds = document.getElementById('dScores');
+  if (it.isKeeper) {
+    ds.innerHTML = it.note;
+  } else if (Object.keys(it.scores).length) {
+    ds.innerHTML = Object.entries(it.scores).map(([k,v]) => `<b>${k} ${v}</b>：${it.notes[k]}`).join('<br>');
+  } else {
+    ds.textContent = '未进入任一评委 Top 12。';
+  }
+  const df = document.getElementById('dFlags');
+  if (!it.isKeeper && it.flags && it.flags.length) {
+    df.style.display = 'block';
+    df.innerHTML = '<b>诚实警示（' + it.flags.length + '/4 评委提及）：</b><br>' + it.flags.map(f => `[${f.judge}·${f.type}] ${f.note}`).join('<br>');
+  } else {
+    df.style.display = 'none';
+  }
+  document.getElementById('btnStar').textContent = stars.has(it.id) ? '★ 已收藏' : '☆ 收藏此款';
+  document.getElementById('btnCopy').textContent = `复制短名单 (${stars.size})`;
+}
+
+function renderKeepers(){
+  const row = document.getElementById('keepersRow');
+  row.innerHTML = ITEMS.filter(x => x.isKeeper).map(it => `
+    <div class="k-card ${it.gold?'gold':''} ${it.id===selId?'sel':''}" data-id="${it.id}">
+      <img src="${it.img}" alt="${it.id}">
+      <b>${it.id}</b>
+      <small>${it.gold?'核心 · ':''}${it.ver}</small>
+    </div>
+  `).join('');
+  row.querySelectorAll('.k-card').forEach(el => el.onclick = () => { selId = el.dataset.id; renderAll(); });
+}
+
+function renderGrid(){
+  let list = ITEMS.filter(x => !x.isKeeper);
+  if (tab === 'top') list = list.filter(x => x.rank <= 10).sort((a,b) => a.rank - b.rank);
+  else if (tab === 'all') list = list.slice().sort((a,b) => a.id.localeCompare(b.id));
+  else list = list.filter(x => x.family === tab).sort((a,b) => a.id.localeCompare(b.id));
+  if (hideRisk) list = list.filter(x => x.flagCount < 3);
+  const g = document.getElementById('grid');
+  g.innerHTML = list.map(it => {
+    const [pt, bg, fg] = pill(it);
+    const cls = ['card', it.id===selId?'sel':'', it.votes===4?'win4':'', it.flagCount>=3?'risk':''].filter(Boolean).join(' ');
+    const noteCls = it.flagCount >= 3 ? 'c-note warn' : 'c-note';
+    const noteTxt = (it.votes > 0 && it.flagCount < 3) ? it.note : (it.flags.length ? '⚠ ' + it.flags[0].note : it.note);
+    return `<div class="${cls}" data-id="${it.id}">
+      <div class="c-head"><span class="c-id">${it.id} <small style="color:#7f8dab;font-weight:500">${it.pid}</small></span><span class="pill" style="background:${bg};color:${fg}">${pt}</span></div>
+      <div class="c-img"><img src="${it.img}" alt="${it.id}" loading="lazy"><button class="star-btn" data-star="${it.id}">${stars.has(it.id)?'★':'☆'}</button></div>
+      <div class="micro"><div class="m-pill d"><img src="${it.img}" alt=""></div><div class="m-pill l"><img src="${it.img}" alt=""></div><div class="m-sc">30px 实测<br>警示 ${it.flagCount}/4</div></div>
+      <div class="c-tit">${it.title}</div>
+      <div class="${noteCls}">${noteTxt}</div>
+    </div>`;
+  }).join('');
+  g.querySelectorAll('.card').forEach(el => el.onclick = e => {
+    if (e.target.dataset.star) return;
+    selId = el.dataset.id; renderAll();
+  });
+  g.querySelectorAll('[data-star]').forEach(btn => btn.onclick = e => {
+    e.stopPropagation();
+    const id = btn.dataset.star;
+    if (stars.has(id)) stars.delete(id); else stars.add(id);
+    renderAll();
+  });
+}
+
+function renderInsights(){
+  const labels = {ASO:'ASO 与货架总监', Apple:'Apple 设计奖评委', User:'重度 iPhone 用户', VC:'消费级 VC 与品牌总监'};
+  document.getElementById('insights').innerHTML = Object.entries(INSIGHTS).map(([k,v]) => `<div class="ins-item"><b>${labels[k]||k}</b>${v}</div>`).join('');
+}
+
+function renderAll(){ renderSim(); renderKeepers(); renderGrid(); }
+
+document.querySelectorAll('.wp').forEach(b => b.onclick = () => {
+  wp = b.dataset.wp;
+  document.querySelectorAll('.wp').forEach(x => x.classList.remove('act'));
+  b.classList.add('act'); renderSim();
+});
+document.getElementById('appLabel').oninput = renderSim;
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('act'));
+  b.classList.add('act'); renderGrid();
+});
+document.getElementById('hideRisk').onchange = e => { hideRisk = e.target.checked; renderGrid(); };
+document.getElementById('btnStar').onclick = () => {
+  if (stars.has(selId)) stars.delete(selId); else stars.add(selId);
+  renderAll();
+};
+document.getElementById('btnCopy').onclick = () => {
+  const txt = stars.size ? Array.from(stars).join('、') : selId;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  const btn = document.getElementById('btnCopy');
+  btn.textContent = '已复制: ' + txt.slice(0,14);
+  setTimeout(() => { btn.textContent = `复制短名单 (${stars.size})`; }, 1400);
+};
+renderInsights();
+renderAll();
+</script>
+</body>
+</html>
