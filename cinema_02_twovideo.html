@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>MockLife 寰行 — 你的数字分身，步入真实地球</title>
-  <meta name="description" content="同步日常步数与心率，在手机里的 1:1 真实地球中，亲手操控你的数字分身攀登珠峰冰瀑、潜入地球极境。首批定向内测优先开放 iOS，Android 适配排期中。">
+  <meta name="description" content="拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、潜海与野生虎鲸同游、拉上现实亲友一起闯关登顶。首批定向内测仅面向 iOS 与 Android。">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MockLife 寰行 — 你的数字分身，步入真实地球">
-  <meta property="og:description" content="同步日常步数与心率，把现实里的每一步换算为数字分身在 1:1 真实珠峰上的真实海拔。">
-  <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/flagship_everest_ladder_poster.webp">
+  <meta property="og:description" content="拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、潜海与野生虎鲸同游、拉上现实亲友一起闯关登顶。">
+  <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/v15_reel_everest_action_poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
-  <link rel="preload" as="image" href="assets_v6/flagship_everest_ladder_poster.webp">
+  <link rel="preload" as="image" href="assets_v6/v15_reel_everest_action_poster.webp">
   <style>
     :root {
       --bg: #000000;
@@ -168,6 +168,7 @@
       border-radius: 2px;
       background: rgba(0, 0, 0, 0.28);
       white-space: nowrap;
+      cursor: pointer;
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
@@ -1086,34 +1087,105 @@
     }
 
     /* ------------------------------------------------------------
-       BEAT 3 — Focused Beta Signup & Mobile Client Entry
+       Unified Beta Signup & iOS / Android Entry Modal + Slim Footer
+       (Replaces redundant 2-column 3rd screen -> pure 2-screen flow!)
        ------------------------------------------------------------ */
-    .access-sec {
-      padding-block: clamp(72px, 9vw, 118px);
+    .footer {
       border-top: 1px solid var(--line);
       background: var(--bg);
-      scroll-margin-top: var(--nav-h);
+      padding-block: 22px;
     }
 
-    .access-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: clamp(40px, 6vw, 96px);
-      align-items: start;
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
     }
 
-    .access-col--right {
-      padding-left: clamp(0px, 4vw, 56px);
-      border-left: 1px solid var(--line);
+    .footer-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
     }
 
-    .access-sub {
-      margin-top: 12px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      line-height: 1.7;
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
       color: var(--ink-2);
-      max-width: 440px;
+    }
+
+    .footer-beta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 34px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-beta-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* Single Unified Beta Modal (<dialog>) */
+    dialog.beta-dialog {
+      width: min(496px, 92vw);
+      max-width: none;
+      max-height: 90svh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 3px;
+      background: #07090e;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    dialog.beta-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.beta-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .beta-body {
+      padding: 24px 24px 22px;
+      overflow-y: auto;
+    }
+
+    .beta-heading {
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .beta-sub {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+      margin-bottom: 20px;
     }
 
     .field-label {
@@ -1121,7 +1193,7 @@
       font-size: 12px;
       letter-spacing: 0.04em;
       color: var(--ink-3);
-      margin-bottom: 9px;
+      margin-bottom: 8px;
     }
 
     .seg-group {
@@ -1129,11 +1201,11 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       border: 1px solid var(--line-strong);
       border-radius: 2px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .seg-btn {
-      height: 44px;
+      height: 42px;
       background: transparent;
       border: none;
       font-size: 13px;
@@ -1153,7 +1225,7 @@
     }
 
     .input-wrap {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .input-wrap[hidden] {
@@ -1162,7 +1234,7 @@
 
     .line-input {
       width: 100%;
-      height: 46px;
+      height: 44px;
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--line-strong);
@@ -1184,13 +1256,13 @@
 
     .form-submit {
       width: 100%;
-      height: 48px;
-      margin-top: 4px;
+      height: 46px;
+      margin-top: 2px;
     }
 
     .partner-toggle {
       display: inline-block;
-      margin-top: 16px;
+      margin-top: 12px;
       background: none;
       border: none;
       padding: 0;
@@ -1207,9 +1279,9 @@
     }
 
     .form-status {
-      margin-top: 14px;
-      min-height: 20px;
-      font-size: 13px;
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 12px;
       line-height: 1.6;
       color: var(--ink-2);
     }
@@ -1220,10 +1292,10 @@
 
     .wechat-notice {
       display: none;
-      margin-bottom: 22px;
-      padding: 12px 14px;
+      margin-top: 14px;
+      padding: 10px 12px;
       border: 1px solid var(--line-strong);
-      font-size: 13px;
+      font-size: 12px;
       line-height: 1.6;
       color: var(--ink-2);
     }
@@ -1232,32 +1304,8 @@
       display: block;
     }
 
-    .scope-list {
-      list-style: none;
-      margin-bottom: 28px;
-      display: grid;
-      gap: 10px;
-      font-size: 13px;
-      line-height: 1.6;
-      color: var(--ink-2);
-    }
-
-    .scope-list li {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .scope-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.56);
-      flex: none;
-      transform: translateY(-2px);
-    }
-
     .dl-list {
+      margin-top: 18px;
       border-top: 1px solid var(--line);
     }
 
@@ -1265,19 +1313,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      padding: 20px 0;
+      gap: 14px;
+      padding: 13px 0;
       border-bottom: 1px solid var(--line);
     }
 
     .dl-os {
-      font-size: 16px;
+      font-size: 13px;
       font-weight: 500;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .dl-spec {
-      font-size: 13px;
+      font-size: 11px;
       color: var(--ink-3);
     }
 
@@ -1285,9 +1333,9 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      height: 38px;
-      padding: 0 16px;
-      font-size: 13px;
+      height: 32px;
+      padding: 0 12px;
+      font-size: 12px;
       font-weight: 500;
       white-space: nowrap;
       border-radius: 2px;
@@ -1316,7 +1364,7 @@
 
     .dl-badge {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--ink-2);
       white-space: nowrap;
     }
@@ -1326,30 +1374,10 @@
     }
 
     .dl-footnote {
-      margin-top: 16px;
-      font-size: 12px;
-      line-height: 1.7;
+      margin-top: 12px;
+      font-size: 11px;
+      line-height: 1.65;
       color: var(--ink-3);
-    }
-
-    .footer {
-      border-top: 1px solid var(--line);
-      padding-block: 24px;
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 24px;
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-
-    .footer-brand {
-      font-family: var(--font-mono);
-      letter-spacing: 0.14em;
     }
 
     /* Native 60s Sound-On Concept Film Theater <dialog> */
@@ -1454,17 +1482,6 @@
       .console-readout {
         border-right: none;
         border-bottom: 1px solid var(--line);
-      }
-
-      .access-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .access-col--right {
-        padding-left: 0;
-        padding-top: 38px;
-        border-left: none;
-        border-top: 1px solid var(--line);
       }
     }
 
@@ -1716,14 +1733,18 @@
         display: none;
       }
 
-      .dl-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
+      .beta-body {
+        padding: 18px 18px 20px;
       }
 
-      .dl-btn {
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-beta-btn {
         width: 100%;
+        justify-content: center;
       }
     }
 
@@ -1752,51 +1773,50 @@
         <span class="brand-cn">寰行</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
-        <a href="#hero">极境与分身</a>
-        <a href="#climb">3D 操控与攀登</a>
-        <a href="#access">申请内测</a>
+        <a href="#hero">怎么玩</a>
+        <a href="#climb">体能雪线</a>
       </nav>
-      <a class="nav-cta" href="#access">申请内测</a>
+      <button class="nav-cta" type="button" data-open-beta>申请内测</button>
     </div>
   </header>
 
   <main>
 
     <!-- ============================================================
-         BEAT 1 — Unreachable Real-Earth Extremes × Real-Human Digital Self
+         BLOCK 1 — Product-Action Storytelling Hero (What You Actually DO!)
          ============================================================ -->
-    <section class="hero" id="hero" aria-label="MockLife 真实地球极境与个人数字分身">
+    <section class="hero" id="hero" aria-label="MockLife 真实地球进场体验">
       <div class="hero-stage" id="hero-stage">
         <video
           class="hero-reel is-active"
           data-reel="0"
-          style="--desk-pos: 58% 46%; --mob-pos: 58% 44%;"
-          src="assets_v6/flagship_everest_ladder_1080p.mp4"
-          poster="assets_v6/flagship_everest_ladder_poster.webp"
+          style="--desk-pos: 52% 40%; --mob-pos: 52% 38%;"
+          src="assets_v6/v15_reel_everest_action.mp4"
+          poster="assets_v6/v15_reel_everest_action_poster.webp"
           muted
           playsinline
           preload="auto"
-          aria-label="你的数字分身踏着冰爪跨越珠穆朗玛昆布冰瀑悬空铝梯"></video>
+          aria-label="拿起手机进入真实珠峰，操控你的数字分身亲身走过昆布冰瀑悬空铝梯"></video>
         <video
           class="hero-reel"
           data-reel="1"
-          style="--desk-pos: 54% 48%; --mob-pos: 54% 48%;"
-          src="assets_v6/flagship_orca_divers_1080p.mp4"
-          poster="assets_v6/flagship_orca_divers_poster.webp"
+          style="--desk-pos: 52% 46%; --mob-pos: 52% 46%;"
+          src="assets_v6/v15_reel_orca_swim.mp4"
+          poster="assets_v6/v15_reel_orca_swim_poster.webp"
           muted
           playsinline
           preload="metadata"
-          aria-label="北极深海阳光下，两位真人潜泳者与巨型野生虎鲸母子共游"></video>
+          aria-label="潜入北极深海主动游进，与巨型野生虎鲸母子并肩同游"></video>
         <video
           class="hero-reel"
           data-reel="2"
           style="--desk-pos: 50% 34%; --mob-pos: 50% 32%;"
-          src="assets_v6/flagship_avatar_clean_1080p.mp4"
-          poster="assets_v6/flagship_avatar_clean_poster.webp"
+          src="assets_v6/v15_reel_friends_coop.mp4"
+          poster="assets_v6/v15_reel_friends_coop_poster.webp"
           muted
           playsinline
           preload="metadata"
-          aria-label="在喜马拉雅金色晨曦雪脊上与重要的人并肩同行"></video>
+          aria-label="现实亲友掏出手机一起进场，在珠峰冰梯两端拉绳协作并共登金色雪脊"></video>
         <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
@@ -1804,12 +1824,12 @@
         <div class="hero-copy">
           <div class="hero-coord">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="hero-coord-text">珠穆朗玛昆布冰瀑 · 你的数字分身跨越万丈冰缝</span>
+            <span id="hero-coord-text">手机进场 · 操控你的数字分身亲身跨越珠峰冰梯</span>
           </div>
           <h1 class="hero-title">你的数字分身，<br>步入真实地球。</h1>
-          <p class="hero-lead">同步日常步数与心率，把现实里的每一步，化作数字分身走向珠峰冰瀑与深海极境的真实力量。</p>
+          <p class="hero-lead">拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、与野生虎鲸同游、拉上现实亲友一起闯关登顶。</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#access">申请首批内测</a>
+            <button class="btn-primary" type="button" data-open-beta>申请内测</button>
             <button class="btn-film-link" type="button" data-open-film>
               <span class="play-tri" aria-hidden="true"></span>
               <span>60 秒看懂怎么玩（有声）</span>
@@ -1817,17 +1837,17 @@
           </div>
         </div>
 
-        <div class="hero-rail" role="tablist" aria-label="切换极境场景与分身">
+        <div class="hero-rail" role="tablist" aria-label="切换进场玩法">
           <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
-            <span class="reel-name">珠峰冰瀑</span>
+            <span class="reel-name">进场过冰梯</span>
             <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
-            <span class="reel-name">北极虎鲸</span>
+            <span class="reel-name">潜海游虎鲸</span>
             <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
           </button>
           <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
-            <span class="reel-name">雪脊同行</span>
+            <span class="reel-name">亲友齐进场</span>
             <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
           </button>
         </div>
@@ -1971,102 +1991,92 @@
       </div>
     </section>
 
-    <!-- ============================================================
-         BEAT 3 — Focused Beta Signup & Strictly iOS / Android Entry
-         ============================================================ -->
-    <section class="access-sec" id="access" aria-labelledby="access-heading">
-      <div class="container">
-        <div class="access-grid">
-          <div>
-            <p class="eyebrow">CLOSED BETA · 首批定向内测</p>
-            <h2 class="h2" id="access-heading">预约内测，先一步登顶珠峰</h2>
-            <p class="access-sub">首期定向内测优先开放 iOS TestFlight，Android 适配完成后将按登记顺序第一时间通知。</p>
-
-            <form id="waitlist-form" novalidate>
-              <span class="field-label" id="platform-label">你的手机系统（仅支持 iOS / Android）</span>
-              <div class="seg-group" role="group" aria-labelledby="platform-label">
-                <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
-                <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
-              </div>
-
-              <div class="input-wrap" id="org-wrap" hidden>
-                <label class="field-label" for="waitlist-org">机构或称呼（投资与合作选填）</label>
-                <input
-                  class="line-input"
-                  id="waitlist-org"
-                  name="organization"
-                  type="text"
-                  autocomplete="organization"
-                  placeholder="例如：XX 资本 / 姓名">
-              </div>
-
-              <div class="input-wrap">
-                <label class="field-label" for="waitlist-email">接收内测邀请的常用邮箱</label>
-                <input
-                  class="line-input"
-                  id="waitlist-email"
-                  name="email"
-                  type="email"
-                  inputmode="email"
-                  autocomplete="email"
-                  placeholder="name@example.com"
-                  required>
-              </div>
-
-              <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
-              <button class="partner-toggle" type="button" id="partner-toggle">投资机构或合作交流？点击填写机构信息 →</button>
-              <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
-            </form>
-          </div>
-
-          <div class="access-col--right" id="download">
-            <p class="eyebrow">COHORT ACCESS · 内测内容与客户端</p>
-            <h2 class="h2">首期开放与客户端入口</h2>
-            <p class="access-sub">MockLife 寰行仅面向 iOS 与 Android 移动设备，首期定向内测包含以下体验：</p>
-
-            <ul class="scope-list">
-              <li><span class="scope-dot" aria-hidden="true"></span><span>1:1 真实珠穆朗玛主线首发，深海珊瑚礁、挪威峡湾绝壁等更多地球极境分批上线</span></li>
-              <li><span class="scope-dot" aria-hidden="true"></span><span>同步 Apple 健康步行、骑行与心率数据驱动分身耐力，并支持摇杆实景操控</span></li>
-              <li><span class="scope-dot" aria-hidden="true"></span><span>个人肖像分身生成与亲友多人实时同行随内测批次解锁</span></li>
-            </ul>
-
-            <div class="wechat-notice" id="wechat-notice">
-              微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。
-            </div>
-
-            <div class="dl-list">
-              <div class="dl-row">
-                <div>
-                  <h3 class="dl-os">iOS 客户端</h3>
-                  <p class="dl-spec">iPhone · iOS 17+ · TestFlight 定向分发</p>
-                </div>
-                <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
-                <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
-              </div>
-
-              <div class="dl-row">
-                <div>
-                  <h3 class="dl-os">Android 客户端</h3>
-                  <p class="dl-spec">Android 12+ · 适配排期中</p>
-                </div>
-                <button class="dl-btn" type="button" id="android-download-btn">预约首发通知</button>
-              </div>
-            </div>
-
-            <p class="dl-footnote">已收到邀请邮件的成员，在 iPhone 上直接点击邮件内的 TestFlight 专属链接即可安装。</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
+  <!-- Slim Single Footer Bar (Pure 2-Screen Homepage — Zero Redundant 3rd Section!) -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
-      <span>体能与肖像数据仅在本人明确授权下使用 · iOS &amp; Android</span>
+      <div class="footer-left">
+        <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
+        <span>首批定向内测 · 仅支持 iOS / Android · 体能与肖像数据仅在本人明确授权下使用</span>
+      </div>
+      <button class="footer-beta-btn" type="button" data-open-beta>申请内测 / 下载入口 →</button>
     </div>
   </footer>
+
+  <!-- ONE Unified Beta Signup & iOS / Android Download Dialog (Zero Duplication!) -->
+  <dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-dialog-heading">
+    <div class="theater-bar">
+      <span class="theater-title">MockLife 寰行 · 首批定向内测</span>
+      <button class="theater-close" type="button" id="beta-close">关闭<span class="esc-hint">ESC</span></button>
+    </div>
+    <div class="beta-body">
+      <h2 class="beta-heading" id="beta-dialog-heading">申请内测资格</h2>
+      <p class="beta-sub">登记邮箱获取测试资格；已获资格的成员可直接安装对应客户端。</p>
+
+      <form id="waitlist-form" novalidate>
+        <span class="field-label" id="platform-label">你的手机系统</span>
+        <div class="seg-group" role="group" aria-labelledby="platform-label">
+          <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+          <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
+        </div>
+
+        <div class="input-wrap" id="org-wrap" hidden>
+          <label class="field-label" for="waitlist-org">机构或称呼（投资与合作选填）</label>
+          <input
+            class="line-input"
+            id="waitlist-org"
+            name="organization"
+            type="text"
+            autocomplete="organization"
+            placeholder="例如：XX 资本 / 姓名">
+        </div>
+
+        <div class="input-wrap">
+          <label class="field-label" for="waitlist-email">接收内测邀请的常用邮箱</label>
+          <input
+            class="line-input"
+            id="waitlist-email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="name@example.com"
+            required>
+        </div>
+
+        <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
+        <button class="partner-toggle" type="button" id="partner-toggle">投资机构或合作交流？点击填写机构信息 →</button>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="wechat-notice" id="wechat-notice">
+        微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。
+      </div>
+
+      <div class="dl-list">
+        <div class="dl-row">
+          <div>
+            <h3 class="dl-os">iOS 客户端</h3>
+            <p class="dl-spec">iPhone · iOS 17+ · TestFlight</p>
+          </div>
+          <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
+          <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
+        </div>
+
+        <div class="dl-row">
+          <div>
+            <h3 class="dl-os">Android 客户端</h3>
+            <p class="dl-spec">Android 12+ · 开放后发信通知</p>
+          </div>
+          <button class="dl-btn is-live" type="button" id="android-download-btn" hidden>下载 Android 内测版 →</button>
+          <span class="dl-badge" id="android-badge">适配排期中</span>
+        </div>
+      </div>
+
+      <p class="dl-footnote">首期开放 1:1 珠穆朗玛主线与 Apple 健康体能联动；虎鲸深海、亲友同行与更多极境随内测批次解锁。</p>
+    </div>
+  </dialog>
 
   <!-- Native Full-Viewport Cinema Dialog for 60s Sound-On Concept Film -->
   <dialog class="theater-dialog" id="film-dialog" aria-label="MockLife 品牌概念片《借我站一下》">
@@ -2096,9 +2106,9 @@
     };
 
     const REELS = [
-      { coord: '珠穆朗玛昆布冰瀑 · 你的数字分身跨越万丈冰缝', dur: 6.00, rate: 0.90 },
-      { coord: '挪威北极圈 · 与野生虎鲸深海同游（远期生态路线）', dur: 4.00, rate: 0.78 },
-      { coord: '喜马拉雅金色雪脊 · 后续批次支持亲友并肩同行', dur: 3.29, rate: 0.76 }
+      { coord: '手机进场 · 操控你的数字分身亲身跨越珠峰冰梯', dur: 6.83, rate: 0.94 },
+      { coord: '潜入深海 · 主动游近野生虎鲸并肩同游（远期路线）', dur: 6.46, rate: 0.92 },
+      { coord: '亲友齐进场 · 拉绳协助过梯、并肩登顶金色雪脊', dur: 6.83, rate: 0.94 }
     ];
 
     /* ------------------------------------------------------------
@@ -3190,8 +3200,39 @@
     }
 
     /* ------------------------------------------------------------
-       5. Beat 3 — Focused Beta Signup & Strictly iOS / Android Entry
+       5. Single Unified Beta Dialog & Strictly iOS / Android Entry
        ------------------------------------------------------------ */
+    const betaDialog = document.getElementById('beta-dialog');
+    const betaClose = document.getElementById('beta-close');
+    const openBetaBtns = document.querySelectorAll('[data-open-beta]');
+
+    const openBetaDialog = () => {
+      if (!betaDialog) return;
+      dialogOpen = true;
+      reelVideos.forEach((v) => v.pause());
+      if (typeof betaDialog.showModal === 'function') {
+        if (!betaDialog.open) betaDialog.showModal();
+      } else {
+        betaDialog.setAttribute('open', '');
+      }
+      if (emailInput) window.setTimeout(() => emailInput.focus(), 60);
+    };
+
+    const closeBetaDialog = () => {
+      if (!betaDialog) return;
+      if (betaDialog.open && typeof betaDialog.close === 'function') betaDialog.close();
+      else betaDialog.removeAttribute('open');
+      dialogOpen = false;
+      if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.92);
+    };
+
+    openBetaBtns.forEach((btn) => btn.addEventListener('click', openBetaDialog));
+    if (betaClose) betaClose.addEventListener('click', closeBetaDialog);
+    if (betaDialog) {
+      betaDialog.addEventListener('cancel', (e) => { e.preventDefault(); closeBetaDialog(); });
+      betaDialog.addEventListener('click', (e) => { if (e.target === betaDialog) closeBetaDialog(); });
+    }
+
     const ua = navigator.userAgent || '';
     let selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios';
     let isPartnerMode = false;
@@ -3242,25 +3283,11 @@
     }
 
     const androidBtn = document.getElementById('android-download-btn');
-    if (androidBtn) {
-      if (BETA_CONFIG.androidUrl) {
-        androidBtn.textContent = '下载 Android 内测版 →';
-        androidBtn.classList.add('is-live');
-        androidBtn.addEventListener('click', () => window.open(BETA_CONFIG.androidUrl, '_blank', 'noopener,noreferrer'));
-      } else {
-        androidBtn.addEventListener('click', () => {
-          selectedPlatform = 'android';
-          syncPlatforms();
-          if (emailInput) {
-            emailInput.focus({ preventScroll: false });
-            emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
-          if (statusEl) {
-            statusEl.classList.remove('is-error');
-            statusEl.textContent = '已切换至 Android 登记，适配开放首日将发信通知。';
-          }
-        });
-      }
+    const androidBadge = document.getElementById('android-badge');
+    if (BETA_CONFIG.androidUrl && androidBtn) {
+      androidBtn.hidden = false;
+      if (androidBadge) androidBadge.hidden = true;
+      androidBtn.addEventListener('click', () => window.open(BETA_CONFIG.androidUrl, '_blank', 'noopener,noreferrer'));
     }
 
     if (form) {
