@@ -1,1284 +1,1166 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#030407" />
-  <meta name="description" content="MockLife 寰行：连接真实体能与个人数字分身，在 iOS 与 Android 步入可亲手操控的真实地球 3D 世界。" />
-  <link rel="icon" href="data:," />
-  <title>MockLife 寰行 · 步入真实地球 3D 世界</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>MockLife 寰行 — 你的数字分身，步入真实地球</title>
+  <meta name="description" content="MockLife 寰行连接真实体能与个人数字分身，在移动端亲手攀登珠穆朗玛、潜行北极海域与骑行多洛米蒂。首期定向内测优先开放 iOS，Android 适配排期中。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MockLife 寰行 — 你的数字分身，步入真实地球">
+  <meta property="og:description" content="连接真实体能与个人数字分身，在移动端亲手探索真实世界。首批定向内测申请开放中。">
+  <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/flagship_everest_poster.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets_v6/flagship_everest_poster.webp">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    [hidden] { display: none !important; }
-
     :root {
-      color-scheme: dark;
-      --bg: #030407;
-      --surface: rgba(12, 14, 20, 0.74);
-      --surface-solid: #0b0d13;
-      --surface-hover: rgba(22, 26, 36, 0.86);
-      --ink: #f5f7fa;
-      --sub: rgba(245, 247, 250, 0.78);
-      --dim: rgba(245, 247, 250, 0.56);
-      --line: rgba(255, 255, 255, 0.13);
-      --line-strong: rgba(255, 255, 255, 0.34);
-      --accent-rgb: 120, 210, 255;
-
-      --font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif;
-      --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-
-      --t-h2: clamp(28px, 3.3vw, 46px);
-      --t-body: 15.5px;
-      --t-sm: 13px;
-
-      --pad-x: clamp(20px, 4.4vw, 56px);
-      --max-w: 1240px;
+      --bg: #000000;
+      --bg-darkroom: #08080A;
+      --ink: #FFFFFF;
+      --ink-2: rgba(255, 255, 255, 0.74);
+      --ink-3: rgba(255, 255, 255, 0.46);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --vermilion: #D9381E;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 60px;
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 4.5vw, 64px);
     }
 
-    html, body {
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
       background: var(--bg);
       color: var(--ink);
       font-family: var(--font-sans);
-      font-size: var(--t-body);
-      line-height: 1.62;
+      font-size: 16px;
+      line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
       scroll-behavior: smooth;
     }
 
-    .serif { font-family: var(--font-serif); }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    img, video {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     :focus-visible {
-      outline: 2px solid rgba(255, 255, 255, 0.88);
+      outline: 1px solid var(--ink);
       outline-offset: 3px;
     }
 
-    /* Subtle procedural OLED film grain to prevent gradient banding */
-    .film-grain {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      pointer-events: none;
-      opacity: 0.024;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* =========================================================================
-       NAVIGATION: FRAMELESS OVER HERO -> MORPHS TO FLOATING GLASS CAPSULE
-       ========================================================================= */
-    .nav-shell {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 50;
-      padding: max(16px, env(safe-area-inset-top)) var(--pad-x) 0;
-      display: flex;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .top-nav {
+    .container {
       width: 100%;
-      max-width: 1440px;
-      padding: 10px 4px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      background-color: transparent;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* ------------------------------------------------------------
+       Flush Architectural Top Bar
+       ------------------------------------------------------------ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema);
+    }
+
+    .nav.is-scrolled {
+      background: rgba(0, 0, 0, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      pointer-events: auto;
-      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
-      transition: max-width 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-                  padding 0.42s cubic-bezier(0.16, 1, 0.3, 1),
-                  background-color 0.35s ease,
-                  border-color 0.35s ease,
-                  box-shadow 0.35s ease,
-                  backdrop-filter 0.35s ease;
-    }
-    .top-nav.scrolled {
-      max-width: 780px;
-      padding: 9px 18px 9px 14px;
-      background-color: rgba(10, 12, 18, 0.74);
-      border-color: rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      text-shadow: none;
+      gap: 24px;
     }
 
-    .wordmark {
+    .brand {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--ink);
-      font-size: var(--t-sm);
+      gap: 12px;
+      letter-spacing: 0.18em;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
       white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
     }
-    .wordmark img {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      object-fit: cover;
-      flex-shrink: 0;
+
+    .brand-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.34);
     }
-    .wordmark em {
-      font-style: normal;
+
+    .brand-cn {
+      letter-spacing: 0.22em;
       font-weight: 400;
-      opacity: 0.76;
-      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.84);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: clamp(16px, 2.2vw, 28px);
-    }
-    .nav-links a,
-    .nav-links button {
-      background: none;
-      border: 0;
+      gap: 32px;
+      font-size: 13px;
       color: rgba(255, 255, 255, 0.86);
-      text-decoration: none;
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      font-weight: 400;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: color 0.2s ease;
-    }
-    .nav-links a:hover,
-    .nav-links button:hover { color: #ffffff; }
-
-    /* =========================================================================
-       BEAT 1: GPU WEBGL PORTAL-WARP CINEMA HERO (SCROLL-CONTRACTING SLAB)
-       ========================================================================= */
-    .hero-wrap {
-      position: relative;
-      width: 100%;
-      height: 100svh;
-      min-height: 640px;
-      background: var(--bg);
-      overflow: clip;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
     }
 
-    .hero {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #030407;
-      will-change: transform, border-radius;
-      transform-origin: center center;
+    .nav-links a {
+      transition: color 0.2s ease, opacity 0.2s ease;
     }
 
-    /* Hidden source video bank feeding WebGL VideoTextures (also serves as graceful fallback) */
-    .hero-video-bank {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .hero-video-bank video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.7s ease;
-    }
-    .hero.no-webgl .hero-video-bank video.active { opacity: 1; }
-
-    /* GPU Full-Bleed Portal-Warp WebGL Canvas */
-    #hero-gl {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      cursor: crosshair;
+    .nav-links a:hover {
+      color: var(--ink);
     }
 
-    /* Specular bezel that fades in smoothly during scroll portal contraction */
-    .hero-bezel {
-      position: absolute;
-      inset: 0;
-      z-index: 9;
-      pointer-events: none;
-      border-radius: inherit;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
-      opacity: 0;
-    }
-
-    /* Minimal spatial corner hairlines & optical vignette */
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 4;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, rgba(3, 4, 7, 0.56) 0%, rgba(3, 4, 7, 0.14) 18%, rgba(3, 4, 7, 0) 34%, rgba(3, 4, 7, 0) 50%, rgba(3, 4, 7, 0.88) 100%),
-        radial-gradient(ellipse 74% 58% at 14% 90%, rgba(3, 4, 7, 0.70) 0%, rgba(3, 4, 7, 0) 76%);
-    }
-
-    .hero-reticle {
-      position: absolute;
-      inset: clamp(18px, 3vw, 34px);
-      z-index: 5;
-      pointer-events: none;
-    }
-    .hero-reticle::before,
-    .hero-reticle::after {
-      content: "";
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border-color: rgba(255, 255, 255, 0.22);
-      border-style: solid;
-    }
-    .hero-reticle::before { top: 52px; left: 0; border-width: 1px 0 0 1px; }
-    .hero-reticle::after  { top: 52px; right: 0; border-width: 1px 1px 0 0; }
-
-    /* Top-right rolling spatial altimeter */
-    .altimeter {
-      position: absolute;
-      top: max(76px, calc(env(safe-area-inset-top) + 60px));
-      right: var(--pad-x);
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-      pointer-events: none;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.78);
-    }
-    .alt-val {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 15px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      color: rgba(255, 255, 255, 0.92);
-    }
-    .alt-coord {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: var(--t-sm);
-      color: rgba(255, 255, 255, 0.58);
-      letter-spacing: 0.04em;
-    }
-
-    /* Hero Bottom Manifesto & Kinetic 3-Reel Switcher */
-    .hero-bottom {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      z-index: 10;
-      padding: 0 var(--pad-x) max(34px, env(safe-area-inset-bottom));
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 36px;
-      will-change: transform, opacity;
-    }
-
-    .manifesto { max-width: 680px; }
-    .manifesto h1 {
-      font-size: clamp(38px, 5.2vw, 72px);
-      font-weight: 400;
-      line-height: 1.07;
-      letter-spacing: -0.024em;
-      color: #ffffff;
-      text-wrap: balance;
-      text-shadow: 0 8px 40px rgba(0, 0, 0, 0.56);
-    }
-
-    /* Masked line reveal animation */
-    .h1-mask {
-      display: block;
-      overflow: hidden;
-      padding-bottom: 0.06em;
-    }
-    .h1-inner {
-      display: block;
-      transform: translate3d(0, 0, 0);
-      opacity: 1;
-      transition: transform 0.62s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.42s ease;
-    }
-    .h1-inner.leaving {
-      transform: translate3d(0, -108%, 0);
-      opacity: 0;
-      transition: transform 0.24s cubic-bezier(0.55, 0, 1, 0.45), opacity 0.2s ease;
-    }
-    .h1-inner.entering {
-      transform: translate3d(0, 110%, 0);
-      opacity: 0;
-      transition: none;
-    }
-
-    .manifesto p {
-      margin-top: 12px;
-      font-size: var(--t-body);
-      font-weight: 300;
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.88);
-      max-width: 500px;
-      text-wrap: balance;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.78);
-      transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .manifesto p.leaving { opacity: 0; transform: translate3d(0, -10px, 0); }
-
-    .cta-row {
-      margin-top: 24px;
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    /* Magnetic White Pill CTA */
-    .btn-primary {
-      position: relative;
-      overflow: hidden;
-      border: 0;
-      background: #ffffff;
-      color: #030407;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: var(--t-body);
-      font-weight: 500;
-      line-height: 1.2;
-      cursor: pointer;
-      text-decoration: none;
+    .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 46px;
-      white-space: nowrap;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, box-shadow 0.25s ease;
-    }
-    .btn-primary::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(var(--accent-rgb), 0.35) 50%, transparent 75%);
-      transform: translateX(-120%);
-      transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .btn-primary:hover::after { transform: translateX(120%); }
-    .btn-primary:hover { box-shadow: 0 14px 36px rgba(var(--accent-rgb), 0.28); }
-    .btn-primary .arrow { display: inline-block; transition: transform 0.22s ease; }
-    .btn-primary:hover .arrow { transform: translateX(4px); }
-
-    .link-ghost {
-      background: none;
-      border: 0;
-      color: rgba(255, 255, 255, 0.88);
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      font-weight: 400;
-      cursor: pointer;
-      text-decoration: none;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.38);
-      white-space: nowrap;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-    .link-ghost:hover { color: #ffffff; border-bottom-color: #ffffff; }
-
-    /* Hero 3-Reel Kinetic Switcher */
-    .reel-col {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-    .reel-note {
-      font-size: var(--t-sm);
-      color: rgba(255, 255, 255, 0.56);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.82);
-    }
-    .reel-nav {
-      display: flex;
-      align-items: flex-end;
-      gap: 18px;
-    }
-    .r-step {
-      background: none;
-      border: 0;
-      padding: 8px 0 0;
-      cursor: pointer;
-      text-align: left;
-      width: clamp(96px, 9vw, 130px);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      color: rgba(255, 255, 255, 0.46);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.84);
-      transition: color 0.22s ease;
-    }
-    .r-step:hover { color: rgba(255, 255, 255, 0.84); }
-    .r-step.active { color: #ffffff; }
-    .r-lbl {
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      font-weight: 400;
-      white-space: nowrap;
-    }
-    .r-step.active .r-lbl { font-weight: 500; }
-    .r-bar {
-      width: 100%;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.22);
-      overflow: hidden;
-      border-radius: 2px;
-    }
-    .r-fill {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #ffffff, rgba(var(--accent-rgb), 1));
-    }
-
-    /* =========================================================================
-       BEAT 2: 3D TITANIUM HARDWARE + 5 REAL MOVING LIVE-APP GAMEPLAY CLIPS
-       ========================================================================= */
-    .editorial {
-      position: relative;
-      background: var(--bg);
-      color: var(--ink);
-    }
-
-    .live-stage-sec {
-      position: relative;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: clamp(88px, 9.2vw, 120px) var(--pad-x) 0;
-      scroll-margin-top: 76px;
-    }
-
-    /* World-reactive atmospheric radial aura behind the titanium phone */
-    .stage-aura {
-      position: absolute;
-      top: 16%;
-      left: 50%;
-      width: min(980px, 110vw);
-      height: 540px;
-      transform: translateX(-50%);
-      background: radial-gradient(ellipse 62% 54% at 50% 48%, rgba(var(--accent-rgb), 0.18) 0%, rgba(var(--accent-rgb), 0.05) 45%, transparent 72%);
-      filter: blur(28px);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.75s ease;
-    }
-
-    .sec-head {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: clamp(28px, 3.6vw, 42px);
-    }
-    .sec-head-copy { max-width: 620px; }
-    .sec-head h2 {
-      font-size: var(--t-h2);
-      font-weight: 400;
-      line-height: 1.14;
-      letter-spacing: -0.022em;
-      text-wrap: balance;
-    }
-    .sec-head p {
-      margin-top: 10px;
-      font-size: var(--t-body);
-      font-weight: 300;
-      color: var(--sub);
-    }
-
-    .live-meta-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 4px;
-      font-size: var(--t-sm);
-      color: var(--dim);
-    }
-    .live-meta-right strong {
+      height: 34px;
+      padding: 0 16px;
+      font-size: 12px;
       font-weight: 500;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.24);
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    /* Interactive 3D Perspective Titanium Hardware Stage */
-    .hardware-arena {
-      position: relative;
-      z-index: 2;
-      perspective: 1450px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 6px 0 18px;
-      touch-action: pan-y;
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
     }
 
-    .titanium-device {
-      position: relative;
-      width: min(980px, 100%);
-      aspect-ratio: 16 / 9;
-      border-radius: 30px;
-      padding: 11px;
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.34) 0%, rgba(165, 175, 195, 0.14) 24%, rgba(45, 50, 62, 0.55) 52%, rgba(255, 255, 255, 0.24) 100%);
-      box-shadow:
-        0 40px 96px rgba(0, 0, 0, 0.78),
-        0 0 0 1px rgba(255, 255, 255, 0.16),
-        0 0 70px rgba(var(--accent-rgb), 0.14);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: box-shadow 0.65s ease;
-    }
-
-    /* Subtle side metallic hardware keys */
-    .titanium-device::before,
-    .titanium-device::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      height: 3px;
-      border-radius: 3px;
-      background: linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.45), rgba(255,255,255,0.12));
-      pointer-events: none;
-    }
-    .titanium-device::before { top: -3px; width: 92px; left: 26%; }
-    .titanium-device::after  { bottom: -3px; width: 68px; left: 74%; }
-
-    .device-inner {
+    /* ------------------------------------------------------------
+       ACT I — Full-Bleed Native 1080p Cinema Hero
+       ------------------------------------------------------------ */
+    .hero {
       position: relative;
       width: 100%;
-      height: 100%;
-      border-radius: 21px;
+      min-height: 100svh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       overflow: hidden;
-      background: #050609;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
     }
 
-    /* Minimal landscape Dynamic Island */
-    .dynamic-island {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 11px;
-      height: 76px;
-      border-radius: 999px;
-      background: #030407;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-      z-index: 6;
-      pointer-events: none;
-    }
-
-    /* Live moving video layers with GPU Optical Iris Expansion on switch */
-    .live-layer {
+    .hero-stage {
       position: absolute;
       inset: 0;
-      z-index: 1;
-      opacity: 0;
-      pointer-events: none;
-      clip-path: circle(0% at 50% 50%);
-      transform: scale(1.05);
+      overflow: hidden;
+      background: #000000;
     }
-    .live-layer.prev {
-      z-index: 2;
-      opacity: 1;
-      clip-path: circle(145% at 50% 50%);
-      transform: scale(1);
-    }
-    .live-layer.active {
-      z-index: 3;
-      opacity: 1;
-      pointer-events: auto;
-      clip-path: circle(145% at 50% 50%);
-      transform: scale(1);
-      transition: clip-path 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .live-layer video {
+
+    .hero-reel {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      object-position: var(--desk-pos, 50% 50%);
+      opacity: 0;
+      transform: scale(1.032);
+      transition: opacity 0.78s var(--ease-cinema), transform 5.6s var(--ease-cinema);
+      will-change: opacity, transform;
+      pointer-events: none;
     }
 
-    /* Dynamic specular OLED glass reflection sweep */
-    .glass-sheen {
+    .hero-reel.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    /* Disciplined edge-only cinema scrim guaranteeing AAA contrast over bright water/guardrails/snow */
+    .hero-scrim {
       position: absolute;
       inset: 0;
-      z-index: 5;
+      z-index: 3;
       pointer-events: none;
       background:
-        radial-gradient(480px circle at var(--gx, 32%) var(--gy, 22%), rgba(255, 255, 255, 0.14), transparent 62%),
-        linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.07) 49%, transparent 64%);
-      mix-blend-mode: screen;
+        linear-gradient(180deg, rgba(0, 0, 0, 0.66) 0%, rgba(0, 0, 0, 0.24) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.14) 58%, rgba(0, 0, 0, 0.88) 100%),
+        radial-gradient(ellipse 72% 62% at 14% 88%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.34) 50%, rgba(0, 0, 0, 0) 100%);
     }
 
-    /* Floating Spatial Telemetry Wing cleanly anchored below-right of titanium hardware */
-    .spatial-wing {
+    .hero-content {
       position: relative;
-      z-index: 8;
-      width: min(980px, 100%);
+      z-index: 5;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: calc(var(--nav-h) + 32px) var(--pad-x) clamp(32px, 5vh, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-coord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.78);
+      margin-bottom: 18px;
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      flex: none;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.9vw, 66px);
+      font-weight: 500;
+      line-height: 1.09;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.52);
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.68;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 500px;
+      margin-bottom: 28px;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 26px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-cinema);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .btn-film-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      border: none;
+      padding: 10px 0;
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.92);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.44);
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-film-link:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .play-tri {
+      width: 0;
+      height: 0;
+      border-top: 4.5px solid transparent;
+      border-bottom: 4.5px solid transparent;
+      border-left: 7px solid currentColor;
+      flex: none;
+    }
+
+    /* Bottom-right architectural chapter switcher (ONLY active track fills) */
+    .hero-rail {
+      display: flex;
+      align-items: flex-end;
+      gap: 22px;
+      min-width: 340px;
+    }
+
+    .reel-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0 0 12px 0;
+      cursor: pointer;
+      position: relative;
+      color: rgba(255, 255, 255, 0.72);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.78);
+      transition: color 0.25s ease;
+    }
+
+    .reel-btn:hover,
+    .reel-btn.is-active {
+      color: var(--ink);
+    }
+
+    .reel-idx {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      margin-bottom: 4px;
+    }
+
+    .reel-name {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .reel-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .reel-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* ------------------------------------------------------------
+       Shared Section Cadence
+       ------------------------------------------------------------ */
+    .section {
+      padding-block: clamp(72px, 8.5vw, 120px);
+      border-top: 1px solid var(--line);
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .section--darkroom {
+      background: var(--bg-darkroom);
+      padding-block: clamp(64px, 6.5vw, 88px);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-3);
+      margin-bottom: 16px;
+    }
+
+    .h2 {
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.024em;
+      color: var(--ink);
+    }
+
+    .h2--quote-hang {
+      margin-left: -0.45em;
+    }
+
+    .body-copy {
+      font-size: 15px;
+      line-height: 1.78;
+      color: var(--ink-2);
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.65s var(--ease-cinema), transform 0.65s var(--ease-cinema);
+    }
+
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js-ready .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ------------------------------------------------------------
+       ACT II — Real Human & My Digital Self
+       ------------------------------------------------------------ */
+    .avatar-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: clamp(24px, 5vw, 80px);
+      align-items: end;
+      margin-bottom: clamp(40px, 5.5vw, 64px);
+    }
+
+    .cinema-plate {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #0A0A0C;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cinema-plate video,
+    .cinema-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .plate-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 14px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .plate-meta-tag {
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      color: var(--ink-3);
+      white-space: nowrap;
+    }
+
+    .diptych {
+      margin-top: clamp(44px, 6vw, 76px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 36px);
+    }
+
+    .diptych-frame {
+      aspect-ratio: 16 / 9;
+      background: #0A0A0C;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .diptych-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .diptych-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      margin-bottom: 8px;
+    }
+
+    .diptych-title {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+
+    .diptych-text {
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .pillars {
+      margin-top: clamp(48px, 6vw, 80px);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(24px, 4vw, 48px);
+    }
+
+    .pillar {
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+    }
+
+    .pillar-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-3);
+      margin-bottom: 12px;
+    }
+
+    .pillar-title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    .pillar-desc {
+      font-size: 14px;
+      line-height: 1.74;
+      color: var(--ink-2);
+    }
+
+    /* ------------------------------------------------------------
+       ACT III — 60-Second Sound-On Concept Film Theater (Strict 16:9)
+       ------------------------------------------------------------ */
+    .film-shell {
+      max-width: min(100%, calc(min(62svh, 580px) * 16 / 9));
+      margin-inline: auto;
+    }
+
+    .film-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px 24px;
+      margin-bottom: clamp(24px, 3vw, 34px);
+    }
+
+    .film-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: var(--ink-3);
+    }
+
+    .film-poster-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      padding: 0;
+      border: none;
+      background: #000000;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .film-poster-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-cinema), opacity 0.35s ease;
+      opacity: 0.95;
+    }
+
+    .film-poster-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.08) 46%, rgba(0, 0, 0, 0.28) 100%);
+    }
+
+    .film-play-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.84);
+      background: rgba(0, 0, 0, 0.44);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s var(--ease-cinema), background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .film-poster-btn:hover img {
+        transform: scale(1.018);
+        opacity: 0.88;
+      }
+
+      .film-poster-btn:hover .film-play-ring {
+        transform: scale(1.06);
+        background: var(--ink);
+        border-color: var(--ink);
+        color: var(--bg);
+      }
+    }
+
+    .film-play-ring .play-tri {
+      border-top-width: 7px;
+      border-bottom-width: 7px;
+      border-left-width: 12px;
+      margin-left: 3px;
+    }
+
+    .film-note {
       margin-top: 14px;
-      background: rgba(10, 12, 18, 0.72);
-      backdrop-filter: blur(18px) saturate(145%);
-      -webkit-backdrop-filter: blur(18px) saturate(145%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    /* Native Full-Viewport Theater <dialog> (Never clips on 720p/768p laptops!) */
+    dialog.theater-dialog {
+      width: min(1120px, 94vw, calc((90svh - 58px) * 16 / 9));
+      max-width: none;
+      max-height: 92svh;
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--line);
+      background: #000000;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    dialog.theater-dialog[open] {
+      display: flex;
+      flex-direction: column;
+    }
+
+    dialog.theater-dialog::backdrop {
+      background: rgba(0, 0, 0, 0.94);
+    }
+
+    .theater-bar {
+      flex: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
     }
-    .wing-copy {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
+
+    .theater-title {
+      color: var(--ink-2);
+      letter-spacing: 0.03em;
     }
-    .wing-copy strong {
-      font-size: var(--t-sm);
-      font-weight: 500;
-      color: #ffffff;
-      line-height: 1.25;
-    }
-    .wing-copy span {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.25;
-    }
-    .wing-btn {
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border-radius: 999px;
-      padding: 6px 12px;
-      min-height: 32px;
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
+
+    .theater-close {
+      background: none;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      padding: 6px 14px;
+      font-size: 12px;
+      letter-spacing: 0.06em;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-    .wing-btn:hover { background: rgba(255, 255, 255, 0.20); border-color: #ffffff; }
-
-    /* 5-Scene Living Motion Filmstrip */
-    .filmstrip {
-      position: relative;
-      z-index: 2;
-      margin-top: 22px;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      transition: background 0.2s ease, color 0.2s ease;
     }
 
-    .scene-tile {
-      position: relative;
-      background: var(--surface-solid);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      overflow: hidden;
-      padding: 0;
-      text-align: left;
-      cursor: pointer;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.25s ease,
-                  box-shadow 0.3s ease;
-    }
-    .scene-tile:hover {
-      transform: translateY(-4px);
-      border-color: rgba(255, 255, 255, 0.34);
-    }
-    .scene-tile[aria-selected="true"] {
-      border-color: rgba(var(--accent-rgb), 0.72);
-      box-shadow: 0 12px 32px rgba(var(--accent-rgb), 0.16);
+    .theater-close:hover {
+      background: var(--ink);
+      color: var(--bg);
     }
 
-    .tile-media {
-      position: relative;
+    .esc-hint {
+      opacity: 0.56;
+      margin-left: 4px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .theater-video-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
       width: 100%;
       aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #07090e;
+      background: #000000;
     }
-    .tile-media img,
-    .tile-media video {
-      position: absolute;
-      inset: 0;
+
+    .theater-video-wrap video {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .tile-media video {
-      opacity: 0;
-      transition: opacity 0.25s ease;
-    }
-    .scene-tile.previewing .tile-media video { opacity: 1; }
-
-    .tile-meta {
-      padding: 11px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .tile-meta strong {
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      font-weight: 500;
-      color: var(--sub);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: color 0.2s ease;
-    }
-    .scene-tile[aria-selected="true"] .tile-meta strong,
-    .scene-tile:hover .tile-meta strong { color: #ffffff; }
-    .tile-meta span {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: var(--t-sm);
-      color: var(--dim);
-    }
-    .tile-progress {
-      position: absolute;
-      left: 0; right: 0; bottom: 0;
-      height: 2px;
-      background: rgba(255, 255, 255, 0.08);
-    }
-    .tile-progress i {
-      display: block;
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #ffffff, rgba(var(--accent-rgb), 1));
+      object-fit: contain;
+      background: #000000;
     }
 
-    /* Compact 3-point avatar narrative hairline strip below filmstrip */
-    .avatar-strip {
-      position: relative;
-      z-index: 2;
-      margin-top: 26px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line);
+    /* ------------------------------------------------------------
+       ACT IV — Strictly iOS & Android Beta Access & Client Guide
+       ------------------------------------------------------------ */
+    .access-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(18px, 3vw, 36px);
-    }
-    .av-point {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .av-point strong {
-      font-size: var(--t-body);
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .av-point span {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.5;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
     }
 
-    .scope-line {
-      position: relative;
-      z-index: 2;
-      margin-top: 18px;
-      font-size: var(--t-sm);
-      color: var(--dim);
-      font-weight: 300;
+    .access-col--right {
+      padding-left: clamp(0px, 4vw, 56px);
+      border-left: 1px solid var(--line);
     }
 
-    /* =========================================================================
-       BEAT 3: REAL 1:1 3D EVEREST CONTOUR CANVAS + iOS & ANDROID BETA HUB
-       ========================================================================= */
-    .beta-wrap {
-      position: relative;
-      margin-top: clamp(72px, 9vw, 116px);
-      border-top: 1px solid var(--line);
-      overflow: clip;
-    }
-
-    /* Ambient real 1:1 16-bit 3D Everest DEM Topographic Canvas */
-    #dem-gl {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-      opacity: 0.72;
-      pointer-events: none;
-    }
-
-    .beta-hub {
-      position: relative;
-      z-index: 2;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: clamp(60px, 7.5vw, 96px) var(--pad-x) clamp(56px, 7vw, 84px);
-      display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
-      gap: clamp(28px, 4.4vw, 56px);
-      align-items: stretch;
-      scroll-margin-top: 64px;
-    }
-
-    .hub-panel {
-      background: rgba(9, 11, 17, 0.72);
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 20px;
-      padding: clamp(26px, 3.4vw, 40px);
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .waitlist-pane h2 {
-      font-size: var(--t-h2);
-      font-weight: 400;
-      line-height: 1.14;
-      letter-spacing: -0.02em;
-    }
-    .waitlist-pane > div > p {
-      margin-top: 10px;
-      font-size: var(--t-body);
-      font-weight: 300;
-      color: var(--sub);
+    .access-sub {
+      margin-top: 14px;
+      margin-bottom: 32px;
+      font-size: 14px;
+      line-height: 1.72;
+      color: var(--ink-2);
       max-width: 440px;
     }
 
-    /* Liquid Spring-Sliding 2-Platform Segmented Control (iOS | Android ONLY) */
-    .platform-seg {
-      position: relative;
-      margin-top: 26px;
+    /* Preserves proper iOS / Android casing */
+    .field-label {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      color: var(--ink-3);
+      margin-bottom: 10px;
+    }
+
+    .seg-group {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      width: min(280px, 100%);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 4px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      margin-bottom: 24px;
     }
-    .seg-thumb {
-      position: absolute;
-      top: 4px;
-      left: 4px;
-      bottom: 4px;
-      width: calc(50% - 4px);
-      border-radius: 999px;
-      background: #ffffff;
-      box-shadow: 0 4px 16px rgba(255, 255, 255, 0.22);
-      transform: translateX(0%);
-      transition: transform 0.36s cubic-bezier(0.34, 1.45, 0.64, 1);
-      pointer-events: none;
-    }
-    .platform-seg[data-active="android"] .seg-thumb {
-      transform: translateX(100%);
-    }
-    .plat-btn {
-      position: relative;
-      z-index: 1;
+
+    .seg-btn {
+      height: 44px;
       background: transparent;
-      border: 0;
-      border-radius: 999px;
-      color: var(--sub);
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
+      border: none;
+      font-size: 13px;
       font-weight: 500;
-      padding: 9px 14px;
-      min-height: 38px;
+      letter-spacing: 0.02em;
+      color: var(--ink-2);
       cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .input-wrap {
+      margin-bottom: 24px;
+    }
+
+    .input-wrap[hidden] {
+      display: none;
+    }
+
+    /* 16px prevents iOS Safari automatic viewport zoom on focus */
+    .line-input {
+      width: 100%;
+      height: 46px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-strong);
+      border-radius: 0;
+      font-size: 16px;
+      color: var(--ink);
+      padding: 0 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .line-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-bottom-color: var(--ink);
+    }
+
+    .form-submit {
+      width: 100%;
+      height: 48px;
+      margin-top: 4px;
+    }
+
+    .form-status {
+      margin-top: 16px;
+      min-height: 22px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-2);
+    }
+
+    .form-status.is-error {
+      color: #FF7A66;
+    }
+
+    .wechat-notice {
+      display: none;
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      border: 1px solid var(--line-strong);
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wechat-notice.is-visible {
+      display: block;
+    }
+
+    .dl-list {
+      border-top: 1px solid var(--line);
+    }
+
+    .dl-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .dl-row-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .dl-os {
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+
+    .dl-spec {
+      font-size: 13px;
+      color: var(--ink-3);
+    }
+
+    .dl-steps {
+      list-style: none;
+      margin-top: 16px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .dl-steps li {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dl-step-n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-3);
+      padding-top: 2px;
+      flex: none;
+    }
+
+    .dl-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: color 0.24s ease;
-    }
-    .plat-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
-    .plat-btn[aria-checked="true"] { color: #030407; }
-
-    /* Pointer-Spotlight Capsule Email Bar */
-    .email-bar {
-      position: relative;
-      margin-top: 16px;
-      max-width: 480px;
-      display: flex;
-      align-items: center;
-      background: rgba(5, 7, 11, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 999px;
-      padding: 4px 4px 4px 20px;
-      gap: 8px;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .email-bar:focus-within,
-    .email-bar.pulse {
-      border-color: rgba(var(--accent-rgb), 0.78);
-      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
-    }
-    .email-bar input {
-      flex: 1;
-      min-width: 0;
-      background: transparent;
-      border: 0;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: var(--t-body);
-      padding: 10px 0;
-      outline: none;
-    }
-    .email-bar input::placeholder { color: rgba(255, 255, 255, 0.40); }
-    .email-bar .btn-primary {
-      min-height: 44px;
-      padding: 10px 22px;
-      flex-shrink: 0;
-    }
-
-    .waitlist-done {
-      margin-top: 22px;
-      border-top: 1px solid var(--line);
-      padding-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .waitlist-done strong {
-      font-size: var(--t-body);
-      font-weight: 500;
-      color: #ffffff;
-    }
-    .waitlist-done p {
-      font-size: var(--t-sm);
-      color: var(--sub);
-      line-height: 1.6;
-    }
-
-    .partner-line {
-      margin-top: 22px;
-      font-size: var(--t-sm);
-      color: var(--dim);
-    }
-    .partner-line a {
-      color: var(--sub);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.32);
-    }
-
-    /* Right Pane: Strictly iOS & Android Approved Beta Download Dock */
-    .download-pane { scroll-margin-top: 76px; }
-    .download-pane h3 {
-      font-size: clamp(22px, 2.2vw, 28px);
-      font-weight: 400;
-      line-height: 1.22;
-      color: #ffffff;
-    }
-    .download-pane > div > p {
-      margin-top: 8px;
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-    }
-
-    .wx-tip {
-      margin-top: 14px;
-      padding: 10px 14px;
-      border: 1px solid rgba(var(--accent-rgb), 0.42);
-      border-radius: 10px;
-      background: rgba(var(--accent-rgb), 0.08);
-      font-size: var(--t-sm);
-      color: var(--ink);
-      line-height: 1.5;
-    }
-
-    .client-list {
-      margin-top: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* Linear-style Pointer Spotlight Hardware Card */
-    .client-row {
-      position: relative;
-      overflow: hidden;
-      width: 100%;
-      background: rgba(6, 8, 13, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 16px 18px;
-      min-height: 70px;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      text-align: left;
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                  border-color 0.24s ease,
-                  background-color 0.24s ease;
-    }
-    .client-row::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(240px circle at var(--px, 50%) var(--py, 50%), rgba(var(--accent-rgb), 0.16), transparent 68%);
-      opacity: 0;
-      transition: opacity 0.25s ease;
-      pointer-events: none;
-    }
-    .client-row:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.38);
-      background: rgba(16, 20, 30, 0.92);
-    }
-    .client-row:hover::before { opacity: 1; }
-
-    .client-left {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-    }
-    .client-icon-box {
-      width: 40px;
       height: 40px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .client-icon-box svg { width: 20px; height: 20px; color: #ffffff; }
-    .client-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 0;
-    }
-    .client-meta strong {
-      font-size: var(--t-body);
+      padding: 0 18px;
+      font-size: 13px;
       font-weight: 500;
-      line-height: 1.25;
-      color: #ffffff;
-    }
-    .client-meta span {
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--dim);
-      line-height: 1.3;
-    }
-    .client-action {
-      position: relative;
-      z-index: 1;
-      font-size: var(--t-sm);
-      color: var(--sub);
       white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .client-row[data-live="true"] .client-action {
-      color: #ffffff;
-      font-weight: 500;
-    }
-
-    .download-feedback {
-      margin-top: 14px;
-      font-size: var(--t-sm);
-      font-weight: 300;
-      color: var(--sub);
-      line-height: 1.55;
-      min-height: 22px;
-    }
-
-    .code-bar {
-      margin-top: 14px;
-      display: flex;
-      gap: 8px;
-    }
-    .code-bar input {
-      flex: 1;
-      min-width: 0;
-      background: rgba(5, 7, 11, 0.85);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 14px;
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      outline: none;
-    }
-    .code-bar input:focus { border-color: rgba(255, 255, 255, 0.56); }
-    .code-bar button {
-      background: transparent;
+      border-radius: 2px;
       border: 1px solid var(--line-strong);
-      border-radius: 10px;
-      color: #ffffff;
-      font-family: var(--font-sans);
-      font-size: var(--t-sm);
-      padding: 10px 16px;
+      background: transparent;
+      color: var(--ink);
       cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
-    .code-bar button:hover { background: rgba(255, 255, 255, 0.10); border-color: #ffffff; }
 
-    /* Footer */
-    .foot-bar {
-      position: relative;
-      z-index: 2;
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 20px var(--pad-x) max(28px, env(safe-area-inset-bottom));
+    .dl-btn[hidden],
+    .dl-steps[hidden] {
+      display: none;
+    }
+
+    .dl-btn:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .dl-btn.is-live {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .dl-btn.is-live:hover {
+      opacity: 0.86;
+    }
+
+    .dl-footnote {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.72;
+      color: var(--ink-3);
+    }
+
+    /* ------------------------------------------------------------
+       Footer
+       ------------------------------------------------------------ */
+    .footer {
       border-top: 1px solid var(--line);
+      padding-block: 28px;
+    }
+
+    .footer-inner {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
-      font-size: var(--t-sm);
-      color: var(--dim);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
     }
 
-    /* Scroll reveal utility */
-    .reveal {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.in {
-      opacity: 1;
-      transform: translate3d(0, 0, 0);
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
     }
 
-    /* =========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================= */
+    /* ------------------------------------------------------------
+       Tablet & Mobile Responsive Architecture
+       ------------------------------------------------------------ */
     @media (max-width: 960px) {
-      .hero-bottom { flex-direction: column; align-items: flex-start; gap: 20px; }
-      .reel-col { width: 100%; align-items: flex-start; }
-      .reel-nav { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .r-step { width: auto; }
-
-      .filmstrip {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 12px;
-        padding-bottom: 6px;
-        scrollbar-width: none;
-      }
-      .filmstrip::-webkit-scrollbar { display: none; }
-      .scene-tile {
-        flex: 0 0 68vw;
-        max-width: 240px;
-        scroll-snap-align: start;
+      .nav-links {
+        display: none;
       }
 
-      .beta-hub { grid-template-columns: 1fr; gap: 20px; }
-      .avatar-strip { grid-template-columns: 1fr; gap: 16px; }
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero-rail {
+        min-width: 0;
+        width: 100%;
+        max-width: 440px;
+      }
+
+      .avatar-head,
+      .diptych,
+      .pillars,
+      .access-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .access-col--right {
+        padding-left: 0;
+        padding-top: 40px;
+        border-left: none;
+        border-top: 1px solid var(--line);
+      }
     }
 
-    @media (max-width: 640px) {
-      .nav-shell { padding: max(12px, env(safe-area-inset-top)) 14px 0; }
-      .top-nav.scrolled { padding: 8px 14px 8px 12px; }
-      .nav-hide-m { display: none; }
-      .hero-reticle { display: none; }
-      .altimeter {
-        top: max(64px, calc(env(safe-area-inset-top) + 48px));
-        right: 20px;
+    @media (max-width: 720px) {
+      :root {
+        --nav-h: 56px;
       }
-      .hero-bottom { padding: 0 20px max(24px, env(safe-area-inset-bottom)); gap: 18px; }
-      .manifesto h1 { font-size: 36px; line-height: 1.1; }
-      .manifesto p { font-size: 14.5px; margin-top: 10px; }
-      .cta-row { margin-top: 18px; gap: 16px; }
-      .btn-primary { padding: 11px 22px; font-size: 14.5px; min-height: 44px; }
 
-      .titanium-device {
-        border-radius: 20px;
-        padding: 7px;
+      .nav {
+        background: #000000;
+        border-bottom-color: var(--line);
       }
-      .device-inner { border-radius: 14px; }
-      .dynamic-island { width: 7px; height: 48px; left: 8px; }
-      .spatial-wing {
-        position: static;
-        transform: none;
-        margin-top: 12px;
-        padding: 10px 14px;
+
+      /* Full 100svh mobile hero with balanced 4:3 cinema viewport — zero dead black tail! */
+      .hero {
+        min-height: 100svh;
+        padding-top: var(--nav-h);
         justify-content: space-between;
-        border-radius: 12px;
-        background: rgba(12, 14, 20, 0.84);
       }
-      .wing-copy span { display: none; }
-      .hardware-arena { flex-direction: column; align-items: stretch; }
 
-      .platform-seg { width: 100%; }
-      .email-bar {
+      .hero-stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        flex: none;
+      }
+
+      .hero-reel {
+        object-position: var(--mob-pos, 50% 50%);
+      }
+
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.94) 100%);
+      }
+
+      .hero-content {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: stretch;
+        padding: 18px var(--pad-x) max(28px, env(safe-area-inset-bottom, 28px));
+        gap: 28px;
+      }
+
+      .hero-rail {
+        order: -1;
+        max-width: none;
+        gap: 14px;
+      }
+
+      .hero-coord {
+        font-size: 10px;
+        letter-spacing: 0.05em;
+        margin-bottom: 12px;
+        white-space: nowrap;
+      }
+
+      .hero-title {
+        font-size: 34px;
+        margin-bottom: 12px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.65;
+        margin-bottom: 22px;
+      }
+
+      .hero-actions {
         flex-direction: column;
         align-items: stretch;
-        border-radius: 14px;
-        padding: 0;
-        background: transparent;
-        border: 0;
-        gap: 10px;
+        gap: 12px;
       }
-      .email-bar:focus-within,
-      .email-bar.pulse { box-shadow: none; }
-      .email-bar input {
-        background: rgba(5, 7, 11, 0.88);
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 12px;
-        padding: 13px 15px;
-        min-height: 48px;
+
+      .btn-primary {
+        width: 100%;
       }
-      .email-bar input:focus { border-color: rgba(var(--accent-rgb), 0.78); }
-      .email-bar .btn-primary { width: 100%; }
+
+      /* Hug text width cleanly instead of stretching 350px like a broken divider */
+      .btn-film-link {
+        align-self: center;
+        padding: 8px 4px;
+      }
+
+      .film-play-ring {
+        width: 50px;
+        height: 50px;
+      }
+
+      .film-play-ring .play-tri {
+        border-top-width: 6px;
+        border-bottom-width: 6px;
+        border-left-width: 10px;
+      }
+
+      .esc-hint {
+        display: none;
+      }
+
+      .plate-meta {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .dl-row-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .dl-btn {
+        width: 100%;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html, body { scroll-behavior: auto; }
-      .reveal { opacity: 1; transform: none; transition: none; }
-      .hero, .hero-bottom, .titanium-device, .live-layer, .scene-tile, .btn-primary, .seg-thumb, .client-row {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-reel,
+      .reveal,
+      .film-poster-btn img,
+      .film-play-ring {
         transition: none !important;
         transform: none !important;
       }
@@ -1286,1480 +1168,705 @@
   </style>
 </head>
 <body>
-  <div class="film-grain" aria-hidden="true"></div>
 
-  <div class="nav-shell">
-    <header class="top-nav" id="top-nav">
-      <a class="wordmark" href="#top">
-        <img src="./logo_studio/c01_refined_orbit.webp" alt="MockLife 寰行" />
-        <span>MOCKLIFE <em>寰行</em></span>
+  <!-- Flush Architectural Top Bar -->
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" aria-label="MockLife 寰行首页">
+        <span>MOCKLIFE</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-cn">寰行</span>
       </a>
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#live-stage" class="nav-hide-m" id="nl-pr">实机演示</a>
-        <a href="#access" id="nl-ac">申请内测</a>
-        <a href="#download" id="nl-dl">下载客户端</a>
-        <button type="button" id="btn-lang" aria-label="Switch language">EN</button>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#hero">真实地球</a>
+        <a href="#avatar">我的分身</a>
+        <a href="#film">品牌概念片</a>
+        <a href="#access">内测与安装</a>
       </nav>
-    </header>
-  </div>
-
-  <!-- =========================================================================
-       BEAT 1: GPU WEBGL PORTAL-WARP LIVING CINEMA HERO
-       ========================================================================= -->
-  <section class="hero-wrap" id="top">
-    <div class="hero" id="hero-slab">
-      <div class="hero-video-bank">
-        <video id="hv-0" class="active" autoplay muted loop playsinline webkit-playsinline preload="auto" crossorigin="anonymous" poster="./assets_v6/hero_everest_real_poster.webp">
-          <source src="./assets_v6/hero_everest_real.mp4" type="video/mp4" />
-        </video>
-        <video id="hv-1" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/hero_avatar_story_poster.webp">
-          <source src="./assets_v6/hero_avatar_story.mp4" type="video/mp4" />
-        </video>
-        <video id="hv-2" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/skjervoy_orcas_poster.webp">
-          <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
-        </video>
-      </div>
-
-      <canvas id="hero-gl" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="hero-reticle" aria-hidden="true"></div>
-      <div class="hero-bezel" id="hero-bezel" aria-hidden="true"></div>
-
-      <div class="altimeter" aria-hidden="true">
-        <span class="alt-val" id="alt-val">+8,848 M</span>
-        <span class="alt-coord" id="alt-coord">27.9881° N · 86.9250° E</span>
-      </div>
-
-      <div class="hero-bottom" id="hero-bottom">
-        <div class="manifesto">
-          <h1 class="serif">
-            <span class="h1-mask"><span class="h1-inner" id="hero-h1-a">你的数字分身，</span></span>
-            <span class="h1-mask"><span class="h1-inner" id="hero-h1-b">步入真实地球</span></span>
-          </h1>
-          <p id="hero-sub">以你的真实体能与数字分身，在 iOS 与 Android 亲手攀越珠峰冰川、站上 8,848 米雪脊。</p>
-          <div class="cta-row">
-            <a class="btn-primary magnetic" href="#access" id="btn-apply">
-              <span id="btn-apply-t">申请首批内测</span>
-              <span class="arrow" aria-hidden="true">→</span>
-            </a>
-            <a class="link-ghost" href="#download" id="btn-dl">已有资格？下载客户端 ↓</a>
-          </div>
-        </div>
-
-        <div class="reel-col">
-          <span class="reel-note" id="reel-note">点击画面触发空间跃迁</span>
-          <div class="reel-nav" role="tablist" aria-label="Hero cinema scenes">
-            <button type="button" class="r-step active" role="tab" aria-selected="true" data-v="0">
-              <span class="r-lbl" id="rl-0">珠穆朗玛</span>
-              <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
-            </button>
-            <button type="button" class="r-step" role="tab" aria-selected="false" data-v="1">
-              <span class="r-lbl" id="rl-1">我的分身</span>
-              <span class="r-bar"><span class="r-fill" id="rf-1"></span></span>
-            </button>
-            <button type="button" class="r-step" role="tab" aria-selected="false" data-v="2">
-              <span class="r-lbl" id="rl-2">北极虎鲸</span>
-              <span class="r-bar"><span class="r-fill" id="rf-2"></span></span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <a class="nav-cta" href="#access">申请内测</a>
     </div>
-  </section>
+  </header>
 
-  <main class="editorial">
-    <!-- =========================================================================
-         BEAT 2: 3D TITANIUM HARDWARE + 5 REAL MOVING LIVE-APP GAMEPLAY CLIPS
-         ========================================================================= -->
-    <section class="live-stage-sec" id="live-stage">
-      <div class="stage-aura" aria-hidden="true"></div>
+  <main>
 
-      <div class="sec-head reveal">
-        <div class="sec-head-copy">
-          <h2 class="serif" id="pr-h2">真人参与其中，分身替你亲历</h2>
-          <p id="pr-sub">用你的真实体能驱动分身攀登与骑行，也能拍下身边的真实角落分享给好友。</p>
-        </div>
-        <div class="live-meta-right">
-          <strong id="live-alt">MY AVATAR · FITNESS SYNC</strong>
-          <span id="live-note">真人参与 · 体能分身 · 实景探索</span>
-        </div>
+    <!-- ACT I: Full-Bleed Native 1080p Cinema Hero -->
+    <section class="hero" id="hero" aria-label="MockLife 真实地球概念视觉">
+      <div class="hero-stage" id="hero-stage">
+        <video
+          class="hero-reel is-active"
+          data-reel="0"
+          style="--desk-pos: 58% 42%; --mob-pos: 62% 38%;"
+          src="assets_v6/flagship_everest_1080p.mp4"
+          poster="assets_v6/flagship_everest_poster.webp"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="珠穆朗玛高海拔雪脊攀登概念视觉"></video>
+        <video
+          class="hero-reel"
+          data-reel="1"
+          style="--desk-pos: 55% 48%; --mob-pos: 56% 48%;"
+          src="assets_v6/flagship_orca_1080p.mp4"
+          poster="assets_v6/flagship_orca_poster.webp"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="挪威北极海域与母子虎鲸自由潜同游概念视觉"></video>
+        <video
+          class="hero-reel"
+          data-reel="2"
+          style="--desk-pos: 46% 52%; --mob-pos: 38% 55%;"
+          src="assets_v6/flagship_dolomites_1080p.mp4"
+          poster="assets_v6/flagship_dolomites_poster.webp"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="意大利多洛米蒂塞拉山口实景骑行概念视觉"></video>
+        <div class="hero-scrim" aria-hidden="true"></div>
       </div>
 
-      <div class="hardware-arena reveal" id="hardware-arena">
-        <div class="titanium-device" id="titanium-device">
-          <div class="device-inner">
-            <div class="live-layer active" data-live-panel="0">
-              <video id="lv-0" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_01_my_avatar_fitness_poster.webp">
-                <source src="./assets_v6/stage_01_my_avatar_fitness.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="live-layer" data-live-panel="1">
-              <video id="lv-1" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_02_khumbu_entry_poster.webp">
-                <source src="./assets_v6/stage_02_khumbu_entry.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="live-layer" data-live-panel="2">
-              <video id="lv-2" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/live_dolomites_ride_poster.webp">
-                <source src="./assets_v6/live_dolomites_ride.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="live-layer" data-live-panel="3">
-              <video id="lv-3" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_04_everest_journey_poster.webp">
-                <source src="./assets_v6/stage_04_everest_journey.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="live-layer" data-live-panel="4">
-              <video id="lv-4" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_05_real_to_3d_share_poster.webp">
-                <source src="./assets_v6/stage_05_real_to_3d_share.mp4" type="video/mp4" />
-              </video>
-            </div>
-
-            <div class="glass-sheen" id="glass-sheen" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-coord" id="hero-coord">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-coord-text">27.99° N · 86.93° E · 珠穆朗玛雪脊 · 概念视觉</span>
+          </div>
+          <h1 class="hero-title">你的数字分身，<br>步入真实地球。</h1>
+          <p class="hero-lead">连接真实体能与个人数字分身，亲手攀登、潜行与骑行。首期定向内测优先开放 iOS，Android 适配排期中。</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#access">申请首批内测</a>
+            <button class="btn-film-link" type="button" data-open-film>
+              <span class="play-tri" aria-hidden="true"></span>
+              <span>观看 60 秒品牌片</span>
+            </button>
           </div>
         </div>
 
-        <div class="spatial-wing">
-          <div class="wing-copy">
-            <strong id="wing-title">我的体能分身 · 手表数据驱动珠峰上坡</strong>
-            <span id="wing-desc">同步真实运动记录，分身的步幅、配速与喘息忠实映射你的体力</span>
-          </div>
-          <button type="button" class="wing-btn" id="live-pause-btn" aria-pressed="false">暂停</button>
+        <div class="hero-rail" role="tablist" aria-label="切换实景篇章">
+          <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
+            <span class="reel-idx">01</span>
+            <span class="reel-name">珠穆朗玛</span>
+            <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
+          </button>
+          <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
+            <span class="reel-idx">02</span>
+            <span class="reel-name">北极虎鲸</span>
+            <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
+          </button>
+          <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
+            <span class="reel-idx">03</span>
+            <span class="reel-name">多洛米蒂</span>
+            <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
+          </button>
         </div>
       </div>
-
-      <div class="filmstrip reveal" role="tablist" aria-label="MockLife avatar and real world demos">
-        <button type="button" class="scene-tile" role="tab" aria-selected="true" data-live="0">
-          <div class="tile-media">
-            <img src="./assets_v6/stage_01_my_avatar_fitness_poster.webp" alt="Real user syncing watch fitness data to control their avatar climbing Everest" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_01_my_avatar_fitness.mp4"></video>
-          </div>
-          <div class="tile-meta">
-            <strong id="tl-0">我的体能分身</strong>
-            <span>FITNESS SYNC</span>
-          </div>
-          <span class="tile-progress"><i id="tp-0"></i></span>
-        </button>
-
-        <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="1">
-          <div class="tile-media">
-            <img src="./assets_v6/stage_02_khumbu_entry_poster.webp" alt="Real climber sharing Everest Khumbu Icefall ladder for friends to step into" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_02_khumbu_entry.mp4"></video>
-          </div>
-          <div class="tile-meta">
-            <strong id="tl-1">真人带路过冰缝</strong>
-            <span>+5,950 M</span>
-          </div>
-          <span class="tile-progress"><i id="tp-1"></i></span>
-        </button>
-
-        <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="2">
-          <div class="tile-media">
-            <img src="./assets_v6/live_dolomites_ride_poster.webp" alt="Dolomites Sella Ronda live 3D road cycling with speed and stamina HUD" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_dolomites_ride.mp4"></video>
-          </div>
-          <div class="tile-meta">
-            <strong id="tl-2">多洛米蒂实景连骑</strong>
-            <span>+2,240 M</span>
-          </div>
-          <span class="tile-progress"><i id="tp-2"></i></span>
-        </button>
-
-        <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="3">
-          <div class="tile-media">
-            <img src="./assets_v6/stage_04_everest_journey_poster.webp" alt="Photoreal Everest expedition from Base Camp through blue seracs to 8,848m summit" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_04_everest_journey.mp4"></video>
-          </div>
-          <div class="tile-meta">
-            <strong id="tl-3">珠峰写实全程</strong>
-            <span>+8,848 M</span>
-          </div>
-          <span class="tile-progress"><i id="tp-3"></i></span>
-        </button>
-
-        <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="4">
-          <div class="tile-media">
-            <img src="./assets_v6/stage_05_real_to_3d_share_poster.webp" alt="Filming a real Paris riverside bridge into a shareable 3D space for friends" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_05_real_to_3d_share.mp4"></video>
-          </div>
-          <div class="tile-meta">
-            <strong id="tl-4">拍下现实变 3D</strong>
-            <span>PARIS · 3D SHARE</span>
-          </div>
-          <span class="tile-progress"><i id="tp-4"></i></span>
-        </button>
-      </div>
-
-      <div class="avatar-strip reveal">
-        <div class="av-point">
-          <strong id="ap-0-t">我的体能分身</strong>
-          <span id="ap-0-d">同步 Apple Health 与运动手表数据，分身真实承接你的体力与步幅。</span>
-        </div>
-        <div class="av-point">
-          <strong id="ap-1-t">真人亲手操控</strong>
-          <span id="ap-1-d">不是被动看视频，而是拇指推动分身跨过冰梯、压弯骑行、自由环顾。</span>
-        </div>
-        <div class="av-point">
-          <strong id="ap-2-t">把现实分享成空间</strong>
-          <span id="ap-2-d">拍下你去过的桥下、山脊或角落，让远方的朋友也能亲身走进去。</span>
-        </div>
-      </div>
-
-      <p class="scope-line reveal" id="pr-road">内测已开放 26+ 实景 3D 探索与真实体能同步 · 个人真容分身与 AI 空间公开重建持续演进中</p>
     </section>
 
-    <!-- =========================================================================
-         BEAT 3: REAL 1:1 3D EVEREST CONTOUR BACKDROP + iOS & ANDROID BETA HUB
-         ========================================================================= -->
-    <div class="beta-wrap" id="beta-wrap">
-      <canvas id="dem-gl" aria-hidden="true"></canvas>
-
-      <section class="beta-hub" id="access">
-        <div class="hub-panel waitlist-pane reveal">
+    <!-- ACT II: Real Human & My Digital Self -->
+    <section class="section" id="avatar" aria-labelledby="avatar-heading">
+      <div class="container">
+        <div class="avatar-head reveal">
           <div>
-            <h2 class="serif" id="ac-h2">申请首批内测</h2>
-            <p id="ac-p">目前仅面向 iOS 与 Android 开放内测，留下邮箱，名额开启后第一时间发送邀请。</p>
+            <p class="eyebrow">DIGITAL PRESENCE · 真人参与与数字分身</p>
+            <h2 class="h2" id="avatar-heading">走进风景里的，<br>就是你自己。</h2>
+          </div>
+          <p class="body-copy">寰行不是在屏幕里观看别人的旅行纪录片。你接入日常步行、骑行与心率数据，让属于自己的数字分身带着真实体力去攀登与潜行；后续内测批次也将支持邀请家人和朋友并肩步入同一片真实地球。</p>
+        </div>
 
-            <form id="ac-form">
-              <div class="platform-seg" id="plat-seg" role="radiogroup" aria-label="Mobile operating system" data-active="ios">
-                <span class="seg-thumb" aria-hidden="true"></span>
-                <button type="button" class="plat-btn" role="radio" aria-checked="true" data-plat="ios">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-                  <span>iOS</span>
-                </button>
-                <button type="button" class="plat-btn" role="radio" aria-checked="false" data-plat="android">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-                  <span>Android</span>
-                </button>
+        <figure class="reveal">
+          <div class="cinema-plate">
+            <video
+              id="avatar-video"
+              src="assets_v6/flagship_avatar_1080p.mp4"
+              poster="assets_v6/flagship_avatar_poster.webp"
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              aria-label="喜马拉雅高海拔雪脊上，个人数字分身与家人并肩同行概念演示"></video>
+          </div>
+          <figcaption class="plate-meta">
+            <span>喜马拉雅高海拔雪脊 · 个人数字分身与家人并肩同行</span>
+            <span class="plate-meta-tag">多人同行概念演示 · 后续批次开放</span>
+          </figcaption>
+        </figure>
+
+        <div class="diptych reveal">
+          <figure>
+            <div class="diptych-frame">
+              <img src="assets_v6/flagship_real_maya.webp" width="1920" height="1080" loading="lazy" alt="夜晚雨窗前的沙发上，真实用户手持手机进入寰行世界">
+            </div>
+            <p class="diptych-label">REALITY · 现实出发</p>
+            <h3 class="diptych-title">从现实里的真实状态出发</h3>
+            <p class="diptych-text">无需专业穿戴硬件。在雨夜客厅、日常通勤或跑步结束后，接入你的 Apple Health 与运动轨迹，现实体能决定分身在世界里的耐力与节奏。</p>
+          </figure>
+
+          <figure>
+            <div class="diptych-frame">
+              <img src="assets_v6/flagship_real_dad.webp" width="1920" height="1080" loading="lazy" alt="秋雨公园长椅上的银发父亲手持手机，准备与女儿在珠峰同行">
+            </div>
+            <p class="diptych-label">TOGETHER · 跨越距离</p>
+            <h3 class="diptych-title">带重要的人，一起抵达远方</h3>
+            <p class="diptych-text">哪怕相隔城市，或身体已不便长途跋涉，也能在后续开放的多人同行版本里，通过数字分身于珠峰雪脊、挪威峡湾重新并肩前行。</p>
+          </figure>
+        </div>
+
+        <div class="pillars reveal">
+          <div class="pillar">
+            <p class="pillar-num">01 / STAMINA</p>
+            <h3 class="pillar-title">真实体能驱动</h3>
+            <p class="pillar-desc">已打通 Apple Health 与运动轨迹同步，日常步行、骑行与心率记录化为分身在真实地形里的步频与体力。</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-num">02 / REAL EARTH</p>
+            <h3 class="pillar-title">26+ 真实地理场景</h3>
+            <p class="pillar-desc">基于真实高程与地理影像构建，覆盖珠峰、多洛米蒂、挪威峡湾与海岛潜行，首期定向内测优先开放 iOS 端。</p>
+          </div>
+          <div class="pillar">
+            <p class="pillar-num">03 / BETA ROADMAP</p>
+            <h3 class="pillar-title">分身与多人同游分批开放</h3>
+            <p class="pillar-desc">首期开放单人实景探索与体能联动；个人肖像分身、多人实时同行与实景共创将在后续内测批次陆续开放。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: Intact 60-Second Sound-On Concept Film -->
+    <section class="section section--darkroom" id="film" aria-labelledby="film-heading">
+      <div class="container">
+        <div class="film-shell">
+          <div class="film-head reveal">
+            <div>
+              <p class="eyebrow">CONCEPT FILM · 完整品牌概念片</p>
+              <h2 class="h2 h2--quote-hang" id="film-heading">《借我站一下》</h2>
+            </div>
+            <p class="film-meta">01:00 · 1080P 有声原片 · 简体中文字幕</p>
+          </div>
+
+          <div class="reveal">
+            <button class="film-poster-btn" type="button" data-open-film aria-label="播放 60 秒完整有声品牌概念片《借我站一下》">
+              <img src="assets_v6/brand_film_poster.webp" width="1920" height="1080" loading="lazy" alt="《借我站一下》概念片剧照：攀登者独行在喜马拉雅冰川雪原与红色路标旗旁">
+              <span class="film-poster-overlay">
+                <span class="film-play-ring" aria-hidden="true"><span class="play-tri"></span></span>
+              </span>
+            </button>
+            <div class="film-note">
+              <span>关于两个陌生人如何用自己的体能，借对方站上珠峰的铝梯与巴黎的河桥。</span>
+              <span>点击全屏影院播放 · 建议开启声音</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: Strictly iOS & Android Beta Access & Client Onboarding -->
+    <section class="section" id="access" aria-labelledby="access-heading">
+      <div class="container">
+        <div class="access-grid">
+          <div class="reveal">
+            <p class="eyebrow">CLOSED BETA · 定向内测申请</p>
+            <h2 class="h2" id="access-heading">申请首批内测资格</h2>
+            <p class="access-sub">MockLife 寰行处于定向内测阶段，面向早期探索者、创作者与投资合作方按顺序分批发放移动客户端邀请名额。</p>
+
+            <form id="waitlist-form" novalidate>
+              <span class="field-label" id="platform-label">你的主力移动设备（仅支持 iOS / Android）</span>
+              <div class="seg-group" role="group" aria-labelledby="platform-label">
+                <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+                <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
               </div>
 
-              <div class="email-bar" id="email-bar">
+              <span class="field-label" id="role-label">你的身份</span>
+              <div class="seg-group" role="group" aria-labelledby="role-label">
+                <button class="seg-btn" type="button" data-role="explorer" aria-pressed="true">个人体验用户</button>
+                <button class="seg-btn" type="button" data-role="partner" aria-pressed="false">投资与合作交流</button>
+              </div>
+
+              <div class="input-wrap" id="org-wrap" hidden>
+                <label class="field-label" for="waitlist-org">机构或称呼（选填）</label>
                 <input
-                  type="email"
-                  id="ac-email"
+                  class="line-input"
+                  id="waitlist-org"
+                  name="organization"
+                  type="text"
+                  autocomplete="organization"
+                  placeholder="例如：XX 资本 / 姓名">
+              </div>
+
+              <div class="input-wrap">
+                <label class="field-label" for="waitlist-email">接收邀请的常用邮箱</label>
+                <input
+                  class="line-input"
+                  id="waitlist-email"
                   name="email"
+                  type="email"
+                  inputmode="email"
                   autocomplete="email"
                   placeholder="name@example.com"
-                  required
-                />
-                <button type="submit" class="btn-primary magnetic" id="ac-btn">
-                  <span id="ac-btn-t">申请内测</span>
-                  <span class="arrow" aria-hidden="true">→</span>
-                </button>
+                  required>
               </div>
-            </form>
 
-            <div class="waitlist-done" id="ac-done" hidden>
-              <strong id="ac-done-t">已登记内测申请</strong>
-              <p id="ac-done-d"></p>
-              <div>
-                <button type="button" class="link-ghost" id="ac-edit">修改预约信息</button>
-              </div>
-            </div>
-          </div>
-
-          <p class="partner-line" id="partner-line" hidden></p>
-        </div>
-
-        <div class="hub-panel download-pane reveal" id="download">
-          <div>
-            <h3 class="serif" id="dl-h3">已有内测资格，下载客户端</h3>
-            <p id="dl-sub">已通过审核的内测用户，选择手机系统安装 MockLife 客户端。</p>
-
-            <div class="wx-tip" id="wx-tip" hidden></div>
-
-            <div class="client-list">
-              <button type="button" class="client-row spotlight-card" data-client="ios">
-                <span class="client-left">
-                  <span class="client-icon-box" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg>
-                  </span>
-                  <span class="client-meta">
-                    <strong>iOS</strong>
-                    <span id="cl-ios-sub">iPhone · iOS 17 及以上</span>
-                  </span>
-                </span>
-                <span class="client-action" id="cl-ios-act">TestFlight 定向内测</span>
-              </button>
-
-              <button type="button" class="client-row spotlight-card" data-client="android">
-                <span class="client-left">
-                  <span class="client-icon-box" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-                  </span>
-                  <span class="client-meta">
-                    <strong>Android</strong>
-                    <span id="cl-and-sub">Android 12+ · ARM64 客户端</span>
-                  </span>
-                </span>
-                <span class="client-action" id="cl-and-act">内测适配排期中</span>
-              </button>
-            </div>
-
-            <form class="code-bar" id="code-form" hidden>
-              <input type="text" id="code-input" placeholder="输入内测邀请码" autocomplete="off" />
-              <button type="submit" id="code-btn">验证</button>
+              <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
+              <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
             </form>
           </div>
 
-          <p class="download-feedback" id="dl-feedback" aria-live="polite"></p>
-        </div>
-      </section>
+          <div class="access-col--right reveal" id="download">
+            <p class="eyebrow">MOBILE CLIENT · 移动端安装指引</p>
+            <h2 class="h2">已有内测资格？安装指引</h2>
+            <p class="access-sub">MockLife 寰行仅面向 iOS 与 Android 移动设备提供客户端体验。已获定向邀请的成员可按下方步骤完成安装。</p>
 
-      <footer class="foot-bar">
-        <span id="ft-l">© 2026 MOCKLIFE 寰行 · 实时 3D 真实地球</span>
-        <span id="ft-r">体能与肖像数据仅用于本人授权体验 · iOS &amp; Android</span>
-      </footer>
-    </div>
+            <div class="wechat-notice" id="wechat-notice">
+              检测到当前在微信内打开。安装 iOS TestFlight 或 Android 安装包时，请点击右上角「···」并选择「在默认浏览器中打开」。
+            </div>
+
+            <div class="dl-list">
+              <div class="dl-row" id="ios-row">
+                <div class="dl-row-top">
+                  <div>
+                    <h3 class="dl-os">iOS 客户端（首期开放）</h3>
+                    <p class="dl-spec">iPhone · iOS 17 及以上 · TestFlight 定向分发</p>
+                  </div>
+                  <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
+                </div>
+                <ol class="dl-steps" id="ios-steps">
+                  <li><span class="dl-step-n">01</span><span>在 iPhone 的 App Store 下载苹果官方 TestFlight 应用。</span></li>
+                  <li><span class="dl-step-n">02</span><span>在 iPhone 上打开 MockLife 官方发送的内测邀请邮件。</span></li>
+                  <li><span class="dl-step-n">03</span><span>点击邮件内专属邀请链接，跳转 TestFlight 即可安装体验。</span></li>
+                </ol>
+              </div>
+
+              <div class="dl-row">
+                <div class="dl-row-top">
+                  <div>
+                    <h3 class="dl-os">Android 客户端（适配排期中）</h3>
+                    <p class="dl-spec">Android 12 及以上 · 即将开放首批移动端内测</p>
+                  </div>
+                  <button class="dl-btn" type="button" id="android-download-btn">预约首发通知</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="dl-footnote">
+              暂未收到邀请邮件？请在左侧登记邮箱，我们将按申请顺序分批开放 TestFlight 与 Android 首批资格。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <script type="module">
-    import * as THREE from './vendor/three.module.js';
-    import { loadEverestAssets, buildEverestGeometry } from './assets_3d/everest-dem.js';
-
-    /* =========================================================================
-       BETA_CONFIG — Single source of truth (iOS & Android ONLY)
-       ========================================================================= */
-    const BETA_CONFIG = {
-      waitlistEndpoint: null, // Paste Formspree / Feishu Webhook / Cloud Function URL when live
-      verifyEndpoint: null,   // Paste invite-code verification endpoint if needed
-      contactEmail: null,     // Paste investor/partner email to show direct contact line
-      clients: {
-        ios:     { status: 'invited', url: null, zhLabel: 'TestFlight 定向内测', enLabel: 'TestFlight Invite-Only' },
-        android: { status: 'soon',    url: null, zhLabel: '内测适配排期中',      enLabel: 'Beta In Progress' }
-      }
-    };
-
-    const HERO_REELS = [
-      {
-        zhA: '你的数字分身，', zhB: '步入真实地球',
-        enA: 'Your Digital Self,', enB: 'Inside Real Earth',
-        zhSub: '以你的真实体能与数字分身，在 iOS 与 Android 亲手攀越珠峰冰川、站上 8,848 米雪脊。',
-        enSub: 'Driven by your real fitness on iOS & Android. Cross the Khumbu Icefall and stand atop Everest at 8,848 m.',
-        altNum: 8848, coord: '27.9881° N · 86.9250° E',
-        realm: 0, accent: '120, 210, 255', focus: [0.50, 0.48], dur: 8380,
-        poster: './assets_v6/hero_everest_real_poster.webp'
-      },
-      {
-        zhA: '真人参与其中，', zhB: '分身替你亲历',
-        enA: 'Real People Inside,', enB: 'Your Own Avatar',
-        zhSub: '同步手表与运动记录，让你的分身按你的真实体力跨过冰缝、上坡喘息，走进别人分享的现场。',
-        enSub: 'Sync your watch fitness data so your avatar climbs, breathes, and turns inside places shared by real explorers.',
-        altNum: 5950, coord: '27.9938° N · 86.8712° E',
-        realm: 2, accent: '246, 188, 126', focus: [0.50, 0.46], dur: 7150,
-        poster: './assets_v6/hero_avatar_story_poster.webp'
-      },
-      {
-        zhA: '潜入极地深海，', zhB: '与虎鲸同游',
-        enA: 'Dive Into Polar Light', enB: 'Beside Wild Orcas',
-        zhSub: '不必隔着屏幕旁观，让你的分身潜入挪威极海光柱，与十米母子虎鲸并肩巡游。',
-        enSub: 'Descend beneath Arctic sunbeams and swim at true ocean scale alongside wild mother and calf orcas.',
-        altNum: -8, coord: '69.9689° N · 20.9765° E',
-        realm: 1, accent: '58, 216, 228', focus: [0.46, 0.48], dur: 7790,
-        poster: './assets_v6/skjervoy_orcas_poster.webp'
-      }
-    ];
-
-    const LIVE_SCENES = [
-      {
-        zhT: '我的体能分身 · 手表数据驱动珠峰上坡',
-        enT: 'My Fitness Avatar · Watch Data Drives Every Step',
-        zhD: '同步真实运动记录，分身的步幅、配速与喘息忠实映射你的体力',
-        enD: 'Real watch workouts drive your avatar’s pace, stride, and stamina uphill',
-        alt: 'MY AVATAR · FITNESS SYNC',
-        accent: '246, 188, 126',
-        dur: 9000
-      },
-      {
-        zhT: '真人带路 · 手机步入昆布冰缝铝梯',
-        enT: 'Creator-Led Entry · Stepping Into Khumbu Icefall',
-        zhD: '从真实登山者分享的珠峰入口直接进入，拇指推动靴子踩上横档、低头看蓝冰深渊',
-        enD: 'Enter directly from a real climber’s shared Everest post and tilt down into the blue crevasse',
-        alt: '+5,950 M · KHUMBU ICEFALL',
-        accent: '120, 210, 255',
-        dur: 9920
-      },
-      {
-        zhT: '多洛米蒂 · Sella Ronda 8K 实景公路连骑',
-        enT: 'Dolomites · Sella Ronda 8K Live 3D Cycling',
-        zhD: '实机客户端录制：实时速度 29 km/h、体力 95%，随时停靠下车漫步',
-        enD: 'Live in-app capture: real 29 km/h speed, 95% stamina, and hop-off walking on Passo Sella',
-        alt: '+2,240 M · LIVE IN-APP',
-        accent: '246, 184, 108',
-        dur: 5800
-      },
-      {
-        zhT: '珠峰写实全程 · 从大本营到 8,848 米雪脊',
-        enT: 'Everest Expedition · Base Camp to 8,848 m Summit',
-        zhD: '穿过橙色远征营地与万年蓝冰塔林，沿固定绳登顶喜马拉雅云海之上',
-        enD: 'Journey through Base Camp tents, sapphire serac walls, and fixed ropes to 8,848 m',
-        alt: '+8,848 M · EVEREST RIDGE',
-        accent: '126, 206, 255',
-        dur: 8080
-      },
-      {
-        zhT: '拍下现实角落 · 生成 3D 空间分享给好友',
-        enT: 'Film Your Corner · Turn Reality Into Shareable 3D',
-        zhD: '用手机拍下巴黎桥下与长椅，重建为三维空间公开发布，好友可自由转向探索河面',
-        enD: 'Capture a Parisian riverside bridge on your phone, publish in 3D, and let friends explore freely',
-        alt: 'PARIS · REAL TO 3D SHARE',
-        accent: '188, 212, 182',
-        dur: 11630
-      }
-    ];
-
-    const I18N = {
-      zh: {
-        'nl-pr': '真人与分身', 'nl-ac': '申请内测', 'nl-dl': '下载客户端', 'btn-lang': 'EN',
-        'btn-apply-t': '申请首批内测', 'btn-dl': '已有资格？下载客户端 ↓',
-        'reel-note': '点击画面触发空间跃迁',
-        'rl-0': '珠穆朗玛', 'rl-1': '我的分身', 'rl-2': '北极虎鲸',
-        'pr-h2': '真人参与其中，分身替你亲历',
-        'pr-sub': '用你的真实体能驱动分身攀登与骑行，也能拍下身边的真实角落分享给好友。',
-        'live-note': '真人参与 · 体能分身 · 实景探索',
-        'tl-0': '我的体能分身', 'tl-1': '真人带路过冰缝', 'tl-2': '多洛米蒂实景连骑', 'tl-3': '珠峰写实全程', 'tl-4': '拍下现实变 3D',
-        'ap-0-t': '我的体能分身', 'ap-0-d': '同步 Apple Health 与运动手表数据，分身真实承接你的体力与步幅。',
-        'ap-1-t': '真人亲手操控', 'ap-1-d': '不是被动看视频，而是拇指推动分身跨过冰梯、压弯骑行、自由环顾。',
-        'ap-2-t': '把现实分享成空间', 'ap-2-d': '拍下你去过的桥下、山脊或角落，让远方的朋友也能亲身走进去。',
-        'pr-road': '内测已开放 26+ 实景 3D 探索与真实体能同步 · 个人真容分身与 AI 空间公开重建持续演进中',
-        'ac-h2': '申请首批内测',
-        'ac-p': '目前仅面向 iOS 与 Android 开放内测，留下邮箱，名额开启后第一时间发送邀请。',
-        'ac-btn-t': '申请内测', 'ac-done-t': '已登记内测申请', 'ac-edit': '修改预约信息',
-        'dl-h3': '已有内测资格，下载客户端',
-        'dl-sub': '已通过审核的内测用户，选择手机系统安装 MockLife 客户端。',
-        'cl-ios-sub': 'iPhone · iOS 17 及以上',
-        'cl-and-sub': 'Android 12+ · ARM64 客户端',
-        'code-btn': '验证',
-        'ft-l': '© 2026 MOCKLIFE 寰行 · 实时 3D 真实地球',
-        'ft-r': '体能与肖像数据仅用于本人授权体验 · iOS & Android'
-      },
-      en: {
-        'nl-pr': 'Your Avatar', 'nl-ac': 'Early Access', 'nl-dl': 'Download', 'btn-lang': '中',
-        'btn-apply-t': 'Request Beta Access', 'btn-dl': 'Already invited? Download ↓',
-        'reel-note': 'Click anywhere for spatial portal warp',
-        'rl-0': 'Everest', 'rl-1': 'My Avatar', 'rl-2': 'Arctic Orcas',
-        'pr-h2': 'Real people inside, your avatar in motion',
-        'pr-sub': 'Drive your digital self with your real watch fitness, or film your own real-world corner for friends to walk into.',
-        'live-note': 'Real Presence · Fitness Avatar · Spatial Earth',
-        'tl-0': 'My Fitness Avatar', 'tl-1': 'Khumbu Ladder Entry', 'tl-2': 'Dolomites 8K Ride', 'tl-3': 'Everest Expedition', 'tl-4': 'Real to 3D Share',
-        'ap-0-t': 'Driven by your body', 'ap-0-d': 'Sync Apple Health and watch tracks so your avatar carries your real stamina and pace.',
-        'ap-1-t': 'Under your thumb', 'ap-1-d': 'Not passive video. Step across ice ladders, carve mountain passes, and turn freely.',
-        'ap-2-t': 'Share your own place', 'ap-2-d': 'Capture a bridge, trail, or corner you love and let friends step inside in 3D.',
-        'pr-road': 'Live in beta: 26+ real 3D spaces & fitness sync · In R&D: photoreal face likeness & public AI space capture',
-        'ac-h2': 'Request Beta Access',
-        'ac-p': 'Available exclusively for iOS & Android. Leave your email to receive your invite wave.',
-        'ac-btn-t': 'Join Beta', 'ac-done-t': 'Beta request saved', 'ac-edit': 'Update details',
-        'dl-h3': 'Already invited? Get the app',
-        'dl-sub': 'For approved beta testers. Pick your mobile platform to install MockLife.',
-        'cl-ios-sub': 'iPhone · iOS 17+',
-        'cl-and-sub': 'Android 12+ · ARM64 App',
-        'code-btn': 'Verify',
-        'ft-l': '© 2026 MOCKLIFE · Real-Time 3D Earth',
-        'ft-r': 'Fitness & portrait data used strictly with your consent · iOS & Android'
-      }
-    };
-
-    const STORAGE_KEY = 'mocklife_beta_hub_v8';
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobileUA = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || '');
-    const isWeChat = /MicroMessenger/i.test(navigator.userAgent || '');
-
-    let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh';
-    let heroCur = 0;
-    let heroElapsed = 0;
-    let heroVisible = true;
-    let liveCur = 0;
-    let liveElapsed = 0;
-    let liveVisible = false;
-    let livePaused = false;
-    let livePrimed = false;
-    let selectedPlatform = /Android/i.test(navigator.userAgent || '') ? 'android' : 'ios';
-    let displayedAlt = HERO_REELS[0].altNum;
-    let targetAlt = HERO_REELS[0].altNum;
-    let warpCounter = 0;
-
-    function formatAlt(n) {
-      const r = Math.round(n);
-      const abs = Math.abs(r).toLocaleString('en-US');
-      return r < 0 ? `−${abs} M` : `+${abs} M`;
-    }
-
-    function setAccent(rgb) {
-      document.documentElement.style.setProperty('--accent-rgb', rgb);
-    }
-
-    /* =========================================================================
-       1. GPU WEBGL PORTAL-WARP HERO ENGINE (Three.js r180 + VideoTexture)
-       ========================================================================= */
-    const heroCanvas = document.getElementById('hero-gl');
-    const heroSlab = document.getElementById('hero-slab');
-    const heroVids = [0, 1, 2].map(i => document.getElementById(`hv-${i}`));
-    let heroGL = null;
-
-    function initHeroWebGL() {
-      if (reduceMotion) {
-        heroSlab.classList.add('no-webgl');
-        heroCanvas.hidden = true;
-        return null;
-      }
-      try {
-        const renderer = new THREE.WebGLRenderer({
-          canvas: heroCanvas,
-          antialias: true,
-          alpha: false,
-          powerPreference: 'high-performance'
-        });
-        const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 640 ? 1.5 : 1.75);
-        renderer.setPixelRatio(dpr);
-        renderer.outputColorSpace = THREE.SRGBColorSpace;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 10);
-        camera.position.z = 1;
-
-        const loader = new THREE.TextureLoader();
-        const causticsTex = loader.load('./assets_r7/uw_caustics_tex.webp');
-        causticsTex.wrapS = causticsTex.wrapT = THREE.RepeatWrapping;
-
-        const posterTex = HERO_REELS.map(r => {
-          const t = loader.load(r.poster);
-          t.colorSpace = THREE.SRGBColorSpace;
-          t.minFilter = THREE.LinearFilter;
-          t.magFilter = THREE.LinearFilter;
-          return t;
-        });
-
-        const videoTex = heroVids.map(v => {
-          const t = new THREE.VideoTexture(v);
-          t.colorSpace = THREE.SRGBColorSpace;
-          t.minFilter = THREE.LinearFilter;
-          t.magFilter = THREE.LinearFilter;
-          t.generateMipmaps = false;
-          return t;
-        });
-
-        const uniforms = {
-          uTexA: { value: posterTex[0] },
-          uTexB: { value: posterTex[1] },
-          uCaustics: { value: causticsTex },
-          uFocusA: { value: new THREE.Vector2(...HERO_REELS[0].focus) },
-          uFocusB: { value: new THREE.Vector2(...HERO_REELS[1].focus) },
-          uRealmA: { value: 0.0 },
-          uRealmB: { value: 1.0 },
-          uMix: { value: 0.0 },
-          uWarpType: { value: 0.0 },
-          uTime: { value: 0.0 },
-          uParallax: { value: new THREE.Vector2(0, 0) },
-          uCursor: { value: new THREE.Vector2(0.5, 0.5) },
-          uCursorVel: { value: 0.0 },
-          uShockOrigin: { value: new THREE.Vector2(0.5, 0.5) },
-          uShockAge: { value: 9.0 },
-          uResolution: { value: new THREE.Vector2(window.innerWidth, window.innerHeight) }
-        };
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms,
-          vertexShader: `
-            varying vec2 vUv;
-            void main() {
-              vUv = uv;
-              gl_Position = vec4(position.xy, 0.0, 1.0);
-            }
-          `,
-          fragmentShader: `
-            precision highp float;
-            uniform sampler2D uTexA, uTexB, uCaustics;
-            uniform vec2 uFocusA, uFocusB, uParallax, uCursor, uShockOrigin, uResolution;
-            uniform float uRealmA, uRealmB, uMix, uWarpType, uTime, uCursorVel, uShockAge;
-            varying vec2 vUv;
-
-            vec2 coverUv(vec2 uv, vec2 focus, float zoom) {
-              float scrAsp = uResolution.x / max(uResolution.y, 1.0);
-              float vidAsp = 16.0 / 9.0;
-              vec2 scale = scrAsp > vidAsp ? vec2(1.0, vidAsp / scrAsp) : vec2(scrAsp / vidAsp, 1.0);
-              float effZoom = scrAsp < 0.85 ? max(1.0, zoom - 0.03) : zoom;
-              vec2 f = scrAsp < 0.85 ? vec2(focus.x, focus.y + 0.09) : focus;
-              vec2 centered = (uv - 0.5) * scale / effZoom;
-              return clamp(centered + f, 0.002, 0.998);
-            }
-
-            vec3 sampleCAS(sampler2D tex, vec2 uv) {
-              vec2 px = 1.0 / max(uResolution, vec2(1.0));
-              vec3 c = texture2D(tex, uv).rgb;
-              vec3 n = texture2D(tex, uv + vec2(0.0, px.y)).rgb;
-              vec3 s = texture2D(tex, uv - vec2(0.0, px.y)).rgb;
-              vec3 e = texture2D(tex, uv + vec2(px.x, 0.0)).rgb;
-              vec3 w = texture2D(tex, uv - vec2(px.x, 0.0)).rgb;
-              vec3 avg = (n + s + e + w) * 0.25;
-              vec3 sharp = c + (c - avg) * 0.34;
-              return clamp(sharp, 0.0, 1.0);
-            }
-
-            vec3 applyAtmosphere(vec3 col, vec2 uv, float realm) {
-              if (realm < 0.5) {
-                // High-altitude alpine spindrift snow motes & crisp cobalt depth
-                vec2 sUv = uv * vec2(5.2, 3.0) + vec2(uTime * 0.32, uTime * 0.09);
-                float mote = smoothstep(0.955, 1.0, sin(sUv.x * 19.0 + sin(sUv.y * 11.0)) * cos(sUv.y * 17.0));
-                col += vec3(0.76, 0.90, 1.0) * mote * 0.16 * smoothstep(0.18, 0.72, uv.y);
-                col = mix(col, pow(col, vec3(1.04)) * 1.03, 0.35);
-              } else if (realm < 1.5) {
-                // Arctic 2K tileable Voronoi underwater caustics + polar sun-ray shimmer
-                vec2 cUv1 = uv * vec2(1.7, 1.3) + vec2(uTime * 0.032, -uTime * 0.022);
-                vec2 cUv2 = uv * vec2(2.3, 1.8) + vec2(-uTime * 0.024, uTime * 0.026);
-                float caus = texture2D(uCaustics, cUv1).r * texture2D(uCaustics, cUv2).r;
-                float ray = sin(uv.x * 12.0 + uv.y * 3.5 - uTime * 0.45) * 0.5 + 0.5;
-                col += vec3(0.24, 0.84, 0.96) * caus * 0.24 * smoothstep(0.08, 0.88, uv.y);
-                col += vec3(0.20, 0.72, 0.88) * pow(ray, 5.0) * 0.06 * smoothstep(0.25, 1.0, uv.y);
-              } else {
-                // Clean natural cinema warmth for real human & phone scenes (zero distortion over faces)
-                col = mix(col, pow(col, vec3(1.02)) * vec3(1.02, 1.005, 0.99), 0.28);
-              }
-              return col;
-            }
-
-            void main() {
-              vec2 uv = vUv;
-              vec2 asp = vec2(uResolution.x / max(uResolution.y, 1.0), 1.0);
-
-              // 30-deg concave depth-bowl + pointer parallax + gentle breathing drift
-              vec2 p = uv - 0.5;
-              float r2 = dot(p, p);
-              vec2 drift = vec2(sin(uTime * 0.28) * 0.004, cos(uTime * 0.21) * 0.003);
-              vec2 bowlUv = uv + p * r2 * 0.055 + uParallax * (0.018 + r2 * 0.024) + drift;
-
-              // Velocity-reactive cursor optical wake
-              vec2 cDelta = (uv - uCursor) * asp;
-              float cDist = length(cDelta);
-              float wake = exp(-cDist * 6.5) * uCursorVel * 0.018;
-              bowlUv += normalize(cDelta + 1e-4) * wake;
-
-              // Click-origin expanding Fresnel shockwave ring
-              float shRim = 0.0;
-              if (uShockAge < 1.35) {
-                float shR = uShockAge * 1.12;
-                vec2 sDelta = (uv - uShockOrigin) * asp;
-                float sDist = length(sDelta);
-                float ring = exp(-pow((sDist - shR) * 18.0, 2.0)) * (1.0 - uShockAge / 1.35);
-                bowlUv += normalize(sDelta + 1e-4) * ring * 0.022;
-                shRim = ring;
-              }
-
-              float m = clamp(uMix, 0.0, 1.0);
-              float zoom = 1.035 + sin(uTime * 0.22) * 0.012;
-              vec2 uvA = coverUv(bowlUv, uFocusA, zoom + m * 0.10);
-              vec2 uvB = coverUv(bowlUv, uFocusB, zoom + (1.0 - m) * 0.08);
-
-              vec3 col;
-              if (m <= 0.001) {
-                col = applyAtmosphere(sampleCAS(uTexA, uvA), uv, uRealmA);
-              } else if (m >= 0.999) {
-                col = applyAtmosphere(sampleCAS(uTexB, uvB), uv, uRealmB);
-              } else {
-                float pulse = sin(m * 3.14159265);
-                if (uWarpType < 0.5) {
-                  // Mode 0: Radial Hyper-Warp Chasm Plunge (5-tap speed streaks + RGB chromatic split)
-                  vec2 dir = (uv - 0.5) * pulse * 0.048;
-                  vec3 a = vec3(
-                    sampleCAS(uTexA, clamp(uvA + dir * 1.25, 0.002, 0.998)).r,
-                    sampleCAS(uTexA, clamp(uvA + dir * 0.70, 0.002, 0.998)).g,
-                    sampleCAS(uTexA, clamp(uvA + dir * 0.20, 0.002, 0.998)).b
-                  );
-                  vec3 b = vec3(
-                    sampleCAS(uTexB, clamp(uvB - dir * 0.25, 0.002, 0.998)).r,
-                    sampleCAS(uTexB, clamp(uvB - dir * 0.75, 0.002, 0.998)).g,
-                    sampleCAS(uTexB, clamp(uvB - dir * 1.25, 0.002, 0.998)).b
-                  );
-                  a = applyAtmosphere(a, uv, uRealmA);
-                  b = applyAtmosphere(b, uv, uRealmB);
-                  float rad = length((uv - 0.5) * asp);
-                  float shock = exp(-pow((rad - m * 1.35) * 14.0, 2.0)) * pulse;
-                  col = mix(a, b, smoothstep(0.18, 0.82, m));
-                  col += vec3(0.55, 0.88, 1.0) * shock * 0.58;
-                } else if (uWarpType < 1.5) {
-                  // Mode 1: SDF Refractive Liquid-Glass Iris Portal
-                  vec2 d = (uv - 0.5) * asp;
-                  float ang = atan(d.y, d.x);
-                  float wobble = sin(ang * 5.0 + uTime * 3.2) * 0.018 + cos(ang * 3.0 - uTime * 2.4) * 0.014;
-                  float dist = length(d) + wobble * pulse;
-                  float radius = m * 1.28;
-                  float mask = 1.0 - smoothstep(radius - 0.075, radius + 0.045, dist);
-                  float rim = exp(-pow((dist - radius) * 20.0, 2.0)) * pulse;
-                  vec2 refractOff = normalize(d + 1e-4) * rim * 0.028;
-                  vec3 a = applyAtmosphere(sampleCAS(uTexA, clamp(uvA + refractOff, 0.002, 0.998)), uv, uRealmA);
-                  vec3 b = applyAtmosphere(sampleCAS(uTexB, clamp(uvB - refractOff * 0.7, 0.002, 0.998)), uv, uRealmB);
-                  col = mix(a, b, mask);
-                  col += vec3(0.38, 0.92, 1.0) * rim * 0.65;
-                } else {
-                  // Mode 2: Topographic Contour Wavefront Sweep
-                  float wave = uv.x * 0.75 + uv.y * 0.35 + sin(uv.y * 9.0 + uTime * 2.0) * 0.04;
-                  float front = m * 1.35 - 0.15;
-                  float mask = 1.0 - smoothstep(front - 0.08, front + 0.06, wave);
-                  float contour = exp(-pow((wave - front) * 24.0, 2.0)) * pulse;
-                  vec3 a = applyAtmosphere(sampleCAS(uTexA, uvA), uv, uRealmA);
-                  vec3 b = applyAtmosphere(sampleCAS(uTexB, uvB), uv, uRealmB);
-                  col = mix(a, b, mask);
-                  col += vec3(0.95, 0.82, 0.62) * contour * 0.58;
-                }
-              }
-
-              // Subtle cursor optical lens kiss + click shockwave glow
-              float kiss = exp(-cDist * 3.4) * (0.045 + uCursorVel * 0.08);
-              col += vec3(0.65, 0.88, 1.0) * (kiss + shRim * 0.42);
-              gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
-            }
-          `
-        });
-
-        const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
-        scene.add(quad);
-
-        function resize() {
-          const w = heroSlab.clientWidth || window.innerWidth;
-          const h = heroSlab.clientHeight || window.innerHeight;
-          renderer.setSize(w, h, false);
-          uniforms.uResolution.value.set(w, h);
-        }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        let idxA = 0;
-        let idxB = 1;
-        let transActive = false;
-        let transStart = 0;
-        let transDur = 1120;
-
-        let targetPx = 0, targetPy = 0, curPx = 0, curPy = 0;
-        let curCx = 0.5, curCy = 0.5, targetCx = 0.5, targetCy = 0.5, curVel = 0;
-
-        heroCanvas.addEventListener('pointermove', (e) => {
-          const rect = heroCanvas.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
-          const ny = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
-          curVel = Math.min(1.0, curVel + Math.hypot(nx - targetCx, ny - targetCy) * 6.5);
-          targetCx = nx;
-          targetCy = ny;
-          targetPx = (nx - 0.5) * 2.0;
-          targetPy = (ny - 0.5) * 2.0;
-        }, { passive: true });
-
-        heroCanvas.addEventListener('click', (e) => {
-          const rect = heroCanvas.getBoundingClientRect();
-          const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
-          const ny = 1.0 - (e.clientY - rect.top) / Math.max(rect.height, 1);
-          uniforms.uShockOrigin.value.set(nx, ny);
-          uniforms.uShockAge.value = 0.0;
-        });
-
-        function texFor(i) {
-          return heroVids[i].readyState >= 2 ? videoTex[i] : posterTex[i];
-        }
-
-        return {
-          startTransition(nextIdx, warpType) {
-            idxB = nextIdx;
-            uniforms.uTexA.value = texFor(idxA);
-            uniforms.uTexB.value = texFor(idxB);
-            uniforms.uFocusA.value.set(...HERO_REELS[idxA].focus);
-            uniforms.uFocusB.value.set(...HERO_REELS[idxB].focus);
-            uniforms.uRealmA.value = HERO_REELS[idxA].realm;
-            uniforms.uRealmB.value = HERO_REELS[idxB].realm;
-            uniforms.uWarpType.value = warpType;
-            uniforms.uMix.value = 0.0;
-            transStart = performance.now();
-            transActive = true;
-          },
-          render(now, dtSec) {
-            uniforms.uTime.value = now * 0.001;
-            uniforms.uShockAge.value = Math.min(9.0, uniforms.uShockAge.value + dtSec);
-
-            curPx += (targetPx - curPx) * 0.07;
-            curPy += (targetPy - curPy) * 0.07;
-            curCx += (targetCx - curCx) * 0.12;
-            curCy += (targetCy - curCy) * 0.12;
-            curVel *= 0.90;
-
-            uniforms.uParallax.value.set(curPx, curPy);
-            uniforms.uCursor.value.set(curCx, curCy);
-            uniforms.uCursorVel.value = curVel;
-
-            uniforms.uTexA.value = texFor(idxA);
-            if (transActive) {
-              uniforms.uTexB.value = texFor(idxB);
-              const t = Math.min(1.0, (now - transStart) / transDur);
-              const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-              uniforms.uMix.value = eased;
-              if (t >= 1.0) {
-                idxA = idxB;
-                uniforms.uTexA.value = texFor(idxA);
-                uniforms.uFocusA.value.set(...HERO_REELS[idxA].focus);
-                uniforms.uRealmA.value = HERO_REELS[idxA].realm;
-                uniforms.uMix.value = 0.0;
-                transActive = false;
-              }
-            }
-            renderer.render(scene, camera);
-          }
-        };
-      } catch (_) {
-        heroSlab.classList.add('no-webgl');
-        heroCanvas.hidden = true;
-        return null;
-      }
-    }
-
-    heroGL = initHeroWebGL();
-
-    /* =========================================================================
-       2. HERO REEL CONTROLLER + MASKED LINE WIPE + ROLLING ALTIMETER
-       ========================================================================= */
-    function animateHeroCopy(reel) {
-      const aEl = document.getElementById('hero-h1-a');
-      const bEl = document.getElementById('hero-h1-b');
-      const subEl = document.getElementById('hero-sub');
-      const nextA = lang === 'zh' ? reel.zhA : reel.enA;
-      const nextB = lang === 'zh' ? reel.zhB : reel.enB;
-      const nextSub = lang === 'zh' ? reel.zhSub : reel.enSub;
-
-      if (reduceMotion) {
-        aEl.textContent = nextA;
-        bEl.textContent = nextB;
-        subEl.textContent = nextSub;
-        return;
-      }
-
-      aEl.classList.add('leaving');
-      bEl.classList.add('leaving');
-      subEl.classList.add('leaving');
-
-      setTimeout(() => {
-        aEl.textContent = nextA;
-        bEl.textContent = nextB;
-        subEl.textContent = nextSub;
-        aEl.classList.remove('leaving');
-        bEl.classList.remove('leaving');
-        aEl.classList.add('entering');
-        bEl.classList.add('entering');
-        void aEl.offsetHeight;
-        requestAnimationFrame(() => {
-          aEl.classList.remove('entering');
-          setTimeout(() => bEl.classList.remove('entering'), 70);
-          subEl.classList.remove('leaving');
-        });
-      }, 210);
-    }
-
-    function selectHero(idx, instant = false) {
-      const next = (idx + HERO_REELS.length) % HERO_REELS.length;
-      if (next === heroCur && !instant) return;
-      heroCur = next;
-      heroElapsed = 0;
-      const reel = HERO_REELS[heroCur];
-      targetAlt = reel.altNum;
-      setAccent(reel.accent);
-      document.getElementById('alt-coord').textContent = reel.coord;
-
-      heroVids.forEach((vid, i) => {
-        const active = i === heroCur;
-        vid.classList.toggle('active', active);
-        const step = document.querySelector(`[data-v="${i}"]`);
-        step.classList.toggle('active', active);
-        step.setAttribute('aria-selected', String(active));
-        document.getElementById(`rf-${i}`).style.width = active ? '0%' : (i < heroCur ? '100%' : '0%');
-        if (active && heroVisible) {
-          vid.currentTime = 0;
-          vid.play().catch(() => {});
-        } else {
-          vid.pause();
-        }
-      });
-
-      if (heroGL && !instant) {
-        heroGL.startTransition(heroCur, warpCounter % 3);
-        warpCounter++;
-      }
-
-      if (instant) {
-        document.getElementById('hero-h1-a').textContent = lang === 'zh' ? reel.zhA : reel.enA;
-        document.getElementById('hero-h1-b').textContent = lang === 'zh' ? reel.zhB : reel.enB;
-        document.getElementById('hero-sub').textContent = lang === 'zh' ? reel.zhSub : reel.enSub;
-        displayedAlt = reel.altNum;
-        document.getElementById('alt-val').textContent = formatAlt(displayedAlt);
-      } else {
-        animateHeroCopy(reel);
-      }
-    }
-
-    /* =========================================================================
-       3. BEAT 2: 3D POINTER-REACTIVE TITANIUM DEVICE + 5 LIVE MOVING VIDEOS
-       ========================================================================= */
-    const titaniumDevice = document.getElementById('titanium-device');
-    const hardwareArena = document.getElementById('hardware-arena');
-    const glassSheen = document.getElementById('glass-sheen');
-    const liveVids = [0, 1, 2, 3, 4].map(i => document.getElementById(`lv-${i}`));
-    const liveLayers = [0, 1, 2, 3, 4].map(i => document.querySelector(`[data-live-panel="${i}"]`));
-
-    let tiltTargetX = 0, tiltTargetY = 0, tiltCurX = 0, tiltCurY = 0;
-    let deviceHover = false;
-
-    if (!reduceMotion && !isMobileUA) {
-      hardwareArena.addEventListener('pointermove', (e) => {
-        const r = hardwareArena.getBoundingClientRect();
-        const nx = (e.clientX - r.left) / Math.max(r.width, 1);
-        const ny = (e.clientY - r.top) / Math.max(r.height, 1);
-        tiltTargetY = (nx - 0.5) * 14.0;
-        tiltTargetX = (0.5 - ny) * 10.0;
-        glassSheen.style.setProperty('--gx', `${(nx * 100).toFixed(1)}%`);
-        glassSheen.style.setProperty('--gy', `${(ny * 100).toFixed(1)}%`);
-        deviceHover = true;
-      }, { passive: true });
-      hardwareArena.addEventListener('pointerleave', () => {
-        deviceHover = false;
-        tiltTargetX = 0;
-        tiltTargetY = 0;
-      });
-    }
-
-    function primeLiveStage() {
-      if (livePrimed) return;
-      livePrimed = true;
-      liveVids.forEach((v, i) => {
-        v.preload = i === liveCur ? 'auto' : 'metadata';
-        v.load();
-      });
-    }
-
-    function syncLiveCopy() {
-      const sc = LIVE_SCENES[liveCur];
-      document.getElementById('wing-title').textContent = lang === 'zh' ? sc.zhT : sc.enT;
-      document.getElementById('wing-desc').textContent = lang === 'zh' ? sc.zhD : sc.enD;
-      document.getElementById('live-alt').textContent = sc.alt;
-      const pBtn = document.getElementById('live-pause-btn');
-      pBtn.setAttribute('aria-pressed', String(livePaused));
-      pBtn.textContent = lang === 'zh' ? (livePaused ? '继续' : '暂停') : (livePaused ? 'Play' : 'Pause');
-    }
-
-    function syncLivePlayback() {
-      liveVids.forEach((v, i) => {
-        if (i === liveCur && liveVisible && !livePaused) {
-          v.play().catch(() => {});
-        } else {
-          v.pause();
-        }
-      });
-    }
-
-    function selectLiveScene(idx, instant = false) {
-      const next = (idx + LIVE_SCENES.length) % LIVE_SCENES.length;
-      const prevIdx = liveCur;
-      liveCur = next;
-      liveElapsed = 0;
-      primeLiveStage();
-
-      if (liveVisible) setAccent(LIVE_SCENES[liveCur].accent);
-
-      liveLayers.forEach((layer, i) => {
-        layer.classList.remove('prev', 'active');
-        if (!instant && i === prevIdx && prevIdx !== liveCur) layer.classList.add('prev');
-        if (i === liveCur) {
-          void layer.offsetWidth;
-          layer.classList.add('active');
-        }
-      });
-
-      document.querySelectorAll('[data-live]').forEach((tile, i) => {
-        tile.setAttribute('aria-selected', String(i === liveCur));
-        const bar = document.getElementById(`tp-${i}`);
-        if (bar) bar.style.width = '0%';
-      });
-
-      const activeVid = liveVids[liveCur];
-      if (activeVid) activeVid.currentTime = 0;
-      syncLivePlayback();
-      syncLiveCopy();
-    }
-
-    /* Filmstrip desktop hover micro-video preview */
-    if (!isMobileUA && !reduceMotion) {
-      document.querySelectorAll('.scene-tile').forEach(tile => {
-        const pv = tile.querySelector('video');
-        tile.addEventListener('pointerenter', () => {
-          if (!pv) return;
-          if (!pv.src && pv.dataset.src) pv.src = pv.dataset.src;
-          tile.classList.add('previewing');
-          pv.currentTime = 0;
-          pv.play().catch(() => {});
-        });
-        tile.addEventListener('pointerleave', () => {
-          if (!pv) return;
-          tile.classList.remove('previewing');
-          pv.pause();
-        });
-      });
-    }
-
-    /* =========================================================================
-       4. BEAT 3: REAL 1:1 3D EVEREST TOPOGRAPHIC CONTOUR WEBGL BACKDROP
-       ========================================================================= */
-    const demCanvas = document.getElementById('dem-gl');
-    let demGL = null;
-    let betaVisible = false;
-
-    async function initDemBackdrop() {
-      if (reduceMotion) return;
-      try {
-        const assets = await loadEverestAssets('./assets_3d');
-        const geo = buildEverestGeometry(assets, { span: 16.5, heightScale: 3.1, seg: 144, featherInner: 0.30, featherOuter: 0.49 });
-
-        const renderer = new THREE.WebGLRenderer({ canvas: demCanvas, antialias: true, alpha: true, powerPreference: 'low-power' });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(40, 1.6, 0.1, 100);
-        camera.position.set(0, 6.2, 11.2);
-        camera.lookAt(0, 0.6, 0);
-
-        const uniforms = {
-          uTime: { value: 0 },
-          uMouse: { value: new THREE.Vector2(0, 0) }
-        };
-
-        const mat = new THREE.ShaderMaterial({
-          uniforms,
-          transparent: true,
-          depthWrite: false,
-          vertexShader: `
-            attribute float aElev;
-            attribute float aMask;
-            varying float vElev;
-            varying float vMask;
-            varying vec3 vWorld;
-            void main() {
-              vElev = aElev;
-              vMask = aMask;
-              vec4 wp = modelMatrix * vec4(position, 1.0);
-              vWorld = wp.xyz;
-              gl_Position = projectionMatrix * viewMatrix * wp;
-            }
-          `,
-          fragmentShader: `
-            precision highp float;
-            uniform float uTime;
-            uniform vec2 uMouse;
-            varying float vElev;
-            varying float vMask;
-            varying vec3 vWorld;
-            void main() {
-              float freq = 26.0;
-              float band = fract(vElev * freq - uTime * 0.08);
-              float line = smoothstep(0.055, 0.0, band) + smoothstep(0.945, 1.0, band);
-              float dist = length(vWorld.xz * 0.12 - uMouse * 0.9);
-              float halo = exp(-dist * 1.65);
-              vec3 baseCol = mix(vec3(0.32, 0.56, 0.78), vec3(0.74, 0.90, 1.0), vElev);
-              float alpha = (0.04 + line * (0.20 + halo * 0.52)) * vMask;
-              gl_FragColor = vec4(baseCol * (0.55 + halo * 0.9), alpha);
-            }
-          `
-        });
-
-        const mesh = new THREE.Mesh(geo, mat);
-        mesh.position.set(0, -1.1, -1.0);
-        scene.add(mesh);
-
-        const betaWrap = document.getElementById('beta-wrap');
-        function resize() {
-          const w = betaWrap.clientWidth || window.innerWidth;
-          const h = betaWrap.clientHeight || 680;
-          renderer.setSize(w, h, false);
-          camera.aspect = w / Math.max(h, 1);
-          camera.updateProjectionMatrix();
-        }
-        resize();
-        window.addEventListener('resize', resize, { passive: true });
-
-        let mx = 0, my = 0, tmx = 0, tmy = 0;
-        betaWrap.addEventListener('pointermove', (e) => {
-          const r = betaWrap.getBoundingClientRect();
-          tmx = ((e.clientX - r.left) / Math.max(r.width, 1) - 0.5) * 2.0;
-          tmy = ((e.clientY - r.top) / Math.max(r.height, 1) - 0.5) * 2.0;
-        }, { passive: true });
-
-        demGL = {
-          render(now) {
-            mx += (tmx - mx) * 0.06;
-            my += (tmy - my) * 0.06;
-            uniforms.uTime.value = now * 0.001;
-            uniforms.uMouse.value.set(mx, my);
-            mesh.rotation.y = now * 0.00008 + mx * 0.14;
-            renderer.render(scene, camera);
-          }
-        };
-      } catch (_) {}
-    }
-
-    /* =========================================================================
-       5. MASTER 60FPS ANIMATION LOOP + SCROLL CONTRACTION + OBSERVERS
-       ========================================================================= */
-    const topNav = document.getElementById('top-nav');
-    const heroBezel = document.getElementById('hero-bezel');
-    const heroBottom = document.getElementById('hero-bottom');
-    let lastNow = performance.now();
-
-    function applyScrollChoreography() {
-      const sy = window.scrollY;
-      topNav.classList.toggle('scrolled', sy > 48);
-      if (reduceMotion) return;
-      const heroH = window.innerHeight || 900;
-      const p = Math.min(1, Math.max(0, sy / (heroH * 0.85)));
-      if (p < 1.05) {
-        const sc = 1 - p * 0.085;
-        const rad = p * 28;
-        heroSlab.style.transform = `scale(${sc.toFixed(4)}) translate3d(0, ${(-p * 2.4).toFixed(2)}%, 0)`;
-        heroSlab.style.borderRadius = `${rad.toFixed(1)}px`;
-        heroBezel.style.opacity = (p * 0.45).toFixed(3);
-        heroBottom.style.transform = `translate3d(0, ${(-p * 38).toFixed(1)}px, 0)`;
-        heroBottom.style.opacity = Math.max(0, 1 - p * 1.45).toFixed(3);
-      }
-    }
-    window.addEventListener('scroll', applyScrollChoreography, { passive: true });
-    applyScrollChoreography();
-
-    function masterTick(now) {
-      requestAnimationFrame(masterTick);
-      const dtMs = Math.min(100, Math.max(0, now - lastNow));
-      const dtSec = dtMs * 0.001;
-      lastNow = now;
-      if (document.hidden) return;
-
-      // Rolling altimeter interpolation
-      if (Math.abs(targetAlt - displayedAlt) > 0.6) {
-        displayedAlt += (targetAlt - displayedAlt) * 0.14;
-        document.getElementById('alt-val').textContent = formatAlt(displayedAlt);
-      }
-
-      // Beat 1: Hero WebGL + buffering-safe reel progress
-      if (heroVisible) {
-        if (heroGL) heroGL.render(now, dtSec);
-        if (!reduceMotion) {
-          const av = heroVids[heroCur];
-          if (av && !av.paused && av.readyState >= 3) {
-            heroElapsed += dtMs;
-            const dur = HERO_REELS[heroCur].dur;
-            document.getElementById(`rf-${heroCur}`).style.width = `${Math.min(100, (heroElapsed / dur) * 100).toFixed(1)}%`;
-            if (heroElapsed >= dur) selectHero(heroCur + 1);
-          }
-        }
-      }
-
-      // Beat 2: 3D Titanium Device spring tilt + live clip auto-advance
-      if (liveVisible) {
-        if (!reduceMotion) {
-          const idleY = deviceHover ? tiltTargetY : Math.sin(now * 0.00075) * 2.0;
-          const idleX = deviceHover ? tiltTargetX : Math.cos(now * 0.00058) * 1.2;
-          tiltCurX += (idleX - tiltCurX) * 0.08;
-          tiltCurY += (idleY - tiltCurY) * 0.08;
-          titaniumDevice.style.transform = `rotateX(${tiltCurX.toFixed(2)}deg) rotateY(${tiltCurY.toFixed(2)}deg)`;
-
-          const lv = liveVids[liveCur];
-          if (!livePaused && lv && !lv.paused && lv.readyState >= 3) {
-            liveElapsed += dtMs;
-            const dur = LIVE_SCENES[liveCur].dur;
-            const bar = document.getElementById(`tp-${liveCur}`);
-            if (bar) bar.style.width = `${Math.min(100, (liveElapsed / dur) * 100).toFixed(1)}%`;
-            if (liveElapsed >= dur) selectLiveScene(liveCur + 1);
-          }
-        }
-      }
-
-      // Beat 3: Ambient 1:1 3D Everest Contour Backdrop (only ticks when Beat 3 is visible)
-      if (betaVisible && demGL) {
-        demGL.render(now);
-      }
-    }
-
-    /* IntersectionObservers: 1 active WebGL / active video section at a time */
-    if ('IntersectionObserver' in window) {
-      const secIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          const id = entry.target.id;
-          if (id === 'top') {
-            const was = heroVisible;
-            heroVisible = entry.isIntersecting;
-            const av = heroVids[heroCur];
-            if (heroVisible && !was) {
-              setAccent(HERO_REELS[heroCur].accent);
-              if (av) av.play().catch(() => {});
-            } else if (!heroVisible && av) {
-              av.pause();
-            }
-          }
-          if (id === 'live-stage') {
-            liveVisible = entry.isIntersecting;
-            if (liveVisible) {
-              primeLiveStage();
-              setAccent(LIVE_SCENES[liveCur].accent);
-            }
-            syncLivePlayback();
-          }
-          if (id === 'beta-wrap') {
-            betaVisible = entry.isIntersecting;
-            if (betaVisible && !demGL) initDemBackdrop();
-          }
-        });
-      }, { threshold: 0.14 });
-
-      secIO.observe(document.getElementById('top'));
-      secIO.observe(document.getElementById('live-stage'));
-      secIO.observe(document.getElementById('beta-wrap'));
-
-      const primeIO = new IntersectionObserver((entries) => {
-        if (entries.some(e => e.isIntersecting)) {
-          primeLiveStage();
-          primeIO.disconnect();
-        }
-      }, { rootMargin: '420px' });
-      primeIO.observe(document.getElementById('live-stage'));
-
-      const revIO = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in');
-            revIO.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach(el => revIO.observe(el));
-    } else {
-      document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
-      liveVisible = true;
-      primeLiveStage();
-      syncLivePlayback();
-    }
-
-    /* Magnetic CTAs + Pointer Spotlight Cards */
-    if (!isMobileUA && !reduceMotion) {
-      document.querySelectorAll('.magnetic').forEach(btn => {
-        btn.addEventListener('pointermove', (e) => {
-          const r = btn.getBoundingClientRect();
-          const dx = ((e.clientX - r.left) / r.width - 0.5) * 10;
-          const dy = ((e.clientY - r.top) / r.height - 0.5) * 7;
-          btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
-        });
-        btn.addEventListener('pointerleave', () => {
-          btn.style.transform = '';
-        });
-      });
-
-      document.querySelectorAll('.spotlight-card').forEach(card => {
-        card.addEventListener('pointermove', (e) => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--px', `${e.clientX - r.left}px`);
-          card.style.setProperty('--py', `${e.clientY - r.top}px`);
-        }, { passive: true });
-      });
-    }
-
-    /* =========================================================================
-       6. iOS & ANDROID BETA HUB STATE + I18N
-       ========================================================================= */
-    function syncPlatformUI() {
-      const seg = document.getElementById('plat-seg');
-      seg.dataset.active = selectedPlatform;
-      document.querySelectorAll('[data-plat]').forEach(btn => {
-        btn.setAttribute('aria-checked', String(btn.dataset.plat === selectedPlatform));
-      });
-    }
-
-    function syncClientRows() {
-      const map = {
-        ios:     { el: document.getElementById('cl-ios-act'), cfg: BETA_CONFIG.clients.ios,     liveZh: 'TestFlight 安装 ↗', liveEn: 'Install TestFlight ↗' },
-        android: { el: document.getElementById('cl-and-act'), cfg: BETA_CONFIG.clients.android, liveZh: '下载安装包 ↓',      liveEn: 'Download APK ↓' }
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
+      <span>体能与肖像数据仅在本人明确授权下用于个人数字分身 · iOS &amp; Android</span>
+    </div>
+  </footer>
+
+  <!-- Full-Viewport Native Cinema Dialog for 60s Sound-On Concept Film -->
+  <dialog class="theater-dialog" id="film-dialog" aria-label="MockLife 品牌概念片《借我站一下》">
+    <div class="theater-bar">
+      <span class="theater-title">MockLife 寰行 · 品牌概念片《借我站一下》（01:00 有声原片）</span>
+      <button class="theater-close" type="button" id="film-close">关闭<span class="esc-hint">ESC</span></button>
+    </div>
+    <div class="theater-video-wrap">
+      <video id="film-player" controls playsinline preload="none" poster="assets_v6/brand_film_poster.webp">
+        <source src="assets_v6/brand_film_jiewozhanyixia_1080p.mp4" type="video/mp4">
+        <track kind="subtitles" src="assets_v6/brand_film_jiewozhanyixia.vtt" srclang="zh" label="简体中文" default>
+      </video>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ============================================================
+         SINGLE-SOURCE BETA CONFIGURATION (Strictly iOS & Android)
+         Paste live endpoints / install URLs here to activate immediately.
+         ============================================================ */
+      const BETA_CONFIG = {
+        waitlistEndpoint: null, // e.g. 'https://api.mocklife.app/v1/beta/apply'
+        iosUrl: null,           // e.g. 'https://testflight.apple.com/join/XXXXXXXX'
+        androidUrl: null        // e.g. 'https://cdn.mocklife.app/releases/mocklife-beta.apk'
       };
-      Object.keys(map).forEach(k => {
-        const { el, cfg, liveZh, liveEn } = map[k];
-        const row = document.querySelector(`[data-client="${k}"]`);
-        const isLive = Boolean(cfg && cfg.url);
-        row.dataset.live = String(isLive);
-        el.textContent = isLive ? (lang === 'zh' ? liveZh : liveEn) : (lang === 'zh' ? cfg.zhLabel : cfg.enLabel);
-      });
 
-      const wxTip = document.getElementById('wx-tip');
-      if (isWeChat) {
-        wxTip.hidden = false;
-        wxTip.textContent = lang === 'zh'
-          ? '微信内无法直接安装客户端，请点右上角「···」选择在默认浏览器打开。'
-          : 'Downloads are blocked inside WeChat. Tap ··· above and open in your browser.';
-      }
-
-      document.getElementById('code-form').hidden = !BETA_CONFIG.verifyEndpoint;
-      document.getElementById('code-input').placeholder = lang === 'zh' ? '输入内测邀请码' : 'Enter invite code';
-
-      const partnerLine = document.getElementById('partner-line');
-      if (BETA_CONFIG.contactEmail) {
-        partnerLine.hidden = false;
-        partnerLine.innerHTML = lang === 'zh'
-          ? `投资机构、媒体或场景合作：<a href="mailto:${BETA_CONFIG.contactEmail}">${BETA_CONFIG.contactEmail}</a>`
-          : `Investors, press, or partners: <a href="mailto:${BETA_CONFIG.contactEmail}">${BETA_CONFIG.contactEmail}</a>`;
-      }
-    }
-
-    function renderWaitlistState() {
-      let saved = null;
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (_) {}
-      const form = document.getElementById('ac-form');
-      const done = document.getElementById('ac-done');
-
-      if (saved && saved.email) {
-        const os = saved.platform === 'android' ? 'Android' : 'iOS';
-        document.getElementById('ac-done-d').textContent = saved.synced
-          ? (lang === 'zh'
-              ? `已收到你的 ${os} 内测申请（${saved.email}），首批资格开放后将发送专属安装链接。`
-              : `Received your ${os} beta request (${saved.email}). We will email your invite when your wave opens.`)
-          : (lang === 'zh'
-              ? `已在本设备暂存 ${os} 预约意向（${saved.email}）。当前为静态演示页，正式收集接口接通后启用自动发码。`
-              : `Saved locally on this device for ${os} (${saved.email}). Live invite dispatch activates once the backend endpoint is wired.`);
-        form.hidden = true;
-        done.hidden = false;
-      } else {
-        form.hidden = false;
-        done.hidden = true;
-      }
-    }
-
-    function syncCopy() {
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      document.title = lang === 'zh'
-        ? 'MockLife 寰行 · 步入真实地球 3D 世界'
-        : 'MockLife · Step Into Real-Time 3D Earth';
-
-      const dict = I18N[lang];
-      Object.keys(dict).forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = dict[id];
-      });
-
-      const reel = HERO_REELS[heroCur];
-      document.getElementById('hero-h1-a').textContent = lang === 'zh' ? reel.zhA : reel.enA;
-      document.getElementById('hero-h1-b').textContent = lang === 'zh' ? reel.zhB : reel.enB;
-      document.getElementById('hero-sub').textContent = lang === 'zh' ? reel.zhSub : reel.enSub;
-
-      syncLiveCopy();
-      syncPlatformUI();
-      syncClientRows();
-      renderWaitlistState();
-    }
-
-    /* Event bindings */
-    document.querySelectorAll('[data-v]').forEach(btn => {
-      btn.addEventListener('click', () => selectHero(Number(btn.dataset.v)));
-    });
-    document.querySelectorAll('[data-live]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        livePaused = false;
-        selectLiveScene(Number(btn.dataset.live));
-      });
-    });
-    document.getElementById('live-pause-btn').addEventListener('click', () => {
-      livePaused = !livePaused;
-      syncLivePlayback();
-      syncLiveCopy();
-    });
-    document.querySelectorAll('[data-plat]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedPlatform = btn.dataset.plat === 'android' ? 'android' : 'ios';
-        syncPlatformUI();
-      });
-    });
-
-    document.getElementById('btn-apply').addEventListener('click', () => {
-      setTimeout(() => {
-        const input = document.getElementById('ac-email');
-        if (input && !document.getElementById('ac-form').hidden) input.focus({ preventScroll: true });
-      }, 450);
-    });
-
-    document.querySelectorAll('[data-client]').forEach(row => {
-      row.addEventListener('click', () => {
-        const key = row.dataset.client === 'android' ? 'android' : 'ios';
-        const cfg = BETA_CONFIG.clients[key];
-        const fb = document.getElementById('dl-feedback');
-        if (cfg && cfg.url) {
-          window.open(cfg.url, '_blank', 'noopener,noreferrer');
-          return;
+      const REELS = [
+        {
+          coord: '27.99° N · 86.93° E · 珠穆朗玛雪脊 · 概念视觉',
+          dur: 4.79
+        },
+        {
+          coord: '70.03° N · 20.97° E · 挪威斯凯尔沃伊 · 概念视觉',
+          dur: 5.21
+        },
+        {
+          coord: '46.51° N · 11.76° E · 意大利多洛米蒂 · 概念视觉',
+          dur: 4.00
         }
-        selectedPlatform = key;
-        syncPlatformUI();
-        const bar = document.getElementById('email-bar');
-        bar.classList.add('pulse');
-        setTimeout(() => bar.classList.remove('pulse'), 1400);
+      ];
 
-        const msgs = {
-          ios: {
-            zh: 'iOS 内测版通过受邀 TestFlight 链接定向分发。已有资格请从邀请邮件打开，已为你选中左侧 iOS 候补。',
-            en: 'iOS beta is distributed via private TestFlight link. Selected iOS on the waitlist for you.'
-          },
-          android: {
-            zh: 'Android 客户端正在适配排期中，已为你选中左侧 Android，填写邮箱即可在开放下载时第一时间收到通知。',
-            en: 'Android client is in beta prep. Selected Android on the waitlist so you are notified first.'
+      document.documentElement.classList.add('js-ready');
+
+      /* ------------------------------------------------------------
+         1. Flush Top Bar scroll state
+         ------------------------------------------------------------ */
+      const nav = document.getElementById('site-nav');
+      const syncNav = () => {
+        nav.classList.toggle('is-scrolled', window.scrollY > 40);
+      };
+      syncNav();
+      window.addEventListener('scroll', syncNav, { passive: true });
+
+      /* ------------------------------------------------------------
+         2. Native 1080p Hero Cinema Reel Controller
+         ------------------------------------------------------------ */
+      const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
+      const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
+      const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
+      const coordText = document.getElementById('hero-coord-text');
+      const heroEl = document.getElementById('hero');
+      const avatarVideo = document.getElementById('avatar-video');
+
+      let activeIdx = 0;
+      let heroVisible = true;
+      let avatarVisible = false;
+      let dialogOpen = false;
+      let rafId = 0;
+      let fallbackStart = performance.now();
+
+      const safePlay = (video, rate) => {
+        if (!video) return;
+        if (rate) {
+          try { video.playbackRate = rate; } catch (_) {}
+        }
+        const p = video.play();
+        if (p && typeof p.catch === 'function') p.catch(() => {});
+      };
+
+      const activateReel = (idx) => {
+        const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
+        activeIdx = nextIdx;
+        fallbackStart = performance.now();
+
+        reelVideos.forEach((v, i) => {
+          const on = i === nextIdx;
+          v.classList.toggle('is-active', on);
+          if (on) {
+            try { v.currentTime = 0; } catch (_) {}
+            if (heroVisible && !dialogOpen) safePlay(v, 0.85);
+          } else {
+            window.setTimeout(() => {
+              if (activeIdx !== i) v.pause();
+            }, 820);
           }
-        };
-        fb.textContent = msgs[key][lang];
-        const input = document.getElementById('ac-email');
-        if (input && !document.getElementById('ac-form').hidden) input.focus({ preventScroll: true });
+        });
+
+        const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
+        if (upcoming && upcoming.preload !== 'auto') {
+          upcoming.preload = 'auto';
+        }
+
+        reelButtons.forEach((btn, i) => {
+          const on = i === nextIdx;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+
+        // Reset ALL progress bars; ONLY active chapter advances (zero active-state inversion)
+        reelFills.forEach((fill) => {
+          fill.style.transform = 'scaleX(0)';
+        });
+
+        if (coordText) {
+          coordText.textContent = REELS[nextIdx].coord;
+        }
+      };
+
+      reelButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-select-reel'));
+          if (!Number.isNaN(target)) activateReel(target);
+        });
       });
-    });
 
-    document.getElementById('ac-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const email = document.getElementById('ac-email').value.trim();
-      if (!email) return;
-      const btn = document.getElementById('ac-btn');
-      const btnT = document.getElementById('ac-btn-t');
-      let synced = false;
+      reelVideos.forEach((v, i) => {
+        v.addEventListener('ended', () => {
+          if (i === activeIdx && heroVisible && !dialogOpen) {
+            activateReel(activeIdx + 1);
+          }
+        });
+      });
 
-      if (BETA_CONFIG.waitlistEndpoint) {
-        btn.disabled = true;
-        btnT.textContent = lang === 'zh' ? '提交中…' : 'Sending…';
-        try {
-          const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ email, platform: selectedPlatform, source: 'mocklife_official_beta_hub' })
+      const tickProgress = (now) => {
+        if (heroVisible && !dialogOpen) {
+          const vid = reelVideos[activeIdx];
+          const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
+            ? vid.duration
+            : REELS[activeIdx].dur;
+          let ratio = 0;
+          if (vid && !vid.paused && vid.readyState >= 2) {
+            ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
+            if (vid.currentTime >= dur - 0.12) {
+              activateReel(activeIdx + 1);
+            }
+          } else {
+            ratio = Math.min(1, (now - fallbackStart) / ((dur / 0.85) * 1000));
+            if (ratio >= 1) activateReel(activeIdx + 1);
+          }
+          if (reelFills[activeIdx]) {
+            reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+          }
+        }
+        rafId = window.requestAnimationFrame(tickProgress);
+      };
+
+      activateReel(0);
+      rafId = window.requestAnimationFrame(tickProgress);
+
+      if ('IntersectionObserver' in window) {
+        const mediaIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === heroEl) {
+              heroVisible = entry.isIntersecting;
+              if (heroVisible && !dialogOpen) {
+                safePlay(reelVideos[activeIdx], 0.85);
+              } else {
+                reelVideos.forEach((v) => v.pause());
+              }
+            } else if (entry.target === avatarVideo) {
+              avatarVisible = entry.isIntersecting;
+              if (avatarVisible && !dialogOpen) {
+                safePlay(avatarVideo);
+              } else {
+                avatarVideo.pause();
+              }
+            }
           });
-          synced = res.ok;
-        } catch (_) {
-          synced = false;
-        } finally {
-          btn.disabled = false;
-          btnT.textContent = I18N[lang]['ac-btn-t'];
+        }, { threshold: 0.15 });
+
+        mediaIO.observe(heroEl);
+        if (avatarVideo) mediaIO.observe(avatarVideo);
+
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealIO = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              revealIO.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+        revealEls.forEach((el) => revealIO.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-in'));
+      }
+
+      /* ------------------------------------------------------------
+         3. Native <dialog> Sound-On 60s Brand Concept Film Theater
+         ------------------------------------------------------------ */
+      const filmDialog = document.getElementById('film-dialog');
+      const filmPlayer = document.getElementById('film-player');
+      const filmClose = document.getElementById('film-close');
+      const openFilmBtns = document.querySelectorAll('[data-open-film]');
+
+      const openTheater = () => {
+        if (!filmDialog) return;
+        dialogOpen = true;
+        reelVideos.forEach((v) => v.pause());
+        if (avatarVideo) avatarVideo.pause();
+
+        if (typeof filmDialog.showModal === 'function') {
+          if (!filmDialog.open) filmDialog.showModal();
+        } else {
+          filmDialog.setAttribute('open', '');
+        }
+
+        if (filmPlayer) {
+          filmPlayer.muted = false;
+          filmPlayer.volume = 1;
+          try { filmPlayer.currentTime = 0; } catch (_) {}
+          safePlay(filmPlayer);
+        }
+      };
+
+      const closeTheater = () => {
+        if (!filmDialog) return;
+        if (filmPlayer) {
+          filmPlayer.pause();
+          try { filmPlayer.currentTime = 0; } catch (_) {}
+        }
+        if (filmDialog.open && typeof filmDialog.close === 'function') {
+          filmDialog.close();
+        } else {
+          filmDialog.removeAttribute('open');
+        }
+        dialogOpen = false;
+        if (heroVisible) safePlay(reelVideos[activeIdx], 0.85);
+        if (avatarVisible && avatarVideo) safePlay(avatarVideo);
+      };
+
+      openFilmBtns.forEach((btn) => btn.addEventListener('click', openTheater));
+      if (filmClose) filmClose.addEventListener('click', closeTheater);
+      if (filmDialog) {
+        filmDialog.addEventListener('cancel', (e) => {
+          e.preventDefault();
+          closeTheater();
+        });
+        filmDialog.addEventListener('click', (e) => {
+          if (e.target === filmDialog) closeTheater();
+        });
+      }
+
+      /* ------------------------------------------------------------
+         4. Strictly iOS & Android Beta Waitlist & Client Onboarding
+         ------------------------------------------------------------ */
+      const ua = navigator.userAgent || '';
+      const isAndroid = /Android/i.test(ua);
+      const isWeChat = /MicroMessenger/i.test(ua);
+
+      let selectedPlatform = isAndroid ? 'android' : 'ios';
+      let selectedRole = 'explorer';
+
+      const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
+      const roleBtns = Array.from(document.querySelectorAll('[data-role]'));
+      const orgWrap = document.getElementById('org-wrap');
+      const orgInput = document.getElementById('waitlist-org');
+      const emailInput = document.getElementById('waitlist-email');
+      const form = document.getElementById('waitlist-form');
+      const statusEl = document.getElementById('waitlist-status');
+      const submitBtn = document.getElementById('waitlist-submit');
+
+      const syncSeg = (btns, attr, val) => {
+        btns.forEach((b) => {
+          b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false');
+        });
+      };
+
+      const syncRoleExtras = () => {
+        if (orgWrap) orgWrap.hidden = selectedRole !== 'partner';
+      };
+
+      syncSeg(platformBtns, 'data-platform', selectedPlatform);
+      syncSeg(roleBtns, 'data-role', selectedRole);
+      syncRoleExtras();
+
+      platformBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPlatform = btn.getAttribute('data-platform') || 'ios';
+          syncSeg(platformBtns, 'data-platform', selectedPlatform);
+        });
+      });
+
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedRole = btn.getAttribute('data-role') || 'explorer';
+          syncSeg(roleBtns, 'data-role', selectedRole);
+          syncRoleExtras();
+        });
+      });
+
+      if (isWeChat) {
+        const notice = document.getElementById('wechat-notice');
+        if (notice) notice.classList.add('is-visible');
+      }
+
+      // iOS client install behavior: show live button ONLY when iosUrl is configured; otherwise show clean 3-step TestFlight guide
+      const iosBtn = document.getElementById('ios-download-btn');
+      const iosSteps = document.getElementById('ios-steps');
+      if (BETA_CONFIG.iosUrl && iosBtn) {
+        iosBtn.hidden = false;
+        if (iosSteps) iosSteps.hidden = true;
+        iosBtn.addEventListener('click', () => {
+          window.open(BETA_CONFIG.iosUrl, '_blank', 'noopener,noreferrer');
+        });
+      }
+
+      // Android client install behavior
+      const androidBtn = document.getElementById('android-download-btn');
+      if (androidBtn) {
+        if (BETA_CONFIG.androidUrl) {
+          androidBtn.textContent = '下载 Android 内测版 →';
+          androidBtn.classList.add('is-live');
+          androidBtn.addEventListener('click', () => {
+            window.open(BETA_CONFIG.androidUrl, '_blank', 'noopener,noreferrer');
+          });
+        } else {
+          androidBtn.addEventListener('click', () => {
+            selectedPlatform = 'android';
+            syncSeg(platformBtns, 'data-platform', selectedPlatform);
+            if (emailInput) {
+              emailInput.focus({ preventScroll: false });
+              emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            if (statusEl) {
+              statusEl.classList.remove('is-error');
+              statusEl.textContent = '已切换至 Android 设备登记，留下邮箱后将在开放首日优先发送内测邀请。';
+            }
+          });
         }
       }
 
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ email, platform: selectedPlatform, synced, ts: Date.now() }));
-      } catch (_) {}
-      renderWaitlistState();
-    });
+      if (form) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = (emailInput ? emailInput.value : '').trim();
+          const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+          if (!emailOk) {
+            statusEl.classList.add('is-error');
+            statusEl.textContent = '请输入有效的电子邮箱地址。';
+            if (emailInput) emailInput.focus();
+            return;
+          }
 
-    document.getElementById('ac-edit').addEventListener('click', () => {
-      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-      renderWaitlistState();
-      document.getElementById('ac-email').focus();
-    });
+          statusEl.classList.remove('is-error');
+          const organization = (orgInput && selectedRole === 'partner') ? orgInput.value.trim() : '';
+          const payload = {
+            email,
+            platform: selectedPlatform,
+            role: selectedRole,
+            organization,
+            submittedAt: new Date().toISOString()
+          };
 
-    document.getElementById('btn-lang').addEventListener('click', () => {
-      lang = lang === 'zh' ? 'en' : 'zh';
-      syncCopy();
-    });
-
-    window.addEventListener('message', (ev) => {
-      if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) {
-        lang = ev.data.lang === 'en' ? 'en' : 'zh';
-        syncCopy();
+          if (BETA_CONFIG.waitlistEndpoint) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '提交中…';
+            try {
+              const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+              if (!res.ok) throw new Error('HTTP ' + res.status);
+              statusEl.textContent = `已收到 ${email}（${selectedPlatform === 'ios' ? 'iOS' : 'Android'}）的内测申请，资格确认后将发送邀请邮件。`;
+              form.reset();
+              syncRoleExtras();
+            } catch (_) {
+              statusEl.classList.add('is-error');
+              statusEl.textContent = '网络提交暂时失败，请稍后重试。';
+            } finally {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '提交内测申请';
+            }
+          } else {
+            try {
+              const key = 'mocklife_beta_waitlist_v11';
+              const list = JSON.parse(window.localStorage.getItem(key) || '[]');
+              list.push(payload);
+              window.localStorage.setItem(key, JSON.stringify(list));
+            } catch (_) {}
+            const osLabel = selectedPlatform === 'ios' ? 'iOS (iPhone)' : 'Android';
+            const roleLabel = selectedRole === 'partner' ? '投资与合作交流' : '个人体验用户';
+            statusEl.textContent = `登记信息已暂存（${email} · ${osLabel} · ${roleLabel}）。当前为官网预览模式，正式邀请接口接入后将实时发送确认邮件。`;
+          }
+        });
       }
-    });
 
-    selectHero(0, true);
-    selectLiveScene(0, true);
-    syncCopy();
-    requestAnimationFrame(masterTick);
+      window.addEventListener('beforeunload', () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+      });
+    })();
   </script>
 </body>
 </html>
