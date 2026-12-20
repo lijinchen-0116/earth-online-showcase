@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <title>MockLife 寰行 — 你的数字分身，步入真实地球</title>
-  <meta name="description" content="拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、潜海与野生虎鲸同游、拉上现实亲友一起闯关登顶。首批定向内测仅面向 iOS 与 Android。">
+  <title>MockLife · Your Digital Self in Real Earth</title>
+  <meta name="description" content="Step into 1:1 real Earth on mobile: cross Everest's Khumbu Icefall ladder, swim with wild orcas, and climb with real-life friends. Closed beta for iOS and Android only.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="MockLife 寰行 — 你的数字分身，步入真实地球">
-  <meta property="og:description" content="拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、潜海与野生虎鲸同游、拉上现实亲友一起闯关登顶。">
+  <meta property="og:title" content="MockLife · Your Digital Self in Real Earth">
+  <meta property="og:description" content="Step into 1:1 real Earth on mobile: cross Everest's Khumbu Icefall ladder, swim with wild orcas, and climb with real-life friends. Closed beta for iOS and Android only.">
   <meta property="og:image" content="https://lijinchen-0116.github.io/earth-online-showcase/assets_v6/v16_everest_ladder_poster.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
@@ -124,6 +124,17 @@
       font-weight: 600;
       white-space: nowrap;
       text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(-5px);
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-cinema), transform 0.42s var(--ease-cinema);
+    }
+
+    .nav.is-brand-docked .brand,
+    .nav .brand:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
     }
 
     .brand-sep {
@@ -136,6 +147,12 @@
       letter-spacing: 0.22em;
       font-weight: 400;
       color: rgba(255, 255, 255, 0.84);
+    }
+
+    html[data-lang="en"] .brand-cn {
+      font-size: 10.5px;
+      letter-spacing: 0.20em;
+      color: rgba(255, 255, 255, 0.72);
     }
 
     .nav-links {
@@ -155,10 +172,43 @@
       color: var(--ink);
     }
 
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .nav-lang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 34px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.24);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-lang:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
     .nav-cta {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-width: 122px;
       height: 34px;
       padding: 0 16px;
       font-size: 12px;
@@ -225,8 +275,9 @@
       z-index: 3;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.14) 56%, rgba(0, 0, 0, 0.88) 100%),
-        radial-gradient(ellipse 70% 62% at 14% 88%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.12) 56%, rgba(0, 0, 0, 0.88) 100%),
+        radial-gradient(ellipse 70% 62% at 14% 88%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse 46% 36% at 88% 92%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0) 100%);
     }
 
     /* Ultra-restrained Leica Online Friend Presence Pill (shown ONLY on Reel 2 Co-op!) */
@@ -323,6 +374,10 @@
       margin-bottom: 16px;
     }
 
+    html[data-lang="en"] .hero-title {
+      letter-spacing: -0.032em;
+    }
+
     .hero-lead {
       font-size: clamp(15px, 1.2vw, 17px);
       line-height: 1.68;
@@ -367,41 +422,73 @@
       transform: translateY(1px);
     }
 
-    .btn-film-link {
+    /* Bottom-Right Sculptural Machined-Titanium Brand Pedestal + Reel Rail */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    .hero-brand-sculpture {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      width: clamp(320px, 26.5vw, 384px);
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .hero-brand-kicker {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: none;
-      border: none;
-      padding: 10px 0;
-      font-size: 14px;
-      font-weight: 400;
-      color: rgba(255, 255, 255, 0.92);
-      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.68);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.44);
-      cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
     }
 
-    .btn-film-link:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
+    html[data-lang="en"] .hero-brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
     }
 
-    .play-tri {
-      width: 0;
-      height: 0;
-      border-top: 4.5px solid transparent;
-      border-bottom: 4.5px solid transparent;
-      border-left: 7px solid currentColor;
+    .hero-brand-rule {
+      width: 18px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.36);
       flex: none;
+    }
+
+    .hero-brand-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter:
+        drop-shadow(0 7px 16px rgba(0, 0, 0, 0.58))
+        drop-shadow(0 2px 3px rgba(0, 0, 0, 0.76));
+      transform: translateZ(0);
+    }
+
+    .ml-sheen-bar {
+      transform: translateX(var(--sheen-x, 150px)) skewX(-22deg);
+      will-change: transform;
     }
 
     .hero-rail {
       display: flex;
       align-items: flex-end;
-      gap: 24px;
-      min-width: 320px;
+      gap: 20px;
+      width: clamp(320px, 26.5vw, 384px);
+      min-width: 0;
     }
 
     .reel-btn {
@@ -1369,82 +1456,6 @@
       color: var(--ink-2);
     }
 
-    /* Native 60s Sound-On Concept Film Theater <dialog> */
-    dialog.theater-dialog {
-      width: min(1120px, 94vw, calc((90svh - 58px) * 16 / 9));
-      max-width: none;
-      max-height: 92svh;
-      margin: auto;
-      padding: 0;
-      border: 1px solid var(--line);
-      background: #000000;
-      color: var(--ink);
-      overflow: hidden;
-    }
-
-    dialog.theater-dialog[open] {
-      display: flex;
-      flex-direction: column;
-    }
-
-    dialog.theater-dialog::backdrop {
-      background: rgba(0, 0, 0, 0.94);
-    }
-
-    .theater-bar {
-      flex: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 18px;
-      border-bottom: 1px solid var(--line);
-      font-size: 13px;
-    }
-
-    .theater-title {
-      color: var(--ink-2);
-    }
-
-    .theater-close {
-      background: none;
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      padding: 6px 14px;
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .theater-close:hover {
-      background: var(--ink);
-      color: var(--bg);
-    }
-
-    .esc-hint {
-      opacity: 0.56;
-      margin-left: 4px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
-
-    .theater-video-wrap {
-      flex: 1 1 auto;
-      min-height: 0;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-    }
-
-    .theater-video-wrap video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #000000;
-    }
-
     /* ------------------------------------------------------------
        Tablet & Mobile Responsive Architecture (Single-Screen Loop on iPhone!)
        ------------------------------------------------------------ */
@@ -1456,6 +1467,17 @@
       .hero-content {
         grid-template-columns: minmax(0, 1fr);
         gap: 28px;
+      }
+
+      .hero-right {
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: clamp(248px, 34vw, 320px);
+        align-items: flex-start;
       }
 
       .hero-rail {
@@ -1484,6 +1506,42 @@
         border-bottom-color: var(--line);
       }
 
+      .nav-inner {
+        gap: 12px;
+      }
+
+      .nav .brand {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .nav:not(.is-brand-docked) .brand-en,
+      .nav:not(.is-brand-docked) .brand-sep {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-lang {
+        width: 44px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .nav-cta {
+        height: 30px;
+        min-width: 102px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
       .hero {
         min-height: 100svh;
         padding-top: var(--nav-h);
@@ -1503,23 +1561,46 @@
       }
 
       .hero-scrim {
-        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.94) 100%);
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.96) 100%);
       }
 
       .hero-content {
         flex: 1 1 auto;
         display: flex;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: stretch;
-        padding: 18px var(--pad-x) max(28px, env(safe-area-inset-bottom, 28px));
-        gap: 24px;
+        padding: 14px var(--pad-x) max(24px, env(safe-area-inset-bottom, 24px));
+        gap: 18px;
+      }
+
+      .hero-right {
+        order: -1;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: 204px;
+        align-items: flex-start;
+        margin-top: -42px;
+        position: relative;
+        z-index: 6;
+      }
+
+      .hero-brand-kicker {
+        display: none;
       }
 
       .hero-rail {
-        order: -1;
+        width: 100%;
         max-width: none;
         gap: 16px;
+      }
+
+      .hero-copy {
+        margin-block: auto;
       }
 
       .hero-coord {
@@ -1561,11 +1642,6 @@
 
       .btn-primary {
         width: 100%;
-      }
-
-      .btn-film-link {
-        align-self: center;
-        padding: 8px 4px;
       }
 
       /* Mobile Beat 2: Full-Bleed 126km 3D Everest + Live Thumb Joystick + Frosted Console */
@@ -1731,10 +1807,6 @@
         border-top: 1px solid var(--line-strong);
       }
 
-      .esc-hint {
-        display: none;
-      }
-
       .beta-inline-row {
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
@@ -1751,7 +1823,8 @@
       }
       .hero-reel,
       .ridge-anchor::after,
-      .joy-base.is-idle-hint .joy-puck {
+      .joy-base.is-idle-hint .joy-puck,
+      .ml-sheen-bar {
         transition: none !important;
         animation: none !important;
         transform: none !important;
@@ -1764,60 +1837,73 @@
   <!-- Flush Top Bar -->
   <header class="nav" id="site-nav">
     <div class="nav-inner">
-      <a class="brand" href="#hero" aria-label="MockLife 寰行首页">
-        <span>MOCKLIFE</span>
+      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="MockLife Home">
+        <span class="brand-en">MOCKLIFE</span>
         <span class="brand-sep" aria-hidden="true"></span>
-        <span class="brand-cn">寰行</span>
+        <span class="brand-cn" data-i18n="nav.brandSub">REAL EARTH</span>
       </a>
-      <nav class="nav-links" aria-label="主导航">
-        <a href="#hero">怎么玩</a>
-        <a href="#climb">体能雪线</a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary navigation">
+        <a href="#hero" data-i18n="nav.how">How It Works</a>
+        <a href="#climb" data-i18n="nav.snowline">Everest Snowline</a>
       </nav>
-      <a class="nav-cta" href="#beta">申请内测</a>
+      <div class="nav-actions">
+        <button
+          class="nav-lang"
+          id="lang-toggle"
+          type="button"
+          aria-pressed="false"
+          aria-label="Switch language to Chinese (中文)">
+          <span lang="zh-Hans">中文</span>
+        </button>
+        <a class="nav-cta" href="#beta" data-i18n="nav.cta">Request Beta</a>
+      </div>
     </div>
   </header>
 
   <main>
 
     <!-- ============================================================
-         BLOCK 1 — V16 3rd-Person Playable 8s One-Shot Hero (Zero Cuts, Zero Artifacts)
+         BLOCK 1 — V17 3rd-Person Playable 8s One-Shot Hero + Sculpted MOCKLIFE Mark
          ============================================================ -->
-    <section class="hero" id="hero" aria-label="MockLife 真实地球进场体验">
+    <section class="hero" id="hero" data-i18n-aria="hero.sectionAria" aria-label="MockLife real Earth experience">
       <div class="hero-stage" id="hero-stage">
         <video
           class="hero-reel is-active"
           data-reel="0"
+          data-i18n-aria="hero.videoAria.0"
           style="--desk-pos: 50% 45%; --mob-pos: 66% 42%;"
           src="assets_v6/v16_everest_ladder_8s_1080p.mp4?v=161"
           poster="assets_v6/v16_everest_ladder_poster.webp?v=161"
           muted
           playsinline
           preload="auto"
-          aria-label="第三人称肩后跟拍：你的数字分身在珠穆朗玛昆布冰瀑亲手迈过悬空铝梯"></video>
+          aria-label="Third-person over-the-shoulder view of your avatar crossing a suspended aluminum ladder over Everest's Khumbu Icefall"></video>
         <video
           class="hero-reel"
           data-reel="1"
+          data-i18n-aria="hero.videoAria.1"
           style="--desk-pos: 50% 48%; --mob-pos: 62% 46%;"
           src="assets_v6/v16_orca_swim_8s_1080p.mp4?v=161"
           poster="assets_v6/v16_orca_swim_poster.webp?v=161"
           muted
           playsinline
           preload="metadata"
-          aria-label="水下第三人称跟游：自由潜分身主动加速，与巨型野生虎鲸在极地阳光中并肩同游"></video>
+          aria-label="Underwater third-person view of your freediving avatar swimming beside giant wild orcas in sunlit polar water"></video>
         <video
           class="hero-reel"
           data-reel="2"
+          data-i18n-aria="hero.videoAria.2"
           style="--desk-pos: 50% 40%; --mob-pos: 62% 36%;"
           src="assets_v6/v16_friends_coop_8s_1080p.mp4?v=161"
           poster="assets_v6/v16_friends_coop_poster.webp?v=161"
           muted
           playsinline
           preload="metadata"
-          aria-label="第三人称双人协作：现实好友在金色喜马拉雅雪脊伸手拉你登顶、并肩俯瞰云海"></video>
+          aria-label="Third-person co-op view of a real-life friend reaching out to pull you up a sunlit Himalayan snow ridge above the clouds"></video>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="coop-presence" id="coop-presence" aria-hidden="true">
           <span class="coop-dot"></span>
-          <span>林夏 · 同行中</span>
+          <span data-i18n="hero.coop">Lin Xia · Co-Climbing</span>
         </div>
       </div>
 
@@ -1825,28 +1911,105 @@
         <div class="hero-copy">
           <div class="hero-coord" id="hero-coord">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="hero-coord-text">01 · 亲手跨越珠峰冰梯</span>
+            <span id="hero-coord-text">01 · Cross the Everest Ice Ladder</span>
           </div>
-          <h1 class="hero-title">操控你的分身，<br>亲身闯真实地球。</h1>
-          <p class="hero-lead" id="hero-lead-text">拿起手机操控真人数字分身，在 1:1 真实珠峰亲手迈过昆布冰瀑悬空铝梯。</p>
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">Control your avatar.<br>Step into real Earth.</h1>
+          <p class="hero-lead" id="hero-lead-text">Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#beta">申请内测</a>
+            <a class="btn-primary" href="#beta" data-i18n="hero.cta">Request Beta</a>
           </div>
         </div>
 
-        <div class="hero-rail" role="tablist" aria-label="切换进场玩法">
-          <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
-            <span class="reel-name"><span class="reel-idx">01</span><span>过珠峰冰梯</span></span>
-            <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
-          </button>
-          <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
-            <span class="reel-name"><span class="reel-idx">02</span><span>与虎鲸并游</span></span>
-            <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
-          </button>
-          <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
-            <span class="reel-name"><span class="reel-idx">03</span><span>亲友齐闯关</span></span>
-            <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
-          </button>
+        <div class="hero-right">
+          <div class="hero-brand-sculpture" id="hero-brand-sculpture" data-i18n-aria="hero.brandAria" aria-label="MOCKLIFE · Real Earth">
+            <div class="hero-brand-kicker" aria-hidden="true">
+              <span class="hero-brand-rule"></span>
+              <span data-i18n="hero.brandKicker">REAL EARTH</span>
+            </div>
+            <svg class="hero-brand-svg" id="hero-brand-svg" viewBox="0 0 642 84" role="img" aria-label="MOCKLIFE">
+              <defs>
+                <!-- Precision Extended Geometric Compound Path (optically kerned M-O-C-K-L-I-F-E) -->
+                <path id="ml-glyphs" fill-rule="evenodd" d="
+                  M2 74V4H16.5L45 52.5L73.5 4H88V74H76.5V22L48.5 74H41.5L13.5 22V74Z
+                  M150 3.5C177.3 3.5 194 17 194 39C194 61 177.3 74.5 150 74.5C122.7 74.5 106 61 106 39C106 17 122.7 3.5 150 3.5ZM150 14C129.8 14 117.5 23.5 117.5 39C117.5 54.5 129.8 64 150 64C170.2 64 182.5 54.5 182.5 39C182.5 23.5 170.2 14 150 14Z
+                  M291 25.5C285.5 11 272 3.5 252.5 3.5C226 3.5 210.5 17 210.5 39C210.5 61 226 74.5 252.5 74.5C272 74.5 285.5 67 291 52.5H279C274.5 60.5 265.5 64 253 64C233.5 64 222 54.5 222 39C222 23.5 233.5 14 253 14C265.5 14 274.5 17.5 279 25.5Z
+                  M309 4H320.5V36L364.5 4H383L342 34L386.5 74H369.5L333 40.5L320.5 49.8V74H309Z
+                  M401 4H412.5V63.5H460V74H401Z
+                  M472 4H483.5V74H472Z
+                  M501 4H561V14.5H512.5V34.5H554V44.5H512.5V74H501Z
+                  M577 4H638V14.5H588.5V34.5H632V44.5H588.5V63.5H639V74H577Z" />
+
+                <!-- Anodized Brushed Silver-Titanium Face Gradient -->
+                <linearGradient id="ml-face-grad" x1="0%" y1="0%" x2="4%" y2="100%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="24%"  stop-color="#EEF2F7" stop-opacity="0.95"/>
+                  <stop offset="54%"  stop-color="#C7D0DC" stop-opacity="0.92"/>
+                  <stop offset="80%"  stop-color="#DCE3EC" stop-opacity="0.91"/>
+                  <stop offset="100%" stop-color="#A8B3C2" stop-opacity="0.89"/>
+                </linearGradient>
+
+                <!-- Brushed Specular Glint Band -->
+                <linearGradient id="ml-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="38%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="50%"  stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="62%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- 1px Top Specular Chamfer Rim -->
+                <mask id="ml-top-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, 1.75)"/>
+                </mask>
+
+                <!-- Subtle Lower Face-to-Wall Separation Crease -->
+                <mask id="ml-bot-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, -1.1)"/>
+                </mask>
+
+                <!-- Safari-Safe Face Mask for Pointer Sheen -->
+                <mask id="ml-face-mask">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                </mask>
+              </defs>
+
+              <!-- 5-Step Vertical CNC-Machined Titanium Extrusion Sidewall -->
+              <use href="#ml-glyphs" fill="#0D1015" opacity="0.94" transform="translate(0, 4.0)"/>
+              <use href="#ml-glyphs" fill="#1E232B" opacity="0.90" transform="translate(0, 3.2)"/>
+              <use href="#ml-glyphs" fill="#363E4A" opacity="0.85" transform="translate(0, 2.4)"/>
+              <use href="#ml-glyphs" fill="#5B6574" opacity="0.80" transform="translate(0, 1.6)"/>
+              <use href="#ml-glyphs" fill="#8E98A6" opacity="0.74" transform="translate(0, 0.8)"/>
+
+              <!-- Machined Brushed Titanium Face -->
+              <use href="#ml-glyphs" fill="url(#ml-face-grad)"/>
+
+              <!-- Precision Top Specular Chamfer + Bottom Lip Crease -->
+              <use href="#ml-glyphs" fill="#FFFFFF" opacity="0.95" mask="url(#ml-top-rim)"/>
+              <use href="#ml-glyphs" fill="#0A0E15" opacity="0.28" mask="url(#ml-bot-rim)"/>
+
+              <!-- Desktop Pointer-Reactive Light Sheen -->
+              <g mask="url(#ml-face-mask)">
+                <rect class="ml-sheen-bar" x="-110" y="-40" width="220" height="164" fill="url(#ml-sheen-grad)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-rail" role="tablist" data-i18n-aria="hero.railAria" aria-label="Switch showcase reel">
+            <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
+              <span class="reel-name"><span class="reel-idx">01</span><span data-i18n="hero.tabs.0">Ice Ladder</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
+              <span class="reel-name"><span class="reel-idx">02</span><span data-i18n="hero.tabs.1">Orca Swim</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
+              <span class="reel-name"><span class="reel-idx">03</span><span data-i18n="hero.tabs.2">Co-Climb</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -1857,25 +2020,25 @@
          ============================================================ -->
     <section class="climb-sec" id="climb" aria-labelledby="climb-heading">
       <div class="climb-stage" id="climb-stage">
-        <canvas id="everest-gl" aria-label="1:1 珠穆朗玛真实高程全画幅体能攀登与摇杆操控引擎"></canvas>
+        <canvas id="everest-gl" data-i18n-aria="climb.canvasAria" aria-label="1:1 Mount Everest real-elevation 3D ascent and joystick engine"></canvas>
         <div class="climb-vignette" aria-hidden="true"></div>
 
         <!-- Real South Col Camp Elevation Anchors -->
         <div class="camp-pin" data-camp="0" aria-hidden="true">
           <span class="camp-dot"></span>
-          <span class="camp-label">5,364M 大本营</span>
+          <span class="camp-label" data-i18n="climb.campPins.0">5,364M BASE CAMP</span>
         </div>
         <div class="camp-pin" data-camp="1" aria-hidden="true">
           <span class="camp-dot"></span>
-          <span class="camp-label">6,400M 西冰斗</span>
+          <span class="camp-label" data-i18n="climb.campPins.1">6,400M WESTERN CWM</span>
         </div>
         <div class="camp-pin" data-camp="2" aria-hidden="true">
           <span class="camp-dot"></span>
-          <span class="camp-label">7,917M 南坳</span>
+          <span class="camp-label" data-i18n="climb.campPins.2">7,917M SOUTH COL</span>
         </div>
         <div class="camp-pin" data-camp="3" aria-hidden="true">
           <span class="camp-dot"></span>
-          <span class="camp-label">8,848M 顶峰</span>
+          <span class="camp-label" data-i18n="climb.campPins.3">8,848M SUMMIT</span>
         </div>
 
         <!-- Live Real-Human Digital Self Pin standing directly on the 3D ridge -->
@@ -1883,7 +2046,7 @@
           <div class="ridge-badge">
             <img class="ridge-avatar" src="assets_v6/avatar_pin_maya.webp" width="52" height="52" alt="">
             <div class="ridge-meta">
-              <span class="ridge-who">我的分身</span>
+              <span class="ridge-who" data-i18n="climb.avatarWho">My Avatar</span>
               <span class="ridge-m" id="ridge-alt">6,400M</span>
             </div>
           </div>
@@ -1898,7 +2061,8 @@
             id="everest-joy"
             role="slider"
             tabindex="0"
-            aria-label="珠峰实景摇杆：向上推沿南坡攀登，左右推环视山脊"
+            data-i18n-aria="climb.joyAria"
+            aria-label="Everest live joystick: push up to climb the South Col, left or right to orbit the ridge"
             aria-valuemin="5364"
             aria-valuemax="8848"
             aria-valuenow="6400">
@@ -1909,30 +2073,30 @@
             <span class="joy-tick joy-tick--e" aria-hidden="true"></span>
             <span class="joy-puck" id="joy-puck" aria-hidden="true"></span>
           </div>
-          <span class="joy-caption" id="joy-caption">推杆攀登<span class="joy-kbd"> · WASD</span></span>
+          <span class="joy-caption" id="joy-caption"><span data-i18n="climb.joyPush">Push to Climb</span><span class="joy-kbd"> · WASD</span></span>
         </div>
       </div>
 
       <!-- Fullscreen Immersive Mode Top HUD -->
       <div class="climb-imm-hud" id="climb-imm-hud" aria-hidden="true">
-        <span class="imm-pill" id="imm-alt-pill">6,400M · 西冰斗 · C2 营地 · 推杆攀登</span>
-        <button class="climb-fs-btn is-exit" type="button" id="climb-fs-exit">退出全屏 ✕</button>
+        <span class="imm-pill" id="imm-alt-pill">6,400M · Western Cwm · Camp 2 · Joystick to climb / Drag to orbit / Scroll to zoom</span>
+        <button class="climb-fs-btn is-exit" type="button" id="climb-fs-exit" data-i18n="climb.fsExit">Exit ✕</button>
       </div>
 
       <div class="climb-ui">
         <div class="climb-top">
           <div class="climb-head">
-            <p class="eyebrow">1:1 REAL EARTH · 实景摇杆与体能驱动</p>
-            <h2 class="h2" id="climb-heading">现实里的每一步，<br>都在珠峰换算海拔。</h2>
-            <p class="climb-desc">同步 Apple 健康步数与心率，或直接推动左下角摇杆操控分身沿真实珠峰南坡攀登——已征服处亮起晨光，未抵达处保持测绘等高线。</p>
+            <p class="eyebrow" data-i18n="climb.eyebrow">1:1 EVEREST · FITNESS ASCENT</p>
+            <h2 class="h2" id="climb-heading" data-i18n-html="climb.titleHtml">Every step you take<br>climbs Everest.</h2>
+            <p class="climb-desc" data-i18n="climb.desc">Sync Apple Health steps and heart rate, or push the joystick to climb Everest's South Col. Conquered ridges glow at dawn; slopes ahead stay in contour lines.</p>
           </div>
           <div class="climb-top-right">
-            <span class="climb-hint">推左下摇杆攀登 · 拖拽 360° 环视</span>
+            <span class="climb-hint" data-i18n="climb.hint">Push joystick to climb · Drag to orbit 360°</span>
             <button class="climb-fs-btn" type="button" id="climb-fs-toggle" aria-pressed="false">
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
                 <path d="M2 6V2h4M14 6V2h-4M2 10v4h4M14 10v4h-4"/>
               </svg>
-              <span>全屏山景</span>
+              <span data-i18n="climb.fsToggle">Fullscreen</span>
             </button>
           </div>
         </div>
@@ -1941,9 +2105,9 @@
           <div class="console-bar">
             <span class="console-src">
               <span class="live-dot" aria-hidden="true"></span>
-              <span>同步现实运动记录（Apple 健康 / 运动手表）→ 实时推演分身海拔</span>
+              <span data-i18n="climb.consoleLeft">Sync real workouts (Apple Health / Sports Watch) → Live avatar altitude</span>
             </span>
-            <span>仅作交互体验推演 · 肖像与多人同行分批开放</span>
+            <span data-i18n="climb.consoleRight">Interactive preview · Avatars &amp; co-op roll out in batches</span>
           </div>
 
           <div class="console-body">
@@ -1953,17 +2117,17 @@
                 <span class="alt-unit">M</span>
               </div>
               <div>
-                <p class="alt-camp" id="console-camp">西冰斗 · C2 营地</p>
-                <p class="alt-stats" id="console-stats">+1,036M 爬升 · 含氧 45% · 138 BPM</p>
+                <p class="alt-camp" id="console-camp">Western Cwm · Camp 2</p>
+                <p class="alt-stats" id="console-stats">+1,036M GAIN · O₂ 45% · 138 BPM</p>
               </div>
             </div>
 
             <div class="console-controls">
-              <div class="preset-row" role="group" aria-label="选择现实累计运动量">
-                <button class="preset-btn" type="button" data-effort="0" aria-pressed="false">1天 · 8,000步</button>
-                <button class="preset-btn" type="button" data-effort="360" aria-pressed="true">7天 · 50km</button>
-                <button class="preset-btn" type="button" data-effort="740" aria-pressed="false">21天 · 150km</button>
-                <button class="preset-btn" type="button" data-effort="1000" aria-pressed="false">30天 · 220km</button>
+              <div class="preset-row" role="group" data-i18n-aria="climb.presetAria" aria-label="Choose cumulative real-world workout">
+                <button class="preset-btn" type="button" data-effort="0" aria-pressed="false" data-i18n="climb.presets.0">1d · 8,000 steps</button>
+                <button class="preset-btn" type="button" data-effort="360" aria-pressed="true" data-i18n="climb.presets.1">7d · 50 km</button>
+                <button class="preset-btn" type="button" data-effort="740" aria-pressed="false" data-i18n="climb.presets.2">21d · 150 km</button>
+                <button class="preset-btn" type="button" data-effort="1000" aria-pressed="false" data-i18n="climb.presets.3">30d · 220 km</button>
               </div>
 
               <div class="slider-wrap">
@@ -1974,12 +2138,13 @@
                   min="0"
                   max="1000"
                   value="360"
-                  aria-label="拖动现实运动累计量，查看分身在珠峰上的海拔爬升">
+                  data-i18n-aria="climb.rangeAria"
+                  aria-label="Drag real-world activity volume to preview avatar ascent on Everest">
                 <div class="slider-ticks" aria-hidden="true">
-                  <span>大本营 5,364m</span>
-                  <span>西冰斗 6,400m</span>
-                  <span>南坳 7,917m</span>
-                  <span>顶峰 8,848m</span>
+                  <span data-i18n="climb.ticks.0">EBC 5,364m</span>
+                  <span data-i18n="climb.ticks.1">C2 6,400m</span>
+                  <span data-i18n="climb.ticks.2">C4 7,917m</span>
+                  <span data-i18n="climb.ticks.3">Summit 8,848m</span>
                 </div>
               </div>
             </div>
@@ -1995,15 +2160,15 @@
     <div class="container">
       <div class="beta-head">
         <div>
-          <p class="eyebrow">CLOSED BETA · <span style="text-transform:none">仅支持 iOS / Android</span></p>
-          <h2 class="beta-title" id="beta-heading">申请首批内测</h2>
+          <p class="eyebrow" data-i18n-html="beta.eyebrowHtml">CLOSED BETA · <span style="text-transform:none">iOS &amp; Android Only</span></p>
+          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">Request Closed Beta</h2>
         </div>
-        <p class="beta-sub">登记邮箱获取测试资格，首期开放 1:1 珠穆朗玛主线与 Apple 健康体能联动。</p>
+        <p class="beta-sub" data-i18n="beta.sub">Leave your email for an invite. Batch 1 opens 1:1 Mount Everest and Apple Health fitness sync.</p>
       </div>
 
       <form id="waitlist-form" novalidate>
         <div class="beta-inline-row">
-          <div class="seg-group" role="group" aria-label="选择你的手机系统">
+          <div class="seg-group" role="group" data-i18n-aria="beta.platformAria" aria-label="Select your mobile platform">
             <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
             <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
           </div>
@@ -2015,11 +2180,13 @@
             type="email"
             inputmode="email"
             autocomplete="email"
-            aria-label="接收内测邀请的常用邮箱"
-            placeholder="输入常用邮箱接收内测邀请（name@example.com）"
+            data-i18n-aria="beta.emailAria"
+            data-i18n-placeholder="beta.emailPlaceholder"
+            aria-label="Email address for your beta invite"
+            placeholder="Email for beta invite (name@example.com)"
             required>
 
-          <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
+          <button class="btn-primary form-submit" type="submit" id="waitlist-submit" data-i18n="beta.submit">Request Beta</button>
         </div>
 
         <div class="org-wrap" id="org-wrap" hidden>
@@ -2029,24 +2196,26 @@
             name="organization"
             type="text"
             autocomplete="organization"
-            aria-label="投资机构或合作称呼（选填）"
-            placeholder="机构或称呼（投资与合作选填，例如：XX 资本 / 姓名）">
+            data-i18n-aria="beta.orgAria"
+            data-i18n-placeholder="beta.orgPlaceholder"
+            aria-label="Organization or name (optional)"
+            placeholder="Organization or name (optional, e.g. Sequoia / Alex)">
         </div>
 
         <div class="beta-meta-row">
-          <button class="partner-toggle" type="button" id="partner-toggle">投资机构或合作交流？点击填写机构信息 →</button>
+          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">Investor or partner inquiry? Add organization →</button>
 
           <div class="beta-clients">
             <span class="client-item">
               <span>iOS (TestFlight)</span>
-              <button class="dl-btn" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
-              <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
+              <button class="dl-btn" type="button" id="ios-download-btn" hidden data-i18n="beta.iosDlBtn">Download iOS Beta →</button>
+              <span class="dl-badge" id="ios-badge" data-i18n="beta.iosBadge">Invite via email</span>
             </span>
             <span class="client-sep" aria-hidden="true"></span>
             <span class="client-item">
               <span>Android (12+)</span>
-              <button class="dl-btn" type="button" id="android-download-btn" hidden>下载 Android 内测版 →</button>
-              <span class="dl-badge" id="android-badge">适配排期中</span>
+              <button class="dl-btn" type="button" id="android-download-btn" hidden data-i18n="beta.androidDlBtn">Download Android Beta →</button>
+              <span class="dl-badge" id="android-badge" data-i18n="beta.androidBadge">Coming soon</span>
             </span>
           </div>
         </div>
@@ -2054,16 +2223,318 @@
         <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
       </form>
 
-      <div class="wechat-notice" id="wechat-notice">
-        微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。
+      <div class="wechat-notice" id="wechat-notice" data-i18n="beta.wechatNotice">
+        Direct app install is blocked inside WeChat. Tap "···" at the top right and choose "Open in Default Browser".
       </div>
 
       <div class="footer-line">
-        <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
-        <span>体能与肖像数据仅在本人明确授权下使用 · 虎鲸深海与亲友同行随内测批次解锁</span>
+        <span class="footer-brand" data-i18n="footer.brand">© 2026 MOCKLIFE</span>
+        <span data-i18n="footer.legal">Health &amp; portrait data used only with explicit consent · Orcas &amp; co-op unlock in later beta batches</span>
       </div>
     </div>
   </footer>
+
+  <!-- Synchronous Bilingual EN (default) <-> ZH Engine (Zero Flash on Load!) -->
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mocklife_lang';
+      const DICT = {
+        en: {
+          htmlLang: 'en',
+          meta: {
+            title: 'MockLife · Your Digital Self in Real Earth',
+            desc: "Step into 1:1 real Earth on mobile: cross Everest's Khumbu Icefall ladder, swim with wild orcas, and climb with real-life friends. Closed beta for iOS and Android only."
+          },
+          nav: {
+            brandAria: 'MockLife Home',
+            brandSub: 'REAL EARTH',
+            aria: 'Primary navigation',
+            how: 'How It Works',
+            snowline: 'Everest Snowline',
+            cta: 'Request Beta',
+            langLabel: '中文',
+            langCode: 'zh-Hans',
+            langAria: 'Switch language to Chinese (中文)'
+          },
+          hero: {
+            sectionAria: 'MockLife real Earth experience',
+            brandAria: 'MOCKLIFE · Real Earth',
+            brandKicker: 'REAL EARTH',
+            videoAria: [
+              "Third-person over-the-shoulder view of your avatar crossing a suspended aluminum ladder over Everest's Khumbu Icefall",
+              'Underwater third-person view of your freediving avatar swimming beside giant wild orcas in sunlit polar water',
+              'Third-person co-op view of a real-life friend reaching out to pull you up a sunlit Himalayan snow ridge above the clouds'
+            ],
+            coop: 'Lin Xia · Co-Climbing',
+            titleHtml: 'Control your avatar.<br>Step into real Earth.',
+            cta: 'Request Beta',
+            railAria: 'Switch showcase reel',
+            tabs: ['Ice Ladder', 'Orca Swim', 'Co-Climb'],
+            reels: [
+              {
+                coord: '01 · Cross the Everest Ice Ladder',
+                lead: "Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder."
+              },
+              {
+                coord: '02 · Swim with Wild Orcas · Roadmap',
+                lead: 'Dive into 1:1 polar waters, kick forward, and swim side by side with wild orcas.'
+              },
+              {
+                coord: '03 · Co-Climb with Friends · Phased',
+                lead: 'Bring real friends on mobile, pull each other up the ridge, and summit together.'
+              }
+            ]
+          },
+          climb: {
+            canvasAria: '1:1 Mount Everest real-elevation 3D ascent and joystick engine',
+            eyebrow: '1:1 EVEREST · FITNESS ASCENT',
+            titleHtml: 'Every step you take<br>climbs Everest.',
+            desc: "Sync Apple Health steps and heart rate, or push the joystick to climb Everest's South Col. Conquered ridges glow at dawn; slopes ahead stay in contour lines.",
+            hint: 'Push joystick to climb · Drag to orbit 360°',
+            fsToggle: 'Fullscreen',
+            fsExit: 'Exit ✕',
+            campPins: ['5,364M BASE CAMP', '6,400M WESTERN CWM', '7,917M SOUTH COL', '8,848M SUMMIT'],
+            avatarWho: 'My Avatar',
+            joyAria: 'Everest live joystick: push up to climb the South Col, left or right to orbit the ridge',
+            joyPush: 'Push to Climb',
+            consoleLeft: 'Sync real workouts (Apple Health / Sports Watch) → Live avatar altitude',
+            consoleRight: 'Interactive preview · Avatars & co-op roll out in batches',
+            camps: [
+              'Everest Base Camp · EBC',
+              'Khumbu Icefall · Camp 1',
+              'Western Cwm · Camp 2',
+              'Lhotse Face · Camp 3',
+              'South Col · Camp 4',
+              'Everest Summit · Peak'
+            ],
+            stats: (gain, o2, bpm) => `+${gain}M GAIN · O₂ ${o2}% · ${bpm} BPM`,
+            presetAria: 'Choose cumulative real-world workout',
+            presets: ['1d · 8,000 steps', '7d · 50 km', '21d · 150 km', '30d · 220 km'],
+            rangeAria: 'Drag real-world activity volume to preview avatar ascent on Everest',
+            ticks: ['EBC 5,364m', 'C2 6,400m', 'C4 7,917m', 'Summit 8,848m'],
+            immPillDesk: (m, camp) => `${m}M · ${camp} · Joystick to climb / Drag to orbit / Scroll to zoom`,
+            immPillMob: (m, shortCamp) => `${m}M · ${shortCamp}`
+          },
+          beta: {
+            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">iOS &amp; Android Only</span>',
+            title: 'Request Closed Beta',
+            sub: 'Leave your email for an invite. Batch 1 opens 1:1 Mount Everest and Apple Health fitness sync.',
+            platformAria: 'Select your mobile platform',
+            emailAria: 'Email address for your beta invite',
+            emailPlaceholder: 'Email for beta invite (name@example.com)',
+            submit: 'Request Beta',
+            submitting: 'Submitting…',
+            partnerClosed: 'Investor or partner inquiry? Add organization →',
+            partnerOpen: 'Switch back to individual beta signup',
+            orgAria: 'Organization or name (optional)',
+            orgPlaceholder: 'Organization or name (optional, e.g. Sequoia / Alex)',
+            iosDlBtn: 'Download iOS Beta →',
+            iosBadge: 'Invite via email',
+            androidDlBtn: 'Download Android Beta →',
+            androidBadge: 'Coming soon',
+            errEmail: 'Please enter a valid email address.',
+            okApi: (email, os) => `Beta request received for ${email} (${os}).`,
+            errNet: 'Request failed. Please try again in a moment.',
+            okPreview: (email, osLabel) => `Saved locally (${email} · ${osLabel}). Preview mode only; live invites will send once the beta endpoint is connected.`,
+            wechatNotice: 'Direct app install is blocked inside WeChat. Tap "···" at the top right and choose "Open in Default Browser".'
+          },
+          footer: {
+            brand: '© 2026 MOCKLIFE',
+            legal: 'Health & portrait data used only with explicit consent · Orcas & co-op unlock in later beta batches'
+          }
+        },
+        zh: {
+          htmlLang: 'zh-CN',
+          meta: {
+            title: 'MockLife 寰行 · 你的数字分身，步入真实地球',
+            desc: '拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、潜海与野生虎鲸同游、拉上现实亲友一起闯关登顶。首批定向内测仅面向 iOS 与 Android。'
+          },
+          nav: {
+            brandAria: 'MockLife 寰行首页',
+            brandSub: '寰行',
+            aria: '主导航',
+            how: '怎么玩',
+            snowline: '体能雪线',
+            cta: '申请内测',
+            langLabel: 'EN',
+            langCode: 'en',
+            langAria: '切换为英文 (Switch to English)'
+          },
+          hero: {
+            sectionAria: 'MockLife 真实地球进场体验',
+            brandAria: 'MOCKLIFE 寰行',
+            brandKicker: '寰行',
+            videoAria: [
+              '第三人称肩后跟拍：你的数字分身在珠穆朗玛昆布冰瀑亲手迈过悬空铝梯',
+              '水下第三人称跟游：自由潜分身主动加速，与巨型野生虎鲸在极地阳光中并肩同游',
+              '第三人称双人协作：现实好友在金色喜马拉雅雪脊伸手拉你登顶、并肩俯瞰云海'
+            ],
+            coop: '林夏 · 同行中',
+            titleHtml: '操控你的分身，<br>亲身闯真实地球。',
+            cta: '申请内测',
+            railAria: '切换进场玩法',
+            tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友齐闯关'],
+            reels: [
+              {
+                coord: '01 · 亲手跨越珠峰冰梯',
+                lead: '拿起手机操控真人数字分身，在 1:1 真实珠峰亲手迈过昆布冰瀑悬空铝梯。'
+              },
+              {
+                coord: '02 · 潜海与野生虎鲸并游 · 远期路线',
+                lead: '潜入 1:1 真实极地海域，操控分身主动加速，与巨型野生虎鲸并肩同游。'
+              },
+              {
+                coord: '03 · 拉上现实亲友协作登顶 · 批次解锁',
+                lead: '拉上现实中的好友各自掏出手机进场，在真实雪脊伸手拉一把、并肩登顶。'
+              }
+            ]
+          },
+          climb: {
+            canvasAria: '1:1 珠穆朗玛真实高程全画幅体能攀登与摇杆操控引擎',
+            eyebrow: '1:1 REAL EARTH · 实景摇杆与体能驱动',
+            titleHtml: '现实里的每一步，<br>都在珠峰换算海拔。',
+            desc: '同步 Apple 健康步数与心率，或直接推动左下角摇杆操控分身沿真实珠峰南坡攀登。已征服处亮起晨光，未抵达处保持测绘等高线。',
+            hint: '推左下摇杆攀登 · 拖拽 360° 环视',
+            fsToggle: '全屏山景',
+            fsExit: '退出全屏 ✕',
+            campPins: ['5,364M 大本营', '6,400M 西冰斗', '7,917M 南坳', '8,848M 顶峰'],
+            avatarWho: '我的分身',
+            joyAria: '珠峰实景摇杆：向上推沿南坡攀登，左右推环视山脊',
+            joyPush: '推杆攀登',
+            consoleLeft: '同步现实运动记录（Apple 健康 / 运动手表）→ 实时推演分身海拔',
+            consoleRight: '仅作交互体验推演 · 肖像与多人同行分批开放',
+            camps: [
+              '珠峰大本营 · EBC',
+              '昆布冰瀑 · C1 营地',
+              '西冰斗 · C2 营地',
+              '洛子壁陡坡 · C3 营地',
+              '珠峰南坳 · C4 冲顶营地',
+              '珠穆朗玛主峰 · 登顶'
+            ],
+            stats: (gain, o2, bpm) => `+${gain}M 爬升 · 含氧 ${o2}% · ${bpm} BPM`,
+            presetAria: '选择现实累计运动量',
+            presets: ['1天 · 8,000步', '7天 · 50km', '21天 · 150km', '30天 · 220km'],
+            rangeAria: '拖动现实运动累计量，查看分身在珠峰上的海拔爬升',
+            ticks: ['大本营 5,364m', '西冰斗 6,400m', '南坳 7,917m', '顶峰 8,848m'],
+            immPillDesk: (m, camp) => `${m}M · ${camp} · 推杆攀登 / 拖拽环视 / 滚轮缩放`,
+            immPillMob: (m, shortCamp) => `${m}M · ${shortCamp}`
+          },
+          beta: {
+            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">仅支持 iOS / Android</span>',
+            title: '申请首批内测',
+            sub: '登记邮箱获取测试资格，首期开放 1:1 珠穆朗玛主线与 Apple 健康体能联动。',
+            platformAria: '选择你的手机系统',
+            emailAria: '接收内测邀请的常用邮箱',
+            emailPlaceholder: '输入常用邮箱接收内测邀请（name@example.com）',
+            submit: '提交内测申请',
+            submitting: '提交中…',
+            partnerClosed: '投资机构或合作交流？点击填写机构信息 →',
+            partnerOpen: '切换回普通个人用户申请',
+            orgAria: '投资机构或合作称呼（选填）',
+            orgPlaceholder: '机构或称呼（投资与合作选填，例如：XX 资本 / 姓名）',
+            iosDlBtn: '下载 iOS 内测版 →',
+            iosBadge: '凭官方邀请邮件安装',
+            androidDlBtn: '下载 Android 内测版 →',
+            androidBadge: '适配排期中',
+            errEmail: '请输入有效的电子邮箱地址。',
+            okApi: (email, os) => `已收到 ${email}（${os}）的内测申请。`,
+            errNet: '网络提交暂时失败，请稍后重试。',
+            okPreview: (email, osLabel) => `登记信息已暂存（${email} · ${osLabel}）。当前为官网预览模式，正式接口接入后将实时发送邀请邮件。`,
+            wechatNotice: '微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。'
+          },
+          footer: {
+            brand: '© 2026 MOCKLIFE 寰行',
+            legal: '体能与肖像数据仅在本人明确授权下使用 · 虎鲸深海与亲友同行随内测批次解锁'
+          }
+        }
+      };
+
+      const resolvePath = (obj, path) => path.split('.').reduce((acc, k) => (acc == null ? undefined : acc[k]), obj);
+
+      const resolveInitialLang = () => {
+        try {
+          const param = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+          if (param === 'zh' || param === 'zh-cn') return 'zh';
+          if (param === 'en') return 'en';
+        } catch (_) {}
+        try {
+          const saved = window.localStorage.getItem(STORAGE_KEY);
+          if (saved === 'zh' || saved === 'en') return saved;
+        } catch (_) {}
+        return 'en';
+      };
+
+      let currentLang = resolveInitialLang();
+
+      const applyStaticDom = (lang) => {
+        const d = DICT[lang];
+        document.documentElement.lang = d.htmlLang;
+        document.documentElement.dataset.lang = lang;
+        document.title = d.meta.title;
+
+        const setMeta = (sel, val) => {
+          const el = document.querySelector(sel);
+          if (el) el.setAttribute('content', val);
+        };
+        setMeta('meta[name="description"]', d.meta.desc);
+        setMeta('meta[property="og:title"]', d.meta.title);
+        setMeta('meta[property="og:description"]', d.meta.desc);
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const val = resolvePath(d, el.getAttribute('data-i18n'));
+          if (typeof val === 'string') el.textContent = val;
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const val = resolvePath(d, el.getAttribute('data-i18n-html'));
+          if (typeof val === 'string') el.innerHTML = val;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const val = resolvePath(d, el.getAttribute('data-i18n-placeholder'));
+          if (typeof val === 'string') el.setAttribute('placeholder', val);
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const val = resolvePath(d, el.getAttribute('data-i18n-aria'));
+          if (typeof val === 'string') el.setAttribute('aria-label', val);
+        });
+
+        const toggleBtn = document.getElementById('lang-toggle');
+        if (toggleBtn) {
+          toggleBtn.setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+          toggleBtn.setAttribute('aria-label', d.nav.langAria);
+          toggleBtn.innerHTML = `<span lang="${d.nav.langCode}">${d.nav.langLabel}</span>`;
+        }
+      };
+
+      const setLang = (next, persist = true) => {
+        const lang = next === 'zh' ? 'zh' : 'en';
+        currentLang = lang;
+        applyStaticDom(lang);
+        if (persist) {
+          try { window.localStorage.setItem(STORAGE_KEY, lang); } catch (_) {}
+          try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('lang')) {
+              url.searchParams.set('lang', lang);
+              window.history.replaceState(null, '', url.toString());
+            }
+          } catch (_) {}
+        }
+        window.dispatchEvent(new CustomEvent('mocklife:langchange', { detail: { lang } }));
+      };
+
+      window.MockLifeI18n = {
+        getLang: () => currentLang,
+        getDict: () => DICT[currentLang],
+        setLang,
+        toggleLang: () => setLang(currentLang === 'en' ? 'zh' : 'en', true)
+      };
+
+      applyStaticDom(currentLang);
+
+      const toggleBtn = document.getElementById('lang-toggle');
+      if (toggleBtn) toggleBtn.addEventListener('click', () => window.MockLifeI18n.toggleLang());
+    })();
+  </script>
 
   <script type="module">
     import * as THREE from './vendor/three.module.js';
@@ -2079,39 +2550,27 @@
     };
 
     const REELS = [
-      {
-        coord: '01 · 亲手跨越珠峰冰梯',
-        lead: '拿起手机操控真人数字分身，在 1:1 真实珠峰亲手迈过昆布冰瀑悬空铝梯。',
-        dur: 8.00,
-        rate: 1.0,
-        showCoop: false
-      },
-      {
-        coord: '02 · 潜海与野生虎鲸并游 · 远期路线',
-        lead: '潜入 1:1 真实极地海域，操控分身主动加速，与巨型野生虎鲸并肩同游。',
-        dur: 8.00,
-        rate: 1.0,
-        showCoop: false
-      },
-      {
-        coord: '03 · 拉上现实亲友协作登顶 · 批次解锁',
-        lead: '拉上现实中的好友各自掏出手机进场，在真实雪脊伸手拉一把、并肩登顶。',
-        dur: 8.00,
-        rate: 1.0,
-        showCoop: true
-      }
+      { dur: 8.00, rate: 1.0, showCoop: false },
+      { dur: 8.00, rate: 1.0, showCoop: false },
+      { dur: 8.00, rate: 1.0, showCoop: true }
     ];
 
     /* ------------------------------------------------------------
-       1. Flush Top Bar
+       1. Flush Top Bar + Scroll-Driven Brand Handoff
        ------------------------------------------------------------ */
     const nav = document.getElementById('site-nav');
-    const syncNav = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    const syncNav = () => {
+      const y = window.scrollY;
+      const dockAt = window.innerWidth <= 720 ? 220 : Math.min(window.innerHeight * 0.48, 420);
+      nav.classList.toggle('is-scrolled', y > 40);
+      nav.classList.toggle('is-brand-docked', y > dockAt);
+    };
     syncNav();
     window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
 
     /* ------------------------------------------------------------
-       2. Beat 1 — Native 1080p 8s Hero Cinema Controller (Zero Early-Cut + Dwell)
+       2. Beat 1 — Native 1080p 8s Hero Cinema Controller + Pointer Specular Sheen
        ------------------------------------------------------------ */
     const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
     const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
@@ -2121,12 +2580,32 @@
     const leadText = document.getElementById('hero-lead-text');
     const coopPill = document.getElementById('coop-presence');
     const heroEl = document.getElementById('hero');
+    const heroBrandSvg = document.getElementById('hero-brand-svg');
     const climbEl = document.getElementById('climb');
+
+    if (heroBrandSvg && heroEl && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      let targetSheenX = 150;
+      let curSheenX = 150;
+      let sheenRaf = 0;
+      const tickSheen = () => {
+        curSheenX += (targetSheenX - curSheenX) * 0.08;
+        heroBrandSvg.style.setProperty('--sheen-x', `${curSheenX.toFixed(1)}px`);
+        if (Math.abs(targetSheenX - curSheenX) > 0.4) {
+          sheenRaf = window.requestAnimationFrame(tickSheen);
+        } else {
+          sheenRaf = 0;
+        }
+      };
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        targetSheenX = -90 + ((e.clientX - r.left) / Math.max(1, r.width)) * 620;
+        if (!sheenRaf) sheenRaf = window.requestAnimationFrame(tickSheen);
+      }, { passive: true });
+    }
 
     let activeIdx = 0;
     let heroVisible = true;
     let climbVisible = false;
-    let dialogOpen = false;
     let reelActivatedAt = performance.now();
     let dwellLoopsLeft = 0;
     let swapTimer = null;
@@ -2140,19 +2619,22 @@
       if (p && typeof p.catch === 'function') p.catch(() => {});
     };
 
-    const syncHeroCopy = (meta, animate) => {
+    const syncHeroCopy = (idx, animate) => {
+      const meta = REELS[idx] || REELS[0];
+      const copy = window.MockLifeI18n.getDict().hero.reels[idx] || window.MockLifeI18n.getDict().hero.reels[0];
       if (coopPill) coopPill.classList.toggle('is-visible', Boolean(meta.showCoop));
       if (!animate) {
-        if (coordText) coordText.textContent = meta.coord;
-        if (leadText) leadText.textContent = meta.lead;
+        if (coordText) coordText.textContent = copy.coord;
+        if (leadText) leadText.textContent = copy.lead;
         return;
       }
       if (swapTimer) window.clearTimeout(swapTimer);
       if (coordWrap) coordWrap.classList.add('is-swapping');
       if (leadText) leadText.classList.add('is-swapping');
       swapTimer = window.setTimeout(() => {
-        if (coordText) coordText.textContent = meta.coord;
-        if (leadText) leadText.textContent = meta.lead;
+        const freshCopy = window.MockLifeI18n.getDict().hero.reels[activeIdx] || copy;
+        if (coordText) coordText.textContent = freshCopy.coord;
+        if (leadText) leadText.textContent = freshCopy.lead;
         if (coordWrap) coordWrap.classList.remove('is-swapping');
         if (leadText) leadText.classList.remove('is-swapping');
       }, 150);
@@ -2170,7 +2652,7 @@
         v.classList.toggle('is-active', on);
         if (on) {
           try { v.currentTime = 0; } catch (_) {}
-          if (heroVisible && !dialogOpen) safePlay(v, REELS[nextIdx].rate || 1.0);
+          if (heroVisible) safePlay(v, REELS[nextIdx].rate || 1.0);
         } else {
           window.setTimeout(() => {
             if (activeIdx !== i) v.pause();
@@ -2191,8 +2673,12 @@
         fill.style.transform = 'scaleX(0)';
       });
 
-      syncHeroCopy(REELS[nextIdx], changed);
+      syncHeroCopy(nextIdx, changed);
     };
+
+    window.addEventListener('mocklife:langchange', () => {
+      syncHeroCopy(activeIdx, false);
+    });
 
     const advanceOrDwell = () => {
       if (dwellLoopsLeft > 0) {
@@ -2217,12 +2703,12 @@
 
     reelVideos.forEach((v, i) => {
       v.addEventListener('ended', () => {
-        if (i === activeIdx && heroVisible && !dialogOpen) advanceOrDwell();
+        if (i === activeIdx && heroVisible) advanceOrDwell();
       });
     });
 
     const tickHero = (now) => {
-      if (heroVisible && !dialogOpen) {
+      if (heroVisible) {
         const vid = reelVideos[activeIdx];
         const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
           ? vid.duration
@@ -2729,15 +3215,43 @@
       let currentProgress = 0.0;
       let userHasInteracted = false;
       let entranceStarted = false;
+      let lastTelemetryMeters = 6400;
 
       const campInfoForMeters = (m) => {
-        if (m < 5820) return { name: '珠峰大本营 · EBC', o2: 53, bpm: 116 };
-        if (m < 6260) return { name: '昆布冰瀑 · C1 营地', o2: 48, bpm: 128 };
-        if (m < 7000) return { name: '西冰斗 · C2 营地', o2: 45, bpm: 138 };
-        if (m < 7750) return { name: '洛子壁陡坡 · C3 营地', o2: 41, bpm: 146 };
-        if (m < 8550) return { name: '珠峰南坳 · C4 冲顶营地', o2: 38, bpm: 154 };
-        return { name: '珠穆朗玛主峰 · 登顶', o2: 33, bpm: 164 };
+        const camps = window.MockLifeI18n.getDict().climb.camps;
+        if (m < 5820) return { name: camps[0], o2: 53, bpm: 116 };
+        if (m < 6260) return { name: camps[1], o2: 48, bpm: 128 };
+        if (m < 7000) return { name: camps[2], o2: 45, bpm: 138 };
+        if (m < 7750) return { name: camps[3], o2: 41, bpm: 146 };
+        if (m < 8550) return { name: camps[4], o2: 38, bpm: 154 };
+        return { name: camps[5], o2: 33, bpm: 164 };
       };
+
+      const updateTelemetryText = (bMeters) => {
+        lastTelemetryMeters = bMeters;
+        const d = window.MockLifeI18n.getDict().climb;
+        const isMobNow = window.innerWidth <= 720;
+        const formattedM = bMeters.toLocaleString('en-US');
+        if (consoleAlt) consoleAlt.textContent = formattedM;
+        if (ridgeAlt) ridgeAlt.textContent = `${formattedM}M`;
+        if (joyBase) joyBase.setAttribute('aria-valuenow', String(bMeters));
+        const info = campInfoForMeters(bMeters);
+        if (consoleCamp) consoleCamp.textContent = info.name;
+        if (consoleStats) {
+          const gain = Math.max(0, bMeters - 5364).toLocaleString('en-US');
+          consoleStats.textContent = d.stats(gain, info.o2, info.bpm);
+        }
+        if (immAltPill) {
+          const shortCamp = info.name.split(' · ')[0];
+          immAltPill.textContent = isMobNow
+            ? d.immPillMob(formattedM, shortCamp)
+            : d.immPillDesk(formattedM, info.name);
+        }
+      };
+
+      window.addEventListener('mocklife:langchange', () => {
+        updateTelemetryText(lastTelemetryMeters);
+      });
 
       const syncEffortUI = (val0to1000) => {
         const clamped = Math.max(0, Math.min(1000, Math.round(val0to1000)));
@@ -2868,7 +3382,7 @@
         }
         if (!NAV_KEYS.has(e.code)) return;
         const tag = (document.activeElement && document.activeElement.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA' || dialogOpen) return;
+        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
         if (!climbVisible && !isImmersive) return;
         if (e.code.startsWith('Arrow')) e.preventDefault();
         keysDown.add(e.code);
@@ -3095,22 +3609,7 @@
         renderer.render(scene, camera);
 
         /* Update Readout Telemetry */
-        const formattedM = bMeters.toLocaleString('en-US');
-        if (consoleAlt) consoleAlt.textContent = formattedM;
-        if (ridgeAlt) ridgeAlt.textContent = `${formattedM}M`;
-        if (joyBase) joyBase.setAttribute('aria-valuenow', String(bMeters));
-        const info = campInfoForMeters(bMeters);
-        if (consoleCamp) consoleCamp.textContent = info.name;
-        if (consoleStats) {
-          const gain = Math.max(0, bMeters - 5364);
-          consoleStats.textContent = `+${gain.toLocaleString('en-US')}M 爬升 · 含氧 ${info.o2}% · ${info.bpm} BPM`;
-        }
-        if (immAltPill) {
-          const shortCamp = info.name.split(' · ')[0];
-          immAltPill.textContent = isMob
-            ? `${formattedM}M · ${shortCamp}`
-            : `${formattedM}M · ${info.name} · 推杆攀登 / 拖拽环视 / 滚轮缩放`;
-        }
+        updateTelemetryText(bMeters);
 
         /* Project Live Avatar Beacon & 4 Camp Anchors with Exact Badge & Joystick Collision Avoidance */
         const cw = stageEl.clientWidth;
@@ -3175,7 +3674,7 @@
         entries.forEach((entry) => {
           if (entry.target === heroEl) {
             heroVisible = entry.isIntersecting;
-            if (heroVisible && !dialogOpen) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.88);
+            if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 1.0);
             else reelVideos.forEach((v) => v.pause());
           } else if (entry.target === climbEl) {
             climbVisible = entry.isIntersecting;
@@ -3187,55 +3686,13 @@
     }
 
     /* ------------------------------------------------------------
-       4. 60-Second Sound-On Concept Film Theater Dialog
-       ------------------------------------------------------------ */
-    const filmDialog = document.getElementById('film-dialog');
-    const filmPlayer = document.getElementById('film-player');
-    const filmClose = document.getElementById('film-close');
-    const openFilmBtns = document.querySelectorAll('[data-open-film]');
-
-    const openTheater = () => {
-      if (!filmDialog) return;
-      dialogOpen = true;
-      reelVideos.forEach((v) => v.pause());
-      if (typeof filmDialog.showModal === 'function') {
-        if (!filmDialog.open) filmDialog.showModal();
-      } else {
-        filmDialog.setAttribute('open', '');
-      }
-      if (filmPlayer) {
-        filmPlayer.muted = false;
-        filmPlayer.volume = 1;
-        try { filmPlayer.currentTime = 0; } catch (_) {}
-        safePlay(filmPlayer);
-      }
-    };
-
-    const closeTheater = () => {
-      if (!filmDialog) return;
-      if (filmPlayer) {
-        filmPlayer.pause();
-        try { filmPlayer.currentTime = 0; } catch (_) {}
-      }
-      if (filmDialog.open && typeof filmDialog.close === 'function') filmDialog.close();
-      else filmDialog.removeAttribute('open');
-      dialogOpen = false;
-      if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.88);
-    };
-
-    openFilmBtns.forEach((btn) => btn.addEventListener('click', openTheater));
-    if (filmClose) filmClose.addEventListener('click', closeTheater);
-    if (filmDialog) {
-      filmDialog.addEventListener('cancel', (e) => { e.preventDefault(); closeTheater(); });
-      filmDialog.addEventListener('click', (e) => { if (e.target === filmDialog) closeTheater(); });
-    }
-
-    /* ------------------------------------------------------------
-       5. Inline Single-Block Beta Signup & Strictly iOS / Android Entry
+       4. Inline Single-Block Beta Signup & Strictly iOS / Android Entry
        ------------------------------------------------------------ */
     const ua = navigator.userAgent || '';
     let selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios';
     let isPartnerMode = false;
+    let isSubmitting = false;
+    let lastStatusState = null;
 
     const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
     const partnerToggle = document.getElementById('partner-toggle');
@@ -3245,6 +3702,26 @@
     const form = document.getElementById('waitlist-form');
     const statusEl = document.getElementById('waitlist-status');
     const submitBtn = document.getElementById('waitlist-submit');
+
+    const renderFormI18n = () => {
+      const b = window.MockLifeI18n.getDict().beta;
+      if (partnerToggle) {
+        partnerToggle.textContent = isPartnerMode ? b.partnerOpen : b.partnerClosed;
+      }
+      if (submitBtn) {
+        submitBtn.textContent = isSubmitting ? b.submitting : b.submit;
+      }
+      if (statusEl && lastStatusState) {
+        const os = lastStatusState.platform === 'ios' ? 'iOS' : 'Android';
+        const osLabel = lastStatusState.platform === 'ios' ? 'iOS (iPhone)' : 'Android';
+        if (lastStatusState.type === 'invalid') statusEl.textContent = b.errEmail;
+        else if (lastStatusState.type === 'okApi') statusEl.textContent = b.okApi(lastStatusState.email, os);
+        else if (lastStatusState.type === 'errNet') statusEl.textContent = b.errNet;
+        else if (lastStatusState.type === 'okPreview') statusEl.textContent = b.okPreview(lastStatusState.email, osLabel);
+      }
+    };
+
+    window.addEventListener('mocklife:langchange', renderFormI18n);
 
     const syncPlatforms = () => {
       platformBtns.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-platform') === selectedPlatform ? 'true' : 'false'));
@@ -3262,9 +3739,7 @@
       partnerToggle.addEventListener('click', () => {
         isPartnerMode = !isPartnerMode;
         orgWrap.hidden = !isPartnerMode;
-        partnerToggle.textContent = isPartnerMode
-          ? '切换回普通个人用户申请'
-          : '投资机构或合作交流？点击填写机构信息 →';
+        renderFormI18n();
         if (isPartnerMode && orgInput) orgInput.focus();
       });
     }
@@ -3296,7 +3771,8 @@
         const email = (emailInput ? emailInput.value : '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
           statusEl.classList.add('is-error');
-          statusEl.textContent = '请输入有效的电子邮箱地址。';
+          lastStatusState = { type: 'invalid', email, platform: selectedPlatform };
+          renderFormI18n();
           if (emailInput) emailInput.focus();
           return;
         }
@@ -3310,8 +3786,9 @@
         };
 
         if (BETA_CONFIG.waitlistEndpoint) {
+          isSubmitting = true;
           submitBtn.disabled = true;
-          submitBtn.textContent = '提交中…';
+          renderFormI18n();
           try {
             const res = await fetch(BETA_CONFIG.waitlistEndpoint, {
               method: 'POST',
@@ -3319,14 +3796,15 @@
               body: JSON.stringify(payload)
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
-            statusEl.textContent = `已收到 ${email}（${selectedPlatform === 'ios' ? 'iOS' : 'Android'}）的内测申请。`;
+            lastStatusState = { type: 'okApi', email, platform: selectedPlatform };
             form.reset();
           } catch (_) {
             statusEl.classList.add('is-error');
-            statusEl.textContent = '网络提交暂时失败，请稍后重试。';
+            lastStatusState = { type: 'errNet', email, platform: selectedPlatform };
           } finally {
+            isSubmitting = false;
             submitBtn.disabled = false;
-            submitBtn.textContent = '提交内测申请';
+            renderFormI18n();
           }
         } else {
           try {
@@ -3335,8 +3813,8 @@
             list.push(payload);
             window.localStorage.setItem(key, JSON.stringify(list));
           } catch (_) {}
-          const osLabel = selectedPlatform === 'ios' ? 'iOS (iPhone)' : 'Android';
-          statusEl.textContent = `登记信息已暂存（${email} · ${osLabel}）。当前为官网预览模式，正式接口接入后将实时发送邀请邮件。`;
+          lastStatusState = { type: 'okPreview', email, platform: selectedPlatform };
+          renderFormI18n();
         }
       });
     }
