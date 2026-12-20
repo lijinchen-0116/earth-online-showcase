@@ -1087,113 +1087,43 @@
     }
 
     /* ------------------------------------------------------------
-       Unified Beta Signup & iOS / Android Entry Modal + Slim Footer
-       (Replaces redundant 2-column 3rd screen -> pure 2-screen flow!)
+       Compact Single-Block Inline Beta Entry & Footer (Zero Popup, Zero Duplication!)
        ------------------------------------------------------------ */
-    .footer {
+    .beta-sec {
       border-top: 1px solid var(--line);
       background: var(--bg);
-      padding-block: 22px;
+      padding-block: clamp(44px, 5.5vw, 64px) 28px;
+      scroll-margin-top: var(--nav-h);
     }
 
-    .footer-inner {
+    .beta-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      gap: 14px 24px;
-      font-size: 12px;
-      color: var(--ink-3);
+      gap: 10px 28px;
+      margin-bottom: 22px;
     }
 
-    .footer-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 18px;
-    }
-
-    .footer-brand {
-      font-family: var(--font-mono);
-      letter-spacing: 0.14em;
-      color: var(--ink-2);
-    }
-
-    .footer-beta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      height: 34px;
-      padding: 0 14px;
-      border: 1px solid var(--line-strong);
-      border-radius: 2px;
-      background: transparent;
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .footer-beta-btn:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    /* Single Unified Beta Modal (<dialog>) */
-    dialog.beta-dialog {
-      width: min(496px, 92vw);
-      max-width: none;
-      max-height: 90svh;
-      margin: auto;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      border-radius: 3px;
-      background: #07090e;
-      color: var(--ink);
-      overflow: hidden;
-    }
-
-    dialog.beta-dialog[open] {
-      display: flex;
-      flex-direction: column;
-    }
-
-    dialog.beta-dialog::backdrop {
-      background: rgba(0, 0, 0, 0.84);
-      -webkit-backdrop-filter: blur(8px);
-      backdrop-filter: blur(8px);
-    }
-
-    .beta-body {
-      padding: 24px 24px 22px;
-      overflow-y: auto;
-    }
-
-    .beta-heading {
-      font-size: 24px;
+    .beta-title {
+      font-size: clamp(22px, 2.4vw, 30px);
       font-weight: 500;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      margin-bottom: 8px;
+      color: var(--ink);
     }
 
     .beta-sub {
       font-size: 13px;
-      line-height: 1.65;
-      color: var(--ink-2);
-      margin-bottom: 20px;
+      line-height: 1.6;
+      color: var(--ink-3);
     }
 
-    .field-label {
-      display: block;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--ink-3);
-      margin-bottom: 8px;
+    .beta-inline-row {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr) 168px;
+      gap: 14px;
+      align-items: stretch;
     }
 
     .seg-group {
@@ -1201,17 +1131,18 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       border: 1px solid var(--line-strong);
       border-radius: 2px;
-      margin-bottom: 18px;
+      height: 46px;
     }
 
     .seg-btn {
-      height: 42px;
+      height: 100%;
       background: transparent;
       border: none;
       font-size: 13px;
       font-weight: 500;
       color: var(--ink-2);
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.2s ease, color 0.2s ease;
     }
 
@@ -1224,25 +1155,16 @@
       color: var(--bg);
     }
 
-    .input-wrap {
-      margin-bottom: 16px;
-    }
-
-    .input-wrap[hidden] {
-      display: none;
-    }
-
     .line-input {
       width: 100%;
-      height: 44px;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid var(--line-strong);
-      border-radius: 0;
-      font-size: 16px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 15px;
       color: var(--ink);
-      padding: 0 2px;
-      transition: border-color 0.2s ease;
+      padding: 0 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
     .line-input::placeholder {
@@ -1251,18 +1173,36 @@
 
     .line-input:focus {
       outline: none;
-      border-bottom-color: var(--ink);
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
     }
 
     .form-submit {
       width: 100%;
       height: 46px;
-      margin-top: 2px;
+    }
+
+    .org-wrap {
+      margin-top: 12px;
+      max-width: 460px;
+    }
+
+    .org-wrap[hidden] {
+      display: none;
+    }
+
+    .beta-meta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
     }
 
     .partner-toggle {
-      display: inline-block;
-      margin-top: 12px;
       background: none;
       border: none;
       padding: 0;
@@ -1278,10 +1218,54 @@
       border-bottom-color: var(--ink-3);
     }
 
+    .beta-clients {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .client-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .client-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line-strong);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+
+    .dl-btn[hidden],
+    .dl-badge[hidden] {
+      display: none;
+    }
+
     .form-status {
       margin-top: 10px;
       min-height: 18px;
-      font-size: 12px;
+      font-size: 13px;
       line-height: 1.6;
       color: var(--ink-2);
     }
@@ -1292,7 +1276,7 @@
 
     .wechat-notice {
       display: none;
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px 12px;
       border: 1px solid var(--line-strong);
       font-size: 12px;
@@ -1304,80 +1288,23 @@
       display: block;
     }
 
-    .dl-list {
-      margin-top: 18px;
+    .footer-line {
+      margin-top: 26px;
+      padding-top: 18px;
       border-top: 1px solid var(--line);
-    }
-
-    .dl-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      padding: 13px 0;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .dl-os {
-      font-size: 13px;
-      font-weight: 500;
-      margin-bottom: 2px;
-    }
-
-    .dl-spec {
+      gap: 8px 20px;
       font-size: 11px;
       color: var(--ink-3);
     }
 
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 32px;
-      padding: 0 12px;
-      font-size: 12px;
-      font-weight: 500;
-      white-space: nowrap;
-      border-radius: 2px;
-      border: 1px solid var(--line-strong);
-      background: transparent;
-      color: var(--ink);
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .dl-btn[hidden] {
-      display: none;
-    }
-
-    .dl-btn:hover {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .dl-btn.is-live {
-      background: var(--ink);
-      color: var(--bg);
-      border-color: var(--ink);
-    }
-
-    .dl-badge {
+    .footer-brand {
       font-family: var(--font-mono);
-      font-size: 11px;
+      letter-spacing: 0.14em;
       color: var(--ink-2);
-      white-space: nowrap;
-    }
-
-    .dl-badge[hidden] {
-      display: none;
-    }
-
-    .dl-footnote {
-      margin-top: 12px;
-      font-size: 11px;
-      line-height: 1.65;
-      color: var(--ink-3);
     }
 
     /* Native 60s Sound-On Concept Film Theater <dialog> */
@@ -1733,18 +1660,13 @@
         display: none;
       }
 
-      .beta-body {
-        padding: 18px 18px 20px;
+      .beta-inline-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
       }
 
-      .footer-inner {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .footer-beta-btn {
-        width: 100%;
-        justify-content: center;
+      .client-sep {
+        display: none;
       }
     }
 
@@ -1776,7 +1698,7 @@
         <a href="#hero">怎么玩</a>
         <a href="#climb">体能雪线</a>
       </nav>
-      <button class="nav-cta" type="button" data-open-beta>申请内测</button>
+      <a class="nav-cta" href="#beta">申请内测</a>
     </div>
   </header>
 
@@ -1829,7 +1751,7 @@
           <h1 class="hero-title">你的数字分身，<br>步入真实地球。</h1>
           <p class="hero-lead">拿起手机进入 1:1 真实地球：亲手过珠峰冰梯、与野生虎鲸同游、拉上现实亲友一起闯关登顶。</p>
           <div class="hero-actions">
-            <button class="btn-primary" type="button" data-open-beta>申请内测</button>
+            <a class="btn-primary" href="#beta">申请内测</a>
             <button class="btn-film-link" type="button" data-open-film>
               <span class="play-tri" aria-hidden="true"></span>
               <span>60 秒看懂怎么玩（有声）</span>
@@ -1993,47 +1915,24 @@
 
   </main>
 
-  <!-- Slim Single Footer Bar (Pure 2-Screen Homepage — Zero Redundant 3rd Section!) -->
-  <footer class="footer">
-    <div class="container footer-inner">
-      <div class="footer-left">
-        <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
-        <span>首批定向内测 · 仅支持 iOS / Android · 体能与肖像数据仅在本人明确授权下使用</span>
+  <!-- Compact Single-Block Inline Beta Signup & Client Status (Zero Popup, Zero Duplication!) -->
+  <footer class="beta-sec" id="beta" aria-labelledby="beta-heading">
+    <div class="container">
+      <div class="beta-head">
+        <div>
+          <p class="eyebrow">CLOSED BETA · <span style="text-transform:none">仅支持 iOS / Android</span></p>
+          <h2 class="beta-title" id="beta-heading">申请首批内测</h2>
+        </div>
+        <p class="beta-sub">登记邮箱获取测试资格，首期开放 1:1 珠穆朗玛主线与 Apple 健康体能联动。</p>
       </div>
-      <button class="footer-beta-btn" type="button" data-open-beta>申请内测 / 下载入口 →</button>
-    </div>
-  </footer>
-
-  <!-- ONE Unified Beta Signup & iOS / Android Download Dialog (Zero Duplication!) -->
-  <dialog class="beta-dialog" id="beta-dialog" aria-labelledby="beta-dialog-heading">
-    <div class="theater-bar">
-      <span class="theater-title">MockLife 寰行 · 首批定向内测</span>
-      <button class="theater-close" type="button" id="beta-close">关闭<span class="esc-hint">ESC</span></button>
-    </div>
-    <div class="beta-body">
-      <h2 class="beta-heading" id="beta-dialog-heading">申请内测资格</h2>
-      <p class="beta-sub">登记邮箱获取测试资格；已获资格的成员可直接安装对应客户端。</p>
 
       <form id="waitlist-form" novalidate>
-        <span class="field-label" id="platform-label">你的手机系统</span>
-        <div class="seg-group" role="group" aria-labelledby="platform-label">
-          <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
-          <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
-        </div>
+        <div class="beta-inline-row">
+          <div class="seg-group" role="group" aria-label="选择你的手机系统">
+            <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+            <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android</button>
+          </div>
 
-        <div class="input-wrap" id="org-wrap" hidden>
-          <label class="field-label" for="waitlist-org">机构或称呼（投资与合作选填）</label>
-          <input
-            class="line-input"
-            id="waitlist-org"
-            name="organization"
-            type="text"
-            autocomplete="organization"
-            placeholder="例如：XX 资本 / 姓名">
-        </div>
-
-        <div class="input-wrap">
-          <label class="field-label" for="waitlist-email">接收内测邀请的常用邮箱</label>
           <input
             class="line-input"
             id="waitlist-email"
@@ -2041,12 +1940,42 @@
             type="email"
             inputmode="email"
             autocomplete="email"
-            placeholder="name@example.com"
+            aria-label="接收内测邀请的常用邮箱"
+            placeholder="输入常用邮箱接收内测邀请（name@example.com）"
             required>
+
+          <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
         </div>
 
-        <button class="btn-primary form-submit" type="submit" id="waitlist-submit">提交内测申请</button>
-        <button class="partner-toggle" type="button" id="partner-toggle">投资机构或合作交流？点击填写机构信息 →</button>
+        <div class="org-wrap" id="org-wrap" hidden>
+          <input
+            class="line-input"
+            id="waitlist-org"
+            name="organization"
+            type="text"
+            autocomplete="organization"
+            aria-label="投资机构或合作称呼（选填）"
+            placeholder="机构或称呼（投资与合作选填，例如：XX 资本 / 姓名）">
+        </div>
+
+        <div class="beta-meta-row">
+          <button class="partner-toggle" type="button" id="partner-toggle">投资机构或合作交流？点击填写机构信息 →</button>
+
+          <div class="beta-clients">
+            <span class="client-item">
+              <span>iOS (TestFlight)</span>
+              <button class="dl-btn" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
+              <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
+            </span>
+            <span class="client-sep" aria-hidden="true"></span>
+            <span class="client-item">
+              <span>Android (12+)</span>
+              <button class="dl-btn" type="button" id="android-download-btn" hidden>下载 Android 内测版 →</button>
+              <span class="dl-badge" id="android-badge">适配排期中</span>
+            </span>
+          </div>
+        </div>
+
         <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
       </form>
 
@@ -2054,29 +1983,12 @@
         微信内无法直接跳转安装。请点击右上角「···」选择「在默认浏览器中打开」。
       </div>
 
-      <div class="dl-list">
-        <div class="dl-row">
-          <div>
-            <h3 class="dl-os">iOS 客户端</h3>
-            <p class="dl-spec">iPhone · iOS 17+ · TestFlight</p>
-          </div>
-          <button class="dl-btn is-live" type="button" id="ios-download-btn" hidden>下载 iOS 内测版 →</button>
-          <span class="dl-badge" id="ios-badge">凭官方邀请邮件安装</span>
-        </div>
-
-        <div class="dl-row">
-          <div>
-            <h3 class="dl-os">Android 客户端</h3>
-            <p class="dl-spec">Android 12+ · 开放后发信通知</p>
-          </div>
-          <button class="dl-btn is-live" type="button" id="android-download-btn" hidden>下载 Android 内测版 →</button>
-          <span class="dl-badge" id="android-badge">适配排期中</span>
-        </div>
+      <div class="footer-line">
+        <span class="footer-brand">© 2026 MOCKLIFE 寰行</span>
+        <span>体能与肖像数据仅在本人明确授权下使用 · 虎鲸深海与亲友同行随内测批次解锁</span>
       </div>
-
-      <p class="dl-footnote">首期开放 1:1 珠穆朗玛主线与 Apple 健康体能联动；虎鲸深海、亲友同行与更多极境随内测批次解锁。</p>
     </div>
-  </dialog>
+  </footer>
 
   <!-- Native Full-Viewport Cinema Dialog for 60s Sound-On Concept Film -->
   <dialog class="theater-dialog" id="film-dialog" aria-label="MockLife 品牌概念片《借我站一下》">
@@ -3200,39 +3112,8 @@
     }
 
     /* ------------------------------------------------------------
-       5. Single Unified Beta Dialog & Strictly iOS / Android Entry
+       5. Inline Single-Block Beta Signup & Strictly iOS / Android Entry
        ------------------------------------------------------------ */
-    const betaDialog = document.getElementById('beta-dialog');
-    const betaClose = document.getElementById('beta-close');
-    const openBetaBtns = document.querySelectorAll('[data-open-beta]');
-
-    const openBetaDialog = () => {
-      if (!betaDialog) return;
-      dialogOpen = true;
-      reelVideos.forEach((v) => v.pause());
-      if (typeof betaDialog.showModal === 'function') {
-        if (!betaDialog.open) betaDialog.showModal();
-      } else {
-        betaDialog.setAttribute('open', '');
-      }
-      if (emailInput) window.setTimeout(() => emailInput.focus(), 60);
-    };
-
-    const closeBetaDialog = () => {
-      if (!betaDialog) return;
-      if (betaDialog.open && typeof betaDialog.close === 'function') betaDialog.close();
-      else betaDialog.removeAttribute('open');
-      dialogOpen = false;
-      if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 0.92);
-    };
-
-    openBetaBtns.forEach((btn) => btn.addEventListener('click', openBetaDialog));
-    if (betaClose) betaClose.addEventListener('click', closeBetaDialog);
-    if (betaDialog) {
-      betaDialog.addEventListener('cancel', (e) => { e.preventDefault(); closeBetaDialog(); });
-      betaDialog.addEventListener('click', (e) => { if (e.target === betaDialog) closeBetaDialog(); });
-    }
-
     const ua = navigator.userAgent || '';
     let selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios';
     let isPartnerMode = false;
