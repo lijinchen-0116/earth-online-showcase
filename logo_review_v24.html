@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V24 纯矢量品牌 Logo · 真实 MockLife 界面实装评审台</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#090b0f;--panel:#11141b;--card:#151923;--line:#262b38;--txt:#f4f3ef;--mut:#9aa5ba;--gold:#e5b776;--ok:#169460;--warn:#9e3038}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",sans-serif;line-height:1.45;min-height:100vh}
+  header{max-width:1440px;margin:0 auto;padding:24px 20px 12px}
+  .eyebrow{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--mut);font-size:14px;max-width:960px}
+  .swatch-bar{max-width:1440px;margin:10px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .sw{display:flex;align-items:center;gap:7px;background:var(--panel);color:#e8edf6;font-weight:600;border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-size:12px;cursor:pointer}
+  .sw.act{border-color:var(--gold);background:#232018;color:#ffe4ad}
+  .sw i{width:16px;height:16px;border-radius:5px;border:1px solid rgba(255,255,255,.22);display:inline-block}
+  .shell{max-width:1440px;margin:16px auto 40px;padding:0 20px;display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}
+  aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .mock-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .scn{position:relative;height:174px;border-radius:12px;overflow:hidden;background:#0a0c10 center/cover no-repeat;border:1px solid #2b3142}
+  .hdr-pill{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:6px;background:rgba(10,12,15,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:3px 9px 3px 4px;border-radius:9px}
+  .hdr-pill span{font-size:11px;font-weight:600;color:#faf9f6;letter-spacing:.06em}
+  .spl-mark{position:absolute;top:16px;left:50%;transform:translateX(-50%);border-radius:11px;overflow:hidden;box-shadow:0 0 22px rgba(229,183,118,.38)}
+  .tag-b{position:absolute;bottom:7px;left:7px;font-size:9.5px;background:rgba(0,0,0,.58);padding:2px 6px;border-radius:5px;color:#f0efe9}
+  .paper-bar{background:#f7f6f2;color:#141619;border-radius:10px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;border:1px solid #dcd7cc}
+  .pb-l{display:flex;align-items:center;gap:8px}
+  .pb-l span{font-size:12px;font-weight:700;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+  .dock-box{background:#0c0f15;border:1px solid #282e3d;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .dock-box.light{background:#eef1f6;border-color:#cfd6e4}
+  .dock-row{display:flex;justify-content:space-between;align-items:center}
+  .d-ic{width:48px;height:48px;border-radius:11.5px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .d-ic.hero{outline:2px solid var(--gold);outline-offset:2px}
+  .fav-row{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--mut)}
+  .dock-box.light .fav-row{color:#495266}
+  .lbl-row{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mut)}
+  .lbl-row input{flex:1;background:#0b0e14;border:1px solid #2d3344;border-radius:7px;padding:4px 8px;color:#fff;font-size:12px}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .d-top{display:flex;gap:12px;align-items:center}
+  .d-logo{width:64px;height:64px;border-radius:15px;overflow:hidden;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  .d-id{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pill{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+  .d-desc{font-size:12px;color:#b8c1d4}
+  .d-scores{font-size:11px;color:#a8b4cc;background:#0d1017;padding:7px 9px;border-radius:8px;line-height:1.5}
+  .d-flags{font-size:11px;color:#ff9e92;background:rgba(158,48,56,.16);border:1px solid rgba(255,120,120,.26);padding:7px 9px;border-radius:8px;line-height:1.45}
+  .btns{display:flex;gap:6px}
+  .btn{flex:1;border:1px solid #303748;background:#1a1f2d;color:#f4f3ef;border-radius:8px;padding:8px 6px;font-size:11.5px;font-weight:700;cursor:pointer}
+  .btn.pri{background:var(--gold);border-color:#f2cb8a;color:#111}
+  section{min-width:0;display:flex;flex-direction:column;gap:14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .tab{border:1px solid #2b3142;background:#171c28;color:#b2bcd0;font-size:12px;font-weight:600;padding:6px 11px;border-radius:8px;cursor:pointer}
+  .tab.act{background:var(--gold);border-color:#f2cb8a;color:#111;font-weight:700}
+  .chk{margin-left:auto;font-size:12px;color:#c2cadc;display:flex;align-items:center;gap:6px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:7px;transition:transform .12s,border-color .12s}
+  .card:hover{transform:translateY(-2px);border-color:#686048}
+  .card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#1a1915}
+  .card.win{border-color:#1c9462}
+  .card.risk{border-color:#783239}
+  .c-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .c-id{font-size:13px;font-weight:800}
+  .c-art{display:flex;justify-content:center;align-items:center;padding:8px 0;position:relative}
+  .c-sq{width:98px;height:98px;border-radius:22px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.08)}
+  .star-btn{position:absolute;top:2px;right:2px;border:none;background:rgba(10,12,15,.82);color:var(--gold);width:26px;height:26px;border-radius:7px;font-size:14px;cursor:pointer}
+  .micro{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#99a4b8}
+  .m-icons{display:flex;gap:5px;align-items:center}
+  .m-icons div{border-radius:5px;overflow:hidden;border:1px solid rgba(255,255,255,.15)}
+  .c-tit{font-size:12.5px;font-weight:700}
+  .c-note{font-size:11px;color:#92a0ba;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .c-note.warn{color:#ff9e92}
+  .insights{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ins{background:#141822;border:1px solid #232a3a;border-radius:10px;padding:9px 11px;font-size:11.5px;color:#bbc6dc}
+  .ins b{display:block;color:var(--gold);margin-bottom:3px}
+  .keepers{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+  .keepers h2{font-size:13.5px;margin-bottom:8px;color:#cfd6e4}
+  .k-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+  .k-item{background:#151923;border:1px solid #293040;border-radius:10px;padding:6px;text-align:center}
+  .k-item.gold{border:2px solid var(--gold)}
+  .k-item img{width:52px;height:52px;border-radius:12px;display:block;margin:0 auto 4px;object-fit:cover}
+  .k-item b{display:block;font-size:10px}
+  .k-item small{font-size:9px;color:#8e9ab2}
+  @media(max-width:980px){.shell{grid-template-columns:1fr} aside{position:static} .insights{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">V24 · 回归产品本色 · 纯矢量可手绘品牌标</div>
+  <h1>36 款纯矢量极简 Logo × 真实 MockLife V3 界面实装台</h1>
+  <p class="sub">彻底淘汰油腻 3D 小摆件与杂色玻璃！全部基于 <b>MockLife 官方 V3 设计令牌</b>（<code>#0A0C0F</code> 碳黑 / <code>#F7F6F2</code> 暖纸 / <code>#E5B776</code> 鎏金 / <code>#6FA8C8</code> 冰川蓝）手工绘制纯矢量 SVG。<b>两笔能画在餐巾纸上、16px 单色锐利、可直接下载 SVG 矢量源文件。</b></p>
+</header>
+
+<div class="swatch-bar" id="pals">
+  <button class="sw act" data-p="carbon"><i style="background:#0A0C0F"></i><i style="background:#E5B776"></i>碳黑鎏金（官方 Cinema）</button>
+  <button class="sw" data-p="paper"><i style="background:#F7F6F2"></i><i style="background:#141619"></i>博物馆暖纸（官方 Paper）</button>
+  <button class="sw" data-p="glacier"><i style="background:#6FA8C8"></i><i style="background:#FAF9F6"></i>V10 冰川蓝</button>
+  <button class="sw" data-p="mono"><i style="background:#F7F6F2"></i><i style="background:#141619"></i>纯单色刻印（镜头盖/帆布袋）</button>
+  <button class="sw" id="btnDockTheme">切换深/浅 Dock 预览</button>
+</div>
+
+<div class="shell">
+  <aside>
+    <div class="mock-pair">
+      <div class="scn" style="background-image:url(logo_v24/ui/stream.webp)">
+        <div class="hdr-pill"><div id="hdrIc" style="border-radius:5px;overflow:hidden"></div><span id="hdrLbl">探索</span></div>
+        <div class="tag-b">真实 3D 场景顶栏</div>
+      </div>
+      <div class="scn" style="background-image:url(logo_v24/ui/globe.webp)">
+        <div class="spl-mark" id="splIc"></div>
+        <div class="tag-b">黑金地球启动页</div>
+      </div>
+    </div>
+    <div class="paper-bar">
+      <div class="pb-l"><div id="papIc" style="border-radius:4px;overflow:hidden"></div><span>马尔代夫 · 推开木门</span></div>
+      <span style="font-size:10px;color:#6e685c">暖纸详情顶标</span>
+    </div>
+    <div class="dock-box" id="dockBox">
+      <div class="dock-row">
+        <div class="d-ic" style="background:#262a34">✆</div>
+        <div class="d-ic hero" id="dockIc"></div>
+        <div class="d-ic" style="background:#3a4a63">◎</div>
+        <div class="d-ic" style="background:#b84b58">♪</div>
+      </div>
+      <div class="fav-row"><span>16px / 24px Favicon & 印章实测</span><div style="display:flex;gap:5px;align-items:center"><div id="fav16" style="border-radius:4px;overflow:hidden"></div><div id="fav24" style="border-radius:5px;overflow:hidden;border:1px solid #999"></div></div></div>
+    </div>
+    <div class="lbl-row"><span>顶栏暂定名：</span><input id="appLbl" value="探索" maxlength="8"></div>
+    <div class="detail">
+      <div class="d-top">
+        <div class="d-logo" id="dLogo"></div>
+        <div>
+          <div class="d-id"><span id="dId">M24</span><span class="pill" id="dPill"></span></div>
+          <div style="font-size:13px;font-weight:700;margin-top:2px" id="dName"></div>
+          <div class="d-desc" id="dDesc"></div>
+        </div>
+      </div>
+      <div class="d-scores" id="dScores"></div>
+      <div class="d-flags" id="dFlags" style="display:none"></div>
+      <div class="btns">
+        <button class="btn" id="btnStar">☆ 收藏</button>
+        <button class="btn" id="btnDlSvg">↓ 下载SVG</button>
+        <button class="btn pri" id="btnCopy">复制(0)</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="toolbar" id="tabs">
+      <button class="tab act" data-t="top">盲测 Top 10</button>
+      <button class="tab" data-t="all">全部 36 款</button>
+      <button class="tab" data-t="PEEL">掀角入界</button>
+      <button class="tab" data-t="BEAC">点亮坐标</button>
+      <button class="tab" data-t="HORZ">实景地平</button>
+      <button class="tab" data-t="ARCH">门扉拱廊</button>
+      <button class="tab" data-t="ORBT">极简轨道</button>
+      <button class="tab" data-t="MARK">雕塑印记</button>
+      <label class="chk"><input type="checkbox" id="hideRisk">隐藏高风险（警示 ≥ 3）</label>
+    </div>
+
+    <div class="grid" id="grid"></div>
+    <div class="insights" id="insights"></div>
+
+    <div class="keepers">
+      <h2>历史已锁定保留 11 款（备查对照，金框为核心锚点 H04 / K06）</h2>
+      <div class="k-row">
+        <div class="k-item "><img src="logo_v24/keepers/s02_g02.webp" alt="S02-G02"><b>S02-G02</b><small>V18</small></div><div class="k-item "><img src="logo_v24/keepers/s02_10.webp" alt="S02-10"><b>S02-10</b><small>V18</small></div><div class="k-item "><img src="logo_v24/keepers/s02_r1c.webp" alt="S02-R1C"><b>S02-R1C</b><small>V18</small></div><div class="k-item "><img src="logo_v24/keepers/s16_03.webp" alt="S16-03"><b>S16-03</b><small>V18</small></div><div class="k-item "><img src="logo_v24/keepers/d22_g01.webp" alt="D22-G01"><b>D22-G01</b><small>V18</small></div><div class="k-item "><img src="logo_v24/keepers/b05.webp" alt="B05"><b>B05</b><small>V20</small></div><div class="k-item "><img src="logo_v24/keepers/d02.webp" alt="D02"><b>D02</b><small>V20</small></div><div class="k-item "><img src="logo_v24/keepers/d06.webp" alt="D06"><b>D06</b><small>V20</small></div><div class="k-item "><img src="logo_v24/keepers/d08.webp" alt="D08"><b>D08</b><small>V20</small></div><div class="k-item gold"><img src="logo_v24/keepers/h04.webp" alt="H04"><b>H04</b><small>V21 ★</small></div><div class="k-item gold"><img src="logo_v24/keepers/k06.webp" alt="K06"><b>K06</b><small>V21 ★</small></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const ITEMS = [{"id": "M24", "vid": "V28", "family": "ARCH", "name": "日影拱基", "desc": "稳重半圆穹拱下切出负形通廊，配一粒悬日", "svg": "<path d=\"M20 75V50a30 30 0 0 1 60 0v25H63V61a13 13 0 0 0-26 0v14Z\" fill=\"{fg}\"/>\n        <circle cx=\"50\" cy=\"36\" r=\"6.5\" fill=\"{ac}\"/>", "votes": 4, "avg": 7.72, "flagCount": 1, "rank": 1, "note": "三款拱门中最提纯，单粗拱围合悬浮金点，略带n联想", "scores": {"Pentagram": 7.4, "User": 7.5, "ASO": 7.0, "VC": 9.0}, "notes": {"Pentagram": "三款拱门中最提纯，单粗拱围合悬浮金点，略带n联想", "User": "极简白拱托金点更空灵，微像n或小幽灵", "ASO": "极简拱门24px稳友好，法律护城河低于V07", "VC": "极简拱门框悬浮金点，两笔符号单色刻印胜V13"}, "flags": [{"judge": "ASO", "type": "letter", "note": "裸拱像小写n/磁铁"}]}, {"id": "M06", "vid": "V01", "family": "PEEL", "name": "破界方弧", "desc": "外框在右下角顺势敞开视口，嵌一颗暖金太阳", "svg": "<path d=\"M22 32a12 12 0 0 1 12-12h34a12 12 0 0 1 12 12v14H69V33a2 2 0 0 0-2-2H35a2 2 0 0 0-2 2v34a2 2 0 0 0 2 2h12v11H34a12 12 0 0 1-12-12Z\" fill=\"{fg}\"/>\n        <circle cx=\"67\" cy=\"67\" r=\"11\" fill=\"{ac}\"/>", "votes": 3, "avg": 8.63, "flagCount": 1, "rank": 2, "note": "开放方框围合角落金点，取景器与信标清晰，略带C/G联想", "scores": {"Pentagram": 8.6, "User": 8.6, "ASO": 8.7}, "notes": {"Pentagram": "开放方框围合角落金点，取景器与信标清晰，略带C/G联想", "User": "留白开口画框+角落金点，暖纸顶栏高级克制不油腻", "ASO": "缺口圆框环抱金点，与12款竞品零重合，24px利落"}, "flags": [{"judge": "ASO", "type": "letter", "note": "隐约C/取景框联想"}]}, {"id": "M20", "vid": "V13", "family": "ARCH", "name": "双层拱廊", "desc": "两道黄金比例套拱引出金色远方，绝非插画堆砌", "svg": "<path d=\"M22 76V46a28 28 0 0 1 56 0v30H65V47a15 15 0 0 0-30 0v29Z\" fill=\"{fg}\"/>\n        <path d=\"M41 76V55a9 9 0 0 1 18 0v21Z\" fill=\"{ac}\"/>", "votes": 3, "avg": 8.6, "flagCount": 2, "rank": 3, "note": "白金双层拱门，与阳光博物馆实景浑然一体，一笔可画", "scores": {"User": 8.5, "ASO": 7.9, "VC": 9.4}, "notes": {"User": "白金双层拱门，与阳光博物馆实景浑然一体，一笔可画", "ASO": "双层嵌套拱门具画廊气质，24px需控稳内缝", "VC": "双层拱门直通暖金光源，涩谷大屏/帆布包/镜头盖/16px全满分"}, "flags": [{"judge": "Pentagram", "type": "generic", "note": "Canva/酒店公模双拱"}, {"judge": "ASO", "type": "letter", "note": "仍带小写n/隧道联想"}]}, {"id": "M03", "vid": "V10", "family": "PEEL", "name": "斜切翻界", "desc": "一枚圆润方印被平滑弧线分为两界，极简翻页", "svg": "<path d=\"M20 34a14 14 0 0 1 14-14h32a14 14 0 0 1 14 14v13C66 47 47 66 47 80H34a14 14 0 0 1-14-14Z\" fill=\"{fg}\"/>\n        <path d=\"M55 80C55 68 68 55 80 55v11a14 14 0 0 1-14 14Z\" fill=\"{ac}\"/>", "votes": 3, "avg": 8.07, "flagCount": 1, "rank": 4, "note": "暖白方幅内凹弧线托右下鎏金扇圆，极静谧有建筑画册质感", "scores": {"Pentagram": 9.1, "User": 7.7, "ASO": 7.4}, "notes": {"Pentagram": "暖白方幅内凹弧线托右下鎏金扇圆，极静谧有建筑画册质感", "User": "方角圆弧切出暖金扇面，像揭开画面透出阳光", "ASO": "曲面切角柔和优于直折便签V35，弧缝略窄"}, "flags": [{"judge": "VC", "type": "saas", "note": "折角贴纸/UI组件"}]}, {"id": "M32", "vid": "V02", "family": "MARK", "name": "折幅方印", "desc": "极简折页地貌块面，硬朗克制自带大厂骨相", "svg": "<path d=\"M22 30l24-10v44L22 74Z\" fill=\"{fg}\"/>\n        <path d=\"M54 36l24-10v44L54 80Z\" fill=\"{ac}\"/>", "votes": 3, "avg": 7.87, "flagCount": 2, "rank": 5, "note": "双斜平行立面如空间折门展墙，16px极高辨识零撞脸", "scores": {"Pentagram": 8.3, "User": 8.1, "ASO": 7.2}, "notes": {"Pentagram": "双斜平行立面如空间折门展墙，16px极高辨识零撞脸", "User": "双斜切白金面片如微开门廊，建筑杂志气质零撞车", "ASO": "双倾斜平行板干练零撞车，略带SaaS感"}, "flags": [{"judge": "ASO", "type": "object", "note": "翻开书本/幻灯片"}, {"judge": "VC", "type": "saas", "note": "文档/PDF/房产SaaS"}]}, {"id": "M15", "vid": "V32", "family": "HORZ", "name": "双峰镜水", "desc": "山脊与水中倒影在中央留出一道锐利水平线", "svg": "<path d=\"M22 47L42 22l11 14 9-9 16 20Z\" fill=\"{fg}\"/>\n        <path d=\"M26 55h48L62 72l-9-8-11 14Z\" fill=\"{ac}\" opacity=\"0.94\"/>", "votes": 3, "avg": 7.17, "flagCount": 2, "rank": 6, "note": "双峰金色水面倒影，有山川画面感但略锋利", "scores": {"User": 7.4, "ASO": 6.4, "VC": 7.7}, "notes": {"User": "双峰金色水面倒影，有山川画面感但略锋利", "ASO": "双峰倒影高于公模，受限于M/W字母风险", "VC": "白金倒影双峰印花价值高，略偏户外登山"}, "flags": [{"judge": "Pentagram", "type": "letter", "note": "牙齿/领结/M+W"}, {"judge": "ASO", "type": "letter", "note": "M+W字母锁定风险"}]}, {"id": "M01", "vid": "V15", "family": "PEEL", "name": "折角金点", "desc": "方页右下翻角，露出背后的金色光点世界", "svg": "<path d=\"M22 30a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v20H58a8 8 0 0 0-8 8v20H30a8 8 0 0 1-8-8Z\" fill=\"{fg}\"/>\n        <circle cx=\"67.5\" cy=\"67.5\" r=\"10.5\" fill=\"{ac}\"/>", "votes": 2, "avg": 9.25, "flagCount": 2, "rank": 7, "note": "实心缺角方体嵌金点，两笔即记、16px极锐，暖纸炭黑鎏金天衣无缝", "scores": {"Pentagram": 9.3, "ASO": 9.2}, "notes": {"Pentagram": "实心缺角方体嵌金点，两笔即记、16px极锐，暖纸炭黑鎏金天衣无缝", "ASO": "实心圆方缺口包金点，负空间极强、零公模撞车，24px全场最佳"}, "flags": [{"judge": "User", "type": "weak", "note": "略笨重像镜头模组/角标"}, {"judge": "VC", "type": "saas", "note": "通知角标/相机工具"}]}, {"id": "M08", "vid": "V30", "family": "BEAC", "name": "倾斜光环", "desc": "还原水屋地板金色光环，圆点立于轨道之上", "svg": "<ellipse cx=\"50\" cy=\"54\" rx=\"30\" ry=\"14\" transform=\"rotate(-18 50 54)\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"8\"/>\n        <circle cx=\"68\" cy=\"36\" r=\"10.5\" fill=\"{ac}\"/>", "votes": 2, "avg": 8.95, "flagCount": 2, "rank": 8, "note": "一笔倾斜圆环+金点，直呼应水屋玻璃地板金环，1秒手绘最贵", "scores": {"User": 9.2, "VC": 8.7}, "notes": {"User": "一笔倾斜圆环+金点，直呼应水屋玻璃地板金环，1秒手绘最贵", "VC": "倾斜白环加暖金光点，精准叙事点亮地球坐标"}, "flags": [{"judge": "Pentagram", "type": "object", "note": "钻戒/电子轨道"}, {"judge": "ASO", "type": "object", "note": "钻戒/婚戒细环"}]}, {"id": "M04", "vid": "V36", "family": "PEEL", "name": "弧角敞开", "desc": "饱满方印右下沿黄金四分圆掀起，留出温暖内景", "svg": "<rect x=\"20\" y=\"20\" width=\"60\" height=\"60\" rx=\"15\" fill=\"{fg}\"/>\n        <path d=\"M80 41v24a15 15 0 0 1-15 15H41A39 39 0 0 1 80 41Z\" fill=\"{bg}\"/>\n        <path d=\"M51 80A29 29 0 0 1 80 51v14a15 15 0 0 1-15 15Z\" fill=\"{ac}\"/>", "votes": 2, "avg": 8.3, "flagCount": 2, "rank": 9, "note": "凹凸反向暖白凸弧被鎏金角隅托住，出版物质感强", "scores": {"Pentagram": 8.4, "ASO": 8.2}, "notes": {"Pentagram": "凹凸反向暖白凸弧被鎏金角隅托住，出版物质感强", "ASO": "粗壮弧槽隔开白块与鎏金扇角，脱离便签感"}, "flags": [{"judge": "User", "type": "object", "note": "贴纸翘边/防撞角"}, {"judge": "VC", "type": "weak", "note": "卡片小组件缺大屏气场"}]}, {"id": "M13", "vid": "V04", "family": "HORZ", "name": "切圆海浪", "desc": "纯圆被温柔海平线一刀切开，上界天地、下界倒影", "svg": "<path d=\"M20 50a30 30 0 0 1 60 0c-12 6-22-4-30 0s-18 6-30 0Z\" fill=\"{fg}\"/>\n        <path d=\"M20 59c12 6 22-4 30 0s18 6 30 0a30 30 0 0 1-60 0Z\" fill=\"{ac}\"/>", "votes": 2, "avg": 8.2, "flagCount": 2, "rank": 10, "note": "水平柔波切白昼暖金，像圆窗海面或沙丘地平线", "scores": {"User": 8.2, "VC": 8.2}, "notes": {"User": "水平柔波切白昼暖金，像圆窗海面或沙丘地平线", "VC": "柔波地平线暖金留白，极具阳光海岸线亲和力"}, "flags": [{"judge": "Pentagram", "type": "generic", "note": "茶杯/蛋形/液面球"}, {"judge": "ASO", "type": "object", "note": "饮品杯/蜂蜜汤碗"}]}, {"id": "M19", "vid": "V07", "family": "ARCH", "name": "偏心石券", "desc": "稳重石块切出圆拱门洞与孤点日光，无字母感", "svg": "<path d=\"M22 30a8 8 0 0 1 8-8h40a8 8 0 0 1 8 8v44a6 6 0 0 1-6 6H60V56a12 12 0 0 0-24 0v24H28a6 6 0 0 1-6-6Z\" fill=\"{fg}\"/>\n        <circle cx=\"48\" cy=\"54\" r=\"5.5\" fill=\"{ac}\"/>", "votes": 2, "avg": 8.15, "flagCount": 2, "rank": 11, "note": "实心方砖挖拱门+金点，能走进去的空间入口", "scores": {"User": 7.9, "ASO": 8.4}, "notes": {"User": "实心方砖挖拱门+金点，能走进去的空间入口", "ASO": "外框将拱门固化为独立碑牌，法律显著性远高裸拱V28"}, "flags": [{"judge": "Pentagram", "type": "weak", "note": "金点下坠像鼠洞/墓碑"}, {"judge": "VC", "type": "weak", "note": "框中框像插头/邮箱"}]}, {"id": "M25", "vid": "V12", "family": "ORBT", "name": "双界掩食", "desc": "两颗实心圆星错位相拥，以锐利留白分隔平行界", "svg": "<circle cx=\"40\" cy=\"50\" r=\"22\" fill=\"{fg}\"/>\n        <circle cx=\"60\" cy=\"50\" r=\"22\" fill=\"{bg}\"/>\n        <circle cx=\"60\" cy=\"50\" r=\"18\" fill=\"{ac}\"/>", "votes": 2, "avg": 7.75, "flagCount": 2, "rank": 12, "note": "双圆日食叠合小尺寸满分，但撞万事达/日食红海", "scores": {"Pentagram": 7.5, "VC": 8.0}, "notes": {"Pentagram": "双圆日食叠合小尺寸满分，但撞万事达/日食红海", "VC": "双圆交叠日食十年不过时，略近万事达"}, "flags": [{"judge": "User", "type": "clone", "note": "撞万事达卡/日食"}, {"judge": "ASO", "type": "clone", "note": "撞Mastercard/韦恩图"}]}, {"id": "M31", "vid": "V31", "family": "MARK", "name": "双翼开界", "desc": "两枚圆润扇瓣对角相接，如指针又似开启之翼", "svg": "<path d=\"M22 48a26 26 0 0 1 26-26v26Z\" fill=\"{fg}\"/>\n        <path d=\"M78 52a26 26 0 0 1-26 26V52Z\" fill=\"{ac}\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"5.5\" fill=\"{bg}\"/>", "votes": 2, "avg": 7.75, "flagCount": 2, "rank": 13, "note": "对角双扇形旋转张力足，工艺上乘略偏冷静", "scores": {"Pentagram": 7.9, "ASO": 7.6}, "notes": {"Pentagram": "对角双扇形旋转张力足，工艺上乘略偏冷静", "ASO": "对角四分圆几何利落零字母，略偏冷静分析"}, "flags": [{"judge": "User", "type": "boring", "note": "冷感领结SaaS模板"}, {"judge": "VC", "type": "saas", "note": "金融咨询扇形"}]}, {"id": "M28", "vid": "V17", "family": "ORBT", "name": "星环斜切", "desc": "经典精密表盘气质的圆球斜带，锐利而克制", "svg": "<circle cx=\"50\" cy=\"50\" r=\"24\" fill=\"{fg}\"/>\n        <path d=\"M16 61C24 41 72 30 84 40\" fill=\"none\" stroke=\"{bg}\" stroke-width=\"14\" stroke-linecap=\"round\"/>\n        <path d=\"M16 61C24 41 72 30 84 40\" fill=\"none\" stroke=\"{ac}\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>", "votes": 1, "avg": 8.9, "flagCount": 3, "rank": 14, "note": "黑金球体+厚轨道环，贴合暗黑矿石地球UI，最稳Dock符号", "scores": {"User": 8.9}, "notes": {"User": "黑金球体+厚轨道环，贴合暗黑矿石地球UI，最稳Dock符号"}, "flags": [{"judge": "Pentagram", "type": "object", "note": "土星/太空模板"}, {"judge": "ASO", "type": "generic", "note": "土星环公模24px虚"}, {"judge": "VC", "type": "generic", "note": "土星剪贴画公模"}]}, {"id": "M26", "vid": "V20", "family": "ORBT", "name": "错位半球", "desc": "斜切两半轻轻错开，0.1 秒读懂地球与多维空间", "svg": "<g transform=\"rotate(-14 50 50)\">\n          <path d=\"M46.5 20a30 30 0 0 0 0 60Z\" transform=\"translate(0,-4)\" fill=\"{fg}\"/>\n          <path d=\"M53.5 20a30 30 0 0 1 0 60Z\" transform=\"translate(0,4)\" fill=\"{ac}\"/>\n        </g>", "votes": 1, "avg": 8.1, "flagCount": 3, "rank": 15, "note": "近竖切微倾分割圆暗合晨昏线，略接近抽象饼图", "scores": {"Pentagram": 8.1}, "notes": {"Pentagram": "近竖切微倾分割圆暗合晨昏线，略接近抽象饼图"}, "flags": [{"judge": "User", "type": "boring", "note": "平庸饼图硬币"}, {"judge": "ASO", "type": "generic", "note": "亮度/深浅开关"}, {"judge": "VC", "type": "weak", "note": "咖啡豆/金融饼图"}]}, {"id": "M18", "vid": "V11", "family": "HORZ", "name": "地轴错圆", "desc": "沿地球真实 23.5° 黄赤交角轻错的两枚半圆", "svg": "<g transform=\"rotate(-23.5 50 50)\">\n          <path d=\"M20 46a30 30 0 0 1 60 0Z\" transform=\"translate(-3.5,0)\" fill=\"{fg}\"/>\n          <path d=\"M20 54a30 30 0 0 0 60 0Z\" transform=\"translate(3.5,0)\" fill=\"{ac}\"/>\n        </g>", "votes": 1, "avg": 7.7, "flagCount": 3, "rank": 16, "note": "不等比例斜切圆金白稳重，壁垒略低于V20/V10", "scores": {"Pentagram": 7.7}, "notes": {"Pentagram": "不等比例斜切圆金白稳重，壁垒略低于V20/V10"}, "flags": [{"judge": "User", "type": "boring", "note": "PPT半圆饼图"}, {"judge": "ASO", "type": "generic", "note": "硬币/半月公模"}, {"judge": "VC", "type": "generic", "note": "精灵球/药丸/银行"}]}, {"id": "M35", "vid": "V33", "family": "MARK", "name": "五点远山", "desc": "Cosmos 级极简克制：5 枚大圆点勾出山峰与金日", "svg": "<circle cx=\"22\" cy=\"63\" r=\"7.5\" fill=\"{fg}\"/>\n        <circle cx=\"36\" cy=\"49\" r=\"7.5\" fill=\"{fg}\"/>\n        <circle cx=\"50\" cy=\"36\" r=\"8.5\" fill=\"{ac}\"/>\n        <circle cx=\"64\" cy=\"49\" r=\"7.5\" fill=\"{fg}\"/>\n        <circle cx=\"78\" cy=\"63\" r=\"7.5\" fill=\"{fg}\"/>", "votes": 1, "avg": 7.4, "flagCount": 3, "rank": 17, "note": "五点拾级汇聚金顶有纸媒编辑感，略近Cosmos", "scores": {"VC": 7.4}, "notes": {"VC": "五点拾级汇聚金顶有纸媒编辑感，略近Cosmos"}, "flags": [{"judge": "Pentagram", "type": "clone", "note": "近Cosmos点阵"}, {"judge": "User", "type": "weak", "note": "16px碎点且近Cosmos"}, {"judge": "ASO", "type": "weak", "note": "24px碎点撞Cosmos"}]}, {"id": "M22", "vid": "V23", "family": "ARCH", "name": "错阶双门", "desc": "前后错层的高低两道方拱，暗示走进平行时空", "svg": "<path d=\"M20 74V36a14 14 0 0 1 14-14h22v11H35a3 3 0 0 0-3 3v38Z\" fill=\"{fg}\" opacity=\"0.52\"/>\n        <path d=\"M36 78V40a12 12 0 0 1 12-12h20a12 12 0 0 1 12 12v38H67V43a3 3 0 0 0-3-3H52a3 3 0 0 0-3 3v35Z\" fill=\"{fg}\"/>\n        <circle cx=\"58\" cy=\"60\" r=\"7\" fill=\"{ac}\"/>", "votes": 1, "avg": 7.1, "flagCount": 3, "rank": 18, "note": "错层双拱具画廊纵深，但灰层破坏单色工艺", "scores": {"VC": 7.1}, "notes": {"VC": "错层双拱具画廊纵深，但灰层破坏单色工艺"}, "flags": [{"judge": "Pentagram", "type": "weak", "note": "16px糊团泛字母A"}, {"judge": "User", "type": "weak", "note": "烤面包机/怪异A字"}, {"judge": "ASO", "type": "weak", "note": "24px糊连杂乱n/A"}]}, {"id": "M09", "vid": "V25", "family": "BEAC", "name": "破环焦点", "desc": "厚实缺口圆环轻托一枚坐标点，留白即入口", "svg": "<path d=\"M74 36a28 28 0 1 0 3 22\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"11\" stroke-linecap=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"10\" fill=\"{ac}\"/>", "votes": 1, "avg": 6.8, "flagCount": 3, "rank": 19, "note": "粗C环金点工业造型扎实，易读字母C", "scores": {"VC": 6.8}, "notes": {"VC": "粗C环金点工业造型扎实，易读字母C"}, "flags": [{"judge": "Pentagram", "type": "letter", "note": "直读大写字母C"}, {"judge": "User", "type": "letter", "note": "字母C或眼睛"}, {"judge": "ASO", "type": "letter", "note": "强字母C锁定/Coinbase"}]}, {"id": "M36", "vid": "V19", "family": "MARK", "name": "方玺留白", "desc": "对角圆弧开敞的现代旅行者印玺，庄重耐看", "svg": "<rect x=\"20\" y=\"20\" width=\"60\" height=\"60\" rx=\"14\" fill=\"{fg}\"/>\n        <circle cx=\"24\" cy=\"24\" r=\"14\" fill=\"{bg}\"/>\n        <circle cx=\"76\" cy=\"76\" r=\"14\" fill=\"{bg}\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"10.5\" fill=\"{ac}\"/>", "votes": 1, "avg": 6.5, "flagCount": 3, "rank": 20, "note": "对角缺口方章自带通行票/邮戳俏皮感", "scores": {"VC": 6.5}, "notes": {"VC": "对角缺口方章自带通行票/邮戳俏皮感"}, "flags": [{"judge": "Pentagram", "type": "weak", "note": "咬过的饼干/票根"}, {"judge": "User", "type": "object", "note": "啃过的饼干/票根"}, {"judge": "ASO", "type": "object", "note": "电影票/一点骰子"}]}, {"id": "M30", "vid": "V03", "family": "ORBT", "name": "切面珍珠", "desc": "致敬你锁定的 K06：纯矢量丝滑 S 切面圆球", "svg": "<clipPath id=\"c_m30\"><circle cx=\"50\" cy=\"50\" r=\"30\"/></clipPath>\n        <g clip-path=\"url(#c_m30)\">\n          <circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"{fg}\"/>\n          <path d=\"M12 66C32 62 48 40 88 26v13C52 53 36 73 12 78Z\" fill=\"{bg}\"/>\n          <path d=\"M12 71C34 66 50 43 88 30v4.5C50 48 36 69 12 74.5Z\" fill=\"{ac}\"/>\n        </g>", "votes": 0, "avg": 0.0, "flagCount": 3, "rank": 21, "note": "药丸/网球/螺丝头", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "药丸/网球/螺丝头"}, {"judge": "User", "type": "object", "note": "一字螺丝头/药片"}, {"judge": "ASO", "type": "clone", "note": "禁行符号/球类"}]}, {"id": "M02", "vid": "V27", "family": "PEEL", "name": "双页错界", "desc": "两张利落错位圆角层叠，零冗笔读懂多维空间", "svg": "<rect x=\"20\" y=\"20\" width=\"44\" height=\"44\" rx=\"11\" fill=\"{fg}\"/>\n        <rect x=\"36\" y=\"36\" width=\"44\" height=\"44\" rx=\"11\" fill=\"{bg}\"/>\n        <rect x=\"40\" y=\"40\" width=\"38\" height=\"38\" rx=\"9.5\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 22, "note": "复制/图层工具", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "generic", "note": "复制/图层工具"}, {"judge": "User", "type": "clone", "note": "系统复制粘贴键"}, {"judge": "ASO", "type": "generic", "note": "系统复制/图层"}, {"judge": "VC", "type": "saas", "note": "复制/图层SaaS模板"}]}, {"id": "M05", "vid": "V35", "family": "PEEL", "name": "三角折角", "desc": "建筑折纸感方印，金色折瓣直指背后新空间", "svg": "<path d=\"M21 31a10 10 0 0 1 10-10h38a10 10 0 0 1 10 10v22L53 79H31a10 10 0 0 1-10-10Z\" fill=\"{fg}\"/>\n        <path d=\"M53 79V59a6 6 0 0 1 6-6h20Z\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 23, "note": "便利贴/文档翻页", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "便利贴/文档翻页"}, {"judge": "User", "type": "object", "note": "苹果备忘录/便利贴"}, {"judge": "ASO", "type": "object", "note": "Post-it便利贴公模"}, {"judge": "VC", "type": "object", "note": "便利贴/文档"}]}, {"id": "M07", "vid": "V26", "family": "BEAC", "name": "孤星同心", "desc": "地球上被点亮的坐标与两道优雅破口波纹", "svg": "<path d=\"M28 56a25 25 0 1 1 31 19\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"7.5\" stroke-linecap=\"round\"/>\n        <path d=\"M21 38a34 34 0 0 1 46-13\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"7\" stroke-linecap=\"round\" opacity=\"0.45\"/>\n        <circle cx=\"53\" cy=\"50\" r=\"10.5\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 24, "note": "加载转圈菊花", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "weak", "note": "加载转圈菊花"}, {"judge": "User", "type": "weak", "note": "加载转圈令人焦虑"}, {"judge": "ASO", "type": "weak", "note": "加载转圈/Q/9"}, {"judge": "VC", "type": "saas", "note": "加载spinner雷达"}]}, {"id": "M10", "vid": "V08", "family": "BEAC", "name": "经纬信标", "desc": "极简十字方位线托举中央暖金坐标点", "svg": "<line x1=\"20\" y1=\"50\" x2=\"36\" y2=\"50\" stroke=\"{fg}\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n        <line x1=\"64\" y1=\"50\" x2=\"80\" y2=\"50\" stroke=\"{fg}\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n        <line x1=\"50\" y1=\"20\" x2=\"50\" y2=\"36\" stroke=\"{fg}\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n        <line x1=\"50\" y1=\"64\" x2=\"50\" y2=\"80\" stroke=\"{fg}\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"10.5\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 25, "note": "瞄准镜/医疗十字", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "瞄准镜/医疗十字"}, {"judge": "User", "type": "object", "note": "瞄准镜/医疗十字"}, {"judge": "ASO", "type": "generic", "note": "瞄准/医疗UI公模"}, {"judge": "VC", "type": "generic", "note": "工具/医疗瞄准符号"}]}, {"id": "M11", "vid": "V14", "family": "BEAC", "name": "偏心双涟", "desc": "偏心扩散的两道水面涟漪与中心金色锚点", "svg": "<circle cx=\"50\" cy=\"50\" r=\"30\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"6.5\" opacity=\"0.32\"/>\n        <circle cx=\"50\" cy=\"55\" r=\"20\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"7.5\"/>\n        <circle cx=\"50\" cy=\"60\" r=\"8.5\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 26, "note": "撞Scaniverse/Target", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "clone", "note": "撞Scaniverse/Target"}, {"judge": "User", "type": "clone", "note": "撞Scaniverse靶心"}, {"judge": "ASO", "type": "clone", "note": "撞Target/CBS/Scaniverse"}, {"judge": "VC", "type": "clone", "note": "撞Scaniverse/Target"}]}, {"id": "M12", "vid": "V06", "family": "BEAC", "name": "取景金核", "desc": "莱卡式四枚圆钝取景角括，定格眼前坐标", "svg": "<path d=\"M23 41V31a8 8 0 0 1 8-8h10M59 23h10a8 8 0 0 1 8 8v10M77 59v10a8 8 0 0 1-8 8H59M41 77H31a8 8 0 0 1-8-8V59\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"8.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n        <circle cx=\"50\" cy=\"50\" r=\"11\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 27, "note": "扫码/相机对焦工具", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "扫码/相机对焦工具"}, {"judge": "User", "type": "boring", "note": "扫码/相机对焦框"}, {"judge": "ASO", "type": "generic", "note": "相机对焦/扫码公模"}, {"judge": "VC", "type": "generic", "note": "扫码/对焦通用工具"}]}, {"id": "M14", "vid": "V16", "family": "HORZ", "name": "半日平线", "desc": "黄金比例半轮金日悬于沉稳黑曜水平线上", "svg": "<path d=\"M28 52a22 22 0 0 1 44 0Z\" fill=\"{ac}\"/>\n        <rect x=\"19\" y=\"59\" width=\"62\" height=\"11\" rx=\"5.5\" fill=\"{fg}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 28, "note": "礼帽/按铃/飞碟", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "礼帽/按铃/飞碟"}, {"judge": "User", "type": "object", "note": "酒店按铃/西餐罩"}, {"judge": "ASO", "type": "object", "note": "礼帽/按铃/荷包蛋"}, {"judge": "VC", "type": "object", "note": "礼帽/餐罩/荷包蛋"}]}, {"id": "M16", "vid": "V05", "family": "HORZ", "name": "潮汐圆界", "desc": "丝滑数学正弦波将纯圆优雅分成天空与大地", "svg": "<clipPath id=\"c_m16\"><circle cx=\"50\" cy=\"50\" r=\"30\"/></clipPath>\n        <g clip-path=\"url(#c_m16)\">\n          <path d=\"M16 16h68v34C68 38 56 38 50 48S32 58 16 46Z\" fill=\"{fg}\"/>\n          <path d=\"M16 55C32 67 44 67 50 57S68 47 84 59v26H16Z\" fill=\"{ac}\"/>\n        </g>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 29, "note": "直撞百事/太极阴阳", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "clone", "note": "直撞百事/太极阴阳"}, {"judge": "User", "type": "clone", "note": "老派银行/百事太极"}, {"judge": "ASO", "type": "clone", "note": "撞百事/太极阴阳"}, {"judge": "VC", "type": "clone", "note": "撞Pepsi/太极阴阳"}]}, {"id": "M17", "vid": "V22", "family": "HORZ", "name": "方窗天际", "desc": "黄金分割实景视窗，简洁到 16px 依然醒目", "svg": "<rect x=\"20\" y=\"20\" width=\"60\" height=\"60\" rx=\"14\" fill=\"{fg}\"/>\n        <path d=\"M20 55C34 45 48 63 80 48v18a14 14 0 0 1-14 14H34a14 14 0 0 1-14-14Z\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 30, "note": "奶茶杯/水位计", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "奶茶杯/水位计"}, {"judge": "User", "type": "object", "note": "拿铁杯/水位计"}, {"judge": "ASO", "type": "object", "note": "茶饮杯/水位计"}, {"judge": "VC", "type": "object", "note": "啤酒/饮料/液位计"}]}, {"id": "M21", "vid": "V24", "family": "ARCH", "name": "锁孔视界", "desc": "极简方圆锁孔印记，一眼读出开启另一个世界", "svg": "<rect x=\"21\" y=\"21\" width=\"58\" height=\"58\" rx=\"16\" fill=\"{fg}\"/>\n        <circle cx=\"50\" cy=\"43\" r=\"10.5\" fill=\"{bg}\"/>\n        <path d=\"M45 48h10l4 20H41Z\" fill=\"{bg}\"/>\n        <circle cx=\"50\" cy=\"43\" r=\"4.5\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 31, "note": "VPN/密码锁孔", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "VPN/密码锁孔"}, {"judge": "User", "type": "object", "note": "1Password锁孔"}, {"judge": "ASO", "type": "object", "note": "1Password锁孔"}, {"judge": "VC", "type": "object", "note": "密码/安防锁孔"}]}, {"id": "M23", "vid": "V21", "family": "ARCH", "name": "穹顶阶影", "desc": "如罗马光影般的极简双阶底座托起金色半穹顶", "svg": "<path d=\"M32 45a18 18 0 0 1 36 0Z\" fill=\"{ac}\"/>\n        <rect x=\"25\" y=\"51\" width=\"50\" height=\"8\" rx=\"4\" fill=\"{fg}\"/>\n        <rect x=\"19\" y=\"65\" width=\"62\" height=\"9\" rx=\"4.5\" fill=\"{fg}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 32, "note": "婚礼蛋糕/汉堡/佛塔", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "婚礼蛋糕/汉堡/佛塔"}, {"judge": "User", "type": "object", "note": "汉堡包/松饼/桌铃"}, {"judge": "ASO", "type": "object", "note": "按铃/蛋糕/汉堡"}, {"judge": "VC", "type": "object", "note": "汉堡/铃铛/草帽"}]}, {"id": "M27", "vid": "V09", "family": "ORBT", "name": "月湾抱星", "desc": "温润厚实的几何弯月轻抱一颗暖金晨星", "svg": "<path d=\"M59 23A28 28 0 1 0 74 68A22 22 0 1 1 59 23Z\" fill=\"{fg}\"/>\n        <circle cx=\"63\" cy=\"39\" r=\"9\" fill=\"{ac}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 33, "note": "睡眠/冥想星月老梗", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "睡眠/冥想星月老梗"}, {"judge": "User", "type": "boring", "note": "助眠/夜间模式陈腐"}, {"judge": "ASO", "type": "clone", "note": "星月宗教/助眠雷区"}, {"judge": "VC", "type": "object", "note": "助眠/宗教弯月"}]}, {"id": "M29", "vid": "V34", "family": "ORBT", "name": "远航双弧", "desc": "两条平行升起的跨洋航弧，零多余装饰", "svg": "<path d=\"M22 72C26 42 46 28 74 26\" fill=\"none\" stroke=\"{fg}\" stroke-width=\"9.5\" stroke-linecap=\"round\"/>\n        <path d=\"M40 76C45 56 58 46 78 44\" fill=\"none\" stroke=\"{ac}\" stroke-width=\"9.5\" stroke-linecap=\"round\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 34, "note": "撞Wi-Fi/RSS/Spotify", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "clone", "note": "撞Wi-Fi/RSS/Spotify"}, {"judge": "User", "type": "boring", "note": "简化Wi-Fi/弯道"}, {"judge": "ASO", "type": "generic", "note": "RSS/Wi-Fi/Spotify弧"}, {"judge": "VC", "type": "generic", "note": "半个Wi-Fi/彩虹"}]}, {"id": "M33", "vid": "V29", "family": "MARK", "name": "四象罗盘", "desc": "四枚饱满圆角方块聚向中心金点，零 AI 星芒撞脸", "svg": "<rect x=\"22\" y=\"22\" width=\"23\" height=\"23\" rx=\"7\" fill=\"{fg}\"/>\n        <rect x=\"55\" y=\"22\" width=\"23\" height=\"23\" rx=\"11.5\" fill=\"{ac}\"/>\n        <rect x=\"22\" y=\"55\" width=\"23\" height=\"23\" rx=\"11.5\" fill=\"{fg}\" opacity=\"0.55\"/>\n        <rect x=\"55\" y=\"55\" width=\"23\" height=\"23\" rx=\"7\" fill=\"{fg}\"/>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 35, "note": "2x2控制台公模", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "generic", "note": "2x2控制台公模"}, {"judge": "User", "type": "boring", "note": "通用菜单四宫格"}, {"judge": "ASO", "type": "generic", "note": "Windows四格公模"}, {"judge": "VC", "type": "saas", "note": "仪表盘四宫格"}]}, {"id": "M34", "vid": "V18", "family": "MARK", "name": "探路卵石", "desc": "微倾 12° 的温润地标卵石，内嵌偏心视野圆窗", "svg": "<g transform=\"rotate(12 50 50)\">\n          <path d=\"M50 18c18 0 28 13 28 28c0 17-16 30-28 36c-12-6-28-19-28-36c0-15 10-28 28-28Z\" fill=\"{fg}\"/>\n          <circle cx=\"50\" cy=\"43\" r=\"11\" fill=\"{ac}\"/>\n        </g>", "votes": 0, "avg": 0.0, "flagCount": 4, "rank": 36, "note": "通用定位针", "scores": {}, "notes": {}, "flags": [{"judge": "Pentagram", "type": "object", "note": "通用定位针"}, {"judge": "User", "type": "clone", "note": "撞Google Maps定位针"}, {"judge": "ASO", "type": "generic", "note": "撞Google/Apple Maps针"}, {"judge": "VC", "type": "object", "note": "外卖/地图通用Pin"}]}];
+const INSIGHTS = {"Pentagram": "真正能立住品牌殿堂感的只有V15、V10（及次选V01、V36）这类极度克制的「暖白画幅×负空间留白×单一鎏金信标」几何体——两笔即记、零具象负担，像策展印章一样压住真实地球与室内风景。", "User": "告别油腻3D摆件后终于像认真产品！真正让我明早能凭记忆画在餐巾纸上、又贴合真实玻璃圆环与暖纸黑金UI的，是V30、V17、V01和V13这种两笔成型的极简符号。", "ASO": "唯有以V15为首的实心几何缺口加鎏金锚点系（V15/V01/V36）与外框化空间门洞（V07）兼顾零撞车、强24px存活率及温暖建筑气质；建议优先对V15、V01、V07开展第9/41/42类商标查重。", "VC": "唯一配得上温暖纸面UI与十亿美元级文化符号野心的是「门扉/阈值」原型（V13与V28），其次是极简坐标天体原型（V30）；单色剪影即可在涩谷大屏、镜头盖和16px同时成立。"};
+const PALS = {
+  carbon: {bg:'#0A0C0F', fg:'#FAF9F6', ac:'#E5B776'},
+  paper:  {bg:'#F7F6F2', fg:'#141619', ac:'#C59049'},
+  glacier:{bg:'#6FA8C8', fg:'#FAF9F6', ac:'#141619'},
+  mono:   {bg:'#F7F6F2', fg:'#141619', ac:'#141619'},
+};
+let pal = 'carbon', dockLight = false, tab = 'top', hideRisk = false, selId = 'M24';
+const stars = new Set();
+
+function svgStr(inner, p, uid, sz){
+  let b = inner.replaceAll('{bg}', p.bg).replaceAll('{fg}', p.fg).replaceAll('{ac}', p.ac);
+  b = b.replaceAll('c_m16', 'cm16_'+uid).replaceAll('c_m30', 'cm30_'+uid);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${sz}" height="${sz}" style="display:block"><rect width="100" height="100" fill="${p.bg}"/>${b}</svg>`;
+}
+function badge(it){
+  if (it.votes===4) return ['4/4全票','#148759','#eafff5'];
+  if (it.votes===3) return ['3/4票 · '+it.avg.toFixed(2),'#246bc0','#eef6ff'];
+  if (it.votes===2) return ['2/4票 · '+it.avg.toFixed(2),'#9c6d1b','#fff6df'];
+  if (it.flagCount>=3) return ['警示 '+it.flagCount+'/4','#9a2f38','#ffe7ea'];
+  if (it.votes===1) return ['1/4票 · '+it.avg.toFixed(2),'#515b70','#e6ebf5'];
+  return ['0/4票','#363c4b','#bbc4d6'];
+}
+function renderLeft(){
+  const it = ITEMS.find(x => x.id === selId) || ITEMS[0];
+  const p = PALS[pal];
+  document.getElementById('hdrIc').innerHTML = svgStr(it.svg, PALS.carbon, 'hd', 24);
+  document.getElementById('hdrLbl').textContent = (document.getElementById('appLbl').value || '探索').trim();
+  document.getElementById('splIc').innerHTML = svgStr(it.svg, p, 'sp', 46);
+  document.getElementById('papIc').innerHTML = svgStr(it.svg, PALS.paper, 'pp', 24);
+  document.getElementById('dockBox').className = 'dock-box' + (dockLight?' light':'');
+  document.getElementById('dockIc').innerHTML = svgStr(it.svg, p, 'dk', 48);
+  document.getElementById('fav16').innerHTML = svgStr(it.svg, PALS.carbon, 'f16', 16);
+  document.getElementById('fav24').innerHTML = svgStr(it.svg, PALS.mono, 'f24', 24);
+  document.getElementById('dLogo').innerHTML = svgStr(it.svg, p, 'dl', 64);
+  document.getElementById('dId').textContent = `${it.id} (${it.vid})`;
+  const [bt, bg, fg] = badge(it);
+  const dp = document.getElementById('dPill');
+  dp.textContent = bt; dp.style.background = bg; dp.style.color = fg;
+  document.getElementById('dName').textContent = it.name;
+  document.getElementById('dDesc').textContent = it.desc;
+  const ds = document.getElementById('dScores');
+  ds.innerHTML = Object.keys(it.scores).length ? Object.entries(it.scores).map(([k,v]) => `<b>${k} ${v}</b>：${it.notes[k]}`).join('<br>') : '未入围任一评委 Top 10。';
+  const df = document.getElementById('dFlags');
+  if (it.flags.length) {
+    df.style.display = 'block';
+    df.innerHTML = `<b>诚实警示（${it.flags.length}/4）：</b><br>` + it.flags.map(f => `[${f.judge}·${f.type}] ${f.note}`).join('<br>');
+  } else df.style.display = 'none';
+  document.getElementById('btnStar').textContent = stars.has(it.id) ? '★ 已收藏' : '☆ 收藏';
+  document.getElementById('btnCopy').textContent = `复制(${stars.size})`;
+}
+function renderGrid(){
+  let list = ITEMS.slice();
+  if (tab === 'top') list = list.filter(x => x.rank <= 10).sort((a,b)=>a.rank-b.rank);
+  else if (tab === 'all') list = list.sort((a,b)=>a.id.localeCompare(b.id));
+  else list = list.filter(x => x.family === tab).sort((a,b)=>a.id.localeCompare(b.id));
+  if (hideRisk) list = list.filter(x => x.flagCount < 3);
+  const p = PALS[pal];
+  const g = document.getElementById('grid');
+  g.innerHTML = list.map(it => {
+    const [bt, bg, fg] = badge(it);
+    const cls = ['card', it.id===selId?'sel':'', it.votes>=3?'win':'', it.flagCount>=3?'risk':''].filter(Boolean).join(' ');
+    const noteCls = (it.flagCount>=3) ? 'c-note warn' : 'c-note';
+    const noteTxt = (it.votes>=2 && it.flagCount<3) ? it.note : (it.flags.length ? '⚠ '+it.flags[0].note : it.note);
+    return `<div class="${cls}" data-id="${it.id}">
+      <div class="c-head"><span class="c-id">${it.id} <small style="color:#8390a8;font-weight:500">${it.vid}</small></span><span class="pill" style="background:${bg};color:${fg}">${bt}</span></div>
+      <div class="c-art"><div class="c-sq">${svgStr(it.svg, p, 'g'+it.id, 98)}</div><button class="star-btn" data-star="${it.id}">${stars.has(it.id)?'★':'☆'}</button></div>
+      <div class="micro"><span>反色/单色</span><div class="m-icons"><div>${svgStr(it.svg, PALS.paper, 'mp'+it.id, 20)}</div><div>${svgStr(it.svg, PALS.glacier, 'mg'+it.id, 20)}</div><div>${svgStr(it.svg, PALS.mono, 'mm'+it.id, 20)}</div></div></div>
+      <div class="c-tit">${it.name}</div>
+      <div class="${noteCls}">${noteTxt}</div>
+    </div>`;
+  }).join('');
+  g.querySelectorAll('.card').forEach(el => el.onclick = e => { if (e.target.dataset.star) return; selId = el.dataset.id; renderLeft(); renderGrid(); });
+  g.querySelectorAll('[data-star]').forEach(btn => btn.onclick = e => { e.stopPropagation(); const id = btn.dataset.star; if (stars.has(id)) stars.delete(id); else stars.add(id); renderLeft(); renderGrid(); });
+}
+document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pal = b.dataset.p; document.querySelectorAll('[data-p]').forEach(x=>x.classList.remove('act')); b.classList.add('act'); renderLeft(); renderGrid(); });
+document.getElementById('btnDockTheme').onclick = () => { dockLight = !dockLight; renderLeft(); };
+document.getElementById('appLbl').oninput = renderLeft;
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); b.classList.add('act'); renderGrid(); });
+document.getElementById('hideRisk').onchange = e => { hideRisk = e.target.checked; renderGrid(); };
+document.getElementById('btnStar').onclick = () => { if (stars.has(selId)) stars.delete(selId); else stars.add(selId); renderLeft(); renderGrid(); };
+document.getElementById('btnDlSvg').onclick = () => {
+  const it = ITEMS.find(x => x.id === selId) || ITEMS[0];
+  const raw = svgStr(it.svg, PALS[pal], 'dl'+Date.now(), 1024);
+  const blob = new Blob([raw], {type:'image/svg+xml'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `mocklife_${it.id}_${pal}.svg`; a.click();
+};
+document.getElementById('btnCopy').onclick = () => {
+  const txt = stars.size ? Array.from(stars).join('、') : selId;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  const btn = document.getElementById('btnCopy'); btn.textContent = '已复制'; setTimeout(()=>{ btn.textContent = `复制(${stars.size})`; }, 1200);
+};
+document.getElementById('insights').innerHTML = Object.entries(INSIGHTS).map(([k,v]) => `<div class="ins"><b>${k}</b>${v}</div>`).join('');
+renderLeft(); renderGrid();
+</script>
+</body>
+</html>
