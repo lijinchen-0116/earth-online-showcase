@@ -782,14 +782,41 @@
       background: linear-gradient(90deg, #ffffff, rgba(var(--accent-rgb), 1));
     }
 
+    /* Compact 3-point avatar narrative hairline strip below filmstrip */
+    .avatar-strip {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 36px);
+    }
+    .av-point {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .av-point strong {
+      font-size: var(--t-body);
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .av-point span {
+      font-size: var(--t-sm);
+      font-weight: 300;
+      color: var(--sub);
+      line-height: 1.5;
+    }
+
     .scope-line {
       position: relative;
       z-index: 2;
-      margin-top: 20px;
+      margin-top: 18px;
       font-size: var(--t-sm);
       color: var(--dim);
       font-weight: 300;
-      text-align: center;
     }
 
     /* =========================================================================
@@ -1189,6 +1216,7 @@
       }
 
       .beta-hub { grid-template-columns: 1fr; gap: 20px; }
+      .avatar-strip { grid-template-columns: 1fr; gap: 16px; }
     }
 
     @media (max-width: 640px) {
@@ -1281,14 +1309,14 @@
   <section class="hero-wrap" id="top">
     <div class="hero" id="hero-slab">
       <div class="hero-video-bank">
-        <video id="hv-0" class="active" autoplay muted loop playsinline webkit-playsinline preload="auto" crossorigin="anonymous" poster="./assets_v6/everest_bridge_poster.webp">
-          <source src="./assets_v6/everest_bridge_cinema.mp4" type="video/mp4" />
+        <video id="hv-0" class="active" autoplay muted loop playsinline webkit-playsinline preload="auto" crossorigin="anonymous" poster="./assets_v6/hero_everest_real_poster.webp">
+          <source src="./assets_v6/hero_everest_real.mp4" type="video/mp4" />
         </video>
-        <video id="hv-1" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/skjervoy_orcas_poster.webp">
+        <video id="hv-1" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/hero_avatar_story_poster.webp">
+          <source src="./assets_v6/hero_avatar_story.mp4" type="video/mp4" />
+        </video>
+        <video id="hv-2" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/skjervoy_orcas_poster.webp">
           <source src="./assets_v6/skjervoy_orcas_cinema.mp4" type="video/mp4" />
-        </video>
-        <video id="hv-2" muted loop playsinline webkit-playsinline preload="metadata" crossorigin="anonymous" poster="./assets_v6/hero_maldives_lagoon_poster.webp">
-          <source src="./assets_v6/hero_maldives_lagoon.mp4" type="video/mp4" />
         </video>
       </div>
 
@@ -1308,7 +1336,7 @@
             <span class="h1-mask"><span class="h1-inner" id="hero-h1-a">你的数字分身，</span></span>
             <span class="h1-mask"><span class="h1-inner" id="hero-h1-b">步入真实地球</span></span>
           </h1>
-          <p id="hero-sub">连接真实体能与个人分身，在 iOS 与 Android 亲手穿行珠峰、峡湾与珊瑚礁 3D 世界。</p>
+          <p id="hero-sub">以你的真实体能与数字分身，在 iOS 与 Android 亲手攀越珠峰冰川、站上 8,848 米雪脊。</p>
           <div class="cta-row">
             <a class="btn-primary magnetic" href="#access" id="btn-apply">
               <span id="btn-apply-t">申请首批内测</span>
@@ -1319,18 +1347,18 @@
         </div>
 
         <div class="reel-col">
-          <span class="reel-note" id="reel-note">概念影像 · 点击画面触发空间跃迁</span>
+          <span class="reel-note" id="reel-note">点击画面触发空间跃迁</span>
           <div class="reel-nav" role="tablist" aria-label="Hero cinema scenes">
             <button type="button" class="r-step active" role="tab" aria-selected="true" data-v="0">
               <span class="r-lbl" id="rl-0">珠穆朗玛</span>
               <span class="r-bar"><span class="r-fill" id="rf-0"></span></span>
             </button>
             <button type="button" class="r-step" role="tab" aria-selected="false" data-v="1">
-              <span class="r-lbl" id="rl-1">北极虎鲸</span>
+              <span class="r-lbl" id="rl-1">我的分身</span>
               <span class="r-bar"><span class="r-fill" id="rf-1"></span></span>
             </button>
             <button type="button" class="r-step" role="tab" aria-selected="false" data-v="2">
-              <span class="r-lbl" id="rl-2">马尔代夫</span>
+              <span class="r-lbl" id="rl-2">北极虎鲸</span>
               <span class="r-bar"><span class="r-fill" id="rf-2"></span></span>
             </button>
           </div>
@@ -1348,28 +1376,26 @@
 
       <div class="sec-head reveal">
         <div class="sec-head-copy">
-          <h2 class="serif" id="pr-h2">实机运行，此刻可亲手操控</h2>
-          <p id="pr-sub">接入 Apple Health 与运动轨迹，用你的真实体能穿行珠峰、镜面峡湾、高山公路与珊瑚海 3D 实景。</p>
+          <h2 class="serif" id="pr-h2">真人参与其中，分身替你亲历</h2>
+          <p id="pr-sub">用你的真实体能驱动分身攀登与骑行，也能拍下身边的真实角落分享给好友。</p>
         </div>
         <div class="live-meta-right">
-          <strong id="live-alt">+8,848 M · LIVE CAPTURE</strong>
-          <span id="live-note">MockLife 客户端实时 3D 录屏</span>
+          <strong id="live-alt">MY AVATAR · FITNESS SYNC</strong>
+          <span id="live-note">真人参与 · 体能分身 · 实景探索</span>
         </div>
       </div>
 
       <div class="hardware-arena reveal" id="hardware-arena">
         <div class="titanium-device" id="titanium-device">
           <div class="device-inner">
-            <div class="dynamic-island" aria-hidden="true"></div>
-
             <div class="live-layer active" data-live-panel="0">
-              <video id="lv-0" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/live_everest_glide_poster.webp">
-                <source src="./assets_v6/live_everest_glide.mp4" type="video/mp4" />
+              <video id="lv-0" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_01_my_avatar_fitness_poster.webp">
+                <source src="./assets_v6/stage_01_my_avatar_fitness.mp4" type="video/mp4" />
               </video>
             </div>
             <div class="live-layer" data-live-panel="1">
-              <video id="lv-1" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/live_segla_fjord_poster.webp">
-                <source src="./assets_v6/live_segla_fjord.mp4" type="video/mp4" />
+              <video id="lv-1" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_02_khumbu_entry_poster.webp">
+                <source src="./assets_v6/stage_02_khumbu_entry.mp4" type="video/mp4" />
               </video>
             </div>
             <div class="live-layer" data-live-panel="2">
@@ -1378,13 +1404,13 @@
               </video>
             </div>
             <div class="live-layer" data-live-panel="3">
-              <video id="lv-3" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/live_matterhorn_lake_poster.webp">
-                <source src="./assets_v6/live_matterhorn_lake.mp4" type="video/mp4" />
+              <video id="lv-3" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_04_everest_journey_poster.webp">
+                <source src="./assets_v6/stage_04_everest_journey.mp4" type="video/mp4" />
               </video>
             </div>
             <div class="live-layer" data-live-panel="4">
-              <video id="lv-4" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/live_tabuhan_dive_poster.webp">
-                <source src="./assets_v6/live_tabuhan_dive.mp4" type="video/mp4" />
+              <video id="lv-4" muted loop playsinline webkit-playsinline preload="none" poster="./assets_v6/stage_05_real_to_3d_share_poster.webp">
+                <source src="./assets_v6/stage_05_real_to_3d_share.mp4" type="video/mp4" />
               </video>
             </div>
 
@@ -1394,45 +1420,45 @@
 
         <div class="spatial-wing">
           <div class="wing-copy">
-            <strong id="wing-title">珠峰 8,848m · 实机日出翼伞飞越</strong>
-            <span id="wing-desc">1:1 喜马拉雅真地形，3D 雷达导航与实时风场滑翔</span>
+            <strong id="wing-title">我的体能分身 · 手表数据驱动珠峰上坡</strong>
+            <span id="wing-desc">同步真实运动记录，分身的步幅、配速与喘息忠实映射你的体力</span>
           </div>
           <button type="button" class="wing-btn" id="live-pause-btn" aria-pressed="false">暂停</button>
         </div>
       </div>
 
-      <div class="filmstrip reveal" role="tablist" aria-label="Real in-app gameplay captures">
+      <div class="filmstrip reveal" role="tablist" aria-label="MockLife avatar and real world demos">
         <button type="button" class="scene-tile" role="tab" aria-selected="true" data-live="0">
           <div class="tile-media">
-            <img src="./assets_v6/live_everest_glide_poster.webp" alt="Everest sunrise paragliding live 3D capture" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_everest_glide.mp4"></video>
+            <img src="./assets_v6/stage_01_my_avatar_fitness_poster.webp" alt="Real user syncing watch fitness data to control their avatar climbing Everest" loading="lazy" />
+            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_01_my_avatar_fitness.mp4"></video>
           </div>
           <div class="tile-meta">
-            <strong id="tl-0">珠峰日出翼伞</strong>
-            <span>+8,848 M</span>
+            <strong id="tl-0">我的体能分身</strong>
+            <span>FITNESS SYNC</span>
           </div>
           <span class="tile-progress"><i id="tp-0"></i></span>
         </button>
 
         <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="1">
           <div class="tile-media">
-            <img src="./assets_v6/live_segla_fjord_poster.webp" alt="Norway Segla mirror fjord live 3D capture" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_segla_fjord.mp4"></video>
+            <img src="./assets_v6/stage_02_khumbu_entry_poster.webp" alt="Real climber sharing Everest Khumbu Icefall ladder for friends to step into" loading="lazy" />
+            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_02_khumbu_entry.mp4"></video>
           </div>
           <div class="tile-meta">
-            <strong id="tl-1">挪威镜面峡湾</strong>
-            <span>+639 M</span>
+            <strong id="tl-1">真人带路过冰缝</strong>
+            <span>+5,950 M</span>
           </div>
           <span class="tile-progress"><i id="tp-1"></i></span>
         </button>
 
         <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="2">
           <div class="tile-media">
-            <img src="./assets_v6/live_dolomites_ride_poster.webp" alt="Dolomites Sella Ronda live 3D road cycling" loading="lazy" />
+            <img src="./assets_v6/live_dolomites_ride_poster.webp" alt="Dolomites Sella Ronda live 3D road cycling with speed and stamina HUD" loading="lazy" />
             <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_dolomites_ride.mp4"></video>
           </div>
           <div class="tile-meta">
-            <strong id="tl-2">多洛米蒂连骑</strong>
+            <strong id="tl-2">多洛米蒂实景连骑</strong>
             <span>+2,240 M</span>
           </div>
           <span class="tile-progress"><i id="tp-2"></i></span>
@@ -1440,30 +1466,45 @@
 
         <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="3">
           <div class="tile-media">
-            <img src="./assets_v6/live_matterhorn_lake_poster.webp" alt="Matterhorn Schwarzsee glacial lake and snow peak flyover" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_matterhorn_lake.mp4"></video>
+            <img src="./assets_v6/stage_04_everest_journey_poster.webp" alt="Photoreal Everest expedition from Base Camp through blue seracs to 8,848m summit" loading="lazy" />
+            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_04_everest_journey.mp4"></video>
           </div>
           <div class="tile-meta">
-            <strong id="tl-3">马特洪峰冰川湖</strong>
-            <span>+4,478 M</span>
+            <strong id="tl-3">珠峰写实全程</strong>
+            <span>+8,848 M</span>
           </div>
           <span class="tile-progress"><i id="tp-3"></i></span>
         </button>
 
         <button type="button" class="scene-tile" role="tab" aria-selected="false" data-live="4">
           <div class="tile-media">
-            <img src="./assets_v6/live_tabuhan_dive_poster.webp" alt="Tabuhan coral reef live 3D freediving" loading="lazy" />
-            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/live_tabuhan_dive.mp4"></video>
+            <img src="./assets_v6/stage_05_real_to_3d_share_poster.webp" alt="Filming a real Paris riverside bridge into a shareable 3D space for friends" loading="lazy" />
+            <video muted loop playsinline webkit-playsinline preload="none" data-src="./assets_v6/stage_05_real_to_3d_share.mp4"></video>
           </div>
           <div class="tile-meta">
-            <strong id="tl-4">珊瑚礁自由潜</strong>
-            <span>−9 M</span>
+            <strong id="tl-4">拍下现实变 3D</strong>
+            <span>PARIS · 3D SHARE</span>
           </div>
           <span class="tile-progress"><i id="tp-4"></i></span>
         </button>
       </div>
 
-      <p class="scope-line reveal" id="pr-road">内测已支持 26+ 真实地球 3D 场景与真实体能映射 · 真人面容分身与多人同行持续研发中</p>
+      <div class="avatar-strip reveal">
+        <div class="av-point">
+          <strong id="ap-0-t">我的体能分身</strong>
+          <span id="ap-0-d">同步 Apple Health 与运动手表数据，分身真实承接你的体力与步幅。</span>
+        </div>
+        <div class="av-point">
+          <strong id="ap-1-t">真人亲手操控</strong>
+          <span id="ap-1-d">不是被动看视频，而是拇指推动分身跨过冰梯、压弯骑行、自由环顾。</span>
+        </div>
+        <div class="av-point">
+          <strong id="ap-2-t">把现实分享成空间</strong>
+          <span id="ap-2-d">拍下你去过的桥下、山脊或角落，让远方的朋友也能亲身走进去。</span>
+        </div>
+      </div>
+
+      <p class="scope-line reveal" id="pr-road">内测已开放 26+ 实景 3D 探索与真实体能同步 · 个人真容分身与 AI 空间公开重建持续演进中</p>
     </section>
 
     <!-- =========================================================================
@@ -1592,91 +1633,94 @@
       {
         zhA: '你的数字分身，', zhB: '步入真实地球',
         enA: 'Your Digital Self,', enB: 'Inside Real Earth',
-        zhSub: '连接真实体能与个人分身，在 iOS 与 Android 亲手穿行珠峰、峡湾与珊瑚礁 3D 世界。',
-        enSub: 'Driven by your real fitness. Climb Everest, glide fjords, and dive reefs on iOS & Android.',
+        zhSub: '以你的真实体能与数字分身，在 iOS 与 Android 亲手攀越珠峰冰川、站上 8,848 米雪脊。',
+        enSub: 'Driven by your real fitness on iOS & Android. Cross the Khumbu Icefall and stand atop Everest at 8,848 m.',
         altNum: 8848, coord: '27.9881° N · 86.9250° E',
-        realm: 0, accent: '120, 210, 255', focus: [0.50, 0.45], dur: 7790,
-        poster: './assets_v6/everest_bridge_poster.webp'
+        realm: 0, accent: '120, 210, 255', focus: [0.50, 0.48], dur: 8380,
+        poster: './assets_v6/hero_everest_real_poster.webp'
+      },
+      {
+        zhA: '真人参与其中，', zhB: '分身替你亲历',
+        enA: 'Real People Inside,', enB: 'Your Own Avatar',
+        zhSub: '同步手表与运动记录，让你的分身按你的真实体力跨过冰缝、上坡喘息，走进别人分享的现场。',
+        enSub: 'Sync your watch fitness data so your avatar climbs, breathes, and turns inside places shared by real explorers.',
+        altNum: 5950, coord: '27.9938° N · 86.8712° E',
+        realm: 2, accent: '246, 188, 126', focus: [0.50, 0.46], dur: 7150,
+        poster: './assets_v6/hero_avatar_story_poster.webp'
       },
       {
         zhA: '潜入极地深海，', zhB: '与虎鲸同游',
         enA: 'Dive Into Polar Light', enB: 'Beside Wild Orcas',
-        zhSub: '以你的个人分身潜入北极光柱，在真实海洋尺度里与十米母子虎鲸并肩巡游。',
-        enSub: 'Descend beneath Arctic sunbeams and swim at true ocean scale alongside wild orcas.',
+        zhSub: '不必隔着屏幕旁观，让你的分身潜入挪威极海光柱，与十米母子虎鲸并肩巡游。',
+        enSub: 'Descend beneath Arctic sunbeams and swim at true ocean scale alongside wild mother and calf orcas.',
         altNum: -8, coord: '69.9689° N · 20.9765° E',
         realm: 1, accent: '58, 216, 228', focus: [0.46, 0.48], dur: 7790,
         poster: './assets_v6/skjervoy_orcas_poster.webp'
-      },
-      {
-        zhA: '飞越玻璃海，', zhB: '坠入珊瑚蓝洞',
-        enA: 'Glide Over Glass Sea,', enB: 'Into Living Reefs',
-        zhSub: '掠过马尔代夫环形泻湖与白沙浅滩，随时下潜实景 3D 珊瑚礁世界。',
-        enSub: 'Soar across circular turquoise Maldives lagoons and dive straight into living 3D reefs.',
-        altNum: 4, coord: '5.7124° N · 73.4128° E',
-        realm: 2, accent: '72, 224, 206', focus: [0.50, 0.48], dur: 6600,
-        poster: './assets_v6/hero_maldives_lagoon_poster.webp'
       }
     ];
 
     const LIVE_SCENES = [
       {
-        zhT: '珠峰 8,848m · 实机日出翼伞飞越',
-        enT: 'Everest 8,848 m · Live Sunrise Paraglide',
-        zhD: '1:1 喜马拉雅真地形，3D 雷达导航与实时风场滑翔',
-        enD: '1:1 surveyed Himalayan terrain with 3D radar HUD and live glide physics',
-        alt: '+8,848 M · LIVE CAPTURE',
-        accent: '126, 206, 255',
-        dur: 5800
+        zhT: '我的体能分身 · 手表数据驱动珠峰上坡',
+        enT: 'My Fitness Avatar · Watch Data Drives Every Step',
+        zhD: '同步真实运动记录，分身的步幅、配速与喘息忠实映射你的体力',
+        enD: 'Real watch workouts drive your avatar’s pace, stride, and stamina uphill',
+        alt: 'MY AVATAR · FITNESS SYNC',
+        accent: '246, 188, 126',
+        dur: 9000
       },
       {
-        zhT: '挪威塞格拉 · 镜面峡湾悬崖滑翔',
-        enT: 'Norway Segla · Mirror Fjord Glide',
-        zhD: '雪峰倒影镜面海湾、北极红木渔屋与实时巡航渔船',
-        enD: 'Glassy snow-peak fjord reflections, red boathouses & live cruising ships',
-        alt: '+639 M · LIVE CAPTURE',
-        accent: '74, 218, 226',
-        dur: 5800
+        zhT: '真人带路 · 手机步入昆布冰缝铝梯',
+        enT: 'Creator-Led Entry · Stepping Into Khumbu Icefall',
+        zhD: '从真实登山者分享的珠峰入口直接进入，拇指推动靴子踩上横档、低头看蓝冰深渊',
+        enD: 'Enter directly from a real climber’s shared Everest post and tilt down into the blue crevasse',
+        alt: '+5,950 M · KHUMBU ICEFALL',
+        accent: '120, 210, 255',
+        dur: 9920
       },
       {
-        zhT: '多洛米蒂 · Sella Ronda 实景公路连骑',
-        enT: 'Dolomites · Sella Ronda 3D Road Ride',
-        zhD: '实时体能速度、坡度与 3D 骑手同频爬升塞拉山口',
-        enD: 'Real climb grade, live speed HUD & 3D rider carving Passo Sella',
-        alt: '+2,240 M · LIVE CAPTURE',
+        zhT: '多洛米蒂 · Sella Ronda 8K 实景公路连骑',
+        enT: 'Dolomites · Sella Ronda 8K Live 3D Cycling',
+        zhD: '实机客户端录制：实时速度 29 km/h、体力 95%，随时停靠下车漫步',
+        enD: 'Live in-app capture: real 29 km/h speed, 95% stamina, and hop-off walking on Passo Sella',
+        alt: '+2,240 M · LIVE IN-APP',
         accent: '246, 184, 108',
         dur: 5800
       },
       {
-        zhT: '瑞士马特洪峰 · 黑湖教堂到雪峰飞越',
-        enT: 'Matterhorn · Schwarzsee Lake to Summit',
-        zhD: '从 2,580m 冰川黑湖小教堂一路拉升至 4,478m 日照金山',
-        enD: 'Sweep from 2,580 m Schwarzsee alpine chapel to the 4,478 m snow pyramid',
-        alt: '+4,478 M · LIVE CAPTURE',
-        accent: '240, 170, 138',
-        dur: 5800
+        zhT: '珠峰写实全程 · 从大本营到 8,848 米雪脊',
+        enT: 'Everest Expedition · Base Camp to 8,848 m Summit',
+        zhD: '穿过橙色远征营地与万年蓝冰塔林，沿固定绳登顶喜马拉雅云海之上',
+        enD: 'Journey through Base Camp tents, sapphire serac walls, and fixed ropes to 8,848 m',
+        alt: '+8,848 M · EVEREST RIDGE',
+        accent: '126, 206, 255',
+        dur: 8080
       },
       {
-        zhT: '珊瑚礁 · 实景 3D 自由潜游',
-        enT: 'Coral Reef · Live 3D Freediving',
-        zhD: '穿梭实景扫描珊瑚群、实时水深与海面折射丁达尔光束',
-        enD: 'Swim freely over photogrammetry coral gardens beneath refracted rays',
-        alt: '−9 M · LIVE CAPTURE',
-        accent: '58, 218, 202',
-        dur: 5800
+        zhT: '拍下现实角落 · 生成 3D 空间分享给好友',
+        enT: 'Film Your Corner · Turn Reality Into Shareable 3D',
+        zhD: '用手机拍下巴黎桥下与长椅，重建为三维空间公开发布，好友可自由转向探索河面',
+        enD: 'Capture a Parisian riverside bridge on your phone, publish in 3D, and let friends explore freely',
+        alt: 'PARIS · REAL TO 3D SHARE',
+        accent: '188, 212, 182',
+        dur: 11630
       }
     ];
 
     const I18N = {
       zh: {
-        'nl-pr': '实机演示', 'nl-ac': '申请内测', 'nl-dl': '下载客户端', 'btn-lang': 'EN',
+        'nl-pr': '真人与分身', 'nl-ac': '申请内测', 'nl-dl': '下载客户端', 'btn-lang': 'EN',
         'btn-apply-t': '申请首批内测', 'btn-dl': '已有资格？下载客户端 ↓',
-        'reel-note': '概念影像 · 点击画面触发空间跃迁',
-        'rl-0': '珠穆朗玛', 'rl-1': '北极虎鲸', 'rl-2': '马尔代夫',
-        'pr-h2': '实机运行，此刻可亲手操控',
-        'pr-sub': '接入 Apple Health 与运动轨迹，用你的真实体能穿行珠峰、镜面峡湾、高山公路与珊瑚海 3D 实景。',
-        'live-note': 'MockLife 客户端实时 3D 录屏',
-        'tl-0': '珠峰日出翼伞', 'tl-1': '挪威镜面峡湾', 'tl-2': '多洛米蒂连骑', 'tl-3': '马特洪峰冰川湖', 'tl-4': '珊瑚礁自由潜',
-        'pr-road': '内测已支持 26+ 真实地球 3D 场景与真实体能映射 · 真人面容分身与多人同行持续研发中',
+        'reel-note': '点击画面触发空间跃迁',
+        'rl-0': '珠穆朗玛', 'rl-1': '我的分身', 'rl-2': '北极虎鲸',
+        'pr-h2': '真人参与其中，分身替你亲历',
+        'pr-sub': '用你的真实体能驱动分身攀登与骑行，也能拍下身边的真实角落分享给好友。',
+        'live-note': '真人参与 · 体能分身 · 实景探索',
+        'tl-0': '我的体能分身', 'tl-1': '真人带路过冰缝', 'tl-2': '多洛米蒂实景连骑', 'tl-3': '珠峰写实全程', 'tl-4': '拍下现实变 3D',
+        'ap-0-t': '我的体能分身', 'ap-0-d': '同步 Apple Health 与运动手表数据，分身真实承接你的体力与步幅。',
+        'ap-1-t': '真人亲手操控', 'ap-1-d': '不是被动看视频，而是拇指推动分身跨过冰梯、压弯骑行、自由环顾。',
+        'ap-2-t': '把现实分享成空间', 'ap-2-d': '拍下你去过的桥下、山脊或角落，让远方的朋友也能亲身走进去。',
+        'pr-road': '内测已开放 26+ 实景 3D 探索与真实体能同步 · 个人真容分身与 AI 空间公开重建持续演进中',
         'ac-h2': '申请首批内测',
         'ac-p': '目前仅面向 iOS 与 Android 开放内测，留下邮箱，名额开启后第一时间发送邀请。',
         'ac-btn-t': '申请内测', 'ac-done-t': '已登记内测申请', 'ac-edit': '修改预约信息',
@@ -1689,15 +1733,18 @@
         'ft-r': '体能与肖像数据仅用于本人授权体验 · iOS & Android'
       },
       en: {
-        'nl-pr': 'Live App', 'nl-ac': 'Early Access', 'nl-dl': 'Download', 'btn-lang': '中',
+        'nl-pr': 'Your Avatar', 'nl-ac': 'Early Access', 'nl-dl': 'Download', 'btn-lang': '中',
         'btn-apply-t': 'Request Beta Access', 'btn-dl': 'Already invited? Download ↓',
-        'reel-note': 'Vision Reel · Click anywhere for portal warp',
-        'rl-0': 'Everest', 'rl-1': 'Arctic Orcas', 'rl-2': 'Maldives',
-        'pr-h2': 'Live app, under your thumb',
-        'pr-sub': 'Sync Apple Health or watch GPX tracks to explore Everest, mirror fjords, alpine passes, and reefs in real 3D.',
-        'live-note': 'Unedited MockLife Real-Time 3D Recordings',
-        'tl-0': 'Everest Glide', 'tl-1': 'Segla Mirror Fjord', 'tl-2': 'Dolomites Ride', 'tl-3': 'Matterhorn Lake', 'tl-4': 'Coral Freedive',
-        'pr-road': 'Live in beta: 26+ real 3D Earth spaces & fitness twin · In R&D: photoreal face likeness & co-travel',
+        'reel-note': 'Click anywhere for spatial portal warp',
+        'rl-0': 'Everest', 'rl-1': 'My Avatar', 'rl-2': 'Arctic Orcas',
+        'pr-h2': 'Real people inside, your avatar in motion',
+        'pr-sub': 'Drive your digital self with your real watch fitness, or film your own real-world corner for friends to walk into.',
+        'live-note': 'Real Presence · Fitness Avatar · Spatial Earth',
+        'tl-0': 'My Fitness Avatar', 'tl-1': 'Khumbu Ladder Entry', 'tl-2': 'Dolomites 8K Ride', 'tl-3': 'Everest Expedition', 'tl-4': 'Real to 3D Share',
+        'ap-0-t': 'Driven by your body', 'ap-0-d': 'Sync Apple Health and watch tracks so your avatar carries your real stamina and pace.',
+        'ap-1-t': 'Under your thumb', 'ap-1-d': 'Not passive video. Step across ice ladders, carve mountain passes, and turn freely.',
+        'ap-2-t': 'Share your own place', 'ap-2-d': 'Capture a bridge, trail, or corner you love and let friends step inside in 3D.',
+        'pr-road': 'Live in beta: 26+ real 3D spaces & fitness sync · In R&D: photoreal face likeness & public AI space capture',
         'ac-h2': 'Request Beta Access',
         'ac-p': 'Available exclusively for iOS & Android. Leave your email to receive your invite wave.',
         'ac-btn-t': 'Join Beta', 'ac-done-t': 'Beta request saved', 'ac-edit': 'Update details',
@@ -1863,11 +1910,8 @@
                 col += vec3(0.24, 0.84, 0.96) * caus * 0.24 * smoothstep(0.08, 0.88, uv.y);
                 col += vec3(0.20, 0.72, 0.88) * pow(ray, 5.0) * 0.06 * smoothstep(0.25, 1.0, uv.y);
               } else {
-                // Maldives sunlit lagoon organic caustic shimmer (zero regular grid artifacts)
-                vec2 mUv1 = uv * vec2(2.4, 1.6) + vec2(uTime * 0.024, uTime * 0.015);
-                vec2 mUv2 = uv * vec2(3.1, 2.2) + vec2(-uTime * 0.018, uTime * 0.021);
-                float shimmer = pow(texture2D(uCaustics, mUv1).r * texture2D(uCaustics, mUv2).r, 1.4);
-                col += vec3(0.45, 0.95, 0.92) * shimmer * 0.22;
+                // Clean natural cinema warmth for real human & phone scenes (zero distortion over faces)
+                col = mix(col, pow(col, vec3(1.02)) * vec3(1.02, 1.005, 0.99), 0.28);
               }
               return col;
             }
