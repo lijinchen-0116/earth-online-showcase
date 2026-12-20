@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V25 历史精选 Logo 全家族延展与跨元素融合矩阵（左原版 → 右 6 变体）</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{--bg:#090b0f;--panel:#11141c;--card:#151924;--line:#262c3d;--txt:#f4f3ef;--mut:#9aa5ba;--gold:#e5b776;--ext:#198d5d;--vec:#1c7aa8;--fus:#c4841c}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","SF Pro Text",sans-serif;line-height:1.45;min-height:100vh}
+  header{max-width:1480px;margin:0 auto;padding:24px 20px 12px}
+  .eyebrow{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+  h1{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;margin-bottom:8px}
+  .sub{color:var(--mut);font-size:14px;max-width:1020px}
+  .shell{max-width:1480px;margin:14px auto 44px;padding:0 20px;display:grid;grid-template-columns:346px minmax(0,1fr);gap:20px;align-items:start}
+  aside{position:sticky;top:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:11px}
+  .sim-head{display:flex;align-items:center;justify-content:space-between;gap:6px;white-space:nowrap}
+  .sim-head h2{font-size:13px;font-weight:700}
+  .wp-bar{display:flex;gap:3px}
+  .wp{border:1px solid #2e354a;background:#181e2c;color:#b2bcd0;font-size:10.5px;font-weight:600;padding:3px 7px;border-radius:6px;cursor:pointer}
+  .wp.act{background:var(--gold);border-color:#f2cb8a;color:#111}
+  .mock-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .scn{position:relative;height:158px;border-radius:12px;overflow:hidden;background:#0a0c10 center/cover no-repeat;border:1px solid #2b3142}
+  .hdr-pill{position:absolute;top:9px;left:9px;display:flex;align-items:center;gap:5px;background:rgba(10,12,15,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);padding:3px 8px 3px 4px;border-radius:8px}
+  .hdr-pill img{width:24px;height:24px;border-radius:6px;display:block}
+  .hdr-pill span{font-size:10.5px;font-weight:600;color:#faf9f6;letter-spacing:.05em}
+  .spl-mark{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:11px;overflow:hidden;box-shadow:0 0 20px rgba(229,183,118,.38)}
+  .spl-mark img{width:100%;height:100%;object-fit:cover;display:block}
+  .tag-b{position:absolute;bottom:6px;left:6px;font-size:9px;background:rgba(0,0,0,.58);padding:2px 6px;border-radius:5px;color:#eee}
+  .paper-bar{background:#f7f6f2;color:#141619;border-radius:10px;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;border:1px solid #dcd7cc}
+  .pb-l{display:flex;align-items:center;gap:7px}
+  .pb-l img{width:22px;height:22px;border-radius:5px;display:block}
+  .pb-l span{font-size:11.5px;font-weight:700;font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+  .dock-box{background:#0c0f15;border:1px solid #282e3d;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;transition:background .2s}
+  .dock-box.light{background:#edf1f7;border-color:#cbd3e3;color:#1c2230}
+  .dock-box.sunset{background:linear-gradient(135deg,#2a3354 0%,#b88a7a 100%);border-color:#58506b}
+  .dock-row{display:flex;justify-content:space-between;align-items:center}
+  .di{width:48px;height:48px;border-radius:11.5px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+  .di.hero{outline:2px solid var(--gold);outline-offset:2px}
+  .di img{width:100%;height:100%;object-fit:cover;display:block}
+  .cmp-line{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--mut)}
+  .dock-box.light .cmp-line{color:#495266}
+  .cmp-pair{display:flex;align-items:center;gap:6px}
+  .cmp-pair img{width:30px;height:30px;border-radius:7px;object-fit:cover;border:1px solid rgba(229,183,118,.6)}
+  .lbl-row{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--mut)}
+  .lbl-row input{flex:1;background:#0b0e14;border:1px solid #2d3344;border-radius:7px;padding:4px 8px;color:#fff;font-size:12px}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+  .d-top{display:flex;gap:12px;align-items:center}
+  .d-logo{width:62px;height:62px;border-radius:14px;overflow:hidden;flex-shrink:0}
+  .d-logo img{width:100%;height:100%;object-fit:cover}
+  .d-id{font-size:16px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .pill{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px}
+  .d-desc{font-size:12px;color:#b8c1d4;margin-top:2px}
+  .btns{display:flex;gap:7px}
+  .btn{flex:1;border:1px solid #303748;background:#1a2030;color:#f4f3ef;border-radius:8px;padding:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .btn.pri{background:var(--gold);border-color:#f2cb8a;color:#111}
+  section{min-width:0;display:flex;flex-direction:column;gap:14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+  .tab{border:1px solid #2b3142;background:#171c28;color:#b2bcd0;font-size:12px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer}
+  .tab.act{background:var(--gold);border-color:#f2cb8a;color:#111;font-weight:700}
+  .tab.fus{border-color:#8a6220;color:#ffd88c}
+  .tab.fus.act{background:var(--fus);color:#fff}
+  .mrow{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+  .mrow-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:11px}
+  .mrow-head h3{font-size:15.5px;font-weight:800;color:#fff}
+  .mrow-head h3.core{color:var(--gold)}
+  .mrow-head span{font-size:11.5px;color:var(--mut)}
+  .mbody{display:grid;grid-template-columns:156px minmax(0,1fr);gap:14px;align-items:stretch}
+  .morig{background:#1b1914;border:2px solid var(--gold);border-radius:14px;padding:10px;text-align:center;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:6px}
+  .morig img{width:100%;aspect-ratio:1/1;border-radius:22.4%;display:block;object-fit:cover}
+  .morig b{font-size:12px;color:#ffd984}
+  .morig small{font-size:10px;color:#d6be86}
+  .mvars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .vc{background:#151924;border:1px solid #282f42;border-radius:13px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:5px;transition:transform .12s,border-color .12s;position:relative}
+  .vc:hover{transform:translateY(-2px);border-color:#686048}
+  .vc.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);background:#1c1b16}
+  .vc-top{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:800}
+  .vc img{width:100%;aspect-ratio:1/1;border-radius:22.4%;display:block;object-fit:cover}
+  .star-btn{position:absolute;top:30px;right:12px;border:none;background:rgba(10,12,15,.82);color:var(--gold);width:24px;height:24px;border-radius:6px;font-size:13px;cursor:pointer}
+  .micro{display:flex;gap:5px;align-items:center}
+  .mp{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+  .mp.d{background:#080a0f;border:1px solid #282f42}
+  .mp.l{background:#f4f3ef;border:1px solid #d5d0c6}
+  .mp img{width:22px;height:22px;border-radius:5px}
+  .vc-n{font-size:11.5px;font-weight:700}
+  .vc-d{font-size:10px;color:#93a0b8;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .flat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(166px,1fr));gap:12px}
+  .note-foot{max-width:1480px;margin:0 auto;padding:0 20px 30px;font-size:12px;color:#7d89a2}
+  @media(max-width:1180px){.mvars{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:980px){.shell{grid-template-columns:1fr} aside{position:static} .mbody{grid-template-columns:1fr} .morig{max-width:150px} .mvars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">V25 · 历史精选延展与跨元素融合矩阵</div>
+  <h1>8 大原版基准 → 48 款高保真延展、纯平矢量与跨界融合（左原版 · 右变体）</h1>
+  <p class="sub">完全保留你历史上亲手选中的所有原稿（<b>S02-10/G02/R1C · D06/D08/D02 · S16-03 · D22-G01 · B05 · H04★ · K06★ · S01-B</b>），以原图直接作为参考条件生成延展与跨界融合，并统一对齐 <b>MockLife 官方 V3 色系</b>（<code>#0A0C0F</code> 碳黑 / <code>#F7F6F2</code> 暖纸 / <code>#E5B776</code> 鎏金 / <code>#6FA8C8</code> 冰川蓝）。点击任意卡片即可上机与原版直接对比。</p>
+</header>
+
+<div class="shell">
+  <aside>
+    <div class="sim-head">
+      <h2>真实 MockLife 实装预览</h2>
+      <div class="wp-bar">
+        <button class="wp act" data-wp="dark">碳黑</button>
+        <button class="wp" data-wp="sunset">暮桃</button>
+        <button class="wp" data-wp="light">浅底</button>
+      </div>
+    </div>
+    <div class="mock-pair">
+      <div class="scn" style="background-image:url(logo_v25/ui/stream.webp)">
+        <div class="hdr-pill"><img id="hImg" src=""><span id="hLbl">探索</span></div>
+        <div class="tag-b">真实 3D 场景顶栏</div>
+      </div>
+      <div class="scn" style="background-image:url(logo_v25/ui/globe.webp)">
+        <div class="spl-mark"><img id="gImg" src=""></div>
+        <div class="tag-b">黑金地球启动页</div>
+      </div>
+    </div>
+    <div class="paper-bar">
+      <div class="pb-l"><img id="pImg" src=""><span>马尔代夫 · 推开木门</span></div>
+      <span style="font-size:9.5px;color:#6e685c">暖纸详情顶标</span>
+    </div>
+    <div class="dock-box" id="dockBox">
+      <div class="dock-row">
+        <div class="di" style="background:#262a34">✆</div>
+        <div class="di hero"><img id="dImg" src=""></div>
+        <div class="di" style="background:#3a4a63">◎</div>
+        <div class="di" style="background:#b84b58">♪</div>
+      </div>
+      <div class="cmp-line"><span>与左列原版同屏对比</span><div class="cmp-pair"><img id="oImg" src=""><span id="oLbl">原版</span></div></div>
+    </div>
+    <div class="lbl-row"><span>顶栏暂定名：</span><input id="appLbl" value="探索" maxlength="8"></div>
+    <div class="detail">
+      <div class="d-top">
+        <div class="d-logo"><img id="detImg" src=""></div>
+        <div>
+          <div class="d-id"><span id="detId">E66</span><span class="pill" id="detPill"></span></div>
+          <div style="font-size:13px;font-weight:700;margin-top:2px" id="detName"></div>
+          <div class="d-desc" id="detNote"></div>
+        </div>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnStar">☆ 收藏此款</button>
+        <button class="btn pri" id="btnCopy">复制短名单 (0)</button>
+      </div>
+    </div>
+  </aside>
+
+  <section>
+    <div class="toolbar" id="tabs">
+      <button class="tab act" data-t="matrix">全部 8 组矩阵（左原版→右6变体）</button>
+      <button class="tab fus" data-t="fus">跨界融合精选（16 款）</button>
+      <button class="tab" data-t="vec">纯平矢量简版（6 款）</button>
+      <button class="tab" data-t="ext">V3 材质延展（26 款）</button>
+      <button class="tab" data-t="S02">S02</button>
+      <button class="tab" data-t="D06">D06/08</button>
+      <button class="tab" data-t="S16">S16-03</button>
+      <button class="tab" data-t="D22">D22-G01</button>
+      <button class="tab" data-t="B05">B05</button>
+      <button class="tab" data-t="H04">H04★</button>
+      <button class="tab" data-t="K06">K06★</button>
+      <button class="tab" data-t="S01B">S01-B</button>
+    </div>
+    <div id="content"></div>
+  </section>
+</div>
+
+<div class="note-foot">
+  诚实边界提醒：浅色壁纸下，`E81 / E84 / E85 / E86` 左上角暖纸色与白底接近，实际打包 iOS 图标时加 0.5px 极细描边即可；`E26` 微带石碑联想；`E54` 顶角微近 wishbone；`E74` 微带药丸联想。历史 V16–V24 与 MockLife 仓库均未改动。
+</div>
+
+<script>
+const ROWS = [{"key": "S02", "title": "Row 1 · S02 连续双环家族", "sub": "保留原版：S02-10 / G02 / R1C", "orig": "s02_10.webp", "variants": [{"id": "E11", "file": "e11.webp", "name": "暖纸鎏金交点", "kind": "ext", "note": "V3 暖纸 #F7F6F2 + 炭黑加厚 + 鎏金节点", "row": "S02"}, {"id": "E12", "file": "e12.webp", "name": "碳黑拉丝金", "kind": "ext", "note": "Cinema 碳黑 #0A0C0F + 拉丝香槟金精雕", "row": "S02"}, {"id": "E13", "file": "e13.webp", "name": "冰川蓝瓷浮雕", "kind": "ext", "note": "V10 冰川蓝底 + 暖白低浮雕", "row": "S02"}, {"id": "E14", "file": "e14.webp", "name": "纯平矢量加厚", "kind": "vec", "note": "S02-G02 放大 74%，16px Favicon 无敌", "row": "S02"}, {"id": "E15", "file": "e15.webp", "name": "S02 × D22 点阵", "kind": "fus", "note": "融合：稀疏大点外圆 + 信号红连续双环", "row": "S02"}, {"id": "E16", "file": "e16.webp", "name": "S02 × K06 切面", "kind": "fus", "note": "融合：暮桃天色珍珠盘斜切金缝", "row": "S02"}]}, {"key": "D06", "title": "Row 2 · D06/D08/D02 暗黑双环", "sub": "保留原版：D06 / D08 / D02", "orig": "d06.webp", "variants": [{"id": "E21", "file": "e21.webp", "name": "去黑扣流金环", "kind": "ext", "note": "去除原版中间黑扣，一气呵成香槟金", "row": "D06"}, {"id": "E22", "file": "e22.webp", "name": "暖纸黑曜金棱", "kind": "ext", "note": "日间反相：哑光黑瓷 + 鎏金内切棱", "row": "D06"}, {"id": "E23", "file": "e23.webp", "name": "钛钢鎏金倒角", "kind": "ext", "note": "延续 D08 钟表钢质感 + 暖金内倒角", "row": "D06"}, {"id": "E24", "file": "e24.webp", "name": "冰蓝×金微错位", "kind": "ext", "note": "告别红青撞色，升级冰蓝×鎏金双轨", "row": "D06"}, {"id": "E25", "file": "e25.webp", "name": "D06 × S02 双织", "kind": "fus", "note": "融合：拉丝古铜螺旋外环 + 金色倾环", "row": "D06"}, {"id": "E26", "file": "e26.webp", "name": "D08 × 拱廊门", "kind": "fus", "note": "融合：暖纸石拱负形 + 金徽（留意碑感）", "row": "D06"}]}, {"key": "S16", "title": "Row 3 · S16-03 复古缎带徽章", "sub": "保留原版：S16-03", "orig": "s16_03.webp", "variants": [{"id": "E31", "file": "e31.webp", "name": "V3 暖纸朱金", "kind": "ext", "note": "去除旧纸噪点，炭黑×朱砂×鎏金三带", "row": "S16"}, {"id": "E32", "file": "e32.webp", "name": "碳黑珐琅金边", "kind": "ext", "note": "冰川蓝×骨白×鎏金景泰蓝暗黑版", "row": "S16"}, {"id": "E33", "file": "e33.webp", "name": "双带极简精简", "kind": "vec", "note": "4 细条合 2 粗带，小尺寸清晰度翻倍", "row": "S16"}, {"id": "E34", "file": "e34.webp", "name": "冰蓝白瓷金釉", "kind": "ext", "note": "呼应马尔代夫海水与暖金阳光", "row": "S16"}, {"id": "E35", "file": "e35.webp", "name": "S16 × D09 博朗", "kind": "fus", "note": "融合：博朗米灰瓷盘 + 景泰蓝金线", "row": "S16"}, {"id": "E36", "file": "e36.webp", "name": "S16 × S02 织环", "kind": "fus", "note": "融合：把暖朱金双条织进 S02-10 路径", "row": "S16"}]}, {"key": "D22", "title": "Row 4 · D22-G01 点阵球家族", "sub": "保留原版：D22-G01", "orig": "d22_g01.webp", "variants": [{"id": "E41", "file": "e41.webp", "name": "粗点 7×7 鎏金", "kind": "ext", "note": "降密放大解决发糊，赤道改暖金", "row": "D22"}, {"id": "E42", "file": "e42.webp", "name": "暖纸墨点赤道", "kind": "ext", "note": "日间反白版：Cosmos 克制 + 朱红赤道", "row": "D22"}, {"id": "E43", "file": "e43.webp", "name": "博朗陶瓷嵌珠", "kind": "ext", "note": "黑石盘嵌骨白陶瓷珠 + 红珐琅赤道", "row": "D22"}, {"id": "E44", "file": "e44.webp", "name": "冰海极光点阵", "kind": "ext", "note": "深海蓝底 + 冰蓝渐变 + 晨金赤道", "row": "D22"}, {"id": "E45", "file": "e45.webp", "name": "D22 × K06 斜切", "kind": "fus", "note": "融合：点阵球斜切 25°，切边亮暖金", "row": "D22"}, {"id": "E46", "file": "e46.webp", "name": "D22 × H04 波点", "kind": "fus", "note": "融合：金白冰蓝圆点沿 H04 波浪流动", "row": "D22"}]}, {"key": "B05", "title": "Row 5 · B05 柔三角光带家族", "sub": "保留原版：B05", "orig": "b05.webp", "variants": [{"id": "E51", "file": "e51.webp", "name": "V3 冰蓝暖金", "kind": "ext", "note": "去糖果彩虹，升级冰川蓝×珠白×鎏金", "row": "B05"}, {"id": "E52", "file": "e52.webp", "name": "碳黑拉丝金环", "kind": "ext", "note": "Cinema 黑曜底 + 缎面拉丝香槟金", "row": "B05"}, {"id": "E53", "file": "e53.webp", "name": "白瓷浮雕金珠", "kind": "ext", "note": "同色白瓷微浮雕 + 中心一点古金珠", "row": "B05"}, {"id": "E54", "file": "e54.webp", "name": "双色平涂矢量", "kind": "vec", "note": "单粗环 + 金色顶角，16px 秒认", "row": "B05"}, {"id": "E55", "file": "e55.webp", "name": "B05 × K06 托球", "kind": "fus", "note": "融合：香槟金三角环怀抱斜切珍珠球", "row": "B05"}, {"id": "E56", "file": "e56.webp", "name": "B05 × S02 连环", "kind": "fus", "note": "融合：外三角流进冰蓝×鎏金 ∞ 中心", "row": "B05"}]}, {"key": "H04", "title": "Row 6 · H04 光谱波纹球（★核心）", "sub": "保留原版：H04", "orig": "h04.webp", "variants": [{"id": "E61", "file": "e61.webp", "name": "金白冰蓝去撞脸", "kind": "ext", "note": "告别 Scaniverse 彩虹，100% MockLife 色", "row": "H04"}, {"id": "E62", "file": "e62.webp", "name": "暖纸黑陶金棱", "kind": "ext", "note": "哑光黑陶雕塑 + 擦金边，画廊气质", "row": "H04"}, {"id": "E63", "file": "e63.webp", "name": "加粗 3 波雕塑", "kind": "ext", "note": "5 细带合并 3 厚带，24px 超清晰", "row": "H04"}, {"id": "E64", "file": "e64.webp", "name": "纯平矢量双色", "kind": "vec", "note": "零渐变零发光，可直接刻在镜头盖", "row": "H04"}, {"id": "E65", "file": "e65.webp", "name": "H04 × D22 红带", "kind": "fus", "note": "融合：徕卡钛灰波纹 + 单条信号红带", "row": "H04"}, {"id": "E66", "file": "e66.webp", "name": "H04 × K06 双锚", "kind": "fus", "note": "融合：上半珍珠切盖 × 下半波纹球！", "row": "H04"}]}, {"key": "K06", "title": "Row 7 · K06 切面珍珠球（★核心）", "sub": "保留原版：K06", "orig": "k06.webp", "variants": [{"id": "E71", "file": "e71.webp", "name": "碳黑骨白金缝", "kind": "ext", "note": "Cinema 官方炭黑底 + 暖金内发光缝", "row": "K06"}, {"id": "E72", "file": "e72.webp", "name": "暖纸黑瓷金棱", "kind": "ext", "note": "Paper 官方暖纸底 + 黑曜瓷球嵌金圈", "row": "K06"}, {"id": "E73", "file": "e73.webp", "name": "冰川晨曦天色", "kind": "ext", "note": "延续原版氛围，调至冰川蓝→暖金曙光", "row": "K06"}, {"id": "E74", "file": "e74.webp", "name": "极简两笔矢量", "kind": "vec", "note": "纯圆斜切 + 细金线（留意微药丸感）", "row": "K06"}, {"id": "E75", "file": "e75.webp", "name": "K06 × 金环轨道", "kind": "fus", "note": "融合：纤细香槟金子午环绕切面珍珠", "row": "K06"}, {"id": "E76", "file": "e76.webp", "name": "K06 × S16 丝带", "kind": "fus", "note": "融合：暖朱金三色丝带穿过切缝！", "row": "K06"}]}, {"key": "S01B", "title": "Row 8 · S01-B 黄金掀角 & 终极融合", "sub": "保留原版：S01-B", "orig": "s01_b.webp", "variants": [{"id": "E81", "file": "e81.webp", "name": "满幅金网格精修", "kind": "ext", "note": "去掉原版白边框，42% 卷角露金网格", "row": "S01B"}, {"id": "E82", "file": "e82.webp", "name": "碳黑掀角露曙光", "kind": "ext", "note": "夜间反相：撕开黑纸露出金×冰蓝晨曦", "row": "S01B"}, {"id": "E83", "file": "e83.webp", "name": "极简双笔金点标", "kind": "vec", "note": "延续 V24 M01 思路，纯平 16px 无敌", "row": "S01B"}, {"id": "E84", "file": "e84.webp", "name": "S01-B × H04", "kind": "fus", "note": "终极融合：掀开暖纸露出 H04 波纹球！", "row": "S01B"}, {"id": "E85", "file": "e85.webp", "name": "S01-B × K06", "kind": "fus", "note": "终极融合：掀开暖纸露出 K06 切面球！", "row": "S01B"}, {"id": "E86", "file": "e86.webp", "name": "S01-B × S02-10", "kind": "fus", "note": "终极融合：掀开暖纸露出金色 S02 双环！", "row": "S01B"}]}];
+let tab = 'matrix', wp = 'dark', selId = 'E66';
+const stars = new Set();
+
+function findItem(id){
+  for (const r of ROWS){
+    if (r.key === id) return {id:r.key, img:`logo_v25/originals/${r.orig}`, name:'原版基准 · '+r.key, kind:'orig', note:r.sub, orig:r.key, oimg:`logo_v25/originals/${r.orig}`};
+    for (const v of r.variants) if (v.id === id) return {...v, img:`logo_v25/${v.file}`, orig:r.key, oimg:`logo_v25/originals/${r.orig}`};
+  }
+  const f = ROWS[0].variants[0];
+  return {...f, img:`logo_v25/${f.file}`, orig:ROWS[0].key, oimg:`logo_v25/originals/${ROWS[0].orig}`};
+}
+function kPill(k){
+  if (k==='fus') return ['跨界融合','#c4841c','#fff6df'];
+  if (k==='vec') return ['纯平矢量','#1c7aa8','#e6f7ff'];
+  if (k==='orig') return ['原版基准','#e5b776','#111'];
+  return ['V3 延展','#198d5d','#eafff4'];
+}
+function renderLeft(){
+  const it = findItem(selId);
+  document.getElementById('hImg').src = it.img;
+  document.getElementById('hLbl').textContent = (document.getElementById('appLbl').value || '探索').trim();
+  document.getElementById('gImg').src = it.img;
+  document.getElementById('pImg').src = it.img;
+  document.getElementById('dImg').src = it.img;
+  document.getElementById('oImg').src = it.oimg;
+  document.getElementById('oLbl').textContent = it.orig;
+  document.getElementById('dockBox').className = 'dock-box' + (wp==='dark'?'':' '+wp);
+  document.getElementById('detImg').src = it.img;
+  document.getElementById('detId').textContent = it.id;
+  const [pt, bg, fg] = kPill(it.kind);
+  const p = document.getElementById('detPill');
+  p.textContent = pt; p.style.background = bg; p.style.color = fg;
+  document.getElementById('detName').textContent = it.name;
+  document.getElementById('detNote').textContent = it.note;
+  document.getElementById('btnStar').textContent = stars.has(it.id) ? '★ 已收藏' : '☆ 收藏此款';
+  document.getElementById('btnCopy').textContent = `复制短名单 (${stars.size})`;
+}
+function cardHTML(v){
+  const [pt, bg, fg] = kPill(v.kind);
+  return `<div class="vc ${v.id===selId?'sel':''}" data-id="${v.id}">
+    <div class="vc-top"><span>${v.id}</span><span class="pill" style="background:${bg};color:${fg}">${pt}</span></div>
+    <img src="logo_v25/${v.file}" alt="${v.id}" loading="lazy">
+    <button class="star-btn" data-star="${v.id}">${stars.has(v.id)?'★':'☆'}</button>
+    <div class="micro"><div class="mp d"><img src="logo_v25/${v.file}" alt=""></div><div class="mp l"><img src="logo_v25/${v.file}" alt=""></div><span style="font-size:9.5px;color:#8e9ab2;margin-left:auto">22px</span></div>
+    <div class="vc-n">${v.name}</div>
+    <div class="vc-d">${v.note}</div>
+  </div>`;
+}
+function renderContent(){
+  const box = document.getElementById('content');
+  if (tab === 'matrix' || ROWS.some(r => r.key === tab)){
+    const show = tab === 'matrix' ? ROWS : ROWS.filter(r => r.key === tab);
+    box.innerHTML = show.map(r => `
+      <div class="mrow">
+        <div class="mrow-head"><h3 class="${r.title.includes('核心')?'core':''}">${r.title}</h3><span>${r.sub}</span></div>
+        <div class="mbody">
+          <div class="morig" data-id="${r.key}">
+            <img src="logo_v25/originals/${r.orig}" alt="${r.key}">
+            <b>${r.key} 原版</b>
+            <small>保留不动 · 基准对照</small>
+          </div>
+          <div class="mvars">${r.variants.map(cardHTML).join('')}</div>
+        </div>
+      </div>`).join('');
+  } else {
+    const all = ROWS.flatMap(r => r.variants).filter(v => v.kind === tab);
+    box.innerHTML = `<div class="flat-grid">${all.map(cardHTML).join('')}</div>`;
+  }
+  box.querySelectorAll('[data-id]').forEach(el => el.onclick = e => {
+    if (e.target.dataset.star) return;
+    selId = el.dataset.id; renderLeft(); renderContent();
+  });
+  box.querySelectorAll('[data-star]').forEach(btn => btn.onclick = e => {
+    e.stopPropagation();
+    const id = btn.dataset.star;
+    if (stars.has(id)) stars.delete(id); else stars.add(id);
+    renderLeft(); renderContent();
+  });
+}
+document.querySelectorAll('.wp').forEach(b => b.onclick = () => { wp=b.dataset.wp; document.querySelectorAll('.wp').forEach(x=>x.classList.remove('act')); b.classList.add('act'); renderLeft(); });
+document.getElementById('appLbl').oninput = renderLeft;
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab=b.dataset.t; document.querySelectorAll('.tab').forEach(x=>x.classList.remove('act')); b.classList.add('act'); renderContent(); });
+document.getElementById('btnStar').onclick = () => { if (stars.has(selId)) stars.delete(selId); else stars.add(selId); renderLeft(); renderContent(); };
+document.getElementById('btnCopy').onclick = () => {
+  const txt = stars.size ? Array.from(stars).join('、') : selId;
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+  const btn = document.getElementById('btnCopy'); btn.textContent = '已复制'; setTimeout(()=>{ btn.textContent = `复制短名单 (${stars.size})`; }, 1200);
+};
+renderLeft(); renderContent();
+</script>
+</body>
+</html>
