@@ -1,0 +1,2670 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>MockLife · V20-B Panoramic Ring × Rising Earth</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets_v6/v16_everest_ladder_poster.webp">
+  <style>
+    :root {
+      --bg: #000000;
+      --ink: #FFFFFF;
+      --ink-2: rgba(255, 255, 255, 0.78);
+      --ink-3: rgba(255, 255, 255, 0.48);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --vermilion: #D9381E;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 60px;
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 4.5vw, 64px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    img, video, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* ------------------------------------------------------------
+       Flush Architectural Top Bar
+       ------------------------------------------------------------ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema);
+    }
+
+    .nav.is-scrolled {
+      background: rgba(0, 0, 0, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(-5px);
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-cinema), transform 0.42s var(--ease-cinema);
+    }
+
+    .nav.is-brand-docked .brand,
+    .nav .brand:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .brand-cn {
+      letter-spacing: 0.22em;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    html[data-lang="en"] .brand-cn {
+      font-size: 10.5px;
+      letter-spacing: 0.20em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .nav-lang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 34px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.24);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-lang:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 34px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* ------------------------------------------------------------
+       BEAT 1 — Real-Human Digital Self in Real Earth (100% Human Presence)
+       ------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .hero-reel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--desk-pos, 50% 50%);
+      opacity: 0;
+      transform: scale(1.014);
+      transition: opacity 0.55s var(--ease-cinema), transform 7.5s var(--ease-cinema);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .hero-reel.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.12) 56%, rgba(0, 0, 0, 0.88) 100%),
+        radial-gradient(ellipse 70% 62% at 14% 88%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse 46% 36% at 88% 92%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Ultra-restrained Leica Online Friend Presence Pill (shown ONLY on Reel 2 Co-op!) */
+    .coop-presence {
+      position: absolute;
+      top: calc(var(--nav-h) + 22px);
+      right: max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      background: rgba(5, 8, 14, 0.58);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.90);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .coop-presence.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coop-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.70);
+      flex: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: calc(var(--nav-h) + 32px) var(--pad-x) clamp(32px, 5vh, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-coord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+      margin-bottom: 16px;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-coord.is-swapping,
+    .hero-lead.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      flex: none;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.9vw, 64px);
+      font-weight: 500;
+      line-height: 1.10;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    html[data-lang="en"] .hero-title {
+      letter-spacing: -0.032em;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.68;
+      min-height: 3.4em;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 490px;
+      margin-bottom: 26px;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 26px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-cinema);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    /* Bottom-Right Sculptural Machined-Titanium Brand Pedestal + Reel Rail */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    .hero-brand-sculpture {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      width: clamp(320px, 26.5vw, 384px);
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .hero-brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-lang="en"] .hero-brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
+    }
+
+    .hero-brand-rule {
+      width: 18px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.36);
+      flex: none;
+    }
+
+    .hero-brand-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter:
+        drop-shadow(0 7px 16px rgba(0, 0, 0, 0.58))
+        drop-shadow(0 2px 3px rgba(0, 0, 0, 0.76));
+      transform: translateZ(0);
+    }
+
+    .ml-sheen-bar {
+      transform: translateX(var(--sheen-x, 150px)) skewX(-22deg);
+      will-change: transform;
+    }
+
+    .hero-rail {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      width: clamp(320px, 26.5vw, 384px);
+      min-width: 0;
+    }
+
+    .reel-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0 0 12px 0;
+      cursor: pointer;
+      position: relative;
+      color: rgba(255, 255, 255, 0.70);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.80);
+      transition: color 0.25s ease;
+    }
+
+    .reel-btn:hover,
+    .reel-btn.is-active {
+      color: var(--ink);
+    }
+
+    .reel-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .reel-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reel-btn.is-active .reel-idx {
+      opacity: 0.88;
+    }
+
+    .reel-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .reel-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .beta-sec {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding-block: clamp(44px, 5.5vw, 64px) 28px;
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .beta-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 28px;
+      margin-bottom: 22px;
+    }
+
+    .beta-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .beta-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    .beta-inline-row {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr) 168px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      height: 46px;
+    }
+
+    .seg-btn {
+      height: 100%;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .line-input {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 0 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .line-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .form-submit {
+      width: 100%;
+      height: 46px;
+    }
+
+    .org-wrap {
+      margin-top: 12px;
+      max-width: 460px;
+    }
+
+    .org-wrap[hidden] {
+      display: none;
+    }
+
+    .beta-meta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .partner-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .partner-toggle:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-3);
+    }
+
+    .beta-clients {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .client-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .client-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line-strong);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+
+    .dl-btn[hidden],
+    .dl-badge[hidden] {
+      display: none;
+    }
+
+    .form-status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .form-status.is-error {
+      color: #FF7A66;
+    }
+
+    .wechat-notice {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wechat-notice.is-visible {
+      display: block;
+    }
+
+    .footer-line {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      color: var(--ink-2);
+    }
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero-right {
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: clamp(248px, 34vw, 320px);
+        align-items: flex-start;
+      }
+
+      .hero-rail {
+        min-width: 0;
+        width: 100%;
+        max-width: 400px;
+      }
+
+    }
+    @media (max-width: 720px) {
+      :root {
+        --nav-h: 56px;
+      }
+
+      .nav {
+        background: #000000;
+        border-bottom-color: var(--line);
+      }
+
+      .nav-inner {
+        gap: 12px;
+      }
+
+      .nav .brand {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .nav:not(.is-brand-docked) .brand-en,
+      .nav:not(.is-brand-docked) .brand-sep {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-lang {
+        width: 44px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .nav-cta {
+        height: 30px;
+        min-width: 102px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding-top: var(--nav-h);
+        justify-content: space-between;
+      }
+
+      .hero-stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        flex: none;
+      }
+
+      .hero-reel {
+        object-position: var(--mob-pos, 50% 50%);
+      }
+
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.96) 100%);
+      }
+
+      .hero-content {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 14px var(--pad-x) max(24px, env(safe-area-inset-bottom, 24px));
+        gap: 18px;
+      }
+
+      .hero-right {
+        order: -1;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: 204px;
+        align-items: flex-start;
+        margin-top: -42px;
+        position: relative;
+        z-index: 6;
+      }
+
+      .hero-brand-kicker {
+        display: none;
+      }
+
+      .hero-rail {
+        width: 100%;
+        max-width: none;
+        gap: 16px;
+      }
+
+      .hero-copy {
+        margin-block: auto;
+      }
+
+      .hero-coord {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+        white-space: normal;
+      }
+
+      .coop-presence {
+        top: 12px;
+        right: 12px;
+        font-size: 10px;
+        padding: 4px 9px;
+      }
+
+      .hero-title {
+        font-size: 33px;
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.65;
+        min-height: 3.3em;
+        margin-bottom: 20px;
+      }
+
+      .reel-name {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+    }
+
+    [hidden] { display: none !important; }
+    .nav:not(.is-scrolled) {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .footer-line, .beta-sub { color: rgba(255, 255, 255, 0.68); }
+    .eyebrow, .sec-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px;
+    }
+
+    /* ============================================================
+       V20 SCULPTURAL EARTH ORBIT + BIG HERO CARDS + GLSL FBM CLOUDS
+       ============================================================ */
+    .globe-sec {
+      position: relative; width: 100%; height: clamp(740px, 96svh, 940px);
+      background: radial-gradient(ellipse 72% 62% at 50% 42%, #0a1830 0%, #02050c 64%, #000 100%);
+      border-top: 1px solid var(--line); overflow: hidden; scroll-margin-top: var(--nav-h);
+      cursor: grab;
+    }
+    .globe-sec:active { cursor: grabbing; }
+    .globe-sec.is-diving .globe-top,
+    .globe-sec.is-diving .globe-bot,
+    .globe-sec.is-diving .mode-chip,
+    body.is-diving .nav { opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+    .globe-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: pan-y; }
+
+    .globe-top {
+      position: absolute; top: clamp(18px, 3vh, 32px); left: 0; right: 0; z-index: 12;
+      text-align: center; padding-inline: var(--pad-x); pointer-events: none;
+    }
+    .globe-top h2 {
+      font-size: clamp(24px, 3.0vw, 40px); font-weight: 500; line-height: 1.12;
+      letter-spacing: -0.028em; color: #fff; text-shadow: 0 6px 32px rgba(0,0,0,0.92);
+      text-wrap: balance;
+    }
+    .filter-pills {
+      margin: 10px auto 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      pointer-events: auto;
+    }
+    .fpill {
+      height: 28px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.20); background: rgba(6,10,18,0.62);
+      backdrop-filter: blur(12px); color: rgba(255,255,255,0.78);
+      font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all .2s; white-space: nowrap;
+    }
+    .fpill:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+    .fpill.is-active { background: #fff; color: #05070b; border-color: #fff; font-weight: 600; }
+
+    .globe-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 40px var(--pad-x) clamp(20px, 3.4vh, 30px);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.84) 56%, rgba(0,0,0,0.98) 100%);
+      pointer-events: none;
+    }
+    .globe-bot-in {
+      max-width: var(--max-w); margin-inline: auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      pointer-events: auto;
+    }
+    .g-meta {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.10em;
+      text-transform: uppercase; color: rgba(255,255,255,0.72); margin-bottom: 5px;
+    }
+    .g-cat {
+      padding: 2px 8px; border: 1px solid rgba(125,211,252,0.55); border-radius: 999px;
+      color: #bae6fd; background: rgba(14,165,233,0.12); font-size: 10px;
+    }
+    .g-live {
+      padding: 2px 7px; border-radius: 999px; background: rgba(20,184,166,0.22);
+      border: 1px solid rgba(45,212,191,0.58); color: #5eead4; font-size: 9.5px;
+    }
+    .g-focus h3 { font-size: clamp(24px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.022em; line-height: 1.08; color: #fff; }
+    .g-focus p { margin-top: 5px; font-size: 13.5px; color: var(--ink-2); max-width: 490px; line-height: 1.5; text-wrap: balance; }
+    .g-ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gbtn {
+      height: 40px; padding: 0 15px; border-radius: 2px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.26);
+      color: #fff; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all .2s; white-space: nowrap;
+    }
+    .gbtn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.62); }
+    .gbtn.dive {
+      background: #fff; color: #05080f; border-color: #fff; font-weight: 600;
+      padding: 0 22px; box-shadow: 0 0 36px rgba(125,211,252,0.34);
+    }
+    .gbtn.dive:hover { background: #e0f2fe; border-color: #e0f2fe; }
+
+    /* Mode pill badge (top-left on canvas) */
+    .mode-chip {
+      position: absolute; top: 14px; left: 16px; z-index: 12; pointer-events: none;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(186,230,253,0.78); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(125,211,252,0.25); background: rgba(4,10,20,0.48); backdrop-filter: blur(10px);
+    }
+
+    /* ---------- WEBGL GLSL POLAR FBM CLOUD-TUNNEL OVERLAY ---------- */
+    .cloud-overlay {
+      position: fixed; inset: 0; z-index: 120; pointer-events: none;
+      opacity: 0; visibility: hidden; transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+    .cloud-overlay.is-active { opacity: 1; visibility: visible; }
+    .cloud-overlay canvas { width: 100%; height: 100%; display: block; }
+
+    /* ---------- FULLSCREEN DESTINATION REVEAL AFTER DIVE ---------- */
+    .dive-view {
+      position: fixed; inset: 0; z-index: 110; background: #000;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; visibility: hidden; transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    .dive-view.is-open { opacity: 1; visibility: visible; }
+    .dive-media { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .dive-media img, .dive-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-media img { transform: scale(1.04); animation: kenBurns 18s ease-in-out infinite alternate; }
+    @keyframes kenBurns { 0% { transform: scale(1.04) translate3d(0,0,0); } 100% { transform: scale(1.13) translate3d(-1.5%,-1%,0); } }
+    .dive-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0) 26%),
+        linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0) 68%);
+    }
+    .dive-hud-top { position: relative; z-index: 5; padding: clamp(16px,3vw,28px) clamp(18px,4vw,42px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dive-pill {
+      height: 40px; padding: 0 16px; border-radius: 999px;
+      background: rgba(6,10,18,0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.48); color: #fff; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .dive-pill:hover { background: rgba(255,255,255,0.22); border-color: #fff; }
+    .dive-nav-grp { display: flex; gap: 8px; }
+    .dive-hud-bot { position: relative; z-index: 5; padding: clamp(20px,4vw,44px) clamp(18px,4vw,42px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .dive-copy h3 { font-size: clamp(32px,5vw,60px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; color: #fff; text-shadow: 0 8px 34px rgba(0,0,0,0.8); }
+    .dive-copy p { margin-top: 10px; max-width: 560px; font-size: clamp(14.5px,1.3vw,17px); line-height: 1.6; color: rgba(255,255,255,0.86); text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
+    .dive-cta { height: 44px; padding: 0 24px; border-radius: 2px; background: #fff; color: #05070c; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+
+    /* ---------- COMPACT MAYA & DAD IDENTITY BRIDGE ---------- */
+    .sec-pad { padding-block: clamp(68px, 8.5vw, 118px); border-top: 1px solid var(--line); background: #000; }
+    .sec-head-split { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: 20px 56px; align-items: end; margin-bottom: clamp(32px,4.5vw,52px); }
+    .sec-h2 { font-size: clamp(28px,3.6vw,48px); font-weight: 500; line-height: 1.12; letter-spacing: -0.028em; color: #fff; }
+    .sec-lead { font-size: clamp(14.5px,1.2vw,16.5px); line-height: 1.68; color: var(--ink-2); max-width: 540px; }
+    .human-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .human-card { background: #07090d; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+    .human-media { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; }
+    .human-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    .human-inset { position: absolute; right: 16px; bottom: 16px; width: 118px; aspect-ratio: 4/3; border: 1px solid rgba(255,255,255,0.44); border-radius: 3px; box-shadow: 0 10px 28px rgba(0,0,0,0.68); overflow: hidden; background: #000; }
+    .human-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+    .human-inset span { position: absolute; left: 6px; bottom: 6px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; color: #fff; background: rgba(0,0,0,0.72); padding: 2px 6px; border-radius: 999px; }
+    .human-body { padding: 18px 20px 20px; }
+    .human-body strong { display: block; font-size: 18px; font-weight: 500; margin-bottom: 5px; color: #fff; }
+    .human-body p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
+
+    /* ---------- BETA FOOTER ---------- */
+    .beta-mode-bar { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; margin-bottom: 18px; overflow: hidden; }
+    .bmode-btn { height: 36px; padding: 0 16px; background: transparent; border: none; font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .bmode-btn + .bmode-btn { border-left: 1px solid var(--line-strong); }
+    .bmode-btn[aria-pressed="true"] { background: #fff; color: #000; }
+    .code-row { display: grid; grid-template-columns: minmax(0,1fr) 210px; gap: 14px; align-items: stretch; }
+    .app-dl-cards { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-chip { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 2px; background: rgba(255,255,255,0.04); font-size: 12.5px; color: #fff; }
+    .store-chip small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3); }
+
+    @media (max-width: 900px) { .sec-head-split, .human-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .mode-chip { display: none; }
+      .globe-sec { height: 740px; }
+      .globe-top { top: 20px; }
+      .globe-top h2 { font-size: 24px; }
+      .filter-pills { gap: 5px; margin-top: 9px; }
+      .fpill { height: 26px; padding: 0 9px; font-size: 10.5px; }
+      .globe-bot { padding: 30px var(--pad-x) 20px; }
+      .globe-bot-in { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .g-ctrls { width: 100%; }
+      .gbtn { height: 38px; padding: 0 12px; font-size: 12px; }
+      .gbtn.dive { flex: 1; text-align: center; }
+      .human-inset { width: 96px; right: 12px; bottom: 12px; }
+      .code-row { grid-template-columns: 1fr; }
+      .beta-mode-bar { width: 100%; }
+      .bmode-btn { flex: 1; padding: 0 10px; font-size: 12px; }
+      .beta-inline-row { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .client-sep { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-reel,
+      .ridge-anchor::after,
+      .joy-base.is-idle-hint .joy-puck,
+      .ml-sheen-bar {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="MockLife Home">
+        <span class="brand-en">MOCKLIFE</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-cn" data-i18n="nav.brandSub">REAL EARTH</span>
+      </a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary navigation">
+        <a href="#hero" data-i18n="nav.reel">Experiences</a>
+        <a href="#globe-stage" data-i18n="nav.mid">3D Earth</a>
+        <a href="#beta" data-i18n="nav.betaLink">Invite &amp; App</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-lang" id="lang-toggle" type="button" aria-pressed="false"><span lang="zh-Hans">中文</span></button>
+        <a class="nav-cta" href="#beta" data-i18n="nav.cta">Get Invite</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero" data-i18n-aria="hero.sectionAria" aria-label="MockLife real Earth experience">
+      <div class="hero-stage" id="hero-stage">
+        <video
+          class="hero-reel is-active"
+          data-reel="0"
+          data-i18n-aria="hero.videoAria.0"
+          style="--desk-pos: 50% 45%; --mob-pos: 66% 42%;"
+          src="assets_v6/v16_everest_ladder_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_everest_ladder_poster.webp?v=161"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Third-person over-the-shoulder view of your avatar crossing a suspended aluminum ladder over Everest's Khumbu Icefall"></video>
+        <video
+          class="hero-reel"
+          data-reel="1"
+          data-i18n-aria="hero.videoAria.1"
+          style="--desk-pos: 50% 48%; --mob-pos: 62% 46%;"
+          src="assets_v6/v16_orca_swim_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_orca_swim_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Underwater third-person view of your freediving avatar swimming beside giant wild orcas in sunlit polar water"></video>
+        <video
+          class="hero-reel"
+          data-reel="2"
+          data-i18n-aria="hero.videoAria.2"
+          style="--desk-pos: 50% 40%; --mob-pos: 62% 36%;"
+          src="assets_v6/v16_friends_coop_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_friends_coop_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Third-person co-op view of a real-life friend reaching out to pull you up a sunlit Himalayan snow ridge above the clouds"></video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="coop-presence" id="coop-presence" aria-hidden="true">
+          <span class="coop-dot"></span>
+          <span data-i18n="hero.coop">Lin Xia · Co-Climbing</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-coord" id="hero-coord">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-coord-text">01 · Cross the Everest Ice Ladder</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">Control your avatar.<br>Step into real Earth.</h1>
+          <p class="hero-lead" id="hero-lead-text">Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#beta" data-i18n="hero.cta">Request Beta</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-brand-sculpture" id="hero-brand-sculpture" data-i18n-aria="hero.brandAria" aria-label="MOCKLIFE · Real Earth">
+            <div class="hero-brand-kicker" aria-hidden="true">
+              <span class="hero-brand-rule"></span>
+              <span data-i18n="hero.brandKicker">REAL EARTH</span>
+            </div>
+            <svg class="hero-brand-svg" id="hero-brand-svg" viewBox="0 0 642 84" role="img" aria-label="MOCKLIFE">
+              <defs>
+                <!-- Precision Extended Geometric Compound Path (optically kerned M-O-C-K-L-I-F-E) -->
+                <path id="ml-glyphs" fill-rule="evenodd" d="
+                  M2 74V4H16.5L45 52.5L73.5 4H88V74H76.5V22L48.5 74H41.5L13.5 22V74Z
+                  M150 3.5C177.3 3.5 194 17 194 39C194 61 177.3 74.5 150 74.5C122.7 74.5 106 61 106 39C106 17 122.7 3.5 150 3.5ZM150 14C129.8 14 117.5 23.5 117.5 39C117.5 54.5 129.8 64 150 64C170.2 64 182.5 54.5 182.5 39C182.5 23.5 170.2 14 150 14Z
+                  M291 25.5C285.5 11 272 3.5 252.5 3.5C226 3.5 210.5 17 210.5 39C210.5 61 226 74.5 252.5 74.5C272 74.5 285.5 67 291 52.5H279C274.5 60.5 265.5 64 253 64C233.5 64 222 54.5 222 39C222 23.5 233.5 14 253 14C265.5 14 274.5 17.5 279 25.5Z
+                  M309 4H320.5V36L364.5 4H383L342 34L386.5 74H369.5L333 40.5L320.5 49.8V74H309Z
+                  M401 4H412.5V63.5H460V74H401Z
+                  M472 4H483.5V74H472Z
+                  M501 4H561V14.5H512.5V34.5H554V44.5H512.5V74H501Z
+                  M577 4H638V14.5H588.5V34.5H632V44.5H588.5V63.5H639V74H577Z" />
+
+                <!-- Anodized Brushed Silver-Titanium Face Gradient -->
+                <linearGradient id="ml-face-grad" x1="0%" y1="0%" x2="4%" y2="100%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="24%"  stop-color="#EEF2F7" stop-opacity="0.95"/>
+                  <stop offset="54%"  stop-color="#C7D0DC" stop-opacity="0.92"/>
+                  <stop offset="80%"  stop-color="#DCE3EC" stop-opacity="0.91"/>
+                  <stop offset="100%" stop-color="#A8B3C2" stop-opacity="0.89"/>
+                </linearGradient>
+
+                <!-- Brushed Specular Glint Band -->
+                <linearGradient id="ml-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="38%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="50%"  stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="62%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- 1px Top Specular Chamfer Rim -->
+                <mask id="ml-top-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, 1.75)"/>
+                </mask>
+
+                <!-- Subtle Lower Face-to-Wall Separation Crease -->
+                <mask id="ml-bot-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, -1.1)"/>
+                </mask>
+
+                <!-- Safari-Safe Face Mask for Pointer Sheen -->
+                <mask id="ml-face-mask">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                </mask>
+              </defs>
+
+              <!-- 5-Step Vertical CNC-Machined Titanium Extrusion Sidewall -->
+              <use href="#ml-glyphs" fill="#0D1015" opacity="0.94" transform="translate(0, 4.0)"/>
+              <use href="#ml-glyphs" fill="#1E232B" opacity="0.90" transform="translate(0, 3.2)"/>
+              <use href="#ml-glyphs" fill="#363E4A" opacity="0.85" transform="translate(0, 2.4)"/>
+              <use href="#ml-glyphs" fill="#5B6574" opacity="0.80" transform="translate(0, 1.6)"/>
+              <use href="#ml-glyphs" fill="#8E98A6" opacity="0.74" transform="translate(0, 0.8)"/>
+
+              <!-- Machined Brushed Titanium Face -->
+              <use href="#ml-glyphs" fill="url(#ml-face-grad)"/>
+
+              <!-- Precision Top Specular Chamfer + Bottom Lip Crease -->
+              <use href="#ml-glyphs" fill="#FFFFFF" opacity="0.95" mask="url(#ml-top-rim)"/>
+              <use href="#ml-glyphs" fill="#0A0E15" opacity="0.28" mask="url(#ml-bot-rim)"/>
+
+              <!-- Desktop Pointer-Reactive Light Sheen -->
+              <g mask="url(#ml-face-mask)">
+                <rect class="ml-sheen-bar" x="-110" y="-40" width="220" height="164" fill="url(#ml-sheen-grad)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-rail" role="tablist" data-i18n-aria="hero.railAria" aria-label="Switch showcase reel">
+            <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
+              <span class="reel-name"><span class="reel-idx">01</span><span data-i18n="hero.tabs.0">Ice Ladder</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
+              <span class="reel-name"><span class="reel-idx">02</span><span data-i18n="hero.tabs.1">Orca Swim</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
+              <span class="reel-name"><span class="reel-idx">03</span><span data-i18n="hero.tabs.2">Co-Climb</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="globe-sec" id="globe-stage" aria-labelledby="globe-h2">
+      <span class="mode-chip">V20-B · HERO K1 RING × EARTH</span>
+      <canvas class="globe-canvas" id="globe-gl" aria-label="Interactive 3D Earth globe with orbiting destinations"></canvas>
+      <div class="globe-top">
+        <p class="sec-eyebrow" data-i18n="globe.eyebrow">52+ REAL PLACES · CLICK ANY CARD OR PIN TO DIVE THROUGH CLOUDS</p>
+        <h2 id="globe-h2" data-i18n="globe.title">Step into real Earth. Break the clouds.</h2>
+        <div class="filter-pills" id="filter-pills" role="group">
+          <button type="button" class="fpill is-active" data-cat="all" data-i18n="globe.fAll">All 36</button>
+          <button type="button" class="fpill" data-cat="mountain" data-i18n="globe.fMtn">Mountains</button>
+          <button type="button" class="fpill" data-cat="ocean" data-i18n="globe.fSea">Ocean &amp; Polar</button>
+          <button type="button" class="fpill" data-cat="wonder" data-i18n="globe.fWonder">Wonders</button>
+          <button type="button" class="fpill" data-cat="city" data-i18n="globe.fCity">Cities</button>
+        </div>
+      </div>
+      <div class="globe-bot">
+        <div class="globe-bot-in">
+          <div class="g-focus">
+            <div class="g-meta">
+              <span id="gf-idx">01 / 36</span>
+              <span class="g-cat" id="gf-cat">Climb &amp; Ride</span>
+              <span class="g-live" id="gf-video" hidden data-i18n="globe.liveTag">1080P FILM</span>
+            </div>
+            <h3 id="gf-title">Dolomites</h3>
+            <p id="gf-desc">Ride sunlit Alpine switchbacks flanked by soaring limestone towers.</p>
+          </div>
+          <div class="g-ctrls">
+            <button type="button" class="gbtn" id="g-prev" aria-label="Previous">←</button>
+            <button type="button" class="gbtn" id="g-spin" data-i18n="globe.pause">Pause</button>
+            <button type="button" class="gbtn" id="g-next" aria-label="Next">→</button>
+            <button type="button" class="gbtn dive" id="g-dive" data-i18n="globe.dive">Dive Through Clouds ↗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-pad" id="people" aria-labelledby="ppl-h2">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <p class="sec-eyebrow" data-i18n="people.eyebrow">WHY PEOPLE STAY &amp; SHARE</p>
+            <h2 class="sec-h2" id="ppl-h2" data-i18n-html="people.titleHtml">Not a game skin.<br>The real you — and family.</h2>
+          </div>
+          <p class="sec-lead" data-i18n="people.lead">Real Earth is only half the story. MockLife brings your real face and the people you love into places most of us will never fly to.</p>
+        </div>
+        <div class="human-grid">
+          <article class="human-card">
+            <div class="human-media">
+              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_maya_world_poster.webp">
+                <source src="./assets_v6/avatar_maya_world.mp4" type="video/mp4">
+              </video>
+              <div class="human-inset"><img src="./assets_v6/avatar_maya_real.webp" alt="Maya real"><span data-i18n="people.realTag">REAL</span></div>
+            </div>
+            <div class="human-body">
+              <strong data-i18n="people.c1t">From your sofa to the Khumbu Icefall</strong>
+              <p data-i18n="people.c1d">Open your phone and step straight onto Everest — then pull friends up the ridge beside you.</p>
+            </div>
+          </article>
+          <article class="human-card">
+            <div class="human-media">
+              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_dad_world_poster.webp">
+                <source src="./assets_v6/avatar_dad_world.mp4" type="video/mp4">
+              </video>
+              <div class="human-inset"><img src="./assets_v6/avatar_dad_real.webp" alt="Dad real"><span data-i18n="people.realTag">REAL</span></div>
+            </div>
+            <div class="human-body">
+              <strong data-i18n="people.c2t">Take Dad where flights can't reach</strong>
+              <p data-i18n="people.c2d">Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="beta-sec" id="beta" aria-labelledby="beta-heading">
+    <div class="container">
+      <div class="beta-head">
+        <div>
+          <p class="eyebrow" data-i18n-html="beta.eyebrowHtml">CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span></p>
+          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">Get Your Invite &amp; Download</h2>
+        </div>
+        <p class="beta-sub" data-i18n="beta.sub">Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.</p>
+      </div>
+      <div class="beta-mode-bar" role="group" data-i18n-aria="beta.modeAria" aria-label="Invite mode">
+        <button class="bmode-btn" type="button" id="bmode-apply" aria-pressed="true" data-i18n="beta.modeApply">Request Invite Code</button>
+        <button class="bmode-btn" type="button" id="bmode-redeem" aria-pressed="false" data-i18n="beta.modeRedeem">Have a Code · Download App</button>
+      </div>
+      <form id="waitlist-form" novalidate>
+        <div class="beta-inline-row" id="apply-row">
+          <div class="seg-group" role="group" data-i18n-aria="beta.platformAria" aria-label="Select your mobile platform">
+            <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+            <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android · APK</button>
+          </div>
+          <input class="line-input" id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email"
+            data-i18n-aria="beta.emailAria" data-i18n-placeholder="beta.emailPlaceholder"
+            aria-label="Email address for your invite code" placeholder="Email for your invite code (name@example.com)" required>
+          <button class="btn-primary form-submit" type="submit" id="waitlist-submit" data-i18n="beta.submit">Get Invite Code</button>
+        </div>
+        <div class="code-row" id="redeem-row" hidden>
+          <input class="line-input" id="invite-code-input" type="text" autocomplete="off" spellcheck="false"
+            data-i18n-aria="beta.codeAria" data-i18n-placeholder="beta.codePlaceholder"
+            aria-label="Enter invite code" placeholder="Enter your invite code (e.g. ML-2026-XXXX)">
+          <button class="btn-primary form-submit" type="button" id="redeem-btn" data-i18n="beta.redeemBtn">Verify &amp; Unlock App</button>
+        </div>
+        <div class="org-wrap" id="org-wrap" hidden>
+          <input class="line-input" id="waitlist-org" name="organization" type="text" autocomplete="organization"
+            data-i18n-aria="beta.orgAria" data-i18n-placeholder="beta.orgPlaceholder"
+            aria-label="Investor or partner note (optional)" placeholder="Fund or partner name (optional)">
+        </div>
+        <div class="app-dl-cards">
+          <div class="store-chip"><span>iOS · TestFlight</span><small data-i18n="beta.iosBadge">Unlock with invite</small></div>
+          <div class="store-chip"><span>Android · APK</span><small data-i18n="beta.androidBadge">Android 12+ · Batch 1</small></div>
+          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">Partner / Investor →</button>
+        </div>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="wechat-notice" id="wechat-notice" data-i18n="beta.wechatNotice">
+        Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".
+      </div>
+      <div class="footer-line">
+        <span class="footer-brand" data-i18n="footer.brand">© 2026 MOCKLIFE</span>
+        <span data-i18n="footer.legal">Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="cloud-overlay" id="cloud-overlay" aria-hidden="true">
+    <canvas id="cloud-canvas"></canvas>
+  </div>
+
+  <div class="dive-view" id="dive-view" role="dialog" aria-modal="true" aria-label="Destination view" hidden>
+    <div class="dive-media">
+      <img id="dv-img" src="./assets_v6/flagship_dolomites_poster.webp" alt="">
+      <video id="dv-vid" muted loop playsinline preload="none" hidden></video>
+    </div>
+    <div class="dive-scrim"></div>
+    <div class="dive-hud-top">
+      <button type="button" class="dive-pill" id="dv-back" data-i18n="dive.back">← Back to Earth Orbit</button>
+      <div class="dive-nav-grp">
+        <button type="button" class="dive-pill" id="dv-prev" aria-label="Previous destination">←</button>
+        <button type="button" class="dive-pill" id="dv-next" aria-label="Next destination">→</button>
+      </div>
+    </div>
+    <div class="dive-hud-bot">
+      <div class="dive-copy">
+        <div class="g-meta" style="margin-bottom:8px;">
+          <span class="g-cat" id="dv-cat">Climb</span>
+          <span id="dv-meta">27.99° N · 86.93° E</span>
+          <span class="g-live" id="dv-live" hidden data-i18n="globe.liveTag">1080P FILM</span>
+        </div>
+        <h3 id="dv-title">Mount Everest</h3>
+        <p id="dv-desc"></p>
+      </div>
+      <a class="dive-cta" href="#beta" id="dv-cta" data-i18n="dive.cta">Get Invite for This Place →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mocklife_lang';
+      const DICT = { en: {
+          htmlLang: 'en',
+          nav: { brandAria: 'MockLife Home', brandSub: 'REAL EARTH', aria: 'Primary navigation', reel: 'Experiences', mid: '3D Earth', betaLink: 'Invite & App', cta: 'Get Invite', langLabel: '中文', langCode: 'zh-Hans', langAria: 'Switch language to Chinese (中文)' },
+          hero: {
+            sectionAria: 'MockLife real Earth experience', brandAria: 'MOCKLIFE · Real Earth', brandKicker: 'REAL EARTH',
+            videoAria: ["Avatar crossing Everest's ladder", 'Swimming beside wild orcas', 'Co-climbing a Himalayan ridge'],
+            coop: 'Lin Xia · Co-Climbing', titleHtml: 'Control your avatar.<br>Step into real Earth.', cta: 'Get Invite Code',
+            railAria: 'Switch showcase reel', tabs: ['Ice Ladder', 'Orca Swim', 'Co-Climb'],
+            reels: [
+              { coord: '01 · Cross the Everest Ice Ladder', lead: "Guide your lifelike avatar on mobile and cross Everest's Khumbu Icefall ladder." },
+              { coord: '02 · Swim with Wild Orcas · Roadmap', lead: 'Dive into polar waters, kick forward, and swim side by side with wild orcas.' },
+              { coord: '03 · Co-Climb with Friends · Phased', lead: 'Bring real friends on mobile, pull each other up the ridge, and summit together.' }
+            ]
+          },
+          globe: {
+            eyebrow: '52+ REAL PLACES · STREAMING 36 CINEMA PLATES',
+            title: 'Step into real Earth. Break the clouds.',
+            sub: 'Drag the planet or orbiting gallery — tap any destination to pierce the clouds and land on the ground.',
+            fAll: 'All 36', fMtn: 'Mountains', fSea: 'Ocean & Polar', fWonder: 'Wonders', fCity: 'Cities',
+            pause: 'Pause', dive: 'Dive Through Clouds ↗', liveTag: '1080P FILM'
+          },
+          dive: { back: '← Back to Earth Orbit', cta: 'Get Invite for This Place →' },
+          people: {
+            eyebrow: 'WHY PEOPLE STAY & SHARE', titleHtml: 'Not a game skin.<br>The real you — and family.',
+            lead: 'Real Earth is only half the story. MockLife brings your real face and the people you love into places most of us will never fly to.',
+            realTag: 'REAL',
+            c1t: 'From your sofa to the Khumbu Icefall', c1d: 'Open your phone and step straight onto Everest — then pull friends up the ridge beside you.',
+            c2t: "Take Dad where flights can't reach", c2d: 'Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.'
+          },
+          beta: {
+            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span>',
+            title: 'Get Your Invite & Download', sub: 'Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.',
+            modeAria: 'Invite mode', modeApply: 'Request Invite Code', modeRedeem: 'Have a Code · Download App',
+            platformAria: 'Select your mobile platform', emailAria: 'Email address', emailPlaceholder: 'Email for your invite code (name@example.com)', submit: 'Get Invite Code',
+            codeAria: 'Enter invite code', codePlaceholder: 'Enter your invite code (e.g. ML-2026-XXXX)', redeemBtn: 'Verify & Unlock App',
+            partnerClosed: 'Partner / Investor →', partnerOpen: 'Hide partner note', orgAria: 'Partner note', orgPlaceholder: 'Fund or partner name (optional)',
+            iosBadge: 'Unlock with invite', androidBadge: 'Android 12+ · Batch 1',
+            errEmail: 'Please enter a valid email address.', errCode: 'Please enter your invite code (at least 4 characters).',
+            okPreview: (email, osLabel) => `Request noted (${email} · ${osLabel}). Live invite codes dispatch once the beta API connects.`,
+            okCodePreview: (code) => `Code "${code}" noted. Direct TestFlight & APK links unlock automatically once the invite server connects.`,
+            wechatNotice: 'Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".'
+          },
+          footer: { brand: '© 2026 MOCKLIFE', legal: 'Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta' }
+}, zh: {
+          htmlLang: 'zh-CN',
+          nav: { brandAria: 'MockLife 寰行首页', brandSub: '寰行', aria: '主导航', reel: '实景视频', mid: '3D 地球', betaLink: '邀请码与下载', cta: '拿邀请码', langLabel: 'EN', langCode: 'en', langAria: 'Switch to English' },
+          hero: {
+            sectionAria: 'MockLife 真实地球进场体验', brandAria: 'MOCKLIFE 寰行', brandKicker: '寰行',
+            videoAria: ['珠峰冰瀑悬空铝梯', '与野生虎鲸并肩同游', '亲友协作登顶'],
+            coop: '林夏 · 同行中', titleHtml: '操控你的分身，<br>亲身闯真实地球。', cta: '拿邀请码',
+            railAria: '切换进场视频', tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友齐闯关'],
+            reels: [
+              { coord: '01 · 亲手跨越珠峰冰梯', lead: '拿起手机操控真人数字分身，亲手迈过珠峰昆布冰瀑悬空铝梯。' },
+              { coord: '02 · 潜海与野生虎鲸并游 · 远期路线', lead: '潜入极地海域，主动加速，与巨型野生虎鲸并肩同游。' },
+              { coord: '03 · 拉上现实亲友协作登顶 · 批次解锁', lead: '叫上现实中的好友各自进场，在雪脊拉一把、并肩登顶。' }
+            ]
+          },
+          globe: {
+            eyebrow: '52+ 真实地球坐标 · 点击大图穿云直达',
+            title: '站在地球任意一处，穿云即达现场。',
+            sub: '拖拽星球或环绕画廊，点击地标穿云直达现场。',
+            fAll: '全部 36', fMtn: '雪山攀登', fSea: '海洋极地', fWonder: '世界奇观', fCity: '城市人文',
+            pause: '暂停巡航', dive: '穿云进入此地 ↗', liveTag: '1080P 实片'
+          },
+          dive: { back: '← 返回地球轨道', cta: '拿邀请码体验此地 →' },
+          people: {
+            eyebrow: '为什么大家会留下来、愿意分享', titleHtml: '不是冷冰冰的游戏皮，<br>是真实的你和家人。',
+            lead: '震撼的地球景观只是第一步。真正打动人的是：你自己的脸，还有平时飞不到的爸妈，都在这里同框。',
+            realTag: '现实',
+            c1t: '从下班后的沙发，到 6,000 米昆布冰瀑', c1d: '打开手机就能在昆布冰川前出发，还能随时喊朋友上来会合。',
+            c2t: '带爸爸去一趟平时飞不到的地方', c2d: '有些旅程太远、太陡。真人分身让全家人都能在雪山里笑成一片。'
+          },
+          beta: {
+            eyebrowHtml: '首批定向内测 · <span style="text-transform:none">iOS / Android</span>',
+            title: '拿邀请码 · 下载内测 App', sub: '登记邮箱申请首批邀请码；已有邀请码可直接验证解锁 iOS TestFlight / Android APK 安装。',
+            modeAria: '选择操作模式', modeApply: '申请邀请码', modeRedeem: '我有邀请码 · 下载 App',
+            platformAria: '选择手机系统', emailAria: '接收邀请码的邮箱', emailPlaceholder: '输入常用邮箱接收邀请码（name@example.com）', submit: '申请邀请码',
+            codeAria: '输入邀请码', codePlaceholder: '输入你的邀请码（例如：ML-2026-XXXX）', redeemBtn: '验证并解锁下载',
+            partnerClosed: '投资 / 合作交流 →', partnerOpen: '收起合作备注', orgAria: '机构备注', orgPlaceholder: '机构或称呼（选填）',
+            iosBadge: '凭邀请码解锁', androidBadge: '系统 12+ · 首批开放中',
+            errEmail: '请输入有效的电子邮箱地址。', errCode: '请输入有效的邀请码（至少 4 位）。',
+            okPreview: (email, osLabel) => `已登记申请（${email} · ${osLabel}）。演示版暂未直连发码服务，正式接入后将自动发码。`,
+            okCodePreview: (code) => `已记录邀请码「${code}」。演示版暂未直连验证服务，正式接入后将放出 TestFlight 与 APK 下载链接。`,
+            wechatNotice: '微信内无法直接下载安装 APK。请点击右上角「···」选择「在默认浏览器中打开」。'
+          },
+          footer: { brand: '© 2026 MOCKLIFE 寰行', legal: '地球影像来源：NASA Blue Marble · 人像数据仅在本人授权下使用 · 首批定向内测' }
+} };
+      const resolvePath = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
+      const resolveInit = () => {
+        try { const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (q === 'zh' || q === 'zh-cn') return 'zh'; if (q === 'en') return 'en'; } catch (_) {}
+        try { const s = localStorage.getItem(STORAGE_KEY); if (s === 'zh' || s === 'en') return s; } catch (_) {}
+        return 'en';
+      };
+      let curLang = resolveInit();
+      const apply = (lang) => {
+        const d = DICT[lang];
+        document.documentElement.lang = d.htmlLang; document.documentElement.dataset.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-html')); if (typeof v === 'string') el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-placeholder')); if (typeof v === 'string') el.setAttribute('placeholder', v); });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-aria')); if (typeof v === 'string') el.setAttribute('aria-label', v); });
+        const btn = document.getElementById('lang-toggle');
+        if (btn) { btn.setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false'); btn.setAttribute('aria-label', d.nav.langAria); btn.innerHTML = `<span lang="${d.nav.langCode}">${d.nav.langLabel}</span>`; }
+      };
+      window.MockLifeI18n = {
+        getLang: () => curLang, getDict: () => DICT[curLang],
+        setLang: (n) => { curLang = n === 'zh' ? 'zh' : 'en'; apply(curLang); try { localStorage.setItem(STORAGE_KEY, curLang); } catch (_) {} window.dispatchEvent(new CustomEvent('mocklife:langchange', { detail: { lang: curLang } })); },
+        toggleLang: () => window.MockLifeI18n.setLang(curLang === 'en' ? 'zh' : 'en')
+      };
+      apply(curLang);
+      document.getElementById('lang-toggle')?.addEventListener('click', () => window.MockLifeI18n.toggleLang());
+      window.addEventListener('message', (ev) => { if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) window.MockLifeI18n.setLang(ev.data.lang === 'zh' ? 'zh' : 'en'); });
+    })();
+  </script>
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    const REELS = [{ dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: true }];
+    const POIS = [{"id": "dolomites", "cat": "mountain", "lat": 46.51, "lon": 11.83, "thumb": "./assets_v19/pois/dolomites_t.webp", "full": "./assets_v6/flagship_dolomites_poster.webp", "enCat": "Climb & Ride", "zhCat": "雪山骑行", "enName": "Dolomites", "zhName": "多洛米蒂峰林", "enDesc": "Ride sunlit Alpine switchbacks flanked by soaring limestone towers.", "zhDesc": "沿白云石峭壁下的阳光盘山路破风骑行。", "meta": "46.51° N · 11.83° E", "card": "./assets_v6/flagship_dolomites_poster.webp"}, {"id": "everest", "cat": "mountain", "lat": 27.99, "lon": 86.93, "thumb": "./assets_v19/pois/everest_t.webp", "full": "./assets_v6/v16_everest_ladder_poster.webp", "video": "./assets_v6/v16_everest_ladder_8s_1080p.mp4", "enCat": "Climb", "zhCat": "极境攀登", "enName": "Mount Everest", "zhName": "珠穆朗玛峰", "enDesc": "Step across crevasse ladders on the real Khumbu Icefall route.", "zhDesc": "跨越昆布冰瀑悬空铝梯，沿南坡直攀世界之巅。", "meta": "27.99° N · 86.93° E · 8,848 M", "card": "./assets_v6/v16_everest_ladder_poster.webp"}, {"id": "orcas", "cat": "ocean", "lat": 70.03, "lon": 20.97, "thumb": "./assets_v19/pois/orcas_t.webp", "full": "./assets_v6/v16_orca_swim_poster.webp", "video": "./assets_v6/v16_orca_swim_8s_1080p.mp4", "enCat": "Dive", "zhCat": "海洋深潜", "enName": "Skjervøy Fjord", "zhName": "挪威虎鲸峡湾", "enDesc": "Freedive under winter polar light beside wild Norwegian orcas.", "zhDesc": "在极地冬日阳光碎影下，与野生虎鲸并肩潜游。", "meta": "70.03° N · 20.97° E", "card": "./assets_v6/v16_orca_swim_poster.webp"}, {"id": "maldives", "cat": "ocean", "lat": 5.73, "lon": 73.41, "thumb": "./assets_v19/pois/maldives_t.webp", "full": "./assets_v6/hero_maldives_lagoon_poster.webp", "enCat": "Lagoon", "zhCat": "海岛漫游", "enName": "Soneva Jani", "zhName": "马尔代夫潟湖", "enDesc": "Glide over emerald sandbars and jump straight into coral reefs.", "zhDesc": "飞掠翡翠环礁与水上木屋，转身跃入珊瑚海。", "meta": "5.73° N · 73.41° E", "card": "./assets_v6/hero_maldives_lagoon_poster.webp"}, {"id": "matterhorn", "cat": "mountain", "lat": 45.98, "lon": 7.66, "thumb": "./assets_v19/pois/matterhorn_t.webp", "full": "./assets_v19/pois/matterhorn.webp", "enCat": "Alpine", "zhCat": "雪山倒影", "enName": "Matterhorn & Riffelsee", "zhName": "瑞士马特洪峰", "enDesc": "Watch golden alpenglow mirror across still Riffelsee alpine water.", "zhDesc": "在如镜的里费尔湖畔，仰望金色日照金山。", "meta": "45.98° N · 7.66° E · 4,478 M", "card": "./assets_v19/pois/matterhorn.webp"}, {"id": "fuji", "cat": "mountain", "lat": 35.36, "lon": 138.73, "thumb": "./assets_v19/pois/fuji_t.webp", "full": "./assets_v19/pois/fuji.webp", "enCat": "Summit", "zhCat": "云海火山", "enName": "Mount Fuji", "zhName": "日本富士山", "enDesc": "Rise above a sea of golden dawn clouds around the snow-crowned cone.", "zhDesc": "穿出金色黎明云海，亲临白雪覆盖的火山锥。", "meta": "35.36° N · 138.73° E · 3,776 M", "card": "./assets_v19/pois/fuji.webp"}, {"id": "roraima", "cat": "wonder", "lat": 5.14, "lon": -60.76, "thumb": "./assets_v19/pois/roraima_t.webp", "full": "./assets_v19/pois/roraima.webp", "enCat": "Tepui", "zhCat": "天空秘境", "enName": "Mount Roraima", "zhName": "南美罗赖马山", "enDesc": "Stand atop sheer sandstone cliffs piercing morning jungle clouds.", "zhDesc": "跃上垂直矗立云海之上的南美远古桌面山。", "meta": "5.14° N · 60.76° W", "card": "./assets_v19/pois/roraima.webp"}, {"id": "tahiti", "cat": "ocean", "lat": -17.86, "lon": -149.25, "thumb": "./assets_v19/pois/tahiti_t.webp", "full": "./assets_v19/pois/tahiti.webp", "enCat": "Ocean", "zhCat": "海浪峡谷", "enName": "Tahiti Teahupo'o", "zhName": "大溪地特阿胡波", "enDesc": "Face crystal curling Pacific swells framed by emerald volcanic peaks.", "zhDesc": "直面通透翡翠巨浪与云雾缭绕的热带火山峰。", "meta": "17.86° S · 149.25° W", "card": "./assets_v19/pois/tahiti.webp"}, {"id": "maasai", "cat": "wonder", "lat": -1.38, "lon": 35.02, "thumb": "./assets_v19/pois/maasai_t.webp", "full": "./assets_v19/pois/maasai.webp", "enCat": "Wildlife", "zhCat": "旷野奇观", "enName": "Maasai Mara", "zhName": "肯尼亚马赛马拉", "enDesc": "Hover at sunrise over the thunderous Mara River migration crossing.", "zhDesc": "黎明低空掠过马拉河，亲历壮阔生命大迁徙。", "meta": "1.38° S · 35.02° E", "card": "./assets_v19/pois/maasai.webp"}, {"id": "neptune", "cat": "ocean", "lat": -35.24, "lon": 136.07, "thumb": "./assets_v19/pois/neptune_t.webp", "full": "./assets_v19/pois/neptune.webp", "enCat": "Deep Sea", "zhCat": "远洋潜游", "enName": "Neptune Islands", "zhName": "澳洲海王星群岛", "enDesc": "Float beneath sunlit South Australian beams as great whites glide past.", "zhDesc": "潜入澄澈蓝海光柱之间，近观大白鲨优雅巡游。", "meta": "35.24° S · 136.07° E", "card": "./assets_v19/pois/neptune.webp"}, {"id": "antelope", "cat": "wonder", "lat": 36.86, "lon": -111.37, "thumb": "./assets_v19/pois/antelope_t.webp", "full": "./assets_v19/pois/antelope.webp", "enCat": "Canyon", "zhCat": "光影峡谷", "enName": "Upper Antelope Canyon", "zhName": "上羚羊峡谷", "enDesc": "Follow blazing vertical sunbeams through swirling amber sandstone.", "zhDesc": "穿行红砂岩波浪谷，追逐从天而降的金色光束。", "meta": "36.86° N · 111.37° W", "card": "./assets_v19/pois/antelope.webp"}, {"id": "shirakawago", "cat": "city", "lat": 36.26, "lon": 136.91, "thumb": "./assets_v19/pois/shirakawago_t.webp", "full": "./assets_v19/pois/shirakawago.webp", "enCat": "Village", "zhCat": "雪夜灯火", "enName": "Shirakawa-go", "zhName": "白川乡合掌造", "enDesc": "Walk quiet snowbound trails beneath warm-lit thatched gables at dusk.", "zhDesc": "踏入暮色蓝调里的皑皑雪村，看茅屋灯火初上。", "meta": "36.26° N · 136.91° E", "card": "./assets_v19/pois/shirakawago.webp"}, {"id": "coop", "cat": "mountain", "lat": 28.04, "lon": 86.99, "thumb": "./assets_v19/pois/coop_t.webp", "full": "./assets_v6/v16_friends_coop_poster.webp", "video": "./assets_v6/v16_friends_coop_8s_1080p.mp4", "enCat": "Together", "zhCat": "亲友同行", "enName": "Himalayan Ridge", "zhName": "喜马拉雅雪脊", "enDesc": "Bring real friends on mobile and pull each other up to the cloud sea.", "zhDesc": "拉上现实好友各自进场，在云海雪脊并肩登顶。", "meta": "28.04° N · 86.99° E", "card": "./assets_v6/v16_friends_coop_poster.webp"}, {"id": "kilimanjaro", "cat": "mountain", "lat": -3.08, "lon": 37.35, "thumb": "./assets_v19/pois/kilimanjaro_t.webp", "full": "./assets_v19/pois/kilimanjaro.webp", "enCat": "Summit", "zhCat": "赤道雪峰", "enName": "Mount Kilimanjaro", "zhName": "乞力马扎罗山", "enDesc": "Watch savanna mist clear beneath Africa's glowing equatorial glacier.", "zhDesc": "在东非草原晨雾与象群之上，仰望金色赤道雪顶。", "meta": "3.08° S · 37.35° E · 5,895 M", "card": "./assets_v19/pois/kilimanjaro.webp"}, {"id": "horseshoe", "cat": "wonder", "lat": 36.88, "lon": -111.51, "thumb": "./assets_v19/pois/horseshoe_t.webp", "full": "./assets_v19/pois/horseshoe.webp", "enCat": "Canyon", "zhCat": "旷野峡湾", "enName": "Horseshoe Bend", "zhName": "美国马蹄湾", "enDesc": "Soar above the emerald Colorado River bending through fiery stone.", "zhDesc": "俯瞰翡翠色科罗拉多河在赤红峡谷中划出弧线。", "meta": "36.88° N · 111.51° W", "card": "./assets_v19/pois/horseshoe.webp"}, {"id": "colosseum", "cat": "city", "lat": 41.89, "lon": 12.49, "thumb": "./assets_v19/pois/colosseum_t.webp", "full": "./assets_v19/pois/colosseum.webp", "enCat": "Heritage", "zhCat": "历史遗迹", "enName": "Rome Colosseum", "zhName": "罗马斗兽场", "enDesc": "Stroll tranquil twilight cobblestones before glowing ancient arches.", "zhDesc": "在暮蓝夜幕下漫步空旷石街，近观千年石拱。", "meta": "41.89° N · 12.49° E", "card": "./assets_v19/pois/colosseum.webp"}, {"id": "petra", "cat": "wonder", "lat": 30.32, "lon": 35.45, "thumb": "./assets_v19/pois/petra_t.webp", "full": "./assets_r3/petra_prism.webp", "enCat": "Wonder", "zhCat": "玫瑰古城", "enName": "Petra Treasury", "zhName": "约旦佩特拉", "enDesc": "Step out of the rose-sandstone gorge into glowing desert morning.", "zhDesc": "走出百米玫瑰砂岩峡谷，直面晨光照亮的古城。", "meta": "30.32° N · 35.45° E", "card": "./assets_r3/petra_prism.webp"}, {"id": "sipadan", "cat": "ocean", "lat": 4.12, "lon": 118.63, "thumb": "./assets_v19/pois/sipadan_t.webp", "full": "./assets_mocklife/sipadan.webp", "enCat": "Dive", "zhCat": "深蓝风暴", "enName": "Sipadan Vortex", "zhName": "诗巴丹梭鱼风暴", "enDesc": "Spin inside a cathedral swirl of silver barracudas beneath blue rays.", "zhDesc": "潜入数千条银色梭鱼围成的深蓝水下漩涡。", "meta": "4.12° N · 118.63° E", "card": "./assets_mocklife/sipadan.webp"}, {"id": "paris", "cat": "city", "lat": 48.86, "lon": 2.31, "thumb": "./assets_v19/pois/paris_t.webp", "full": "./assets_v19/pois/paris.webp", "enCat": "City", "zhCat": "暮色水岸", "enName": "Paris Seine", "zhName": "巴黎塞纳河畔", "enDesc": "Cross gilded Pont Alexandre III facing the rose-lit Eiffel silhouette.", "zhDesc": "漫步金色亚历山大三世桥，远眺晚霞中的铁塔。", "meta": "48.86° N · 2.31° E", "card": "./assets_v19/pois/paris.webp"}, {"id": "yosemite", "cat": "mountain", "lat": 37.72, "lon": -119.64, "thumb": "./assets_v19/pois/yosemite_t.webp", "full": "./assets_v19/pois/yosemite.webp", "enCat": "Valley", "zhCat": "花岗岩谷", "enName": "Yosemite El Capitan", "zhName": "优胜美地酋长岩", "enDesc": "Pause beside mirrored valley pines beneath amber granite monoliths.", "zhDesc": "在倒映松林的河谷边，仰望夕阳点燃的酋长岩。", "meta": "37.72° N · 119.64° W", "card": "./assets_v19/pois/yosemite.webp"}, {"id": "neko", "cat": "ocean", "lat": -64.0, "lon": -62.0, "thumb": "./assets_v19/pois/neko_t.webp", "full": "./assets_r3/glacier_monolith.webp", "enCat": "Polar", "zhCat": "极地冰湾", "enName": "Neko Harbour", "zhName": "南极尼科港", "enDesc": "Stand quietly before sculpted blue icebergs on mirror basalt seas.", "zhDesc": "站在如镜的南极玄武岩海湾，仰望静谧蓝冰山。", "meta": "64.00° S · 62.00° W", "card": "./assets_r3/glacier_monolith.webp"}, {"id": "torii", "cat": "city", "lat": 34.97, "lon": 135.77, "thumb": "./assets_v19/pois/torii_t.webp", "full": "./assets_v19/pois/torii.webp", "enCat": "Trail", "zhCat": "林间古道", "enName": "Senbon Torii", "zhName": "京都千本鸟居", "enDesc": "Walk quiet dawn sunbeams inside Kyoto's endless vermilion corridor.", "zhDesc": "穿过清晨阳光洒落的朱红鸟居隧道与古杉林。", "meta": "34.97° N · 135.77° E", "card": "./assets_v19/pois/torii.webp"}, {"id": "london", "cat": "city", "lat": 51.5, "lon": -0.08, "thumb": "./assets_v19/pois/london_t.webp", "full": "./assets_v19/pois/london.webp", "enCat": "City", "zhCat": "泰晤士暮色", "enName": "London Tower Bridge", "zhName": "伦敦塔桥仓库街", "enDesc": "Wander calm blue-hour riverfront views across glowing Gothic towers.", "zhDesc": "沿泰晤士河静赏暮色灯火点亮的哥特式双塔。", "meta": "51.50° N · 0.08° W", "card": "./assets_v19/pois/london.webp"}, {"id": "teide", "cat": "mountain", "lat": 28.27, "lon": -16.64, "thumb": "./assets_v19/pois/teide_t.webp", "full": "./assets_v19/pois/teide.webp", "enCat": "Volcano", "zhCat": "星空云海", "enName": "Mount Teide", "zhName": "西班牙泰德峰", "enDesc": "Watch first stars emerge over Atlantic cloud seas from volcanic ridges.", "zhDesc": "在大西洋银色云海之上，静看暮色火山与初星。", "meta": "28.27° N · 16.64° W · 3,715 M", "card": "./assets_v19/pois/teide.webp"}, {"id": "titanic", "cat": "ocean", "lat": 41.73, "lon": -49.95, "thumb": "./assets_v19/pois/titanic_t.webp", "full": "./assets_mocklife/titanic.webp", "enCat": "Abyss", "zhCat": "深海探秘", "enName": "RMS Titanic Wreck", "zhName": "泰坦尼克号深海", "enDesc": "Descend 3,800 m into North Atlantic darkness toward the storied bow.", "zhDesc": "下潜三千八百米幽蓝深海，探访传奇船首遗迹。", "meta": "41.73° N · 49.95° W · −3,800 M", "card": "./assets_mocklife/titanic.webp"}, {"id": "shenzhen", "cat": "city", "lat": 22.53, "lon": 114.06, "thumb": "./assets_v19/pois/shenzhen_t.webp", "full": "./assets_v19/pois/shenzhen.webp", "enCat": "Skyline", "zhCat": "都市天际", "enName": "Shenzhen Bay", "zhName": "深圳湾天际线", "enDesc": "Glide across sleek mirrored glass towers glowing at coastal dusk.", "zhDesc": "在华灯初上的深圳湾畔，掠过现代玻璃天际线。", "meta": "22.53° N · 114.06° E", "card": "./assets_v19/pois/shenzhen.webp"}, {"id": "berlin", "cat": "city", "lat": 52.52, "lon": 13.38, "thumb": "./assets_v19/pois/berlin_t.webp", "full": "./assets_v19/pois/berlin.webp", "enCat": "Heritage", "zhCat": "城市广场", "enName": "Brandenburg Gate", "zhName": "柏林勃兰登堡门", "enDesc": "Walk quiet sunrise granite across Europe's timeless neoclassical gate.", "zhDesc": "在金色晨曦中走进静谧开阔的柏林历史广场。", "meta": "52.52° N · 13.38° E", "card": "./assets_v19/pois/berlin.webp"}, {"id": "lofoten", "cat": "wonder", "lat": 69.51, "lon": 17.6, "thumb": "./assets_v19/pois/lofoten_t.webp", "full": "./assets_mocklife/lofoten.webp", "enCat": "Fjord", "zhCat": "极北峡湾", "enName": "Lofoten & Segla", "zhName": "挪威塞尼亚峡湾", "enDesc": "Wander coastal villages nestled below jagged Arctic granite peaks.", "zhDesc": "漫步北极圈内险峻花岗岩峰脚下的海岸渔村。", "meta": "69.51° N · 17.60° E", "card": "./assets_mocklife/lofoten.webp"}, {"id": "sf", "cat": "city", "lat": 37.8, "lon": -122.41, "thumb": "./assets_v19/pois/sf_t.webp", "full": "./assets_v19/pois/sf.webp", "enCat": "Coast", "zhCat": "湾区雾霭", "enName": "Coit Tower SF", "zhName": "旧金山科伊特塔", "enDesc": "Catch golden Bay Bridge sunlight drifting beneath Pacific sea fog.", "zhDesc": "在太平洋薄雾与金色夕阳里远望海湾大桥。", "meta": "37.80° N · 122.41° W", "card": "./assets_v19/pois/sf.webp"}, {"id": "kamakura", "cat": "city", "lat": 35.31, "lon": 139.5, "thumb": "./assets_v19/pois/kamakura_t.webp", "full": "./assets_v19/pois/kamakura.webp", "enCat": "Coast", "zhCat": "海岸铁道", "enName": "Kamakura Crossing", "zhName": "镰仓高校前道口", "enDesc": "Pause beside shimmering Sagami Bay as the green seaside tram rolls by.", "zhDesc": "听海浪拍岸，看复古电车驶过金色相模湾道口。", "meta": "35.31° N · 139.50° E", "card": "./assets_v19/pois/kamakura.webp"}, {"id": "gasadalur", "cat": "wonder", "lat": 62.11, "lon": -7.43, "thumb": "./assets_v19/pois/gasadalur_t.webp", "full": "./assets_mocklife/gasadalur.webp", "enCat": "Cliff", "zhCat": "入海瀑布", "enName": "Gásadalur", "zhName": "法罗加萨达鲁", "enDesc": "Stand on emerald cliffs watching a waterfall drop into the Atlantic.", "zhDesc": "伫立翠绿海崖边，看瀑布直落北大西洋。", "meta": "62.11° N · 7.43° W", "card": "./assets_mocklife/gasadalur.webp"}, {"id": "chamonix", "cat": "mountain", "lat": 45.92, "lon": 6.87, "thumb": "./assets_v19/pois/chamonix_t.webp", "full": "./assets_mocklife/chamonix.webp", "enCat": "Alpine", "zhCat": "阿尔卑斯", "enName": "Chamonix Mont Blanc", "zhName": "夏蒙尼勃朗峰", "enDesc": "Breathe crisp glacier air sweeping across high French Alpine meadows.", "zhDesc": "置身勃朗峰下，俯瞰冰川与绵延翠绿山谷。", "meta": "45.92° N · 6.87° E", "card": "./assets_mocklife/chamonix.webp"}, {"id": "dunhuang", "cat": "wonder", "lat": 40.09, "lon": 94.67, "thumb": "./assets_v19/pois/dunhuang_t.webp", "full": "./assets_mocklife/dunhuang.webp", "enCat": "Desert", "zhCat": "大漠孤烟", "enName": "Dunhuang Dunes", "zhName": "敦煌鸣沙山", "enDesc": "Trace Silk Road crests curving down around serene crescent oasis water.", "zhDesc": "沿丝路沙脊蜿蜒而行，遥望大漠月牙绿洲。", "meta": "40.09° N · 94.67° E", "card": "./assets_mocklife/dunhuang.webp"}, {"id": "hongkong", "cat": "city", "lat": 22.28, "lon": 114.15, "thumb": "./assets_v19/pois/hongkong_t.webp", "full": "./assets_mocklife/hongkong.webp", "enCat": "Night", "zhCat": "维港夜景", "enName": "Victoria Peak", "zhName": "香港太平山顶", "enDesc": "Look down over glittering harbor towers glowing deep into night.", "zhDesc": "立于太平山巅，俯瞰维多利亚港璀璨夜色。", "meta": "22.28° N · 114.15° E", "card": "./assets_mocklife/hongkong.webp"}, {"id": "kyoto", "cat": "city", "lat": 35.03, "lon": 135.77, "thumb": "./assets_v19/pois/kyoto_t.webp", "full": "./assets_mocklife/kyoto.webp", "enCat": "Garden", "zhCat": "古木庭院", "enName": "Kyoto Timber Paths", "zhName": "京都古寺庭院", "enDesc": "Slow down beneath sunlit cedar eaves and quiet white gravel paths.", "zhDesc": "在古朴木构飞檐与白砂松影间放慢脚步。", "meta": "35.03° N · 135.77° E", "card": "./assets_mocklife/kyoto.webp"}, {"id": "venice", "cat": "city", "lat": 45.44, "lon": 12.34, "thumb": "./assets_v19/pois/venice_t.webp", "full": "./assets_mocklife/venice.webp", "enCat": "Canal", "zhCat": "水城暮光", "enName": "Venice San Marco", "zhName": "威尼斯圣马可", "enDesc": "Stroll marble squares reflected in deep twilight Adriatic blue.", "zhDesc": "穿过暮色倒映的大理石广场与运河拱桥。", "meta": "45.44° N · 12.34° E", "card": "./assets_mocklife/venice.webp"}];
+    const EXTRA_PINS = [[54.84, 18.31], [36.01, 139.08], [33.85, 132.79], [35.3, 139.48], [46.58, 8.39], [37.02, -111.54], [34.05, -118.25], [-43.23, 171.72], [27.91, 108.69], [-37.87, 175.68], [34.65, 135.52], [35.66, 139.67], [35.69, 139.71], [34.48, 134.19], [-8.04, 114.44], [28.45, 121.9]];
+    /* ------------------------------------------------------------
+       1. Flush Top Bar + Scroll-Driven Brand Handoff
+       ------------------------------------------------------------ */
+    const nav = document.getElementById('site-nav');
+    const syncNav = () => {
+      const y = window.scrollY;
+      const dockAt = window.innerWidth <= 720 ? 220 : Math.min(window.innerHeight * 0.48, 420);
+      nav.classList.toggle('is-scrolled', y > 40);
+      nav.classList.toggle('is-brand-docked', y > dockAt);
+    };
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
+
+    /* ------------------------------------------------------------
+       2. Beat 1 — Native 1080p 8s Hero Cinema Controller + Pointer Specular Sheen
+       ------------------------------------------------------------ */
+    const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
+    const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
+    const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
+    const coordWrap = document.getElementById('hero-coord');
+    const coordText = document.getElementById('hero-coord-text');
+    const leadText = document.getElementById('hero-lead-text');
+    const coopPill = document.getElementById('coop-presence');
+    const heroEl = document.getElementById('hero');
+    const heroBrandSvg = document.getElementById('hero-brand-svg');
+    const climbEl = document.getElementById('climb');
+
+    if (heroBrandSvg && heroEl && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      let targetSheenX = 150;
+      let curSheenX = 150;
+      let sheenRaf = 0;
+      const tickSheen = () => {
+        curSheenX += (targetSheenX - curSheenX) * 0.08;
+        heroBrandSvg.style.setProperty('--sheen-x', `${curSheenX.toFixed(1)}px`);
+        if (Math.abs(targetSheenX - curSheenX) > 0.4) {
+          sheenRaf = window.requestAnimationFrame(tickSheen);
+        } else {
+          sheenRaf = 0;
+        }
+      };
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        targetSheenX = -90 + ((e.clientX - r.left) / Math.max(1, r.width)) * 620;
+        if (!sheenRaf) sheenRaf = window.requestAnimationFrame(tickSheen);
+      }, { passive: true });
+    }
+
+    let activeIdx = 0;
+    let heroVisible = true;
+    let climbVisible = false;
+    let reelActivatedAt = performance.now();
+    let dwellLoopsLeft = 0;
+    let swapTimer = null;
+
+    const safePlay = (video, rate) => {
+      if (!video) return;
+      if (rate) {
+        try { video.playbackRate = rate; } catch (_) {}
+      }
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const syncHeroCopy = (idx, animate) => {
+      const meta = REELS[idx] || REELS[0];
+      const copy = window.MockLifeI18n.getDict().hero.reels[idx] || window.MockLifeI18n.getDict().hero.reels[0];
+      if (coopPill) coopPill.classList.toggle('is-visible', Boolean(meta.showCoop));
+      if (!animate) {
+        if (coordText) coordText.textContent = copy.coord;
+        if (leadText) leadText.textContent = copy.lead;
+        return;
+      }
+      if (swapTimer) window.clearTimeout(swapTimer);
+      if (coordWrap) coordWrap.classList.add('is-swapping');
+      if (leadText) leadText.classList.add('is-swapping');
+      swapTimer = window.setTimeout(() => {
+        const freshCopy = window.MockLifeI18n.getDict().hero.reels[activeIdx] || copy;
+        if (coordText) coordText.textContent = freshCopy.coord;
+        if (leadText) leadText.textContent = freshCopy.lead;
+        if (coordWrap) coordWrap.classList.remove('is-swapping');
+        if (leadText) leadText.classList.remove('is-swapping');
+      }, 150);
+    };
+
+    const activateReel = (idx, isManual = false) => {
+      const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
+      const changed = nextIdx !== activeIdx;
+      activeIdx = nextIdx;
+      reelActivatedAt = performance.now();
+      dwellLoopsLeft = isManual ? 1 : 0;
+
+      reelVideos.forEach((v, i) => {
+        const on = i === nextIdx;
+        v.classList.toggle('is-active', on);
+        if (on) {
+          try { v.currentTime = 0; } catch (_) {}
+          if (heroVisible) safePlay(v, REELS[nextIdx].rate || 1.0);
+        } else {
+          window.setTimeout(() => {
+            if (activeIdx !== i) v.pause();
+          }, 620);
+        }
+      });
+
+      const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
+      if (upcoming && upcoming.preload !== 'auto') upcoming.preload = 'auto';
+
+      reelButtons.forEach((btn, i) => {
+        const on = i === nextIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      reelFills.forEach((fill) => {
+        fill.style.transform = 'scaleX(0)';
+      });
+
+      syncHeroCopy(nextIdx, changed);
+    };
+
+    window.addEventListener('mocklife:langchange', () => {
+      syncHeroCopy(activeIdx, false);
+    });
+
+    const advanceOrDwell = () => {
+      if (dwellLoopsLeft > 0) {
+        dwellLoopsLeft -= 1;
+        const vid = reelVideos[activeIdx];
+        if (vid) {
+          try { vid.currentTime = 0; } catch (_) {}
+          safePlay(vid, REELS[activeIdx].rate || 1.0);
+        }
+        reelActivatedAt = performance.now();
+        return;
+      }
+      activateReel(activeIdx + 1, false);
+    };
+
+    reelButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-select-reel'));
+        if (!Number.isNaN(target)) activateReel(target, true);
+      });
+    });
+
+    reelVideos.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === activeIdx && heroVisible) advanceOrDwell();
+      });
+    });
+
+    const tickHero = (now) => {
+      if (heroVisible) {
+        const vid = reelVideos[activeIdx];
+        const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
+          ? vid.duration
+          : REELS[activeIdx].dur;
+        let ratio = 0;
+        if (vid && !vid.paused && vid.readyState >= 2) {
+          ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
+          if (vid.currentTime >= dur - 0.55) advanceOrDwell();
+        } else if (vid && (vid.error || (now - reelActivatedAt) > 3500)) {
+          /* Fallback timer ONLY if autoplay blocked (Low Power Mode) or load error */
+          const elapsed = (now - reelActivatedAt - 3500) / 1000;
+          ratio = Math.min(1, Math.max(0, elapsed / dur));
+          if (ratio >= 1) advanceOrDwell();
+        }
+        if (reelFills[activeIdx]) {
+          reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      }
+      window.requestAnimationFrame(tickHero);
+    };
+
+    activateReel(0, false);
+    window.requestAnimationFrame(tickHero);
+
+    if ('IntersectionObserver' in window && heroEl) {
+      new IntersectionObserver((es) => {
+        heroVisible = es[0].isIntersecting;
+        if (heroVisible) safePlay(reelVideos[activeIdx], 1.0);
+        else reelVideos.forEach((v) => v.pause());
+      }, { threshold: 0.12 }).observe(heroEl);
+    }
+
+    const ORBIT_MODE = 'panoramic';
+    (function initV20Globe() {
+      const stage = document.getElementById('globe-stage');
+      const canvas = document.getElementById('globe-gl');
+      if (!stage || !canvas) return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.06;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 140);
+
+      // Soft starfield behind planet
+      const sCount = 520;
+      const sPos = new Float32Array(sCount * 3);
+      for (let i = 0; i < sCount; i++) {
+        const r = 26 + Math.random() * 24;
+        const th = Math.random() * Math.PI * 2;
+        const ph = Math.acos(2 * Math.random() - 1);
+        sPos[i*3] = r * Math.sin(ph) * Math.cos(th);
+        sPos[i*3+1] = r * Math.cos(ph);
+        sPos[i*3+2] = -Math.abs(r * Math.sin(ph) * Math.sin(th)) - 5;
+      }
+      const sGeo = new THREE.BufferGeometry();
+      sGeo.setAttribute('position', new THREE.BufferAttribute(sPos, 3));
+      const dC = document.createElement('canvas'); dC.width = 16; dC.height = 16;
+      const dX = dC.getContext('2d');
+      const dG = dX.createRadialGradient(8,8,0,8,8,8);
+      dG.addColorStop(0,'rgba(235,245,255,1)'); dG.addColorStop(0.5,'rgba(186,220,255,0.4)'); dG.addColorStop(1,'rgba(186,220,255,0)');
+      dX.fillStyle = dG; dX.fillRect(0,0,16,16);
+      scene.add(new THREE.Points(sGeo, new THREE.PointsMaterial({
+        map: new THREE.CanvasTexture(dC), color: 0xeaf2ff, size: 2.2, sizeAttenuation: false,
+        transparent: true, opacity: 0.48, depthWrite: false
+      })));
+
+      // ============================================================
+      // UPGRADED 3D NASA EARTH — Custom Day/Night Terminator GLSL
+      // Masks city lights strictly to night side + ocean sun glint!
+      // ============================================================
+      const EARTH_R = 2.02;
+      const earthRoot = new THREE.Group();
+      scene.add(earthRoot);
+      const latGroup = new THREE.Group();
+      earthRoot.add(latGroup);
+      const lonGroup = new THREE.Group();
+      latGroup.add(lonGroup);
+
+      const tLoader = new THREE.TextureLoader();
+      const dayTex = tLoader.load('./assets_v19/earth/earth_day.jpg'); dayTex.colorSpace = THREE.SRGBColorSpace;
+      const lightsTex = tLoader.load('./assets_v19/earth/earth_lights.jpg'); lightsTex.colorSpace = THREE.SRGBColorSpace;
+      const specTex = tLoader.load('./assets_v19/earth/earth_spec.jpg');
+      const cloudTex = tLoader.load('./assets_v19/earth/earth_clouds.png');
+
+      const sunDir = new THREE.Vector3(0.58, 0.38, 0.72).normalize();
+      const earthMat = new THREE.ShaderMaterial({
+        uniforms: {
+          uDay: { value: dayTex },
+          uNight: { value: lightsTex },
+          uSpec: { value: specTex },
+          uSun: { value: sunDir },
+          uTime: { value: 0 }
+        },
+        vertexShader: `
+          varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+          void main() {
+            vUv = uv;
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vPosW = wp.xyz;
+            vNormalW = normalize(mat3(modelMatrix) * normal);
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }`,
+        fragmentShader: `
+          precision highp float;
+          uniform sampler2D uDay; uniform sampler2D uNight; uniform sampler2D uSpec; uniform vec3 uSun;
+          varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+          void main() {
+            vec3 N = normalize(vNormalW);
+            vec3 V = normalize(cameraPosition - vPosW);
+            vec3 L = normalize(uSun);
+            float ndl = dot(N, L);
+            float dayAmt = smoothstep(-0.18, 0.28, ndl);
+            vec3 dayCol = texture2D(uDay, vUv).rgb;
+            vec3 nightCol = texture2D(uNight, vUv).rgb * vec3(1.18, 0.92, 0.62) * 1.45;
+            float nightMask = smoothstep(0.14, -0.24, ndl);
+            float specMask = texture2D(uSpec, vUv).r;
+            vec3 H = normalize(L + V);
+            float oceanGlint = pow(max(dot(N, H), 0.0), 82.0) * specMask * 0.34 * dayAmt;
+            // Subtle cool-amber horizon terminator instead of harsh rusty brown
+            float twilight = exp(-pow(ndl * 5.4, 2.0)) * 0.09;
+            vec3 col = dayCol * (0.20 + 0.96 * dayAmt) + nightCol * nightMask * 0.85 + vec3(0.62, 0.86, 1.0) * oceanGlint + vec3(0.42, 0.68, 1.0) * twilight * specMask;
+            float rim = pow(clamp(1.0 - max(dot(N, V), 0.0), 0.0, 1.0), 3.8);
+            col += vec3(0.20, 0.58, 1.0) * rim * (0.30 + 0.36 * dayAmt);
+            gl_FragColor = vec4(col, 1.0);
+          }`
+      });
+      lonGroup.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 64, 48), earthMat));
+
+      const cloudMat = new THREE.MeshBasicMaterial({
+        map: cloudTex, transparent: true, opacity: 0.48, depthWrite: false, color: 0xebf4ff
+      });
+      const cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R + 0.036, 56, 40), cloudMat);
+      lonGroup.add(cloudMesh);
+
+      const atmoMat = new THREE.ShaderMaterial({
+        uniforms: { uGlow: { value: 1.0 } },
+        vertexShader: `
+          varying vec3 vNormal; varying vec3 vView;
+          void main() {
+            vec4 mv = modelViewMatrix * vec4(position, 1.0);
+            vNormal = normalize(normalMatrix * normal);
+            vView = normalize(-mv.xyz);
+            gl_Position = projectionMatrix * mv;
+          }`,
+        fragmentShader: `
+          uniform float uGlow; varying vec3 vNormal; varying vec3 vView;
+          void main() {
+            float d = max(dot(-vNormal, vView), 0.0);
+            float halo = pow(smoothstep(0.04, 0.72, d), 3.1);
+            vec3 col = mix(vec3(0.08, 0.36, 0.92), vec3(0.45, 0.82, 1.0), halo);
+            gl_FragColor = vec4(col, halo * 0.56 * uGlow);
+          }`,
+        side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
+      });
+      earthRoot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.24, 56, 40), atmoMat));
+
+      function latLonToVec3(latDeg, lonDeg, r) {
+        const phi = (90 - latDeg) * (Math.PI / 180);
+        const theta = (lonDeg + 180) * (Math.PI / 180);
+        return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+      }
+
+      // Ambient constellation pins for remaining 16 MockLife scenes (= 52+ total)
+      EXTRA_PINS.forEach(([la, lo]) => {
+        const dot = new THREE.Mesh(
+          new THREE.SphereGeometry(0.017, 8, 8),
+          new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 })
+        );
+        dot.position.copy(latLonToVec3(la, lo, EARTH_R + 0.016));
+        lonGroup.add(dot);
+      });
+
+      const pinMeshes = [];
+      const activeRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.052, 0.082, 32),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.96, depthWrite: false })
+      );
+      lonGroup.add(activeRing);
+
+      const hitGeo = new THREE.SphereGeometry(0.13, 10, 10);
+      const pinGeo = new THREE.SphereGeometry(0.028, 10, 10);
+      POIS.forEach((p, idx) => {
+        const pos = latLonToVec3(p.lat, p.lon, EARTH_R + 0.015);
+        const n = pos.clone().normalize();
+        const col = p.video ? 0x5eead4 : 0xbae6fd;
+        const bead = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({ color: col }));
+        bead.position.copy(pos);
+        lonGroup.add(bead);
+        const hit = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.copy(pos); hit.userData = { poiIdx: idx, type: 'pin' };
+        lonGroup.add(hit);
+        pinMeshes.push({ bead, hit, pos, n });
+      });
+
+      // Optional sculpted brushed-titanium Astrolabe / Gyroscope rings
+      const gimbalGroup = new THREE.Group();
+      earthRoot.add(gimbalGroup);
+      const gimbals = [];
+      if (ORBIT_MODE === 'astrolabe') {
+        const specs = [
+          [2.54, 0.020, 0.44, 0.0, -0.34, 0.78, 0xe2e8f0],
+          [2.94, 0.014, -0.62, 0.48, 0.56, 0.52, 0xbae6fd],
+          [3.36, 0.010, 1.06, -0.26, 0.20, 0.34, 0x94a3b8]
+        ];
+        specs.forEach(([r, tube, rx, ry, rz, op, col]) => {
+          const m = new THREE.Mesh(
+            new THREE.TorusGeometry(r, tube, 12, 160),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op })
+          );
+          m.rotation.set(rx, ry, rz);
+          gimbalGroup.add(m);
+          gimbals.push(m);
+        });
+      } else if (ORBIT_MODE === 'panoramic') {
+        // Subtle Apple Watch / TE horological hairline rings cradling Earth!
+        const specs = [
+          [2.42, 0.0085, 0.52, 0.14, -0.34, 0.32, 0xdbeafe],
+          [2.78, 0.006, -0.58, 0.32, 0.44, 0.18, 0x7dd3fc]
+        ];
+        specs.forEach(([r, tube, rx, ry, rz, op, col]) => {
+          const m = new THREE.Mesh(
+            new THREE.TorusGeometry(r, tube, 10, 160),
+            new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op })
+          );
+          m.rotation.set(rx, ry, rz);
+          gimbalGroup.add(m);
+          gimbals.push(m);
+        });
+      }
+
+      // Sculptural orbit track + BIG crisp card slots (streaming all 36 destinations seamlessly!)
+      const beltGroup = new THREE.Group();
+      scene.add(beltGroup);
+
+      // Refined hairline orbital trajectory arc + 3 tiny travelling photon glints (no bulky pearl blobs!)
+      const tetherMat = new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.42 });
+      const tetherGeo = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]);
+      const tetherLine = new THREE.Line(tetherGeo, tetherMat);
+      scene.add(tetherLine);
+      const TP_COUNT = 3;
+      const tpPos = new Float32Array(TP_COUNT * 3);
+      const tpGeo = new THREE.BufferGeometry();
+      tpGeo.setAttribute('position', new THREE.BufferAttribute(tpPos, 3));
+      const tpDotC = document.createElement('canvas'); tpDotC.width = 24; tpDotC.height = 24;
+      const tpX = tpDotC.getContext('2d');
+      const tpG = tpX.createRadialGradient(12,12,0,12,12,12);
+      tpG.addColorStop(0,'rgba(255,255,255,1)'); tpG.addColorStop(0.35,'rgba(125,211,252,0.85)'); tpG.addColorStop(1,'rgba(56,189,248,0)');
+      tpX.fillStyle = tpG; tpX.fillRect(0,0,24,24);
+      const tetherDots = new THREE.Points(tpGeo, new THREE.PointsMaterial({
+        map: new THREE.CanvasTexture(tpDotC), color: 0xe0f2fe, size: 6.0, sizeAttenuation: false,
+        transparent: true, opacity: 0.90, blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      scene.add(tetherDots);
+      const pinHalo = new THREE.Mesh(
+        new THREE.SphereGeometry(0.064, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
+      );
+      lonGroup.add(pinHalo);
+
+      function makeCurvedCard(w, h, r, flat=false) {
+        const g = new THREE.PlaneGeometry(w, h, 18, 6);
+        if (!flat) {
+          const pos = g.attributes.position;
+          for (let i = 0; i < pos.count; i++) {
+            const x = pos.getX(i);
+            const th = x / r;
+            pos.setX(i, Math.sin(th) * r);
+            pos.setZ(i, Math.cos(th) * r - r);
+          }
+          g.computeVertexNormals();
+        }
+        return g;
+      }
+
+      // Parametrics per edition (refined after 2-agent blind review!)
+      let SLOT_COUNT = 8, cardGeo, trackLine = null;
+      if (ORBIT_MODE === 'mobius') {
+        SLOT_COUNT = 8;
+        beltGroup.rotation.x = 0.14;
+        cardGeo = makeCurvedCard(2.26, 1.27, 7.0, true);
+        // Sculptural glowing cyan-silver ∞ ribbon offset cleanly BEHIND photos (ZERO Z-clipping!)
+        const ribPts = [];
+        for (let i = 0; i <= 240; i++) {
+          const a = (i / 240) * Math.PI * 2;
+          const d = 1 + Math.sin(a) * Math.sin(a);
+          ribPts.push(new THREE.Vector3(6.85 * Math.cos(a) / d, -1.25 + 2.65 * Math.sin(a) * Math.cos(a) / d, 2.30 * Math.sin(a) - 0.72));
+        }
+        const ribbonGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ribPts, true), 240, 0.042, 8, true);
+        trackLine = new THREE.Mesh(ribbonGeo, new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false }));
+        beltGroup.add(trackLine);
+        const ribPts2 = ribPts.map((v, i) => {
+          const a = (i / 240) * Math.PI * 2;
+          return v.clone().add(new THREE.Vector3(0, Math.sin(a * 0.5) * 0.20, Math.cos(a * 0.5) * 0.14));
+        });
+        beltGroup.add(new THREE.Mesh(
+          new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ribPts2, true), 240, 0.016, 6, true),
+          new THREE.MeshBasicMaterial({ color: 0xe0f2fe, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false })
+        ));
+      } else if (ORBIT_MODE === 'panoramic') {
+        SLOT_COUNT = 10;
+        beltGroup.position.y = -0.92;
+        beltGroup.rotation.x = 0.075;
+        cardGeo = makeCurvedCard(2.74, 1.54, 6.2, false);
+        const pts = [];
+        for (let i = 0; i <= 160; i++) {
+          const a = (i / 160) * Math.PI * 2;
+          pts.push(new THREE.Vector3(Math.cos(a) * 6.2, -0.84, Math.sin(a) * 6.2));
+        }
+        beltGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.28 })));
+      } else {
+        // Astrolabe: clean centered slightly tilted horological ring (zero bottom-right pileup!)
+        SLOT_COUNT = 8;
+        beltGroup.position.set(0, -1.04, 0);
+        beltGroup.rotation.set(0.11, 0, -0.055);
+        cardGeo = makeCurvedCard(2.42, 1.36, 6.2, true);
+        const pts = [];
+        for (let i = 0; i <= 160; i++) {
+          const a = (i / 160) * Math.PI * 2;
+          pts.push(new THREE.Vector3(5.9 * Math.cos(a), 0, 4.1 * Math.sin(a)));
+        }
+        beltGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.36 })));
+      }
+
+      // Preload lightweight crisp textures lazily into cache (36 destinations stream cleanly across slots!)
+      const texCache = new Map();
+      const getTex = (idx) => {
+        if (!texCache.has(idx)) {
+          const t = tLoader.load(POIS[idx].card);
+          t.colorSpace = THREE.SRGBColorSpace;
+          texCache.set(idx, t);
+        }
+        return texCache.get(idx);
+      };
+      // Pre-warm first 12 immediately so frame 1 is razor sharp
+      for (let i = 0; i < Math.min(12, POIS.length); i++) getTex(i);
+
+      const slots = [];
+      for (let s = 0; s < SLOT_COUNT; s++) {
+        const mat = new THREE.ShaderMaterial({
+          uniforms: {
+            uTex: { value: getTex(s % POIS.length) },
+            uFocus: { value: s === 0 ? 1 : 0 },
+            uAlpha: { value: 1.0 },
+            uDim: { value: 1.0 }
+          },
+          transparent: true, side: THREE.DoubleSide,
+          vertexShader: `
+            uniform float uFocus; varying vec2 vUv;
+            void main() {
+              vUv = uv; vec3 pos = position;
+              pos.z += uFocus * 0.25;
+              gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
+            }`,
+          fragmentShader: `
+            precision highp float; uniform sampler2D uTex; uniform float uFocus; uniform float uAlpha; uniform float uDim; varying vec2 vUv;
+            void main() {
+              vec3 col = texture2D(uTex, vUv).rgb * mix(0.80, 1.08, uFocus) * uDim;
+              vec2 b = min(vUv, 1.0 - vUv);
+              float border = 1.0 - smoothstep(0.004, 0.011, min(b.x, b.y * 1.78));
+              col += mix(vec3(0.48, 0.78, 1.0), vec3(1.0), uFocus) * border * mix(0.16, 0.50, uFocus);
+              gl_FragColor = vec4(col, mix(0.95, 1.0, uFocus) * uAlpha);
+            }`
+        });
+        const m = new THREE.Mesh(cardGeo, mat);
+        m.userData = { slotIdx: s, poiIdx: s % POIS.length, type: 'card' };
+        beltGroup.add(m);
+        slots.push(m);
+      }
+
+      // State & Virtual Sliding Deck over all 36 destinations!
+      let activeList = POIS.map((_, i) => i);
+      let cursor = 0; // continuous floating index into activeList (snaps to int on select!)
+      let targetCursor = 0;
+      let focusSlotPos = 0;
+      let focusIdx = activeList[0];
+      let autoSpin = true;
+      let curLat = 26, curLon = POIS[0].lon;
+      let targetLat = 26, targetLon = POIS[0].lon;
+      let diving = false, diveOpen = false, diveT = 0, diveDir = 0;
+      let visible = true;
+
+      const wrapIdx = (k) => ((k % activeList.length) + activeList.length) % activeList.length;
+
+      const syncSlotsToDeck = () => {
+        const cInt = Math.round(cursor);
+        const half = Math.floor(SLOT_COUNT / 2);
+        slots.forEach((m, s) => {
+          let rel = s - (((cInt % SLOT_COUNT) + SLOT_COUNT) % SLOT_COUNT);
+          if (rel > half) rel -= SLOT_COUNT;
+          if (rel < -half) rel += SLOT_COUNT;
+          const poiIdx = activeList[wrapIdx(cInt + rel)];
+          if (m.userData.poiIdx !== poiIdx) {
+            m.userData.poiIdx = poiIdx;
+            m.material.uniforms.uTex.value = getTex(poiIdx);
+          }
+        });
+      };
+
+      const syncEarthToPoi = (idx) => {
+        const p = POIS[idx];
+        targetLat = Math.max(-42, Math.min(34, p.lat * 0.72));
+        let dLon = p.lon - curLon;
+        while (dLon > 180) dLon -= 360;
+        while (dLon < -180) dLon += 360;
+        targetLon = curLon + dLon;
+        const pm = pinMeshes[idx];
+        activeRing.position.copy(pm.pos.clone().multiplyScalar(1.010));
+        activeRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), pm.n);
+        pinHalo.position.copy(pm.pos.clone().multiplyScalar(1.022));
+      };
+
+      const syncUI = () => {
+        const p = POIS[focusIdx];
+        const zh = window.MockLifeI18n.getLang() === 'zh';
+        const deckPos = activeList.indexOf(focusIdx);
+        document.getElementById('gf-idx').textContent = `${String(deckPos + 1).padStart(2, '0')} / ${String(activeList.length).padStart(2, '0')}`;
+        document.getElementById('gf-cat').textContent = zh ? p.zhCat : p.enCat;
+        document.getElementById('gf-title').textContent = zh ? p.zhName : p.enName;
+        document.getElementById('gf-desc').textContent = zh ? p.zhDesc : p.enDesc;
+        document.getElementById('gf-video').hidden = !p.video;
+        const sb = document.getElementById('g-spin');
+        if (sb) sb.textContent = autoSpin ? (zh ? '暂停巡航' : 'Pause') : (zh ? '继续巡航' : 'Auto Spin');
+      };
+
+      const jumpToPoi = (poiIdx) => {
+        const targetPos = activeList.indexOf(poiIdx);
+        if (targetPos < 0) return;
+        const curPos = wrapIdx(Math.round(targetCursor));
+        let delta = targetPos - curPos;
+        if (delta > activeList.length / 2) delta -= activeList.length;
+        if (delta < -activeList.length / 2) delta += activeList.length;
+        targetCursor += delta;
+        focusIdx = poiIdx;
+        syncEarthToPoi(poiIdx);
+        syncUI();
+      };
+
+      const step = (delta) => {
+        autoSpin = false;
+        targetCursor = Math.round(targetCursor) + delta;
+        focusIdx = activeList[wrapIdx(Math.round(targetCursor))];
+        syncEarthToPoi(focusIdx);
+        syncUI();
+      };
+
+      document.getElementById('g-prev').addEventListener('click', () => step(-1));
+      document.getElementById('g-next').addEventListener('click', () => step(1));
+      document.getElementById('g-spin').addEventListener('click', () => { autoSpin = !autoSpin; syncUI(); });
+
+      document.querySelectorAll('#filter-pills .fpill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          document.querySelectorAll('#filter-pills .fpill').forEach((b) => b.classList.toggle('is-active', b === btn));
+          activeList = cat === 'all' ? POIS.map((_, i) => i) : POIS.map((p, i) => p.cat === cat ? i : -1).filter((i) => i >= 0);
+          cursor = 0; targetCursor = 0; focusIdx = activeList[0];
+          pinMeshes.forEach((pm, idx) => { const on = activeList.includes(idx); pm.bead.visible = on; pm.hit.visible = on; });
+          slots.forEach((m, s) => {
+            const pi = activeList[wrapIdx(s)];
+            m.userData.poiIdx = pi; m.material.uniforms.uTex.value = getTex(pi);
+          });
+          syncEarthToPoi(focusIdx); syncUI();
+        });
+      });
+
+      // ============================================================
+      // REAL-TIME WEBGL GLSL MULTI-LAYER VOLUMETRIC CUMULUS CLOUD-DIVE
+      // Zero polar p/r singularity! Pure domain-warped 3D FBM parallax!
+      // ============================================================
+      const cloudOverlay = document.getElementById('cloud-overlay');
+      const cloudCanvas = document.getElementById('cloud-canvas');
+      const cRenderer = new THREE.WebGLRenderer({ canvas: cloudCanvas, alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'high-performance' });
+      cRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      const cScene = new THREE.Scene();
+      const cCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const cloudTexDive = tLoader.load('./assets_v20/cloud_deck.webp');
+      cloudTexDive.colorSpace = THREE.SRGBColorSpace;
+      cloudTexDive.wrapS = THREE.MirroredRepeatWrapping;
+      cloudTexDive.wrapT = THREE.MirroredRepeatWrapping;
+      const cloudMatGL = new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: {
+          uCloud: { value: cloudTexDive },
+          uTime: { value: 0 },
+          uAsp: { value: 1.6 },
+          uDive: { value: 0 },
+          uDensity: { value: 0 },
+          uAperture: { value: 0.0 },
+          uBreak: { value: 0 }
+        },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: `
+          precision highp float;
+          uniform sampler2D uCloud;
+          uniform float uTime; uniform float uAsp; uniform float uDive;
+          uniform float uDensity; uniform float uAperture; uniform float uBreak;
+          varying vec2 vUv;
+
+          void main() {
+            vec2 p = (vUv - 0.5) * vec2(uAsp, 1.0);
+            float r = length(p);
+            float t = uDive;
+
+            // 2 photoreal cumulus decks rushing past the lens (exponential zoom + slight parallax!)
+            vec2 baseUv = (vUv - 0.5);
+            vec2 uvFar  = baseUv * mix(1.06, 0.54, t) + vec2(0.5 + uTime * 0.004, 0.5 - t * 0.02);
+            vec2 uvNear = (baseUv * mix(0.84, 0.30, t)) * mat2(0.985, 0.17, -0.17, 0.985) + vec2(0.52 - uTime * 0.006, 0.48 + t * 0.03);
+
+            vec3 cFar  = texture2D(uCloud, uvFar).rgb;
+            vec3 cNear = texture2D(uCloud, uvNear).rgb;
+            float lFar  = dot(cFar, vec3(0.299, 0.587, 0.114));
+            float lNear = dot(cNear, vec3(0.299, 0.587, 0.114));
+
+            // Blend deep sky shadows with rushing foreground sunlit cumulus billows
+            vec3 col = mix(cFar, cNear, smoothstep(0.32, 0.88, lNear) * 0.72 + 0.18 * t);
+
+            // Warm golden sunlit forward-scattering breakthrough near the dive axis
+            float sunBloom = exp(-r * r * mix(3.4, 1.35, uBreak));
+            col = mix(col, vec3(1.0, 0.97, 0.90), sunBloom * uBreak * 0.42);
+            col *= mix(0.96, 1.12, uBreak * 0.65);
+
+            // Organic luma-warped central dive aperture parting real clouds outward!
+            float wobble = (lNear - 0.5) * 0.24;
+            float hole = uAperture <= 0.001 ? 1.0 : smoothstep(uAperture - 0.18, uAperture + 0.32, r + wobble);
+            // Smooth entry from cloud wisps to solid sunlit cloud bank at peak pierce!
+            float entryCov = mix(smoothstep(0.28, 0.78, max(lFar, lNear)), 1.0, smoothstep(0.18, 0.54, t));
+            float alpha = clamp(uDensity * hole * entryCov, 0.0, 1.0);
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), alpha);
+          }`
+      });
+      cScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudMatGL));
+
+      const resizeCloud = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        cRenderer.setSize(w, h, false);
+        cloudMatGL.uniforms.uAsp.value = w / Math.max(1, h);
+      };
+      resizeCloud();
+      window.addEventListener('resize', resizeCloud, { passive: true });
+
+      const diveView = document.getElementById('dive-view');
+      const dvImg = document.getElementById('dv-img');
+      const dvVid = document.getElementById('dv-vid');
+
+      const fillDiveCard = (idx) => {
+        const p = POIS[idx];
+        const zh = window.MockLifeI18n.getLang() === 'zh';
+        document.getElementById('dv-cat').textContent = zh ? p.zhCat : p.enCat;
+        document.getElementById('dv-meta').textContent = p.meta;
+        document.getElementById('dv-title').textContent = zh ? p.zhName : p.enName;
+        document.getElementById('dv-desc').textContent = zh ? p.zhDesc : p.enDesc;
+        document.getElementById('dv-live').hidden = !p.video;
+        dvImg.src = p.full;
+        if (p.video) { dvVid.poster = p.full; dvVid.src = p.video; dvVid.hidden = false; dvVid.play().catch(() => {}); }
+        else { dvVid.pause(); dvVid.removeAttribute('src'); dvVid.hidden = true; }
+      };
+
+      const launchDive = (idx) => {
+        if (diving) return;
+        autoSpin = false;
+        jumpToPoi(idx);
+        fillDiveCard(idx);
+        diving = true; diveDir = 1; diveT = 0;
+        stage.classList.add('is-diving');
+        document.body.classList.add('is-diving');
+        cloudOverlay.classList.add('is-active');
+        syncUI();
+      };
+
+      const exitDive = () => {
+        if (!diveOpen && !diving) return;
+        diveDir = -1; diving = true; diveT = 0;
+        cloudOverlay.classList.add('is-active');
+      };
+
+      document.getElementById('g-dive').addEventListener('click', () => launchDive(focusIdx));
+      document.getElementById('dv-back').addEventListener('click', exitDive);
+      document.getElementById('dv-cta').addEventListener('click', exitDive);
+      document.getElementById('dv-prev').addEventListener('click', () => { step(-1); fillDiveCard(focusIdx); });
+      document.getElementById('dv-next').addEventListener('click', () => { step(1); fillDiveCard(focusIdx); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && diveOpen) exitDive(); });
+      window.addEventListener('mocklife:langchange', () => { syncUI(); if (diveOpen) fillDiveCard(focusIdx); });
+
+      // Pointer drag & intuitive click rule: side card/pin -> center; hero card -> cloud-dive!
+      const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+      let dragging = false, lastX = 0, lastY = 0, moved = 0;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (diving || diveOpen) return;
+        dragging = true; lastX = e.clientX; lastY = e.clientY; moved = 0;
+        canvas.setPointerCapture?.(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX; lastY = e.clientY; moved += Math.hypot(dx, dy);
+        if (moved > 5) autoSpin = false;
+        targetCursor -= dx * 0.0085;
+        targetLon += dx * 0.24;
+        targetLat = Math.max(-52, Math.min(44, targetLat + dy * 0.16));
+      });
+      canvas.addEventListener('pointerup', (e) => {
+        dragging = false;
+        if (moved < 7 && !diving && !diveOpen) {
+          const r = canvas.getBoundingClientRect();
+          ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1;
+          ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
+          ray.setFromCamera(ptr, camera);
+          const visPins = pinMeshes.filter((pm) => pm.hit.visible).map((pm) => pm.hit);
+          const hits = ray.intersectObjects([...visPins, ...slots], false);
+          if (hits.length) {
+            const obj = hits[0].object;
+            const pid = obj.userData.poiIdx;
+            if (typeof pid === 'number') {
+              if (obj.userData.type === 'pin' || pid === focusIdx) launchDive(pid);
+              else { autoSpin = false; jumpToPoi(pid); }
+            }
+          }
+        }
+      });
+
+      let baseCamZ = 13.6, baseCamY = 0.72, baseLookX = 0, baseLookY = -0.18, isMob = false;
+      const resize = () => {
+        const w = stage.clientWidth || window.innerWidth;
+        const h = stage.clientHeight || 760;
+        renderer.setSize(w, h, false);
+        const asp = w / h;
+        isMob = asp < 0.85;
+        camera.aspect = asp;
+        if (isMob) {
+          // Mobile 390px: stack glowing Earth crisply above BIG upright CENTERED hero card!
+          if (ORBIT_MODE === 'astrolabe') {
+            earthRoot.position.set(0, 1.72, -1.6); earthRoot.scale.setScalar(0.66);
+            beltGroup.position.set(0, -0.78, 0);
+            beltGroup.rotation.set(0.11, 0, -0.04);
+            baseCamZ = 16.0; baseCamY = 0.55; baseLookX = 0; baseLookY = -0.32;
+          } else if (ORBIT_MODE === 'mobius') {
+            earthRoot.position.set(0, 1.78, -2.3); earthRoot.scale.setScalar(0.76);
+            beltGroup.position.set(0, 0.25, 0);
+            baseCamZ = 17.6; baseCamY = 0.65; baseLookX = 0; baseLookY = -0.38;
+          } else {
+            earthRoot.position.set(0, 1.76, -2.5); earthRoot.scale.setScalar(0.80);
+            beltGroup.position.set(0, -0.78, 0);
+            baseCamZ = 16.2; baseCamY = 0.52; baseLookX = 0; baseLookY = -0.28;
+          }
+        } else {
+          if (ORBIT_MODE === 'mobius') {
+            earthRoot.position.set(0, 1.62, -2.5); earthRoot.scale.setScalar(0.84);
+            beltGroup.position.set(0, 0.26, 0);
+            baseCamZ = 14.0; baseCamY = 0.72; baseLookX = 0; baseLookY = -0.22;
+          } else if (ORBIT_MODE === 'panoramic') {
+            earthRoot.position.set(0, 1.66, -2.8); earthRoot.scale.setScalar(0.86);
+            beltGroup.position.set(0, -0.84, 0);
+            baseCamZ = 14.2; baseCamY = 0.46; baseLookX = 0; baseLookY = -0.14;
+          } else {
+            earthRoot.position.set(0, 1.62, -2.2); earthRoot.scale.setScalar(0.80);
+            beltGroup.position.set(0, -0.96, 0);
+            beltGroup.rotation.set(0.11, 0, -0.055);
+            baseCamZ = 14.0; baseCamY = 0.50; baseLookX = 0; baseLookY = -0.14;
+          }
+        }
+        camera.position.set(0, baseCamY, baseCamZ);
+        camera.lookAt(baseLookX, baseLookY, 0);
+        camera.updateProjectionMatrix();
+      };
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+      }
+      syncEarthToPoi(focusIdx); syncUI();
+
+      // Test hook for verifying peak cloud-tunnel GLSL shader frame visually in QA
+      window.__v20PreviewCloud = (diveVal, dens, aper, brk) => {
+        document.body.classList.add('is-diving');
+        stage.classList.add('is-diving');
+        cloudOverlay.classList.add('is-active');
+        cloudMatGL.uniforms.uDive.value = diveVal;
+        cloudMatGL.uniforms.uDensity.value = dens;
+        cloudMatGL.uniforms.uAperture.value = aper;
+        cloudMatGL.uniforms.uBreak.value = brk;
+        cRenderer.render(cScene, cCam);
+      };
+
+      let prev = performance.now(), spinDelay = 2.6;
+      const tmpV = new THREE.Vector3(), pinWorld = new THREE.Vector3(), heroWorld = new THREE.Vector3();
+      const tick = (now) => {
+        window.requestAnimationFrame(tick);
+        if (!visible && !diving) return;
+        const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+        const sec = now * 0.001;
+        earthMat.uniforms.uTime.value = sec;
+        cloudMatGL.uniforms.uTime.value = sec;
+        cloudMesh.rotation.y += dt * 0.022;
+        gimbals.forEach((g, i) => { g.rotation.z += dt * (i % 2 === 0 ? 0.08 : -0.06); });
+
+        const pulse = 1.0 + Math.sin(now * 0.0048) * 0.36;
+        activeRing.scale.set(pulse, pulse, 1);
+        pinHalo.scale.setScalar(1.0 + Math.sin(now * 0.0052) * 0.25);
+
+        if (spinDelay > 0) spinDelay -= dt;
+        if (autoSpin && spinDelay <= 0 && !dragging && !diving && !diveOpen) {
+          targetCursor += dt * 0.22;
+          const curNearest = activeList[wrapIdx(Math.round(targetCursor))];
+          if (curNearest !== focusIdx) { focusIdx = curNearest; syncEarthToPoi(focusIdx); syncUI(); }
+        }
+
+        cursor += (targetCursor - cursor) * 0.10;
+        syncSlotsToDeck();
+
+        const latGoal = diving && diveDir === 1 ? POIS[focusIdx].lat : targetLat;
+        curLat += (latGoal - curLat) * (diving ? 0.20 : 0.085);
+        curLon += (targetLon - curLon) * (diving ? 0.20 : 0.085);
+        latGroup.rotation.x = curLat * (Math.PI / 180);
+        lonGroup.rotation.y = -(curLon + 90) * (Math.PI / 180);
+
+        // Compute 4-Stage Stratospheric Cumulus Cloud-Dive Choreography!
+        let ringFade = 1.0, ringScale = 1.0;
+        if (diving) {
+          diveT += dt / (diveDir === 1 ? 1.65 : 1.00);
+          const t = Math.min(1, diveT);
+          if (diveDir === 1) {
+            if (t < 0.18) {
+              const k = t / 0.18;
+              camera.fov = 40 + k * 4;
+              ringScale = 1 + k * 0.16; ringFade = 1 - k * 0.45;
+              cloudMatGL.uniforms.uDensity.value = 0;
+            } else if (t < 0.48) {
+              const k = (t - 0.18) / 0.30;
+              const ec = k * k * k;
+              camera.position.z = baseCamZ + (EARTH_R + 0.35 - baseCamZ) * ec;
+              camera.fov = 44 + ec * 24;
+              ringScale = 1.16 + ec * 0.38; ringFade = Math.max(0, 0.55 - ec * 0.85);
+              cloudMatGL.uniforms.uDensity.value = Math.min(1, k * 1.05);
+              cloudMatGL.uniforms.uDive.value = k * 0.52;
+              cloudMatGL.uniforms.uAperture.value = 0.0;
+              cloudMatGL.uniforms.uBreak.value = k * 0.60;
+            } else if (t < 0.74) {
+              const k = (t - 0.48) / 0.26;
+              cloudMatGL.uniforms.uDensity.value = 1.0;
+              cloudMatGL.uniforms.uDive.value = 0.52 + k * 0.40;
+              cloudMatGL.uniforms.uBreak.value = 0.60 + Math.sin(k * Math.PI) * 0.40;
+              cloudMatGL.uniforms.uAperture.value = Math.max(0, (k - 0.35) * 0.30);
+              ringFade = 0;
+              if (t >= 0.58 && !diveOpen) {
+                diveOpen = true; diveView.hidden = false;
+                requestAnimationFrame(() => diveView.classList.add('is-open'));
+                document.body.style.overflow = 'hidden';
+              }
+            } else {
+              const k = (t - 0.74) / 0.26;
+              cloudMatGL.uniforms.uAperture.value = 0.20 + k * 1.35;
+              cloudMatGL.uniforms.uDensity.value = (1 - k) * 0.96;
+              cloudMatGL.uniforms.uDive.value = 0.92 + k * 0.08;
+              cloudMatGL.uniforms.uBreak.value = (1 - k) * 0.55;
+              camera.fov = 68 - k * 26;
+              ringFade = 0;
+            }
+            camera.updateProjectionMatrix();
+            cRenderer.render(cScene, cCam);
+            if (t >= 1) {
+              diving = false; cloudOverlay.classList.remove('is-active');
+              camera.position.set(0, baseCamY, baseCamZ); camera.fov = 40; camera.updateProjectionMatrix();
+            }
+          } else {
+            if (t >= 0.35 && diveOpen) {
+              dvVid.pause(); diveView.classList.remove('is-open'); stage.classList.remove('is-diving');
+              document.body.classList.remove('is-diving');
+              diveView.hidden = true; diveOpen = false; document.body.style.overflow = '';
+            }
+            const ec = 1 - Math.pow(1 - t, 3);
+            camera.position.z = (EARTH_R + 0.5) + (baseCamZ - (EARTH_R + 0.5)) * ec;
+            camera.fov = 58 - ec * 18;
+            ringFade = ec; ringScale = 1.25 - ec * 0.25;
+            cloudMatGL.uniforms.uDive.value = 1 - t;
+            cloudMatGL.uniforms.uDensity.value = Math.sin(t * Math.PI) * 0.94;
+            cloudMatGL.uniforms.uAperture.value = 0.08 + ec * 1.0;
+            cloudMatGL.uniforms.uBreak.value = Math.sin(t * Math.PI) * 0.55;
+            camera.updateProjectionMatrix();
+            cRenderer.render(cScene, cCam);
+            if (t >= 1) {
+              diving = false; cloudOverlay.classList.remove('is-active');
+              document.body.classList.remove('is-diving');
+              camera.position.set(0, baseCamY, baseCamZ); camera.fov = 40; camera.updateProjectionMatrix();
+            }
+          }
+        }
+        beltGroup.scale.setScalar(ringScale);
+
+        // Place each of the big crisp cards along the chosen sculptural geometry!
+        const cInt = Math.round(cursor);
+        const half = Math.floor(SLOT_COUNT / 2);
+        let heroSlotMesh = slots[0];
+        slots.forEach((m, s) => {
+          let rel = s - (((cInt % SLOT_COUNT) + SLOT_COUNT) % SLOT_COUNT);
+          if (rel > half) rel -= SLOT_COUNT;
+          if (rel < -half) rel += SLOT_COUNT;
+          const phase = rel - (cursor - cInt); // 0 = dead center HERO slot!
+          const focus = Math.max(0, 1 - Math.abs(phase) / 0.85);
+          const f2 = focus * focus;
+          if (Math.abs(phase) < 0.5) heroSlotMesh = m;
+          let extraAlpha = 1.0;
+
+          if (ORBIT_MODE === 'mobius') {
+            // Parametric ∞ lemniscate: keep luminous cyan-silver ribbon cleanly behind every card (+0.72 z clearance!)
+            const a = Math.PI * 0.5 + (phase / SLOT_COUNT) * Math.PI * 2;
+            const d = 1 + Math.sin(a) * Math.sin(a);
+            const rx = isMob ? 5.1 : 6.85;
+            const ry = isMob ? 1.85 : 2.65;
+            const pyBase = -1.25 + ry * Math.sin(a) * Math.cos(a) / d;
+            const pzBase = 2.30 * Math.sin(a) + 0.10;
+            m.position.set(
+              rx * Math.cos(a) / d,
+              pyBase - f2 * (isMob ? 0.55 : 0.72),
+              pzBase + f2 * (isMob ? 1.85 : 1.45)
+            );
+            m.lookAt(camera.position.x, m.position.y + 0.12, camera.position.z + 10);
+            const sc = (isMob ? 0.56 : 0.74) + (isMob ? 0.40 : 0.34) * Math.max(0, (m.position.z + 2.4) / 5.4) + f2 * (isMob ? 0.42 : 0.28);
+            m.scale.setScalar(sc);
+            const behindCenter = Math.max(0, 1 - Math.abs(m.position.x) / 2.2) * (m.position.z < -0.4 ? 1 : 0);
+            extraAlpha = 1.0 - behindCenter * 0.72;
+            m.material.uniforms.uDim.value = m.position.z < -0.4 ? 0.62 : 1.0;
+            if (isMob && Math.abs(phase) > 1.3 && Math.abs(phase) < 2.8) extraAlpha *= 0.45;
+          } else if (ORBIT_MODE === 'panoramic') {
+            const a = (phase / SLOT_COUNT) * Math.PI * 2;
+            const R = isMob ? 5.15 : 6.2;
+            m.position.set(Math.sin(a) * R, f2 * 0.14, Math.cos(a) * R);
+            m.rotation.set(0, a, 0);
+            m.scale.setScalar((isMob ? 0.80 : 1.0) + f2 * (isMob ? 0.18 : 0.10));
+            m.material.uniforms.uDim.value = m.position.z < -0.8 ? 0.68 : 1.0;
+          } else {
+            // Astrolabe: clean centered slightly tilted horological ring on BOTH desktop & mobile!
+            const a = Math.PI * 0.5 + (phase / SLOT_COUNT) * Math.PI * 2;
+            const ex = isMob ? 4.45 : 5.9;
+            const ez = isMob ? 3.15 : 4.1;
+            m.position.set(ex * Math.cos(a), f2 * 0.08 - (isMob ? f2 * 0.14 : 0), ez * Math.sin(a));
+            m.lookAt(camera.position.x, camera.position.y, camera.position.z + 6);
+            m.scale.setScalar((isMob ? 0.62 : 0.72) + (isMob ? 0.30 : 0.34) * Math.max(0, (m.position.z + ez) / (2 * ez)) + f2 * (isMob ? 0.38 : 0.24));
+            m.material.uniforms.uDim.value = m.position.z < -0.8 ? 0.56 : 1.0;
+            if (isMob && m.position.z < -0.6) extraAlpha = 0.55;
+          }
+          m.material.uniforms.uFocus.value = f2;
+          m.material.uniforms.uAlpha.value = ringFade * extraAlpha;
+        });
+
+        // Subtle razor-thin Bezier orbital arc + 3 delicate travelling photon glints
+        if (pinMeshes[focusIdx] && ringFade > 0.2) {
+          pinMeshes[focusIdx].bead.getWorldPosition(pinWorld);
+          heroSlotMesh.getWorldPosition(heroWorld);
+          heroWorld.y += isMob ? 0.52 : 0.64;
+          const mid = pinWorld.clone().lerp(heroWorld, 0.5);
+          mid.x += 1.45;
+          mid.z += 2.35; mid.y += 0.35;
+          const curve = new THREE.QuadraticBezierCurve3(pinWorld, mid, heroWorld);
+          tetherGeo.setFromPoints(curve.getPoints(32));
+          tetherMat.opacity = 0.44 * ringFade;
+          const tpArr = tpGeo.attributes.position.array;
+          for (let i = 0; i < TP_COUNT; i++) {
+            const u = ((i / TP_COUNT) + sec * 0.26) % 1.0;
+            const pt = curve.getPoint(u);
+            tpArr[i * 3] = pt.x; tpArr[i * 3 + 1] = pt.y; tpArr[i * 3 + 2] = pt.z;
+          }
+          tpGeo.attributes.position.needsUpdate = true;
+          tetherDots.material.opacity = 0.85 * ringFade;
+          tetherLine.visible = true;
+          tetherDots.visible = true;
+        } else {
+          tetherLine.visible = false;
+          tetherDots.visible = false;
+        }
+
+        renderer.render(scene, camera);
+      };
+      window.requestAnimationFrame(tick);
+    })();
+
+
+    (function initBeta() {
+      const ua = navigator.userAgent || '';
+      let mode = 'apply', selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios', isPartnerMode = false, lastState = null;
+      const bApply = document.getElementById('bmode-apply'), bRedeem = document.getElementById('bmode-redeem');
+      const applyRow = document.getElementById('apply-row'), redeemRow = document.getElementById('redeem-row');
+      const orgWrap = document.getElementById('org-wrap'), partnerToggle = document.getElementById('partner-toggle');
+      const emailInput = document.getElementById('waitlist-email'), codeInput = document.getElementById('invite-code-input');
+      const redeemBtn = document.getElementById('redeem-btn'), statusEl = document.getElementById('waitlist-status');
+      const syncMode = () => {
+        bApply.setAttribute('aria-pressed', mode === 'apply' ? 'true' : 'false');
+        bRedeem.setAttribute('aria-pressed', mode === 'redeem' ? 'true' : 'false');
+        applyRow.hidden = mode !== 'apply'; redeemRow.hidden = mode !== 'redeem';
+        if (orgWrap) orgWrap.hidden = mode !== 'apply' || !isPartnerMode;
+      };
+      bApply.addEventListener('click', () => { mode = 'apply'; lastState = null; statusEl.textContent = ''; syncMode(); });
+      bRedeem.addEventListener('click', () => { mode = 'redeem'; lastState = null; statusEl.textContent = ''; syncMode(); codeInput?.focus(); });
+      const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
+      const syncPlatforms = () => platformBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.platform === selectedPlatform ? 'true' : 'false'));
+      platformBtns.forEach((b) => b.addEventListener('click', () => { selectedPlatform = b.dataset.platform; syncPlatforms(); }));
+      syncPlatforms();
+      const renderMsg = () => {
+        const b = window.MockLifeI18n.getDict().beta;
+        partnerToggle.textContent = isPartnerMode ? b.partnerOpen : b.partnerClosed;
+        if (!lastState) { statusEl.textContent = ''; return; }
+        statusEl.classList.toggle('is-error', lastState.err);
+        statusEl.textContent = lastState.msg(b);
+      };
+      window.addEventListener('mocklife:langchange', renderMsg);
+      partnerToggle.addEventListener('click', () => { isPartnerMode = !isPartnerMode; mode = 'apply'; syncMode(); renderMsg(); });
+      if (/MicroMessenger/i.test(ua)) document.getElementById('wechat-notice')?.classList.add('is-visible');
+      redeemBtn.addEventListener('click', () => {
+        const code = (codeInput.value || '').trim().toUpperCase();
+        if (code.length < 4) { lastState = { err: true, msg: (b) => b.errCode }; renderMsg(); codeInput.focus(); return; }
+        lastState = { err: false, msg: (b) => b.okCodePreview(code) }; renderMsg();
+      });
+      document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (mode === 'redeem') { redeemBtn.click(); return; }
+        const email = (emailInput.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { lastState = { err: true, msg: (b) => b.errEmail }; renderMsg(); emailInput.focus(); return; }
+        lastState = { err: false, msg: (b) => b.okPreview(email, selectedPlatform === 'ios' ? 'iOS TestFlight' : 'Android APK') };
+        renderMsg();
+      });
+    })();
+
+  </script>
+</body>
+</html>
