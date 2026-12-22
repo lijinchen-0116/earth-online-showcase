@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MockLife 寰行 · V27–V31 全部 255 款历史总览与 90-Agent 双盲投票精选</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0c0f16;--panel:#131824;--panel2:#181f2f;--line:#252e43;--gold:#e8bd72;--gold2:#f6d48a;
+  --text:#eef2fa;--muted:#98a5c0;--cyan:#78c8ff;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Helvetica Neue",sans-serif;line-height:1.45;overflow-x:hidden}
+
+.wrap{max-width:1440px;margin:0 auto;padding:22px 24px 56px}
+.hdr{margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:16px}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.2px;color:var(--gold);text-transform:uppercase;margin-bottom:5px}
+.hdr h1{font-size:25px;font-weight:800;letter-spacing:-.3px;margin-bottom:6px}
+.hdr p{font-size:13.5px;color:var(--muted);max-width:1080px}
+
+.layout{display:grid;grid-template-columns:288px minmax(0,1fr);gap:24px;align-items:start}
+
+/* Sticky Left iPhone 16 Pro Simulator */
+.sim-col{position:sticky;top:14px;display:flex;flex-direction:column;align-items:center}
+.sim-top{width:272px;display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.mds{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.md{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:7px;cursor:pointer}
+.md.act{background:var(--gold);color:#12151e}
+.wps{display:flex;gap:6px;align-items:center}
+.wdot{width:15px;height:15px;border-radius:50%;border:2px solid #3c4763;cursor:pointer;padding:0}
+.wdot.act{border-color:var(--gold2);transform:scale(1.12)}
+.w-dark{background:linear-gradient(135deg,#131b2e,#293654)}
+.w-dawn{background:linear-gradient(135deg,#2a3b5f,#d68f68)}
+.w-light{background:linear-gradient(135deg,#eef1f7,#cfd7e6)}
+.w-globe{background:linear-gradient(135deg,#193b5c,#6cb2b6)}
+
+.iphone{width:272px;height:520px;border-radius:42px;background:#1a1f2c;padding:8px;border:2px solid #3c4763;box-shadow:0 18px 46px rgba(0,0,0,.62),0 0 0 1px rgba(255,255,255,.05) inset;position:relative}
+.iphone-in{width:100%;height:100%;border-radius:35px;overflow:hidden;display:flex;flex-direction:column;position:relative;background-size:cover;background-position:center}
+.wp-dark{background:linear-gradient(165deg,#11192d 0%,#1d2842 52%,#101522 100%)}
+.wp-dawn{background:linear-gradient(165deg,#1b2a4a 0%,#52496d 45%,#c57f61 100%)}
+.wp-light{background:linear-gradient(165deg,#f0f3fa 0%,#e0e7f5 55%,#d2dcef 100%);color:#161c29}
+.wp-globe{background-color:#0d1a2c}
+
+.sbar{height:34px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:11px;font-weight:700;position:relative;z-index:3}
+.island{width:76px;height:20px;background:#07080c;border-radius:12px;position:absolute;left:50%;top:7px;transform:translateX(-50%)}
+
+.view-home{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:10px 14px 12px}
+.notif{display:flex;align-items:center;gap:9px;background:rgba(15,20,31,.72);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:7px 10px;margin-bottom:8px}
+.wp-light .notif{background:rgba(255,255,255,.78);border-color:rgba(0,0,0,.08);color:#141a26}
+.notif img{width:30px;height:30px;border-radius:8px;flex-shrink:0}
+.notif-t{font-size:11px;font-weight:800;line-height:1.2}
+.notif-s{font-size:9.5px;color:#b2bfd8;line-height:1.25;margin-top:1px}
+.wp-light .notif-s{color:#55627b}
+
+.igrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px 8px}
+.icell{display:flex;flex-direction:column;align-items:center;gap:4px}
+.iico{width:48px;height:48px;border-radius:12px;overflow:hidden;background:#111520;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.iico img,.iico svg{width:100%;height:100%;object-fit:cover;display:block}
+.iico.hero{outline:2px solid var(--gold2);outline-offset:2px}
+.iico.ref{outline:1.5px dashed rgba(246,212,138,.65);outline-offset:2px}
+.ilbl{font-size:10px;line-height:1.15;text-align:center;max-width:54px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.wp-light .ilbl{color:#1a2233;text-shadow:none}
+.dock{background:rgba(255,255,255,.15);backdrop-filter:blur(14px);border-radius:20px;padding:8px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;border:1px solid rgba(255,255,255,.14)}
+.wp-light .dock{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.08)}
+
+.view-app,.view-spl{flex:1;display:none;flex-direction:column;justify-content:space-between;padding:14px;background-size:cover;background-position:center;position:relative}
+.view-app{background-image:url('logo_v26/ui/stream.webp')}
+.view-spl{background-image:url('logo_v26/ui/globe.webp')}
+.view-app::before,.view-spl::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,12,20,.6),rgba(8,12,20,.15) 45%,rgba(8,12,20,.84))}
+.app-pill{position:relative;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(15,20,30,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:6px 12px 6px 7px}
+.app-pill img{width:28px;height:28px;border-radius:7px}
+.app-pill b{font-size:11.5px;color:#fff;display:block}
+.app-pill span{font-size:10px;color:#bfc9dc}
+.app-sheet{position:relative;z-index:2;background:rgba(14,18,28,.88);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:10px;display:flex;align-items:center;gap:10px}
+.app-sheet img{width:42px;height:42px;border-radius:10px;flex-shrink:0}
+.app-sheet .st{font-size:12px;font-weight:800;color:#fff}
+.app-sheet .ss{font-size:10.5px;color:#aeb9d0;line-height:1.35;margin-top:2px}
+.spl-mid{position:relative;z-index:2;margin:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.spl-mid img{width:88px;height:88px;border-radius:21px;box-shadow:0 12px 32px rgba(0,0,0,.62);border:1px solid rgba(255,255,255,.22)}
+.spl-mid b{font-size:16px;color:#fff;letter-spacing:.6px}
+.spl-mid span{font-size:11px;color:#d6deee}
+
+.detail-card{width:272px;margin-top:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.dc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:4px}
+.dc-id{font-size:13.5px;font-weight:800;color:var(--gold2)}
+.dc-ver{font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:99px;background:#1f283c;color:var(--cyan);border:1px solid #304162}
+.dc-name{font-size:12.5px;font-weight:700;color:#fff;margin-bottom:4px}
+.dc-note{font-size:11px;color:var(--muted);line-height:1.4;min-height:31px}
+.dc-lbl{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.dc-lbl span{font-size:11px;color:var(--muted)}
+.dc-lbl input{width:118px;background:#0f131d;border:1px solid #2e3952;border-radius:7px;padding:4px 8px;color:#fff;font-size:11.5px;text-align:center}
+.dc-acts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.abtn{height:32px;border-radius:8px;border:1px solid #2e3952;background:#1a2132;color:#e3e9f6;font-size:11.5px;font-weight:700;cursor:pointer}
+.abtn.fav{background:#342b17;border-color:var(--gold);color:var(--gold2)}
+.abtn.copy{background:var(--gold);border-color:var(--gold);color:#14171f}
+
+/* Right Single-Page Full Wall */
+.main-col{min-width:0}
+.jump-bar{position:sticky;top:12px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:5px;background:rgba(12,15,22,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:12px;padding:7px 10px;margin-bottom:14px}
+.jbtn{border:1px solid #2a344c;background:var(--panel);color:#c2cde3;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;cursor:pointer;text-decoration:none;transition:all .15s;white-space:nowrap}
+.jbtn:hover{border-color:var(--gold);color:#fff}
+.jbtn.gold{background:#292112;border-color:#8a6a30;color:var(--gold2)}
+.jbtn.act{background:var(--gold);border-color:var(--gold);color:#12151e}
+.jsep{width:1px;height:16px;background:var(--line);margin:0 2px}
+
+/* Finalist Spotlight */
+.spot{background:linear-gradient(180deg,#1a1711 0%,#131824 100%);border:1px solid #755b2a;border-radius:18px;padding:18px 18px 16px;margin-bottom:20px;scroll-margin-top:86px}
+.spot-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+.spot-h h2{font-size:18px;font-weight:800;color:var(--gold2)}
+.spot-h span{font-size:12px;color:#c9b894}
+.spot-sub{font-size:12.5px;color:#c2cde3;margin-bottom:14px;line-height:1.55}
+.spot-sub b{color:#fff}
+
+.win-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:11px}
+.wcard{display:flex;gap:11px;align-items:flex-start;background:rgba(15,19,29,.88);border:1px solid #353028;border-radius:14px;padding:10px;cursor:pointer;transition:all .15s;text-align:left;color:var(--text)}
+.wcard:hover{border-color:var(--gold);transform:translateY(-1px)}
+.wcard.sel{border-color:var(--gold2);background:#231e14;box-shadow:0 0 0 1px var(--gold2)}
+.wcard .w-ico{position:relative;flex-shrink:0}
+.wcard .w-ico img{width:80px;height:80px;min-width:80px;min-height:80px;max-width:80px;max-height:80px;border-radius:18px;object-fit:cover;display:block;border:1px solid rgba(255,255,255,.1)}
+.wcard .rk{position:absolute;top:-5px;left:-5px;background:var(--gold);color:#12151e;font-size:11px;font-weight:900;padding:1px 6px;border-radius:99px;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.wcard .w-body{min-width:0;flex:1}
+.wcard .w-t{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:3px}
+.wcard .w-id{font-size:13.5px;font-weight:800;color:#fff}
+.wcard .w-ver{font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;background:#1f2a40;color:var(--cyan)}
+.wcard .w-pts{font-size:11px;font-weight:800;color:var(--gold2);margin-left:auto}
+.wcard .w-nm{font-size:11.5px;font-weight:700;color:#dce4f5;margin-bottom:3px}
+.wcard .w-role{font-size:10px;color:#9eb0cf;margin-bottom:4px}
+.wcard .w-why{font-size:10.5px;color:#8e9cb8;line-height:1.35}
+
+.r2-elim{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(232,189,114,.25);font-size:11.5px;color:#a5b2cc;line-height:1.5}
+.r2-elim b{color:var(--gold2)}
+
+/* Version Sections — ALL 255 openly expanded on ONE page */
+.vsec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 18px;margin-bottom:18px;scroll-margin-top:86px}
+.vsec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.vsec-h h2{font-size:16.5px;font-weight:800;color:#f5f7fc}
+.vsec-h .vbadge{display:inline-block;font-size:11px;font-weight:800;background:#202a40;color:var(--cyan);border:1px solid #324468;padding:1px 8px;border-radius:99px;margin-left:8px;vertical-align:1px}
+.vsec-h p{font-size:12px;color:var(--muted)}
+
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;background:#171d2c;border:1px solid #263047;border-radius:13px;padding:8px 5px 7px;cursor:pointer;color:var(--text);transition:all .14s}
+.tile:hover{border-color:#697da8;background:#1d2538;transform:translateY(-1px)}
+.tile.sel{border-color:var(--gold2);background:#272115;box-shadow:0 0 0 1.5px var(--gold2)}
+.tile.is-win{border-color:#7d622d}
+.tile img{width:80px;height:80px;min-width:80px;min-height:80px;max-width:80px;max-height:80px;border-radius:18px;object-fit:cover;display:block}
+.tile .tid{font-size:11.5px;font-weight:800;color:#f1f4fb;line-height:1.15}
+.tile .tnm{font-size:10px;color:#93a2bf;line-height:1.15;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.tbdg{position:absolute;top:5px;right:5px;font-size:9.5px;font-weight:800;padding:1px 5px;border-radius:6px;line-height:1.25}
+.tbdg.win{background:var(--gold);color:#12151e}
+.tbdg.r1{background:rgba(21,34,56,.92);color:#8cc8ff;border:1px solid #355485}
+.tstar{position:absolute;top:5px;left:6px;font-size:12px;color:#f6c85e;text-shadow:0 1px 3px #000}
+
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--gold);color:#12151e;font-weight:800;font-size:12.5px;padding:7px 16px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.toast.show{opacity:1}
+
+@media (max-width:960px){
+  .wrap{padding:14px 12px 42px}
+  .hdr h1{font-size:19px}
+  .layout{grid-template-columns:1fr;gap:16px}
+  .sim-col{position:static}
+  .jump-bar{position:static}
+  .icon-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+  .tile img,.wcard .w-ico img{width:64px;height:64px;min-width:64px;min-height:64px;max-width:64px;max-height:64px;border-radius:14px}
+  .tile .tnm{max-width:72px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="eyebrow">MOCKLIFE 寰行 · V27 → V31 全历史 255 款零遗漏单页总览 × 90-Agent 双盲两轮投票</div>
+    <h1>V27 到 V31 全部 255 款一页全览 + 90 位模拟评委双盲投票精选 8 强</h1>
+    <p>已彻底移除 V32 新增的 30 款图标。本页在一张连续画布里完整铺开 <b>V27（94款）→ V28（46款）→ V29（40款）→ V30（38款）→ V31（37款）</b> 全部 <b>255 款</b>历史稿（全部严格等大，不折叠、不藏进横滑条），并附带 <b>60 位双盲初选 + 30 位 44px 桌面实缩决选</b> 投出的最终 8 强名单。点击任意图标即可实时放上左侧 iPhone 16 Pro 模拟真机预览。</p>
+  </header>
+
+  <div class="layout">
+    <aside class="sim-col">
+      <div class="sim-top">
+        <div class="mds">
+          <button class="md act" data-m="home">iPhone桌面</button>
+          <button class="md" data-m="app">3D内页</button>
+          <button class="md" data-m="spl">开屏</button>
+        </div>
+        <div class="wps">
+          <button class="wdot w-dark act" data-w="dark" title="深色壁纸"></button>
+          <button class="wdot w-dawn" data-w="dawn" title="暮霞壁纸"></button>
+          <button class="wdot w-light" data-w="light" title="浅色壁纸"></button>
+          <button class="wdot w-globe" data-w="globe" title="地球壁纸"></button>
+        </div>
+      </div>
+
+      <div class="iphone">
+        <div class="iphone-in wp-dark" id="ipScreen">
+          <div class="sbar"><span>9:41</span><div class="island"></div><span>5G · 100%</span></div>
+          <div class="view-home" id="vHome">
+            <div>
+              <div class="notif">
+                <img id="ipNotif" alt="">
+                <div>
+                  <div class="notif-t" id="notifTit">J14 · 夜蓝青网→日光峰</div>
+                  <div class="notif-s" id="notifSub">90-Agent 双盲总冠军 · V30</div>
+                </div>
+              </div>
+              <div class="igrid">
+                <div class="icell"><div class="iico" id="nbPhotos"></div><span class="ilbl">照片</span></div>
+                <div class="icell"><div class="iico" id="nbCam"></div><span class="ilbl">相机</span></div>
+                <div class="icell"><div class="iico" id="nbMap"></div><span class="ilbl">地图</span></div>
+                <div class="icell"><div class="iico" id="nbMusic"></div><span class="ilbl">音乐</span></div>
+                <div class="icell"><div class="iico" id="nbMsg"></div><span class="ilbl">信息</span></div>
+                <div class="icell"><div class="iico ref"><img id="ipChamp" alt="#1参考"></div><span class="ilbl">#1·J14</span></div>
+                <div class="icell"><div class="iico hero"><img id="ipHero" alt="当前图标"></div><span class="ilbl" id="ipHeroLbl">探索</span></div>
+                <div class="icell"><div class="iico" id="nbNote"></div><span class="ilbl">备忘录</span></div>
+                <div class="icell"><div class="iico" id="nbSaf"></div><span class="ilbl">Safari</span></div>
+                <div class="icell"><div class="iico" id="nbCal"></div><span class="ilbl">日历</span></div>
+                <div class="icell"><div class="iico" id="nbMail"></div><span class="ilbl">邮件</span></div>
+                <div class="icell"><div class="iico" id="nbSet"></div><span class="ilbl">设置</span></div>
+              </div>
+            </div>
+            <div class="dock">
+              <div class="iico" id="dkSaf"></div>
+              <div class="iico" id="dkMsg"></div>
+              <div class="iico hero"><img id="ipDock" alt="Dock预览"></div>
+              <div class="iico" id="dkCam"></div>
+            </div>
+          </div>
+
+          <div class="view-app" id="vApp">
+            <div class="app-pill"><img id="ipPill" alt=""><div><b id="ipPillId">J14</b><span>1:1 真实世界 3D 现场</span></div></div>
+            <div class="app-sheet"><img id="ipSheet" alt=""><div><div class="st" id="ipSheetTit">J14 · 夜蓝青网→日光峰</div><div class="ss" id="ipSheetSub">V30</div></div></div>
+          </div>
+          <div class="view-spl" id="vSpl">
+            <div class="spl-mid"><img id="ipSpl" alt=""><b id="ipSplLbl">探索</b><span>走进 1:1 真实地球</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail-card">
+        <div class="dc-top">
+          <span class="dc-id" id="dId">J14</span>
+          <span class="dc-ver" id="dVer">V30</span>
+        </div>
+        <div class="dc-name" id="dName">夜蓝青网→日光峰</div>
+        <div class="dc-note" id="dNote"></div>
+        <div class="dc-lbl">
+          <span>图标占位名</span>
+          <input id="appNameInput" value="探索" maxlength="10" aria-label="图标占位名">
+        </div>
+        <div class="dc-acts">
+          <button class="abtn" id="btnFav">☆ 收藏短名单</button>
+          <button class="abtn copy" id="btnCopy">复制编号 (0)</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-col">
+      <nav class="jump-bar" aria-label="页内快速定位">
+        <a class="jbtn gold" href="#sec-top8">🏆 双盲决选 8 强</a>
+        <a class="jbtn" href="#sec-V27">V27 呈现全套 (94)</a>
+        <a class="jbtn" href="#sec-V28">V28 定制延伸 (46)</a>
+        <a class="jbtn" href="#sec-V29">V29 虚实POI (40)</a>
+        <a class="jbtn" href="#sec-V30">V30 材质翻页 (38)</a>
+        <a class="jbtn" href="#sec-V31">V31 精修 (37)</a>
+        <span class="jsep"></span>
+        <button class="jbtn act" id="fAll">全部 255 款展开</button>
+        <button class="jbtn" id="fVoted">仅看获票 (86)</button>
+        <button class="jbtn" id="fFav">★ 已收藏 (0)</button>
+      </nav>
+
+      <section class="spot" id="sec-top8">
+        <div class="spot-h">
+          <h2>🏆 90-Agent 两轮双盲投票精选 8 强（从 255 款历史稿中严格选出）</h2>
+          <span>第1轮 60人完全打乱双盲编号 B001–B255 · 第2轮 30人 148px + 44px 亮暗真机决选</span>
+        </div>
+        <div class="spot-sub">
+          为彻底消除“越新版本越占便宜”的顺序偏见，我们把 V27–V31 全部 255 款完全打乱并隐藏版本号/字母前缀（统一改为中性编号 <code>B001–B255</code>），由 <b>6 组共 60 位独立评委</b>（投资人 / 旅行摄影用户 / 普通大众 / 品牌设计总监 / 空间产品经理 / Z世代审美买手）盲投筛出 16 强，再由 <b>3 组共 30 位资深评委</b>逐一对照 <b>44px 深/浅色 iPhone 桌面缩略图</b> 残酷决选。最终以下 <b>8 款包揽决选 98.3% 选票（177/180 分）</b>，横跨 V27、V28、V30、V31 四代，点击任意卡片立刻上真机细看：
+        </div>
+        <div class="win-grid" id="winGrid"></div>
+        <div class="r2-elim" id="elimNote"></div>
+      </section>
+
+      <div id="allSections"></div>
+    </main>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"top8":[{"finalRank":1,"id":"J14","srcVer":"V30","name":"夜蓝青网→日光峰","rel":"logo_v30/j14.webp","r1Pts":20,"r1Votes":9,"r2Pts":46,"r2Votes":21,"r2Firsts":9,"vcPts":13,"userPts":15,"desPts":18,"verdict":"三组全能总冠军：深蓝 3D 线框山脉撕开露出阳光雪山碧湖，44px 暗/亮底边界同样锐利，0.5 秒讲清“虚拟 3D→真实世界”。"},{"finalRank":2,"id":"J17","srcVer":"V30","name":"纯平地图→彩色海村","rel":"logo_v30/j17.webp","r1Pts":14,"r1Votes":6,"r2Pts":28,"r2Votes":14,"r2Firsts":6,"vcPts":10,"userPts":14,"desPts":4,"verdict":"大众点击转化王：暗色 2D 街区图配红点撕开阳光海岸小镇，44px 浅色桌面不融边，普通人零门槛一眼想点。"},{"finalRank":3,"id":"K64","srcVer":"V31","name":"海陆等高层→蓝点","rel":"logo_v31/k64.webp","r1Pts":7,"r1Votes":3,"r2Pts":24,"r2Votes":12,"r2Firsts":3,"vcPts":8,"userPts":1,"desPts":15,"verdict":"设计总监第一心头好：摆脱翻页套路，把 3DGS 点云与地形等高线融为雕塑球标，十年耐看；但普通大众一眼识别度略弱。"},{"finalRank":4,"id":"J12","srcVer":"V30","name":"粗黑经纬→真地球","rel":"logo_v30/j12.webp","r1Pts":8,"r1Votes":4,"r2Pts":23,"r2Votes":12,"r2Firsts":3,"vcPts":11,"userPts":6,"desPts":6,"verdict":"全球地标总括之王：粗黑经纬球直切写实蓝绿地球，统领全球 52+ 地标而不偏科单一景点，三组票仓最均衡。"},{"finalRank":5,"id":"E75","srcVer":"V27","name":"K06 × 金环轨道","rel":"logo_v26/e75.webp","r1Pts":7,"r1Votes":3,"r2Pts":22,"r2Votes":12,"r2Firsts":3,"vcPts":9,"userPts":6,"desPts":7,"verdict":"V27 经典逆袭审美天花板：暖暮渐变与珠光金环极具苹果设计奖质感，亮暗 44px 皆璀璨；唯具象实景地标感偏弱。"},{"finalRank":6,"id":"K23","srcVer":"V31","name":"深蓝图穹→古迹","rel":"logo_v31/k23.webp","r1Pts":9,"r1Votes":4,"r2Pts":13,"r2Votes":6,"r2Firsts":3,"vcPts":3,"userPts":6,"desPts":4,"verdict":"蓝金人文古建标杆：建筑蓝图穹顶撕开暖阳石构大教堂，蓝金高对比稳锁 44px 双底边界，强突出 1:1 真实古迹。"},{"finalRank":7,"id":"J66","srcVer":"V30","name":"悬浮地块·蓝图托真崖","rel":"logo_v30/j66.webp","r1Pts":7,"r1Votes":3,"r2Pts":11,"r2Votes":6,"r2Firsts":1,"vcPts":3,"userPts":8,"desPts":0,"verdict":"亲切微缩 3D 沙盘：等距海岛地块配红针让休闲/年轻用户一眼想放分身逛世界（用户 8 分），设计总监嫌略偏模板。"},{"finalRank":8,"id":"G53","srcVer":"V28","name":"纯平瑞士矢量切片","rel":"logo_v28/g53.webp","r1Pts":6,"r1Votes":2,"r2Pts":10,"r2Votes":5,"r2Firsts":2,"vcPts":1,"userPts":3,"desPts":6,"verdict":"极简矢量锐度王：暖白底黑圆斜切晴空沙金视窗，44px 剪影锋利度全场第一，可无损单色印刷，偏抽象潮牌气质。"}],"sections":[{"ver":"V27","title":"V27 呈现全套（94 款）","sub":"保留对外呈现全套：17 个原版锚点（含 00A 原版封存）+ 77 款材质与融合变体","items":[{"id":"00A","srcVer":"V27","name":"00A 原版封存","rel":"logo_v26/originals/00a.webp","note":"按此前要求「00A 保留不做优化」，零改动归档。诚实提示：轮廓与「百变怪 Ditto」近似，商用注册建议提前排查 IP。","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S02-10","srcVer":"V27","name":"S02 连续双环","rel":"logo_v26/originals/s02_10.webp","note":"主攻核心：右侧含 3 个同族历史原版（S02原版/G02/R1C）+ 6 款 V25 + 4 款点名融合 F17–F20","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S02原","srcVer":"V27","name":"S02原版","rel":"logo_v26/originals/s02_orig.webp","note":"早期初版连续双环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S02-G02","srcVer":"V27","name":"S02-G02","rel":"logo_v26/originals/s02_g02.webp","note":"V17 选中加粗矢量版","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S02-R1C","srcVer":"V27","name":"S02-R1C","rel":"logo_v26/originals/s02_r1c.webp","note":"V17 选中黑金浮雕版","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。V17 选中黑金浮雕版"},{"id":"E11","srcVer":"V27","name":"暖纸鎏金交点","rel":"logo_v26/e11.webp","note":"V3 暖纸 #F7F6F2 + 炭黑加厚 + 鎏金节点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E12","srcVer":"V27","name":"碳黑拉丝金","rel":"logo_v26/e12.webp","note":"Cinema 碳黑 #0A0C0F + 拉丝香槟金精雕","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E13","srcVer":"V27","name":"冰川蓝瓷浮雕","rel":"logo_v26/e13.webp","note":"V10 冰川蓝底 + 暖白低浮雕","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E14","srcVer":"V27","name":"纯平矢量加厚","rel":"logo_v26/e14.webp","note":"S02-G02 放大 74%，16px Favicon 无敌","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E15","srcVer":"V27","name":"S02 × D22 ","rel":"logo_v26/e15.webp","note":"融合：稀疏大点外圆 + 信号红连续双环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E16","srcVer":"V27","name":"S02 × K06 ","rel":"logo_v26/e16.webp","note":"融合：暮桃天色珍珠盘斜切金缝","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F17","srcVer":"V27","name":"S02 × B05 ","rel":"logo_v26/f17.webp","note":"按你要求融合：B05 多彩丝带渐变注入 S02-10 双环，白底通透","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F18","srcVer":"V27","name":"S02 × B05 ","rel":"logo_v26/f18.webp","note":"按你要求融合：碳黑 #0A0C0F 上立体缎面彩虹管，冲击力极强","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F19","srcVer":"V27","name":"S02 × D22 ","rel":"logo_v26/f19.webp","note":"按你要求融合：Nothing 点阵纯白圆点拼出 S02 双环 + 信号红交点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F20","srcVer":"V27","name":"S02 × D22 ","rel":"logo_v26/f20.webp","note":"三重融合：B05 彩虹渐变 × D22 点阵圆点 × S02 双环骨架","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D06","srcVer":"V27","name":"D06 流金双环","rel":"logo_v26/originals/d06.webp","note":"V20 选中 D06 独立拆分行","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E21","srcVer":"V27","name":"去黑扣流金环","rel":"logo_v26/e21.webp","note":"去除原版中间黑扣，一气呵成香槟金","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E22","srcVer":"V27","name":"暖纸黑曜金棱","rel":"logo_v26/e22.webp","note":"日间反相：哑光黑瓷 + 鎏金内切棱","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。日间反相：哑光黑瓷 + 鎏金内切棱"},{"id":"E25","srcVer":"V27","name":"D06 × S02 ","rel":"logo_v26/e25.webp","note":"融合：拉丝古铜螺旋外环 + 金色倾环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D08","srcVer":"V27","name":"D08 钢印双环","rel":"logo_v26/originals/d08.webp","note":"V20 选中 D08 独立拆分行","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E23","srcVer":"V27","name":"钛钢鎏金倒角","rel":"logo_v26/e23.webp","note":"延续 D08 钟表钢质感 + 暖金内倒角","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。延续 D08 钟表钢质感 + 暖金内倒角"},{"id":"E26","srcVer":"V27","name":"D08 × 拱廊门","rel":"logo_v26/e26.webp","note":"融合：暖纸石拱负形 + 金徽（留意碑感）（留意略似墓碑轮廓）","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。融合：暖纸石拱负形 + 金徽（留意碑感）（留意略似墓碑轮廓）"},{"id":"D02(V20)","srcVer":"V27","name":"D02(V20) 双","rel":"logo_v26/originals/d02.webp","note":"V20 选中 D02 独立拆分行（区别于 V14 松翠 D02旧）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E24","srcVer":"V27","name":"冰蓝×金微错位","rel":"logo_v26/e24.webp","note":"告别红青撞色，升级冰蓝×鎏金双轨","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S16-03","srcVer":"V27","name":"S16 太空环带","rel":"logo_v26/originals/s16_03.webp","note":"右侧首枚为同族 S16 初版原版对照","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S16原","srcVer":"V27","name":"S16原版","rel":"logo_v26/originals/s16_orig.webp","note":"早期太空环带初版","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E31","srcVer":"V27","name":"V3 暖纸朱金","rel":"logo_v26/e31.webp","note":"去除旧纸噪点，炭黑×朱砂×鎏金三带","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。去除旧纸噪点，炭黑×朱砂×鎏金三带"},{"id":"E32","srcVer":"V27","name":"碳黑珐琅金边","rel":"logo_v26/e32.webp","note":"冰川蓝×骨白×鎏金景泰蓝暗黑版","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E33","srcVer":"V27","name":"双带极简精简","rel":"logo_v26/e33.webp","note":"4 细条合 2 粗带，小尺寸清晰度翻倍","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E34","srcVer":"V27","name":"冰蓝白瓷金釉","rel":"logo_v26/e34.webp","note":"呼应马尔代夫海水与暖金阳光","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E35","srcVer":"V27","name":"S16 × D09 ","rel":"logo_v26/e35.webp","note":"融合：博朗米灰瓷盘 + 景泰蓝金线","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E36","srcVer":"V27","name":"S16 × S02 ","rel":"logo_v26/e36.webp","note":"融合：把暖朱金双条织进 S02-10 路径","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D22-G01","srcVer":"V27","name":"D22 点阵地球","rel":"logo_v26/originals/d22_g01.webp","note":"右侧首枚为 V14 D22 初版原版对照","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D22原","srcVer":"V27","name":"D22(V14)","rel":"logo_v26/originals/d22_v14_orig.webp","note":"V14 选中 Nothing 点阵地球初版","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E41","srcVer":"V27","name":"粗点 7×7 鎏金","rel":"logo_v26/e41.webp","note":"降密放大解决发糊，赤道改暖金","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E42","srcVer":"V27","name":"暖纸墨点赤道","rel":"logo_v26/e42.webp","note":"日间反白版：Cosmos 克制 + 朱红赤道","r1Pts":5,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（3 票）。日间反白版：Cosmos 克制 + 朱红赤道"},{"id":"E43","srcVer":"V27","name":"博朗陶瓷嵌珠","rel":"logo_v26/e43.webp","note":"黑石盘嵌骨白陶瓷珠 + 红珐琅赤道","r1Pts":7,"r1Votes":3,"finalRank":15,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 7分/3票），次轮 44px 暗/亮底测试得 0 分。黑石盘嵌骨白陶瓷珠 + 红珐琅赤道"},{"id":"E44","srcVer":"V27","name":"冰海极光点阵","rel":"logo_v26/e44.webp","note":"深海蓝底 + 冰蓝渐变 + 晨金赤道","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E45","srcVer":"V27","name":"D22 × K06 ","rel":"logo_v26/e45.webp","note":"融合：点阵球斜切 25°，切边亮暖金","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E46","srcVer":"V27","name":"D22 × H04 ","rel":"logo_v26/e46.webp","note":"融合：金白冰蓝圆点沿 H04 波浪流动","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"B05","srcVer":"V27","name":"B05 彩色丝带","rel":"logo_v26/originals/b05.webp","note":"V20 彩色丝带母体（F17/F18 色彩来源）","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。V20 彩色丝带母体（F17/F18 色彩来源）"},{"id":"E51","srcVer":"V27","name":"V3 冰蓝暖金","rel":"logo_v26/e51.webp","note":"去糖果彩虹，升级冰川蓝×珠白×鎏金","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E52","srcVer":"V27","name":"碳黑拉丝金环","rel":"logo_v26/e52.webp","note":"Cinema 黑曜底 + 缎面拉丝香槟金","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E53","srcVer":"V27","name":"白瓷浮雕金珠","rel":"logo_v26/e53.webp","note":"同色白瓷微浮雕 + 中心一点古金珠","r1Pts":6,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（2 票）。同色白瓷微浮雕 + 中心一点古金珠"},{"id":"E54","srcVer":"V27","name":"双色平涂矢量","rel":"logo_v26/e54.webp","note":"单粗环 + 金色顶角，16px 秒认（留意略似许愿骨）","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。单粗环 + 金色顶角，16px 秒认（留意略似许愿骨）"},{"id":"E55","srcVer":"V27","name":"B05 × K06 ","rel":"logo_v26/e55.webp","note":"融合：香槟金三角环怀抱斜切珍珠球","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E56","srcVer":"V27","name":"B05 × S02 ","rel":"logo_v26/e56.webp","note":"融合：外三角流进冰蓝×鎏金 ∞ 中心","r1Pts":5,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（2 票）。融合：外三角流进冰蓝×鎏金 ∞ 中心"},{"id":"H04★","srcVer":"V27","name":"H04★ 光谱脉动","rel":"logo_v26/originals/h04.webp","note":"V21 雕塑旗舰双核之一","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E61","srcVer":"V27","name":"金白冰蓝去撞脸","rel":"logo_v26/e61.webp","note":"告别 Scaniverse 彩虹，100% MockLife 色","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E62","srcVer":"V27","name":"暖纸黑陶金棱","rel":"logo_v26/e62.webp","note":"哑光黑陶雕塑 + 擦金边，画廊气质","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。哑光黑陶雕塑 + 擦金边，画廊气质"},{"id":"E63","srcVer":"V27","name":"加粗 3 波雕塑","rel":"logo_v26/e63.webp","note":"5 细带合并 3 厚带，24px 超清晰","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E64","srcVer":"V27","name":"纯平矢量双色","rel":"logo_v26/e64.webp","note":"零渐变零发光，可直接刻在镜头盖","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E65","srcVer":"V27","name":"H04 × D22 ","rel":"logo_v26/e65.webp","note":"融合：徕卡钛灰波纹 + 单条信号红带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E66","srcVer":"V27","name":"H04 × K06 ","rel":"logo_v26/e66.webp","note":"融合：上半珍珠切盖 × 下半波纹球！","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K06★","srcVer":"V27","name":"K06★ 切面地平","rel":"logo_v26/originals/k06.webp","note":"V21 雕塑旗舰双核之一","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E71","srcVer":"V27","name":"碳黑骨白金缝","rel":"logo_v26/e71.webp","note":"Cinema 官方炭黑底 + 暖金内发光缝","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。Cinema 官方炭黑底 + 暖金内发光缝"},{"id":"E72","srcVer":"V27","name":"暖纸黑瓷金棱","rel":"logo_v26/e72.webp","note":"Paper 官方暖纸底 + 黑曜瓷球嵌金圈","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。Paper 官方暖纸底 + 黑曜瓷球嵌金圈"},{"id":"E73","srcVer":"V27","name":"冰川晨曦天色","rel":"logo_v26/e73.webp","note":"延续原版氛围，调至冰川蓝→暖金曙光","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。延续原版氛围，调至冰川蓝→暖金曙光"},{"id":"E74","srcVer":"V27","name":"极简两笔矢量","rel":"logo_v26/e74.webp","note":"纯圆斜切 + 细金线（留意微药丸感）（留意略似胶囊）","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。纯圆斜切 + 细金线（留意微药丸感）（留意略似胶囊）"},{"id":"E75","srcVer":"V27","name":"K06 × 金环轨道","rel":"logo_v26/e75.webp","note":"融合：纤细香槟金子午环绕切面珍珠","r1Pts":7,"r1Votes":3,"finalRank":5,"r2Pts":22,"voteSummary":"决选 #5（R2 22分/12票 · 投资人9 用户6 设计/PM7 · R1 7分）— V27 经典逆袭审美天花板：暖暮渐变与珠光金环极具苹果设计奖质感，亮暗 44px 皆璀璨；唯具象实景地标感偏弱。"},{"id":"E76","srcVer":"V27","name":"K06 × S16 ","rel":"logo_v26/e76.webp","note":"融合：暖朱金三色丝带穿过切缝！","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S01-B","srcVer":"V27","name":"S01-B 揭地球角","rel":"logo_v26/originals/s01_b.webp","note":"浅底揭角在浅壁纸上建议搭配细边框","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E81","srcVer":"V27","name":"满幅金网格精修","rel":"logo_v26/e81.webp","note":"去掉原版白边框，42% 卷角露金网格（浅壁纸需细边衬托）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E82","srcVer":"V27","name":"碳黑掀角露曙光","rel":"logo_v26/e82.webp","note":"夜间反相：撕开黑纸露出金×冰蓝晨曦","r1Pts":3,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（3 票）。夜间反相：撕开黑纸露出金×冰蓝晨曦"},{"id":"E83","srcVer":"V27","name":"极简双笔金点标","rel":"logo_v26/e83.webp","note":"延续 V24 M01 思路，纯平 16px 无敌","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E84","srcVer":"V27","name":"S01-B × H0","rel":"logo_v26/e84.webp","note":"终极融合：掀开暖纸露出 H04 波纹球！（浅壁纸需细边衬托）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E85","srcVer":"V27","name":"S01-B × K0","rel":"logo_v26/e85.webp","note":"终极融合：掀开暖纸露出 K06 切面球！（浅壁纸需细边衬托）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"E86","srcVer":"V27","name":"S01-B × S0","rel":"logo_v26/e86.webp","note":"终极融合：掀开暖纸露出金色 S02 双环！（浅壁纸需细边衬托）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S03","srcVer":"V27","name":"S03 锋刃星芒","rel":"logo_v26/originals/s03_orig.webp","note":"历史漏项补回（#12 轮选中）· 新增 4 款","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。历史漏项补回（#12 轮选中）· 新增 4 款"},{"id":"F31","srcVer":"V27","name":"暖纸墨星金刃","rel":"logo_v26/f31.webp","note":"V3 暖纸底 #F7F6F2 + 墨黑锋星 + 鎏金斜切刃","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。V3 暖纸底 #F7F6F2 + 墨黑锋星 + 鎏金斜切刃"},{"id":"F32","srcVer":"V27","name":"拉丝钛金熔刃","rel":"logo_v26/f32.webp","note":"莱卡精密拉丝钛质感 + 熔金切缝，高奢硬朗","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。莱卡精密拉丝钛质感 + 熔金切缝，高奢硬朗"},{"id":"F33","srcVer":"V27","name":"S03 × B05 ","rel":"logo_v26/f33.webp","note":"融合：釉白瓷星 + B05 流动彩虹斜切光刃","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F34","srcVer":"V27","name":"S03 × D22 ","rel":"logo_v26/f34.webp","note":"融合：OLED 点阵星芒 + 信号红斜切（24px 以下略柔）","r1Pts":5,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（2 票）。融合：OLED 点阵星芒 + 信号红斜切（24px 以下略柔）"},{"id":"D03","srcVer":"V27","name":"D03 轨道线框","rel":"logo_v26/originals/d03_orig.webp","note":"历史漏项补回（#12 轮选中）· 新增 4 款","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F41","srcVer":"V27","name":"暖纸墨线金纬","rel":"logo_v26/f41.webp","note":"V3 暖纸底加粗墨线轨道 + 鎏金经纬椭圆","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。V3 暖纸底加粗墨线轨道 + 鎏金经纬椭圆"},{"id":"F42","srcVer":"V27","name":"碳黑金蓝浑天仪","rel":"logo_v26/f42.webp","note":"碳黑舞台香槟金 + 冰川蓝轨道，仪式感拉满","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F43","srcVer":"V27","name":"D03 × B05 ","rel":"logo_v26/f43.webp","note":"融合：4 道加厚 B05 半透明多彩玻璃轨道环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F44","srcVer":"V27","name":"D03 × K06 ","rel":"logo_v26/f44.webp","note":"S+ 融合：金色 D03 浑天环怀抱 K06 切面珍珠球","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。S+ 融合：金色 D03 浑天环怀抱 K06 切面珍珠球"},{"id":"C03","srcVer":"V27","name":"C03 光学切片","rel":"logo_v26/originals/c03_orig.webp","note":"历史漏项补回（#12 轮选中）· 新增 4 款","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F51","srcVer":"V27","name":"碳黑金蓝光学镜","rel":"logo_v26/f51.webp","note":"碳黑光学晶体切片 + 鎏金/冰川蓝折射核心","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F52","srcVer":"V27","name":"暖纸烟晶铜透镜","rel":"logo_v26/f52.webp","note":"博物馆暖纸底烟晶半球 + 哑光黄铜透镜","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F53","srcVer":"V27","name":"C03 × B05 ","rel":"logo_v26/f53.webp","note":"融合：光学玻璃壳内嵌 B05 棱镜彩虹核心","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F54","srcVer":"V27","name":"C03 × S02 ","rel":"logo_v26/f54.webp","note":"融合：双层水晶半球内嵌鎏金 S02-10 连续环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"S19","srcVer":"V27","name":"S19 线框山浪","rel":"logo_v26/originals/s19_orig.webp","note":"历史漏项补回（#12 轮选中）· 新增 4 款","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F61","srcVer":"V27","name":"无框碳黑冰蓝峰","rel":"logo_v26/f61.webp","note":"去 CRT 外框，冰蓝纬网 + 鎏金双峰山浪","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F62","srcVer":"V27","name":"暖纸墨网金浪峰","rel":"logo_v26/f62.webp","note":"编辑部暖纸墨网地球 + 鎏金等高线山浪","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F63","srcVer":"V27","name":"S19 × B05 ","rel":"logo_v26/f63.webp","note":"融合：碳黑银网 + B05 彩虹渐变山脊绸带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F64","srcVer":"V27","name":"S19 × D22 ","rel":"logo_v26/f64.webp","note":"融合：OLED 点阵球 + 信号红山峰波纹（小尺寸略柔）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D02(旧)","srcVer":"V27","name":"D02(旧) 松翠峰","rel":"logo_v26/originals/d02_v14_orig.webp","note":"历史漏项补回（#12 轮松翠山峰徽章）· 新增 2 款","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F71","srcVer":"V27","name":"D02旧 · 松翠金","rel":"logo_v26/f71.webp","note":"松翠底精修山峰浪纹 + 鎏金旭日圆徽","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F72","srcVer":"V27","name":"D02旧 · 暖纸墨","rel":"logo_v26/f72.webp","note":"V3 暖纸墨线雪峰 + 古金海浪，极简耐看","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"D09","srcVer":"V27","name":"D09 博朗珐琅","rel":"logo_v26/originals/d09_orig.webp","note":"历史漏项补回（#6 轮博朗景泰蓝地球）· 新增 2 款","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F73","srcVer":"V27","name":"D09 · 博朗珐琅","rel":"logo_v26/f73.webp","note":"博朗米灰景泰蓝简化版（22px 下大陆纹理略细）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"F74","srcVer":"V27","name":"D09 × S02 ","rel":"logo_v26/f74.webp","note":"宝藏融合：博朗米灰珐琅材质重塑 S02-10 双环胸针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""}]},{"ver":"V28","title":"V28 定制延伸（46 款）","sub":"S02 扁平地球/发散、D06、E33/E31、S01/E82 虚实反差大掀开、C03、E46/E45、B05 全定制变体","items":[{"id":"G11","srcVer":"V28","name":"扁平地球·暖纸金环","rel":"logo_v28/g11.webp","note":"S02 下方扁平冰蓝地球 + 上方黑金莫比乌斯环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G12","srcVer":"V28","name":"扁平地球·碳黑拉丝","rel":"logo_v28/g12.webp","note":"碳黑底暗蓝经纬扁平地球 + 拉丝香槟金莫比乌斯环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G13","srcVer":"V28","name":"扁平地球·B05彩带","rel":"logo_v28/g13.webp","note":"纯白底柔雾扁平地球 + B05 炫彩丝带莫比乌斯环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G14","srcVer":"V28","name":"环内图案·雪山海浪","rel":"logo_v28/g14.webp","note":"S02 双环内嵌极简雪山等高线与海浪，中央金线过渡","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G15","srcVer":"V28","name":"真实地形→点云发散","rel":"logo_v28/g15.webp","note":"中心为真实海岸礁石莫比乌斯环，向外发散为 3DGS 光点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G16","srcVer":"V28","name":"黑石镶金→网点发散","rel":"logo_v28/g16.webp","note":"中心黑曜石镶金实体环，向外渐变发散成建筑网点颗粒","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G17","srcVer":"V28","name":"晶体实体→极光发散","rel":"logo_v28/g17.webp","note":"中心吹制蓝晶实环，向四周柔化发散成极光光纱与星尘","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G18","srcVer":"V28","name":"墨环实体→等高发散","rel":"logo_v28/g18.webp","note":"暖纸墨黑实体环核心，向外层层发散出金色地形等高波纹","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G21","srcVer":"V28","name":"暖纸黑石金棱","rel":"logo_v28/g21.webp","note":"暖纸底哑光黑曜石 + 精铣香槟金倒角棱边，去黑扣","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G22","srcVer":"V28","name":"冰川蓝骨白瓷","rel":"logo_v28/g22.webp","note":"V10 冰川蓝哑光底 + 温润骨白陶瓷质感无限环","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。V10 冰川蓝哑光底 + 温润骨白陶瓷质感无限环"},{"id":"G23","srcVer":"V28","name":"松翠底拉丝18K金","rel":"logo_v28/g23.webp","note":"英国赛车松翠底 + 钟表级拉丝 18K 香槟金环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G24","srcVer":"V28","name":"纯白液态光学玻璃","rel":"logo_v28/g24.webp","note":"纯白底透明液态折射玻璃环 + 蓝金焦散光斑","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。纯白底透明液态折射玻璃环 + 蓝金焦散光斑"},{"id":"G25","srcVer":"V28","name":"碳黑B05阳极彩钛","rel":"logo_v28/g25.webp","note":"碳黑底阳极氧化缎面彩虹钛金属质感无限环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G26","srcVer":"V28","name":"暮桃天色液态铂金","rel":"logo_v28/g26.webp","note":"K06 暮桃渐变天幕 + 拉丝液态铂金流光环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G31","srcVer":"V28","name":"E33·底扁平地球","rel":"logo_v28/g31.webp","note":"保留 E33 骨架：底嵌扁平冰蓝地球 + 上绕朱红古金双带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G32","srcVer":"V28","name":"E31·碳黑地球环绕","rel":"logo_v28/g32.webp","note":"保留 E31 骨架：碳黑经纬扁平地球 + 三层立体环带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G33","srcVer":"V28","name":"E33·铅笔稿+实环","rel":"logo_v28/g33.webp","note":"暖纸底铅笔素描地球线稿 + 上方真实光泽立体红金莫比乌斯环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G34","srcVer":"V28","name":"E33×D02双轨光","rel":"logo_v28/g34.webp","note":"融合 D02(V20)：碳黑底纯白环带配冰青与朱红光学错位","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G35","srcVer":"V28","name":"E31×D02松翠山","rel":"logo_v28/g35.webp","note":"融合 D02(旧)：松翠圆徽内嵌雪峰海浪 + 红金环带缠绕","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G36","srcVer":"V28","name":"E33·扁平包豪斯织","rel":"logo_v28/g36.webp","note":"极致纯平无阴影处理：冰蓝/古金/朱红三色穿插编织","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。极致纯平无阴影处理：冰蓝/古金/朱红三色穿插编织"},{"id":"G41","srcVer":"V28","name":"白模地球→真实地球","rel":"logo_v28/g41.webp","note":"大角度 48% 掀开：外白模浮雕地球，内露真实卫星蓝金地球","r1Pts":6,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（2 票）。大角度 48% 掀开：外白模浮雕地球，内露真实卫星蓝金地球"},{"id":"G42","srcVer":"V28","name":"白纸网格山→真实雪峰","rel":"logo_v28/g42.webp","note":"大角度掀开：外 CAD 线框网格山，内无缝露出真实金顶雪山","r1Pts":15,"r1Votes":7,"finalRank":10,"r2Pts":1,"voteSummary":"首轮入围 16 强（R1 15分/7票），次轮 44px 暗/亮底测试得 1 分。大角度掀开：外 CAD 线框网格山，内无缝露出真实金顶雪山"},{"id":"G43","srcVer":"V28","name":"E82大掀→真实金色","rel":"logo_v28/g43.webp","note":"E82 加大掀角：碳黑金网表面大掀开，露出日光红岩峡谷","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G44","srcVer":"V28","name":"平面地图→3D步入空","rel":"logo_v28/g44.webp","note":"外边极简平面世界地图，掀开露出金色网格 3D 沉浸走廊","r1Pts":12,"r1Votes":6,"finalRank":12,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 12分/6票），次轮 44px 暗/亮底测试得 0 分。外边极简平面世界地图，掀开露出金色网格 3D 沉浸走廊"},{"id":"G45","srcVer":"V28","name":"白模地形→悬崖旅人","rel":"logo_v28/g45.webp","note":"外白色多边形虚拟网格，大掀角露出金色海天与剪影旅人","r1Pts":7,"r1Votes":3,"finalRank":16,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 7分/3票），次轮 44px 暗/亮底测试得 0 分。外白色多边形虚拟网格，大掀角露出金色海天与剪影旅人"},{"id":"G46","srcVer":"V28","name":"反相：真实地球→3D","rel":"logo_v28/g46.webp","note":"反向反差：外真实海岸卫星图掀开，露底层碳黑金网点云","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G47","srcVer":"V28","name":"压纹白纸大掀→极光海","rel":"logo_v28/g47.webp","note":"52% 超大掀角：暖白压纹罗盘纸掀开，露 B05 炫彩极光冰海","r1Pts":11,"r1Votes":5,"finalRank":13,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 11分/5票），次轮 44px 暗/亮底测试得 0 分。52% 超大掀角：暖白压纹罗盘纸掀开，露 B05 炫彩极光冰海"},{"id":"G48","srcVer":"V28","name":"E82精修大掀→冰蓝","rel":"logo_v28/g48.webp","note":"E82 碳黑大掀角精修：直接露出 V10 冰川蓝天与金色雪峰","r1Pts":8,"r1Votes":5,"finalRank":9,"r2Pts":2,"voteSummary":"首轮入围 16 强（R1 8分/5票），次轮 44px 暗/亮底测试得 2 分。E82 碳黑大掀角精修：直接露出 V10 冰川蓝天与金色雪峰"},{"id":"G51","srcVer":"V28","name":"暖纸烟晶金蓝镜","rel":"logo_v28/g51.webp","note":"暖纸博物馆底透明烟晶半球 + 悬浮香槟金冰蓝透镜","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G52","srcVer":"V28","name":"冰晶黑曜熔金缝","rel":"logo_v28/g52.webp","note":"碳黑底上冰川蓝晶 + 下黑曜石半球，中夹发光熔金地平片","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G53","srcVer":"V28","name":"纯平瑞士矢量切片","rel":"logo_v28/g53.webp","note":"零立体纯平几何版 C03：墨黑双穹 + 金蓝胶囊片（16px 极清）","r1Pts":6,"r1Votes":2,"finalRank":8,"r2Pts":10,"voteSummary":"决选 #8（R2 10分/5票 · 投资人1 用户3 设计/PM6 · R1 6分）— 极简矢量锐度王：暖白底黑圆斜切晴空沙金视窗，44px 剪影锋利度全场第一，可无损单色印刷，偏抽象潮牌气质。"},{"id":"G54","srcVer":"V28","name":"C03×K06暮桃磨","rel":"logo_v28/g54.webp","note":"融合 K06 暮桃天色 + 磨砂珍珠晶体半球与霓虹镜片","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。融合 K06 暮桃天色 + 磨砂珍珠晶体半球与霓虹镜片"},{"id":"G55","srcVer":"V28","name":"钛金徕卡红光切","rel":"logo_v28/g55.webp","note":"拉丝深钛底暗烟晶球 + 徕卡信号红锐利光圈切面","r1Pts":5,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（2 票）。拉丝深钛底暗烟晶球 + 徕卡信号红锐利光圈切面"},{"id":"G56","srcVer":"V28","name":"光学晶球藏微缩雪山","rel":"logo_v28/g56.webp","note":"透明光学半球中悬浮一枚金色微缩雪山与冰蓝海平面晶盘","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G61","srcVer":"V28","name":"E46·暖纸墨金蓝珠","rel":"logo_v28/g61.webp","note":"暖纸反相版 E46：墨黑、古金、冰蓝三色陶瓷圆珠波纹球","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G62","srcVer":"V28","name":"E46×B05彩虹波","rel":"logo_v28/g62.webp","note":"融合 B05：碳黑底青绿金红渐变发光 LED 波浪点阵球","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。融合 B05：碳黑底青绿金红渐变发光 LED 波浪点阵球"},{"id":"G63","srcVer":"V28","name":"E46·大珠距奢华金","rel":"logo_v28/g63.webp","note":"加大珠距更耐缩：香槟金/珍珠白/冰蓝悬浮大圆珠三道波","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G64","srcVer":"V28","name":"E46·冰川蓝瓷珠球","rel":"logo_v28/g64.webp","note":"V10 冰川蓝哑光瓷底 + 骨白与香槟金立体波纹珠球","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G65","srcVer":"V28","name":"E45·暖纸斜切金点","rel":"logo_v28/g65.webp","note":"暖纸版 E45：粗大墨黑圆点球斜切错位，内芯透出古金渐变","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G66","srcVer":"V28","name":"E45×信号红LED","rel":"logo_v28/g66.webp","note":"OLED 漆黑底大白圆点阵 + 信号红 LED 斜切光裂隙","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。OLED 漆黑底大白圆点阵 + 信号红 LED 斜切光裂隙"},{"id":"G71","srcVer":"V28","name":"碳黑霓虹丝缎彩带","rel":"logo_v28/g71.webp","note":"保留 B05 标志彩色渐变，搬上碳黑底如霓虹立体丝缎发光","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G72","srcVer":"V28","name":"纯白磨砂液态彩晶","rel":"logo_v28/g72.webp","note":"纯白底半透明磨砂液态折射玻璃 B05 + 柔和彩色焦散","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G73","srcVer":"V28","name":"B05彩带内嵌扁平地","rel":"logo_v28/g73.webp","note":"B05 彩色三角环中央轻嵌一枚干净的冰蓝扁平地球","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G74","srcVer":"V28","name":"B05×D22彩虹L","rel":"logo_v28/g74.webp","note":"碳黑底用均匀发光彩色 LED 圆点完整勾勒 B05 三角环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G75","srcVer":"V28","name":"暖纸博朗景泰蓝金边","rel":"logo_v28/g75.webp","note":"暖纸底哑光珐琅 B05（冰蓝/古金/珊瑚）配精细拉丝金边","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"G76","srcVer":"V28","name":"纯白立体拧转莫比乌斯","rel":"logo_v28/g76.webp","note":"将 B05 演进为 180° 立体拧转彩色莫比乌斯扁丝带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""}]},{"ver":"V29","title":"V29 虚实反差与真实 POI（40 款）","sub":"强化虚拟网格/线框与真实地球 POI 点反差的 7 大组变体与原创构图","items":[{"id":"H11","srcVer":"V29","name":"蓝图→黑金POI","rel":"logo_v29/h11.webp","note":"暖纸底：左半建筑蓝图线框无缝穿过中央金POI坐标，右半化为黑曜鎏金实体环","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。暖纸底：左半建筑蓝图线框无缝穿过中央金POI坐标，右半化为黑曜鎏金实体环"},{"id":"H12","srcVer":"V29","name":"虚网→石金POI","rel":"logo_v29/h12.webp","note":"碳黑底：左半冰蓝发光3D线框无缝汇聚耀金POI，右半化为真实洞石与拉丝金环（告别硬贴地球）","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H13","srcVer":"V29","name":"经纬矢量POI","rel":"logo_v29/h13.webp","note":"瑞士纯平矢量：S02双环自然融入冰蓝经纬弧线 + 正中朱金POI定位针，16px极清","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H14","srcVer":"V29","name":"石球铣嵌金环","rel":"logo_v29/h14.webp","note":"单体浮雕石质地球表面CNC齐平铣嵌拉丝金S02环 + 发光POI宝石，彻底一体化","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H15","srcVer":"V29","name":"双目虚实望远","rel":"logo_v29/h15.webp","note":"黑金一体S02双目镜：左眼3D虚拟线框网格，右眼直视真实阳光雪山碧湖","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H16","srcVer":"V29","name":"赤道实金→点阵","rel":"logo_v29/h16.webp","note":"碳黑底沿赤道水平切分：上半实体拉丝金环，下半自然融化为冰蓝纯白3DGS点阵","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H17","srcVer":"V29","name":"蓝图→B05彩丝","rel":"logo_v29/h17.webp","note":"纯白底：左半克制工程线框无缝过渡为右半流动生动的B05光泽彩带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H18","srcVer":"V29","name":"POI针×星尘环","rel":"logo_v29/h18.webp","note":"碳黑底凝练S02环正中锚定金色POI滴针，外侧配克制可控的3DGS光弧点云","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H21","srcVer":"V29","name":"地图POI→雪山湖","rel":"logo_v29/h21.webp","note":"暖白等高线地图+珊瑚金POI针大掀开，瞬间露出真实日光阿尔卑斯雪山湖泊地标","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。暖白等高线地图+珊瑚金POI针大掀开，瞬间露出真实日光阿尔卑斯雪山湖泊地标"},{"id":"H22","srcVer":"V29","name":"雷达POI→广场","rel":"logo_v29/h22.webp","note":"碳黑金线雷达+发光POI准星50%掀开，直达日光下的真实欧洲砂岩柱廊广场","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H23","srcVer":"V29","name":"线框穹→实景古迹","rel":"logo_v29/h23.webp","note":"白色CAD建筑线框穹顶随卷角无缝显影为同一座阳光下的实体大理石古迹","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。白色CAD建筑线框穹顶随卷角无缝显影为同一座阳光下的实体大理石古迹"},{"id":"H24","srcVer":"V29","name":"素球掀→海岸","rel":"logo_v29/h24.webp","note":"极简暖白经纬素球52%大掀开，底层露出真实碧海海岸线与熠熠金色POI航标","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。极简暖白经纬素球52%大掀开，底层露出真实碧海海岸线与熠熠金色POI航标"},{"id":"H25","srcVer":"V29","name":"等高→海岸径","rel":"logo_v29/h25.webp","note":"瑞士等高线地图掀开，直接露出一条真实可步行的海崖石径，呼应1:1自由行走","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。瑞士等高线地图掀开，直接露出一条真实可步行的海崖石径，呼应1:1自由行走"},{"id":"H26","srcVer":"V29","name":"碳黑掀→轨道POI","rel":"logo_v29/h26.webp","note":"碳黑E82丝滑大掀开，底层现出真实地球曲率地平线与醒目金标POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H31","srcVer":"V29","name":"虚穹×真山石","rel":"logo_v29/h31.webp","note":"上半冰蓝全息虚拟经纬穹、中层真实日光雪山碧湖切片、下半实心玄武岩，三层一体","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H32","srcVer":"V29","name":"瓷球×海岸盘","rel":"logo_v29/h32.webp","note":"暖纸磨砂白晶球上下合抱一枚金边镶嵌的真实碧海海岸切片，策展级质感","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。暖纸磨砂白晶球上下合抱一枚金边镶嵌的真实碧海海岸切片，策展级质感"},{"id":"H33","srcVer":"V29","name":"光镜×卫星地","rel":"logo_v29/h33.webp","note":"碳黑透明光学镜头夹住极薄金边卫星实景海岸盘+POI光点，精密克制","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H34","srcVer":"V29","name":"虚网×黑曜金","rel":"logo_v29/h34.webp","note":"上半纯冰蓝虚线穹、中夹拉丝金地平片、下半哑光黑曜实穹，小尺寸极锐","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H35","srcVer":"V29","name":"钛镜×金峰POI","rel":"logo_v29/h35.webp","note":"拉丝钛金属徕卡聚光镜组，聚焦到中间真实金色雪峰与红金POI坐标针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H41","srcVer":"V29","name":"手绘→漆金带","rel":"logo_v29/h41.webp","note":"暖纸底：左半铅笔地球线稿穿过中心金POI，右半生长为立体朱漆与拉丝金环带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H42","srcVer":"V29","name":"经纬×金蓝POI","rel":"logo_v29/h42.webp","note":"碳黑子午线环被拉丝金与冰川蓝S环带自然缠绕，正中亮起温暖POI坐标星点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H43","srcVer":"V29","name":"砂岩×数字网","rel":"logo_v29/h43.webp","note":"雕刻暖砂岩镀金实体环与发光青蓝点阵数字孪生环紧密互锁，诠释实体×数字孪生","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H44","srcVer":"V29","name":"瑞士纯平经纬POI","rel":"logo_v29/h44.webp","note":"极度克制的瑞士纯平矢量：纤细地球经纬圈+冰蓝古金S带+朱红正中POI点","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。极度克制的瑞士纯平矢量：纤细地球经纬圈+冰蓝古金S带+朱红正中POI点"},{"id":"H45","srcVer":"V29","name":"烟晶×实点轨","rel":"logo_v29/h45.webp","note":"暗烟晶立体地球配金色地平，外绕一条实心香槟金轨与一条微LED点阵虚拟轨","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H51","srcVer":"V29","name":"虚网→18K金","rel":"logo_v29/h51.webp","note":"碳黑D06：左半冰蓝虚拟网格无缝穿过中央POI火花，右半实化为拉丝18K金环","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。碳黑D06：左半冰蓝虚拟网格无缝穿过中央POI火花，右半实化为拉丝18K金环"},{"id":"H52","srcVer":"V29","name":"手绘→黑曜金","rel":"logo_v29/h52.webp","note":"暖纸D06：左半建筑铅笔蓝图与右半哑光黑曜鎏金3D实体无缝咬合","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。暖纸D06：左半建筑铅笔蓝图与右半哑光黑曜鎏金3D实体无缝咬合"},{"id":"H53","srcVer":"V29","name":"礁石→3DGS点","rel":"logo_v29/h53.webp","note":"碳黑D06：右半碧海纹理真实礁石环向左自然消散成金青3DGS点云颗粒","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H54","srcVer":"V29","name":"彩环×地平POI","rel":"logo_v29/h54.webp","note":"纯白B05光泽彩带内天然勾出冰蓝地球弧线与一枚干净的珊瑚金POI定位针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H55","srcVer":"V29","name":"LED点→霓虹缎","rel":"logo_v29/h55.webp","note":"碳黑B05：左半青绿LED圆点阵丝滑融合为右半饱满温润的珊瑚金立体丝缎","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H56","srcVer":"V29","name":"彩框望真雪山","rel":"logo_v29/h56.webp","note":"纯白B05彩带化作真实世界的取景传送门，框内直现阳光雪峰与冰川碧湖","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。纯白B05彩带化作真实世界的取景传送门，框内直现阳光雪峰与冰川碧湖"},{"id":"H61","srcVer":"V29","name":"真地球×3DGS","rel":"logo_v29/h61.webp","note":"碳黑斜切地球：左上高清真实卫星地球，右下无缝衔接同曲率金蓝3DGS点云","r1Pts":6,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（3 票）。碳黑斜切地球：左上高清真实卫星地球，右下无缝衔接同曲率金蓝3DGS点云"},{"id":"H62","srcVer":"V29","name":"半点阵×海岸","rel":"logo_v29/h62.webp","note":"暖纸斜切徽章：左上克制墨黑数字点阵，右下真实地中海阳光礁石碧海","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。暖纸斜切徽章：左上克制墨黑数字点阵，右下真实地中海阳光礁石碧海"},{"id":"H63","srcVer":"V29","name":"波点×金POI","rel":"logo_v29/h63.webp","note":"碳黑E46流动点阵球顶部浮升一枚拉丝金珊瑚POI定位针，并激起同心坐标波纹","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H64","srcVer":"V29","name":"白瓷脊→点云","rel":"logo_v29/h64.webp","note":"暖纸底上半雕塑白瓷镀金真实山脊层理，向下自然溶解为冰蓝与墨黑数字点阵","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。暖纸底上半雕塑白瓷镀金真实山脊层理，向下自然溶解为冰蓝与墨黑数字点阵"},{"id":"H71","srcVer":"V29","name":"POI·虚网真球","rel":"logo_v29/h71.webp","note":"暖纸经典地图POI定位针：左半墨线虚拟经纬网、右半真实日光卫星地球，中心金孔","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H72","srcVer":"V29","name":"黑金POI实景","rel":"logo_v29/h72.webp","note":"碳黑拉丝黑金POI定位针，中央光学水晶圆窗直接望见真实阳光阿尔卑斯雪峰碧湖","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H73","srcVer":"V29","name":"线框球日光门","rel":"logo_v29/h73.webp","note":"深岩蓝虚拟线框地球正中敞开一道金色拱门，门内通向温暖真实的日光山谷","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H74","srcVer":"V29","name":"地平真峰虚网","rel":"logo_v29/h74.webp","note":"暖纸圆徽沿地平线切分：上为真实阳光马特洪雪峰、下为3D透视网格、中立金POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"H75","srcVer":"V29","name":"徕卡框见真山","rel":"logo_v29/h75.webp","note":"碳黑全幅3D虚拟线框山脉，中央拉丝金徕卡取景框内瞬间化为高清日光雪峰碧湖+POI","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。碳黑全幅3D虚拟线框山脉，中央拉丝金徕卡取景框内瞬间化为高清日光雪峰碧湖+POI"},{"id":"H76","srcVer":"V29","name":"金镜照真海岸","rel":"logo_v29/h76.webp","note":"暖白瑞士等高线测绘图上置一枚拉丝金光学圆镜，镜内实时显影真实碧海悬崖+POI针","r1Pts":6,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（2 票）。暖白瑞士等高线测绘图上置一枚拉丝金光学圆镜，镜内实时显影真实碧海悬崖+POI针"}]},{"ver":"V30","title":"V30 材质和谐与大掀开（38 款）","sub":"修复材质割裂与外层对比度：大掀开、一体地球、S02/POI/C03/B05/E45 与空间步入拱门","items":[{"id":"J11","srcVer":"V30","name":"蓝图纸→海岸POI","rel":"logo_v30/j11.webp","note":"深钴蓝工程蓝图+醒目白坐标网50%掀开，直露日光碧海绿崖与珊瑚红POI针，外层一目了然","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。深钴蓝工程蓝图+醒目白坐标网50%掀开，直露日光碧海绿崖与珊瑚红POI针，外层一目了然"},{"id":"J12","srcVer":"V30","name":"粗黑经纬→真地球","rel":"logo_v30/j12.webp","note":"白纸粗黑线框地球+红坐标点50%掀开，无缝续接同一颗蓝绿立体真地球，强黑白vs彩色反差","r1Pts":8,"r1Votes":4,"finalRank":4,"r2Pts":23,"voteSummary":"决选 #4（R2 23分/12票 · 投资人11 用户6 设计/PM6 · R1 8分）— 全球地标总括之王：粗黑经纬球直切写实蓝绿地球，统领全球 52+ 地标而不偏科单一景点，三组票仓最均衡。"},{"id":"J13","srcVer":"V30","name":"粗等高线→海岸谷","rel":"logo_v30/j13.webp","note":"高对比深墨等高线地图+红POI针大掀开，同一地形顺滑显影为日光碧海绿崖山谷","r1Pts":6,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（3 票）。高对比深墨等高线地图+红POI针大掀开，同一地形顺滑显影为日光碧海绿崖山谷"},{"id":"J14","srcVer":"V30","name":"夜蓝青网→日光峰","rel":"logo_v30/j14.webp","note":"深海夜蓝+高亮粗青3D线框山脉大掀开，露出白昼蓝天雪峰碧湖与POI针，昼夜虚实极强反差","r1Pts":20,"r1Votes":9,"finalRank":1,"r2Pts":46,"voteSummary":"决选 #1（R2 46分/21票 · 投资人13 用户15 设计/PM18 · R1 20分）— 三组全能总冠军：深蓝 3D 线框山脉撕开露出阳光雪山碧湖，44px 暗/亮底边界同样锐利，0.5 秒讲清“虚拟 3D→真实世界”。"},{"id":"J15","srcVer":"V30","name":"白模网格→实景古迹","rel":"logo_v30/j15.webp","note":"3D白模多边形建筑线框大掀开，无缝转为日光下真实暖石穹顶古迹与蓝天","r1Pts":9,"r1Votes":4,"finalRank":14,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 9分/4票），次轮 44px 暗/亮底测试得 0 分。3D白模多边形建筑线框大掀开，无缝转为日光下真实暖石穹顶古迹与蓝天"},{"id":"J16","srcVer":"V30","name":"粗点阵纸→真地球","rel":"logo_v30/j16.webp","note":"白纸深蓝粗圆点阵+红准星50%掀开，底层透出通透蔚蓝真实地球","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。白纸深蓝粗圆点阵+红准星50%掀开，底层透出通透蔚蓝真实地球"},{"id":"J17","srcVer":"V30","name":"纯平地图→彩色海村","rel":"logo_v30/j17.webp","note":"深灰纯平矢量街道地图+红POI针几何掀角，露出纯平彩色海湾与阳光白墙红顶村落，20px极清","r1Pts":14,"r1Votes":6,"finalRank":2,"r2Pts":28,"voteSummary":"决选 #2（R2 28分/14票 · 投资人10 用户14 设计/PM4 · R1 14分）— 大众点击转化王：暗色 2D 街区图配红点撕开阳光海岸小镇，44px 浅色桌面不融边，普通人零门槛一眼想点。"},{"id":"J18","srcVer":"V30","name":"反向:真地球→3D网","rel":"logo_v30/j18.webp","note":"外层清新真实蓝绿地球52%掀开，露出深蓝3D透视坐标空间与立体珊瑚POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J21","srcVer":"V30","name":"双态陶瓷地球POI","rel":"logo_v30/j21.webp","note":"同一颗现代陶瓷球：左半哑光白瓷阴刻经纬网、右半釉面海蓝绿洲地球、中缝镶珊瑚POI针，材质高度统一","r1Pts":3,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（2 票）。同一颗现代陶瓷球：左半哑光白瓷阴刻经纬网、右半釉面海蓝绿洲地球、中缝镶珊瑚POI针，材质高度统一"},{"id":"J22","srcVer":"V30","name":"真地球×玻璃线框穹","rel":"logo_v30/j22.webp","note":"清爽苹果3D工艺：上半温润蓝绿真地球、下半通透浅蓝光学玻璃经纬穹、赤道光环配红POI点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J23","srcVer":"V30","name":"空间扫描带真地球","rel":"logo_v30/j23.webp","note":"深海蓝底光滑立体地球，一道半透明青蓝3D线框扫描带斜掠球面并锚定珊瑚红POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J24","srcVer":"V30","name":"纯平矢量·半网半球","rel":"logo_v30/j24.webp","note":"零材质冲突瑞士纯平标：左半粗海蓝经纬线框、右半纯净蓝绿地球、正中珊瑚红POI针，16px无敌","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J25","srcVer":"V30","name":"梯田陶瓷立体地球","rel":"logo_v30/j25.webp","note":"通体哑光雕塑陶瓷等高阶梯真地球（深海→浅湾→沙滩→绿丘→雪顶），直插一枚光滑珊瑚红POI针","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。通体哑光雕塑陶瓷等高阶梯真地球（深海→浅湾→沙滩→绿丘→雪顶），直插一枚光滑珊瑚红POI针"},{"id":"J26","srcVer":"V30","name":"清透玻璃球藏海岛","rel":"logo_v30/j26.webp","note":"纯净苹果液态玻璃经纬球，内部悬浮一枚日光碧海绿洲海岛切片与立体珊瑚红POI针","r1Pts":5,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（3 票）。纯净苹果液态玻璃经纬球，内部悬浮一枚日光碧海绿洲海岛切片与立体珊瑚红POI针"},{"id":"J31","srcVer":"V30","name":"钴蓝线框→海绿S02","rel":"logo_v30/j31.webp","note":"纯白底单一S02环：左半钴蓝3D线框管穿过中心红POI点，右半顺滑实体化为海蓝绿松石立体环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J32","srcVer":"V30","name":"哑光双目·网格×海湾","rel":"logo_v30/j32.webp","note":"苹果硬件级哑光钴灰S02双目镜（去暗铜）：左眼清爽3D蓝网格、右眼日光蓝天碧海海岸与POI针","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。苹果硬件级哑光钴灰S02双目镜（去暗铜）：左眼清爽3D蓝网格、右眼日光蓝天碧海海岸与POI针"},{"id":"J33","srcVer":"V30","name":"瑞士纯平经纬S02","rel":"logo_v30/j33.webp","note":"纯白底极简双色扁平矢量：深海蓝S02双环内嵌两道天蓝经纬弧，正中珊瑚红POI定位针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J34","srcVer":"V30","name":"夜蓝点云→液态S02","rel":"logo_v30/j34.webp","note":"深海夜蓝底：左半电青3D空间点云经中心珊瑚光核，自然凝结为右半液态海蓝翡翠立体丝带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J35","srcVer":"V30","name":"海蓝底白瓷等高S02","rel":"logo_v30/j35.webp","note":"苹果地图级清新蔚蓝渐变底 + 纯白哑光陶瓷S02环（左刻等高线/右光洁瓷面）+ 正中亮珊瑚POI珠","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J36","srcVer":"V30","name":"地球生态色缎面S02","rel":"logo_v30/j36.webp","note":"纯白底光滑缎面3D S02，严格采用真实地球生态色（海蓝→松绿→暖阳珊瑚）+ 居中坐标靶眼","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J41","srcVer":"V30","name":"双态陶瓷POI针","rel":"logo_v30/j41.webp","note":"同一枚光滑现代陶瓷POI针：左半哑光白瓷刻蓝经纬、右半釉面海蓝绿洲地球、中孔珊瑚红内环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J42","srcVer":"V30","name":"海蓝白POI实景门","rel":"logo_v30/j42.webp","note":"高饱和苹果海蓝底 + 纯白立体POI定位针，圆孔直通日光碧海绿岬真实地标，桌面辨识度拉满","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。高饱和苹果海蓝底 + 纯白立体POI定位针，圆孔直通日光碧海绿岬真实地标，桌面辨识度拉满"},{"id":"J43","srcVer":"V30","name":"白瓷地球盘×红POI","rel":"logo_v30/j43.webp","note":"倾斜3/4白瓷立体浮雕地球圆盘（釉蓝海面+经纬刻线），中央矗立一枚光滑珊瑚红POI针","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。倾斜3/4白瓷立体浮雕地球圆盘（釉蓝海面+经纬刻线），中央矗立一枚光滑珊瑚红POI针"},{"id":"J44","srcVer":"V30","name":"纯平地球化作POI针","rel":"logo_v30/j44.webp","note":"极简瑞士纯平一笔成型：海蓝经纬地球底部自然收尖化为珊瑚红POI针，右嵌绿洲色块","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J45","srcVer":"V30","name":"双层玻璃海湾POI","rel":"logo_v30/j45.webp","note":"液态透明珊瑚红POI针立于立体碧海沙滩地形片上，下方悬浮对应蓝图坐标玻璃圆盘","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J46","srcVer":"V30","name":"夜蓝点阵球×红POI","rel":"logo_v30/j46.webp","note":"深海夜蓝底清晰大粒蓝白点阵地球，顶部浮起光滑珊瑚白POI定位针并漾开青色坐标涟漪","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J51","srcVer":"V30","name":"C03·清玻璃×绿岛","rel":"logo_v30/j51.webp","note":"纯白清爽版C03（去黑金）：上透明蓝线玻璃穹 + 中立体绿洲海岛切片POI + 下纯白哑光瓷穹","r1Pts":3,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（1 票）。纯白清爽版C03（去黑金）：上透明蓝线玻璃穹 + 中立体绿洲海岛切片POI + 下纯白哑光瓷穹"},{"id":"J52","srcVer":"V30","name":"C03·海蓝网穹×地","rel":"logo_v30/j52.webp","note":"深海夜蓝版C03：上电青3D经纬网穹 + 中蓝绿真地球切片红POI + 下深钴缎面玻璃半球","r1Pts":4,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 4 分（2 票）。深海夜蓝版C03：上电青3D经纬网穹 + 中蓝绿真地球切片红POI + 下深钴缎面玻璃半球"},{"id":"J53","srcVer":"V30","name":"B05·地球缎带抱真","rel":"logo_v30/j53.webp","note":"纯白底地球色光滑缎面B05三角环，自然怀抱一颗同材质光滑蓝绿地球与珊瑚红POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J54","srcVer":"V30","name":"B05·蓝点液态融彩","rel":"logo_v30/j54.webp","note":"日间纯白版B05虚实演进：左侧钴蓝青绿圆点像液态般无缝融成右侧饱满光滑的珊瑚绿丝带","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J55","srcVer":"V30","name":"E45·白瓷点阵×真","rel":"logo_v30/j55.webp","note":"材质完全统一的白底E45：左上白瓷凸起海蓝圆点阵，右下同质感釉面蓝绿真地球，中点红POI","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。材质完全统一的白底E45：左上白瓷凸起海蓝圆点阵，右下同质感釉面蓝绿真地球，中点红POI"},{"id":"J56","srcVer":"V30","name":"E45·夜蓝点云×真","rel":"logo_v30/j56.webp","note":"深海夜蓝E45：左上清晰发光青白3D点云地球，右下无缝衔接光滑立体蓝绿真地球与红POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J61","srcVer":"V30","name":"蓝图等高×取景绿岛","rel":"logo_v30/j61.webp","note":"纯白底醒目深蓝等高线图 + 中央白边珊瑚角取景框，框内等高线实时立体化为日光绿洲海岛+POI","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J62","srcVer":"V30","name":"夜蓝线山×白镜真峰","rel":"logo_v30/j62.webp","note":"深海蓝粗青3D线框山脉 + 纯白极简光学圆镜（去暗金），镜内照见阳光雪峰碧湖与红POI针","r1Pts":6,"r1Votes":4,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（4 票）。深海蓝粗青3D线框山脉 + 纯白极简光学圆镜（去暗金），镜内照见阳光雪峰碧湖与红POI针"},{"id":"J63","srcVer":"V30","name":"粗黑街网×白拱门海","rel":"logo_v30/j63.webp","note":"醒目深蓝黑矢量地图街道网 + 纯白极简拱门，推门直见蓝天碧海悬崖与珊瑚红POI针","r1Pts":14,"r1Votes":6,"finalRank":11,"r2Pts":0,"voteSummary":"首轮入围 16 强（R1 14分/6票），次轮 44px 暗/亮底测试得 0 分。醒目深蓝黑矢量地图街道网 + 纯白极简拱门，推门直见蓝天碧海悬崖与珊瑚红POI针"},{"id":"J64","srcVer":"V30","name":"地平双界·雪峰×蓝网","rel":"logo_v30/j64.webp","note":"纯白圆徽清晰平分：上为清爽日光雪峰绿坡、下为深蓝粗白3D透视网格，地平正中立红POI针","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。纯白圆徽清晰平分：上为清爽日光雪峰绿坡、下为深蓝粗白3D透视网格，地平正中立红POI针"},{"id":"J65","srcVer":"V30","name":"纯平蓝格交叠真地球","rel":"logo_v30/j65.webp","note":"顶级平面品牌几何：深蓝网格方块与海蓝绿洲圆球优雅交叠，交汇亮区锚定醒目珊瑚红POI针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"J66","srcVer":"V30","name":"悬浮地块·蓝图托真崖","rel":"logo_v30/j66.webp","note":"苹果地图等距微缩地块：下层通透蓝图网格玻璃板，上层长出立体绿崖碧海沙滩与悬浮红POI针","r1Pts":7,"r1Votes":3,"finalRank":7,"r2Pts":11,"voteSummary":"决选 #7（R2 11分/6票 · 投资人3 用户8 设计/PM0 · R1 7分）— 亲切微缩 3D 沙盘：等距海岛地块配红针让休闲/年轻用户一眼想放分身逛世界（用户 8 分），设计总监嫌略偏模板。"}]},{"ver":"V31","title":"V31 基于 V29 原位精修（37 款）","sub":"严格沿用 V29 精确构图进行材质融合、外层线条加粗与光学统一精修","items":[{"id":"K11","srcVer":"V31","name":"宝石蓝海金环","rel":"logo_v31/k11.webp","note":"改自 V29·H14：完全保留构图，去掉粗糙裂石地球，重构为通透宝石蓝海玻璃地球 + 齐平拉丝金 S02 环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K12","srcVer":"V31","name":"暗海珐琅金环","rel":"logo_v31/k12.webp","note":"改自 V29·H14：深海绀蓝哑光珐琅地球 + 发光冰青海岸线 + 齐平香槟金 S02 环，材质浑然一体","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K13","srcVer":"V31","name":"暖纸钴瓷金环","rel":"logo_v31/k13.webp","note":"改自 V29·H14（暖纸浅底版）：深钴青瓷海洋 + 洁白浮雕陆地 + 齐平拉丝金 S02 环","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K14","srcVer":"V31","name":"冰网→蓝钛金","rel":"logo_v31/k14.webp","note":"改自 V29·H12：保留左虚右实骨架，去掉粗岩块，右半升级为深蓝宝石钛金与香槟金拉丝一体材质","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K15","srcVer":"V31","name":"钛框双目虚实","rel":"logo_v31/k15.webp","note":"改自 V29·H15：暖纸双目镜升级徕卡缎面钛金一体框，左眼亮冰蓝 3D 线框 vs 右眼清透雪山碧湖","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K16","srcVer":"V31","name":"钢金POI×星尘","rel":"logo_v31/k16.webp","note":"改自 V29·H18：碳黑 S02 环与中心 POI 针统一为精工拉丝钢金，外圈冰青×暖金 3DGS 点弧更利落","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K21","srcVer":"V31","name":"浓墨等高→雪湖","rel":"logo_v31/k21.webp","note":"改自 V29·H21：保留雪山碧湖与珊瑚金 POI 针，外层淡灰等高线加粗加深 3 倍为浓墨靛青，反差极清","r1Pts":2,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（2 票）。改自 V29·H21：保留雪山碧湖与珊瑚金 POI 针，外层淡灰等高线加粗加深 3 倍为浓墨靛青，反差极清"},{"id":"K22","srcVer":"V31","name":"亮金雷达→广场","rel":"logo_v31/k22.webp","note":"改自 V29·H22：保留碳黑大掀角与柱廊广场，外层雷达环与 POI 准星提亮 3 倍为耀金+冰青线","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K23","srcVer":"V31","name":"深蓝图穹→古迹","rel":"logo_v31/k23.webp","note":"改自 V29·H23：保留古典穹顶实景，外层纸页改深建筑蓝图底 + 粗亮白 CAD 线框穹顶，强反差","r1Pts":9,"r1Votes":4,"finalRank":6,"r2Pts":13,"voteSummary":"决选 #6（R2 13分/6票 · 投资人3 用户6 设计/PM4 · R1 9分）— 蓝金人文古建标杆：建筑蓝图穹顶撕开暖阳石构大教堂，蓝金高对比稳锁 44px 双底边界，强突出 1:1 真实古迹。"},{"id":"K24","srcVer":"V31","name":"浓墨经纬→海岸","rel":"logo_v31/k24.webp","note":"改自 V29·H24：保留素球大掀角与海崖金标，外层淡线加粗为漆黑墨线经纬球，极简又一眼看清","r1Pts":6,"r1Votes":4,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（4 票）。改自 V29·H24：保留素球大掀角与海崖金标，外层淡线加粗为漆黑墨线经纬球，极简又一眼看清"},{"id":"K25","srcVer":"V31","name":"炭墨地形→崖径","rel":"logo_v31/k25.webp","note":"改自 V29·H25：保留可步行海崖石径，外层地形等高线加深加粗为炭墨线 + 珊瑚金 POI 针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K26","srcVer":"V31","name":"发光线球→地球","rel":"logo_v31/k26.webp","note":"改自 V29·H26：保留碳黑掀角与地球地平金标，外层刻画高对比发光冰青×金 3D 经纬线框球","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K27","srcVer":"V31","name":"深蓝图POI→雪湖","rel":"logo_v31/k27.webp","note":"改自 V29·H21（蓝图反差版）：外层整页化为经典建筑氰蓝图+锐白等高线，撕开即见真实雪湖与红金 POI","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。改自 V29·H21（蓝图反差版）：外层整页化为经典建筑氰蓝图+锐白等高线，撕开即见真实雪湖与红金 POI"},{"id":"K28","srcVer":"V31","name":"亮3D网→柱廊","rel":"logo_v31/k28.webp","note":"改自 V29·H22（3D 网格版）：外层碳黑铺满锐亮白金 3D 空间透视网格+橙金 POI 靶心，直入柱廊实景","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。改自 V29·H22（3D 网格版）：外层碳黑铺满锐亮白金 3D 空间透视网格+橙金 POI 靶心，直入柱廊实景"},{"id":"K31","srcVer":"V31","name":"蓝晶一体光学球","rel":"logo_v31/k31.webp","note":"改自 V29·H31：去掉割裂的粗黑玄武岩底，上下统一为深蓝烟晶光学玻璃 + 香槟金腰环 + 真雪山切片 POI","r1Pts":3,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 3 分（2 票）。改自 V29·H31：去掉割裂的粗黑玄武岩底，上下统一为深蓝烟晶光学玻璃 + 香槟金腰环 + 真雪山切片 POI"},{"id":"K32","srcVer":"V31","name":"清锐白晶海岸盘","rel":"logo_v31/k32.webp","note":"改自 V29·H32：暖纸白晶上穹加刻清晰钴蓝经纬线，中层金边碧海海岸更通透并点亮微小 POI 光点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K33","srcVer":"V31","name":"全息光镜卫星地","rel":"logo_v31/k33.webp","note":"改自 V29·H33：上穹亮冰青全息经纬 + 中层鲜亮金边卫星海岸与 POI + 下穹同材质深蓝玻璃，完全自洽","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K34","srcVer":"V31","name":"冰网×蓝曜地平","rel":"logo_v31/k34.webp","note":"改自 V29·H34：上冰青虚线穹 + 中蓝金拉丝地平盘 + 下深蓝黑曜玻璃穹，极简且 44px 极锐","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K35","srcVer":"V31","name":"净透徕卡聚光镜","rel":"logo_v31/k35.webp","note":"改自 V29·H35：清除旧版浑浊褐色模糊影，换为通透明亮的日光雪山碧海圆盘 + 醒目红金 POI 针","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K41","srcVer":"V31","name":"浓墨线稿→漆金","rel":"logo_v31/k41.webp","note":"改自 V29·H41：保留暖纸左草图右漆金结构，左侧淡铅笔线强化为锐利浓墨建筑钢笔线，反差利落","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K42","srcVer":"V31","name":"蓝晶地球金蓝带","rel":"logo_v31/k42.webp","note":"改自 V29·H42：内球升级为通透深蓝宝石地球与发光冰青经纬线，被拉丝金与冰蓝 S 环带浑然环抱","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K43","srcVer":"V31","name":"海蓝珐琅×数字网","rel":"logo_v31/k43.webp","note":"改自 V29·H43：去掉粗糙黄砂岩，实体环升级缎面深蓝珐琅镶香槟金边，与青蓝点阵孪生环高度匹配","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K44","srcVer":"V31","name":"钴晶地球双轨","rel":"logo_v31/k44.webp","note":"改自 V29·H45：去掉浑浊灰褐烟球，内球重构为清澈深钴海蓝水晶地球 + 清晰大陆，外绕金实轨与点阵轨","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K51","srcVer":"V31","name":"亮网→蓝棱18K金","rel":"logo_v31/k51.webp","note":"改自 V29·H51：提亮左半冰青 3D 线框，右半 18K 拉丝金环内侧添深蓝宝石倒角，呼应地球海色","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K52","srcVer":"V31","name":"海釉金棱→3DGS","rel":"logo_v31/k52.webp","note":"改自 V29·H53：去掉粗孔礁石，右半升级通透深蓝碧海玻璃釉+香槟金棱，丝滑消散为青金 3DGS 点云","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K53","srcVer":"V31","name":"锐LED点→液金缎","rel":"logo_v31/k53.webp","note":"改自 V29·H55：增强左侧发光 LED 点阵清晰度与珠距，右侧液态金红丝缎缀一枚清亮暖金 POI 星点","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K54","srcVer":"V31","name":"彩框雪湖×POI","rel":"logo_v31/k54.webp","note":"改自 V29·H56：统一彩带框与实景高光，提升雪峰碧湖清透度并在湖畔岬角锚定珊瑚金 POI 针","r1Pts":2,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（1 票）。改自 V29·H56：统一彩带框与实景高光，提升雪峰碧湖清透度并在湖畔岬角锚定珊瑚金 POI 针"},{"id":"K61","srcVer":"V31","name":"同色曲率地球×点云","rel":"logo_v31/k61.webp","note":"改自 V29·H61（核心修复）：去掉割裂平面橙方格，右下点云严格沿真地球南美/海陆色彩与球面曲率自然延续 + 金缝 POI","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K62","srcVer":"V31","name":"同色波点×地中海","rel":"logo_v31/k62.webp","note":"改自 V29·H62：左上波点色彩与弧线无缝延续右下真实碧海与暖金海崖，金缝正中落一枚精致 POI 针","r1Pts":5,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（2 票）。改自 V29·H62：左上波点色彩与弧线无缝延续右下真实碧海与暖金海崖，金缝正中落一枚精致 POI 针"},{"id":"K63","srcVer":"V31","name":"蓝海波点球×POI","rel":"logo_v31/k63.webp","note":"改自 V29·H63：将点阵波纹统一为深海蓝/冰川青/珍珠白/香槟金地球色谱，顶冠拉丝金红芯 POI 针更锐","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K64","srcVer":"V31","name":"海陆等高层→蓝点","rel":"logo_v31/k64.webp","note":"改自 V29·H64：告别素淡米灰石层，重构为深海蓝→浅碧→翠陆→雪顶真实地球地形层，向下化为浓蓝点云","r1Pts":7,"r1Votes":3,"finalRank":3,"r2Pts":24,"voteSummary":"决选 #3（R2 24分/12票 · 投资人8 用户1 设计/PM15 · R1 7分）— 设计总监第一心头好：摆脱翻页套路，把 3DGS 点云与地形等高线融为雕塑球标，十年耐看；但普通大众一眼识别度略弱。"},{"id":"K71","srcVer":"V31","name":"精瓷虚网×真地球","rel":"logo_v31/k71.webp","note":"改自 V29·H71：左半细草图强化为浓靛瓷面粗经纬，右半统一为温润亮泽海陆真地球 + 拉丝金中线与圆孔","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K72","srcVer":"V31","name":"曜钛金圈POI雪湖","rel":"logo_v31/k72.webp","note":"改自 V29·H72：壳体升级缎面黑曜钛+徕卡滚花金圈，中央水晶窗内雪峰与碧湖更通透明亮","r1Pts":0,"r1Votes":0,"finalRank":0,"r2Pts":0,"voteSummary":""},{"id":"K73","srcVer":"V31","name":"蓝晶线球日光门","rel":"logo_v31/k73.webp","note":"改自 V29·H73：去掉沉闷灰岩球体，重构为清澈深钴蓝宝石地球+亮青经纬线框，金拱门直通日光山海","r1Pts":5,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 5 分（3 票）。改自 V29·H73：去掉沉闷灰岩球体，重构为清澈深钴蓝宝石地球+亮青经纬线框，金拱门直通日光山海"},{"id":"K74","srcVer":"V31","name":"真峰×深蓝透视网","rel":"logo_v31/k74.webp","note":"改自 V29·H74：下半淡网格升级深蓝图底+高亮电青 3D 透视网直指珊瑚金 POI，与上方马特洪峰反差拉满","r1Pts":1,"r1Votes":1,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 1 分（1 票）。改自 V29·H74：下半淡网格升级深蓝图底+高亮电青 3D 透视网直指珊瑚金 POI，与上方马特洪峰反差拉满"},{"id":"K75","srcVer":"V31","name":"亮青线山×徕卡峰","rel":"logo_v31/k75.webp","note":"改自 V29·H75：外圈暗淡虚拟山网提亮加粗 3 倍为发光冰青 3D 地形网格，框内日光雪峰碧湖一眼跳出","r1Pts":6,"r1Votes":3,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 6 分（3 票）。改自 V29·H75：外圈暗淡虚拟山网提亮加粗 3 倍为发光冰青 3D 地形网格，框内日光雪峰碧湖一眼跳出"},{"id":"K76","srcVer":"V31","name":"浓墨等高×金镜湾","rel":"logo_v31/k76.webp","note":"改自 V29·H76：外围淡灰地图线加深加粗 3 倍为锐利漆黑瑞士等高线，金镜内实景碧湾悬崖与金 POI 极清","r1Pts":2,"r1Votes":2,"finalRank":0,"r2Pts":0,"voteSummary":"首轮 60 人双盲获 2 分（2 票）。改自 V29·H76：外围淡灰地图线加深加粗 3 倍为锐利漆黑瑞士等高线，金镜内实景碧湾悬崖与金 POI 极清"}]}]};
+
+const NB = {
+  photos:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><circle cx="20" cy="12" r="6" fill="#ff9f0a" opacity=".88"/><circle cx="27" cy="17" r="6" fill="#ff375f" opacity=".85"/><circle cx="25" cy="26" r="6" fill="#bf5af2" opacity=".82"/><circle cx="15" cy="26" r="6" fill="#0a84ff" opacity=".82"/><circle cx="13" cy="17" r="6" fill="#30d158" opacity=".82"/></svg>',
+  cam:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#2c2f36"/><rect x="8" y="13" width="24" height="16" rx="4" fill="#d1d5db"/><circle cx="20" cy="21" r="5" fill="#111827" stroke="#6b7280" stroke-width="2"/><rect x="14" y="10" width="8" height="4" rx="1.5" fill="#d1d5db"/></svg>',
+  map:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#cde8c6"/><path d="M0 24L40 12" stroke="#ffd60a" stroke-width="5"/><path d="M12 0L26 40" stroke="#fff" stroke-width="4"/><circle cx="28" cy="14" r="5" fill="#0a84ff" stroke="#fff" stroke-width="2"/></svg>',
+  music:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fa2d48"/><path d="M26 11v13a4 4 0 1 1-2-3.5V15l-8 2v9a4 4 0 1 1-2-3.5V14z" fill="#fff"/></svg>',
+  msg:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#34c759"/><ellipse cx="20" cy="19" rx="12" ry="9" fill="#fff"/><path d="M13 26l-3 5 7-3z" fill="#fff"/></svg>',
+  note:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><rect width="40" height="11" fill="#ffd60a"/><path d="M8 19h24M8 25h24M8 31h16" stroke="#d1d5db" stroke-width="2"/></svg>',
+  saf:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><circle cx="20" cy="20" r="14" fill="#0a84ff"/><polygon points="20,20 28,12 23,23" fill="#ff3b30"/><polygon points="20,20 12,28 17,17" fill="#fff"/></svg>',
+  cal:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#fff"/><text x="20" y="13" font-size="8" text-anchor="middle" fill="#ff3b30" font-weight="700">TUE</text><text x="20" y="30" font-size="18" text-anchor="middle" fill="#111" font-weight="700">22</text></svg>',
+  mail:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#0a84ff"/><rect x="7" y="12" width="26" height="16" rx="2.5" fill="#fff"/><path d="M7 13l13 9 13-9" fill="none" stroke="#0a84ff" stroke-width="2"/></svg>',
+  set:'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#8e8e93"/><circle cx="20" cy="20" r="9" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg>',
+};
+Object.entries({nbPhotos:'photos',nbCam:'cam',nbMap:'map',nbMusic:'music',nbMsg:'msg',nbNote:'note',nbSaf:'saf',nbCal:'cal',nbMail:'mail',nbSet:'set',dkSaf:'saf',dkMsg:'msg',dkCam:'cam'}).forEach(([id,k])=>{
+  const el = document.getElementById(id); if(el) el.innerHTML = NB[k];
+});
+
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('ml_all255_web_favs') || '[]'); } catch(e){}
+let filterMode = 'all'; // all | voted | fav
+let curId = DATA.top8[0].id;
+
+const byId = {};
+DATA.sections.forEach(s => s.items.forEach(it => { byId[it.id] = it; }));
+document.getElementById('ipChamp').src = DATA.top8[0].rel;
+
+function saveFavs(){ try { localStorage.setItem('ml_all255_web_favs', JSON.stringify(favs)); } catch(e){} }
+function showToast(m){
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1500);
+}
+function syncControls(){
+  const on = favs.includes(curId);
+  const bf = document.getElementById('btnFav');
+  bf.textContent = on ? '★ 已收藏短名单' : '☆ 收藏短名单';
+  bf.className = 'abtn ' + (on ? 'fav' : '');
+  document.getElementById('btnCopy').textContent = `复制编号 (${favs.length})`;
+  document.getElementById('fFav').textContent = `★ 已收藏 (${favs.length})`;
+  document.getElementById('fAll').classList.toggle('act', filterMode==='all');
+  document.getElementById('fVoted').classList.toggle('act', filterMode==='voted');
+  document.getElementById('fFav').classList.toggle('act', filterMode==='fav');
+}
+
+function selectById(id){
+  const it = byId[id];
+  if(!it) return;
+  curId = id;
+  ['ipHero','ipDock','ipNotif','ipPill','ipSheet','ipSpl'].forEach(k => document.getElementById(k).src = it.rel);
+  document.getElementById('dId').textContent = it.id;
+  document.getElementById('dVer').textContent = it.srcVer + (it.finalRank && it.finalRank<=8 ? ` · 决选 #${it.finalRank}` : (it.r1Pts ? ` · 初选 ${it.r1Pts}分` : ''));
+  document.getElementById('dName').textContent = it.name;
+  document.getElementById('dNote').textContent = it.voteSummary || it.note || '历史版本原稿保留';
+  document.getElementById('notifTit').textContent = `${it.id} · ${it.name}`;
+  document.getElementById('notifSub').textContent = it.finalRank && it.finalRank<=8
+    ? `90-Agent 双盲决选 #${it.finalRank}（${it.srcVer}）`
+    : `历史版本 ${it.srcVer}${it.r1Pts ? ' · 首轮盲投 ' + it.r1Pts + '分' : ''}`;
+  document.getElementById('ipPillId').textContent = `${it.id} (${it.srcVer})`;
+  document.getElementById('ipSheetTit').textContent = `${it.id} · ${it.name}`;
+  document.getElementById('ipSheetSub').textContent = it.voteSummary || it.note || it.srcVer;
+
+  document.querySelectorAll('.sel').forEach(el => el.classList.remove('sel'));
+  document.querySelectorAll(`[data-id="${CSS.escape(id)}"]`).forEach(el => el.classList.add('sel'));
+  syncControls();
+}
+
+function renderTop8(){
+  const host = document.getElementById('winGrid');
+  host.innerHTML = DATA.top8.map(w => {
+    const isSel = w.id === curId;
+    return `<button class="wcard${isSel?' sel':''}" data-id="${w.id}">
+      <div class="w-ico">
+        <img src="${w.rel}" alt="${w.id}">
+        <span class="rk">#${w.finalRank}</span>
+      </div>
+      <div class="w-body">
+        <div class="w-t">
+          <span class="w-id">${w.id}</span>
+          <span class="w-ver">${w.srcVer}</span>
+          <span class="w-pts">决选 ${w.r2Pts}分 (${w.r2Votes}票)</span>
+        </div>
+        <div class="w-nm">${w.name}</div>
+        <div class="w-role">投资人 ${w.vcPts} · 用户 ${w.userPts} · 设计/PM ${w.desPts} · 初选 ${w.r1Pts}分</div>
+        <div class="w-why">${w.verdict}</div>
+      </div>
+    </button>`;
+  }).join('');
+  host.querySelectorAll('.wcard').forEach(b => b.onclick = () => selectById(b.dataset.id));
+
+  document.getElementById('elimNote').innerHTML =
+    `<b>为什么首轮高票的 #9–#16（G48、G42、J63、G44、G47、J15、E43、G45）在 44px 决选中落选？</b>` +
+    `30 位决选评委指出：G42/G44/G47/J15/G45 的浅白纸边在 44px 浅色 iPhone 桌面上融进背景、细小指南针与人物几乎蒸发；J63 密网格在 44px 出现摩尔纹；G48 哑黑在深色壁纸几乎消失；E43 虽高级但像硬件合成器缺少旅行联想。以上 8 款仍完整保留在下方对应版本全览区供你随时点击对比。`;
+}
+
+function renderSections(){
+  const host = document.getElementById('allSections');
+  host.innerHTML = '';
+  DATA.sections.forEach(s => {
+    let items = s.items;
+    if(filterMode === 'voted') items = items.filter(it => it.r1Pts > 0);
+    if(filterMode === 'fav') items = items.filter(it => favs.includes(it.id));
+    if(filterMode !== 'all' && items.length === 0) return;
+
+    const sec = document.createElement('section');
+    sec.id = 'sec-' + s.ver;
+    sec.className = 'vsec';
+    sec.innerHTML = `
+      <div class="vsec-h">
+        <div><h2>${s.title}<span class="vbadge">${items.length} 款</span></h2></div>
+        <p>${s.sub}</p>
+      </div>
+      <div class="icon-grid">
+        ${items.map(it => {
+          const isFav = favs.includes(it.id);
+          const isWin = it.finalRank && it.finalRank <= 8;
+          const bdg = isWin
+            ? `<span class="tbdg win">决选#${it.finalRank}</span>`
+            : (it.r1Pts ? `<span class="tbdg r1">${it.r1Pts}分</span>` : '');
+          const star = isFav ? `<span class="tstar">★</span>` : '';
+          const cls = 'tile' + (it.id===curId?' sel':'') + (isWin?' is-win':'');
+          return `<button class="${cls}" data-id="${it.id}" title="${it.id} (${it.srcVer}) · ${it.name}">
+            <img src="${it.rel}" alt="${it.id}" loading="lazy">
+            ${star}${bdg}
+            <span class="tid">${it.id}</span>
+            <span class="tnm">${it.name}</span>
+          </button>`;
+        }).join('')}
+      </div>
+    `;
+    host.appendChild(sec);
+  });
+
+  if(host.children.length === 0){
+    host.innerHTML = `<div class="vsec"><p style="color:#98a5c0;padding:12px 4px">当前筛选暂无图标，请先点击左侧「☆ 收藏短名单」或切回「全部 255 款展开」。</p></div>`;
+  }
+  host.querySelectorAll('.tile').forEach(b => b.onclick = () => selectById(b.dataset.id));
+}
+
+document.querySelectorAll('.md').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.md').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');
+  const m = b.dataset.m;
+  document.getElementById('vHome').style.display = m==='home'?'flex':'none';
+  document.getElementById('vApp').style.display = m==='app'?'flex':'none';
+  document.getElementById('vSpl').style.display = m==='spl'?'flex':'none';
+});
+document.querySelectorAll('.wdot').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.wdot').forEach(x=>x.classList.remove('act'));
+  b.classList.add('act');
+  const w = b.dataset.w;
+  const ip = document.getElementById('ipScreen');
+  ip.className = 'iphone-in wp-' + w;
+  ip.style.backgroundImage = w==='globe' ? "url('logo_v26/ui/globe.webp')" : '';
+});
+document.getElementById('appNameInput').addEventListener('input', e => {
+  const v = e.target.value.trim() || '探索';
+  document.getElementById('ipHeroLbl').textContent = v;
+  document.getElementById('ipSplLbl').textContent = v;
+});
+document.getElementById('fAll').onclick = ()=>{ filterMode='all'; renderSections(); syncControls(); };
+document.getElementById('fVoted').onclick = ()=>{ filterMode='voted'; renderSections(); syncControls(); };
+document.getElementById('fFav').onclick = ()=>{ filterMode='fav'; renderSections(); syncControls(); };
+document.getElementById('btnFav').onclick = ()=>{
+  const i = favs.indexOf(curId);
+  if(i>=0) favs.splice(i,1); else favs.push(curId);
+  saveFavs(); renderSections(); selectById(curId);
+};
+document.getElementById('btnCopy').onclick = ()=>{
+  const txt = favs.length ? 'MockLife V27–V31 选中图标：' + favs.join('、') : '请先收藏图标';
+  if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+  showToast(favs.length ? `已复制 ${favs.length} 个编号` : '请先收藏至少 1 个图标');
+};
+
+renderTop8();
+renderSections();
+selectById(DATA.top8[0].id);
+</script>
+</body>
+</html>
