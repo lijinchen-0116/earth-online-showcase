@@ -77,7 +77,8 @@
     <div class="vbar">
       <div class="vgrp">
         <button type="button" class="vbtn" id="vb-back">← 返回对比台</button>
-        <button type="button" class="vbtn" data-open="d">V18-D 融资旗舰★ 72</button>
+        <button type="button" class="vbtn" data-open="v19">V19 地球穿云★ 79</button>
+        <button type="button" class="vbtn" data-open="d">V18-D 融资旗舰 72</button>
         <button type="button" class="vbtn" data-open="a">V18-A 环形画廊 55</button>
         <button type="button" class="vbtn" data-open="b">V18-B 三步怎么玩 54</button>
         <button type="button" class="vbtn" data-open="c">V18-C 如何生成我 50</button>
@@ -94,7 +95,8 @@
 
   <script>
     const ITEMS = [
-      { id: 'd', feat: true, badge: '★ 盲评第 1 · 均分 72.0', rec: true, score: '均分 72.0 · VC 62 / 手机 72 / 总监 82', title: 'V18-D · 融资旗舰混合版（环形画廊 + 真人情感 + 规模条）', sub: 'AVG 72.0  |  VC 62 · MOBILE 72 · ART 82', img: './assets_v6/v18_d_thumb.webp', src: './v18_d_investor.html', desc: '三方一致推荐：保留顶部 3 段 Veo 3.1 英雄视频 → 紧凑 12 地标 3D 环形画廊（多洛米蒂开场）→ Maya 与爸爸两段「现实 ⇄ 珠峰」动态卡 → 底部邀请码与 APK/TestFlight。下一步接入 10 秒真机录屏后即可直发机构。' },
+      { id: 'v19', feat: true, badge: '★ 最新旗舰 · V19 均分 79.0', rec: true, score: 'VC 71 · 总监 87', title: 'V19 · 3D 真实地球 + 36 地标土星双环 + 穿云俯冲直达', sub: 'NEW V19  |  VC 71 (+9) · ART 87 (+5) · 52+ PINS / 36 PLATES', img: './assets_v19/v19_thumb.webp', src: './v19_globe_dive.html', desc: '按你最新思路全新打造：NASA Blue Marble 3D 地球悬浮中央，点亮 52+ 个真实 MockLife 坐标，外围以土星双环展示 36 处摄影级地标（含 20 张全新生成 16:9 大图 + 3 段 1080p 实片）；点击任意光点或卡片即可触发穿云俯冲转场直接抵达现场，支持分类筛选与返回地球轨道。' },
+      { id: 'd', feat: false, badge: 'V18 盲评第 1 · 均分 72.0', score: '均分 72.0 · VC 62 / 手机 72 / 总监 82', title: 'V18-D · 融资旗舰混合版（12 环形画廊 + 真人情感）', sub: 'AVG 72.0  |  VC 62 · MOBILE 72 · ART 82', img: './assets_v6/v18_d_thumb.webp', src: './v18_d_investor.html', desc: '三方一致推荐：保留顶部 3 段 Veo 3.1 英雄视频 → 紧凑 12 地标 3D 环形画廊（多洛米蒂开场）→ Maya 与爸爸两段「现实 ⇄ 珠峰」动态卡 → 底部邀请码与 APK/TestFlight。' },
       { id: 'a', feat: false, badge: '盲评第 2 · 均分 55.3', score: '均分 55.3 · VC 46 / 手机 46 / 总监 74', title: 'V18-A · 12 地球地标 3D 环形画廊（继承保留 6·K1）', sub: 'AVG 55.3  |  VC 46 · MOBILE 46 · ART 74', img: './assets_v6/v18_a_thumb.webp', src: './v18_a_ring.html', desc: '暗黑奢华感极强（总监 74 分），直接延展 6 号（K1）弯曲玻璃环形画廊，但单独使用缺少“我在里面怎么玩”与情感钩子（VC/手机 46 分）。' },
       { id: 'b', feat: false, badge: '盲评第 3 · 均分 54.3', score: '均分 54.3 · VC 35 / 手机 64 / 总监 64', title: 'V18-B · 静态编辑风「三步怎么玩」', sub: 'AVG 54.3  |  VC 35 · MOBILE 64 · ART 64', img: './assets_v6/v18_b_thumb.webp', src: './v18_b_howto.html', desc: '零 3D 负担、微信加载最快、5 秒看懂玩法（手机 64 分），但偏像普通 SaaS 宣传册，缺乏震撼力与壁垒感（VC 35 分）。' },
       { id: 'c', feat: false, badge: '盲评第 4 · 均分 50.3', score: '均分 50.3 · VC 43 / 手机 57 / 总监 51', title: 'V18-C · 互动「如何生成我」实拍滑杆', sub: 'AVG 50.3  |  VC 43 · MOBILE 57 · ART 51', img: './assets_v6/v18_c_thumb.webp', src: './v18_c_avatar.html', desc: '概念最讨喜（对比现实照片与珠峰实拍），但 50% 竖线容易切过脸部且冷暖色调反差较大，不如 V18-D 的画中画卡片耐看。' },
