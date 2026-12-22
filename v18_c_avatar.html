@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>MockLife · V18-C Your Real Avatar</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets_v6/v16_everest_ladder_poster.webp">
+  <style>
+    :root {
+      --bg: #000000;
+      --ink: #FFFFFF;
+      --ink-2: rgba(255, 255, 255, 0.78);
+      --ink-3: rgba(255, 255, 255, 0.48);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --vermilion: #D9381E;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 60px;
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 4.5vw, 64px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    img, video, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* ------------------------------------------------------------
+       Flush Architectural Top Bar
+       ------------------------------------------------------------ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema);
+    }
+
+    .nav.is-scrolled {
+      background: rgba(0, 0, 0, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(-5px);
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-cinema), transform 0.42s var(--ease-cinema);
+    }
+
+    .nav.is-brand-docked .brand,
+    .nav .brand:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .brand-cn {
+      letter-spacing: 0.22em;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    html[data-lang="en"] .brand-cn {
+      font-size: 10.5px;
+      letter-spacing: 0.20em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .nav-lang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 34px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.24);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-lang:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 34px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* ------------------------------------------------------------
+       BEAT 1 — Real-Human Digital Self in Real Earth (100% Human Presence)
+       ------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .hero-reel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--desk-pos, 50% 50%);
+      opacity: 0;
+      transform: scale(1.014);
+      transition: opacity 0.55s var(--ease-cinema), transform 7.5s var(--ease-cinema);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .hero-reel.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.12) 56%, rgba(0, 0, 0, 0.88) 100%),
+        radial-gradient(ellipse 70% 62% at 14% 88%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse 46% 36% at 88% 92%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Ultra-restrained Leica Online Friend Presence Pill (shown ONLY on Reel 2 Co-op!) */
+    .coop-presence {
+      position: absolute;
+      top: calc(var(--nav-h) + 22px);
+      right: max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      background: rgba(5, 8, 14, 0.58);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.90);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .coop-presence.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coop-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.70);
+      flex: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: calc(var(--nav-h) + 32px) var(--pad-x) clamp(32px, 5vh, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-coord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+      margin-bottom: 16px;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-coord.is-swapping,
+    .hero-lead.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      flex: none;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.9vw, 64px);
+      font-weight: 500;
+      line-height: 1.10;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    html[data-lang="en"] .hero-title {
+      letter-spacing: -0.032em;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.68;
+      min-height: 3.4em;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 490px;
+      margin-bottom: 26px;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 26px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-cinema);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    /* Bottom-Right Sculptural Machined-Titanium Brand Pedestal + Reel Rail */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    .hero-brand-sculpture {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      width: clamp(320px, 26.5vw, 384px);
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .hero-brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-lang="en"] .hero-brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
+    }
+
+    .hero-brand-rule {
+      width: 18px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.36);
+      flex: none;
+    }
+
+    .hero-brand-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter:
+        drop-shadow(0 7px 16px rgba(0, 0, 0, 0.58))
+        drop-shadow(0 2px 3px rgba(0, 0, 0, 0.76));
+      transform: translateZ(0);
+    }
+
+    .ml-sheen-bar {
+      transform: translateX(var(--sheen-x, 150px)) skewX(-22deg);
+      will-change: transform;
+    }
+
+    .hero-rail {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      width: clamp(320px, 26.5vw, 384px);
+      min-width: 0;
+    }
+
+    .reel-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0 0 12px 0;
+      cursor: pointer;
+      position: relative;
+      color: rgba(255, 255, 255, 0.70);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.80);
+      transition: color 0.25s ease;
+    }
+
+    .reel-btn:hover,
+    .reel-btn.is-active {
+      color: var(--ink);
+    }
+
+    .reel-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .reel-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reel-btn.is-active .reel-idx {
+      opacity: 0.88;
+    }
+
+    .reel-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .reel-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .beta-sec {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding-block: clamp(44px, 5.5vw, 64px) 28px;
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .beta-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 28px;
+      margin-bottom: 22px;
+    }
+
+    .beta-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .beta-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    .beta-inline-row {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr) 168px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      height: 46px;
+    }
+
+    .seg-btn {
+      height: 100%;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .line-input {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 0 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .line-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .form-submit {
+      width: 100%;
+      height: 46px;
+    }
+
+    .org-wrap {
+      margin-top: 12px;
+      max-width: 460px;
+    }
+
+    .org-wrap[hidden] {
+      display: none;
+    }
+
+    .beta-meta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .partner-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .partner-toggle:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-3);
+    }
+
+    .beta-clients {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .client-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .client-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line-strong);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+
+    .dl-btn[hidden],
+    .dl-badge[hidden] {
+      display: none;
+    }
+
+    .form-status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .form-status.is-error {
+      color: #FF7A66;
+    }
+
+    .wechat-notice {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wechat-notice.is-visible {
+      display: block;
+    }
+
+    .footer-line {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      color: var(--ink-2);
+    }
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero-right {
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: clamp(248px, 34vw, 320px);
+        align-items: flex-start;
+      }
+
+      .hero-rail {
+        min-width: 0;
+        width: 100%;
+        max-width: 400px;
+      }
+
+    }
+    @media (max-width: 720px) {
+      :root {
+        --nav-h: 56px;
+      }
+
+      .nav {
+        background: #000000;
+        border-bottom-color: var(--line);
+      }
+
+      .nav-inner {
+        gap: 12px;
+      }
+
+      .nav .brand {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .nav:not(.is-brand-docked) .brand-en,
+      .nav:not(.is-brand-docked) .brand-sep {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-lang {
+        width: 44px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .nav-cta {
+        height: 30px;
+        min-width: 102px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding-top: var(--nav-h);
+        justify-content: space-between;
+      }
+
+      .hero-stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        flex: none;
+      }
+
+      .hero-reel {
+        object-position: var(--mob-pos, 50% 50%);
+      }
+
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.96) 100%);
+      }
+
+      .hero-content {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 14px var(--pad-x) max(24px, env(safe-area-inset-bottom, 24px));
+        gap: 18px;
+      }
+
+      .hero-right {
+        order: -1;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: 204px;
+        align-items: flex-start;
+        margin-top: -42px;
+        position: relative;
+        z-index: 6;
+      }
+
+      .hero-brand-kicker {
+        display: none;
+      }
+
+      .hero-rail {
+        width: 100%;
+        max-width: none;
+        gap: 16px;
+      }
+
+      .hero-copy {
+        margin-block: auto;
+      }
+
+      .hero-coord {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+        white-space: normal;
+      }
+
+      .coop-presence {
+        top: 12px;
+        right: 12px;
+        font-size: 10px;
+        padding: 4px 9px;
+      }
+
+      .hero-title {
+        font-size: 33px;
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.65;
+        min-height: 3.3em;
+        margin-bottom: 20px;
+      }
+
+      .reel-name {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+    }
+
+    /* ============================================================
+       V18 SHARED EDITORIAL, RING, STORY, AVATAR & INVITE/APK STYLES
+       Zero geeky telemetry · Calm Apple/A24/Series-A clarity
+       ============================================================ */
+    [hidden] { display: none !important; }
+    .nav:not(.is-scrolled) {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .footer-line, .beta-sub { color: rgba(255, 255, 255, 0.68); }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.62);
+      margin-bottom: 10px;
+    }
+    .sec-pad {
+      padding-block: clamp(76px, 9.5vw, 132px);
+      border-top: 1px solid var(--line);
+      background: #000000;
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .sec-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.56);
+      margin-bottom: 14px;
+    }
+
+    .sec-h2 {
+      font-size: clamp(30px, 3.8vw, 52px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.028em;
+      color: #fff;
+      text-wrap: balance;
+    }
+
+    .sec-lead {
+      font-size: clamp(15px, 1.25vw, 17.5px);
+      line-height: 1.68;
+      color: var(--ink-2);
+      max-width: 560px;
+    }
+
+    .sec-head-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px 56px;
+      align-items: end;
+      margin-bottom: clamp(40px, 5vw, 64px);
+    }
+
+    /* ---------- 3D ORBITAL WORLD RING (K1 Evolution) ---------- */
+    .ring-sec {
+      position: relative;
+      width: 100%;
+      height: clamp(660px, 90svh, 880px);
+      background: radial-gradient(ellipse 76% 58% at 50% 48%, #0e131e 0%, #020305 70%, #000000 100%);
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+      scroll-margin-top: var(--nav-h);
+      cursor: grab;
+    }
+    .ring-sec.is-compact {
+      height: clamp(600px, 80svh, 760px);
+    }
+    .ring-sec:active { cursor: grabbing; }
+    .ring-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; display: block;
+      touch-action: pan-y;
+    }
+    .ring-ghost {
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .ring-ghost span {
+      font-size: clamp(68px, 15vw, 220px);
+      font-weight: 600;
+      letter-spacing: -0.055em;
+      color: rgba(255, 255, 255, 0.04);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .ring-top {
+      position: absolute; top: clamp(32px, 5vh, 54px); left: 0; right: 0; z-index: 8;
+      text-align: center; padding-inline: var(--pad-x); pointer-events: none;
+    }
+    .ring-top h2 {
+      font-size: clamp(28px, 3.5vw, 46px); font-weight: 500; line-height: 1.12;
+      letter-spacing: -0.028em; color: #fff; text-shadow: 0 6px 30px rgba(0,0,0,0.85);
+      text-wrap: balance;
+    }
+    .ring-top p {
+      margin: 10px auto 0; max-width: 660px; font-size: 14.5px; color: rgba(255,255,255,0.74);
+      text-shadow: 0 2px 14px rgba(0,0,0,0.85); text-wrap: balance;
+    }
+    .ring-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 36px var(--pad-x) clamp(24px, 4vh, 36px);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.86) 56%, rgba(0,0,0,0.98) 100%);
+      pointer-events: none;
+    }
+    .ring-bot-in {
+      max-width: var(--max-w); margin-inline: auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+      pointer-events: auto;
+    }
+    .ring-focus-meta {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: rgba(255,255,255,0.68); margin-bottom: 6px;
+    }
+    .ring-cat-pill {
+      padding: 2px 8px; border: 1px solid rgba(255,255,255,0.28); border-radius: 999px;
+      color: #fff; font-size: 10px; letter-spacing: 0.10em;
+    }
+    .ring-focus h3 {
+      font-size: clamp(24px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.022em; line-height: 1.1; color: #fff;
+    }
+    .ring-focus p {
+      margin-top: 6px; font-size: 14px; color: var(--ink-2); max-width: 480px; line-height: 1.55; text-wrap: balance;
+    }
+    .ring-ctrls {
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .rbtn {
+      height: 40px; padding: 0 16px; border-radius: 2px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.24);
+      color: #fff; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      backdrop-filter: blur(10px); transition: background 0.2s, border-color 0.2s; white-space: nowrap;
+    }
+    .rbtn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.62); }
+    .rbtn.pri { background: #fff; color: #000; border-color: #fff; }
+    .rbtn.pri:hover { background: rgba(255,255,255,0.88); }
+
+    /* World preview modal */
+    .w-modal {
+      position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,0.92);
+      backdrop-filter: blur(22px); display: flex; align-items: center; justify-content: center;
+      padding: clamp(16px, 4vw, 48px);
+    }
+    .w-modal[hidden] { display: none; }
+    .w-box {
+      width: min(1040px, 100%); display: grid; grid-template-columns: 1.45fr 0.75fr;
+      gap: 32px; align-items: center;
+    }
+    .w-pic { aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--line-strong); background: #080a0e; }
+    .w-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .w-copy h3 { font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -0.025em; margin-bottom: 10px; }
+    .w-copy p { font-size: 15px; line-height: 1.7; color: var(--ink-2); margin-bottom: 24px; }
+
+    /* ---------- 3-STEP EDITORIAL STORYBOARD (V18-B) ---------- */
+    .step-block {
+      padding-block: clamp(44px, 6vw, 76px);
+      border-top: 1px solid var(--line);
+    }
+    .step-block:first-of-type { border-top: none; padding-top: 0; }
+    .step-meta {
+      display: grid; grid-template-columns: 76px minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px 32px; align-items: baseline; margin-bottom: 28px;
+    }
+    .step-num {
+      font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--ink-3);
+    }
+    .step-title {
+      font-size: clamp(24px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.022em; line-height: 1.18;
+    }
+    .step-desc {
+      font-size: 15px; line-height: 1.68; color: var(--ink-2);
+    }
+    .triptych {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px;
+    }
+    .diptych {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+    }
+    .story-card {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+      background: #0a0c10; border: 1px solid var(--line);
+    }
+    .story-card img, .story-card video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.7s var(--ease-cinema);
+    }
+    .story-card:hover img { transform: scale(1.03); }
+    .story-cap {
+      position: absolute; inset: auto 0 0 0; padding: 38px 18px 14px;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.82) 100%);
+      display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
+    }
+    .story-cap strong { font-size: 15px; font-weight: 500; color: #fff; }
+    .story-cap span { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; color: rgba(255,255,255,0.72); }
+
+    /* ---------- INTERACTIVE AVATAR REAL -> WORLD REVEAL (V18-C) ---------- */
+    .avatar-tabs {
+      display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden;
+    }
+    .av-tab {
+      height: 40px; padding: 0 20px; background: transparent; border: none;
+      font-size: 13.5px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .av-tab + .av-tab { border-left: 1px solid var(--line-strong); }
+    .av-tab.is-active { background: #fff; color: #000; }
+
+    .reveal-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh;
+      overflow: hidden; background: #080a0f; border: 1px solid var(--line);
+      user-select: none; touch-action: pan-y; cursor: ew-resize;
+    }
+    .reveal-layer { position: absolute; inset: 0; }
+    .reveal-layer img, .reveal-layer video {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;
+    }
+    .reveal-after {
+      clip-path: inset(0 0 0 50%);
+    }
+    .reveal-handle {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: rgba(255,255,255,0.92); transform: translateX(-1px); pointer-events: none; z-index: 6;
+    }
+    .reveal-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: rgba(10,12,16,0.78); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255,255,255,0.92); color: #fff;
+      display: flex; align-items: center; justify-content: center; font-size: 14px; letter-spacing: -1px;
+    }
+    .reveal-pill {
+      position: absolute; top: 18px; z-index: 5; pointer-events: none;
+      padding: 5px 12px; background: rgba(0,0,0,0.62); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 999px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.10em; text-transform: uppercase;
+    }
+    .reveal-pill.left { left: 18px; }
+    .reveal-pill.right { right: 18px; }
+
+    .mini-3 {
+      margin-top: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px 36px; border-top: 1px solid var(--line); padding-top: 28px;
+    }
+    .mini-3 strong { display: block; font-size: 17px; font-weight: 500; margin-bottom: 6px; color: #fff; }
+    .mini-3 p { font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+    .mini-3 small {
+      display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      color: var(--ink-3); margin-bottom: 8px;
+    }
+
+    /* ---------- INVESTOR HYBRID IDENTITY CARDS (V18-D) ---------- */
+    .human-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    .human-card {
+      position: relative; overflow: hidden; background: #07090d; border: 1px solid var(--line);
+      display: flex; flex-direction: column;
+    }
+    .human-media {
+      position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000;
+    }
+    .human-media video {
+      width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block;
+    }
+    .human-inset {
+      position: absolute; right: 16px; bottom: 16px; width: 122px; aspect-ratio: 4 / 3;
+      border: 1px solid rgba(255,255,255,0.44); border-radius: 3px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.68);
+      overflow: hidden; background: #000;
+    }
+    .human-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+    .human-inset span {
+      position: absolute; left: 6px; bottom: 6px; font-family: var(--font-mono); font-size: 9px;
+      letter-spacing: 0.08em; text-transform: uppercase; color: #fff;
+      background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
+      padding: 2px 6px; border-radius: 999px;
+    }
+    .human-body { padding: 20px 22px 22px; }
+    .human-body strong { display: block; font-size: 19px; font-weight: 500; margin-bottom: 6px; color: #fff; }
+    .human-body p { font-size: 14px; line-height: 1.62; color: var(--ink-2); text-wrap: balance; }
+
+    .vision-strip {
+      margin-top: clamp(44px, 6vw, 68px); padding-top: 32px; border-top: 1px solid var(--line);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 36px;
+    }
+    .v-stat b {
+      display: block; font-size: clamp(28px, 3vw, 40px); font-weight: 500; letter-spacing: -0.03em; color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .v-stat span { display: block; margin-top: 4px; font-size: 13.5px; color: var(--ink-3); }
+
+    /* ---------- UPGRADED INVITE CODE & APK FOOTER ---------- */
+    .beta-mode-bar {
+      display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px;
+      margin-bottom: 18px; overflow: hidden;
+    }
+    .bmode-btn {
+      height: 36px; padding: 0 16px; background: transparent; border: none;
+      font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer;
+      white-space: nowrap; transition: background 0.2s, color 0.2s;
+    }
+    .bmode-btn + .bmode-btn { border-left: 1px solid var(--line-strong); }
+    .bmode-btn[aria-pressed="true"] { background: #fff; color: #000; }
+
+    .code-row {
+      display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 14px; align-items: stretch;
+    }
+    .code-row[hidden], .beta-inline-row[hidden] { display: none; }
+
+    .app-dl-cards {
+      margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+    }
+    .store-chip {
+      display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px;
+      border: 1px solid var(--line-strong); border-radius: 2px; background: rgba(255,255,255,0.04);
+      font-size: 12.5px; color: #fff;
+    }
+    .store-chip small {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3);
+    }
+
+    @media (max-width: 900px) {
+      .sec-head-split, .step-meta, .w-box { grid-template-columns: 1fr; }
+      .triptych, .mini-3, .human-grid, .diptych, .vision-strip { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .ring-sec, .ring-sec.is-compact { height: 700px; }
+      .ring-top { top: 26px; }
+      .ring-top h2 { font-size: 26px; }
+      .ring-top p { font-size: 13px; max-width: 340px; }
+      .ring-bot { padding: 34px var(--pad-x) 22px; }
+      .ring-bot-in { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .ring-ctrls { width: 100%; }
+      .rbtn { flex: 1; height: 38px; padding: 0 10px; font-size: 11.5px; text-align: center; }
+      .reveal-stage { aspect-ratio: 4 / 3; }
+      .reveal-pill { top: 10px; font-size: 9.5px; padding: 4px 9px; }
+      .reveal-pill.left { left: 10px; } .reveal-pill.right { right: 10px; }
+      .human-inset { width: 96px; right: 12px; bottom: 12px; }
+      .code-row { grid-template-columns: 1fr; }
+      .beta-mode-bar { width: 100%; }
+      .bmode-btn { flex: 1; padding: 0 10px; font-size: 12px; }
+      .beta-inline-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .client-sep { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-reel,
+      .ridge-anchor::after,
+      .joy-base.is-idle-hint .joy-puck,
+      .ml-sheen-bar {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="MockLife Home">
+        <span class="brand-en">MOCKLIFE</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-cn" data-i18n="nav.brandSub">REAL EARTH</span>
+      </a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary navigation">
+        <a href="#hero" data-i18n="nav.reel">Experiences</a>
+        <a href="#avatar" data-i18n="nav.mid">Your Avatar</a>
+        <a href="#beta" data-i18n="nav.betaLink">Invite &amp; App</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-lang" id="lang-toggle" type="button" aria-pressed="false" aria-label="Switch language to Chinese (中文)">
+          <span lang="zh-Hans">中文</span>
+        </button>
+        <a class="nav-cta" href="#beta" data-i18n="nav.cta">Get Invite</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero" data-i18n-aria="hero.sectionAria" aria-label="MockLife real Earth experience">
+      <div class="hero-stage" id="hero-stage">
+        <video
+          class="hero-reel is-active"
+          data-reel="0"
+          data-i18n-aria="hero.videoAria.0"
+          style="--desk-pos: 50% 45%; --mob-pos: 66% 42%;"
+          src="assets_v6/v16_everest_ladder_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_everest_ladder_poster.webp?v=161"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Third-person over-the-shoulder view of your avatar crossing a suspended aluminum ladder over Everest's Khumbu Icefall"></video>
+        <video
+          class="hero-reel"
+          data-reel="1"
+          data-i18n-aria="hero.videoAria.1"
+          style="--desk-pos: 50% 48%; --mob-pos: 62% 46%;"
+          src="assets_v6/v16_orca_swim_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_orca_swim_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Underwater third-person view of your freediving avatar swimming beside giant wild orcas in sunlit polar water"></video>
+        <video
+          class="hero-reel"
+          data-reel="2"
+          data-i18n-aria="hero.videoAria.2"
+          style="--desk-pos: 50% 40%; --mob-pos: 62% 36%;"
+          src="assets_v6/v16_friends_coop_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_friends_coop_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Third-person co-op view of a real-life friend reaching out to pull you up a sunlit Himalayan snow ridge above the clouds"></video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="coop-presence" id="coop-presence" aria-hidden="true">
+          <span class="coop-dot"></span>
+          <span data-i18n="hero.coop">Lin Xia · Co-Climbing</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-coord" id="hero-coord">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-coord-text">01 · Cross the Everest Ice Ladder</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">Control your avatar.<br>Step into real Earth.</h1>
+          <p class="hero-lead" id="hero-lead-text">Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#beta" data-i18n="hero.cta">Request Beta</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-brand-sculpture" id="hero-brand-sculpture" data-i18n-aria="hero.brandAria" aria-label="MOCKLIFE · Real Earth">
+            <div class="hero-brand-kicker" aria-hidden="true">
+              <span class="hero-brand-rule"></span>
+              <span data-i18n="hero.brandKicker">REAL EARTH</span>
+            </div>
+            <svg class="hero-brand-svg" id="hero-brand-svg" viewBox="0 0 642 84" role="img" aria-label="MOCKLIFE">
+              <defs>
+                <!-- Precision Extended Geometric Compound Path (optically kerned M-O-C-K-L-I-F-E) -->
+                <path id="ml-glyphs" fill-rule="evenodd" d="
+                  M2 74V4H16.5L45 52.5L73.5 4H88V74H76.5V22L48.5 74H41.5L13.5 22V74Z
+                  M150 3.5C177.3 3.5 194 17 194 39C194 61 177.3 74.5 150 74.5C122.7 74.5 106 61 106 39C106 17 122.7 3.5 150 3.5ZM150 14C129.8 14 117.5 23.5 117.5 39C117.5 54.5 129.8 64 150 64C170.2 64 182.5 54.5 182.5 39C182.5 23.5 170.2 14 150 14Z
+                  M291 25.5C285.5 11 272 3.5 252.5 3.5C226 3.5 210.5 17 210.5 39C210.5 61 226 74.5 252.5 74.5C272 74.5 285.5 67 291 52.5H279C274.5 60.5 265.5 64 253 64C233.5 64 222 54.5 222 39C222 23.5 233.5 14 253 14C265.5 14 274.5 17.5 279 25.5Z
+                  M309 4H320.5V36L364.5 4H383L342 34L386.5 74H369.5L333 40.5L320.5 49.8V74H309Z
+                  M401 4H412.5V63.5H460V74H401Z
+                  M472 4H483.5V74H472Z
+                  M501 4H561V14.5H512.5V34.5H554V44.5H512.5V74H501Z
+                  M577 4H638V14.5H588.5V34.5H632V44.5H588.5V63.5H639V74H577Z" />
+
+                <!-- Anodized Brushed Silver-Titanium Face Gradient -->
+                <linearGradient id="ml-face-grad" x1="0%" y1="0%" x2="4%" y2="100%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="24%"  stop-color="#EEF2F7" stop-opacity="0.95"/>
+                  <stop offset="54%"  stop-color="#C7D0DC" stop-opacity="0.92"/>
+                  <stop offset="80%"  stop-color="#DCE3EC" stop-opacity="0.91"/>
+                  <stop offset="100%" stop-color="#A8B3C2" stop-opacity="0.89"/>
+                </linearGradient>
+
+                <!-- Brushed Specular Glint Band -->
+                <linearGradient id="ml-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="38%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="50%"  stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="62%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- 1px Top Specular Chamfer Rim -->
+                <mask id="ml-top-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, 1.75)"/>
+                </mask>
+
+                <!-- Subtle Lower Face-to-Wall Separation Crease -->
+                <mask id="ml-bot-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, -1.1)"/>
+                </mask>
+
+                <!-- Safari-Safe Face Mask for Pointer Sheen -->
+                <mask id="ml-face-mask">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                </mask>
+              </defs>
+
+              <!-- 5-Step Vertical CNC-Machined Titanium Extrusion Sidewall -->
+              <use href="#ml-glyphs" fill="#0D1015" opacity="0.94" transform="translate(0, 4.0)"/>
+              <use href="#ml-glyphs" fill="#1E232B" opacity="0.90" transform="translate(0, 3.2)"/>
+              <use href="#ml-glyphs" fill="#363E4A" opacity="0.85" transform="translate(0, 2.4)"/>
+              <use href="#ml-glyphs" fill="#5B6574" opacity="0.80" transform="translate(0, 1.6)"/>
+              <use href="#ml-glyphs" fill="#8E98A6" opacity="0.74" transform="translate(0, 0.8)"/>
+
+              <!-- Machined Brushed Titanium Face -->
+              <use href="#ml-glyphs" fill="url(#ml-face-grad)"/>
+
+              <!-- Precision Top Specular Chamfer + Bottom Lip Crease -->
+              <use href="#ml-glyphs" fill="#FFFFFF" opacity="0.95" mask="url(#ml-top-rim)"/>
+              <use href="#ml-glyphs" fill="#0A0E15" opacity="0.28" mask="url(#ml-bot-rim)"/>
+
+              <!-- Desktop Pointer-Reactive Light Sheen -->
+              <g mask="url(#ml-face-mask)">
+                <rect class="ml-sheen-bar" x="-110" y="-40" width="220" height="164" fill="url(#ml-sheen-grad)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-rail" role="tablist" data-i18n-aria="hero.railAria" aria-label="Switch showcase reel">
+            <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
+              <span class="reel-name"><span class="reel-idx">01</span><span data-i18n="hero.tabs.0">Ice Ladder</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
+              <span class="reel-name"><span class="reel-idx">02</span><span data-i18n="hero.tabs.1">Orca Swim</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
+              <span class="reel-name"><span class="reel-idx">03</span><span data-i18n="hero.tabs.2">Co-Climb</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec-pad" id="avatar" aria-labelledby="av-h2">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <p class="sec-eyebrow" data-i18n="avatar.eyebrow">REAL YOU · NOT A CARTOON</p>
+            <h2 class="sec-h2" id="av-h2" data-i18n-html="avatar.titleHtml">How we put <em>you</em><br>inside real Earth.</h2>
+          </div>
+          <div>
+            <p class="sec-lead" style="margin-bottom:18px;" data-i18n="avatar.lead">Drag the slider to compare real life with the living world. One everyday moment becomes a trip you can actually walk, share, and remember.</p>
+            <div class="avatar-tabs" role="tablist">
+              <button type="button" class="av-tab is-active" data-av="maya" aria-selected="true" data-i18n="avatar.tabMaya">Maya · Everest</button>
+              <button type="button" class="av-tab" data-av="dad" aria-selected="false" data-i18n="avatar.tabDad">Dad · First Summit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal-stage" id="reveal-stage" role="slider" aria-label="Compare inside Everest video and real life photo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+          <div class="reveal-layer">
+            <video id="rv-after" autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_maya_world_poster.webp">
+              <source src="./assets_v6/avatar_maya_world.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="reveal-layer reveal-after" id="rv-after-wrap">
+            <img id="rv-before" src="./assets_v6/avatar_maya_real.webp" alt="Real life photo">
+          </div>
+          <span class="reveal-pill left" data-i18n="avatar.pillLeft">Inside MockLife</span>
+          <span class="reveal-pill right" data-i18n="avatar.pillRight">In Real Life</span>
+          <div class="reveal-handle" id="rv-handle"><div class="reveal-knob">⇄</div></div>
+        </div>
+
+        <div class="mini-3">
+          <div>
+            <small>STEP 01</small>
+            <strong data-i18n="avatar.m1t">One quick portrait</strong>
+            <p data-i18n="avatar.m1d">Snap a natural photo on your phone. Used strictly with your permission to build your personal avatar.</p>
+          </div>
+          <div>
+            <small>STEP 02</small>
+            <strong data-i18n="avatar.m2t">Choose any destination</strong>
+            <p data-i18n="avatar.m2d">Step from your living room straight onto Everest, into polar waters beside wild orcas, or onto sunlit Alpine passes.</p>
+          </div>
+          <div>
+            <small>STEP 03</small>
+            <strong data-i18n="avatar.m3t">Go together &amp; keep the memory</strong>
+            <p data-i18n="avatar.m3d">Bring friends or aging parents who can't make the flight — share real trips they'll talk about all year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="beta-sec" id="beta" aria-labelledby="beta-heading">
+    <div class="container">
+      <div class="beta-head">
+        <div>
+          <p class="eyebrow" data-i18n-html="beta.eyebrowHtml">CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span></p>
+          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">Get Your Invite &amp; Download</h2>
+        </div>
+        <p class="beta-sub" data-i18n="beta.sub">Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.</p>
+      </div>
+
+      <div class="beta-mode-bar" role="group" data-i18n-aria="beta.modeAria" aria-label="Invite mode">
+        <button class="bmode-btn" type="button" id="bmode-apply" aria-pressed="true" data-i18n="beta.modeApply">Request Invite Code</button>
+        <button class="bmode-btn" type="button" id="bmode-redeem" aria-pressed="false" data-i18n="beta.modeRedeem">Have a Code · Download App</button>
+      </div>
+
+      <form id="waitlist-form" novalidate>
+        <div class="beta-inline-row" id="apply-row">
+          <div class="seg-group" role="group" data-i18n-aria="beta.platformAria" aria-label="Select your mobile platform">
+            <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+            <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android · APK</button>
+          </div>
+
+          <input class="line-input" id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email"
+            data-i18n-aria="beta.emailAria" data-i18n-placeholder="beta.emailPlaceholder"
+            aria-label="Email address for your invite code" placeholder="Email for your invite code (name@example.com)" required>
+
+          <button class="btn-primary form-submit" type="submit" id="waitlist-submit" data-i18n="beta.submit">Get Invite Code</button>
+        </div>
+
+        <div class="code-row" id="redeem-row" hidden>
+          <input class="line-input" id="invite-code-input" type="text" autocomplete="off" spellcheck="false"
+            data-i18n-aria="beta.codeAria" data-i18n-placeholder="beta.codePlaceholder"
+            aria-label="Enter invite code" placeholder="Enter your invite code (e.g. ML-2026-XXXX)">
+          <button class="btn-primary form-submit" type="button" id="redeem-btn" data-i18n="beta.redeemBtn">Verify &amp; Unlock App</button>
+        </div>
+
+        <div class="org-wrap" id="org-wrap" hidden>
+          <input class="line-input" id="waitlist-org" name="organization" type="text" autocomplete="organization"
+            data-i18n-aria="beta.orgAria" data-i18n-placeholder="beta.orgPlaceholder"
+            aria-label="Investor or partner note (optional)" placeholder="Fund or partner name (optional, e.g. Sequoia / Alex)">
+        </div>
+
+        <div class="app-dl-cards">
+          <div class="store-chip">
+            <span>iOS · TestFlight</span>
+            <small id="ios-status" data-i18n="beta.iosBadge">Unlock with invite</small>
+          </div>
+          <div class="store-chip">
+            <span>Android · APK</span>
+            <small id="android-status" data-i18n="beta.androidBadge">Android 12+ · Batch 1</small>
+          </div>
+          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">Partner / Investor →</button>
+        </div>
+
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="wechat-notice" id="wechat-notice" data-i18n="beta.wechatNotice">
+        Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".
+      </div>
+
+      <div class="footer-line">
+        <span class="footer-brand" data-i18n="footer.brand">© 2026 MOCKLIFE</span>
+        <span data-i18n="footer.legal">Portrait &amp; movement data used only with your consent · Batch 1 closed beta</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mocklife_lang';
+      const DICT = {
+        en: {
+          htmlLang: 'en',
+          nav: { brandAria: 'MockLife Home', brandSub: 'REAL EARTH', aria: 'Primary navigation', reel: 'Experiences', mid: 'Your Avatar', betaLink: 'Invite & App', cta: 'Get Invite', langLabel: '中文', langCode: 'zh-Hans', langAria: 'Switch language to Chinese (中文)' },
+          hero: {
+            sectionAria: 'MockLife real Earth experience', brandAria: 'MOCKLIFE · Real Earth', brandKicker: 'REAL EARTH',
+            videoAria: [
+              "Third-person view of your avatar crossing Everest's Khumbu Icefall ladder",
+              'Underwater view of your avatar swimming beside wild orcas',
+              'Co-op view of a real-life friend pulling you up a sunlit Himalayan ridge'
+            ],
+            coop: 'Lin Xia · Co-Climbing',
+            titleHtml: 'Control your avatar.<br>Step into real Earth.',
+            cta: 'Get Invite Code',
+            railAria: 'Switch showcase reel',
+            tabs: ['Ice Ladder', 'Orca Swim', 'Co-Climb'],
+            reels: [
+              { coord: '01 · Cross the Everest Ice Ladder', lead: "Guide your lifelike avatar on mobile and cross Everest's Khumbu Icefall ladder." },
+              { coord: '02 · Swim with Wild Orcas · Roadmap', lead: 'Dive into polar waters, kick forward, and swim side by side with wild orcas.' },
+              { coord: '03 · Co-Climb with Friends · Phased', lead: 'Bring real friends on mobile, pull each other up the ridge, and summit together.' }
+            ]
+          },
+          ring: {
+            eyebrow: '12+ REAL PLACES · ONE LIVING APP',
+            title: 'Spin the planet. Pick anywhere.',
+            sub: 'Drag to explore Everest, wild orcas, and Alpine passes across 12 real landmarks.',
+            prev: '← Prev', spin: 'Auto Spin', next: 'Next →', preview: 'Preview World ↗', cta: 'Get Beta Invite →', close: 'Close ✕'
+          },
+          howto: {
+            eyebrow: 'HOW IT WORKS · 3 SIMPLE STEPS',
+            titleHtml: 'Anyone can step inside<br>in under a minute.',
+            lead: 'No headset, no complex controls, no jargon. Choose a real place on Earth, move through it on your phone, and share the moment with people you love.',
+            s1t: 'Pick any iconic place on Earth', s1d: "Climb Everest's icefall, cycle the Italian Dolomites, or drift over a Maldives coral ring — real geography built for your phone.",
+            c1: 'Mount Everest', t1: '27.99° N · CLIMB', c2: 'Dolomites Pass', t2: '46.51° N · RIDE', c3: 'Maldives Lagoon', t3: '05.73° N · DIVE',
+            s2t: 'Put the real you inside the scene', s2d: 'Start with a quick portrait from your phone. Watch your own face and energy step right into Everest, ready to move wherever you tap.',
+            c4: 'From your couch', t4: 'REAL WORLD', c5: 'Icefall to summit', t5: 'EVEREST CLIP',
+            s3t: "Bring friends — or family who can't fly", s3d: 'Send an invite link to climb together side by side, or create a trip your parents can laugh through from a park bench.',
+            c6: 'Climb with friends', t6: 'CO-OP', c7: "Dad's first Himalayas", t7: 'FAMILY'
+          },
+          avatar: {
+            eyebrow: 'REAL YOU · NOT A CARTOON',
+            titleHtml: 'How we put <em>you</em><br>inside real Earth.',
+            lead: 'Drag the divider to compare the living Everest clip with the everyday moment behind it — real faces, real family, zero cartoon avatars.',
+            tabMaya: 'Maya · Icefall → Summit', tabDad: 'Dad · First Summit',
+            pillLeft: 'Inside MockLife', pillRight: 'In Real Life',
+            m1t: 'One quick portrait', m1d: 'Snap a natural photo on your phone. Used strictly with your permission to build your personal avatar.',
+            m2t: 'Choose any destination', m2d: 'Step from your living room straight onto Everest, beside wild orcas in Norway, or onto sunlit Dolomites passes.',
+            m3t: 'Go together & keep the memory', m3d: "Bring friends or aging parents who can't make the flight — share real trips they'll talk about all year."
+          },
+          people: {
+            eyebrow: 'WHY PEOPLE STAY & SHARE',
+            titleHtml: 'Not a game skin.<br>The real you — and family.',
+            lead: 'Real places are only half the magic. MockLife brings your real face, everyday energy, and the people you care about into destinations most of us will never visit in person.',
+            realTag: 'REAL LIFE',
+            c1t: 'From your sofa to the Khumbu Icefall', c1d: 'Maya opens MockLife after work — minutes later, her own avatar is gripping ropes at 6,000 meters and inviting friends to catch up.',
+            c2t: "Take Dad where flights can't reach", c2d: 'Some trips are too far, too steep, or too late in life. Real avatars let families share Everest together from anywhere.',
+            s1: 'Iconic Earth destinations — expanding continuously',
+            s2: 'Mobile-first spatial app — zero headset required',
+            s3b: 'Batch 1', s3: 'Closed beta invites opening now by code'
+          },
+          beta: {
+            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span>',
+            title: 'Get Your Invite & Download',
+            sub: 'Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.',
+            modeAria: 'Invite mode', modeApply: 'Request Invite Code', modeRedeem: 'Have a Code · Download App',
+            platformAria: 'Select your mobile platform', emailAria: 'Email address for your invite code',
+            emailPlaceholder: 'Email for your invite code (name@example.com)', submit: 'Get Invite Code',
+            codeAria: 'Enter invite code', codePlaceholder: 'Enter your invite code (e.g. ML-2026-XXXX)', redeemBtn: 'Verify & Unlock App',
+            partnerClosed: 'Partner / Investor →', partnerOpen: 'Hide partner note',
+            orgAria: 'Investor or partner note (optional)', orgPlaceholder: 'Fund or partner name (optional)',
+            iosBadge: 'Unlock with invite', androidBadge: 'Android 12+ · Batch 1',
+            errEmail: 'Please enter a valid email address.',
+            errCode: 'Please enter your invite code (at least 4 characters).',
+            okPreview: (email, osLabel) => `Request noted (${email} · ${osLabel}). Live invite codes will dispatch once our closed-beta server connects.`,
+            okCodePreview: (code) => `Code "${code}" noted. Direct TestFlight & APK links unlock automatically once our invite server connects.`,
+            wechatNotice: 'Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".'
+          },
+          footer: { brand: '© 2026 MOCKLIFE', legal: 'Portrait & movement data used only with your consent · Batch 1 closed beta' }
+},
+        zh: {
+          htmlLang: 'zh-CN',
+          nav: { brandAria: 'MockLife 寰行首页', brandSub: '寰行', aria: '主导航', reel: '实景视频', mid: '如何生成我', betaLink: '邀请码与下载', cta: '拿邀请码', langLabel: 'EN', langCode: 'en', langAria: '切换为英文 (Switch to English)' },
+          hero: {
+            sectionAria: 'MockLife 真实地球进场体验', brandAria: 'MOCKLIFE 寰行', brandKicker: '寰行',
+            videoAria: [
+              '第三人称跟拍：你的数字分身在珠穆朗玛昆布冰瀑迈过悬空铝梯',
+              '水下第三人称跟游：自由潜分身与野生虎鲸并肩同游',
+              '双人协作：现实好友在喜马拉雅雪脊伸手拉你登顶'
+            ],
+            coop: '林夏 · 同行中',
+            titleHtml: '操控你的分身，<br>亲身闯真实地球。',
+            cta: '拿邀请码',
+            railAria: '切换进场视频',
+            tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友齐闯关'],
+            reels: [
+              { coord: '01 · 亲手跨越珠峰冰梯', lead: '拿起手机操控真人数字分身，亲手迈过珠峰昆布冰瀑悬空铝梯。' },
+              { coord: '02 · 潜海与野生虎鲸并游 · 远期路线', lead: '潜入极地海域，主动加速，与巨型野生虎鲸并肩同游。' },
+              { coord: '03 · 拉上现实亲友协作登顶 · 批次解锁', lead: '叫上现实中的好友各自进场，在雪脊拉一把、并肩登顶。' }
+            ]
+          },
+          ring: {
+            eyebrow: '12+ 真实地球目的地 · 一个 App 随时出发',
+            title: '转动地球，想去哪就去哪。',
+            sub: '拖拽旋转，探索珠峰、虎鲸与多洛米蒂等 12 处真实地标。',
+            prev: '← 上一个', spin: '暂停旋转', next: '下一个 →', preview: '放大预览 ↗', cta: '拿邀请码体验 →', close: '关闭 ✕'
+          },
+          howto: {
+            eyebrow: '三步玩转 · 一分钟上手',
+            titleHtml: '不用头显，不懂技术，<br>拿起手机就能出发。',
+            lead: '挑一个真实的地球目的地，把你自己放进去，再拉上现实里的朋友或家人一起体验。',
+            s1t: '选一个真实的地球目的地', s1d: '跨过珠峰冰裂缝、骑行意大利多洛米蒂，或跃入马尔代夫珊瑚潟湖。',
+            c1: '珠穆朗玛峰', t1: '27.99° N · 攀登', c2: '多洛米蒂骑行', t2: '46.51° N · 骑行', c3: '马尔代夫潟湖', t3: '05.73° N · 潜游',
+            s2t: '把真实的自己放进场景里', s2d: '不用捏脸。拍一张日常照片，就能立刻站在昆布冰川前出发。',
+            c4: '下班后坐在沙发上', t4: '现实瞬间', c5: '从冰梯直抵云海登顶', t5: '珠峰实境',
+            s3t: '拉上朋友，或带父母去一次', s3d: '甩个链接和好友并肩爬山；或带去不了高原的爸妈一起看雪山。',
+            c6: '拉上亲友一起闯关', t6: '亲友同行', c7: '爸妈第一次见雪山', t7: '家人共游'
+          },
+          avatar: {
+            eyebrow: '真人分身 · 不是卡通捏脸',
+            titleHtml: '怎么把<em>你自己</em><br>放进真实地球？',
+            lead: '拖动中间滑杆，对比珠峰里的自己与现实日常瞬间。',
+            tabMaya: '小夏 · 冰梯与登顶', tabDad: '爸爸 · 第一次看雪山',
+            pillLeft: '寰行世界里', pillRight: '现实生活',
+            m1t: '拍一张自然人像', m1d: '只需手机日常拍照，仅在本人明确授权后用于生成个人分身。',
+            m2t: '选一处想去的地球', m2d: '从客厅沙发直达珠峰冰瀑、挪威虎鲸峡湾，或多洛米蒂盘山公路。',
+            m3t: '同行并留下纪念', m3d: '叫上朋友，或带平时不便远行的家人一起出发，留住共同记忆。'
+          },
+          people: {
+            eyebrow: '为什么大家会留下来、愿意分享',
+            titleHtml: '不是冷冰冰的游戏皮，<br>是真实的你和家人。',
+            lead: '震撼的地球景观只是第一步。真正打动人的是：你自己的脸、你朋友的手，还有平时飞不到的爸妈，都在这里同框。',
+            realTag: '现实',
+            c1t: '从下班后的沙发，到 6,000 米昆布冰瀑', c1d: '打开手机，几分钟后就能在昆布冰川前出发，还能随时喊朋友上来会合。',
+            c2t: '带爸爸去一趟平时飞不到的地方', c2d: '有些旅程太远、太陡，现实里很难成行。真人分身让全家人都能在雪山里笑成一片。',
+            s1: '标志性真实地球目的地，持续扩充中',
+            s2: '手机即开即玩，无需任何头显外设',
+            s3b: '首批内测', s3: '凭邀请码分批开放 iOS / Android 下载'
+          },
+          beta: {
+            eyebrowHtml: '首批定向内测 · <span style="text-transform:none">iOS / Android</span>',
+            title: '拿邀请码 · 下载内测 App',
+            sub: '登记邮箱申请首批邀请码；已有邀请码可直接验证解锁 iOS TestFlight / Android APK 安装。',
+            modeAria: '选择操作模式', modeApply: '申请邀请码', modeRedeem: '我有邀请码 · 下载 App',
+            platformAria: '选择手机系统', emailAria: '接收邀请码的常用邮箱',
+            emailPlaceholder: '输入常用邮箱接收邀请码（name@example.com）', submit: '申请邀请码',
+            codeAria: '输入邀请码', codePlaceholder: '输入你的邀请码（例如：ML-2026-XXXX）', redeemBtn: '验证并解锁下载',
+            partnerClosed: '投资 / 合作交流 →', partnerOpen: '收起合作备注',
+            orgAria: '投资机构或合作称呼（选填）', orgPlaceholder: '机构或称呼（选填，例如：XX 资本 / 姓名）',
+            iosBadge: '凭邀请码解锁', androidBadge: '系统 12+ · 首批开放中',
+            errEmail: '请输入有效的电子邮箱地址。',
+            errCode: '请输入有效的邀请码（至少 4 位）。',
+            okPreview: (email, osLabel) => `已登记申请（${email} · ${osLabel}）。演示版暂未直连发码服务，正式接入后将自动发码。`,
+            okCodePreview: (code) => `已记录邀请码「${code}」。演示版暂未直连验证服务，正式接入后将放出 TestFlight 与 APK 下载链接。`,
+            wechatNotice: '微信内无法直接下载安装 APK。请点击右上角「···」选择「在默认浏览器中打开」。'
+          },
+          footer: { brand: '© 2026 MOCKLIFE 寰行', legal: '人像与运动数据仅在本人授权下使用 · 首批定向内测' }
+}
+      };
+      const resolvePath = (obj, path) => path.split('.').reduce((a, k) => (a == null ? undefined : a[k]), obj);
+      const resolveInit = () => {
+        try {
+          const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase();
+          if (q === 'zh' || q === 'zh-cn') return 'zh';
+          if (q === 'en') return 'en';
+        } catch (_) {}
+        try {
+          const s = localStorage.getItem(STORAGE_KEY);
+          if (s === 'zh' || s === 'en') return s;
+        } catch (_) {}
+        return 'en';
+      };
+      let curLang = resolveInit();
+      const apply = (lang) => {
+        const d = DICT[lang];
+        document.documentElement.lang = d.htmlLang;
+        document.documentElement.dataset.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const v = resolvePath(d, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v;
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const v = resolvePath(d, el.getAttribute('data-i18n-html')); if (typeof v === 'string') el.innerHTML = v;
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const v = resolvePath(d, el.getAttribute('data-i18n-placeholder')); if (typeof v === 'string') el.setAttribute('placeholder', v);
+        });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+          const v = resolvePath(d, el.getAttribute('data-i18n-aria')); if (typeof v === 'string') el.setAttribute('aria-label', v);
+        });
+        const btn = document.getElementById('lang-toggle');
+        if (btn) {
+          btn.setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+          btn.setAttribute('aria-label', d.nav.langAria);
+          btn.innerHTML = `<span lang="${d.nav.langCode}">${d.nav.langLabel}</span>`;
+        }
+      };
+      window.MockLifeI18n = {
+        getLang: () => curLang,
+        getDict: () => DICT[curLang],
+        setLang: (n) => { curLang = n === 'zh' ? 'zh' : 'en'; apply(curLang); try { localStorage.setItem(STORAGE_KEY, curLang); } catch (_) {} window.dispatchEvent(new CustomEvent('mocklife:langchange', { detail: { lang: curLang } })); },
+        toggleLang: () => window.MockLifeI18n.setLang(curLang === 'en' ? 'zh' : 'en')
+      };
+      apply(curLang);
+      document.getElementById('lang-toggle')?.addEventListener('click', () => window.MockLifeI18n.toggleLang());
+      window.addEventListener('message', (ev) => {
+        if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) window.MockLifeI18n.setLang(ev.data.lang === 'zh' ? 'zh' : 'en');
+      });
+    })();
+  </script>
+  <script type="module">
+    const REELS = [
+      { dur: 8.0, rate: 1.0, showCoop: false },
+      { dur: 8.0, rate: 1.0, showCoop: false },
+      { dur: 8.0, rate: 1.0, showCoop: true }
+    ];
+
+    /* ------------------------------------------------------------
+       1. Flush Top Bar + Scroll-Driven Brand Handoff
+       ------------------------------------------------------------ */
+    const nav = document.getElementById('site-nav');
+    const syncNav = () => {
+      const y = window.scrollY;
+      const dockAt = window.innerWidth <= 720 ? 220 : Math.min(window.innerHeight * 0.48, 420);
+      nav.classList.toggle('is-scrolled', y > 40);
+      nav.classList.toggle('is-brand-docked', y > dockAt);
+    };
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
+
+    /* ------------------------------------------------------------
+       2. Beat 1 — Native 1080p 8s Hero Cinema Controller + Pointer Specular Sheen
+       ------------------------------------------------------------ */
+    const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
+    const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
+    const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
+    const coordWrap = document.getElementById('hero-coord');
+    const coordText = document.getElementById('hero-coord-text');
+    const leadText = document.getElementById('hero-lead-text');
+    const coopPill = document.getElementById('coop-presence');
+    const heroEl = document.getElementById('hero');
+    const heroBrandSvg = document.getElementById('hero-brand-svg');
+    const climbEl = document.getElementById('climb');
+
+    if (heroBrandSvg && heroEl && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      let targetSheenX = 150;
+      let curSheenX = 150;
+      let sheenRaf = 0;
+      const tickSheen = () => {
+        curSheenX += (targetSheenX - curSheenX) * 0.08;
+        heroBrandSvg.style.setProperty('--sheen-x', `${curSheenX.toFixed(1)}px`);
+        if (Math.abs(targetSheenX - curSheenX) > 0.4) {
+          sheenRaf = window.requestAnimationFrame(tickSheen);
+        } else {
+          sheenRaf = 0;
+        }
+      };
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        targetSheenX = -90 + ((e.clientX - r.left) / Math.max(1, r.width)) * 620;
+        if (!sheenRaf) sheenRaf = window.requestAnimationFrame(tickSheen);
+      }, { passive: true });
+    }
+
+    let activeIdx = 0;
+    let heroVisible = true;
+    let climbVisible = false;
+    let reelActivatedAt = performance.now();
+    let dwellLoopsLeft = 0;
+    let swapTimer = null;
+
+    const safePlay = (video, rate) => {
+      if (!video) return;
+      if (rate) {
+        try { video.playbackRate = rate; } catch (_) {}
+      }
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const syncHeroCopy = (idx, animate) => {
+      const meta = REELS[idx] || REELS[0];
+      const copy = window.MockLifeI18n.getDict().hero.reels[idx] || window.MockLifeI18n.getDict().hero.reels[0];
+      if (coopPill) coopPill.classList.toggle('is-visible', Boolean(meta.showCoop));
+      if (!animate) {
+        if (coordText) coordText.textContent = copy.coord;
+        if (leadText) leadText.textContent = copy.lead;
+        return;
+      }
+      if (swapTimer) window.clearTimeout(swapTimer);
+      if (coordWrap) coordWrap.classList.add('is-swapping');
+      if (leadText) leadText.classList.add('is-swapping');
+      swapTimer = window.setTimeout(() => {
+        const freshCopy = window.MockLifeI18n.getDict().hero.reels[activeIdx] || copy;
+        if (coordText) coordText.textContent = freshCopy.coord;
+        if (leadText) leadText.textContent = freshCopy.lead;
+        if (coordWrap) coordWrap.classList.remove('is-swapping');
+        if (leadText) leadText.classList.remove('is-swapping');
+      }, 150);
+    };
+
+    const activateReel = (idx, isManual = false) => {
+      const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
+      const changed = nextIdx !== activeIdx;
+      activeIdx = nextIdx;
+      reelActivatedAt = performance.now();
+      dwellLoopsLeft = isManual ? 1 : 0;
+
+      reelVideos.forEach((v, i) => {
+        const on = i === nextIdx;
+        v.classList.toggle('is-active', on);
+        if (on) {
+          try { v.currentTime = 0; } catch (_) {}
+          if (heroVisible) safePlay(v, REELS[nextIdx].rate || 1.0);
+        } else {
+          window.setTimeout(() => {
+            if (activeIdx !== i) v.pause();
+          }, 620);
+        }
+      });
+
+      const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
+      if (upcoming && upcoming.preload !== 'auto') upcoming.preload = 'auto';
+
+      reelButtons.forEach((btn, i) => {
+        const on = i === nextIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      reelFills.forEach((fill) => {
+        fill.style.transform = 'scaleX(0)';
+      });
+
+      syncHeroCopy(nextIdx, changed);
+    };
+
+    window.addEventListener('mocklife:langchange', () => {
+      syncHeroCopy(activeIdx, false);
+    });
+
+    const advanceOrDwell = () => {
+      if (dwellLoopsLeft > 0) {
+        dwellLoopsLeft -= 1;
+        const vid = reelVideos[activeIdx];
+        if (vid) {
+          try { vid.currentTime = 0; } catch (_) {}
+          safePlay(vid, REELS[activeIdx].rate || 1.0);
+        }
+        reelActivatedAt = performance.now();
+        return;
+      }
+      activateReel(activeIdx + 1, false);
+    };
+
+    reelButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-select-reel'));
+        if (!Number.isNaN(target)) activateReel(target, true);
+      });
+    });
+
+    reelVideos.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === activeIdx && heroVisible) advanceOrDwell();
+      });
+    });
+
+    const tickHero = (now) => {
+      if (heroVisible) {
+        const vid = reelVideos[activeIdx];
+        const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
+          ? vid.duration
+          : REELS[activeIdx].dur;
+        let ratio = 0;
+        if (vid && !vid.paused && vid.readyState >= 2) {
+          ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
+          if (vid.currentTime >= dur - 0.55) advanceOrDwell();
+        } else if (vid && (vid.error || (now - reelActivatedAt) > 3500)) {
+          /* Fallback timer ONLY if autoplay blocked (Low Power Mode) or load error */
+          const elapsed = (now - reelActivatedAt - 3500) / 1000;
+          ratio = Math.min(1, Math.max(0, elapsed / dur));
+          if (ratio >= 1) advanceOrDwell();
+        }
+        if (reelFills[activeIdx]) {
+          reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      }
+      window.requestAnimationFrame(tickHero);
+    };
+
+    activateReel(0, false);
+    window.requestAnimationFrame(tickHero);
+
+    if ('IntersectionObserver' in window && heroEl) {
+      new IntersectionObserver((es) => {
+        heroVisible = es[0].isIntersecting;
+        if (heroVisible) safePlay(reelVideos[activeIdx], REELS[activeIdx].rate || 1.0);
+        else reelVideos.forEach((v) => v.pause());
+      }, { threshold: 0.12 }).observe(heroEl);
+    }
+
+    /* ---------- Interactive Real Photo <-> Living Everest Video Reveal (V18-C) ---------- */
+    (function initAvatarReveal() {
+      const stage = document.getElementById('reveal-stage');
+      if (!stage) return;
+      const STORIES = {
+        maya: { before: './assets_v6/avatar_maya_real.webp', poster: './assets_v6/avatar_maya_world_poster.webp', video: './assets_v6/avatar_maya_world.mp4' },
+        dad:  { before: './assets_v6/avatar_dad_real.webp',  poster: './assets_v6/avatar_dad_world_poster.webp',  video: './assets_v6/avatar_dad_world.mp4' }
+      };
+      const beforeImg = document.getElementById('rv-before');
+      const afterWrap = document.getElementById('rv-after-wrap');
+      const afterVid = document.getElementById('rv-after');
+      const handle = document.getElementById('rv-handle');
+      let pct = 50, dragging = false;
+
+      const setSplit = (p) => {
+        pct = Math.max(4, Math.min(96, p));
+        afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        handle.style.left = `${pct}%`;
+        stage.setAttribute('aria-valuenow', String(Math.round(pct)));
+      };
+      const fromEvt = (e) => {
+        const r = stage.getBoundingClientRect();
+        setSplit(((e.clientX - r.left) / Math.max(1, r.width)) * 100);
+      };
+      stage.addEventListener('pointerdown', (e) => { dragging = true; stage.setPointerCapture?.(e.pointerId); fromEvt(e); });
+      stage.addEventListener('pointermove', (e) => { if (dragging) fromEvt(e); });
+      stage.addEventListener('pointerup', () => { dragging = false; });
+      stage.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') setSplit(pct - 6);
+        if (e.key === 'ArrowRight') setSplit(pct + 6);
+      });
+
+      document.querySelectorAll('.av-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-av');
+          const s = STORIES[key]; if (!s) return;
+          document.querySelectorAll('.av-tab').forEach((b) => {
+            const on = b === btn; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          beforeImg.src = s.before;
+          afterVid.poster = s.poster;
+          afterVid.querySelector('source').src = s.video;
+          afterVid.load();
+          afterVid.play().catch(() => {});
+          setSplit(50);
+        });
+      });
+      setSplit(50);
+    })();
+
+
+    /* ---------- Upgraded Invite Code + App Download Beta Footer ---------- */
+    (function initBeta() {
+      const BETA_CONFIG = { waitlistEndpoint: null, redeemEndpoint: null, iosUrl: null, androidUrl: null };
+      const ua = navigator.userAgent || '';
+      let mode = 'apply';
+      let selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios';
+      let isPartnerMode = false;
+      let lastState = null;
+
+      const bApply = document.getElementById('bmode-apply');
+      const bRedeem = document.getElementById('bmode-redeem');
+      const applyRow = document.getElementById('apply-row');
+      const redeemRow = document.getElementById('redeem-row');
+      const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
+      const partnerToggle = document.getElementById('partner-toggle');
+      const orgWrap = document.getElementById('org-wrap');
+      const emailInput = document.getElementById('waitlist-email');
+      const codeInput = document.getElementById('invite-code-input');
+      const redeemBtn = document.getElementById('redeem-btn');
+      const form = document.getElementById('waitlist-form');
+      const statusEl = document.getElementById('waitlist-status');
+
+      const syncMode = () => {
+        bApply.setAttribute('aria-pressed', mode === 'apply' ? 'true' : 'false');
+        bRedeem.setAttribute('aria-pressed', mode === 'redeem' ? 'true' : 'false');
+        applyRow.hidden = mode !== 'apply';
+        redeemRow.hidden = mode !== 'redeem';
+        if (orgWrap) orgWrap.hidden = mode !== 'apply' || !isPartnerMode;
+      };
+      bApply.addEventListener('click', () => { mode = 'apply'; lastState = null; statusEl.textContent = ''; syncMode(); });
+      bRedeem.addEventListener('click', () => { mode = 'redeem'; lastState = null; statusEl.textContent = ''; syncMode(); codeInput?.focus(); });
+
+      const syncPlatforms = () => {
+        platformBtns.forEach((b) => b.setAttribute('aria-pressed', b.getAttribute('data-platform') === selectedPlatform ? 'true' : 'false'));
+      };
+      platformBtns.forEach((b) => b.addEventListener('click', () => { selectedPlatform = b.getAttribute('data-platform'); syncPlatforms(); }));
+      syncPlatforms();
+
+      const renderMsg = () => {
+        const b = window.MockLifeI18n.getDict().beta;
+        partnerToggle.textContent = isPartnerMode ? b.partnerOpen : b.partnerClosed;
+        if (!lastState) { statusEl.textContent = ''; return; }
+        statusEl.classList.toggle('is-error', lastState.err);
+        statusEl.textContent = lastState.msg(b);
+      };
+      window.addEventListener('mocklife:langchange', renderMsg);
+
+      partnerToggle.addEventListener('click', () => {
+        isPartnerMode = !isPartnerMode; mode = 'apply'; syncMode(); renderMsg();
+      });
+
+      if (/MicroMessenger/i.test(ua)) document.getElementById('wechat-notice')?.classList.add('is-visible');
+
+      redeemBtn.addEventListener('click', () => {
+        const code = (codeInput.value || '').trim().toUpperCase();
+        if (code.length < 4) {
+          lastState = { err: true, msg: (b) => b.errCode };
+          renderMsg(); codeInput.focus(); return;
+        }
+        lastState = { err: false, msg: (b) => b.okCodePreview(code) };
+        renderMsg();
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (mode === 'redeem') { redeemBtn.click(); return; }
+        const email = (emailInput.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          lastState = { err: true, msg: (b) => b.errEmail };
+          renderMsg(); emailInput.focus(); return;
+        }
+        const osLabel = selectedPlatform === 'ios' ? 'iOS TestFlight' : 'Android APK';
+        try {
+          const list = JSON.parse(window.localStorage.getItem('mocklife_v18_waitlist') || '[]');
+          list.push({ email, platform: selectedPlatform, org: (document.getElementById('waitlist-org')?.value || '').trim(), ts: new Date().toISOString() });
+          window.localStorage.setItem('mocklife_v18_waitlist', JSON.stringify(list));
+        } catch (_) {}
+        lastState = { err: false, msg: (b) => b.okPreview(email, osLabel) };
+        renderMsg();
+      });
+    })();
+
+  </script>
+</body>
+</html>

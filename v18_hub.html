@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#f5f5f2" />
+  <title>MockLife 官网中屏改版对比台 · V18-A/B/C/D vs 原版 V17</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#f5f5f2; --card:#ffffff; --ink:#111214; --muted:#595c64; --dim:#8b8f99; --line:rgba(17,18,20,0.10); --acc:#0f766e; }
+    html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .top {
+      position: sticky; top: 0; z-index: 40; background: rgba(245,245,242,0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line); padding: 0 clamp(16px, 4vw, 48px); height: 56px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+    .top-r { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 38px clamp(16px, 4vw, 48px) 72px; }
+    .kicker { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--dim); margin-bottom: 10px; text-transform: uppercase; }
+    h1 { font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.16; margin-bottom: 12px; }
+    .lead { max-width: 720px; font-size: 14.5px; line-height: 1.68; color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; margin-bottom: 36px; }
+    .ecard { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    .ecard.feat { grid-column: 1 / -1; display: grid; grid-template-columns: 1.25fr 1fr; }
+    .eframe { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; cursor: pointer; }
+    .ecard.feat .eframe { aspect-ratio: auto; min-height: 300px; }
+    .eframe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .ecard:hover .eframe img { transform: scale(1.02); }
+    .badge { position: absolute; top: 12px; left: 12px; background: rgba(17,18,20,0.88); color: #fff; font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px; }
+    .badge.rec { background: var(--acc); }
+    .ebody { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .ebody h2 { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 6px; }
+    .ebody small { display: block; font-family: ui-monospace, monospace; font-size: 10.5px; color: var(--acc); letter-spacing: 0.08em; margin-bottom: 8px; }
+    .ebody p { font-size: 13.5px; line-height: 1.64; color: var(--muted); }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .btn { border: 1px solid rgba(17,18,20,0.22); background: transparent; color: var(--ink); padding: 8px 13px; border-radius: 3px; font-size: 12.5px; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn.pri { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn:hover { opacity: 0.85; }
+    .note { padding: 18px 22px; background: #fff; border: 1px solid var(--line); border-radius: 6px; font-size: 13px; color: var(--muted); line-height: 1.68; }
+    .note strong { color: var(--ink); }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: #0c0d10; display: flex; flex-direction: column; height: 100dvh; }
+    .vbar { flex: 0 0 44px; background: #12141a; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; }
+    .vgrp { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .vbtn { border: 0; background: transparent; color: rgba(255,255,255,0.75); font-size: 11.5px; padding: 6px 9px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .vbtn.active { background: #fff; color: #000; font-weight: 600; }
+    .vbody { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; background: #000; transition: width .25s, height .25s; }
+    .viewer.mob .vbody { background: #181a20; }
+    .viewer.mob iframe { width: 390px; height: min(844px, calc(100% - 28px)); border-radius: 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 0 8px #262932; }
+    @media (max-width: 900px) { .grid, .ecard.feat { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">MOCKLIFE · V18 中屏改版对比台</span>
+    <div class="top-r">
+      <button type="button" class="btn" id="hub-lang">默认打开：中文</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <p class="kicker">KEEP APPROVED V17 VEO 3.1 HERO · REPLACE GEEKY 3D MOUNTAIN · INVESTOR &amp; INVITE CONVERSION</p>
+    <h1>保留上面认可的 3 段 Veo 3.1 英雄视频，<br>把下面“太极客的山”换成 4 套融资与转化版。</h1>
+    <p class="lead">底部统一升级为<strong>「申请邀请码 ⇄ 我有邀请码 · 下载 iOS TestFlight / Android APK」</strong>双模式入口。点击任意卡片可直接全屏切换桌面端与 iPhone 390px 竖屏体验。</p>
+
+    <div class="grid" id="grid"></div>
+
+    <div class="note">
+      <strong>三方独立盲评结论（不虚高打分）：</strong>VC 投资合伙人、390px 微信手机用户、品牌艺术总监一致把 <strong>V18-D 融资旗舰混合版</strong>排在第 1（均分 <strong>72.0</strong>，领先原版 V17 的 <strong>38.3</strong> 整整 <strong>+33.7</strong> 分）：首屏 3 段实片抓情绪 → 中屏 <strong>12 处真实地标 3D 环形画廊</strong>（首张以多洛米蒂阳光盘山路开场，不再重复首屏珠峰）证明平台规模 → <strong>Maya + 爸爸真人对比卡</strong>打穿家庭共鸣 → 底部一键拿邀请码与下 APK。<br>
+      <span style="display:block;margin-top:6px;"><strong>⚠️ 下一步融资前最关键一击（VC 提醒）：</strong>在把 V18-D 正式发给机构投资人前，建议把底部的 3 格说明条替换为一段<strong>未经剪辑的 10 秒真机录屏</strong>（大拇指操控分身行走 + 真实帧率/机型角标），彻底打消“是不是纯 AI 渲染视频”的疑问。</span>
+    </div>
+  </main>
+
+  <div class="viewer" id="viewer" hidden>
+    <div class="vbar">
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-back">← 返回对比台</button>
+        <button type="button" class="vbtn" data-open="d">V18-D 融资旗舰★ 72</button>
+        <button type="button" class="vbtn" data-open="a">V18-A 环形画廊 55</button>
+        <button type="button" class="vbtn" data-open="b">V18-B 三步怎么玩 54</button>
+        <button type="button" class="vbtn" data-open="c">V18-C 如何生成我 50</button>
+        <button type="button" class="vbtn" data-open="v17">V17 原版珠峰山 38</button>
+      </div>
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-lang">中文 / EN</button>
+        <button type="button" class="vbtn" id="vb-mob">iPhone 竖屏</button>
+        <a class="vbtn" id="vb-raw" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </div>
+    <div class="vbody"><iframe id="vf" src="about:blank"></iframe></div>
+  </div>
+
+  <script>
+    const ITEMS = [
+      { id: 'd', feat: true, badge: '★ 盲评第 1 · 均分 72.0', rec: true, score: '均分 72.0 · VC 62 / 手机 72 / 总监 82', title: 'V18-D · 融资旗舰混合版（环形画廊 + 真人情感 + 规模条）', sub: 'AVG 72.0  |  VC 62 · MOBILE 72 · ART 82', img: './assets_v6/v18_d_thumb.webp', src: './v18_d_investor.html', desc: '三方一致推荐：保留顶部 3 段 Veo 3.1 英雄视频 → 紧凑 12 地标 3D 环形画廊（多洛米蒂开场）→ Maya 与爸爸两段「现实 ⇄ 珠峰」动态卡 → 底部邀请码与 APK/TestFlight。下一步接入 10 秒真机录屏后即可直发机构。' },
+      { id: 'a', feat: false, badge: '盲评第 2 · 均分 55.3', score: '均分 55.3 · VC 46 / 手机 46 / 总监 74', title: 'V18-A · 12 地球地标 3D 环形画廊（继承保留 6·K1）', sub: 'AVG 55.3  |  VC 46 · MOBILE 46 · ART 74', img: './assets_v6/v18_a_thumb.webp', src: './v18_a_ring.html', desc: '暗黑奢华感极强（总监 74 分），直接延展 6 号（K1）弯曲玻璃环形画廊，但单独使用缺少“我在里面怎么玩”与情感钩子（VC/手机 46 分）。' },
+      { id: 'b', feat: false, badge: '盲评第 3 · 均分 54.3', score: '均分 54.3 · VC 35 / 手机 64 / 总监 64', title: 'V18-B · 静态编辑风「三步怎么玩」', sub: 'AVG 54.3  |  VC 35 · MOBILE 64 · ART 64', img: './assets_v6/v18_b_thumb.webp', src: './v18_b_howto.html', desc: '零 3D 负担、微信加载最快、5 秒看懂玩法（手机 64 分），但偏像普通 SaaS 宣传册，缺乏震撼力与壁垒感（VC 35 分）。' },
+      { id: 'c', feat: false, badge: '盲评第 4 · 均分 50.3', score: '均分 50.3 · VC 43 / 手机 57 / 总监 51', title: 'V18-C · 互动「如何生成我」实拍滑杆', sub: 'AVG 50.3  |  VC 43 · MOBILE 57 · ART 51', img: './assets_v6/v18_c_thumb.webp', src: './v18_c_avatar.html', desc: '概念最讨喜（对比现实照片与珠峰实拍），但 50% 竖线容易切过脸部且冷暖色调反差较大，不如 V18-D 的画中画卡片耐看。' },
+      { id: 'v17', feat: false, badge: '对照原版 · 均分 38.3', score: '均分 38.3 · VC 41 / 手机 32 / 总监 42', title: 'V17 原版 · 126km 珠峰等高线山体 + 摇杆', sub: 'BASELINE 38.3  |  VC 41 · MOBILE 32 · ART 42', img: './assets_v6/v16_everest_ladder_poster.webp', src: './cinema_02_twovideo.html', desc: '保留原文件未改动，方便随时对照。顶部英雄视频获高度认可，但中屏等高线 DEM 与摇杆参数过极客，明显拖低大众与消费端想象空间。' }
+    ];
+    let lang = 'zh', mob = false, cur = null;
+    const grid = document.getElementById('grid');
+    const render = () => {
+      grid.innerHTML = ITEMS.map((it) => `
+        <article class="ecard${it.feat ? ' feat' : ''}">
+          <div class="eframe" data-open="${it.id}">
+            <img src="${it.img}" alt="${it.title}" loading="lazy">
+            <span class="badge${it.rec ? ' rec' : ''}">${it.badge}</span>
+          </div>
+          <div class="ebody">
+            <div>
+              <small>${it.sub}</small>
+              <h2>${it.title}</h2>
+              <p>${it.desc}</p>
+            </div>
+            <div class="acts">
+              <button type="button" class="btn pri" data-open="${it.id}">全屏体验 ↗</button>
+              <button type="button" class="btn" data-mob="${it.id}">iPhone 竖屏</button>
+              <a class="btn" href="${it.src}?lang=${lang}" target="_blank" rel="noopener">独立打开 ↗</a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    };
+    const viewer = document.getElementById('viewer');
+    const vf = document.getElementById('vf');
+    const openV = (id, asMob = false) => {
+      const it = ITEMS.find((x) => x.id === id); if (!it) return;
+      cur = id; mob = asMob;
+      vf.src = `${it.src}?lang=${lang}`;
+      viewer.hidden = false; viewer.classList.toggle('mob', mob);
+      document.body.style.overflow = 'hidden';
+      document.getElementById('vb-raw').href = `${it.src}?lang=${lang}`;
+      document.getElementById('vb-mob').classList.toggle('active', mob);
+      document.querySelectorAll('.vbar [data-open]').forEach((b) => b.classList.toggle('active', b.dataset.open === id));
+    };
+    document.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-open]'); if (o) return openV(o.dataset.open, false);
+      const m = e.target.closest('[data-mob]'); if (m) return openV(m.dataset.mob, true);
+    });
+    document.getElementById('vb-back').addEventListener('click', () => { viewer.hidden = true; vf.src = 'about:blank'; document.body.style.overflow = ''; });
+    document.getElementById('vb-mob').addEventListener('click', () => { mob = !mob; viewer.classList.toggle('mob', mob); document.getElementById('vb-mob').classList.toggle('active', mob); });
+    document.getElementById('hub-lang').addEventListener('click', (e) => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      e.target.textContent = lang === 'zh' ? '默认打开：中文' : 'Default: English';
+      render();
+    });
+    document.getElementById('vb-lang').addEventListener('click', () => {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      vf.contentWindow?.postMessage({ type: 'set-lang', lang }, '*');
+      if (cur) document.getElementById('vb-raw').href = `${ITEMS.find((x) => x.id === cur).src}?lang=${lang}`;
+    });
+    render();
+  </script>
+</body>
+</html>
