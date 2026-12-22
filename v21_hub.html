@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>MockLife V21 对比台（V18-D 穿云升级版 / 巨型背景地球卫星轨道）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#0b0d12; --card:#131720; --ink:#f4f6fa; --muted:#9aa3b2; --line:rgba(255,255,255,0.10); --acc:#38bdf8; }
+    html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(11,13,18,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 0 clamp(16px,4vw,48px); height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 38px clamp(16px,4vw,48px) 72px; }
+    .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--acc); margin-bottom: 10px; text-transform: uppercase; }
+    h1 { font-size: clamp(26px,3.2vw,42px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.16; margin-bottom: 12px; }
+    .lead { max-width: 780px; font-size: 14.5px; line-height: 1.68; color: var(--muted); margin-bottom: 28px; }
+    .grid-new { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 30px; }
+    .grid-old { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
+    .ecard { background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+    .ecard.win { border-color: rgba(56,189,248,0.62); box-shadow: 0 0 36px rgba(56,189,248,0.12); }
+    .eframe { position: relative; aspect-ratio: 16/9; background: #000; overflow: hidden; cursor: pointer; }
+    .eframe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .ecard:hover .eframe img { transform: scale(1.03); }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(11,13,18,0.88); color: #fff; font-size: 10.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
+    .badge.rec { background: var(--acc); color: #041320; border-color: var(--acc); }
+    .ebody { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }
+    .ebody small { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--acc); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .ebody h2 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+    .ebody p { font-size: 13px; line-height: 1.62; color: var(--muted); }
+    .acts { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .btn { border: 1px solid rgba(255,255,255,0.22); background: transparent; color: var(--ink); padding: 7px 12px; border-radius: 4px; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn.pri { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+    .note { padding: 18px 22px; background: var(--card); border: 1px solid var(--line); border-radius: 8px; font-size: 13px; color: var(--muted); line-height: 1.68; }
+    .note strong { color: #fff; }
+    .sec-lbl { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--muted); margin: 8px 0 12px; text-transform: uppercase; }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: #0c0d10; display: flex; flex-direction: column; height: 100dvh; }
+    .vbar { flex: 0 0 46px; background: #12141a; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; }
+    .vgrp { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .vbtn { border: 0; background: transparent; color: rgba(255,255,255,0.75); font-size: 11.5px; padding: 6px 9px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .vbtn.active { background: var(--acc); color: #041320; font-weight: 700; }
+    .vbody { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; background: #000; }
+    .viewer.mob .vbody { background: #181a20; }
+    .viewer.mob iframe { width: 390px; height: min(844px, calc(100% - 28px)); border-radius: 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 0 8px #262932; }
+    @media (max-width: 960px) { .grid-new, .grid-old { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">MOCKLIFE · V21 按你新思路做的 2 版</span>
+    <button type="button" class="btn" id="hub-lang">默认打开：中文</button>
+  </header>
+  <main class="shell">
+    <p class="kicker">V21-A: V18-D RING + PHOTOREAL CLOUD-DIVE · V21-B: GIANT EARTH + SATELLITE ORBIT</p>
+    <h1>两种截然不同的“穿云直达”：<br>极简大环直接穿云，或巨型地球卫星绕轨。</h1>
+    <p class="lead">按你刚说的两条思路分别实现，全部保留顶部 3 段 Veo 3.1 实片、Maya/Dad 家庭分身与底部邀请码 / 双端下载区；两版都接入同一套 <strong>79 KB 实拍积云破雾穿云特效</strong>，点击任意画面即可破云进入全屏风景/1080p 实片。</p>
+    <div class="sec-lbl">V21 全新 2 版</div>
+    <div class="grid-new" id="grid-new"></div>
+    <div class="sec-lbl">上一代对照（V20-B / V19 / V18-D）</div>
+    <div class="grid-old" id="grid-old"></div>
+    <div class="note"><strong>对比怎么看：</strong>想<strong>加载最快、画面最干净纯粹、延续 V18-D 手感同时拥有惊艳穿云</strong>选 <strong>V21-A</strong>；想要<strong>太空舱舷窗般震撼的巨型地球背景 + 照片像真卫星一样绕前后遮挡轨道飞行</strong>选 <strong>V21-B</strong>。下方也保留了 <strong>V20-B</strong>（小地球浮在大环上方）方便你三选一拍板。</div>
+  </main>
+  <div class="viewer" id="viewer" hidden>
+    <div class="vbar">
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-back">← 返回</button>
+        <button type="button" class="vbtn" data-open="a">V21-A 极简环+穿云</button>
+        <button type="button" class="vbtn" data-open="b">V21-B 巨型地球卫星轨</button>
+        <button type="button" class="vbtn" data-open="v20b">V20-B 小地球大环</button>
+        <button type="button" class="vbtn" data-open="v19">V19 旧双排</button>
+        <button type="button" class="vbtn" data-open="v18d">V18-D 原版</button>
+      </div>
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-lang">中文 / EN</button>
+        <button type="button" class="vbtn" id="vb-mob">iPhone 竖屏</button>
+        <a class="vbtn" id="vb-raw" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </div>
+    <div class="vbody"><iframe id="vf" src="about:blank"></iframe></div>
+  </div>
+  <script>
+    const NEW_ITEMS = [
+      { id: 'b', badge: 'V21-B · 巨型地球卫星轨', sub: 'GIANT BACKDROP EARTH × TRUE 3D SATELLITE OCCLUSION', title: 'V21-B · 巨型背景地球 + 卫星倾斜轨道', img: './assets_v21/v21_b_thumb.webp', src: './v21_b_giant_earth.html', desc: '巨大的 NASA 3D 地球占满背后空间（夜半球灯光严格遮罩），8 张高清风景卡挂在倾角卫星轨道上真 3D 前后绕行——转到背面会自然被地球遮挡，点任意一张即俯冲破云直达！' },
+      { id: 'a', badge: 'V21-A · V18-D 穿云升级', sub: 'CLEAN KINETIC RING × PHOTOREAL CLOUD-DIVE', title: 'V21-A · V18-D 极简大环 + 直接穿云', img: './assets_v21/v21_a_thumb.webp', src: './v21_a_ring_dive.html', desc: '保留你喜欢的 V18-D 纯净大环（含拖拽动态微倾斜与色散质感），扩展至全部 36 处风景分类切换，点任意卡片不再只弹小窗，而是直接推进并破开实拍积云海进入全屏现场！' }
+    ];
+    const OLD_ITEMS = [
+      { id: 'v20b', badge: '对照 · V20-B（85.5 分）', sub: 'SMALL EARTH ABOVE K1 RING', title: 'V20-B · 巨幕大环 × 升起小地球', img: './assets_v20/v20_b_thumb.webp', src: './v20_b_panoramic.html', desc: '小地球浮在大环上方。' },
+      { id: 'v19', badge: '对照 · V19（79.0 分）', sub: '36 TINY DUAL-RING', title: 'V19 · 36 小图双排土星环', img: './assets_v19/v19_thumb.webp', src: './v19_globe_dive.html', desc: '旧版双排小图。' },
+      { id: 'v18d', badge: '对照 · V18-D（72.0 分）', sub: '12-CARD RING (NO CLOUD-DIVE)', title: 'V18-D · 原版 12 卡弹窗画廊', img: './assets_v6/v18_d_thumb.webp', src: './v18_d_investor.html', desc: '无穿云原版。' }
+    ];
+    const ALL = [...NEW_ITEMS, ...OLD_ITEMS];
+    let lang = 'zh', mob = false, cur = null;
+    const mkCard = (it, win=false) => `
+      <article class="ecard${win ? ' win' : ''}">
+        <div class="eframe" data-open="${it.id}">
+          <img src="${it.img}" alt="${it.title}" loading="lazy">
+          <span class="badge${win ? ' rec' : ''}">${it.badge}</span>
+        </div>
+        <div class="ebody">
+          <div><small>${it.sub}</small><h2>${it.title}</h2><p>${it.desc}</p></div>
+          <div class="acts">
+            <button type="button" class="btn pri" data-open="${it.id}">全屏体验 ↗</button>
+            <button type="button" class="btn" data-mob="${it.id}">iPhone 竖屏</button>
+            <a class="btn" href="${it.src}?lang=${lang}" target="_blank" rel="noopener">独立打开</a>
+          </div>
+        </div>
+      </article>`;
+    const render = () => {
+      document.getElementById('grid-new').innerHTML = NEW_ITEMS.map((it) => mkCard(it, true)).join('');
+      document.getElementById('grid-old').innerHTML = OLD_ITEMS.map((it) => mkCard(it, false)).join('');
+    };
+    const viewer = document.getElementById('viewer'), vf = document.getElementById('vf');
+    const openV = (id, asMob = false) => {
+      const it = ALL.find((x) => x.id === id); if (!it) return;
+      cur = id; mob = asMob; vf.src = `${it.src}?lang=${lang}`;
+      viewer.hidden = false; viewer.classList.toggle('mob', mob); document.body.style.overflow = 'hidden';
+      document.getElementById('vb-raw').href = `${it.src}?lang=${lang}`;
+      document.getElementById('vb-mob').classList.toggle('active', mob);
+      document.querySelectorAll('.vbar [data-open]').forEach((b) => b.classList.toggle('active', b.dataset.open === id));
+    };
+    document.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-open]'); if (o) return openV(o.dataset.open, false);
+      const m = e.target.closest('[data-mob]'); if (m) return openV(m.dataset.mob, true);
+    });
+    document.getElementById('vb-back').addEventListener('click', () => { viewer.hidden = true; vf.src = 'about:blank'; document.body.style.overflow = ''; });
+    document.getElementById('vb-mob').addEventListener('click', () => { mob = !mob; viewer.classList.toggle('mob', mob); document.getElementById('vb-mob').classList.toggle('active', mob); });
+    document.getElementById('hub-lang').addEventListener('click', (e) => { lang = lang === 'zh' ? 'en' : 'zh'; e.target.textContent = lang === 'zh' ? '默认打开：中文' : 'Default: English'; render(); });
+    document.getElementById('vb-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; vf.contentWindow?.postMessage({ type: 'set-lang', lang }, '*'); if (cur) document.getElementById('vb-raw').href = `${ALL.find((x) => x.id === cur).src}?lang=${lang}`; });
+    render();
+  </script>
+</body>
+</html>
