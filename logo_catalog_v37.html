@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MockLife 图标总整理台 · 全部 57 款按六大类别归类（无评分纯净筛选版）</title>
+<style>
+:root {
+  --bg: #050a0f;
+  --border: rgba(245, 242, 234, 0.12);
+  --border-hi: rgba(235, 210, 164, 0.42);
+  --text: #f5f2ea;
+  --muted: #8e9eab;
+  --gold: #ebd2a4;
+  --gold-bright: #ffdc9e;
+  --cyan: #38bdf8;
+  --green: #34d399;
+  --red: #e6392e;
+  --glass: rgba(11, 17, 22, 0.86);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: radial-gradient(circle at 14% 0%, #101c24 0%, #050a0f 55%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(5, 10, 15, 0.94);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+.topbar-in {
+  max-width: 1440px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-badge {
+  background: rgba(235, 210, 164, 0.16);
+  border: 1px solid rgba(235, 210, 164, 0.48);
+  color: var(--gold-bright); font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+}
+.brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.brand p { font-size: 12px; color: var(--muted); }
+.stats-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stat-pill {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--muted);
+}
+.stat-pill strong { color: var(--text); font-weight: 700; }
+.stat-pill.keep strong { color: var(--green); }
+.stat-pill.drop strong { color: #ff8e86; }
+.nav-link {
+  color: var(--muted); text-decoration: none; font-size: 12px;
+  border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px;
+}
+.nav-link:hover { color: var(--text); border-color: var(--border-hi); }
+
+.shell {
+  max-width: 1440px; margin: 0 auto; padding: 20px 24px 64px;
+  display: grid; grid-template-columns: 336px minmax(0, 1fr); gap: 24px; align-items: start;
+}
+
+.phone-col {
+  position: sticky; top: 76px;
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 22px; padding: 16px; backdrop-filter: blur(18px);
+}
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.sim-head h2 { font-size: 12px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.wp-tabs { display: flex; gap: 4px; flex-shrink: 0; }
+.wp-btn {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--muted); font-size: 11px; padding: 3px 7px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+}
+.wp-btn.active { background: rgba(235,210,164,0.18); color: var(--gold-bright); border-color: var(--border-hi); }
+
+.iphone {
+  width: 266px; margin: 0 auto 12px; border-radius: 38px; padding: 10px;
+  background: linear-gradient(155deg, #273038 0%, #0d1216 45%, #1c242b 100%);
+  box-shadow: 0 22px 44px rgba(0,0,0,0.58), inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.iphone-screen {
+  border-radius: 29px; padding: 10px 14px 12px; min-height: 332px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .25s ease;
+}
+.iphone-screen.wp-dark { background: radial-gradient(circle at 50% 20%, #15222c 0%, #070b0f 70%, #030508 100%); color: #f5f2ea; }
+.iphone-screen.wp-light { background: linear-gradient(160deg, #f7f8fa 0%, #eceff4 55%, #f5f7fa 100%); color: #111827; }
+.iphone-screen.wp-twilight { background: linear-gradient(170deg, #101f44 0%, #2d3e6d 42%, #b57b5c 85%, #d9a06c 100%); color: #fff; }
+.iphone-screen.wp-alpine { background: linear-gradient(170deg, #0b222e 0%, #174454 48%, #2a5d61 100%); color: #f5f2ea; }
+
+.di-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; margin-bottom: 14px; opacity: .9; }
+.di-pill { width: 64px; height: 18px; border-radius: 999px; background: #000; margin: 0 auto; }
+.app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 10px; }
+.ios-app { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ios-sq {
+  width: 48px; height: 48px; border-radius: 11px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+}
+.ios-sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ios-sq.hero-ring { box-shadow: 0 0 0 2px var(--gold-bright), 0 8px 18px rgba(0,0,0,0.45); }
+.ios-lbl { font-size: 9.5px; font-weight: 500; text-align: center; white-space: nowrap; max-width: 54px; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,0.28); }
+.wp-light .ios-lbl { text-shadow: none; color: #1e293b; }
+
+.ios-dock {
+  margin-top: 14px; padding: 8px 10px; border-radius: 20px;
+  background: rgba(255,255,255,0.16); backdrop-filter: blur(14px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+}
+.wp-light .ios-dock { background: rgba(255,255,255,0.72); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+
+.name-edit {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
+}
+.name-edit span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.name-edit input { flex: 1; background: transparent; border: none; color: var(--gold-bright); font-size: 12px; font-weight: 600; outline: none; }
+
+.inspector { border-top: 1px solid var(--border); padding-top: 12px; }
+.ins-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.ins-thumb { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-hi); }
+.ins-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ins-meta { min-width: 0; flex: 1; }
+.ins-id-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.ins-id { font-size: 16px; font-weight: 800; color: var(--gold-bright); }
+.ins-name { font-size: 12.5px; color: var(--text); font-weight: 600; margin-top: 2px; }
+.ins-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+
+.triage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.btn {
+  border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text);
+  font-size: 12px; font-weight: 700; padding: 8px 10px; border-radius: 10px; cursor: pointer;
+  transition: .15s;
+}
+.btn:hover { border-color: var(--border-hi); background: rgba(255,255,255,0.09); }
+.btn.keep-on { background: rgba(52,211,153,0.22); border-color: rgba(52,211,153,0.7); color: #6ee7b7; }
+.btn.drop-on { background: rgba(230,57,46,0.24); border-color: rgba(230,57,46,0.72); color: #ffb4ae; }
+
+.export-box {
+  margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(255,255,255,0.12);
+  display: flex; flex-direction: column; gap: 7px;
+}
+.export-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.btn.exp-keep { background: rgba(52,211,153,0.14); border-color: rgba(52,211,153,0.42); color: #6ee7b7; font-size: 11.5px; }
+.btn.exp-drop { background: rgba(230,57,46,0.14); border-color: rgba(230,57,46,0.42); color: #ff9f98; font-size: 11.5px; }
+.btn.exp-all { background: linear-gradient(135deg, rgba(235,210,164,0.24), rgba(56,189,248,0.18)); border-color: var(--border-hi); color: var(--gold-bright); font-size: 12px; }
+.btn.reset-btn { background: transparent; border-color: rgba(255,255,255,0.1); color: var(--muted); font-size: 11px; padding: 5px; font-weight: 500; }
+
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.toolbar {
+  background: var(--glass); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.tool-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.pill:hover { color: var(--text); border-color: var(--border-hi); }
+.pill.active { background: rgba(235,210,164,0.18); color: var(--gold-bright); border-color: var(--border-hi); }
+.pill.keep.active { background: rgba(52,211,153,0.2); color: #6ee7b7; border-color: rgba(52,211,153,0.55); }
+.pill.drop.active { background: rgba(230,57,46,0.22); color: #ffa49d; border-color: rgba(230,57,46,0.55); }
+.toggle-chk {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px;
+}
+.toggle-chk input { accent-color: var(--gold); }
+
+.panel-card { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+.panel-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.panel-hdr h2 { font-size: 15px; font-weight: 700; color: var(--gold-bright); }
+.panel-hdr .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.cnt-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--gold); white-space: nowrap;
+}
+
+/* UNIFORM 80x80 DESKTOP / 64x64 MOBILE */
+.icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 28px 6px 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  cursor: pointer; transition: transform .15s, border-color .15s, background .15s, opacity .18s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(235,210,164,0.06); }
+.card.selected { border-color: var(--gold-bright); background: rgba(235,210,164,0.12); box-shadow: 0 0 0 1px var(--gold-bright); }
+.card.is-keep { border-color: rgba(52,211,153,0.65); background: rgba(52,211,153,0.08); }
+.card.is-drop { opacity: 0.34; border-color: rgba(230,57,46,0.45); background: rgba(230,57,46,0.05); }
+.card.is-drop .icon-wrap img { filter: grayscale(0.85); }
+.card.is-drop .c-id { text-decoration: line-through; color: #ff9f98; }
+
+.icon-wrap {
+  width: 80px; height: 80px; border-radius: 18px; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45); background: #090e13;
+}
+.icon-wrap img { width: 80px; height: 80px; object-fit: cover; display: block; transition: filter .18s; }
+
+.c-id { font-size: 12.5px; font-weight: 800; color: var(--text); }
+.c-name { font-size: 10.5px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96%; }
+
+.tag-dot { position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 6px; line-height: 1.4; }
+.tag-v36 { background: rgba(56,189,248,0.2); color: #7dd3fc; }
+.tag-v35 { background: rgba(230,57,46,0.24); color: #ffb4ae; }
+.tag-v34 { background: rgba(235,210,164,0.2); color: var(--gold-bright); }
+.tag-pool { background: rgba(255,255,255,0.08); color: #a7b8c6; }
+
+.act-pair { position: absolute; top: 5px; right: 5px; display: flex; gap: 3px; }
+.mini-btn {
+  width: 20px; height: 20px; border-radius: 50%; border: none;
+  background: rgba(0,0,0,0.52); color: #94a3b8; font-size: 10.5px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.mini-btn.k.on { background: #10b981; color: #04130e; }
+.mini-btn.x.on { background: #e6392e; color: #fff; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #142228; border: 1px solid var(--gold); color: var(--gold-bright);
+  padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: .22s; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 1120px) {
+  .shell { grid-template-columns: 1fr; padding: 14px 12px 48px; }
+  .phone-col { position: static; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .icon-wrap, .icon-wrap img { width: 64px; height: 64px; border-radius: 14px; }
+  .icon-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 26px 4px 8px; }
+  .c-name { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-badge">纯净分类整理台 · 无评分版</span>
+      <div>
+        <h1>MockLife 全部 57 款图标 · 六大视觉类别对照与自由淘汰台</h1>
+        <p>已合并全部 V36 新作（20 款）+ 全部保留池（37 款），相同母题并排放在一起；不带任何评分干扰，点卡片右上角 ♥ 保留 / ✕ 淘汰</p>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill">总计 <strong>57</strong> 款</div>
+      <div class="stat-pill keep">♥ 已留 <strong id="topKeep">0</strong></div>
+      <div class="stat-pill drop">✕ 淘汰 <strong id="topDrop">0</strong></div>
+      <div class="stat-pill">待定 <strong id="topPending">57</strong></div>
+      <a class="nav-link" href="logo_master_pool_v36.html">← 返回 V36 盲测版</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="phone-col">
+    <div class="sim-head">
+      <h2>iPhone 16 Pro 实机预览</h2>
+      <div class="wp-tabs">
+        <button class="wp-btn active" data-wp="wp-dark">暗夜</button>
+        <button class="wp-btn" data-wp="wp-light">浅白</button>
+        <button class="wp-btn" data-wp="wp-twilight">暮色</button>
+        <button class="wp-btn" data-wp="wp-alpine">深海</button>
+      </div>
+    </div>
+
+    <div class="iphone">
+      <div class="iphone-screen wp-dark" id="phoneScreen">
+        <div>
+          <div class="di-row"><span>9:41</span><div class="di-pill"></div><span>5G</span></div>
+          <div class="app-grid">
+            <div class="ios-app"><div class="ios-sq hero-ring"><img id="simHero1" alt=""></div><div class="ios-lbl" id="simLbl1">探索</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#34d399,#2563eb);color:#fff;font-size:18px;font-weight:800">🗺</div><div class="ios-lbl">地图</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#111827,#374151);color:#f59e0b;font-size:17px;font-weight:800">✈</div><div class="ios-lbl">Flighty</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#0f172a,#1e293b);color:#e2e8f0;font-size:17px;font-weight:800">◎</div><div class="ios-lbl">Halide</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#1e1b4b,#4f46e5);color:#fff;font-size:16px;font-weight:800">◈</div><div class="ios-lbl">Linear</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:#000;color:#e6392e;font-size:14px;font-weight:900;letter-spacing:-1px">●N</div><div class="ios-lbl">Nothing</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:#fff;color:#111;font-size:16px;font-weight:800;border-top:9px solid #facc15">≡</div><div class="ios-lbl">备忘录</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#0284c7,#38bdf8);color:#fff;font-size:18px;font-weight:800">🧭</div><div class="ios-lbl">Safari</div></div>
+          </div>
+        </div>
+        <div class="ios-dock">
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;font-size:17px">📞</div></div>
+          <div class="ios-app"><div class="ios-sq hero-ring"><img id="simHero2" alt=""></div></div>
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#2563eb,#06b6d4);color:#fff;font-size:17px">💬</div></div>
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#ec4899,#f97316);color:#fff;font-size:17px">📷</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-edit">
+      <span>临时 App 名</span>
+      <input id="appNameInput" value="探索" maxlength="10" placeholder="输入预览名">
+    </div>
+
+    <div class="inspector">
+      <div class="ins-top">
+        <div class="ins-thumb"><img id="insImg" alt=""></div>
+        <div class="ins-meta">
+          <div class="ins-id-row">
+            <span class="ins-id" id="insId">—</span>
+            <span class="brand-badge" id="insTag">—</span>
+            <span class="cnt-badge" id="insCat">—</span>
+          </div>
+          <div class="ins-name" id="insName">—</div>
+        </div>
+      </div>
+      <div class="ins-sub" id="insNote">—</div>
+
+      <div class="triage-row">
+        <button class="btn" id="btnKeep">♥ 保留此款</button>
+        <button class="btn" id="btnDrop">✕ 淘汰此款</button>
+      </div>
+
+      <div class="export-box">
+        <div class="export-row">
+          <button class="btn exp-keep" id="btnCopyKeep">复制保留 (0)</button>
+          <button class="btn exp-drop" id="btnCopyDrop">复制淘汰 (0)</button>
+        </div>
+        <button class="btn exp-all" id="btnCopyAll">一键复制完整保留+淘汰清单</button>
+        <button class="btn reset-btn" id="btnReset">清空全部标记</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-col">
+    <div class="toolbar">
+      <div class="tool-row">
+        <div class="filter-group" id="catBar">
+          <button class="pill active" data-cat="all">全部六大类 (57)</button>
+          <button class="pill" data-cat="C1">① 左右切星 (7)</button>
+          <button class="pill" data-cat="C2">② 钛盘穿孔 (10)</button>
+          <button class="pill" data-cat="C3">③ 水平切星 (11)</button>
+          <button class="pill" data-cat="C4">④ 斜切地形 (10)</button>
+          <button class="pill" data-cat="C5">⑤ 各类星球 (10)</button>
+          <button class="pill" data-cat="C6">⑥ 无限与纤维 (9)</button>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="filter-group" id="statusBar">
+          <button class="pill active" data-st="all">全部状态</button>
+          <button class="pill keep" data-st="keep">♥ 仅看已保留 (<span id="fKeep">0</span>)</button>
+          <button class="pill drop" data-st="drop">✕ 仅看已淘汰 (<span id="fDrop">0</span>)</button>
+          <button class="pill" data-st="undecided">仅看未淘汰 (<span id="fAlive">57</span>)</button>
+        </div>
+        <label class="toggle-chk"><input type="checkbox" id="chkHideDrop"> 隐藏已淘汰图标</label>
+      </div>
+    </div>
+
+    <div id="workspace"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const ITEMS = [{"id": "Z15", "cat": "C1", "tcls": "v35", "tlbl": "V35选", "name": "左右正反切星·实面×点云", "rel": "logo_v35/z15.webp", "note": "Y13 精修放大点距版：徕卡红中轴将圆一分为二，左半骨白负空间暗星，右半反转为粗疏零摩尔纹冰青+骨白点阵正星", "basedOn": "Y13"}, {"id": "W11", "cat": "C1", "tcls": "v36", "tlbl": "V36新", "name": "Z15 44px 极锐大粒径版", "rel": "logo_v36/w11.webp", "note": "沿 Z15 手术级精修：放大右半冰青+骨白点阵粒径与间距、零微小噪点，44px 双屏彻底零摩尔纹", "basedOn": "Z15"}, {"id": "Y13", "cat": "C1", "tcls": "v34", "tlbl": "V34选", "name": "半实半点阵·虚实星球", "rel": "logo_v34/y13.webp", "note": "X53 虚实叙事版：左半骨白实面负空间星芒，右半平滑过渡为冰蓝+骨白 OLED 点云矩阵，中轴一道外科级红线", "basedOn": "X53"}, {"id": "W12", "cat": "C1", "tcls": "v36", "tlbl": "V36新", "name": "Z15 博朗陶瓷×阳极钛环", "rel": "logo_v36/w12.webp", "note": "Z15 实体硬件进化：哑光喷砂钛黑圆环内嵌暖骨白陶瓷负形左星 × 发光冰青暖金立体 LED 点云右星", "basedOn": "Z15"}, {"id": "W14", "cat": "C1", "tcls": "v36", "tlbl": "V36新", "name": "Z18×Z15 金实负星×青点云", "rel": "logo_v36/w14.webp", "note": "融合 Z18 远征金红核与 Z15 负空间剪影：左半香槟金实圆雕出黑星，右半高亮度青金点阵正星，44px 辨识极强", "basedOn": "Z18 / Z15"}, {"id": "W13", "cat": "C1", "tcls": "v36", "tlbl": "V36新", "name": "Z18 均重满点×徕卡红核", "rel": "logo_v36/w13.webp", "note": "精准修复 Z18 右侧失重：保留远征金实面与正中徕卡红核，右半升级同心多圈冰青+暖金 3DGS 点阵达成 50/50 视觉配重", "basedOn": "Z18"}, {"id": "Z18", "cat": "C1", "tcls": "v35", "tlbl": "V35选", "name": "左金实面·右青点阵红核", "rel": "logo_v35/z18.webp", "note": "Y13 官方色无斜杠版：正中一颗徕卡红 POI 核心锚定，左半远征金实圆+骨白切面星，右半高对比稀疏冰青+骨白点阵", "basedOn": "Y13"}, {"id": "Y15", "cat": "C2", "tcls": "v34", "tlbl": "V34选", "name": "枪灰钛板×金星徕卡红点", "rel": "logo_v34/y15.webp", "note": "X53 徕卡硬件版：喷砂深枪灰阳极钛金属面 + CNC 精密穿孔远征金光四芒星 + 右上角一颗克制徕卡红指示点", "basedOn": "X53 / Leica"}, {"id": "Z19", "cat": "C2", "tcls": "v35", "tlbl": "V35选", "name": "钛板左右虚实·实金×穿孔星", "rel": "logo_v35/z19.webp", "note": "Y15 虚实突破版：保留枪灰穿孔钛盘与右上徕卡红点，左半四芒星精铣实心拉丝金，右半无缝融解为发光金青 CNC 微孔", "basedOn": "Y15"}, {"id": "W21", "cat": "C2", "tcls": "v36", "tlbl": "V36新", "name": "Z19 徕卡钛盘·锐化双星", "rel": "logo_v36/w21.webp", "note": "Z19 旗舰再锐化：放大星体占比、强化左半钻切拉丝金倒角与右半高亮度宽距青金 CNC 发光微孔及右上红灯", "basedOn": "Z19"}, {"id": "W22", "cat": "C2", "tcls": "v36", "tlbl": "V36新", "name": "Z19 双质感分盘·钛实×黑网", "rel": "logo_v36/w22.webp", "note": "表盘本身也一分为二：左半光滑喷砂银钛承载实心金星，右半纯黑博朗穿孔网罩透出青金点阵星，虚实反差翻倍", "basedOn": "Z19"}, {"id": "W51", "cat": "C2", "tcls": "v36", "tlbl": "V36新", "name": "Z15×Z19 双冠合体·钛壳瓷星盘", "rel": "logo_v36/w51.webp", "note": "上轮盲测 #1 与 #2 巅峰合体：枪灰钛金属表壳+右上徕卡红灯，内盘左陶瓷骨白负形星 × 红中轴 × 右微孔青金发光点阵星", "basedOn": "Z15 / Z19"}, {"id": "Z20", "cat": "C2", "tcls": "v35", "tlbl": "V35选", "name": "双色阳极铝·银黑反转穿孔星", "rel": "logo_v35/z20.webp", "note": "Y15 材质阴阳反转：顶置徕卡红点中缝一分为二，左半阳极银白铝暗孔星，右半阳极深钛板暖金 LED 穿孔星，博朗神作", "basedOn": "Y15"}, {"id": "W23", "cat": "C2", "tcls": "v36", "tlbl": "V36新", "name": "Z20 终极修复·左实雕×右大点", "rel": "logo_v36/w23.webp", "note": "一次性根治 Z20 三大扣分点：左半改暖银铝+黑实心凹雕星（非细点）、右半大孔距零摩尔纹青金灯阵、深色外倒角防浅底融边", "basedOn": "Z20"}, {"id": "W24", "cat": "C2", "tcls": "v36", "tlbl": "V36新", "name": "Z20×Z19 深钛外框·银黑分盘", "rel": "logo_v36/w24.webp", "note": "彻底锁死浅色壁纸边界：深枪灰阳极钛外框包住银黑双色内圆盘与顶置红灯，兼得 Z20 阴阳对比与 Z19 全天候边界稳健", "basedOn": "Z20 / Z19"}, {"id": "X53", "cat": "C2", "tcls": "pool", "tlbl": "保留池", "name": "Nothing点阵×徕卡红光", "rel": "logo_v33/x53.webp", "note": "创始人从 V33 唯一入选进池：纯黑 OLED 球面点阵四芒星 + 徕卡红斜切（本次重点精修母本）", "basedOn": "F34"}, {"id": "F34", "cat": "C2", "tcls": "pool", "tlbl": "保留池", "name": "S03 × D22", "rel": "logo_v26/f34.webp", "note": "融合：OLED 点阵星芒 + 信号红斜切（24px 以下略柔）", "basedOn": ""}, {"id": "Y18", "cat": "C3", "tcls": "v34", "tlbl": "V34选", "name": "瑞士星芒×12点罗盘红线", "rel": "logo_v34/y18.webp", "note": "X53 × G53 极简融合：纯平骨白四芒星 + 12 颗精准罗盘大圆点 + 水平朱红地平切缝，16px Favicon 也能一秒识别", "basedOn": "X53 / G53"}, {"id": "Z11", "cat": "C3", "tcls": "v35", "tlbl": "V35选", "name": "上实下点阵·红线切星", "rel": "logo_v35/z11.webp", "note": "Y18 虚实核心版：红地平线上半骨白实星+实圆点（现实世界），下半镜像化作冰青+骨白点阵星与空心圆环（虚拟点云）", "basedOn": "Y18"}, {"id": "W31", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z11 44px 极亮大点版", "rel": "logo_v36/w31.webp", "note": "针对 Z11 下半偏暗痛点精准补强：加粗红地平线、大幅增亮并放大下半冰青+骨白点阵与五颗青色罗盘锚点", "basedOn": "Z11"}, {"id": "W32", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z11 建筑切面×激光点云", "rel": "logo_v36/w32.webp", "note": "Z11 精工雕塑版：红激光地平线上半骨白香槟金几何折面实星，下半无缝化为通透青金立体点云倒影与微光星环", "basedOn": "Z11"}, {"id": "W52", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z11×Z15 水平阴阳负形圆星", "rel": "logo_v36/w52.webp", "note": "把 Z15 的极强正负形圆章旋转 90° 注入 Z11 平行地平线：红线切开上骨白负形黑星与下青白大粒径点云倒影，双底零缺陷", "basedOn": "Z11 / Z15"}, {"id": "Z12", "cat": "C3", "tcls": "v35", "tlbl": "V35选", "name": "水平黑白反转·平行星", "rel": "logo_v35/z12.webp", "note": "Y18 极致阴阳反转：红线劈开满版暖石白上底（墨黑实星）与纯黑下底（发光青白点阵倒影星+空心环），深浅壁纸通杀", "basedOn": "Y18"}, {"id": "W33", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z12 浅底稳边·锡银×纯黑反转", "rel": "logo_v36/w33.webp", "note": "无框自然适配 iOS 圆角：上半采用博朗阳极锡银灰（纯白壁纸下清晰不融边）配实黑星，下半纯黑大幅提亮青白点云倒影", "basedOn": "Z12"}, {"id": "W34", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z12 博朗双铝机身·水平红槽", "rel": "logo_v36/w34.webp", "note": "Z12 精密硬件版：深钛外倒角锁死四边，内部上银铝凹雕实黑星、中嵌发光徕卡红槽、下黑钛穿孔青金 LED 倒影星", "basedOn": "Z12 / Z20"}, {"id": "Z14", "cat": "C3", "tcls": "v35", "tlbl": "V35选", "name": "钛板水平红槽·实金×穿孔星", "rel": "logo_v35/z14.webp", "note": "Y18 × Y15 硬件合体：枪灰喷砂钛板夹徕卡红槽，上半精铣拉丝香槟金实星，下半 CNC 微孔金光点阵+冰青灯环", "basedOn": "Y18 / Y15"}, {"id": "W35", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z14 去灰高反差·黑钛红激光", "rel": "logo_v36/w35.webp", "note": "彻底清除 Z14 发闷古铜雾感：升级中性黑曜石钛板 + 极亮徕卡红光槽 + 锐利拉丝铂金上星 + 醒目青金穿孔下星", "basedOn": "Z14"}, {"id": "W36", "cat": "C3", "tcls": "v36", "tlbl": "V36新", "name": "Z14×Z19 水平徕卡圆盘机", "rel": "logo_v36/w36.webp", "note": "把 Z14 水平虚实注入 Z19 旗舰圆盘机身：红线切开上半实心钛板金星与下半博朗微孔网罩发光青金星，配右上红灯", "basedOn": "Z14 / Z19"}, {"id": "Z34", "cat": "C4", "tcls": "v35", "tlbl": "V35选", "name": "S01-B 斜切反转·点阵×等高脊", "rel": "logo_v35/z34.webp", "note": "S01-B × G42 45° 红线斜切反转：左上黑底冰青稀疏点阵，右下暖石白底粗犷墨青等高山脊与红峰点，44px 极稳", "basedOn": "S01-B / K25"}, {"id": "W41", "cat": "C4", "tcls": "v36", "tlbl": "V36新", "name": "Z34 44px 粗点云×稳边等高脊", "rel": "logo_v36/w41.webp", "note": "根治 Z34 双痛点：左上点阵放大 3 倍为清晰青白 3DGS 点云，右下改博朗暖石铝配深黑护边彻底告别浅底融边", "basedOn": "Z34"}, {"id": "W42", "cat": "C4", "tcls": "v36", "tlbl": "V36新", "name": "Z34 徕卡取景框·斜切虚实山", "rel": "logo_v36/w42.webp", "note": "将 45° 红线斜切装入深枪灰徕卡金属取景器画框，深浅壁纸 100% 锁边，精准呼应真实世界实景取景扫描", "basedOn": "Z34"}, {"id": "W44", "cat": "C4", "tcls": "v36", "tlbl": "V36新", "name": "Z34×Z15 斜切星云×实景山脊", "rel": "logo_v36/w44.webp", "note": "深钛细框锁边：左上深空青金点云点缀骨白导航北极星，过 45° 徕卡红线右下翻转为暖瓷粗黑等高山脊与红 POI 锚点", "basedOn": "Z34 / Z15"}, {"id": "W43", "cat": "C4", "tcls": "v36", "tlbl": "V36新", "name": "Z34 黑底无框圆章·点云×等高山", "rel": "logo_v36/w43.webp", "note": "彻底去外红环（零禁止标志误读）：纯黑底悬浮圆章内红线斜切左上 3DGS 点云雪峰与右下骨白等高实山+红峰点", "basedOn": "Z34"}, {"id": "G42", "cat": "C4", "tcls": "pool", "tlbl": "保留池", "name": "白纸网格山→真实雪峰", "rel": "logo_v28/g42.webp", "note": "大角度掀开：外 CAD 线框网格山，内无缝露出真实金顶雪山", "basedOn": ""}, {"id": "K21", "cat": "C4", "tcls": "pool", "tlbl": "保留池", "name": "浓墨等高→雪湖", "rel": "logo_v31/k21.webp", "note": "改自 V29·H21：保留雪山碧湖与珊瑚金 POI 针，外层淡灰等高线加粗加深 3 倍为浓墨靛青，反差极清", "basedOn": ""}, {"id": "K25", "cat": "C4", "tcls": "pool", "tlbl": "保留池", "name": "炭墨地形→崖径", "rel": "logo_v31/k25.webp", "note": "改自 V29·H25：保留可步行海崖石径，外层地形等高线加深加粗为炭墨线 + 珊瑚金 POI 针", "basedOn": ""}, {"id": "H25", "cat": "C4", "tcls": "pool", "tlbl": "保留池", "name": "等高→海岸径", "rel": "logo_v29/h25.webp", "note": "瑞士等高线地图掀开，直接露出一条真实可步行的海崖石径，呼应1:1自由行走", "basedOn": ""}, {"id": "S01-B", "cat": "C4", "tcls": "pool", "tlbl": "保留池", "name": "S01-B 揭地球角", "rel": "logo_v26/originals/s01_b.webp", "note": "浅底揭角在浅壁纸上建议搭配细边框", "basedOn": ""}, {"id": "E71", "cat": "C5", "tcls": "pool", "tlbl": "经典池", "name": "碳黑骨白金缝", "rel": "logo_v26/e71.webp", "note": "Cinema 官方炭黑底 + 暖金内发光缝", "basedOn": ""}, {"id": "K06★", "cat": "C5", "tcls": "pool", "tlbl": "经典池", "name": "K06★ 切面地平", "rel": "logo_v26/originals/k06.webp", "note": "V21 雕塑旗舰双核之一", "basedOn": ""}, {"id": "E66", "cat": "C5", "tcls": "pool", "tlbl": "经典池", "name": "H04 × K06", "rel": "logo_v26/e66.webp", "note": "融合：上半珍珠切盖 × 下半波纹球！", "basedOn": ""}, {"id": "E61", "cat": "C5", "tcls": "pool", "tlbl": "经典池", "name": "金白冰蓝去撞脸", "rel": "logo_v26/e61.webp", "note": "告别 Scaniverse 彩虹，100% MockLife 色", "basedOn": ""}, {"id": "E64", "cat": "C5", "tcls": "pool", "tlbl": "经典池", "name": "纯平矢量双色", "rel": "logo_v26/e64.webp", "note": "零渐变零发光，可直接刻在镜头盖", "basedOn": ""}, {"id": "C03", "cat": "C5", "tcls": "pool", "tlbl": "保留池", "name": "C03 光学切片", "rel": "logo_v26/originals/c03_orig.webp", "note": "历史漏项补回（#12 轮选中）· 新增 4 款", "basedOn": ""}, {"id": "F53", "cat": "C5", "tcls": "pool", "tlbl": "保留池", "name": "C03 × B05", "rel": "logo_v26/f53.webp", "note": "融合：光学玻璃壳内嵌 B05 棱镜彩虹核心", "basedOn": ""}, {"id": "H33", "cat": "C5", "tcls": "pool", "tlbl": "保留池", "name": "光镜×卫星地", "rel": "logo_v29/h33.webp", "note": "碳黑透明光学镜头夹住极薄金边卫星实景海岸盘+POI光点，精密克制", "basedOn": ""}, {"id": "H35", "cat": "C5", "tcls": "pool", "tlbl": "保留池", "name": "钛镜×金峰POI", "rel": "logo_v29/h35.webp", "note": "拉丝钛金属徕卡聚光镜组，聚焦到中间真实金色雪峰与红金POI坐标针", "basedOn": ""}, {"id": "G53", "cat": "C5", "tcls": "pool", "tlbl": "保留池", "name": "纯平瑞士矢量切片", "rel": "logo_v28/g53.webp", "note": "零立体纯平几何版 C03：墨黑双穹 + 金蓝胶囊片（16px 极清）", "basedOn": ""}, {"id": "S02-10", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "S02 连续双环", "rel": "logo_v26/originals/s02_10.webp", "note": "主攻核心：右侧含 3 个同族历史原版（S02原版/G02/R1C）+ 6 款 V25 + 4 款点名融合 F17–F20", "basedOn": ""}, {"id": "E12", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "碳黑拉丝金", "rel": "logo_v26/e12.webp", "note": "Cinema 碳黑 #0A0C0F + 拉丝香槟金精雕", "basedOn": ""}, {"id": "E13", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "冰川蓝瓷浮雕", "rel": "logo_v26/e13.webp", "note": "V10 冰川蓝底 + 暖白低浮雕", "basedOn": ""}, {"id": "E23", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "钛钢鎏金倒角", "rel": "logo_v26/e23.webp", "note": "延续 D08 钟表钢质感 + 暖金内倒角", "basedOn": ""}, {"id": "E25", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "D06 × S02", "rel": "logo_v26/e25.webp", "note": "融合：拉丝古铜螺旋外环 + 金色倾环", "basedOn": ""}, {"id": "S16原", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "S16原版", "rel": "logo_v26/originals/s16_orig.webp", "note": "早期太空环带初版", "basedOn": ""}, {"id": "E31", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "V3 暖纸朱金", "rel": "logo_v26/e31.webp", "note": "去除旧纸噪点，炭黑×朱砂×鎏金三带", "basedOn": ""}, {"id": "E33", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "双带极简精简", "rel": "logo_v26/e33.webp", "note": "4 细条合 2 粗带，小尺寸清晰度翻倍", "basedOn": ""}, {"id": "E36", "cat": "C6", "tcls": "pool", "tlbl": "保留池", "name": "S16 × S02", "rel": "logo_v26/e36.webp", "note": "融合：把暖朱金双条织进 S02-10 路径", "basedOn": ""}];
+const CATEGORIES = [{"key": "C1", "short": "① 左右切星", "title": "① 左右竖切虚实星（黑白负形 × 远征金 × 点云对撞）", "desc": "圆章垂直切分实体与点云：前 4 款为黑白/陶瓷×冰青点阵系，后 3 款为香槟金×徕卡红核系，便于横向比较淘汰", "ids": ["Z15", "W11", "Y13", "W12", "W14", "W13", "Z18"]}, {"key": "C2", "short": "② 钛盘穿孔", "title": "② 徕卡钛盘 × 双色阳极铝穿孔星（精密硬件机身系）", "desc": "前 5 款为枪灰穿孔钛盘×右上红灯系，中间 3 款为银黑双色阳极铝×顶置红点系，后 2 款为早期纯黑点阵星母本", "ids": ["Y15", "Z19", "W21", "W22", "W51", "Z20", "W23", "W24", "X53", "F34"]}, {"key": "C3", "short": "③ 水平切星", "title": "③ 水平地平切星 × 上下阴阳反转星（平行世界倒影系）", "desc": "前 5 款为纯黑底红地平线实虚倒影系，中间 3 款为上浅下黑阴阳反转系，后 3 款为黑钛拉丝金水平红槽系", "ids": ["Y18", "Z11", "W31", "W32", "W52", "Z12", "W33", "W34", "Z14", "W35", "W36"]}, {"key": "C4", "short": "④ 斜切地形", "title": "④ 45° 斜切山脊 × 等高线揭角实景（真实地标地形系）", "desc": "前 5 款为瑞士 45° 红线斜切点云×等高山脊系，后 5 款为早期保留的等高线地图揭角露实景系", "ids": ["Z34", "W41", "W42", "W44", "W43", "G42", "K21", "K25", "H25", "S01-B"]}, {"key": "C5", "short": "⑤ 各类星球", "title": "⑤ 光学镜片球 × 陶瓷切面球 × 波纹星球（球体雕塑系）", "desc": "前 3 款为哑光陶瓷/珍珠切面球，中间 2 款为波纹等高线球，后 5 款为光学玻璃切片与极简切片球", "ids": ["E71", "K06★", "E66", "E61", "E64", "C03", "F53", "H33", "H35", "G53"]}, {"key": "C6", "short": "⑥ 无限与纤维", "title": "⑥ 无限环绕 × 丝带纤维交织（S02 无限环 & S16 环带系）", "desc": "前 5 款为 S02 无限双环与金属倒角变体，后 4 款为 S16 丝带纤维交织环带系列", "ids": ["S02-10", "E12", "E13", "E23", "E25", "S16原", "E31", "E33", "E36"]}];
+const BY_ID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.key, c]));
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem("mocklife_v37_triage") || "{}"); } catch {}
+
+let state = {
+  selected: "W14",
+  cat: "all",
+  st: "all",
+  hideDrop: false,
+  keep: new Set(saved.keep || []),
+  drop: new Set(saved.drop || []),
+};
+
+function persist() {
+  localStorage.setItem("mocklife_v37_triage", JSON.stringify({ keep: [...state.keep], drop: [...state.drop] }));
+  const k = state.keep.size, d = state.drop.size, p = ITEMS.length - k - d;
+  document.getElementById("topKeep").textContent = k;
+  document.getElementById("topDrop").textContent = d;
+  document.getElementById("topPending").textContent = p;
+  document.getElementById("fKeep").textContent = k;
+  document.getElementById("fDrop").textContent = d;
+  document.getElementById("fAlive").textContent = ITEMS.length - d;
+  document.getElementById("btnCopyKeep").textContent = `复制保留 (${k})`;
+  document.getElementById("btnCopyDrop").textContent = `复制淘汰 (${d})`;
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 2000);
+}
+function toggleKeep(id) {
+  if (state.keep.has(id)) state.keep.delete(id);
+  else { state.keep.add(id); state.drop.delete(id); }
+  persist(); renderAll(); updateInspector();
+}
+function toggleDrop(id) {
+  if (state.drop.has(id)) state.drop.delete(id);
+  else { state.drop.add(id); state.keep.delete(id); }
+  persist(); renderAll(); updateInspector();
+}
+function selectIcon(id) {
+  state.selected = id;
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("selected", c.dataset.id === id));
+  updateInspector();
+}
+function updateInspector() {
+  const it = BY_ID[state.selected] || ITEMS[0];
+  document.getElementById("simHero1").src = it.rel;
+  document.getElementById("simHero2").src = it.rel;
+  document.getElementById("insImg").src = it.rel;
+  document.getElementById("insId").textContent = it.id;
+  document.getElementById("insTag").textContent = it.tlbl;
+  document.getElementById("insCat").textContent = CAT_MAP[it.cat].short;
+  document.getElementById("insName").textContent = it.name;
+  document.getElementById("insNote").textContent = it.basedOn ? `演变自 ${it.basedOn} · ${it.note}` : it.note;
+  const bk = document.getElementById("btnKeep");
+  const bd = document.getElementById("btnDrop");
+  const isK = state.keep.has(it.id), isD = state.drop.has(it.id);
+  bk.classList.toggle("keep-on", isK);
+  bk.textContent = isK ? "♥ 已标记保留" : "♥ 保留此款";
+  bd.classList.toggle("drop-on", isD);
+  bd.textContent = isD ? "✕ 已标记淘汰" : "✕ 淘汰此款";
+}
+function passStatus(id) {
+  if (state.hideDrop && state.drop.has(id)) return false;
+  if (state.st === "keep") return state.keep.has(id);
+  if (state.st === "drop") return state.drop.has(id);
+  if (state.st === "undecided") return !state.drop.has(id);
+  return true;
+}
+function makeCard(it) {
+  const isK = state.keep.has(it.id), isD = state.drop.has(it.id);
+  const d = document.createElement("div");
+  d.className = "card" + (isK?" is-keep":"") + (isD?" is-drop":"") + (state.selected===it.id?" selected":"");
+  d.dataset.id = it.id;
+  d.innerHTML = `
+    <span class="tag-dot tag-${it.tcls}">${it.tlbl}</span>
+    <div class="act-pair">
+      <button class="mini-btn k ${isK?"on":""}" title="保留" data-k="${it.id}">♥</button>
+      <button class="mini-btn x ${isD?"on":""}" title="淘汰" data-x="${it.id}">✕</button>
+    </div>
+    <div class="icon-wrap"><img src="${it.rel}" alt="${it.id}" loading="eager"></div>
+    <div class="c-id">${it.id}</div>
+    <div class="c-name">${it.name}</div>
+  `;
+  d.addEventListener("click", (e) => {
+    if (e.target.closest("[data-k]")) { e.stopPropagation(); toggleKeep(it.id); return; }
+    if (e.target.closest("[data-x]")) { e.stopPropagation(); toggleDrop(it.id); return; }
+    selectIcon(it.id);
+  });
+  return d;
+}
+function renderAll() {
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = "";
+  const cats = state.cat === "all" ? CATEGORIES : CATEGORIES.filter(c => c.key === state.cat);
+  let shownTotal = 0;
+  cats.forEach(c => {
+    const visibleIds = c.ids.filter(passStatus);
+    if (!visibleIds.length && state.st !== "all") return;
+    shownTotal += visibleIds.length;
+    const sec = document.createElement("section");
+    sec.className = "panel-card";
+    const keepCnt = c.ids.filter(id => state.keep.has(id)).length;
+    const dropCnt = c.ids.filter(id => state.drop.has(id)).length;
+    sec.innerHTML = `
+      <div class="panel-hdr">
+        <div><h2>${c.title}</h2><div class="sub">${c.desc}</div></div>
+        <span class="cnt-badge">显示 ${visibleIds.length} / ${c.ids.length} 款${keepCnt?` · ♥${keepCnt}`:""}${dropCnt?` · ✕${dropCnt}`:""}</span>
+      </div>
+      <div class="icon-grid"></div>
+    `;
+    const g = sec.querySelector(".icon-grid");
+    if (!visibleIds.length) g.innerHTML = `<p style="color:var(--muted);font-size:12px;grid-column:1/-1;padding:8px 0">此分类下当前筛选为空。</p>`;
+    else visibleIds.forEach(id => g.appendChild(makeCard(BY_ID[id])));
+    ws.appendChild(sec);
+  });
+  if (!shownTotal) {
+    ws.innerHTML = `<section class="panel-card"><p style="color:var(--muted);font-size:13px;padding:12px 0">当前筛选下暂无图标，可点击卡片右上角 ♥ 保留或 ✕ 淘汰。</p></section>`;
+  }
+}
+
+document.querySelectorAll(".wp-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".wp-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("phoneScreen").className = "iphone-screen " + b.dataset.wp;
+}));
+document.getElementById("appNameInput").addEventListener("input", e => {
+  document.getElementById("simLbl1").textContent = e.target.value.trim() || "探索";
+});
+document.getElementById("btnKeep").addEventListener("click", () => toggleKeep(state.selected));
+document.getElementById("btnDrop").addEventListener("click", () => toggleDrop(state.selected));
+document.getElementById("btnCopyKeep").addEventListener("click", () => {
+  const a = ITEMS.map(x => x.id).filter(id => state.keep.has(id));
+  if (!a.length) { showToast("先点 ♥ 标记保留再复制"); return; }
+  navigator.clipboard?.writeText("MockLife 分类整理 · 保留（" + a.length + "款）：" + a.join("、")).catch(() => {});
+  showToast("已复制保留清单：" + a.length + " 款");
+});
+document.getElementById("btnCopyDrop").addEventListener("click", () => {
+  const a = ITEMS.map(x => x.id).filter(id => state.drop.has(id));
+  if (!a.length) { showToast("先点 ✕ 标记淘汰再复制"); return; }
+  navigator.clipboard?.writeText("MockLife 分类整理 · 淘汰（" + a.length + "款）：" + a.join("、")).catch(() => {});
+  showToast("已复制淘汰清单：" + a.length + " 款");
+});
+document.getElementById("btnCopyAll").addEventListener("click", () => {
+  const k = ITEMS.map(x => x.id).filter(id => state.keep.has(id));
+  const d = ITEMS.map(x => x.id).filter(id => state.drop.has(id));
+  if (!k.length && !d.length) { showToast("请先点 ♥ 保留或 ✕ 淘汰"); return; }
+  const txt = `MockLife 分类整理结果｜保留(${k.length})：${k.join("、") || "无"}｜淘汰(${d.length})：${d.join("、") || "无"}`;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  showToast("已复制完整清单！");
+});
+document.getElementById("btnReset").addEventListener("click", () => {
+  state.keep.clear(); state.drop.clear();
+  persist(); renderAll(); updateInspector();
+  showToast("已清空全部标记");
+});
+document.querySelectorAll("#catBar .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#catBar .pill").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.cat = b.dataset.cat;
+  renderAll();
+}));
+document.querySelectorAll("#statusBar .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#statusBar .pill").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.st = b.dataset.st;
+  renderAll();
+}));
+document.getElementById("chkHideDrop").addEventListener("change", e => {
+  state.hideDrop = e.target.checked;
+  renderAll();
+});
+
+persist(); renderAll(); updateInspector();
+</script>
+</body>
+</html>
