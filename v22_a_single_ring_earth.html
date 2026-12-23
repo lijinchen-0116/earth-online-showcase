@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
-  <title>MockLife · V22-A Single Ring Around 3D Earth</title>
+  <title>MockLife · V22-A Fullscreen Earth × Level Single Ring</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets_v6/v16_everest_ladder_poster.webp">
   <style>
@@ -1310,11 +1310,11 @@
     </section>
 
     <section class="stage-sec" id="globe-stage" aria-labelledby="globe-h2">
-      <span class="mode-chip">V22-A · SINGLE RING × CENTER EARTH</span>
+      <span class="mode-chip">V22-A · FULLSCREEN EARTH × LEVEL RING</span>
       <canvas class="stage-canvas" id="globe-gl" aria-label="Interactive Earth with orbiting destination rings"></canvas>
       <div class="stage-top">
-        <p class="sec-eyebrow" data-i18n="globe.eyebrow">52+ REAL COORDINATES · ONE RING WRAPPING LIVE EARTH</p>
-        <h2 id="globe-h2" data-i18n="globe.title">One real Earth at the center. Dive anywhere.</h2>
+        <p class="sec-eyebrow" data-i18n="globe.eyebrow">36 REAL PLACES · CLICK ANY SCENE TO BREAK THROUGH THE CLOUDS</p>
+        <h2 id="globe-h2" data-i18n="globe.title">One real Earth. Every place in reach.</h2>
         <div class="filter-pills" id="filter-pills" role="group">
           <button type="button" class="fpill is-active" data-cat="all" data-i18n="globe.fAll">All 36</button>
           <button type="button" class="fpill" data-cat="mountain" data-i18n="globe.fMtn">Mountains</button>
@@ -1485,8 +1485,8 @@
             ]
           },
           globe: {
-            eyebrow: '52+ REAL COORDINATES · ONE RING WRAPPING LIVE EARTH',
-            title: 'One real Earth at the center. Dive anywhere.',
+            eyebrow: '36 REAL PLACES · CLICK ANY SCENE TO BREAK THROUGH THE CLOUDS',
+            title: 'One real Earth. Every place in reach.',
             sub: 'Drag the planet or orbiting gallery — tap any destination to pierce the clouds and land on the ground.',
             fAll: 'All 36', fMtn: 'Mountains', fSea: 'Ocean & Polar', fWonder: 'Wonders', fCity: 'Cities',
             pause: 'Pause', dive: 'Dive Through Clouds ↗', liveTag: '1080P FILM'
@@ -1528,8 +1528,8 @@
             ]
           },
           globe: {
-            eyebrow: '52+ 真实坐标 · 巨幕单环绕地球正中旋转，点击直达穿云',
-            title: '地球就在环心，点任意风景穿云直达。',
+            eyebrow: '36 处真实目的地 · 满屏纯净地球 + 水平单环，点击穿云直达',
+            title: '一颗纯净地球，点任意风景穿云直达。',
             sub: '拖拽星球或环绕画廊，点击地标穿云直达现场。',
             fAll: '全部 36', fMtn: '雪山攀登', fSea: '海洋极地', fWonder: '世界奇观', fCity: '城市人文',
             pause: '暂停巡航', dive: '穿云进入此地 ↗', liveTag: '1080P 实片'
@@ -1801,7 +1801,7 @@
       scene.add(new THREE.Points(pGeo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(dC), color: 0xe2eeff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0.44, depthWrite: false })));
 
       // Illuminated 3D NASA Earth seated directly inside the rotating carousel ring(s)!
-      const EARTH_R = 2.55;
+      const EARTH_R = 4.85;
       const earthRoot = new THREE.Group();
       scene.add(earthRoot);
       const latGroup = new THREE.Group(); earthRoot.add(latGroup);
@@ -1842,9 +1842,9 @@
             gl_FragColor = vec4(col, 1.0);
           }`
       });
-      lonGroup.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 64, 48), earthMat));
+      lonGroup.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 72, 54), earthMat));
       const cloudMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(EARTH_R + 0.04, 56, 40),
+        new THREE.SphereGeometry(EARTH_R + 0.05, 64, 48),
         new THREE.MeshBasicMaterial({ map: cloudTex, transparent: true, opacity: 0.44, depthWrite: false, color: 0xeef6ff })
       );
       lonGroup.add(cloudMesh);
@@ -1862,53 +1862,31 @@
             float d = max(dot(-vNormal, vView), 0.0);
             float halo = pow(smoothstep(0.05, 0.72, d), 2.9);
             vec3 col = mix(vec3(0.06, 0.34, 0.92), vec3(0.46, 0.84, 1.0), halo);
-            gl_FragColor = vec4(col, halo * 0.60);
+            gl_FragColor = vec4(col, halo * 0.62);
           }`,
         side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
       });
-      earthRoot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.22, 56, 40), atmoMat));
+      earthRoot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.22, 64, 48), atmoMat));
 
       function latLonToVec3(latDeg, lonDeg, r) {
         const phi = (90 - latDeg) * (Math.PI / 180), theta = (lonDeg + 180) * (Math.PI / 180);
         return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
       }
-      EXTRA_PINS.forEach(([la, lo]) => {
-        const dot = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), new THREE.MeshBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.55 }));
-        dot.position.copy(latLonToVec3(la, lo, EARTH_R + 0.02)); lonGroup.add(dot);
-      });
-      const pinMeshes = [];
-      const activeRing = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.095, 32), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.96, depthWrite: false }));
-      lonGroup.add(activeRing);
-      const hitGeo = new THREE.SphereGeometry(0.18, 10, 10), pinGeo = new THREE.SphereGeometry(0.036, 10, 10);
-      POIS.forEach((p, idx) => {
-        const pos = latLonToVec3(p.lat, p.lon, EARTH_R + 0.025), n = pos.clone().normalize();
-        const bead = new THREE.Mesh(pinGeo, new THREE.MeshBasicMaterial({ color: p.video ? 0x5eead4 : 0xbae6fd }));
-        bead.position.copy(pos); lonGroup.add(bead);
-        const hit = new THREE.Mesh(hitGeo, new THREE.MeshBasicMaterial({ visible: false }));
-        hit.position.copy(pos); hit.userData = { poiIdx: idx, type: 'pin' }; lonGroup.add(hit);
-        pinMeshes.push({ bead, hit, pos, n });
-      });
+      const pinMeshes = []; const activeRing = null;
 
-      // Subtle equatorial halo rings framing the central Earth inside the carousel!
-      const haloRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.96, 0.008, 10, 140),
-        new THREE.MeshBasicMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.28 })
-      );
-      haloRing.rotation.set(0.45, 0.1, -0.25);
-      earthRoot.add(haloRing);
 
-      // Single V21-A curved kinetic ring wrapping cleanly AROUND the central Earth (R=6.2 vs EARTH_R=2.55!)
+      // Strictly LEVEL single V21-A curved kinetic ring wrapping straight across the giant Earth!
       const ringGroup = new THREE.Group();
-      ringGroup.rotation.x = 0.07;
+      ringGroup.rotation.set(0, 0, 0);
       scene.add(ringGroup);
 
-      const RADIUS = 6.2;
+      const RADIUS = 6.55;
       const orbitPts = [];
       for (let i = 0; i <= 180; i++) {
         const a = (i / 180) * Math.PI * 2;
-        orbitPts.push(new THREE.Vector3(Math.cos(a) * (RADIUS + 0.08), -0.96, Math.sin(a) * (RADIUS + 0.08)));
+        orbitPts.push(new THREE.Vector3(Math.cos(a) * (RADIUS + 0.06), -0.92, Math.sin(a) * (RADIUS + 0.06)));
       }
-      ringGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(orbitPts), new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.26 })));
+      ringGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(orbitPts), new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.14 })));
 
       function makeCurvedPlane(w, h, segX, segY, radius) {
         const g = new THREE.PlaneGeometry(w, h, segX, segY);
@@ -1920,7 +1898,7 @@
         g.computeVertexNormals(); return g;
       }
       const SLOT_COUNT = 10;
-      const cardGeo = makeCurvedPlane(2.74, 1.54, 20, 8, RADIUS);
+      const cardGeo = makeCurvedPlane(2.86, 1.62, 22, 8, RADIUS);
       const sharedVel = { value: 0 };
 
       const texCache = new Map();
@@ -1986,9 +1964,11 @@
         targetLat = Math.max(-36, Math.min(36, p.lat * 0.72));
         let dLon = p.lon - curLon; while (dLon > 180) dLon -= 360; while (dLon < -180) dLon += 360;
         targetLon = curLon + dLon;
-        const pm = pinMeshes[idx];
-        activeRing.position.copy(pm.pos.clone().multiplyScalar(1.012));
-        activeRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), pm.n);
+        if (activeRing && pinMeshes[idx]) {
+          const pm = pinMeshes[idx];
+          activeRing.position.copy(pm.pos.clone().multiplyScalar(1.012));
+          activeRing.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), pm.n);
+        }
       };
       const syncUI = () => {
         const p = POIS[focusIdx], zh = window.MockLifeI18n.getLang() === 'zh';
@@ -2133,28 +2113,30 @@
           const r = canvas.getBoundingClientRect();
           ptr.x = ((e.clientX - r.left) / r.width) * 2 - 1; ptr.y = -((e.clientY - r.top) / r.height) * 2 + 1;
           ray.setFromCamera(ptr, camera);
-          const visPins = pinMeshes.filter((pm) => pm.hit.visible).map((pm) => pm.hit);
-          const hits = ray.intersectObjects([...slots, ...visPins], false);
+          const hits = ray.intersectObjects(slots, false);
           if (hits.length) launchDive(hits[0].object.userData.poiIdx);
         }
       });
 
-      let baseCamZ = 14.0, baseCamY = 3.1, baseLookY = -0.25, isMob = false;
+      let baseCamZ = 11.4, baseCamY = -0.18, baseLookY = -0.18, isMob = false;
       const resize = () => {
         const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || 760;
         renderer.setSize(w, h, false);
         const asp = w / h; isMob = asp < 0.85; camera.aspect = asp;
         if (isMob) {
-          earthRoot.position.set(0, 0.28, 0); earthRoot.scale.setScalar(0.84);
-          ringGroup.position.set(0, -0.52, 0);
-          baseCamZ = 18.2; baseCamY = 2.65; baseLookY = -0.22;
+          // Mobile: giant pure Earth spans edge-to-edge full-screen behind dead-straight level ring!
+          camera.fov = 46;
+          earthRoot.position.set(0, -0.05, -2.8); earthRoot.scale.setScalar(0.98);
+          ringGroup.position.set(0, -0.22, -2.8);
+          baseCamZ = 15.8; baseCamY = -0.22; baseLookY = -0.22;
         } else {
-          // Slightly elevated camera looks down across the single ring straight at Earth in the middle!
-          earthRoot.position.set(0, 0.50, 0); earthRoot.scale.setScalar(0.96);
-          ringGroup.position.set(0, -0.05, 0);
-          baseCamZ = 14.6; baseCamY = 2.85; baseLookY = -0.08;
+          // Desktop: huge near-fullscreen pure Earth behind dead-straight eye-level V21-A ring!
+          camera.fov = 44;
+          earthRoot.position.set(0, -0.08, -2.8); earthRoot.scale.setScalar(1.0);
+          ringGroup.position.set(0, -0.22, -2.8);
+          baseCamZ = 11.4; baseCamY = -0.22; baseLookY = -0.22;
         }
-        camera.position.set(0, baseCamY, baseCamZ); camera.lookAt(0, baseLookY, 0); camera.updateProjectionMatrix();
+        camera.position.set(0, baseCamY, baseCamZ); camera.lookAt(0, baseLookY, -2.8); camera.updateProjectionMatrix();
       };
       resize(); window.addEventListener('resize', resize, { passive: true });
       if ('IntersectionObserver' in window) new IntersectionObserver((es) => { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
@@ -2166,9 +2148,8 @@
         if (!visible && !diving) return;
         const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
         cloudMatGL.uniforms.uTime.value = now * 0.001;
-        cloudMesh.rotation.y += dt * 0.020;
-        haloRing.rotation.z += dt * 0.04;
-        activeRing.scale.setScalar(1.0 + Math.sin(now * 0.005) * 0.28);
+        cloudMesh.rotation.y += dt * 0.016;
+        if (activeRing) activeRing.scale.setScalar(1.0 + Math.sin(now * 0.005) * 0.28);
 
         if (spinDelay > 0) spinDelay -= dt;
         if (autoSpin && spinDelay <= 0 && !dragging && !diving && !diveOpen) {
@@ -2188,16 +2169,16 @@
         lonGroup.rotation.y = -(curLon + 90) * (Math.PI / 180);
 
         let ringFade = 1.0, ringScale = 1.0;
+        const baseFov = isMob ? 46 : 44;
         if (diving) {
           diveT += dt / (diveDir === 1 ? 1.55 : 0.96);
           const t = Math.min(1, diveT);
           if (diveDir === 1) {
             if (t < 0.45) {
               const k = t / 0.45, ec = k * k * k;
-              camera.position.z = baseCamZ + (EARTH_R + 0.35 - baseCamZ) * ec;
-              camera.position.y = baseCamY * (1 - ec * 0.8);
-              camera.fov = 40 + ec * 24;
-              ringScale = 1 + ec * 0.45; ringFade = Math.max(0, 1 - ec * 1.15);
+              camera.position.z = baseCamZ + (2.4 - baseCamZ) * ec;
+              camera.fov = baseFov + ec * 22;
+              ringScale = 1 + ec * 0.38; ringFade = Math.max(0, 1 - ec * 1.15);
               cloudMatGL.uniforms.uDensity.value = Math.min(1, k * 1.15);
               cloudMatGL.uniforms.uDive.value = k * 0.50;
               cloudMatGL.uniforms.uAperture.value = 0.0;
@@ -2216,20 +2197,20 @@
               cloudMatGL.uniforms.uDensity.value = (1 - k) * 0.96;
               cloudMatGL.uniforms.uDive.value = 0.88 + k * 0.12;
               cloudMatGL.uniforms.uBreak.value = (1 - k) * 0.55;
-              camera.fov = 64 - k * 24; ringFade = 0;
+              camera.fov = (baseFov + 22) - k * 22; ringFade = 0;
             }
             camera.updateProjectionMatrix(); cRenderer.render(cScene, cCam);
-            if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); camera.position.set(0, baseCamY, baseCamZ); camera.fov = 40; camera.updateProjectionMatrix(); }
+            if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); camera.position.set(0, baseCamY, baseCamZ); camera.fov = baseFov; camera.updateProjectionMatrix(); }
           } else {
             if (t >= 0.35 && diveOpen) { dvVid.pause(); diveView.classList.remove('is-open'); stage.classList.remove('is-diving'); document.body.classList.remove('is-diving'); diveView.hidden = true; diveOpen = false; document.body.style.overflow = ''; }
             const ec = 1 - Math.pow(1 - t, 3);
-            camera.position.z = (EARTH_R + 0.5) + (baseCamZ - (EARTH_R + 0.5)) * ec;
-            camera.position.y = baseCamY * ec; camera.fov = 56 - ec * 16;
+            camera.position.z = 2.6 + (baseCamZ - 2.6) * ec;
+            camera.fov = (baseFov + 16) - ec * 16;
             ringFade = ec; ringScale = 1.25 - ec * 0.25;
             cloudMatGL.uniforms.uDive.value = 1 - t; cloudMatGL.uniforms.uDensity.value = Math.sin(t * Math.PI) * 0.95;
             cloudMatGL.uniforms.uAperture.value = 0.08 + ec * 1.0; cloudMatGL.uniforms.uBreak.value = Math.sin(t * Math.PI) * 0.5;
             camera.updateProjectionMatrix(); cRenderer.render(cScene, cCam);
-            if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); document.body.classList.remove('is-diving'); camera.position.set(0, baseCamY, baseCamZ); camera.fov = 40; camera.updateProjectionMatrix(); }
+            if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); document.body.classList.remove('is-diving'); camera.position.set(0, baseCamY, baseCamZ); camera.fov = baseFov; camera.updateProjectionMatrix(); }
           }
         }
         ringGroup.scale.setScalar(ringScale);
@@ -2239,7 +2220,7 @@
           if (rel > half) rel -= SLOT_COUNT; if (rel < -half) rel += SLOT_COUNT;
           const phase = rel - (cursor - cInt);
           const a = (phase / SLOT_COUNT) * Math.PI * 2;
-          const R = isMob ? 5.65 : RADIUS;
+          const R = isMob ? 6.15 : RADIUS;
           m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R);
           m.rotation.set(0, a, 0);
           const f = Math.max(0, 1 - Math.abs(phase) / 0.85);
