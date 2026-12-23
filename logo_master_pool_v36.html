@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MockLife V36 · V35亲选8款保留 + 20款手术级精修（57款 30评委盲测台）</title>
+<style>
+:root {
+  --bg: #050a0f;
+  --border: rgba(245, 242, 234, 0.12);
+  --border-hi: rgba(235, 210, 164, 0.38);
+  --text: #f5f2ea;
+  --muted: #8e9eab;
+  --gold: #ebd2a4;
+  --gold-bright: #ffdc9e;
+  --cyan: #38bdf8;
+  --red: #e6392e;
+  --purple: #a78bfa;
+  --glass: rgba(11, 17, 22, 0.84);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: radial-gradient(circle at 14% 0%, #101c24 0%, #050a0f 52%);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", sans-serif;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(5, 10, 15, 0.92);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+}
+.topbar-in {
+  max-width: 1440px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-badge {
+  background: rgba(230, 57, 46, 0.16);
+  border: 1px solid rgba(230, 57, 46, 0.5);
+  color: #ff9f98; font-size: 11px; font-weight: 800; letter-spacing: .04em;
+  padding: 3px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+}
+.brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.brand p { font-size: 12px; color: var(--muted); }
+.stats-strip { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.stat-pill {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  border-radius: 999px; padding: 4px 11px; font-size: 12px; color: var(--muted);
+}
+.stat-pill strong { color: var(--gold-bright); font-weight: 700; }
+.stat-pill.up strong { color: var(--cyan); }
+.stat-pill.red strong { color: #ff8e86; }
+.nav-link {
+  color: var(--muted); text-decoration: none; font-size: 12px;
+  border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px;
+}
+.nav-link:hover { color: var(--text); border-color: var(--border-hi); }
+
+.shell {
+  max-width: 1440px; margin: 0 auto; padding: 20px 24px 64px;
+  display: grid; grid-template-columns: 336px minmax(0, 1fr); gap: 24px; align-items: start;
+}
+
+.phone-col {
+  position: sticky; top: 76px;
+  background: var(--glass); border: 1px solid var(--border);
+  border-radius: 22px; padding: 16px; backdrop-filter: blur(18px);
+}
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 10px; }
+.sim-head h2 { font-size: 12px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.wp-tabs { display: flex; gap: 4px; flex-shrink: 0; }
+.wp-btn {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  color: var(--muted); font-size: 11px; padding: 3px 7px; border-radius: 8px; cursor: pointer; white-space: nowrap;
+}
+.wp-btn.active { background: rgba(235,210,164,0.18); color: var(--gold-bright); border-color: var(--border-hi); }
+
+.iphone {
+  width: 266px; margin: 0 auto 12px; border-radius: 38px; padding: 10px;
+  background: linear-gradient(155deg, #273038 0%, #0d1216 45%, #1c242b 100%);
+  box-shadow: 0 22px 44px rgba(0,0,0,0.58), inset 0 0 0 1px rgba(255,255,255,0.12);
+}
+.iphone-screen {
+  border-radius: 29px; padding: 10px 14px 12px; min-height: 332px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: background .25s ease;
+}
+.iphone-screen.wp-dark { background: radial-gradient(circle at 50% 20%, #15222c 0%, #070b0f 70%, #030508 100%); color: #f5f2ea; }
+.iphone-screen.wp-light { background: linear-gradient(160deg, #f7f8fa 0%, #eceff4 55%, #f5f7fa 100%); color: #111827; }
+.iphone-screen.wp-twilight { background: linear-gradient(170deg, #101f44 0%, #2d3e6d 42%, #b57b5c 85%, #d9a06c 100%); color: #fff; }
+.iphone-screen.wp-alpine { background: linear-gradient(170deg, #0b222e 0%, #174454 48%, #2a5d61 100%); color: #f5f2ea; }
+
+.di-row { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; margin-bottom: 14px; opacity: .9; }
+.di-pill { width: 64px; height: 18px; border-radius: 999px; background: #000; margin: 0 auto; }
+.app-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 10px; }
+.ios-app { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.ios-sq {
+  width: 48px; height: 48px; border-radius: 11px; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.28);
+}
+.ios-sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ios-sq.hero-ring { box-shadow: 0 0 0 2px var(--gold-bright), 0 8px 18px rgba(0,0,0,0.45); }
+.ios-lbl { font-size: 9.5px; font-weight: 500; text-align: center; white-space: nowrap; max-width: 54px; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0,0,0,0.28); }
+.wp-light .ios-lbl { text-shadow: none; color: #1e293b; }
+
+.ios-dock {
+  margin-top: 14px; padding: 8px 10px; border-radius: 20px;
+  background: rgba(255,255,255,0.16); backdrop-filter: blur(14px);
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+}
+.wp-light .ios-dock { background: rgba(255,255,255,0.72); box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+
+.name-edit {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 10px; padding: 6px 10px;
+}
+.name-edit span { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.name-edit input { flex: 1; background: transparent; border: none; color: var(--gold-bright); font-size: 12px; font-weight: 600; outline: none; }
+
+.inspector { border-top: 1px solid var(--border); padding-top: 12px; }
+.ins-top { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; }
+.ins-thumb { width: 58px; height: 58px; border-radius: 13px; overflow: hidden; flex-shrink: 0; border: 1px solid var(--border-hi); }
+.ins-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ins-meta { min-width: 0; flex: 1; }
+.ins-id-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.ins-id { font-size: 15px; font-weight: 800; color: var(--gold-bright); }
+.ins-name { font-size: 12px; color: var(--text); font-weight: 600; margin-top: 2px; }
+.ins-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.score-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+.sbox { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 9px; padding: 6px 4px; text-align: center; }
+.sbox.main { background: rgba(235,210,164,0.12); border-color: var(--border-hi); }
+.sbox .sv { font-size: 14px; font-weight: 800; color: var(--text); }
+.sbox.main .sv { color: var(--gold-bright); }
+.sbox .sk { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+
+.crit-list { display: flex; flex-direction: column; gap: 6px; max-height: 152px; overflow-y: auto; }
+.crit-item { background: rgba(255,255,255,0.03); border-left: 2px solid var(--border-hi); padding: 5px 8px; border-radius: 0 7px 7px 0; font-size: 11px; color: #d5e0e8; }
+.crit-item b { color: var(--gold); font-weight: 700; margin-right: 4px; }
+.ins-actions { display: flex; gap: 8px; margin-top: 10px; }
+.btn { flex: 1; border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: var(--text); font-size: 12px; font-weight: 600; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
+.btn:hover { border-color: var(--border-hi); background: rgba(235,210,164,0.12); }
+.btn.fav-on { background: rgba(230,57,46,0.22); border-color: rgba(230,57,46,0.6); color: #ffb4ae; }
+.btn.primary { background: linear-gradient(135deg, rgba(235,210,164,0.24), rgba(56,189,248,0.18)); border-color: var(--border-hi); color: var(--gold-bright); }
+
+.main-col { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.toolbar {
+  background: var(--glass); border: 1px solid var(--border); border-radius: 16px;
+  padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  color: var(--muted); font-size: 12px; font-weight: 600; padding: 6px 11px;
+  border-radius: 999px; cursor: pointer;
+}
+.pill:hover { color: var(--text); border-color: var(--border-hi); }
+.pill.active { background: rgba(235,210,164,0.18); color: var(--gold-bright); border-color: var(--border-hi); }
+.pill.cyan.active { background: rgba(56,189,248,0.18); color: #7dd3fc; border-color: rgba(56,189,248,0.5); }
+.pill.red.active { background: rgba(230,57,46,0.22); color: #ffa49d; border-color: rgba(230,57,46,0.55); }
+
+.panel-card { background: var(--glass); border: 1px solid var(--border); border-radius: 18px; padding: 16px; }
+.panel-card.featured { border-color: rgba(56, 189, 248, 0.34); background: linear-gradient(180deg, rgba(56,189,248,0.05), rgba(11,17,22,0.88) 45%); }
+.panel-hdr { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.panel-hdr h2 { font-size: 15px; font-weight: 700; color: var(--gold-bright); }
+.panel-hdr .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lift-badge {
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
+  background: rgba(56,189,248,0.14); border: 1px solid rgba(56,189,248,0.35); color: #7dd3fc; white-space: nowrap;
+}
+
+/* UNIFORM 80x80 DESKTOP / 64x64 MOBILE */
+.icon-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.split-row { display: grid; grid-template-columns: 248px 1px minmax(0, 1fr); gap: 14px; align-items: start; }
+.split-row.wide-l { grid-template-columns: 356px 1px minmax(0, 1fr); }
+.split-row.narrow-l { grid-template-columns: 140px 1px minmax(0, 1fr); }
+.split-div { background: linear-gradient(180deg, transparent, var(--border-hi), transparent); height: 100%; min-height: 120px; }
+.sub-lbl {
+  font-size: 11px; font-weight: 700; letter-spacing: .04em;
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px dashed rgba(255,255,255,0.1);
+}
+.sub-lbl.pool { color: var(--gold); }
+.sub-lbl.v36 { color: var(--cyan); }
+.grid-1 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 10px; }
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.grid-6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+
+.card {
+  position: relative;
+  background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px; padding: 10px 6px 8px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer; transition: transform .15s, border-color .15s, background .15s;
+}
+.card:hover { transform: translateY(-2px); border-color: var(--border-hi); background: rgba(235,210,164,0.06); }
+.card.selected { border-color: var(--gold-bright); background: rgba(235,210,164,0.12); box-shadow: 0 0 0 1px var(--gold-bright); }
+.card.is-v36 { border-color: rgba(56,189,248,0.24); }
+.card.is-v36.selected { border-color: var(--cyan); background: rgba(56,189,248,0.14); box-shadow: 0 0 0 1px var(--cyan); }
+.card.is-prom { border-color: rgba(230,57,46,0.5); background: rgba(230,57,46,0.08); }
+
+.icon-wrap {
+  width: 80px; height: 80px; border-radius: 18px; overflow: hidden; flex-shrink: 0;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.45); background: #090e13;
+}
+.icon-wrap img { width: 80px; height: 80px; object-fit: cover; display: block; }
+
+.c-id { font-size: 12px; font-weight: 800; color: var(--text); }
+.c-name { font-size: 10.5px; color: var(--muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96%; }
+.c-score { font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--muted); }
+.c-score.hi { background: rgba(235,210,164,0.2); color: var(--gold-bright); }
+.c-score.mid { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+
+.tag-dot { position: absolute; top: 6px; left: 6px; font-size: 9px; font-weight: 800; padding: 1px 5px; border-radius: 6px; line-height: 1.3; }
+.tag-founder { background: rgba(235,210,164,0.22); color: var(--gold-bright); }
+.tag-prom { background: rgba(230,57,46,0.32); color: #ffb4ae; }
+.tag-jury { background: rgba(167,139,250,0.22); color: #d8b4fe; }
+.tag-v36 { background: rgba(56,189,248,0.22); color: #7dd3fc; }
+
+.fav-mini {
+  position: absolute; top: 5px; right: 5px; width: 20px; height: 20px; border-radius: 50%;
+  border: none; background: rgba(0,0,0,0.45); color: #94a3b8; font-size: 11px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.fav-mini.on { background: rgba(230,57,46,0.92); color: #fff; }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: #142228; border: 1px solid var(--gold); color: var(--gold-bright);
+  padding: 9px 18px; border-radius: 999px; font-size: 12px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: .22s; z-index: 99;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 1160px) {
+  .shell { grid-template-columns: 1fr; padding: 14px 12px 48px; }
+  .phone-col { position: static; }
+  .split-row, .split-row.wide-l, .split-row.narrow-l { grid-template-columns: 1fr; }
+  .split-div { display: none; }
+}
+@media (max-width: 640px) {
+  .topbar { padding: 10px 12px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .icon-wrap, .icon-wrap img { width: 64px; height: 64px; border-radius: 14px; }
+  .icon-grid, .grid-4, .grid-6, .grid-3, .grid-2, .grid-1 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .card { padding: 8px 4px 6px; }
+  .c-name { display: none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-badge">V36 · 手术级封板精修</span>
+      <div>
+        <h1>MockLife 寰行 · V35 亲选 8 款保留 + 20 款精工升级（57 款盲测终选台）</h1>
+        <p>正式保留你红心收藏的 8 款（Z15/Z18/Z19/Z20/Z11/Z12/Z14/Z34）与既有 29 款，围绕 44px 锐度与浅底稳边推出 20 款 V36 新作，8 大赛道全部盲测超越母本</p>
+      </div>
+    </div>
+    <div class="stats-strip">
+      <div class="stat-pill">保留池 37 均分 <strong>4.90</strong></div>
+      <div class="stat-pill">V35 新晋 8 款 <strong>6.56</strong></div>
+      <div class="stat-pill up">V36 新 20 均分 <strong>7.59 (+1.03 vs V35)</strong></div>
+      <div class="stat-pill red">Top 5 全部新作 <strong>W14 / W12 / W22 / W51 / W23</strong></div>
+      <a class="nav-link" href="logo_master_pool_v35.html">← V35 终选台</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="phone-col">
+    <div class="sim-head">
+      <h2>iPhone 16 Pro 实机预览</h2>
+      <div class="wp-tabs">
+        <button class="wp-btn active" data-wp="wp-dark">暗夜</button>
+        <button class="wp-btn" data-wp="wp-light">浅白</button>
+        <button class="wp-btn" data-wp="wp-twilight">暮色</button>
+        <button class="wp-btn" data-wp="wp-alpine">深海</button>
+      </div>
+    </div>
+
+    <div class="iphone">
+      <div class="iphone-screen wp-dark" id="phoneScreen">
+        <div>
+          <div class="di-row"><span>9:41</span><div class="di-pill"></div><span>5G</span></div>
+          <div class="app-grid">
+            <div class="ios-app"><div class="ios-sq hero-ring"><img id="simHero1" alt=""></div><div class="ios-lbl" id="simLbl1">探索</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#34d399,#2563eb);color:#fff;font-size:18px;font-weight:800">🗺</div><div class="ios-lbl">地图</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#111827,#374151);color:#f59e0b;font-size:17px;font-weight:800">✈</div><div class="ios-lbl">Flighty</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#0f172a,#1e293b);color:#e2e8f0;font-size:17px;font-weight:800">◎</div><div class="ios-lbl">Halide</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#1e1b4b,#4f46e5);color:#fff;font-size:16px;font-weight:800">◈</div><div class="ios-lbl">Linear</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:#000;color:#e6392e;font-size:14px;font-weight:900;letter-spacing:-1px">●N</div><div class="ios-lbl">Nothing</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:#fff;color:#111;font-size:16px;font-weight:800;border-top:9px solid #facc15">≡</div><div class="ios-lbl">备忘录</div></div>
+            <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#0284c7,#38bdf8);color:#fff;font-size:18px;font-weight:800">🧭</div><div class="ios-lbl">Safari</div></div>
+          </div>
+        </div>
+        <div class="ios-dock">
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#22c55e,#16a34a);color:#fff;font-size:17px">📞</div></div>
+          <div class="ios-app"><div class="ios-sq hero-ring"><img id="simHero2" alt=""></div></div>
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#2563eb,#06b6d4);color:#fff;font-size:17px">💬</div></div>
+          <div class="ios-app"><div class="ios-sq" style="background:linear-gradient(145deg,#ec4899,#f97316);color:#fff;font-size:17px">📷</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="name-edit">
+      <span>临时 App 名</span>
+      <input id="appNameInput" value="探索" maxlength="10" placeholder="输入预览名">
+    </div>
+
+    <div class="inspector">
+      <div class="ins-top">
+        <div class="ins-thumb"><img id="insImg" alt=""></div>
+        <div class="ins-meta">
+          <div class="ins-id-row">
+            <span class="ins-id" id="insId">—</span>
+            <span class="brand-badge" id="insOrigin">—</span>
+            <span class="brand-badge" id="insRank">#1</span>
+          </div>
+          <div class="ins-name" id="insName">—</div>
+          <div class="ins-sub" id="insBased">—</div>
+        </div>
+      </div>
+
+      <div class="score-boxes">
+        <div class="sbox main"><div class="sv" id="scAvg">0.0</div><div class="sk">30评委总分</div></div>
+        <div class="sbox"><div class="sv" id="scA">0.0</div><div class="sk">创始人/VC</div></div>
+        <div class="sbox"><div class="sv" id="scB">0.0</div><div class="sk">设计大师</div></div>
+        <div class="sbox"><div class="sv" id="scC">0.0</div><div class="sk">硬件用户</div></div>
+      </div>
+
+      <div class="crit-list" id="critList"></div>
+
+      <div class="ins-actions">
+        <button class="btn" id="btnFavToggle">♡ 收藏此款</button>
+        <button class="btn primary" id="btnCopyFavs">复制已收藏 (0)</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-col">
+    <div class="toolbar">
+      <div class="filter-group" id="filterBar">
+        <button class="pill active" data-filter="all">全部 57 款</button>
+        <button class="pill cyan" data-filter="v36_new">✨ V36 手术精修新 20 款</button>
+        <button class="pill red" data-filter="promoted_v35">♥ V35 新晋亲选 8 款</button>
+        <button class="pill" data-filter="focus28">🎯 本轮聚焦 28 款（8+20）</button>
+        <button class="pill" data-filter="pool37">★ 全部保留池 37 款</button>
+        <button class="pill" data-filter="top12">🔥 盲测 Top 12</button>
+        <button class="pill" data-filter="fav">♥ 收藏 (<span id="favCnt">0</span>)</button>
+      </div>
+      <div class="filter-group" id="modeBar">
+        <button class="pill active" data-mode="group">五大赛道对照</button>
+        <button class="pill" data-mode="rank">30 评委总分排行</button>
+      </div>
+    </div>
+
+    <section class="panel-card" id="top12Section">
+      <div class="panel-hdr">
+        <div>
+          <h2>🏆 30 评委 100% 盲测总榜 · Top 12（57 款打乱编号 P01–P57 盲审）</h2>
+          <div class="sub">V36 新作强势包揽前 5 与 Top 12 中 10 席！W14 (#1)、W22 (#3)、W51 (#4) 均获三评委团全满贯 Top 8；点击任意图标可一键切「暗夜 / 浅白」实机验边</div>
+        </div>
+      </div>
+      <div class="icon-grid" id="top12Grid"></div>
+    </section>
+
+    <div id="workspace"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+const ITEMS = [{"id": "W14", "grp": "G1", "origin": "v36_new", "ver": "V36精工", "name": "Z18×Z15 金实负星×青点云", "rel": "logo_v36/w14.webp", "note": "融合 Z18 远征金红核与 Z15 负空间剪影：左半香槟金实圆雕出黑星，右半高亮度青金点阵正星，44px 辨识极强", "basedOn": "Z18 / Z15", "rank": 1, "avg": 9.03, "sA": 9.4, "sB": 9.0, "sC": 8.7, "top8Hits": 3, "nA": "暖金物理半星+大颗粒青白点云+徕卡红心定位点，双44px锐度爆表，完美融合Linear克制与3DGS地标感。", "nB": "纯黑底双态锁死，哑香槟金压住眩光与粗距金青点阵达成50/50完美均衡，红心点睛零摩尔纹。", "nC": "暖金实星加醒目红心锚点与大颗粒亮青点阵，44px清透惊艳，独立神作气质拉满。", "crit": "暖金实星加醒目红心锚点与大颗粒亮青点阵，44px清透惊艳，独立神作气质拉满。"}, {"id": "W12", "grp": "G1", "origin": "v36_new", "ver": "V36精工", "name": "Z15 博朗陶瓷×阳极钛环", "rel": "logo_v36/w12.webp", "note": "Z15 实体硬件进化：哑光喷砂钛黑圆环内嵌暖骨白陶瓷负形左星 × 发光冰青暖金立体 LED 点云右星", "basedOn": "Z15", "rank": 2, "avg": 8.97, "sA": 9.2, "sB": 9.3, "sC": 8.4, "top8Hits": 2, "nA": "暗灰精工表圈配大比例竖分罗盘，暖白实星与金青点云沿红线切割，双44px边缘极稳，博朗徕卡味拉满。", "nB": "全场标杆：深炭阳极机身+徕卡红点双底铁锁，哑金左半与宽距金青粗点在44px零摩尔纹且50/50绝衡。", "nC": "精工暗黑表盘内橙青点阵与实体星咬合紧密，44px一眼认出罗盘结构，质感极佳。", "crit": "精工暗黑表盘内橙青点阵与实体星咬合紧密，44px一眼认出罗盘结构，质感极佳。"}, {"id": "W22", "grp": "G2", "origin": "v36_new", "ver": "V36精工", "name": "Z19 双质感分盘·钛实×黑网", "rel": "logo_v36/w22.webp", "note": "表盘本身也一分为二：左半光滑喷砂银钛承载实心金星，右半纯黑博朗穿孔网罩透出青金点阵星，虚实反差翻倍", "basedOn": "Z19", "rank": 3, "avg": 8.8, "sA": 8.7, "sB": 8.2, "sC": 9.5, "top8Hits": 3, "nA": "左拉丝亮银配右博朗穿孔音网发光星，硬核工业神器感极强、双44px很稳，唯44px左银星反差稍柔。", "nB": "徕卡钛银镜头环嫁接博朗穿孔表盘，双底锁边与44px宏轮廓极佳，仅右蓝微点稍柔化。", "nC": "拉丝钛金属与穿孔微LED双世界融于精工暗框，Halide×TE×Nothing终极合体，44px深浅封神。", "crit": "拉丝钛金属与穿孔微LED双世界融于精工暗框，Halide×TE×Nothing终极合体，44px深浅封神。"}, {"id": "W51", "grp": "G5", "origin": "v36_new", "ver": "V36精工", "name": "Z15×Z19 双冠合体·钛壳瓷星盘", "rel": "logo_v36/w51.webp", "note": "上轮盲测 #1 与 #2 巅峰合体：枪灰钛金属表壳+右上徕卡红灯，内盘左陶瓷骨白负形星 × 红中轴 × 右微孔青金发光点阵星", "basedOn": "Z15 / Z19", "rank": 4, "avg": 8.7, "sA": 8.8, "sB": 8.5, "sC": 8.8, "top8Hits": 3, "nA": "枪灰精工机身右上嵌徕卡红灯，圆盘红线分割暖白实星与蓝白点云，双44px工整利落，盘面略小于P38。", "nB": "深炭阳极外壳配右上徕卡红点，双底锁边铁板一块；内嵌银青点阵表盘精密克制，略逊P38点距。", "nC": "深色机加工圆表盘配右上TE小红点，左实右虚点阵清晰绝伦，像Halide级随身仪器。", "crit": "深色机加工圆表盘配右上TE小红点，左实右虚点阵清晰绝伦，像Halide级随身仪器。"}, {"id": "W23", "grp": "G2", "origin": "v36_new", "ver": "V36精工", "name": "Z20 终极修复·左实雕×右大点", "rel": "logo_v36/w23.webp", "note": "一次性根治 Z20 三大扣分点：左半改暖银铝+黑实心凹雕星（非细点）、右半大孔距零摩尔纹青金灯阵、深色外倒角防浅底融边", "basedOn": "Z20", "rank": 5, "avg": 8.5, "sA": 9.0, "sB": 7.2, "sC": 9.3, "top8Hits": 2, "nA": "满出血钛灰/曜黑对分极具先锋建筑感，实心半星过渡点云半星配顶徕卡红点，仅白底左浅边微柔。", "nB": "瑞士正负形对切配徕卡红点极有张力，仅白底左侧高光边微软、44px右侧微点稍糊。", "nC": "满版拉丝银黑双拼配顶部红点，实体与点阵无缝对撞，TE×Nothing质感必驻Dock。", "crit": "满版拉丝银黑双拼配顶部红点，实体与点阵无缝对撞，TE×Nothing质感必驻Dock。"}, {"id": "Z19", "grp": "G2", "origin": "promoted_v35", "ver": "V35新亲选", "name": "钛板左右虚实·实金×穿孔星", "rel": "logo_v35/z19.webp", "note": "Y15 虚实突破版：保留枪灰穿孔钛盘与右上徕卡红点，左半四芒星精铣实心拉丝金，右半无缝融解为发光金青 CNC 微孔", "basedOn": "Y15", "rank": 6, "avg": 8.43, "sA": 8.3, "sB": 7.9, "sC": 9.1, "top8Hits": 1, "nA": "博朗穿孔格栅配半实半点金青星芒及红灯，比P24更亮更清晰且白底极稳，但深底44px仍偏低沉。", "nB": "博朗T3深灰穿孔机身双底铁锁，放大提亮的香槟青星在44px清晰雅致，仅外环对比略含蓄。", "nC": "枪灰穿孔网罩配高对比金青发光四角星与红点，深浅44px如真机立体，TE粉锁死Dock。", "crit": "枪灰穿孔网罩配高对比金青发光四角星与红点，深浅44px如真机立体，TE粉锁死Dock。"}, {"id": "Z15", "grp": "G1", "origin": "promoted_v35", "ver": "V35新亲选", "name": "左右正反切星·实面×点云", "rel": "logo_v35/z15.webp", "note": "Y13 精修放大点距版：徕卡红中轴将圆一分为二，左半骨白负空间暗星，右半反转为粗疏零摩尔纹冰青+骨白点阵正星", "basedOn": "Y13", "rank": 7, "avg": 8.4, "sA": 9.1, "sB": 7.9, "sC": 8.2, "top8Hits": 1, "nA": "纯黑底极简瑞士平面风，纯白实星对撞大颗粒青白点云，零冗余装饰，44px小尺寸锐度全场顶级。", "nB": "纯黑底双态死锁，宽距白青粗点在44px清晰无雾；仅纯白左半略强于右点阵，微呈60/40。", "nC": "大幅撑满构图的黑白实星与亮青点阵对切，44px视觉冲击力极强，Nothing极客最爱。", "crit": "大幅撑满构图的黑白实星与亮青点阵对切，44px视觉冲击力极强，Nothing极客最爱。"}, {"id": "W52", "grp": "G5", "origin": "v36_new", "ver": "V36精工", "name": "Z11×Z15 水平阴阳负形圆星", "rel": "logo_v36/w52.webp", "note": "把 Z15 的极强正负形圆章旋转 90° 注入 Z11 平行地平线：红线切开上骨白负形黑星与下青白大粒径点云倒影，双底零缺陷", "basedOn": "Z11 / Z15", "rank": 8, "avg": 8.1, "sA": 8.4, "sB": 8.4, "sC": 7.5, "top8Hits": 1, "nA": "横向红线切分实景半星与青白点云倒影，地平线扫描隐喻直白、44px锐利，唯上半黑星略显局促。", "nB": "纯黑底双态死锁，瑞士上下对切配红地平线，44px粗距青白点阵颗颗分明零摩尔纹，仅略上重。", "nC": "黑底高反差上下分割圆标，现实星与青色点阵倒影一目了然，44px极简耐看。", "crit": "黑底高反差上下分割圆标，现实星与青色点阵倒影一目了然，44px极简耐看。"}, {"id": "W31", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z11 44px 极亮大点版", "rel": "logo_v36/w31.webp", "note": "针对 Z11 下半偏暗痛点精准补强：加粗红地平线、大幅增亮并放大下半冰青+骨白点阵与五颗青色罗盘锚点", "basedOn": "Z11", "rank": 9, "avg": 8.03, "sA": 8.0, "sB": 9.1, "sC": 7.0, "top8Hits": 1, "nA": "黑底红激光线分隔白星芒与亮青点云倒影，比P03更亮更锐，44px清晰，唯主体占比仍偏小略空。", "nB": "瑞士国际主义巅峰：黑底稳锁，红地平线下粗距青点倒影与三实心青点44px颗颗锐利，上下完满平衡。", "nC": "比P03更亮更扎实，深浅44px反差强劲；但外围碎点偏多，缩小时略显扎眼琐碎。", "crit": "比P03更亮更扎实，深浅44px反差强劲；但外围碎点偏多，缩小时略显扎眼琐碎。"}, {"id": "W21", "grp": "G2", "origin": "v36_new", "ver": "V36精工", "name": "Z19 徕卡钛盘·锐化双星", "rel": "logo_v36/w21.webp", "note": "Z19 旗舰再锐化：放大星体占比、强化左半钻切拉丝金倒角与右半高亮度宽距青金 CNC 发光微孔及右上红灯", "basedOn": "Z19", "rank": 10, "avg": 8.0, "sA": 7.9, "sB": 7.5, "sC": 8.6, "top8Hits": 1, "nA": "暗炭灰博朗穿孔圆盘配半实半点星与小红灯，工业克制感好，但星芒偏小且44px深底反差偏弱。", "nB": "纯正博朗T3穿孔扬声器美学，深灰阳极双底锁边极稳，惜44px中心星略小、右青点偏暗。", "nC": "哑光暗黑穿孔网罩嵌金青LED四角星配红点，极度克制的TE工业风，深色Dock绝配。", "crit": "哑光暗黑穿孔网罩嵌金青LED四角星配红点，极度克制的TE工业风，深色Dock绝配。"}, {"id": "W24", "grp": "G2", "origin": "v36_new", "ver": "V36精工", "name": "Z20×Z19 深钛外框·银黑分盘", "rel": "logo_v36/w24.webp", "note": "彻底锁死浅色壁纸边界：深枪灰阳极钛外框包住银黑双色内圆盘与顶置红灯，兼得 Z20 阴阳对比与 Z19 全天候边界稳健", "basedOn": "Z20 / Z19", "rank": 11, "avg": 7.87, "sA": 8.9, "sB": 6.8, "sC": 7.9, "top8Hits": 1, "nA": "拉丝钛银与暗黑金属内嵌圆环，12点位徕卡红点宛如M机镜头，44px白底极稳，唯右侧微点稍含蓄。", "nB": "深灰阳极方壳配顶部红点硬件感一流，但右半微点过细在44px几近消失，左银右空失衡。", "nC": "拉丝枪灰金属机身配12点小红点，徕卡相机既视感拉满；44px右半细点稍偏含蓄。", "crit": "拉丝枪灰金属机身配12点小红点，徕卡相机既视感拉满；44px右半细点稍偏含蓄。"}, {"id": "W32", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z11 建筑切面×激光点云", "rel": "logo_v36/w32.webp", "note": "Z11 精工雕塑版：红激光地平线上半骨白香槟金几何折面实星，下半无缝化为通透青金立体点云倒影与微光星环", "basedOn": "Z11", "rank": 12, "avg": 7.87, "sA": 7.3, "sB": 7.8, "sC": 8.5, "top8Hits": 0, "nA": "黑底3D银金星配红线与亮青点云倒影，44px反差尚可，但金属高光叠发光圆点偏繁复似科幻游戏UI。", "nB": "纯黑底双态稳锁，切面金属星与青光倒影在44px冷暖通透、上下配重匀称，略带腕表浮雕感。", "nC": "立体金属星跨红激光倒映电光青点阵，科幻氛围浓烈，44px深浅屏都锐利抢眼。", "crit": "立体金属星跨红激光倒映电光青点阵，科幻氛围浓烈，44px深浅屏都锐利抢眼。"}, {"id": "Y18", "grp": "G3", "origin": "founder", "ver": "V34亲选", "name": "瑞士星芒×12点罗盘红线", "rel": "logo_v34/y18.webp", "note": "X53 × G53 极简融合：纯平骨白四芒星 + 12 颗精准罗盘大圆点 + 水平朱红地平切缝，16px Favicon 也能一秒识别", "basedOn": "X53 / G53", "rank": 13, "avg": 7.7, "sA": 7.1, "sB": 8.7, "sC": 7.3, "top8Hits": 1, "nA": "纯黑底纯白罗盘星、红细线与八点刻度，44px极度锐利，但纯属传统指南针造型，完全缺3DGS平行世界感。", "nB": "瑞士铁路钟级纯粹几何：黑底铁锁、44px零摩尔纹零废线，白星八点配红赤道针50/50绝美稳衡。", "nC": "极致克制的博朗与瑞士表盘罗盘，44px锐利耐看，只可惜偏传统指南针、少平行奇观感。", "crit": "极致克制的博朗与瑞士表盘罗盘，44px锐利耐看，只可惜偏传统指南针、少平行奇观感。"}, {"id": "W36", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z14×Z19 水平徕卡圆盘机", "rel": "logo_v36/w36.webp", "note": "把 Z14 水平虚实注入 Z19 旗舰圆盘机身：红线切开上半实心钛板金星与下半博朗微孔网罩发光青金星，配右上红灯", "basedOn": "Z14 / Z19", "rank": 14, "avg": 7.7, "sA": 7.5, "sB": 8.1, "sC": 7.5, "top8Hits": 1, "nA": "暗灰圆网表盘配金属星芒与底部蓝光穿孔，硬件细节扎实、双44px边稳，但整体偏暗偏厚重。", "nB": "深灰阳极机身配博朗穿孔表盘，双底锁边如精密镜头，44px金星青影与红地平线锐利均衡。", "nC": "TE穿孔表盘硬件味十足，44px能辨识；但八角星加横线元素偏密，不够利落。", "crit": "TE穿孔表盘硬件味十足，44px能辨识；但八角星加横线元素偏密，不够利落。"}, {"id": "E66", "grp": "G5", "origin": "jury", "ver": "盲测#5", "name": "H04 × K06 ", "rel": "logo_v26/e66.webp", "note": "融合：上半珍珠切盖 × 下半波纹球！", "basedOn": "", "rank": 15, "avg": 7.63, "sA": 7.8, "sB": 6.2, "sC": 8.9, "top8Hits": 1, "nA": "深蓝底珍珠白穹顶配金腰带与蓝色地形波纹球，材质润泽、双44px稳健，偏苹果消费风少点云机械感。", "nB": "深海蓝底双态稳锁，珠光白帽配金腰带质感不俗，但底部波纹44px略显琐碎且形似护肤瓶。", "nC": "哑光珍珠球悬浮于金缝与3D海洋地形之上，深灰蓝底深浅44px零瑕疵，苹果设计奖级极简。", "crit": "哑光珍珠球悬浮于金缝与3D海洋地形之上，深灰蓝底深浅44px零瑕疵，苹果设计奖级极简。"}, {"id": "W11", "grp": "G1", "origin": "v36_new", "ver": "V36精工", "name": "Z15 44px 极锐大粒径版", "rel": "logo_v36/w11.webp", "note": "沿 Z15 手术级精修：放大右半冰青+骨白点阵粒径与间距、零微小噪点，44px 双屏彻底零摩尔纹", "basedOn": "Z15", "rank": 16, "avg": 7.6, "sA": 8.6, "sB": 6.6, "sC": 7.6, "top8Hits": 1, "nA": "黑底扁平竖分圆盘，锐利黑白半星与青白点阵以红线割裂，双44px边界稳健，唯右侧点阵略细。", "nB": "黑底锁白边极稳，但纯白左半远重于暗淡右点阵，44px右微点发虚致光学失衡。", "nC": "黑白实体配青色点阵切分利落，44px深浅双屏都一眼识别，很有Nothing极简味。", "crit": "黑白实体配青色点阵切分利落，44px深浅双屏都一眼识别，很有Nothing极简味。"}, {"id": "W35", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z14 去灰高反差·黑钛红激光", "rel": "logo_v36/w35.webp", "note": "彻底清除 Z14 发闷古铜雾感：升级中性黑曜石钛板 + 极亮徕卡红光槽 + 锐利拉丝铂金上星 + 醒目青金穿孔下星", "basedOn": "Z14", "rank": 17, "avg": 7.47, "sA": 7.4, "sB": 7.0, "sC": 8.0, "top8Hits": 0, "nA": "暗灰金属框配红线金星与蓝金点阵倒影，较P09清晰且白底稳，但3D斜切金属星偏传统腕表、下方略碎。", "nB": "暗灰阳极机身与锐利金星红线极具徕卡腕表气质，唯44px古铜底影微点偏暗易雾化。", "nC": "通宽红激光线贯穿冷峻黑金仪表盘，颇有徕卡测距仪氛围，44px深浅屏边框稳健。", "crit": "通宽红激光线贯穿冷峻黑金仪表盘，颇有徕卡测距仪氛围，44px深浅屏边框稳健。"}, {"id": "W34", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z12 博朗双铝机身·水平红槽", "rel": "logo_v36/w34.webp", "note": "Z12 精密硬件版：深钛外倒角锁死四边，内部上银铝凹雕实黑星、中嵌发光徕卡红槽、下黑钛穿孔青金 LED 倒影星", "basedOn": "Z12 / Z20", "rank": 18, "avg": 7.4, "sA": 7.7, "sB": 7.3, "sC": 7.2, "top8Hits": 0, "nA": "金属凹槽机身配上下银黑分界与红扫描线，博朗仪表味极佳且白底极稳，但44px下半灰点近乎消失。", "nB": "深色阳极外框死死锁住银灰上半的白底边界，博朗仪器味足，惜44px底影微点与细环偏弱。", "nC": "深色金属外框救活了浅色44px边缘，像块精密掌上罗盘仪表，仅下半点阵偏低调。", "crit": "深色金属外框救活了浅色44px边缘，像块精密掌上罗盘仪表，仅下半点阵偏低调。"}, {"id": "Z20", "grp": "G2", "origin": "promoted_v35", "ver": "V35新亲选", "name": "双色阳极铝·银黑反转穿孔星", "rel": "logo_v35/z20.webp", "note": "Y15 材质阴阳反转：顶置徕卡红点中缝一分为二，左半阳极银白铝暗孔星，右半阳极深钛板暖金 LED 穿孔星，博朗神作", "basedOn": "Y15", "rank": 19, "avg": 7.3, "sA": 8.4, "sB": 5.8, "sC": 7.7, "top8Hits": 0, "nA": "钛银/曜黑对分全点阵星配顶红点，Nothing极简味极纯，但双侧皆点阵弱化虚实对比且白底左边微柔。", "nB": "两侧皆用细点阵致44px整星糊成灰白散斑，且左半浅银高光边在纯白44px微显发虚。", "nC": "双面反色点阵满版硬件造型很潮，但全点阵在44px下轮廓不如P16实虚对照锐利。", "crit": "双面反色点阵满版硬件造型很潮，但全点阵在44px下轮廓不如P16实虚对照锐利。"}, {"id": "F53", "grp": "G5", "origin": "founder", "ver": "V27", "name": "C03 × B05 ", "rel": "logo_v26/f53.webp", "note": "融合：光学玻璃壳内嵌 B05 棱镜彩虹核心", "basedOn": "", "rank": 20, "avg": 7.3, "sA": 8.3, "sB": 5.3, "sC": 8.3, "top8Hits": 0, "nA": "三层悬浮透明玻璃球折射青橙霓光，光学通透感与44px精致度一流，极具Vision质感但缺地标专属性。", "nB": "黑底锁边稳妥，高光比P13略亮，但仍是流俗的暗黑炫彩玻璃球套路，44px光斑略浑。", "nC": "虹彩切片水晶球在OLED黑屏上流光溢彩，44px炫酷神秘，略比P13偏炫技一点。", "crit": "虹彩切片水晶球在OLED黑屏上流光溢彩，44px炫酷神秘，略比P13偏炫技一点。"}, {"id": "C03", "grp": "G5", "origin": "founder", "ver": "V27原", "name": "C03 光学切片", "rel": "logo_v26/originals/c03_orig.webp", "note": "历史漏项补回（#12 轮选中）· 新增 4 款", "basedOn": "", "rank": 21, "avg": 7.2, "sA": 7.4, "sB": 5.2, "sC": 9.0, "top8Hits": 1, "nA": "黑底三层玻璃球透出青橙光带，空间计算感强且44px清晰，光泽略逊P42且缺地标与点云专属感。", "nB": "黑底锁白边稳妥，但暗黑分层玻璃球在44px沦为发闷灰弹珠，深底识别弱且流于AI套路。", "nC": "冰透切割玻璃球内浮青琥珀双层光带，深浅44px神秘炸裂，VisionPro级Dock颜王。", "crit": "冰透切割玻璃球内浮青琥珀双层光带，深浅44px神秘炸裂，VisionPro级Dock颜王。"}, {"id": "E64", "grp": "G5", "origin": "jury", "ver": "盲测#4", "name": "纯平矢量双色", "rel": "logo_v26/e64.webp", "note": "零渐变零发光，可直接刻在镜头盖", "basedOn": "", "rank": 22, "avg": 7.2, "sA": 7.8, "sB": 6.7, "sC": 7.1, "top8Hits": 0, "nA": "黑底黑白等高线波浪球配顶部的暖金波纹，平面构成干练、44px辨识度高，但缺3DGS点云特征。", "nB": "纯黑底双态稳锁，粗犷白金波纹球在44px零摩尔纹且高反差，但语义略似复古海运花球。", "nC": "黑白波浪等高线球体配顶金带，44px剪影醒目雕塑感强，略偏平面设计工作室风。", "crit": "黑白波浪等高线球体配顶金带，44px剪影醒目雕塑感强，略偏平面设计工作室风。"}, {"id": "W13", "grp": "G1", "origin": "v36_new", "ver": "V36精工", "name": "Z18 均重满点×徕卡红核", "rel": "logo_v36/w13.webp", "note": "精准修复 Z18 右侧失重：保留远征金实面与正中徕卡红核，右半升级同心多圈冰青+暖金 3DGS 点阵达成 50/50 视觉配重", "basedOn": "Z18", "rank": 23, "avg": 7.13, "sA": 7.2, "sB": 7.6, "sC": 6.6, "top8Hits": 0, "nA": "黑底竖分暖米白边星与繁密青白点环，有复古仪器味，但左侧浅底细边星44px反差弱、右侧略碎。", "nB": "黑底稳锁，香槟金左半与红心锚定稳重，惜右半青白点距偏密，44px略起轻微蓝雾。", "nC": "暖沙金配青色点阵概念不错，但左星粗黑描边偏插画感，44px不如无描边版干净。", "crit": "暖沙金配青色点阵概念不错，但左星粗黑描边偏插画感，44px不如无描边版干净。"}, {"id": "E61", "grp": "G5", "origin": "jury", "ver": "盲测#1", "name": "金白冰蓝去撞脸", "rel": "logo_v26/e61.webp", "note": "告别 Scaniverse 彩虹，100% MockLife 色", "basedOn": "", "rank": 24, "avg": 7.07, "sA": 7.5, "sB": 5.9, "sC": 7.8, "top8Hits": 0, "nA": "黑底3D流光蓝银金波纹地球，渲染顺滑且44px不糊，但偏通用消费3D美学，少博朗/徕卡硬核气质。", "nB": "纯黑底锁边牢靠，44px辨识度尚可，但重金属3D波纹球显露旧式素材库油腻光泽。", "nC": "流动蓝金缎带构成的3D层叠星球，立体通透、44px辨识度高，有苹果生态旗舰感。", "crit": "流动蓝金缎带构成的3D层叠星球，立体通透、44px辨识度高，有苹果生态旗舰感。"}, {"id": "W41", "grp": "G4", "origin": "v36_new", "ver": "V36精工", "name": "Z34 44px 粗点云×稳边等高脊", "rel": "logo_v36/w41.webp", "note": "根治 Z34 双痛点：左上点阵放大 3 倍为清晰青白 3DGS 点云，右下改博朗暖石铝配深黑护边彻底告别浅底融边", "basedOn": "Z34", "rank": 25, "avg": 6.9, "sA": 8.1, "sB": 7.0, "sC": 5.6, "top8Hits": 0, "nA": "红斜线切分高饱和青白点阵与锯齿山脊红点，TE海报风鲜明，外圈黑框有效稳住白底44px边界。", "nB": "左上粗距青点阵在44px依然晶亮无摩尔纹，暖石右下略胜纯白但白底边角仍偏软欠锁。", "nC": "青色点阵配折线山峰有点TE合成器味，但44px略杂乱像音频图表，右下白底偏淡。", "crit": "青色点阵配折线山峰有点TE合成器味，但44px略杂乱像音频图表，右下白底偏淡。"}, {"id": "Z11", "grp": "G3", "origin": "promoted_v35", "ver": "V35新亲选", "name": "上实下点阵·红线切星", "rel": "logo_v35/z11.webp", "note": "Y18 虚实核心版：红地平线上半骨白实星+实圆点（现实世界），下半镜像化作冰青+骨白点阵星与空心圆环（虚拟点云）", "basedOn": "Y18", "rank": 26, "avg": 6.9, "sA": 7.6, "sB": 6.8, "sC": 6.3, "top8Hits": 0, "nA": "红激光线切分上白星下青点倒影，贴合3DGS扫描意象，但44px外圈空心圆发淡且主体占比偏小。", "nB": "黑底双态锁边稳健，但44px下青色倒影微点偏闷且底排空心小圈近乎消失，略上重下轻。", "nC": "红线倒影点阵概念有科幻感，但44px下外圈小圆和底点偏细弱，存在感一般。", "crit": "红线倒影点阵概念有科幻感，但44px下外圈小圆和底点偏细弱，存在感一般。"}, {"id": "W42", "grp": "G4", "origin": "v36_new", "ver": "V36精工", "name": "Z34 徕卡取景框·斜切虚实山", "rel": "logo_v36/w42.webp", "note": "将 45° 红线斜切装入深枪灰徕卡金属取景器画框，深浅壁纸 100% 锁边，精准呼应真实世界实景取景扫描", "basedOn": "Z34", "rank": 27, "avg": 6.83, "sA": 8.0, "sB": 6.5, "sC": 6.0, "top8Hits": 0, "nA": "暗金属粗表框包裹斜切山脊与点阵，彻底修复白底溶边问题，颇具取景器质感，但框中套框略显厚重。", "nB": "厚重深色阳极表框彻底根治白角融边，但左上微青点在44px死黑消失，且粗框略显局促。", "nC": "深色屏幕外框补齐了浅色44px边界，颇有TE掌机味，但框内山峰折线在44px偏挤。", "crit": "深色屏幕外框补齐了浅色44px边界，颇有TE掌机味，但框内山峰折线在44px偏挤。"}, {"id": "W33", "grp": "G3", "origin": "v36_new", "ver": "V36精工", "name": "Z12 浅底稳边·锡银×纯黑反转", "rel": "logo_v36/w33.webp", "note": "无框自然适配 iOS 圆角：上半采用博朗阳极锡银灰（纯白壁纸下清晰不融边）配实黑星，下半纯黑大幅提亮青白点云倒影", "basedOn": "Z12", "rank": 28, "avg": 6.73, "sA": 7.4, "sB": 6.4, "sC": 6.4, "top8Hits": 0, "nA": "上灰下黑水平红线切分实星与点云，仪表感清晰，但深底44px下半隐身、白底上半灰边稍软。", "nB": "锡灰上半比纯白更能锁住白底边缘，但44px下半灰微点消失成空黑，只剩五颗蓝点孤悬。", "nC": "灰黑撞色水平分割有瑞士海报腔，但44px下半点阵倒影太暗，层次略显单薄。", "crit": "灰黑撞色水平分割有瑞士海报腔，但44px下半点阵倒影太暗，层次略显单薄。"}, {"id": "E71", "grp": "G5", "origin": "jury", "ver": "盲测#3", "name": "碳黑骨白金缝", "rel": "logo_v26/e71.webp", "note": "Cinema 官方炭黑底 + 暖金内发光缝", "basedOn": "", "rank": 29, "avg": 6.53, "sA": 6.7, "sB": 5.6, "sC": 7.3, "top8Hits": 0, "nA": "黑底光泽白珠球斜切暖金光缝，质感干净、44px利落，但意象空泛似AI助手，缺空间地标属性。", "nB": "纯黑底锁边利落且44px无摩尔纹，但斜切白珠过于平庸公模，缺乏精密仪表识别度。", "nC": "极简哑光白球斜切金缝颇有博朗雕塑感，但44px略抽象像切开药丸，黑底偏冷。", "crit": "极简哑光白球斜切金缝颇有博朗雕塑感，但44px略抽象像切开药丸，黑底偏冷。"}, {"id": "Z18", "grp": "G1", "origin": "promoted_v35", "ver": "V35新亲选", "name": "左金实面·右青点阵红核", "rel": "logo_v35/z18.webp", "note": "Y13 官方色无斜杠版：正中一颗徕卡红 POI 核心锚定，左半远征金实圆+骨白切面星，右半高对比稀疏冰青+骨白点阵", "basedOn": "Y13", "rank": 30, "avg": 6.5, "sA": 7.0, "sB": 5.7, "sC": 6.8, "top8Hits": 0, "nA": "暖沙底白边星配稀疏青点半环，比P34简洁些，但左侧反差不足且右侧点阵过空，44px视觉失衡。", "nB": "黑底虽锁边，但右半仅剩细虚线弧近乎空黑，44px沦为严重左重右空的跛脚半圆。", "nC": "香槟金配红心点很清爽，但右半纯蓝色细虚线在44px偏空洞，左右视觉份量略失衡。", "crit": "香槟金配红心点很清爽，但右半纯蓝色细虚线在44px偏空洞，左右视觉份量略失衡。"}, {"id": "Y13", "grp": "G1", "origin": "founder", "ver": "V34亲选", "name": "半实半点阵·虚实星球", "rel": "logo_v34/y13.webp", "note": "X53 虚实叙事版：左半骨白实面负空间星芒，右半平滑过渡为冰蓝+骨白 OLED 点云矩阵，中轴一道外科级红线", "basedOn": "X53", "rank": 31, "avg": 6.47, "sA": 7.7, "sB": 4.3, "sC": 7.4, "top8Hits": 0, "nA": "竖分黑白半星与高密纯蓝点阵，44px轮廓清晰，但右侧蓝点过密缩小后糊成实色半圆，失了点云星感。", "nB": "黑底锁边难救44px教科书级摩尔纹灾难：右半细密蓝格完全糊成脏灰蓝块，星形荡然无存。", "nC": "纯白实星配高密度电蓝点阵，几何利落无废话，44px深浅屏都极清爽，略缺硬件触感。", "crit": "纯白实星配高密度电蓝点阵，几何利落无废话，44px深浅屏都极清爽，略缺硬件触感。"}, {"id": "Y15", "grp": "G2", "origin": "founder", "ver": "V34亲选", "name": "枪灰钛板×金星徕卡红点", "rel": "logo_v34/y15.webp", "note": "X53 徕卡硬件版：喷砂深枪灰阳极钛金属面 + CNC 精密穿孔远征金光四芒星 + 右上角一颗克制徕卡红指示点", "basedOn": "X53 / Leica", "rank": 32, "avg": 6.4, "sA": 6.9, "sB": 5.4, "sC": 6.9, "top8Hits": 0, "nA": "满屏深灰博朗穿孔面板居中淡金点阵星与红灯，极简克制但44px过暗偏小，更像录音笔或音箱遥控。", "nB": "深灰哑光壳锁边克制，但极细点阵十字在44px缺乏光学体量，整体灰闷如平庸电源键。", "nC": "纯点阵LED网罩极具博朗和Nothing隐忍美学，但44px下亮度偏低，扫视不够抓眼。", "crit": "纯点阵LED网罩极具博朗和Nothing隐忍美学，但44px下亮度偏低，扫视不够抓眼。"}, {"id": "K06★", "grp": "G5", "origin": "jury", "ver": "盲测#2", "name": "K06★ 切面地平", "rel": "logo_v26/originals/k06.webp", "note": "V21 雕塑旗舰双核之一", "basedOn": "", "rank": 33, "avg": 6.4, "sA": 6.2, "sB": 4.9, "sC": 8.1, "top8Hits": 0, "nA": "蓝橙渐变底配斜切白珠球，偏苹果消费社交柔和风，缺少徕卡/博朗工业冷峻感与3DGS视觉线索。", "nB": "蓝橙渐变双底尚能锁边，但柔光渐变配白球浓重平庸SaaS风，毫无瑞士理性与徕卡质感。", "nC": "蓝橙霞光渐变托起极简切缝白球，像Arc或Flighty出品，深浅44px轮廓极高级。", "crit": "蓝橙霞光渐变托起极简切缝白球，像Arc或Flighty出品，深浅44px轮廓极高级。"}, {"id": "Z14", "grp": "G3", "origin": "promoted_v35", "ver": "V35新亲选", "name": "钛板水平红槽·实金×穿孔星", "rel": "logo_v35/z14.webp", "note": "Y18 × Y15 硬件合体：枪灰喷砂钛板夹徕卡红槽，上半精铣拉丝香槟金实星，下半 CNC 微孔金光点阵+冰青灯环", "basedOn": "Y18 / Y15", "rank": 34, "avg": 5.87, "sA": 5.4, "sB": 6.1, "sC": 6.1, "top8Hits": 0, "nA": "暗金3D星配红线与极暗点阵倒影，44px下金灰混浊、下方点云几近消失，质感偏旧缺乏锐度。", "nB": "阳极灰壳双底锁边克制，但低反差古铜星配发丝红线与暗沉微点，44px下端糊成灰雾。", "nC": "暗金硬件质感克制，但整体对比度偏暗，深色44px下倒影点阵几乎糊成一团。", "crit": "暗金硬件质感克制，但整体对比度偏暗，深色44px下倒影点阵几乎糊成一团。"}, {"id": "H33", "grp": "G5", "origin": "founder", "ver": "V29", "name": "光镜×卫星地", "rel": "logo_v29/h33.webp", "note": "碳黑透明光学镜头夹住极薄金边卫星实景海岸盘+POI光点，精密克制", "basedOn": "", "rank": 35, "avg": 5.33, "sA": 6.0, "sB": 4.6, "sC": 5.4, "top8Hits": 0, "nA": "黑底暗青三层玻璃球，44px下偏冷暗发闷、层次不清，远不如P42通透，沦为平庸暗黑玻璃素材。", "nB": "黑底虽保白底锁边，但冷灰暗玻璃球在44px双底均反差过低，缩成暗淡模糊灰斑。", "nC": "暗灰调切割玻璃球在深色44px下太闷太暗，失去发光层次，缩小时像颗发灰弹珠。", "crit": "暗灰调切割玻璃球在深色44px下太闷太暗，失去发光层次，缩小时像颗发灰弹珠。"}, {"id": "W44", "grp": "G4", "origin": "v36_new", "ver": "V36精工", "name": "Z34×Z15 斜切星云×实景山脊", "rel": "logo_v36/w44.webp", "note": "深钛细框锁边：左上深空青金点云点缀骨白导航北极星，过 45° 徕卡红线右下翻转为暖瓷粗黑等高山脊与红 POI 锚点", "basedOn": "Z34 / Z15", "rank": 36, "avg": 5.2, "sA": 7.6, "sB": 3.7, "sC": 4.3, "top8Hits": 0, "nA": "黑框斜切山脊红点与暗底星点，瑞士平面风利落，但左上点阵太暗致深底44px偏残，不如P14饱满。", "nB": "纯白44px右下白角融边缺块，左上白微点在44px散成灰尘，红斜杠亦欠妥当。", "nC": "红斜线切分星空与白底山峰，浅色44px右下半融进背景成斜三角，Dock观感失衡。", "crit": "红斜线切分星空与白底山峰，浅色44px右下半融进背景成斜三角，Dock观感失衡。"}, {"id": "Z34", "grp": "G4", "origin": "promoted_v35", "ver": "V35新亲选", "name": "S01-B 斜切反转·点阵×等高脊", "rel": "logo_v35/z34.webp", "note": "S01-B × G42 45° 红线斜切反转：左上黑底冰青稀疏点阵，右下暖石白底粗犷墨青等高山脊与红峰点，44px 极稳", "basedOn": "S01-B / K25", "rank": 37, "avg": 5.17, "sA": 7.3, "sB": 3.8, "sC": 4.4, "top8Hits": 0, "nA": "红斜线切分暗点阵与米白山脊红点，有TE平面趣味，但深底左上隐身、白底右下米白角略溶边。", "nB": "纯白44px右下白角彻底融边缺角，左上超细青点阵在44px化为死黑，双重崩坏。", "nC": "红斜线配折线山脉像股市K线，浅色44px右下半融进白底变成缺角黑三角。", "crit": "红斜线配折线山脉像股市K线，浅色44px右下半融进白底变成缺角黑三角。"}, {"id": "W43", "grp": "G4", "origin": "v36_new", "ver": "V36精工", "name": "Z34 黑底无框圆章·点云×等高山", "rel": "logo_v36/w43.webp", "note": "彻底去外红环（零禁止标志误读）：纯黑底悬浮圆章内红线斜切左上 3DGS 点云雪峰与右下骨白等高实山+红峰点", "basedOn": "Z34", "rank": 38, "avg": 5.0, "sA": 6.1, "sB": 5.1, "sC": 3.8, "top8Hits": 0, "nA": "黑底小圆斜切暗线山与白底锯齿山，白底虽稳，但左上暗山44px糊失、主体过小沦为白色半月条纹。", "nB": "黑底虽救活纯白44px锁边，但圆内左上暗线在44px隐没于黑底，沦为右下偏坠半月。", "nC": "深色44px下左上暗面完全隐身，圆标直接缺一半像残缺扇形，识别度严重翻车。", "crit": "深色44px下左上暗面完全隐身，圆标直接缺一半像残缺扇形，识别度严重翻车。"}, {"id": "H35", "grp": "G5", "origin": "founder", "ver": "V29", "name": "钛镜×金峰POI", "rel": "logo_v29/h35.webp", "note": "拉丝钛金属徕卡聚光镜组，聚焦到中间真实金色雪峰与红金POI坐标针", "basedOn": "", "rank": 39, "avg": 4.37, "sA": 4.4, "sB": 4.2, "sC": 4.5, "top8Hits": 0, "nA": "玻璃球内硬塞金环与微型红地图大头针，44px下高光与细节糊成一团灰褐浑浊弹珠，直白且脏乱。", "nB": "黑底锁边无虞，但玻璃球内塞微缩地图与红针，44px完全糊成浑浊棕黑玻璃弹珠。", "nC": "玻璃球内嵌微缩地图与红钉想法好，但44px缩成一团糊黄噪点，彻底失去清晰度。", "crit": "玻璃球内嵌微缩地图与红钉想法好，但44px缩成一团糊黄噪点，彻底失去清晰度。"}, {"id": "E31", "grp": "G5", "origin": "founder", "ver": "V27", "name": "V3 暖纸朱金", "rel": "logo_v26/e31.webp", "note": "去除旧纸噪点，炭黑×朱砂×鎏金三带", "basedOn": "", "rank": 40, "avg": 3.97, "sA": 4.8, "sB": 3.2, "sC": 3.9, "top8Hits": 0, "nA": "米白底黑边复古橙红交织丝带环，对比虽强于P28，但白底44px外框消失且70年代复古风严重跑偏。", "nB": "纯白底在纯白44px边缘全融失框，红橙黑交织彩带纠缠复古，违背瑞士极简几何纪律。", "nC": "复古陶土色缠绕S环像咖啡烘焙或怀旧地铁标，浅色44px底色模糊，不搭3D探索。", "crit": "复古陶土色缠绕S环像咖啡烘焙或怀旧地铁标，浅色44px底色模糊，不搭3D探索。"}, {"id": "Z12", "grp": "G3", "origin": "promoted_v35", "ver": "V35新亲选", "name": "水平黑白反转·平行星", "rel": "logo_v35/z12.webp", "note": "Y18 极致阴阳反转：红线劈开满版暖石白上底（墨黑实星）与纯黑下底（发光青白点阵倒影星+空心环），深浅壁纸通杀", "basedOn": "Y18", "rank": 41, "avg": 3.93, "sA": 4.5, "sB": 3.1, "sC": 4.2, "top8Hits": 0, "nA": "上米白下纯黑水平红线切分，白底44px上半完全溶失成诡异黑半块，深底下半隐身，双端构图崩塌。", "nB": "奶白上半在纯白44px彻底融毁成残缺黑半圆，下半微点与空心小圈44px全糊，双败典型。", "nC": "上半米白在浅色44px完全消失，导致图标被腰斩成扁平黑块冒尖，白底首屏极差。", "crit": "上半米白在浅色44px完全消失，导致图标被腰斩成扁平黑块冒尖，白底首屏极差。"}, {"id": "G53", "grp": "G5", "origin": "founder", "ver": "V28", "name": "纯平瑞士矢量切片", "rel": "logo_v28/g53.webp", "note": "零立体纯平几何版 C03：墨黑双穹 + 金蓝胶囊片（16px 极清）", "basedOn": "", "rank": 42, "avg": 3.77, "sA": 4.2, "sB": 3.5, "sC": 3.6, "top8Hits": 0, "nA": "米白底黑圆斜切夹蓝杏胶囊条，白底44px外框完全溶入背景，造型像极简药丸或钱包，毫无空间联想。", "nB": "近白底色在纯白44px外廓全融，斜切黑圆语义模糊像禁用或金融零号标，工艺单薄。", "nC": "像极了数字银行或胶囊药丸Logo，毫无空间探索联想，浅色44px米白外框全融。", "crit": "像极了数字银行或胶囊药丸Logo，毫无空间探索联想，浅色44px米白外框全融。"}, {"id": "S16原", "grp": "G5", "origin": "founder", "ver": "V27", "name": "S16原版", "rel": "logo_v26/originals/s16_orig.webp", "note": "早期太空环带初版", "basedOn": "", "rank": 43, "avg": 3.77, "sA": 4.3, "sB": 2.9, "sC": 4.1, "top8Hits": 0, "nA": "奶白底复古橙黄缠绕丝带环，既像70年代老牌航司徽章、偏离科技定位，白底44px边界亦近乎消失。", "nB": "奶白底在纯白44px边缘几近融没，70年代红黄飘带纠缠杂乱，兼具S与无限环双俗气。", "nC": "70年代复古橙红飘带圆标更像播客或电台，浅色44px边缘融化，缺乏空间科技感。", "crit": "70年代复古橙红飘带圆标更像播客或电台，浅色44px边缘融化，缺乏空间科技感。"}, {"id": "E23", "grp": "G5", "origin": "founder", "ver": "V27", "name": "钛钢鎏金倒角", "rel": "logo_v26/e23.webp", "note": "延续 D08 钟表钢质感 + 暖金内倒角", "basedOn": "", "rank": 44, "avg": 3.7, "sA": 3.0, "sB": 3.8, "sC": 4.3, "top8Hits": 0, "nA": "暗灰底镀铬银色3D无限环，浓重2012年车标/老牌企业SaaS与Meta既视感，平庸无奇缺乏新物种气场。", "nB": "暗底双态锁边合格、镀铬立体感强，但彻头彻尾的金属无限环Meta克隆，似汽车车标。", "nC": "拉丝镀铬金属渲染不错，但无限圆环符号太俗套，像汽车车标或系统清理工具。", "crit": "拉丝镀铬金属渲染不错，但无限圆环符号太俗套，像汽车车标或系统清理工具。"}, {"id": "E12", "grp": "G5", "origin": "founder", "ver": "V27", "name": "碳黑拉丝金", "rel": "logo_v26/e12.webp", "note": "Cinema 碳黑 #0A0C0F + 拉丝香槟金精雕", "basedOn": "", "rank": 45, "avg": 3.67, "sA": 3.3, "sB": 3.7, "sC": 4.0, "top8Hits": 0, "nA": "深黑底磨砂金3D无限环，赤裸裸的Meta/加密理财风即视感，虽渲染工整但毫无品牌独特性与空间意象。", "nB": "暗底锁边稳固、香槟金造型比P08更洁净，却依然深陷Meta无限符雷区，毫无独特器物魂。", "nC": "黑底香槟金无限环散发浓重高端会员卡或金融App气味，精致但跑题且缺乏独特性。", "crit": "黑底香槟金无限环散发浓重高端会员卡或金融App气味，精致但跑题且缺乏独特性。"}, {"id": "F34", "grp": "G3", "origin": "founder", "ver": "V27亲选", "name": "S03 × D22 ", "rel": "logo_v26/f34.webp", "note": "融合：OLED 点阵星芒 + 信号红斜切（24px 以下略柔）", "basedOn": "", "rank": 46, "avg": 3.57, "sA": 4.3, "sB": 4.0, "sC": 2.4, "top8Hits": 0, "nA": "黑底白点阵星被粗红斜线拦腰斩断，直觉酷似「禁止/离线」标，44px细点略发虚。", "nB": "纯黑底锁白边尚可，但红色斜杠直踩禁止符号雷区，44px微点糊成灰噪十字。", "nC": "红斜杠划过点阵星，44px下极像禁用/报错/无定位图标，绝不敢放Dock。", "crit": "红斜杠划过点阵星，44px下极像禁用/报错/无定位图标，绝不敢放Dock。"}, {"id": "E13", "grp": "G5", "origin": "founder", "ver": "V27", "name": "冰川蓝瓷浮雕", "rel": "logo_v26/e13.webp", "note": "V10 冰川蓝底 + 暖白低浮雕", "basedOn": "", "rank": 47, "avg": 3.43, "sA": 2.9, "sB": 3.9, "sC": 3.5, "top8Hits": 0, "nA": "天蓝底白线交织无限环，堪称Meta×云盘通用公版教科书，毫无3DGS、地标或先锋工业设计基因。", "nB": "钢蓝底双态锁边清晰且矢量干净，但纯正Meta无限环克隆体，平庸如2016云盘公模。", "nC": "雾蓝底白线无限环活脱脱VPN或云同步工具，44px虽清晰但平庸透顶，零探索欲。", "crit": "雾蓝底白线无限环活脱脱VPN或云同步工具，44px虽清晰但平庸透顶，零探索欲。"}, {"id": "E25", "grp": "G5", "origin": "founder", "ver": "V27", "name": "D06 × S02 ", "rel": "logo_v26/e25.webp", "note": "融合：拉丝古铜螺旋外环 + 金色倾环", "basedOn": "", "rank": 48, "avg": 3.4, "sA": 3.2, "sB": 3.6, "sC": 3.4, "top8Hits": 0, "nA": "纯黑底高光拉丝金3D无限环，典型Meta换皮与Web3土豪金模板，严重背离Linear/博朗美学。", "nB": "纯黑底锁边合格，但立体香槟金扭结无限环直撞Meta克隆陷阱，毫无原创几何骨相。", "nC": "暗黑烫金无限圆环太像币圈钱包或理财App，完全没有三维平行世界探索感。", "crit": "暗黑烫金无限圆环太像币圈钱包或理财App，完全没有三维平行世界探索感。"}, {"id": "E36", "grp": "G5", "origin": "founder", "ver": "V27", "name": "S16 × S02 ", "rel": "logo_v26/e36.webp", "note": "融合：把暖朱金双条织进 S02-10 路径", "basedOn": "", "rank": 49, "avg": 2.63, "sA": 2.8, "sB": 2.4, "sC": 2.7, "top8Hits": 0, "nA": "奶白底橙红双线无限环，集「平庸Meta无限标」与「白底44px边界消失」双硬伤于一身，像旧公交卡。", "nB": "浅白底在纯白44px完全融失外框，扁平橙色无限环直踩Meta山寨坑，细缝在44px粘连。", "nC": "白底橙线无限循环标太像企业软件或运营商，浅色44px彻底丢框毫无神秘感。", "crit": "白底橙线无限循环标太像企业软件或运营商，浅色44px彻底丢框毫无神秘感。"}, {"id": "X53", "grp": "G2", "origin": "founder", "ver": "V33亲选", "name": "Nothing点阵×徕卡红光", "rel": "logo_v33/x53.webp", "note": "创始人从 V33 唯一入选进池：纯黑 OLED 球面点阵四芒星 + 徕卡红斜切（本次重点精修母本）", "basedOn": "F34", "rank": 50, "avg": 2.53, "sA": 3.1, "sB": 2.6, "sC": 1.9, "top8Hits": 0, "nA": "暗灰细点阵球叠加大红色斜杠，标准ISO「禁止通行」符号既视感，44px点阵发灰发糊似报错标。", "nB": "红色大斜杠直造禁止雷达语义灾难，极细点阵圆盘在44px彻底糊成暗灰雪花噪点。", "nC": "红斜杠直接贯穿圆盘罗盘，44px第一眼就是‘禁止定位/无GPS’报错标，绝对劝退。", "crit": "红斜杠直接贯穿圆盘罗盘，44px第一眼就是‘禁止定位/无GPS’报错标，绝对劝退。"}, {"id": "E33", "grp": "G5", "origin": "founder", "ver": "V27", "name": "双带极简精简", "rel": "logo_v26/e33.webp", "note": "4 细条合 2 粗带，小尺寸清晰度翻倍", "basedOn": "", "rank": 51, "avg": 2.43, "sA": 2.7, "sB": 2.0, "sC": 2.6, "top8Hits": 0, "nA": "纯白底细黑圆缠绕橙黄无限丝带，白底44px外框彻底消失，线条纤细脆弱且无限符套路毫无新意。", "nB": "纯白底在纯白44px全盘蒸发，极细多色无限丝线在44px断续失真，兼具Meta俗套与发丝雷区。", "nC": "白底彩色细飘带无限环太像SaaS或健身打卡App，浅色44px直接融进白背景。", "crit": "白底彩色细飘带无限环太像SaaS或健身打卡App，浅色44px直接融进白背景。"}, {"id": "K21", "grp": "G5", "origin": "founder", "ver": "V31", "name": "浓墨等高→雪湖", "rel": "logo_v31/k21.webp", "note": "改自 V29·H21：保留雪山碧湖与珊瑚金 POI 针，外层淡灰等高线加粗加深 3 倍为浓墨靛青，反差极清", "basedOn": "", "rank": 52, "avg": 2.4, "sA": 2.6, "sB": 2.1, "sC": 2.5, "top8Hits": 0, "nA": "2011年iOS卷角贴纸风，等高线纸配红大头针翻出湖泊，白底44px左上边缘全溶，过时廉价。", "nB": "2011卷角拟物遗毒，白底地图在纯白44px左上全融失界，湖景缩成杂乱碎斑。", "nC": "iOS6撕纸翻页加红图钉太古早，44px细碎杂乱，浅色屏边缘直接融进白底。", "crit": "iOS6撕纸翻页加红图钉太古早，44px细碎杂乱，浅色屏边缘直接融进白底。"}, {"id": "S02-10", "grp": "G5", "origin": "founder", "ver": "V27原", "name": "S02 连续双环", "rel": "logo_v26/originals/s02_10.webp", "note": "主攻核心：右侧含 3 个同族历史原版（S02原版/G02/R1C）+ 6 款 V25 + 4 款点名融合 F17–F20", "basedOn": "", "rank": 53, "avg": 2.27, "sA": 2.3, "sB": 2.2, "sC": 2.3, "top8Hits": 0, "nA": "纯白底纯黑单线圆套无限环，极度平庸的Meta线框公版，白底44px外框彻底消失如裸奔线稿。", "nB": "纯白底在纯白44px彻底消融无框，单薄黑线圆环缠无限符如廉价矢量素材，双踩大雷。", "nC": "纯白底细黑线无限圆标像未完成矢量草稿，泛滥无特色，浅色44px完全无边框。", "crit": "纯白底细黑线无限圆标像未完成矢量草稿，泛滥无特色，浅色44px完全无边框。"}, {"id": "G42", "grp": "G5", "origin": "founder", "ver": "V28", "name": "白纸网格山→真实雪峰", "rel": "logo_v28/g42.webp", "note": "大角度掀开：外 CAD 线框网格山，内无缝露出真实金顶雪山", "basedOn": "", "rank": 54, "avg": 2.1, "sA": 2.4, "sB": 1.5, "sC": 2.4, "top8Hits": 0, "nA": "素描雪山白纸卷角露出实景照片，2011年撕页贴纸套路，白底44px上半完全溶失成悬空碎纸片。", "nB": "纯白底雪山卷角在纯白44px上左右三边全灭，像粘在白纸上的破损灰纸屑，HIG灾难。", "nC": "雪山手绘卷角翻页太像十年前旅游攻略，浅色44px失去边界，缩小时灰蒙蒙一团。", "crit": "雪山手绘卷角翻页太像十年前旅游攻略，浅色44px失去边界，缩小时灰蒙蒙一团。"}, {"id": "K25", "grp": "G5", "origin": "founder", "ver": "V31", "name": "炭墨地形→崖径", "rel": "logo_v31/k25.webp", "note": "改自 V29·H25：保留可步行海崖石径，外层地形等高线加深加粗为炭墨线 + 珊瑚金 POI 针", "basedOn": "", "rank": 55, "avg": 2.03, "sA": 2.1, "sB": 1.8, "sC": 2.2, "top8Hits": 0, "nA": "米白等高线纸卷角掀开悬崖实景，陈旧拟物贴纸审美，白底44px左上全溶只剩右下污渍状色块。", "nB": "2011卷角拟物重灾区，浅白等高线在纯白44px四分之三融毁，仅剩右下泥泞照片残角。", "nC": "拟物卷纸地形图露实景照太老派，浅色44px整块米白消失，只剩模糊脏角。", "crit": "拟物卷纸地形图露实景照太老派，浅色44px整块米白消失，只剩模糊脏角。"}, {"id": "H25", "grp": "G5", "origin": "founder", "ver": "V29", "name": "等高→海岸径", "rel": "logo_v29/h25.webp", "note": "瑞士等高线地图掀开，直接露出一条真实可步行的海崖石径，呼应1:1自由行走", "basedOn": "", "rank": 56, "avg": 1.87, "sA": 2.0, "sB": 1.6, "sC": 2.0, "top8Hits": 0, "nA": "米白等高线卷角翻出海岸小径，与P11同属过时贴纸套路，白底44px上左边框灾难性完全蒸发。", "nB": "极浅米白卷角地图在纯白44px彻底蒸发失界，仅留右下模糊土块，2011拟物反面教材。", "nC": "比P11更淡的米白卷纸地图，浅色44px几乎彻底蒸发，完全不配当极简Dock图标。", "crit": "比P11更淡的米白卷纸地图，浅色44px几乎彻底蒸发，完全不配当极简Dock图标。"}, {"id": "S01-B", "grp": "G5", "origin": "founder", "ver": "V27原", "name": "S01-B 揭地球角", "rel": "logo_v26/originals/s01_b.webp", "note": "浅底揭角在浅壁纸上建议搭配细边框", "basedOn": "", "rank": 57, "avg": 1.77, "sA": 1.8, "sB": 1.4, "sC": 2.1, "top8Hits": 0, "nA": "空白米白纸卷角露出黑网格底，浓重2010年便签贴纸感，白底44px八成面积直接隐形仅剩一撮黑角。", "nB": "空白白纸卷角在纯白44px八成面积蒸发，只剩诡异黑线残角，全场最惨烈白底失界案。", "nC": "白底卷角露网格在浅色44px沦为空白方块配黑三角，极像损坏的备忘录图标。", "crit": "白底卷角露网格在浅色44px沦为空白方块配黑三角，极像损坏的备忘录图标。"}];
+const GROUPS = [{"key": "G1", "title": "主攻 1 · Z15 / Z18 左右切星精修（2 款 V35 亲选 → 4 款升级 W11–W14）", "sub": "W14（金实负星×红核×青点云，9.03 #1 三团全满贯）与 W12（博朗陶瓷×阳极钛环，8.97 #2 设计师第一）包揽全场冠亚军", "pool": ["Z15", "Z18"], "v36": ["W14", "W12", "W11", "W13"], "poolAvg": 7.45, "newAvg": 8.18, "delta": 0.73}, {"key": "G2", "title": "主攻 2 · Z19 / Z20 徕卡钛盘与双色铝精修（2 款 V35 亲选 → 4 款升级 W21–W24）", "sub": "W22（钛实×黑网双质感分盘，8.80 #3 用户第一 9.5）三团全进前八；W23 根治 Z20 细点糊团与白边，暴涨 +1.20 至 8.50 #5", "pool": ["Z19", "Z20"], "v36": ["W22", "W23", "W21", "W24"], "poolAvg": 7.87, "newAvg": 8.29, "delta": 0.42}, {"key": "G3", "title": "主攻 3 · Z11 / Z12 / Z14 水平切星精修（3 款 V35 亲选 → 6 款升级 W31–W36）", "sub": "W31 夺设计大师 #2（9.1）冲上 8.03 #9；W34 彻底根治 Z12 浅底融边暴涨 +3.47 分；W36 融合 Z19 圆盘暴涨 +1.83 分", "pool": ["Z11", "Z12", "Z14"], "v36": ["W31", "W32", "W36", "W35", "W34", "W33"], "poolAvg": 5.57, "newAvg": 7.53, "delta": 1.96}, {"key": "G4", "title": "主攻 4 · Z34 瑞士 45° 斜切地标精修（1 款 V35 亲选 → 4 款升级 W41–W44）", "sub": "W41（粗青点云+暖石黑护边，6.90 +1.73）与 W42（徕卡金属取景框，6.83 +1.66）大幅修复 Z34 暗底隐身与浅底缺角痛点", "pool": ["Z34"], "v36": ["W41", "W42", "W44", "W43"], "poolAvg": 5.17, "newAvg": 5.98, "delta": 0.81}, {"key": "G5", "title": "主攻 5 · 跨赛道双冠合体（W51 / W52）+ 29 款既有历史保留池", "sub": "W51（Z15×Z19 钛壳瓷星盘，8.70 #4 三团全满贯）与 W52（Z11×Z15 水平负形圆星，8.10 #8）全部挺进总榜前八", "pool": ["Y18", "E66", "F53", "C03", "E64", "E61", "E71", "Y13", "Y15", "K06★", "H33", "H35", "E31", "G53", "S16原", "E23", "E12", "F34", "E13", "E25", "E36", "X53", "E33", "K21", "S02-10", "G42", "K25", "H25", "S01-B"], "v36": ["W51", "W52"], "poolAvg": 4.45, "newAvg": 8.4, "delta": 3.95}];
+const BY_ID = Object.fromEntries(ITEMS.map(x => [x.id, x]));
+
+let state = {
+  selected: "W14",
+  filter: "all",
+  mode: "group",
+  favs: new Set(JSON.parse(localStorage.getItem("mocklife_v36_favs") || "[]"))
+};
+
+function saveFavs() {
+  localStorage.setItem("mocklife_v36_favs", JSON.stringify([...state.favs]));
+  document.getElementById("favCnt").textContent = state.favs.size;
+  document.getElementById("btnCopyFavs").textContent = `复制已收藏 (${state.favs.size})`;
+}
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove("show"), 2000);
+}
+function badgeOf(it, showRank) {
+  if (showRank) return { cls: it.origin==="v36_new"?"tag-v36":(it.origin==="promoted_v35"?"tag-prom":(it.origin==="jury"?"tag-jury":"tag-founder")), txt: "#" + it.rank };
+  if (it.origin === "promoted_v35") return { cls: "tag-prom", txt: "V35亲选" };
+  if (it.origin === "v36_new") return { cls: "tag-v36", txt: "V36新" };
+  if (it.origin === "jury") return { cls: "tag-jury", txt: "盲测" };
+  return { cls: "tag-founder", txt: it.ver==="V34亲选" ? "V34选" : "保留" };
+}
+function makeCard(it, showRank=false) {
+  const b = badgeOf(it, showRank);
+  const scCls = it.avg >= 8.3 ? "hi" : (it.avg >= 7.4 ? "mid" : "");
+  const isFav = state.favs.has(it.id);
+  const d = document.createElement("div");
+  d.className = "card" + (it.origin==="v36_new"?" is-v36":"") + (it.origin==="promoted_v35"?" is-prom":"") + (state.selected===it.id?" selected":"");
+  d.dataset.id = it.id;
+  d.innerHTML = `
+    <span class="tag-dot ${b.cls}">${b.txt}</span>
+    <button class="fav-mini ${isFav?"on":""}" title="收藏" data-fav="${it.id}">${isFav?"♥":"♡"}</button>
+    <div class="icon-wrap"><img src="${it.rel}" alt="${it.id}" loading="eager"></div>
+    <div class="c-id">${it.id}</div>
+    <div class="c-name">${it.name}</div>
+    <div class="c-score ${scCls}">${it.avg.toFixed(2)} 分</div>
+  `;
+  d.addEventListener("click", (e) => {
+    if (e.target.closest("[data-fav]")) { e.stopPropagation(); toggleFav(it.id); return; }
+    selectIcon(it.id);
+  });
+  return d;
+}
+function toggleFav(id) {
+  if (state.favs.has(id)) state.favs.delete(id); else state.favs.add(id);
+  saveFavs(); renderAll(); updateInspector();
+}
+function selectIcon(id) {
+  state.selected = id;
+  document.querySelectorAll(".card").forEach(c => c.classList.toggle("selected", c.dataset.id === id));
+  updateInspector();
+}
+function updateInspector() {
+  const it = BY_ID[state.selected] || ITEMS[0];
+  document.getElementById("simHero1").src = it.rel;
+  document.getElementById("simHero2").src = it.rel;
+  document.getElementById("insImg").src = it.rel;
+  document.getElementById("insId").textContent = it.id;
+  document.getElementById("insOrigin").textContent = it.origin==="promoted_v35" ? "V35新晋亲选" : (it.origin==="v36_new" ? "V36 手术精修" : (it.origin==="jury" ? "盲测保留Top5" : it.ver));
+  document.getElementById("insRank").textContent = `总榜 #${it.rank} / 57` + (it.top8Hits===3 ? " · 全满贯" : "");
+  document.getElementById("insName").textContent = it.name;
+  document.getElementById("insBased").textContent = it.basedOn ? `母本：${it.basedOn} · ${it.note}` : it.note;
+  document.getElementById("scAvg").textContent = it.avg.toFixed(2);
+  document.getElementById("scA").textContent = it.sA.toFixed(1);
+  document.getElementById("scB").textContent = it.sB.toFixed(1);
+  document.getElementById("scC").textContent = it.sC.toFixed(1);
+  const rows = [];
+  if (it.nC) rows.push(`<div class="crit-item"><b>硬件用户 (${it.sC.toFixed(1)})</b>${it.nC}</div>`);
+  if (it.nB) rows.push(`<div class="crit-item"><b>设计大师 (${it.sB.toFixed(1)})</b>${it.nB}</div>`);
+  if (it.nA) rows.push(`<div class="crit-item"><b>创始人/VC (${it.sA.toFixed(1)})</b>${it.nA}</div>`);
+  document.getElementById("critList").innerHTML = rows.join("") || `<div class="crit-item"><b>说明</b>${it.note}</div>`;
+  const fb = document.getElementById("btnFavToggle");
+  const on = state.favs.has(it.id);
+  fb.classList.toggle("fav-on", on);
+  fb.textContent = on ? "♥ 已收藏此款" : "♡ 收藏此款";
+}
+function matches(it) {
+  if (state.filter === "all") return true;
+  if (state.filter === "v36_new") return it.origin === "v36_new";
+  if (state.filter === "promoted_v35") return it.origin === "promoted_v35";
+  if (state.filter === "focus28") return it.origin === "v36_new" || it.origin === "promoted_v35";
+  if (state.filter === "pool37") return it.origin !== "v36_new";
+  if (state.filter === "top12") return it.rank <= 12;
+  if (state.filter === "fav") return state.favs.has(it.id);
+  return true;
+}
+function renderAll() {
+  const t12 = document.getElementById("top12Grid");
+  t12.innerHTML = "";
+  ITEMS.slice(0, 12).forEach(it => t12.appendChild(makeCard(it, true)));
+  document.getElementById("top12Section").style.display = (state.filter === "all" && state.mode === "group") ? "" : "none";
+
+  const ws = document.getElementById("workspace");
+  ws.innerHTML = "";
+  if (state.mode === "rank" || state.filter !== "all") {
+    const list = ITEMS.filter(matches);
+    const sec = document.createElement("section"); sec.className = "panel-card";
+    sec.innerHTML = `<div class="panel-hdr"><h2>筛选结果 · 共 ${list.length} 款（按 30 评委盲测总分排序）</h2><span class="sub">统一 80×80px 规格</span></div>`;
+    const g = document.createElement("div"); g.className = "icon-grid";
+    if (!list.length) g.innerHTML = `<p style="color:var(--muted);font-size:13px;grid-column:1/-1;padding:16px 0">暂无收藏，点击卡片右上角 ♡ 添加。</p>`;
+    else list.forEach(it => g.appendChild(makeCard(it, true)));
+    sec.appendChild(g); ws.appendChild(sec);
+    return;
+  }
+
+  GROUPS.forEach((gm, idx) => {
+    const sec = document.createElement("section");
+    sec.className = "panel-card" + (idx < 4 ? " featured" : "");
+    if (gm.key !== "G5") {
+      const splitCls = gm.pool.length === 1 ? "split-row narrow-l" : (gm.pool.length === 3 ? "split-row wide-l" : "split-row");
+      const pCls = gm.pool.length === 1 ? "grid-1" : (gm.pool.length === 3 ? "grid-3" : "grid-2");
+      const nCls = gm.v36.length === 6 ? "grid-3" : "grid-4";
+      sec.innerHTML = `
+        <div class="panel-hdr">
+          <div><h2>${gm.title}</h2><div class="sub">${gm.sub}</div></div>
+          <span class="lift-badge">V35 母本 ${gm.poolAvg.toFixed(2)} → V36 新 ${gm.v36.length} 款 ${gm.newAvg.toFixed(2)} (+${gm.delta.toFixed(2)})</span>
+        </div>
+        <div class="${splitCls}">
+          <div>
+            <div class="sub-lbl pool"><span>左 · V35 亲选母本 (${gm.pool.length})</span><span>${gm.poolAvg.toFixed(2)}</span></div>
+            <div class="${pCls}" id="pool_${gm.key}"></div>
+          </div>
+          <div class="split-div"></div>
+          <div>
+            <div class="sub-lbl v36"><span>右 · V36 手术级精修升级 (${gm.v36.length} 款)</span><span>均分 ${gm.newAvg.toFixed(2)}</span></div>
+            <div class="${nCls}" id="v36_${gm.key}"></div>
+          </div>
+        </div>
+      `;
+    } else {
+      sec.innerHTML = `
+        <div class="panel-hdr">
+          <div><h2>${gm.title}</h2><div class="sub">${gm.sub}</div></div>
+          <span class="lift-badge">历史 29 款 ${gm.poolAvg.toFixed(2)} → 跨赛道双冠 ${gm.newAvg.toFixed(2)} (+${gm.delta.toFixed(2)})</span>
+        </div>
+        <div style="margin-bottom:14px">
+          <div class="sub-lbl v36"><span>✨ 跨赛道双冠终极合体（W51 = Z15×Z19 / W52 = Z11×Z15）</span><span>均分 ${gm.newAvg.toFixed(2)}</span></div>
+          <div class="grid-4" id="v36_${gm.key}"></div>
+        </div>
+        <div>
+          <div class="sub-lbl pool"><span>★ 既有历史保留精选池（29 款：含 V34 亲选 Y13/Y15/Y18 与盲测经典）</span><span>均分 ${gm.poolAvg.toFixed(2)}</span></div>
+          <div class="grid-6" id="pool_${gm.key}"></div>
+        </div>
+      `;
+    }
+    ws.appendChild(sec);
+    const gp = sec.querySelector(`#pool_${gm.key}`);
+    const gn = sec.querySelector(`#v36_${gm.key}`);
+    gm.pool.forEach(id => gp.appendChild(makeCard(BY_ID[id], false)));
+    gm.v36.forEach(id => gn.appendChild(makeCard(BY_ID[id], false)));
+  });
+}
+
+document.querySelectorAll(".wp-btn").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".wp-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  document.getElementById("phoneScreen").className = "iphone-screen " + b.dataset.wp;
+}));
+document.getElementById("appNameInput").addEventListener("input", e => {
+  document.getElementById("simLbl1").textContent = e.target.value.trim() || "探索";
+});
+document.getElementById("btnFavToggle").addEventListener("click", () => toggleFav(state.selected));
+document.getElementById("btnCopyFavs").addEventListener("click", () => {
+  const a = [...state.favs];
+  if (!a.length) { showToast("先点 ♡ 收藏喜欢的编号再复制"); return; }
+  navigator.clipboard?.writeText("MockLife V36 终选收藏：" + a.join("、")).catch(() => {});
+  showToast("已复制：" + a.join("、"));
+});
+document.querySelectorAll("#filterBar .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#filterBar .pill").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.filter = b.dataset.filter;
+  renderAll();
+}));
+document.querySelectorAll("#modeBar .pill").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#modeBar .pill").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  state.mode = b.dataset.mode;
+  renderAll();
+}));
+
+saveFavs(); renderAll(); updateInspector();
+</script>
+</body>
+</html>
