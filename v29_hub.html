@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080b12" />
+  <title>MockLife · V29 半球地球 + 满屏背景（三套去割裂感重构方案）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#080b12; --card:#101520; --ink:#f3f6fb; --muted:#97a5b8; --line:rgba(255,255,255,0.10); --acc:#38bdf8; }
+    html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(8,11,18,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 0 clamp(16px,4vw,48px); height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; }
+    .shell { max-width: 1360px; margin: 0 auto; padding: 36px clamp(16px,4vw,48px) 76px; }
+    .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--acc); margin-bottom: 10px; text-transform: uppercase; }
+    h1 { font-size: clamp(26px,3vw,38px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 12px; }
+    .lead { max-width: 860px; font-size: 14px; line-height: 1.72; color: var(--muted); margin-bottom: 26px; }
+    .lead strong { color: #fff; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .ecard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s; }
+    .ecard.win { border-color: rgba(56,189,248,0.75); box-shadow: 0 0 34px rgba(56,189,248,0.14); }
+    .ecard:hover { border-color: rgba(125,211,252,0.88); }
+    .eframe { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; cursor: pointer; }
+    .eframe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .4s ease; }
+    .ecard:hover .eframe img { transform: scale(1.025); }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(8,11,18,0.88); color: #fff; font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.22); }
+    .badge.rec { background: var(--acc); color: #041320; border-color: var(--acc); font-weight: 700; }
+    .ebody { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
+    .ebody small { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--acc); letter-spacing: 0.08em; margin-bottom: 5px; }
+    .ebody h3 { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .ebody p { font-size: 13px; line-height: 1.62; color: var(--muted); }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .btn { border: 1px solid rgba(255,255,255,0.22); background: transparent; color: var(--ink); padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn.pri { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: #080b12; display: flex; flex-direction: column; height: 100dvh; }
+    .vbar { flex: 0 0 48px; background: #101520; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; }
+    .vgrp { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .vbtn { border: 0; background: transparent; color: rgba(255,255,255,0.78); font-size: 12px; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .vbtn.active { background: var(--acc); color: #041320; font-weight: 700; }
+    .vbody { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; background: #000; }
+    .viewer.mob .vbody { background: #181a20; }
+    .viewer.mob iframe { width: 390px; height: min(844px, calc(100% - 28px)); border-radius: 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 0 8px #262932; }
+    @media (max-width: 960px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">MOCKLIFE · V29 去割裂感三版对比</span>
+    <button type="button" class="btn" id="hub-lang">默认打开：中文</button>
+  </header>
+  <main class="shell">
+    <p class="kicker">FIXING THE V28 COLLAGE FEEL · 3 ART-DIRECTED SOLUTIONS</p>
+    <h1>去掉“硬贴贴纸感”，让半球地球与满屏风景真正融为一体。</h1>
+    <p class="lead">V28 看起来怪的核心原因有 4 个：① 硬边地球直接“腰斩”了骑手/潜水员/登山者；② 明亮白天实景与太空蓝色球体光影打架；③ 半球太高遮掉了近一半画面；④ 文字和光点全部堆死在画面正中。下面 <strong>V29 三套方案</strong> 统一改为<strong>冷调轨道光影 + 分栏文字布局 + 无切割渐变融合</strong>，点击即可对比。</p>
+    <div class="grid-3" id="grid-3"></div>
+  </main>
+  <div class="viewer" id="viewer" hidden>
+    <div class="vbar">
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-back">← 返回</button>
+        <button type="button" class="vbtn" data-open="c">主推 · V29-C 宽幕低地平线</button>
+        <button type="button" class="vbtn" data-open="a">V29-A 氛围融汇</button>
+        <button type="button" class="vbtn" data-open="b">V29-B 柔焦星轨连线</button>
+      </div>
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-lang">中文 / EN</button>
+        <button type="button" class="vbtn" id="vb-mob">iPhone 竖屏</button>
+        <a class="vbtn" id="vb-raw" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </div>
+    <div class="vbody"><iframe id="vf" src="about:blank"></iframe></div>
+  </div>
+  <script>
+    const ITEMS = [
+      { id: 'c', rec: true, badge: '主推 · V29-C', sub: 'WIDE LOW ORBITAL HORIZON', title: 'C · 宽幕低地平线', img: './assets_v29/v29_c_thumb.webp', src: './v29_c_low_horizon.html', desc: '把半球压低成宽阔弧形地平线（仅占底部约 24%），把超过七成画面还给纯净高清风景与 1080p 视频，骑手、虎鲸、冰梯全部完整呼吸，最像电影级官网。' },
+      { id: 'a', rec: false, badge: '方案 A · V29-A', sub: 'ORBITAL DUSK BLEND', title: 'A · 太空舷窗氛围融汇', img: './assets_v29/v29_a_thumb.webp', src: './v29_a_mist_blend.html', desc: '保留接近 V26-2B 的饱满半球高度，用丝滑深空暮色渐变把上方实景自然融进黑暗轨道，再抬出发光蓝弧地球，彻底消灭硬切割贴纸感。' },
+      { id: 'b', rec: false, badge: '方案 B · V29-B', sub: 'SPATIAL BLUR + TETHER', title: 'B · 柔焦星轨连线', img: './assets_v29/v29_b_thumb.webp', src: './v29_b_tether_glass.html', desc: '底部加入光学毛玻璃景深柔焦过渡，并从地球当前光点向上牵引一条极细微光坐标线指向眼前全景，逻辑最清晰、最具空间产品科技感。' }
+    ];
+    let lang = 'zh', mob = false, cur = null;
+    const mkCard = (it) => `
+      <article class="ecard ${it.rec ? 'win' : ''}">
+        <div class="eframe" data-open="${it.id}">
+          <img src="${it.img}" alt="${it.title}" loading="lazy">
+          <span class="badge ${it.rec ? 'rec' : ''}">${it.badge}</span>
+        </div>
+        <div class="ebody">
+          <div><small>${it.sub}</small><h3>${it.title}</h3><p>${it.desc}</p></div>
+          <div class="acts">
+            <button type="button" class="btn pri" data-open="${it.id}">全屏体验 ↗</button>
+            <button type="button" class="btn" data-mob="${it.id}">iPhone 竖屏</button>
+            <a class="btn" href="${it.src}?lang=${lang}" target="_blank" rel="noopener">独立打开</a>
+          </div>
+        </div>
+      </article>`;
+    const render = () => { document.getElementById('grid-3').innerHTML = ITEMS.map(mkCard).join(''); };
+    const viewer = document.getElementById('viewer'), vf = document.getElementById('vf');
+    const openV = (id, asMob = false) => {
+      const it = ITEMS.find((x) => x.id === id); if (!it) return;
+      cur = id; mob = asMob; vf.src = `${it.src}?lang=${lang}`;
+      viewer.hidden = false; viewer.classList.toggle('mob', mob); document.body.style.overflow = 'hidden';
+      document.getElementById('vb-raw').href = `${it.src}?lang=${lang}`;
+      document.getElementById('vb-mob').classList.toggle('active', mob);
+      document.querySelectorAll('.vbar [data-open]').forEach((b) => b.classList.toggle('active', b.dataset.open === id));
+    };
+    document.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-open]'); if (o) return openV(o.dataset.open, false);
+      const m = e.target.closest('[data-mob]'); if (m) return openV(m.dataset.mob, true);
+    });
+    document.getElementById('vb-back').addEventListener('click', () => { viewer.hidden = true; vf.src = 'about:blank'; document.body.style.overflow = ''; });
+    document.getElementById('vb-mob').addEventListener('click', () => { mob = !mob; viewer.classList.toggle('mob', mob); document.getElementById('vb-mob').classList.toggle('active', mob); });
+    document.getElementById('hub-lang').addEventListener('click', (e) => { lang = lang === 'zh' ? 'en' : 'zh'; e.target.textContent = lang === 'zh' ? '默认打开：中文' : 'Default: English'; render(); });
+    document.getElementById('vb-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; vf.contentWindow?.postMessage({ type: 'set-lang', lang }, '*'); if (cur) document.getElementById('vb-raw').href = `${ITEMS.find((x) => x.id === cur).src}?lang=${lang}`; });
+    render();
+  </script>
+</body>
+</html>
