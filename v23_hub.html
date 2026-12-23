@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>MockLife · V23 地球与环绕 UI 融合三方案对比台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#080b11; --card:#101622; --ink:#f4f7fb; --muted:#9aa6ba; --line:rgba(255,255,255,0.10); --acc:#38bdf8; }
+    html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(8,11,17,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 0 clamp(16px,4vw,48px); height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+    .shell { max-width: 1320px; margin: 0 auto; padding: 40px clamp(16px,4vw,48px) 72px; }
+    .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--acc); margin-bottom: 10px; text-transform: uppercase; }
+    h1 { font-size: clamp(26px,3.2vw,40px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.16; margin-bottom: 12px; }
+    .lead { max-width: 820px; font-size: 14px; line-height: 1.68; color: var(--muted); margin-bottom: 28px; }
+    .lead strong { color: #e2eeff; }
+    .sec-lbl { font-family: ui-monospace, monospace; font-size: 10.5px; letter-spacing: 0.14em; color: rgba(255,255,255,0.52); text-transform: uppercase; margin: 28px 0 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .ecard { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .22s ease, transform .22s ease; }
+    .ecard:hover { transform: translateY(-2px); border-color: rgba(125,211,252,0.45); }
+    .ecard.win { border-color: rgba(56,189,248,0.62); box-shadow: 0 0 36px rgba(56,189,248,0.12); }
+    .eframe { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; cursor: pointer; }
+    .eframe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s ease; }
+    .ecard:hover .eframe img { transform: scale(1.03); }
+    .badge { position: absolute; top: 10px; left: 10px; background: rgba(8,11,17,0.88); color: #fff; font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); }
+    .badge.rec { background: var(--acc); color: #041320; border-color: var(--acc); }
+    .ebody { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; flex: 1; }
+    .ebody small { display: block; font-family: ui-monospace, monospace; font-size: 10px; color: var(--acc); letter-spacing: 0.08em; margin-bottom: 6px; }
+    .ebody h2 { font-size: 17.5px; font-weight: 600; margin-bottom: 6px; }
+    .ebody p { font-size: 13px; line-height: 1.62; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip { font-size: 10.5px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(186,230,253,0.22); color: #cfe6ff; background: rgba(56,189,248,0.08); }
+    .acts { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .btn { border: 1px solid rgba(255,255,255,0.22); background: transparent; color: var(--ink); padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 500; cursor: pointer; text-decoration: none; }
+    .btn.pri { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: #0c0d10; display: flex; flex-direction: column; height: 100dvh; }
+    .vbar { flex: 0 0 48px; background: #12151d; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; overflow-x: auto; }
+    .vgrp { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .vbtn { border: 0; background: transparent; color: rgba(255,255,255,0.78); font-size: 12px; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .vbtn.active { background: var(--acc); color: #041320; font-weight: 700; }
+    .vbody { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; background: #000; }
+    .viewer.mob .vbody { background: #181a20; }
+    .viewer.mob iframe { width: 390px; height: min(844px, calc(100% - 28px)); border-radius: 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 0 8px #262932; }
+    @media (max-width: 980px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">MOCKLIFE · V23 空间 UI 融合对比</span>
+    <button type="button" class="btn" id="hub-lang">默认打开：中文</button>
+  </header>
+  <main class="shell">
+    <p class="kicker">3 COHESIVE SPATIAL UI DIRECTIONS · LOCKED FULLSCREEN PURE EARTH</p>
+    <h1>保留满屏纯净地球，重做「环绕 UI」的造型与光感。</h1>
+    <p class="lead">针对 <strong>V22-A</strong> 反馈的「太方、生硬、和地球不匹配」，我们锁定了地球尺寸与纯净度，参考 <strong>Apple visionOS 空间玻璃</strong> 与 <strong>WebGL 星球交互设计</strong>，彻底去掉直角白边、整圈铁丝线与拖动斜切变形，做出 <strong>3 种轮廓、高度与材质完全不同</strong> 的融合方案供你实机对比。</p>
+    <p class="sec-lbl">新增 3 套空间融合方案（可点击全屏切换对比）</p>
+    <div class="grid-3" id="grid-new"></div>
+    <p class="sec-lbl">对照基准（原样保留）</p>
+    <div class="grid-2" id="grid-ref"></div>
+  </main>
+  <div class="viewer" id="viewer" hidden>
+    <div class="vbar">
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-back">← 返回</button>
+        <button type="button" class="vbtn" data-open="a">V23-A 玻璃圆角</button>
+        <button type="button" class="vbtn" data-open="b">V23-B 圆镜舷窗</button>
+        <button type="button" class="vbtn" data-open="c">V23-C 低轨胶片带</button>
+        <button type="button" class="vbtn" data-open="v22a">对照：旧 V22-A</button>
+        <button type="button" class="vbtn" data-open="v21a">对照：V21-A</button>
+      </div>
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-lang">中文 / EN</button>
+        <button type="button" class="vbtn" id="vb-mob">iPhone 竖屏</button>
+        <a class="vbtn" id="vb-raw" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </div>
+    <div class="vbody"><iframe id="vf" src="about:blank"></iframe></div>
+  </div>
+  <script>
+    const NEW_ITEMS = [
+      { id: 'a', badge: '主推 · V23-A', rec: true, sub: 'VISIONOS GLASS SQUIRCLE', title: 'V23-A · 悬浮圆角玻璃舷窗', img: './assets_v23/v23_a_thumb.webp', src: './v23_a_glass_squircle.html', desc: '连续圆角玻璃外框 + 随旋转扫过的高光边 + 底部地球蓝反光，整体下移让出欧非大陆与云层，远端卡片柔化融进太空。', chips: ['visionOS 玻璃', '圆角微倒角', '地球蓝反光'] },
+      { id: 'b', badge: '同构 · V23-B', rec: true, sub: 'ORBITAL OPTICAL PORTHOLES', title: 'V23-B · 星球同构圆镜舷窗', img: './assets_v23/v23_b_thumb.webp', src: './v23_b_orbital_portholes.html', desc: '全圆形光学舷窗直接呼应地球球体轮廓，自带轻微球面镜折射与双月牙高光边框，沿下弧面轻盈托住地球。', chips: ['1:1 纯圆镜', '穹顶微折射', '下弧托球'] },
+      { id: 'c', badge: '留白 · V23-C', rec: true, sub: 'LOWER SEAMLESS VISOR', title: 'V23-C · 低轨全景光感胶片带', img: './assets_v23/v23_c_thumb.webp', src: './v23_c_lower_visor.html', desc: '无硬边框大圆角全景胶片条，沉在地球下三分之一位置，把 ~75% 的壮丽蓝色地球完全留白给用户。', chips: ['无硬边框', '75% 地球留白', '低轨胶囊'] }
+    ];
+    const REF_ITEMS = [
+      { id: 'v22a', badge: '旧版基准 · V22-A', rec: false, sub: 'PREVIOUS RECTANGULAR RING', title: 'V22-A · 旧版直角单环（对照）', img: './assets_v22/v22_a_thumb.webp', src: './v22_a_single_ring_earth.html', desc: '上轮直角硬边 + 中线截球 + 整圈细铁丝线版本，方便你一眼对比 V23 三套方案的质感跃迁。', chips: ['对比基准'] },
+      { id: 'v21a', badge: '已认可保留 · V21-A', rec: false, sub: 'PURE CURVED RING', title: 'V21-A · 纯大环 + 穿云', img: './assets_v21/v21_a_thumb.webp', src: './v21_a_ring_dive.html', desc: '原样保留的无地球极简大环版本，点击风景同样破云直达。', chips: ['纯大环'] }
+    ];
+    const ALL = [...NEW_ITEMS, ...REF_ITEMS];
+    let lang = 'zh', mob = false, cur = null;
+    const mkCard = (it) => `
+      <article class="ecard ${it.rec ? 'win' : ''}">
+        <div class="eframe" data-open="${it.id}">
+          <img src="${it.img}" alt="${it.title}" loading="lazy">
+          <span class="badge ${it.rec ? 'rec' : ''}">${it.badge}</span>
+        </div>
+        <div class="ebody">
+          <div>
+            <small>${it.sub}</small>
+            <h2>${it.title}</h2>
+            <p>${it.desc}</p>
+            <div class="chips">${it.chips.map((c) => `<span class="chip">${c}</span>`).join('')}</div>
+          </div>
+          <div class="acts">
+            <button type="button" class="btn pri" data-open="${it.id}">全屏体验 ↗</button>
+            <button type="button" class="btn" data-mob="${it.id}">iPhone 竖屏</button>
+            <a class="btn" href="${it.src}?lang=${lang}" target="_blank" rel="noopener">独立打开</a>
+          </div>
+        </div>
+      </article>`;
+    const render = () => {
+      document.getElementById('grid-new').innerHTML = NEW_ITEMS.map(mkCard).join('');
+      document.getElementById('grid-ref').innerHTML = REF_ITEMS.map(mkCard).join('');
+    };
+    const viewer = document.getElementById('viewer'), vf = document.getElementById('vf');
+    const openV = (id, asMob = false) => {
+      const it = ALL.find((x) => x.id === id); if (!it) return;
+      cur = id; mob = asMob; vf.src = `${it.src}?lang=${lang}`;
+      viewer.hidden = false; viewer.classList.toggle('mob', mob); document.body.style.overflow = 'hidden';
+      document.getElementById('vb-raw').href = `${it.src}?lang=${lang}`;
+      document.getElementById('vb-mob').classList.toggle('active', mob);
+      document.querySelectorAll('.vbar [data-open]').forEach((b) => b.classList.toggle('active', b.dataset.open === id));
+    };
+    document.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-open]'); if (o) return openV(o.dataset.open, false);
+      const m = e.target.closest('[data-mob]'); if (m) return openV(m.dataset.mob, true);
+    });
+    document.getElementById('vb-back').addEventListener('click', () => { viewer.hidden = true; vf.src = 'about:blank'; document.body.style.overflow = ''; });
+    document.getElementById('vb-mob').addEventListener('click', () => { mob = !mob; viewer.classList.toggle('mob', mob); document.getElementById('vb-mob').classList.toggle('active', mob); });
+    document.getElementById('hub-lang').addEventListener('click', (e) => { lang = lang === 'zh' ? 'en' : 'zh'; e.target.textContent = lang === 'zh' ? '默认打开：中文' : 'Default: English'; render(); });
+    document.getElementById('vb-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; vf.contentWindow?.postMessage({ type: 'set-lang', lang }, '*'); if (cur) document.getElementById('vb-raw').href = `${ALL.find((x) => x.id === cur).src}?lang=${lang}`; });
+    render();
+  </script>
+</body>
+</html>
