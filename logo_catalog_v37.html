@@ -50,6 +50,7 @@ html, body {
 .tb-left span { color: var(--muted); font-weight: 500; font-size: 12px; }
 .tb-right { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .tb-right::-webkit-scrollbar { display: none; }
+.sz-seg { display: inline-flex; gap: 2px; margin-right: 4px; }
 
 .chip {
   background: rgba(255,255,255,0.04);
@@ -367,7 +368,7 @@ html, body {
   <header class="topbar">
     <div class="tb-left">MockLife <span>57 款</span></div>
     <div class="tb-right">
-      <div class="sz-seg" style="display:inline-flex;gap:2px;margin-right:4px">
+      <div class="sz-seg">
         <button class="chip szb" data-sz="sz-sm">小</button>
         <button class="chip szb on" data-sz="">中</button>
         <button class="chip szb" data-sz="sz-lg">大</button>
