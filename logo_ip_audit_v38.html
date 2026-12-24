@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MockLife · 终选 12 款合规实证、救回验收与投票规则确认台</title>
+<style>
+:root {
+  --bg: #090b0f;
+  --panel: #10141c;
+  --card: #151a24;
+  --line: rgba(255,255,255,0.09);
+  --line-hi: rgba(255,255,255,0.24);
+  --text: #f3f4f6;
+  --muted: #94a3b8;
+  --green: #34d399;
+  --green-bg: rgba(16,185,129,0.12);
+  --amber: #fbbf24;
+  --amber-bg: rgba(245,158,11,0.12);
+  --red: #f87171;
+  --red-bg: rgba(239,68,68,0.12);
+  --blue: #38bdf8;
+  --blue-bg: rgba(56,189,248,0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.55;
+  padding-bottom: 92px;
+}
+
+/* TOP NAV */
+.nav {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(9,11,15,0.88); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.nav-brand { font-size: 14px; font-weight: 700; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+.nav-brand span { font-size: 11px; color: var(--muted); font-weight: 500; }
+.nav-links { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-a {
+  text-decoration: none; color: var(--muted); font-size: 12px; font-weight: 600;
+  padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); white-space: nowrap;
+  background: rgba(255,255,255,0.03);
+}
+.nav-a:hover { color: #fff; border-color: var(--line-hi); }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 18px 16px 32px; display: flex; flex-direction: column; gap: 22px; }
+
+/* HERO BANNER */
+.hero {
+  background: linear-gradient(135deg, #131926 0%, #0e121a 100%);
+  border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px;
+}
+.hero h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+.hero p { font-size: 13.5px; color: var(--muted); }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.hchip { font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255,255,255,0.04); color: #e2e8f0; }
+
+/* SECTION CARD */
+.sec {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec-title { font-size: 16.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.sec-sub { font-size: 12.5px; color: var(--muted); }
+
+/* IOS SQUIRCLE */
+.sq {
+  border-radius: 22.37%; overflow: hidden; display: block; flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.45); background: #05070a;
+  cursor: zoom-in; transition: transform .14s;
+}
+.sq:hover { transform: scale(1.03); }
+.sq img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* SECTION 1: H35 CLEAN */
+.h35-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.compare-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+  display: flex; align-items: center; gap: 14px;
+}
+.compare-card.good { border-color: rgba(52,211,153,0.45); background: linear-gradient(145deg, rgba(16,185,129,0.08), var(--card)); }
+.compare-card .sq { width: 124px; height: 124px; }
+.cc-info h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+.cc-info p { font-size: 12.5px; color: var(--muted); }
+
+/* SECTION 2: LOOK-ALIKES + HIG */
+.look-block {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.look-block.red { border-color: rgba(239,68,68,0.38); }
+.look-block.amber { border-color: rgba(245,158,11,0.35); }
+.look-block.blue { border-color: rgba(56,189,248,0.38); }
+.lb-title { font-size: 14px; font-weight: 700; }
+.lb-title.red { color: var(--red); }
+.lb-title.amber { color: var(--amber); }
+.lb-title.blue { color: var(--blue); }
+
+.vs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.vs-item { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 104px; text-align: center; }
+.vs-item .sq { width: 88px; height: 88px; }
+.vs-item .lbl { font-size: 11.5px; color: #cbd5e1; font-weight: 600; line-height: 1.25; }
+.vs-item.ours .sq { outline: 2px solid rgba(248,113,113,0.7); }
+.vs-item.ours .lbl { color: var(--red); }
+.vs-sep { font-size: 15px; font-weight: 900; color: var(--red); padding: 0 4px; }
+
+.yellow-tri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.yt-box { background: #0e121a; border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.yt-box h4 { font-size: 12.5px; color: var(--amber); font-weight: 700; }
+.yt-icons { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.yt-icons .vs-item { width: 78px; }
+.yt-icons .vs-item .sq { width: 72px; height: 72px; }
+
+/* HIG DEMO */
+.hig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hig-box { background: #0e121a; border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.hig-box.bad { border-color: rgba(239,68,68,0.4); }
+.hig-box.good { border-color: rgba(52,211,153,0.45); }
+.hig-box h4 { font-size: 13.5px; font-weight: 700; }
+.hig-samples { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; }
+.hig-s { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 112px; text-align: center; }
+.hig-raw { width: 92px; height: 92px; border: 2px solid var(--red); overflow: hidden; cursor: zoom-in; }
+.hig-raw.ok { border-color: var(--green); }
+.hig-raw img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hig-wp { width: 104px; height: 104px; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+.hig-wp.dark { background: radial-gradient(circle at 30% 20%, #1c2432, #090c12); border: 1px solid var(--line); }
+.hig-wp.light { background: linear-gradient(155deg, #f3f5f8, #dfe5ee); border: 1px solid #cbd5e1; }
+.hig-wp .sq { width: 76px; height: 76px; }
+.hig-cap { font-size: 11px; color: var(--muted); }
+.hig-note { font-size: 12.5px; color: #cbd5e1; }
+
+/* SECTION 3: 4 RESCUES */
+.rescue-list { display: flex; flex-direction: column; gap: 12px; }
+.rescue-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+  display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center;
+}
+.rc-vis { display: flex; align-items: center; gap: 10px; }
+.rc-pair { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.rc-pair .sq { width: 96px; height: 96px; }
+.rc-pair.orig .sq { outline: 2px solid rgba(248,113,113,0.65); }
+.rc-pair.fix .sq { outline: 2px solid rgba(52,211,153,0.85); }
+.rc-pair span { font-size: 11px; font-weight: 600; color: var(--muted); }
+.rc-arrow { font-size: 20px; font-weight: 900; color: var(--green); }
+.rc-mini { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px; border-radius: 10px; background: #0c0f15; border: 1px solid var(--line); }
+.rc-mini .sq.m60 { width: 48px; height: 48px; }
+.rc-mini .sq.m30 { width: 28px; height: 28px; }
+.rc-mini span { font-size: 10px; color: var(--muted); }
+.rc-body { display: flex; flex-direction: column; gap: 7px; }
+.rc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rc-head h3 { font-size: 15px; font-weight: 800; }
+.pill { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; display: inline-block; }
+.pill.green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(52,211,153,0.35); }
+.pill.amber { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+.pill.blue { background: var(--blue-bg); color: var(--blue); border: 1px solid rgba(56,189,248,0.35); }
+.rc-desc { font-size: 12.5px; color: #cbd5e1; }
+
+/* SECTION 4: INTERACTIVE FINAL 12 PICKER */
+.pool-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.quick-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.qbtn {
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: #e2e8f0;
+  font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 8px; cursor: pointer;
+}
+.qbtn:hover { border-color: var(--line-hi); background: rgba(255,255,255,0.1); }
+
+.pool-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pcard {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; padding: 12px;
+  display: flex; flex-direction: column; gap: 9px; transition: opacity .15s, border-color .15s;
+}
+.pcard.in-pool { border-color: rgba(52,211,153,0.45); }
+.pcard.dropped { opacity: 0.38; border-color: rgba(239,68,68,0.35); }
+.pc-top { display: flex; align-items: center; gap: 10px; }
+.pc-top .sq { width: 72px; height: 72px; }
+.pc-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pc-id { font-size: 14px; font-weight: 800; }
+.pc-risk { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.seg { display: flex; gap: 4px; margin-top: auto; }
+.seg button {
+  flex: 1; padding: 6px 4px; font-size: 11.5px; font-weight: 700; border-radius: 8px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.03); color: var(--muted); cursor: pointer;
+}
+.seg button.on-alt { background: var(--green); color: #04130e; border-color: var(--green); }
+.seg button.on-orig { background: #e2e8f0; color: #090b0f; border-color: #e2e8f0; }
+.seg button.on-drop { background: rgba(239,68,68,0.22); color: #fca5a5; border-color: rgba(239,68,68,0.6); }
+
+/* SECTION 5: PROBABILITY & VOTING CONFIGURATOR */
+.prob-wrap { overflow-x: auto; }
+table.ptab { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 620px; }
+table.ptab th, table.ptab td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: center; }
+table.ptab th { color: var(--muted); font-weight: 700; background: rgba(255,255,255,0.03); }
+table.ptab td:first-child, table.ptab th:first-child { text-align: left; }
+table.ptab tr.hi td { background: rgba(16,185,129,0.09); font-weight: 700; color: #fff; }
+table.ptab tr.bad td { color: #fca5a5; }
+
+.cfg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.cfg-box { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.cfg-box h3 { font-size: 14px; font-weight: 800; }
+.opt-card {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.02); cursor: pointer;
+}
+.opt-card:has(input:checked) { border-color: var(--green); background: rgba(16,185,129,0.1); }
+.opt-card input { margin-top: 3px; accent-color: var(--green); }
+.opt-title { font-size: 13px; font-weight: 700; color: #fff; }
+.opt-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+.note-in {
+  width: 100%; min-height: 76px; padding: 10px 12px; border-radius: 10px;
+  background: #0b0e14; border: 1px solid var(--line-hi); color: #fff; font-size: 13px;
+  font-family: inherit; resize: vertical; outline: none;
+}
+.note-in:focus { border-color: var(--green); }
+
+.out-preview {
+  background: #0b0e14; border: 1px solid var(--line); border-radius: 10px; padding: 12px;
+  font-size: 12px; color: #cbd5e1; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* STICKY BOTTOM ACTION BAR */
+.sticky-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 45;
+  background: rgba(11,14,19,0.94); backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line-hi);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  display: flex; align-items: center; justify-content: center;
+}
+.sb-inner { width: 100%; max-width: 1180px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sb-stat { font-size: 13px; font-weight: 700; color: #e2e8f0; }
+.sb-stat b { color: var(--green); }
+.btn-main {
+  background: #fff; color: #090b0f; border: none; border-radius: 10px;
+  padding: 10px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.btn-main:hover { background: #e2e8f0; }
+
+/* LIGHTBOX + LIVE IPHONE PREVIEW MODAL */
+.modal {
+  position: fixed; inset: 0; z-index: 80; background: rgba(5,7,11,0.84); backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center; padding: 16px;
+}
+.modal.open { display: flex; }
+.modal-box {
+  background: #111620; border: 1px solid var(--line-hi); border-radius: 20px; padding: 18px;
+  max-width: 560px; width: 100%; display: flex; flex-direction: column; gap: 14px; position: relative;
+}
+.modal-close {
+  position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--line); background: rgba(255,255,255,0.06); color: #fff; font-size: 16px; cursor: pointer;
+}
+.modal-grid { display: grid; grid-template-columns: 180px 1fr; gap: 16px; align-items: center; }
+.modal-big { width: 180px; height: 180px; border-radius: 22.37%; overflow: hidden; box-shadow: 0 12px 30px rgba(0,0,0,0.55); }
+.modal-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.m-phone {
+  border-radius: 24px; padding: 12px; background: radial-gradient(circle at 40% 20%, #172030, #080b10);
+  border: 1px solid var(--line-hi); display: flex; flex-direction: column; gap: 10px;
+}
+.m-phone.light { background: linear-gradient(160deg, #f4f6fa, #dfe6f0); color: #111; }
+.m-pgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.m-app { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.m-sq { width: 42px; height: 42px; border-radius: 22.37%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+.m-sq img { width: 100%; height: 100%; object-fit: cover; }
+.m-lbl { font-size: 9px; opacity: 0.9; }
+
+.toast {
+  position: fixed; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px);
+  background: #10b981; color: #04130e; font-weight: 800; font-size: 13px;
+  padding: 8px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .2s; z-index: 95;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 900px) {
+  .h35-grid, .yellow-tri, .hig-grid, .cfg-grid { grid-template-columns: 1fr; }
+  .pool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rescue-card { grid-template-columns: 1fr; }
+  .rc-vis { justify-content: space-between; }
+  .compare-card .sq { width: 96px; height: 96px; }
+  .modal-grid { grid-template-columns: 1fr; justify-items: center; }
+}
+@media (max-width: 480px) {
+  .pool-grid { grid-template-columns: 1fr; }
+  .nav-brand span { display: none; }
+  .sb-stat { font-size: 11.5px; }
+  .btn-main { padding: 9px 12px; font-size: 12.5px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">MockLife <span>终选 12 款合规实证 & 投票确认台</span></div>
+  <div class="nav-links">
+    <a class="nav-a" href="#sec-h35">H35去点</a>
+    <a class="nav-a" href="#sec-look">撞脸实拍</a>
+    <a class="nav-a" href="#sec-rescue">4款救回</a>
+    <a class="nav-a" href="#sec-pool">12款勾选</a>
+    <a class="nav-a" href="#sec-vote">规则与输入</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>MockLife 终选 12 款 · 撞脸实证、4 款合规救回与 6 人一轮投票确认台</h1>
+    <p>所有图片点一下即可弹出 <b>大图 + iPhone 实机桌面预览</b>。你在本页勾选完「要进决赛的款」和「6 人一轮投票规则」，写上备注后点底部的<b>「一键复制确认结果」</b>发回给我，我就立刻生成最终 6 人投票网页！</p>
+    <div class="hero-chips">
+      <span class="hchip">✅ H35 中心红点已无痕清除</span>
+      <span class="hchip">🔍 真实大厂商标实拍对照</span>
+      <span class="hchip">🛠 4 款高风险全部保留灵魂改合规</span>
+      <span class="hchip">📊 6 人一轮无附加赛概率精算</span>
+    </div>
+  </section>
+
+  <!-- 1. H35 CLEAN -->
+  <section class="sec" id="sec-h35">
+    <div class="sec-head">
+      <div class="sec-title">1. H35 去红点精修对比</div>
+      <div class="sec-sub">中心红色定位水滴 + 右上角金属边极细红点已同步无痕移除（点击可放大看实机效果）</div>
+    </div>
+    <div class="h35-grid">
+      <div class="compare-card">
+        <div class="sq" onclick="openPreview('logo_v29/h35.webp','H35 原版（含红点）')"><img src="logo_v29/h35.webp" alt="H35 原版"></div>
+        <div class="cc-info">
+          <h3 style="color:var(--red)">修改前：H35 原版</h3>
+          <p>中心有红色定位水滴（属于地图类通用图形，拉低商标显著性），右上金属环边缘有一颗类似徕卡红标的细红点。</p>
+        </div>
+      </div>
+      <div class="compare-card good">
+        <div class="sq" onclick="openPreview('logo_v38/h35_clean.webp','H35 去红点净版（推荐）')"><img src="logo_v38/h35_clean.webp" alt="H35 净版"></div>
+        <div class="cc-info">
+          <h3 style="color:var(--green)">修改后：H35 (净版 · 绿灯低风险)</h3>
+          <p>上半水晶球壳与连续钛金同心环完美重建，零红点干扰；去红点后已扫清撞脸雷区，胜出后请 3D 美术 Blender 重建即拿完整版权。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. REAL LOOK-ALIKES + APPLE HIG -->
+  <section class="sec" id="sec-look">
+    <div class="sec-head">
+      <div class="sec-title">2. 实证对照：撞脸的品牌长什么样？+ S01-B 为什么不合苹果规范？</div>
+      <div class="sec-sub">以下全部为真实公开商标 / 素材库原图，方便你肉眼直接核验</div>
+    </div>
+
+    <!-- Red lookalikes -->
+    <div class="look-block red">
+      <div class="lb-title red">① 为什么 E23 / S02-10 原版被判高风险？（3D空间/第9类软件「圆环+∞」撞车最拥挤）</div>
+      <div class="vs-row">
+        <div class="vs-item ours"><div class="sq" onclick="openPreview('logo_v26/e23.webp','E23 原版')"><img src="logo_v26/e23.webp" alt="E23"></div><div class="lbl">我们的 E23 原版</div></div>
+        <div class="vs-item ours"><div class="sq" onclick="openPreview('logo_v26/originals/s02_10.webp','S02-10 原版')"><img src="logo_v26/originals/s02_10.webp" alt="S02-10"></div><div class="lbl">我们的 S02-10 原版</div></div>
+        <div class="vs-sep">VS</div>
+        <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_meta.webp','Meta（3D/VR空间）')"><img src="logo_v38/ref_meta.webp" alt="Meta"></div><div class="lbl">Meta<br>(3D/VR 空间)</div></div>
+        <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_vs.webp','Microsoft Visual Studio')"><img src="logo_v38/ref_vs.webp" alt="VS"></div><div class="lbl">Visual Studio<br>(第 9 类软件)</div></div>
+        <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_msloop.webp','Microsoft Loop')"><img src="logo_v38/ref_msloop.webp" alt="Loop"></div><div class="lbl">Microsoft Loop<br>(第 9 类)</div></div>
+        <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_stock_inf.webp','免费素材库 ∞ 模板')"><img src="logo_v38/ref_stock_inf.webp" alt="Stock"></div><div class="lbl">免费图库<br>圆环+∞ 模板</div></div>
+      </div>
+      <div class="sec-sub">MockLife 同样属于 3D 虚拟-现实空间 App，与 Meta 主赛道重叠；且 Meta 在 <i>Dfinity v. Meta</i> 庭审中亲自举证同类软件含 ∞ 的注册商标已超 1,500 件，直接用标准「圆+∞」注册驳回率极高。<b>（下方第 3 节已把两款全部改规避救回！）</b></div>
+    </div>
+
+    <!-- Yellow lookalikes -->
+    <div class="look-block amber">
+      <div class="lb-title amber">② 黄灯中风险实拍对比（属于“远亲/同元素”，并非直接抄袭，可直接留进投票）</div>
+      <div class="yellow-tri">
+        <div class="yt-box">
+          <h4>E64 vs AT&amp;T 条纹地球</h4>
+          <div class="yt-icons">
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v26/e64.webp','E64 原版')"><img src="logo_v26/e64.webp" alt="E64"></div><div class="lbl">E64 原版</div></div>
+            <span style="color:var(--amber);font-weight:800">vs</span>
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_att.webp','AT&T 经典条纹球')"><img src="logo_v38/ref_att.webp" alt="ATT"></div><div class="lbl">AT&amp;T 驰名商标</div></div>
+          </div>
+          <div class="sec-sub">黑白剪影下均为条纹球体，若胜出微调顶部金色山峰特征即可拉开。</div>
+        </div>
+        <div class="yt-box">
+          <h4>Y18 vs 四角星/罗盘系</h4>
+          <div class="yt-icons">
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v34/y18.webp','Y18 原版')"><img src="logo_v34/y18.webp" alt="Y18"></div><div class="lbl">Y18 原版</div></div>
+            <span style="color:var(--amber);font-weight:800">vs</span>
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_polestar.webp','Polestar 极星标')"><img src="logo_v38/ref_polestar.webp" alt="Polestar"></div><div class="lbl">Polestar 极星</div></div>
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_gemini.webp','Google Gemini')"><img src="logo_v38/ref_gemini.webp" alt="Gemini"></div><div class="lbl">Gemini</div></div>
+          </div>
+          <div class="sec-sub">已通过水平红线+12点区分，胜出后只需查第 9 类导航罗盘存量。</div>
+        </div>
+        <div class="yt-box">
+          <h4>F53 vs 虹彩玻璃球系</h4>
+          <div class="yt-icons">
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v26/f53.webp','F53 原版')"><img src="logo_v26/f53.webp" alt="F53"></div><div class="lbl">F53 原版</div></div>
+            <span style="color:var(--amber);font-weight:800">vs</span>
+            <div class="vs-item"><div class="sq" onclick="openPreview('logo_v38/ref_siri.webp','Apple Siri / AI 虹彩环')"><img src="logo_v38/ref_siri.webp" alt="Siri"></div><div class="lbl">Apple Siri/AI</div></div>
+          </div>
+          <div class="sec-sub">并非抄袭，但偏 2025-26 AI 彩虹玻璃审美红海，胜出须 3D 重建。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Apple HIG demo -->
+    <div class="look-block blue">
+      <div class="lb-title blue">③ 为什么 S01-B 原版「转角不合苹果规范」？套进 iOS 真实 22.37% 圆角一看就懂</div>
+      <div class="hig-grid">
+        <div class="hig-box bad">
+          <h4 style="color:var(--red)">❌ S01-B 原版：画布里自己画了假圆角框（画中框）</h4>
+          <div class="hig-samples">
+            <div class="hig-s"><div class="hig-raw" onclick="openPreview('logo_v26/originals/s01_b.webp','S01-B 原版')"><img src="logo_v26/originals/s01_b.webp" alt="原图"></div><div class="hig-cap">原图外圈多余灰边</div></div>
+            <div class="hig-s"><div class="hig-wp dark"><div class="sq" onclick="openPreview('logo_v26/originals/s01_b.webp','S01-B 原版')"><img src="logo_v26/originals/s01_b.webp" alt="深底"></div></div><div class="hig-cap">深色壁纸：缩水+灰框</div></div>
+            <div class="hig-s"><div class="hig-wp light"><div class="sq" onclick="openPreview('logo_v26/originals/s01_b.webp','S01-B 原版')"><img src="logo_v26/originals/s01_b.webp" alt="浅底"></div></div><div class="hig-cap">浅色壁纸：双层圆角</div></div>
+          </div>
+          <div class="hig-note">苹果 HIG 强制要求提交<b>直角满版 1024×1024 图</b>，由系统统一裁 22.37% 圆角。原图自带圆角外框导致上手机出现“框中框”缩水，且纯方格底易像系统便签图标。</div>
+        </div>
+        <div class="hig-box good">
+          <h4 style="color:var(--green)">✅ S01-B (R 合规满版版)：100% 满版出血 + 3D 远景金峰</h4>
+          <div class="hig-samples">
+            <div class="hig-s"><div class="hig-raw ok" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R 合规满版版)')"><img src="logo_v38/s01b_r.webp" alt="满版"></div><div class="hig-cap">标准直角满版（零假框）</div></div>
+            <div class="hig-s"><div class="hig-wp dark"><div class="sq" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R 合规满版版)')"><img src="logo_v38/s01b_r.webp" alt="深底"></div></div><div class="hig-cap">深色壁纸：饱满贴边</div></div>
+            <div class="hig-s"><div class="hig-wp light"><div class="sq" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R 合规满版版)')"><img src="logo_v38/s01b_r.webp" alt="浅底"></div></div><div class="hig-cap">浅色壁纸：整张掀角</div></div>
+          </div>
+          <div class="hig-note">纸面直接铺满整个正方形画布，iOS 裁出的圆角就是纸张真实边缘，彻底解决“双层假框”；掀角深处加入<b>3D 金色线框山脊</b>，明确 MockLife 空间探索身份！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 4 RESCUED LOGOS -->
+  <section class="sec" id="sec-rescue">
+    <div class="sec-head">
+      <div class="sec-title">3. 4 款高风险 / 落地难 Logo 全部救回对比（保留灵魂，一个不白丢）</div>
+      <div class="sec-sub">右侧附 iPhone 实机 48px 与 28px 小图标清晰度预览，点击任意图标看大屏+手机效果</div>
+    </div>
+    <div class="rescue-list">
+      <div class="rescue-card">
+        <div class="rc-vis">
+          <div class="rc-pair orig"><div class="sq" onclick="openPreview('logo_v26/originals/s01_b.webp','S01-B 原版')"><img src="logo_v26/originals/s01_b.webp" alt="S01-B 原"></div><span>S01-B 原版</span></div>
+          <div class="rc-arrow">→</div>
+          <div class="rc-pair fix"><div class="sq" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R 合规满版版)')"><img src="logo_v38/s01b_r.webp" alt="S01-B R"></div><span style="color:var(--green)">S01-B (R)</span></div>
+          <div class="rc-mini"><div class="sq m60" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R)')"><img src="logo_v38/s01b_r.webp" alt=""></div><div class="sq m30" onclick="openPreview('logo_v38/s01b_r.webp','S01-B (R)')"><img src="logo_v38/s01b_r.webp" alt=""></div><span>小标实测</span></div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-head"><h3>S01-B → S01-B (R)</h3><span class="pill green">🟢 100% 符合 Apple HIG</span><span class="pill blue">满版出血 + 3D 金峰网格</span></div>
+          <div class="rc-desc">去除原图画中假圆角边框，暖白纸面 100% 满版出血由 iOS 裁圆角；掀角黑洞升级为 3D 透视网格 + 远景金线山脊，视觉更饱满、彻底脱离普通便签图标。</div>
+        </div>
+      </div>
+
+      <div class="rescue-card">
+        <div class="rc-vis">
+          <div class="rc-pair orig"><div class="sq" onclick="openPreview('logo_v29/h25.webp','H25 原版')"><img src="logo_v29/h25.webp" alt="H25 原"></div><span>H25 原版</span></div>
+          <div class="rc-arrow">→</div>
+          <div class="rc-pair fix"><div class="sq" onclick="openPreview('logo_v38/h25_r.webp','H25 (R 矢量确权版)')"><img src="logo_v38/h25_r.webp" alt="H25 R"></div><span style="color:var(--green)">H25 (R)</span></div>
+          <div class="rc-mini"><div class="sq m60" onclick="openPreview('logo_v38/h25_r.webp','H25 (R)')"><img src="logo_v38/h25_r.webp" alt=""></div><div class="sq m30" onclick="openPreview('logo_v38/h25_r.webp','H25 (R)')"><img src="logo_v38/h25_r.webp" alt=""></div><span>小标实测</span></div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-head"><h3>H25 → H25 (R)</h3><span class="pill green">🟢 可 100% 转 SVG 确权</span><span class="pill blue">等高线掀角 + 锐利海报海岸</span></div>
+          <div class="rc-desc">完全保留等高线掀角和海岸小径构图，把无法注册商标、缩小会糊的写实 AI 照片重绘为建筑旅行海报级纯色块矢量插画，等高线加粗，28px 小标依然锐利！</div>
+        </div>
+      </div>
+
+      <div class="rescue-card">
+        <div class="rc-vis">
+          <div class="rc-pair orig"><div class="sq" onclick="openPreview('logo_v26/originals/s02_10.webp','S02-10 原版')"><img src="logo_v26/originals/s02_10.webp" alt="S02-10 原"></div><span>S02-10 原版</span></div>
+          <div class="rc-arrow">→</div>
+          <div class="rc-pair fix"><div class="sq" onclick="openPreview('logo_v38/s02_10_r.webp','S02-10 (R 瑞士虚实环)')"><img src="logo_v38/s02_10_r.webp" alt="S02-10 R"></div><span style="color:var(--green)">S02-10 (R)</span></div>
+          <div class="rc-mini"><div class="sq m60" onclick="openPreview('logo_v38/s02_10_r.webp','S02-10 (R)')"><img src="logo_v38/s02_10_r.webp" alt=""></div><div class="sq m30" onclick="openPreview('logo_v38/s02_10_r.webp','S02-10 (R)')"><img src="logo_v38/s02_10_r.webp" alt=""></div><span>小标实测</span></div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-head"><h3>S02-10 → S02-10 (R)</h3><span class="pill green">🟢 摆脱 Meta/图库 ∞ 撞车</span><span class="pill blue">对角破口 + 菱门 + 左实右三线</span></div>
+          <div class="rc-desc">保留 100% 纯黑白瑞士极简气质，外环 45° 对角破口、中心嵌入锐利镂空菱形传送门 (`◇`)，左瓣实心黑带（现实世界）× 右瓣三层平行等高线（虚拟空间），30 分钟可手工画 SVG 拿满版权与商标！</div>
+        </div>
+      </div>
+
+      <div class="rescue-card">
+        <div class="rc-vis">
+          <div class="rc-pair orig"><div class="sq" onclick="openPreview('logo_v26/e23.webp','E23 原版')"><img src="logo_v26/e23.webp" alt="E23 原"></div><span>E23 原版</span></div>
+          <div class="rc-arrow">→</div>
+          <div class="rc-pair fix"><div class="sq" onclick="openPreview('logo_v38/e23_r.webp','E23 (R 钛金虚实徽)')"><img src="logo_v38/e23_r.webp" alt="E23 R"></div><span style="color:var(--green)">E23 (R)</span></div>
+          <div class="rc-mini"><div class="sq m60" onclick="openPreview('logo_v38/e23_r.webp','E23 (R)')"><img src="logo_v38/e23_r.webp" alt=""></div><div class="sq m30" onclick="openPreview('logo_v38/e23_r.webp','E23 (R)')"><img src="logo_v38/e23_r.webp" alt=""></div><span>小标实测</span></div>
+        </div>
+        <div class="rc-body">
+          <div class="rc-head"><h3>E23 → E23 (R)</h3><span class="pill green">🟢 摆脱 Meta 3D 空间撞车</span><span class="pill blue">对角切环 + 双色菱门 + 金实/钛纹</span></div>
+          <div class="rc-desc">保留 CNC 拉丝钛金高端工业质感，升级为左瓣香槟金实心（真实世界）× 右瓣精铣同心沟槽深灰钛（3D 扫描网格）+ 中央双色菱形光圈，既彻底避开标准 ∞ 雷区，质感比原版更顶！</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE 12-LOGO FINALIST SELECTOR -->
+  <section class="sec" id="sec-pool">
+    <div class="pool-bar">
+      <div>
+        <div class="sec-title">4. 勾选最终要进 6 人投票的名单（共 <span id="activeCnt" style="color:var(--green)">12</span> 款入选）</div>
+        <div class="sec-sub">你可以逐款切换「用新改版 / 保留原版 / 本款不要」，随时看实时入选数量；点任意图标都能在手机里试看</div>
+      </div>
+      <div class="quick-btns">
+        <button class="qbtn" onclick="applyPreset('all12')">全部 12 款（含全部救回版）</button>
+        <button class="qbtn" onclick="applyPreset('green8')">仅留 8 款全绿灯</button>
+        <button class="qbtn" onclick="applyPreset('top6')">精简 6 款</button>
+      </div>
+    </div>
+    <div class="pool-grid" id="poolGrid"></div>
+  </section>
+
+  <!-- 5. 6-PERSON 1-ROUND VOTING PROBABILITY & INPUT -->
+  <section class="sec" id="sec-vote">
+    <div class="sec-head">
+      <div class="sec-title">5. 6 人一轮投票（绝无附加赛）概率表与你的最终输入</div>
+      <div class="sec-sub">精确解析解 + 15,000 次团队偏好模拟（严格只投一轮，无第二轮加赛）</div>
+    </div>
+
+    <div class="prob-wrap">
+      <table class="ptab">
+        <thead>
+          <tr>
+            <th>6 人一轮投票规则（无附加赛）</th>
+            <th>12 款池（纯总分 / 同轮破平）</th>
+            <th>8 款池（纯总分 / 同轮破平）</th>
+            <th>6 款池（纯总分 / 同轮破平）</th>
+            <th>说明</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="bad">
+            <td>❌ 单选（每人 1 票）</td>
+            <td>59.1% ~ 64.7%</td>
+            <td>61.3% ~ 63.6%</td>
+            <td>59.2% ~ 62.8%</td>
+            <td>哪怕删到 4 款仍有 ~38% 平局，强烈不建议</td>
+          </tr>
+          <tr>
+            <td>排 Top 3（非等距 5 / 3 / 1 分）</td>
+            <td>90.5% / 96.0%</td>
+            <td>91.4% / 96.5%</td>
+            <td>91.5% / 96.9%</td>
+            <td>极轻快（30秒），但有 ~3%–4% 平局风险</td>
+          </tr>
+          <tr class="hi">
+            <td>⭐ 排 Top 4（非等距 10 / 6 / 3 / 1 分）</td>
+            <td>95.3% / <b>98.6%</b></td>
+            <td>95.3% / <b>98.8%</b></td>
+            <td>95.7% / <b>98.9%</b></td>
+            <td>最直观好填（40秒），拉大权重几乎不平局</td>
+          </tr>
+          <tr class="hi">
+            <td>🏆 每人 100 分自由分配（5 分一档）</td>
+            <td>95.2% / <b>99.8%</b></td>
+            <td>95.4% / <b>99.8%</b></td>
+            <td>95.8% / <b>99.8%</b></td>
+            <td>自然一轮唯一胜出率最高，且能表达强烈偏爱</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sec-sub">💡 <b>偶数 6 人的数学铁律</b>：6 是偶数，如果 6 人完全等权，理论上总存在 <code>&lt;0.2%~1.4%</code> 的「3:3 绝对镜像平局」。加上<b>“仅在绝对同分时由主理人 +0.5 决胜”</b>（平时不干扰投票），或邀请第 7 位外部用户凑奇数，即可实现<b>严格 100.00% 一轮出唯一冠军、绝无附加赛</b>！</div>
+
+    <div class="cfg-grid">
+      <div class="cfg-box">
+        <h3>① 选 6 人一轮投票计分方式</h3>
+        <label class="opt-card">
+          <input type="radio" name="vrule" value="每人100分自由分配（5分一档，单款上限50分，自然胜率99.8%）" checked onchange="syncSummary()">
+          <div><div class="opt-title">🏆 A. 每人 100 分自由分配（推荐 · 99.8%）</div><div class="opt-sub">5 分一档，至少分给 3 款，单款最高 50 分，既防平局又能看出谁是真爱。</div></div>
+        </label>
+        <label class="opt-card">
+          <input type="radio" name="vrule" value="每人排Top 4非等距赋分（10/6/3/1分，自然胜率98.6%–98.9%）" onchange="syncSummary()">
+          <div><div class="opt-title">⭐ B. 每人排 Top 4 赋分 10/6/3/1（98.8%）</div><div class="opt-sub">操作最傻瓜：点 4 下排好第 1~4 名即可提交，不用算加减法。</div></div>
+        </label>
+        <label class="opt-card">
+          <input type="radio" name="vrule" value="每人排Top 3非等距赋分（5/3/1分，自然胜率96.0%–96.9%）" onchange="syncSummary()">
+          <div><div class="opt-title">C. 每人排 Top 3 赋分 5/3/1（96.5%）</div><div class="opt-sub">最省时间，每人只挑前 3 名。</div></div>
+        </label>
+      </div>
+
+      <div class="cfg-box">
+        <h3>② 极端 3:3 镜像平局的零附加赛兜底 &amp; 投票方式</h3>
+        <label class="opt-card">
+          <input type="radio" name="tbrule" value="同分自动按「第一顺位票数 → 覆盖人数 → 主理人+0.5决胜」（100%一轮必胜）" checked onchange="syncSummary()">
+          <div><div class="opt-title">✅ 主理人 +0.5 绝对平局决胜（严格 100%）</div><div class="opt-sub">正常情况 6 人完全平权；仅在极极端 3:3 镜像平局时由你一锤定音，零附加赛。</div></div>
+        </label>
+        <label class="opt-card">
+          <input type="radio" name="tbrule" value="凑7人奇数投票（6人团队 + 1位外部目标用户/顾问）" onchange="syncSummary()">
+          <div><div class="opt-title">拉第 7 位外部用户/顾问凑奇数（7 人全平权）</div><div class="opt-sub">天然打破偶数 3:3 对立，无需任何人额外权重。</div></div>
+        </label>
+        <label class="opt-card">
+          <input type="radio" name="tbrule" value="仅用同轮自动顺位破平（总分→第1顺位→覆盖人数），不设个人特权" onchange="syncSummary()">
+          <div><div class="opt-title">纯自然规则（不加 +0.5，靠 99.8% 概率直接胜出）</div><div class="opt-sub">完全人人等权。</div></div>
+        </label>
+
+        <div style="margin-top:4px">
+          <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;color:#e2e8f0">③ 6 人手机端怎么汇总票数？</div>
+          <div class="seg" id="hostSeg">
+            <button type="button" class="on-alt" data-val="轻量网页版（微信发链接，每人投完点一键复制选票发群里，唱票台一键粘贴自动出榜；免登录零门槛）" onclick="pickHost(this)">微信群短码汇总（免登录秒开）</button>
+            <button type="button" data-val="云端实时多端自动统计版（6人各自手机提交自动写入云端实时看榜）" onclick="pickHost(this)">云端多机自动实时统计</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:6px">④ 你的补充修改意见（可直接输入任何想微调的款或要求）：</div>
+      <textarea class="note-in" id="userNote" placeholder="例如：E23 (R) 和 S02-10 (R) 很帅直接用！H25 (R) 再调亮一点 / 或者直接留空表示完全OK，马上做投票页..." oninput="syncSummary()"></textarea>
+    </div>
+
+    <div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">实时生成的确认指令（点右下角一键复制发回给我即可）：</div>
+      <div class="out-preview" id="summaryOut"></div>
+    </div>
+  </section>
+</main>
+
+<!-- STICKY BOTTOM BAR -->
+<div class="sticky-bar">
+  <div class="sb-inner">
+    <div class="sb-stat">当前已选 <b id="sbCnt">12</b> 款进决赛 · <span id="sbRule">100 分自由分配</span></div>
+    <button class="btn-main" onclick="copyResult()">📋 一键复制确认结果发回</button>
+  </div>
+</div>
+
+<!-- PREVIEW MODAL -->
+<div class="modal" id="previewModal" onclick="if(event.target===this)closePreview()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closePreview()">✕</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-right:36px">
+      <div id="mTitle" style="font-size:16px;font-weight:800"></div>
+      <button class="qbtn" id="mWpBtn" onclick="toggleModalWp()">切浅色壁纸</button>
+    </div>
+    <div class="modal-grid">
+      <div class="modal-big"><img id="mImg" alt=""></div>
+      <div class="m-phone" id="mPhone">
+        <div class="m-pgrid">
+          <div class="m-app"><div class="m-sq" style="box-shadow:0 0 0 2px #fff"><img id="mPhoneIcon" alt=""></div><div class="m-lbl">探索</div></div>
+          <div class="m-app"><div class="m-sq" style="background:linear-gradient(145deg,#34d399,#2563eb);color:#fff">🗺</div><div class="m-lbl">地图</div></div>
+          <div class="m-app"><div class="m-sq" style="background:linear-gradient(145deg,#111827,#374151);color:#f59e0b">✈</div><div class="m-lbl">Flighty</div></div>
+          <div class="m-app"><div class="m-sq" style="background:linear-gradient(145deg,#0284c7,#38bdf8);color:#fff">🧭</div><div class="m-lbl">Safari</div></div>
+        </div>
+        <div style="font-size:11px;opacity:.75;text-align:center">iPhone 实机 22.37% 圆角桌面效果</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制确认结果！直接粘贴发给我即可</div>
+
+<script>
+const ITEMS = [{"id": "W31", "orig": "logo_v36/w31.webp", "alt": null, "altLabel": null, "tier": "green", "badge": "绿灯 · 易矢量确权", "defaultMode": "orig", "risk": "虚实星芒+红地平线+青蓝点阵倒影，原创度极高，全球主流 App 无直接撞脸；Nothing 商标仅保护其文字点阵与硬件灯带，不构成侵权。1小时可人工重绘 SVG 拿完整版权与高显著性商标。"}, {"id": "Z12", "orig": "logo_v35/z12.webp", "alt": null, "altLabel": null, "tier": "green", "badge": "绿灯 · 易矢量确权", "defaultMode": "orig", "risk": "上下米白/黑昼夜反色分屏+实心星/点阵星镜像，独创度极高。1小时可人工重绘 SVG 确权；唯一微调点是定稿重绘时把下半部细白点略微放大减密，避免 29px 缩小发灰。"}, {"id": "W41", "orig": "logo_v36/w41.webp", "alt": null, "altLabel": null, "tier": "green", "badge": "绿灯 · 易矢量确权", "defaultMode": "orig", "risk": "45°红斜线切分「左上数字点云 / 右下等高线山脊+红日点」，精准贴合 MockLife 虚拟×真实地理定位，与 AllTrails/Patagonia/高德差异显著。易人工重绘 SVG 确权。"}, {"id": "H35", "orig": "logo_v29/h35.webp", "alt": "logo_v38/h35_clean.webp", "altLabel": "H35 (去红点净版)", "tier": "green", "badge": "绿灯 · 已去红点", "defaultMode": "alt", "risk": "去掉中心红定位针与右上角细红点后，直接扫清地图通用元素与徕卡红点联想！与宝可梦/Siri 视觉拉开距离。胜出后用 Blender 从零 3D 重建即可拿到完整版权+启动动效资产。"}, {"id": "S01-B", "orig": "logo_v26/originals/s01_b.webp", "alt": "logo_v38/s01b_r.webp", "altLabel": "S01-B (R 满版合规)", "tier": "rescued", "badge": "已救回 · 合规满版", "defaultMode": "alt", "risk": "原版画中自带假圆角框违背 Apple HIG 且纯格像便签；救回版已改为 100% 满版出血（交由 iOS 系统裁圆角）并在掀角深处融入 3D 金线山脊，合规且易重绘确权！"}, {"id": "H25", "orig": "logo_v29/h25.webp", "alt": "logo_v38/h25_r.webp", "altLabel": "H25 (R 矢量确权)", "tier": "rescued", "badge": "已救回 · 纯矢量化", "defaultMode": "alt", "risk": "原版右下角为写实 AI 照片，缩小 29px 糊成一团且难注册图形商标；救回版完整保留等高线掀角与海岸小径构图，改为锐利旅行海报级矢量色块，可 100% 转 SVG 拿版权与商标！"}, {"id": "S02-10", "orig": "logo_v26/originals/s02_10.webp", "alt": "logo_v38/s02_10_r.webp", "altLabel": "S02-10 (R 瑞士虚实环)", "tier": "rescued", "badge": "已救回 · 摆脱Meta撞车", "defaultMode": "alt", "risk": "原版标准圆+∞直接撞车 Meta 与上千套第 9 类 ∞ 商标；救回版保留纯黑白瑞士极简基因，改为对角破口外环+中央镂空菱门+左实心环/右三层平行等高线，彻底摆脱通用 ∞ 雷区！"}, {"id": "E23", "orig": "logo_v26/e23.webp", "alt": "logo_v38/e23_r.webp", "altLabel": "E23 (R 钛金虚实徽)", "tier": "rescued", "badge": "已救回 · 摆脱Meta撞车", "defaultMode": "alt", "risk": "原版金属圆+∞直接撞车 Meta 3D 空间类目；救回版保留 CNC 拉丝钛金顶级质感，升级为左瓣香槟金实心×右瓣精铣同心沟槽钛+中央双色菱形光圈，彻底避雷且更高奢！"}, {"id": "Y18", "orig": "logo_v34/y18.webp", "alt": null, "altLabel": null, "tier": "yellow", "badge": "黄灯 · 查罗盘存量", "defaultMode": "orig", "risk": "水平切分+12点外环已区别于 Polestar 与 Gemini，并非直接抄袭；但「四角罗盘星+点环」在导航/旅游图库存量较多，若胜出须做第 9/41 类官方以图搜图复核。极易人工转 SVG。"}, {"id": "E33", "orig": "logo_v26/e33.webp", "alt": null, "altLabel": null, "tier": "yellow", "badge": "黄灯 · 查丝带存量", "defaultMode": "orig", "risk": "双色错位波浪丝带穿插圆环，已打破标准 ∞ 轮廓避开 Meta 红线；但「圆环+交织丝带」在文旅/科技行业存量较多，胜出前须走一次官方图搜复核。极易人工转 SVG。"}, {"id": "E64", "orig": "logo_v26/e64.webp", "alt": null, "altLabel": null, "tier": "yellow", "badge": "黄灯 · 防AT&T近似", "defaultMode": "orig", "risk": "水平白波浪围成球体，黑白剪影下与 AT&T 驰名条纹地球存在结构远亲；若胜出建议人工重绘时强化顶部金色山脊特征与不对称切口以彻底拉开距离。"}, {"id": "F53", "orig": "logo_v26/f53.webp", "alt": null, "altLabel": null, "tier": "yellow", "badge": "黄灯 · 防AI球撞风", "defaultMode": "orig", "risk": "黑底透明玻璃球+彩虹发光带，虽未抄袭单一品牌，但处于 Apple Siri/AI 与 Spline 等高同质化审美区，且黑白化显著性较弱；胜出后须 Blender 重建并配线稿商标。"}];
+const state = {};
+ITEMS.forEach(x => { state[x.id] = x.defaultMode; }); // 'alt' | 'orig' | 'drop'
+let hostMode = "轻量网页版（微信发链接，每人投完点一键复制选票发群里，唱票台一键粘贴自动出榜；免登录零门槛）";
+
+function curSrc(x) {
+  return (state[x.id] === 'alt' && x.alt) ? x.alt : x.orig;
+}
+function curLabel(x) {
+  if (state[x.id] === 'alt' && x.altLabel) return x.altLabel;
+  return x.id + (x.alt ? " (原版)" : "");
+}
+
+function renderPool() {
+  const grid = document.getElementById('poolGrid');
+  grid.innerHTML = '';
+  ITEMS.forEach(x => {
+    const st = state[x.id];
+    const src = curSrc(x);
+    const pillCls = x.tier === 'yellow' ? 'amber' : 'green';
+    const card = document.createElement('div');
+    card.className = 'pcard ' + (st === 'drop' ? 'dropped' : 'in-pool');
+    let btns = '';
+    if (x.alt) {
+      btns = `
+        <button type="button" class="${st==='alt'?'on-alt':''}" onclick="setMode('${x.id}','alt')">用新版</button>
+        <button type="button" class="${st==='orig'?'on-orig':''}" onclick="setMode('${x.id}','orig')">用原版</button>
+        <button type="button" class="${st==='drop'?'on-drop':''}" onclick="setMode('${x.id}','drop')">不要</button>
+      `;
+    } else {
+      btns = `
+        <button type="button" class="${st==='orig'?'on-alt':''}" onclick="setMode('${x.id}','orig')">✓ 保留进投票</button>
+        <button type="button" class="${st==='drop'?'on-drop':''}" onclick="setMode('${x.id}','drop')">✕ 不要</button>
+      `;
+    }
+    card.innerHTML = `
+      <div class="pc-top">
+        <div class="sq" onclick="openPreview('${src}','${curLabel(x)}')"><img src="${src}" alt="${x.id}"></div>
+        <div class="pc-meta">
+          <div class="pc-id">${curLabel(x)}</div>
+          <span class="pill ${pillCls}">${x.badge}</span>
+        </div>
+      </div>
+      <div class="pc-risk">${x.risk}</div>
+      <div class="seg">${btns}</div>
+    `;
+    grid.appendChild(card);
+  });
+  syncSummary();
+}
+
+function setMode(id, m) {
+  state[id] = m;
+  renderPool();
+}
+
+function applyPreset(name) {
+  if (name === 'all12') {
+    ITEMS.forEach(x => state[x.id] = x.defaultMode);
+  } else if (name === 'green8') {
+    ITEMS.forEach(x => state[x.id] = (x.tier === 'yellow') ? 'drop' : x.defaultMode);
+  } else if (name === 'top6') {
+    const keep6 = new Set(['W31','Z12','W41','H35','S02-10','E23']);
+    ITEMS.forEach(x => state[x.id] = keep6.has(x.id) ? x.defaultMode : 'drop');
+  }
+  renderPool();
+}
+
+function pickHost(btn) {
+  document.querySelectorAll('#hostSeg button').forEach(b => b.className = '');
+  btn.className = 'on-alt';
+  hostMode = btn.dataset.val;
+  syncSummary();
+}
+
+function syncSummary() {
+  const kept = ITEMS.filter(x => state[x.id] !== 'drop').map(x => curLabel(x));
+  const dropped = ITEMS.filter(x => state[x.id] === 'drop').map(x => x.id);
+  const vrule = document.querySelector('input[name="vrule"]:checked').value;
+  const tbrule = document.querySelector('input[name="tbrule"]:checked').value;
+  const note = document.getElementById('userNote').value.trim();
+
+  document.getElementById('activeCnt').textContent = kept.length;
+  document.getElementById('sbCnt').textContent = kept.length;
+  document.getElementById('sbRule').textContent = vrule.split('（')[0];
+
+  let txt = `【MockLife 终选投票方案确认】
+`;
+  txt += `1. 进决赛名单（共 ${kept.length} 款）：${kept.join('、') || '（未选）'}
+`;
+  if (dropped.length) txt += `   暂不入选（${dropped.length} 款）：${dropped.join('、')}
+`;
+  txt += `2. 6人一轮计分规则：${vrule}
+`;
+  txt += `3. 零附加赛平局兜底：${tbrule}
+`;
+  txt += `4. 投票页形态：${hostMode}`;
+  if (note) txt += `
+5. 补充意见：${note}`;
+  document.getElementById('summaryOut').textContent = txt;
+}
+
+function copyResult() {
+  const txt = document.getElementById('summaryOut').textContent;
+  navigator.clipboard.writeText(txt).then(() => showToast('已复制确认结果！直接粘贴发回给我即可')).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+    showToast('已复制确认结果！直接粘贴发回给我即可');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function openPreview(src, title) {
+  document.getElementById('mImg').src = src;
+  document.getElementById('mPhoneIcon').src = src;
+  document.getElementById('mTitle').textContent = title;
+  document.getElementById('previewModal').classList.add('open');
+}
+function closePreview() {
+  document.getElementById('previewModal').classList.remove('open');
+}
+function toggleModalWp() {
+  const p = document.getElementById('mPhone');
+  const isL = p.classList.toggle('light');
+  document.getElementById('mWpBtn').textContent = isL ? '切深色壁纸' : '切浅色壁纸';
+}
+
+renderPool();
+</script>
+</body>
+</html>
