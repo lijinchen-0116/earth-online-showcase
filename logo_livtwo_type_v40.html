@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>LivTwo / Liv² 纯文字标与字体变体库 V40（马斯克系 × 顶流 AI 调研版）</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #111216;
+    --muted: #666a73;
+    --line: #e5e7ec;
+    --ok: #138a55;
+    --ok-bg: #ebf9f2;
+    --blue: #1b64f2;
+    --blue-bg: #edf3ff;
+    --radius: 16px;
+    --tile: 82px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.45; overflow-x: clip;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1360px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px; background: #111216; color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+  }
+  .brand-mark sup { color: #ff4d3d; font-size: 9px; margin-left: 1px; }
+  .brand-title { font-weight: 700; font-size: 15px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .top-actions { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .size-seg {
+    display: inline-flex; background: #eceef2; padding: 2px; border-radius: 9px; gap: 2px;
+  }
+  .size-btn {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 700; padding: 5px 9px; border-radius: 7px; cursor: pointer;
+  }
+  .size-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .btn-filter {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 12px; font-weight: 700; padding: 6px 10px; border-radius: 9px; cursor: pointer;
+  }
+  .btn-filter.on { background: var(--ok-bg); color: var(--ok); border-color: #9ddbb9; }
+  .btn-copy {
+    border: 0; background: #111216; color: #fff;
+    font-size: 12px; font-weight: 700; padding: 7px 12px; border-radius: 9px; cursor: pointer;
+  }
+  .nav-link {
+    font-size: 12px; font-weight: 700; color: var(--blue); text-decoration: none;
+    padding: 6px 10px; border-radius: 9px; background: var(--blue-bg); white-space: nowrap;
+  }
+
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 14px 16px 76px; }
+
+  /* Research Summary Strip */
+  .bench-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 13px 16px; margin-bottom: 14px; box-shadow: 0 2px 10px rgba(17,18,22,.03);
+  }
+  .bench-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .bench-title { font-size: 13.5px; font-weight: 800; }
+  .bench-toggle {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .bench-grid {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 11px;
+  }
+  .bench-card.collapsed .bench-grid { display: none; }
+  .b-item {
+    background: #f8f9fb; border: 1px solid #eceef2; border-radius: 11px; padding: 10px 11px;
+    font-size: 11.5px; color: var(--muted); line-height: 1.48;
+  }
+  .b-item strong { display: block; color: var(--ink); font-size: 12px; margin-bottom: 3px; }
+
+  /* Split Workbench */
+  .workbench {
+    display: grid; grid-template-columns: 332px 1fr; gap: 18px; align-items: start;
+  }
+  .left-sticky { position: sticky; top: var(--topbar-h, 68px); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 15px; box-shadow: 0 2px 12px rgba(17,18,22,.04);
+  }
+
+  .big-stage {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    margin-bottom: 13px;
+  }
+  .big-icon {
+    width: 156px; height: 156px; border-radius: 34px; overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0,0,0,.16); margin-bottom: 9px; background: #111;
+  }
+  .big-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .big-ref {
+    font-size: 10.5px; font-weight: 700; color: var(--blue); background: var(--blue-bg);
+    padding: 2px 8px; border-radius: 99px; margin-bottom: 4px;
+  }
+  .big-name { font-size: 15px; font-weight: 800; margin: 0 0 3px; }
+  .big-desc { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; }
+  .pick-row { display: flex; gap: 8px; width: 100%; }
+  .pick-btn {
+    flex: 1; border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 12.5px; font-weight: 700; padding: 8px 10px; border-radius: 10px; cursor: pointer;
+  }
+  .pick-btn.keep.on { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .pick-btn.drop.on { background: #e13b2d; color: #fff; border-color: #e13b2d; }
+
+  /* iPhone Mockup */
+  .wp-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 8px; font-size: 11px; color: var(--muted);
+  }
+  .wp-btns { display: flex; gap: 4px; }
+  .wp-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 7px; cursor: pointer;
+  }
+  .wp-btn.active { background: #111216; color: #fff; border-color: #111216; }
+
+  .iphone {
+    width: 100%; max-width: 276px; margin: 0 auto;
+    border-radius: 38px; padding: 9px;
+    background: linear-gradient(145deg, #2a2d34, #14161a);
+    box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.12);
+  }
+  .iphone-screen {
+    border-radius: 30px; overflow: hidden; padding: 10px 14px 12px; min-height: 304px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .wp-dark { background: radial-gradient(110% 90% at 20% 10%, #27324a 0%, #11141c 55%, #07080b 100%); color: #fff; }
+  .wp-light { background: linear-gradient(160deg, #eef3fb 0%, #dce6f5 52%, #f4efe9 100%); color: #111; }
+  .wp-dusk { background: linear-gradient(160deg, #221d3a 0%, #7d455f 55%, #e2996d 100%); color: #fff; }
+  .wp-ocean { background: linear-gradient(160deg, #0b2a45 0%, #175d7a 52%, #6ec0c5 100%); color: #fff; }
+  .iphone-status { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; margin-bottom: 12px; }
+  .island { width: 64px; height: 17px; border-radius: 99px; background: #000; }
+  .ios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 9px; margin-bottom: 15px; }
+  .ios-app { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .ios-ico { width: 47px; height: 47px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .ios-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ios-app.highlight .ios-ico { box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.35); }
+  .ios-lbl { font-size: 9.5px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.22); }
+  .wp-light .ios-lbl { text-shadow: none; }
+  .ios-dock {
+    background: rgba(255,255,255,.22); backdrop-filter: blur(12px);
+    border-radius: 18px; padding: 8px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .wp-light .ios-dock { background: rgba(255,255,255,.55); }
+  .dock-ico { width: 41px; height: 41px; margin: 0 auto; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+  .dock-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Right Groups */
+  .groups-col { display: flex; flex-direction: column; gap: 13px; }
+  .group-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px 15px; box-shadow: 0 2px 10px rgba(17,18,22,.03);
+  }
+  .g-title { font-size: 14px; font-weight: 800; margin: 0 0 2px; }
+  .g-sub { font-size: 11.5px; color: var(--muted); margin: 0 0 11px; }
+  .g-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 10px;
+  }
+  .tile {
+    border: 1.5px solid var(--line); border-radius: 13px; padding: 11px 9px;
+    background: #fafbfc; cursor: pointer; transition: all .14s;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative;
+  }
+  .tile:hover { border-color: #aeb4c0; background: #fff; }
+  .tile.active { border-color: #111216; background: #fff; box-shadow: 0 6px 16px rgba(17,18,22,.09); }
+  .tile.kept { border-color: var(--ok); background: #f6fcf9; }
+  .tile.dropped { opacity: 0.36; }
+  .tile-img {
+    width: var(--tile); height: var(--tile); border-radius: calc(var(--tile) * 0.225);
+    overflow: hidden; margin-bottom: 7px; background: #111;
+    box-shadow: 0 4px 11px rgba(0,0,0,.14); transition: width .15s, height .15s;
+  }
+  .tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile-id { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+  .tile-ref { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .tile-badge {
+    position: absolute; top: 6px; right: 6px;
+    font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+    display: none;
+  }
+  .tile.kept .tile-badge { display: inline-block; background: var(--ok); color: #fff; }
+  .tile.dropped .tile-badge { display: inline-block; background: #e13b2d; color: #fff; }
+
+  /* Mobile Compact Sticky Dock */
+  .mobile-dock {
+    display: none;
+    position: sticky; top: var(--topbar-h, 54px); z-index: 30;
+    background: rgba(255,255,255,.96); backdrop-filter: blur(12px);
+    border: 1px solid var(--line); border-radius: 14px;
+    padding: 9px 11px; margin-bottom: 11px;
+    align-items: center; gap: 10px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.07);
+  }
+  .md-ico { width: 52px; height: 52px; border-radius: 12px; overflow: hidden; flex-shrink: 0; background: #111; }
+  .md-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(12,14,20,.62); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 22px; max-width: 360px; width: 100%;
+    padding: 15px; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .modal-close {
+    border: 0; background: #eef0f4; color: #111; width: 30px; height: 30px;
+    border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: #111216; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: all .2s ease; z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 1060px) {
+    .bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 920px) {
+    .workbench { grid-template-columns: 1fr; }
+    .left-sticky { display: none; }
+    .mobile-dock { display: flex; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 8px 12px; gap: 6px; }
+    .wrap { padding: 10px 12px 72px; }
+    .bench-grid { grid-template-columns: 1fr; }
+    .g-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    :root { --tile: 70px; }
+    .tile { padding: 8px 5px; }
+    .tile-id { font-size: 11px; }
+    .tile-ref { font-size: 9.5px; }
+    .size-seg { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-mark">L<sup>2</sup></div>
+      <div>
+        <div class="brand-title">LivTwo / Liv² 纯文字标变体库 · V40</div>
+        <div class="brand-sub">保留 5 强 + LT-11 放大版 + 24 款马斯克系 × 顶流 AI 字体变体（共 30 款）</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="size-seg" id="sizeSeg">
+        <button class="size-btn" onclick="setSize(68, this)">小</button>
+        <button class="size-btn active" onclick="setSize(82, this)">中</button>
+        <button class="size-btn" onclick="setSize(104, this)">大</button>
+      </div>
+      <button class="btn-filter" id="filterBtn" onclick="toggleFilter()">♥ 只看已收藏</button>
+      <button class="btn-copy" id="copyBtn" onclick="copyPicked()">📋 复制选中 (5)</button>
+      <a class="nav-link" href="logo_vote_livtwo_final12.html">🗳️ 终选投票台 →</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Benchmark Research Digest -->
+  <section class="bench-card" id="benchCard">
+    <div class="bench-head">
+      <span class="bench-title">🔎 马斯克系 × 硅谷顶流 AI 纯文字标调研提炼（本批 25 款设计依据）</span>
+      <button class="bench-toggle" id="benchToggleBtn" onclick="toggleBench()">收起调研</button>
+    </div>
+    <div class="bench-grid">
+      <div class="b-item">
+        <strong>① 马斯克系：负空间切口 &amp; 轨道飞掠</strong>
+        SpaceX / Tesla（RO Studio）核心秘诀是宽几何大写 + 笔画负空间断切 + 单字母抛物线延伸；xAI / Grok 则用零彩色纯黑白 + 锐利斜杠制造张力（对应 M01–M05）。
+      </div>
+      <div class="b-item">
+        <strong>② 2026 顶流 AI：高反差人文衬线回潮</strong>
+        Anthropic / Claude / Harvey 集体告别冰冷通用体，改用雕刻衬线 + 暖象牙纸 / 陶土红建立高智感与人文温度，极契合 LivTwo 探索真实世界（对应 M06–M09）。
+      </div>
+      <div class="b-item">
+        <strong>③ 研究实验室：双竖符号 &amp; 墨阱体</strong>
+        ElevenLabs 用双竖条 || 既是 11 又是暂停键；OpenAI 2025 换用饱满圆几何 OpenAI Sans；2026 顶流字体趋势则是锋利 Ink-Trap 墨阱无衬线（对应 M10–M14）。
+      </div>
+      <div class="b-item">
+        <strong>④ 先锋硬件：点阵、石阶灰与军工等宽</strong>
+        Nothing OLED 点阵、Teenage Engineering 冷石灰+安全橙、Mistral 阶梯像素、Anduril/Palantir 硬核等宽体，直接深挖你最爱的 LT-02/05/10/11（对应 LT-11+、M15–M24）。
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Compact Sticky Dock -->
+  <div class="mobile-dock" id="mobileDock">
+    <div class="md-ico" onclick="openModal()"><img id="mobIco" src="" alt="" /></div>
+    <div style="flex:1;min-width:0;" onclick="openModal()">
+      <div style="font-size:13px;font-weight:800;" id="mobName">-</div>
+      <div style="font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="mobDesc">-</div>
+    </div>
+    <button class="btn-copy" style="padding:7px 10px;font-size:11.5px;" onclick="openModal()">真机大图</button>
+  </div>
+
+  <!-- Split Workbench -->
+  <div class="workbench">
+    <aside class="left-sticky">
+      <div class="card">
+        <div class="big-stage">
+          <div class="big-icon"><img id="bigImg" src="" alt="" /></div>
+          <span class="big-ref" id="bigRef">-</span>
+          <h3 class="big-name" id="bigName">-</h3>
+          <p class="big-desc" id="bigDesc">-</p>
+          <div class="pick-row">
+            <button class="pick-btn keep" id="btnKeep" onclick="togglePick('keep')">♥ 收藏候选</button>
+            <button class="pick-btn drop" id="btnDrop" onclick="togglePick('drop')">✕ 淘汰</button>
+          </div>
+        </div>
+
+        <div class="wp-bar">
+          <span>iPhone 16 Pro 桌面预览</span>
+          <div class="wp-btns" id="deskWpBtns">
+            <button class="wp-btn active" onclick="setWp('dark')">暗</button>
+            <button class="wp-btn" onclick="setWp('light')">浅</button>
+            <button class="wp-btn" onclick="setWp('dusk')">暮</button>
+            <button class="wp-btn" onclick="setWp('ocean')">海</button>
+          </div>
+        </div>
+        <div class="iphone">
+          <div class="iphone-screen wp-dark" id="deskScreen">
+            <div>
+              <div class="iphone-status"><span>9:41</span><div class="island"></div><span>5G</span></div>
+              <div class="ios-grid">
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#38c96b,#159c47);color:#fff;font-size:18px;">💬</div><span class="ios-lbl">微信</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#1d9bf0,#0c64c7);color:#fff;font-size:18px;">🧭</div><span class="ios-lbl">地图</span></div>
+                <div class="ios-app highlight"><div class="ios-ico"><img id="phoneIco" src="" alt="LivTwo" /></div><span class="ios-lbl">LivTwo</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#2a2d34,#111);color:#fff;font-size:16px;">📷</div><span class="ios-lbl">相机</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#ff6a4a,#e22f3c);color:#fff;font-size:16px;">🎵</div><span class="ios-lbl">音乐</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:#fff;color:#111;font-weight:800;font-size:14px;">24</div><span class="ios-lbl">日历</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#5a67f2,#313cc7);color:#fff;font-size:16px;">✉️</div><span class="ios-lbl">邮件</span></div>
+                <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#f5b942,#e07f1a);color:#fff;font-size:16px;">📝</div><span class="ios-lbl">备忘录</span></div>
+              </div>
+            </div>
+            <div class="ios-dock">
+              <div class="dock-ico" style="background:#2fd158;color:#fff;font-size:16px;">📞</div>
+              <div class="dock-ico" style="background:#0a84ff;color:#fff;font-size:16px;">🌐</div>
+              <div class="dock-ico"><img id="dockIco" src="" alt="LivTwo" /></div>
+              <div class="dock-ico" style="background:#3a3d45;color:#fff;font-size:16px;">⚙️</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <section class="groups-col" id="groupsRoot"></section>
+  </div>
+</main>
+
+<!-- Mobile Preview Modal -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <strong id="modalTitle" style="font-size:14px;">真机桌面预览</strong>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="big-stage" style="margin-bottom:10px;">
+      <div class="big-icon" style="width:126px;height:126px;border-radius:28px;"><img id="modalBigImg" src="" alt="" /></div>
+      <span class="big-ref" id="modalRef">-</span>
+      <h3 class="big-name" id="modalName">-</h3>
+      <p class="big-desc" id="modalDesc">-</p>
+      <div class="pick-row">
+        <button class="pick-btn keep" id="mBtnKeep" onclick="togglePick('keep')">♥ 收藏候选</button>
+        <button class="pick-btn drop" id="mBtnDrop" onclick="togglePick('drop')">✕ 淘汰</button>
+      </div>
+    </div>
+    <div class="wp-bar">
+      <span>iPhone 16 Pro 桌面预览</span>
+      <div class="wp-btns" id="modalWpBtns">
+        <button class="wp-btn active" onclick="setWp('dark')">暗</button>
+        <button class="wp-btn" onclick="setWp('light')">浅</button>
+        <button class="wp-btn" onclick="setWp('dusk')">暮</button>
+        <button class="wp-btn" onclick="setWp('ocean')">海</button>
+      </div>
+    </div>
+    <div class="iphone">
+      <div class="iphone-screen wp-dark" id="modalScreen">
+        <div>
+          <div class="iphone-status"><span>9:41</span><div class="island"></div><span>5G</span></div>
+          <div class="ios-grid">
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#38c96b,#159c47);color:#fff;font-size:18px;">💬</div><span class="ios-lbl">微信</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#1d9bf0,#0c64c7);color:#fff;font-size:18px;">🧭</div><span class="ios-lbl">地图</span></div>
+            <div class="ios-app highlight"><div class="ios-ico"><img id="modalPhoneIco" src="" alt="LivTwo" /></div><span class="ios-lbl">LivTwo</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#2a2d34,#111);color:#fff;font-size:16px;">📷</div><span class="ios-lbl">相机</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#ff6a4a,#e22f3c);color:#fff;font-size:16px;">🎵</div><span class="ios-lbl">音乐</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:#fff;color:#111;font-weight:800;font-size:14px;">24</div><span class="ios-lbl">日历</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#5a67f2,#313cc7);color:#fff;font-size:16px;">✉️</div><span class="ios-lbl">邮件</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#f5b942,#e07f1a);color:#fff;font-size:16px;">📝</div><span class="ios-lbl">备忘录</span></div>
+          </div>
+        </div>
+        <div class="ios-dock">
+          <div class="dock-ico" style="background:#2fd158;color:#fff;font-size:16px;">📞</div>
+          <div class="dock-ico" style="background:#0a84ff;color:#fff;font-size:16px;">🌐</div>
+          <div class="dock-ico"><img id="modalDockIco" src="" alt="LivTwo" /></div>
+          <div class="dock-ico" style="background:#3a3d45;color:#fff;font-size:16px;">⚙️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GROUPS = [{"key": "KEEP", "title": "★ 保留收藏池 + LT-11 放大满幅精修（6 款）", "sub": "保留 V39 选中的 5 款，并把 LT-11 按你的要求放大至 80% 满幅版（LT-11+）紧挨对比", "items": [{"id": "LT-11+", "ref": "NEW · 放大精修", "name": "LT-11+ · 暗钛铭牌放大版", "desc": "字号放大至 80% 满幅，红点同步放大，60px 桌面辨识度翻倍", "img": "logo_v40/lt11_lg.webp"}, {"id": "LT-11", "ref": "原版对照", "name": "LT-11 · 暗钛仪器原版", "desc": "V39 原版留存，方便与左侧 LT-11+ 放大版直接对比比例", "img": "logo_v39/lt11.webp"}, {"id": "LT-02", "ref": "已收藏", "name": "LT-02 · 象牙虚实点阵 L²", "desc": "实黑 L（现实）× 冰青点阵 ²（数字孪生）", "img": "logo_v39/lt02.webp"}, {"id": "LT-04", "ref": "已收藏", "name": "LT-04 · SpaceX 轨道 Liv²", "desc": "v 臂化作抛物线轨道弧托举发光 ²", "img": "logo_v39/lt04.webp"}, {"id": "LT-05", "ref": "已收藏", "name": "LT-05 · 瑞士红方印 Liv²", "desc": "暖瓷白底 + 瑞士粗黑 Liv + 朱红方印 2", "img": "logo_v39/lt05.webp"}, {"id": "LT-10", "ref": "已收藏", "name": "LT-10 · LIV/TWO 红线镜像", "desc": "纯白实心 LIV / 徕卡红地平线 / 冰青点阵 TWO", "img": "logo_v39/lt10.webp"}]}, {"key": "MUSK", "title": "1 · 马斯克系：SpaceX / Tesla / xAI / Neuralink 派（5 款）", "sub": "核心技法：RO Studio 负空间切口、单笔飞掠轨道弧、xAI 纯黑白极简斜杠、前倾高速斜体", "items": [{"id": "M01", "ref": "Tesla / RO Studio", "name": "M01 · 负空间断笔 LIV²", "desc": "仿 Tesla/SpaceX 字体手法，在 L/I/V 笔画藏入锋利负空间斜切", "img": "logo_v40/m01.webp"}, {"id": "M02", "ref": "SpaceX × Leica", "name": "M02 · 大写轨道红标 LIV²", "desc": "全大写粗体 LIV + V 臂飞掠轨道弧 + 徕卡朱红上标 ²，小图极锐利", "img": "logo_v40/m02.webp"}, {"id": "M03", "ref": "xAI / Grok", "name": "M03 · 极简黑白斜杠 L/²", "desc": "纯黑底纯白字零彩色，用 xAI 标志性斜杠一刀劈开 L 与 ² 的空间张力", "img": "logo_v40/m03.webp"}, {"id": "M04", "ref": "SpaceX 昼版", "name": "M04 · 暖白航空轨道 Liv²", "desc": "LT-04 的纯白反转航空版，深色 iPhone 壁纸上辨识度炸裂", "img": "logo_v40/m04.webp"}, {"id": "M05", "ref": "Neuralink / Cyber", "name": "M05 · 14° 极速斜体 LIV²", "desc": "前倾 14° 航空切削字形 + 紧贴斜角上标 ²，自带速度感与未来硬件气场", "img": "logo_v40/m05.webp"}]}, {"key": "SERIF", "title": "2 · 硅谷顶流 AI：Anthropic / Claude / Harvey 人文衬线派（4 款）", "sub": "2026 最火前沿 AI 趋势：抛弃冰冷通用体，用高反差雕刻衬线 + 暖米纸/陶土红建立高智感与人文温度", "items": [{"id": "M06", "ref": "Anthropic / Claude", "name": "M06 · 暖米纸陶土衬线 Liv²", "desc": "Anthropic 暖象牙纸底 + 炭黑雕刻衬线 Liv + 陶土红 ²，顶级研究实验室品味", "img": "logo_v40/m06.webp"}, {"id": "M07", "ref": "Harvey AI", "name": "M07 · 暗黑雕刻衬线 L²", "desc": "炭黑底 + 象牙白高反差 Didone 风格大 L²，静谧奢华的百亿美金质感", "img": "logo_v40/m07.webp"}, {"id": "M08", "ref": "Claude 陶土红", "name": "M08 · 陶土红满底衬线 Liv²", "desc": "Claude 式高级陶土红满底 + 暖白衬线 Liv²，手机满屏黑蓝图标里一眼跳出", "img": "logo_v40/m08.webp"}, {"id": "M09", "ref": "Anthropic 斜杠", "name": "M09 · 双行衬线斜杠 Liv/Two", "desc": "暖纸底双行人文衬线 Liv / Two，右上嵌入 Anthropic 风格陶土斜杠", "img": "logo_v40/m09.webp"}]}, {"key": "AILAB", "title": "3 · 硬核 AI 实验室：ElevenLabs 双竖 / OpenAI Sans / 2026 墨阱派（5 款）", "sub": "用极简几何双关（罗马数字 II = 2 = 平行双界）、饱满圆几何与锋利墨阱切口打造纯字标护城河", "items": [{"id": "M10", "ref": "ElevenLabs 风格", "name": "M10 · 极简双竖 L·II", "desc": "致敬 ElevenLabs 双竖条：粗黑 L 托举罗马数字 II，同时代表 2 与平行双界", "img": "logo_v40/m10.webp"}, {"id": "M11", "ref": "ElevenLabs 暗黑", "name": "M11 · 朱红双竖上标 Livᴵᴵ", "desc": "纯黑底锐利无衬线 Liv + 右上两道朱红平行竖条，像顶级 AI 实验室母标", "img": "logo_v40/m11.webp"}, {"id": "M12", "ref": "OpenAI Sans 2025", "name": "M12 · 圆几何双行 Liv/Two", "desc": "参考 OpenAI 2025 换标：纯黑白饱满几何无衬线，大圆 o 自带克制高级感", "img": "logo_v40/m12.webp"}, {"id": "M13", "ref": "2026 Ink-Trap 趋势", "name": "M13 · 锋利墨阱重黑 L²", "desc": "2026 顶级字厂最火墨阱体（Ink-Trap），转角三角锐切，小尺寸极具现代设计感", "img": "logo_v40/m13.webp"}, {"id": "M14", "ref": "Linear / Vercel", "name": "M14 · 光环传送门 O · LIV/TWO", "desc": "双行宽距纯白 LIV/TWO，将字母 O 化为冰青双环传送门，克制又点题", "img": "logo_v40/m14.webp"}]}, {"key": "DOTS", "title": "4 · 先锋硬件 & 点阵像素：Nothing / Teenage Engineering / Mistral（5 款）", "sub": "深度延展你收藏的 LT-02 / LT-10 / LT-11 硬件基因：OLED 点阵、瑞典工业石阶灰与阶梯像素", "items": [{"id": "M15", "ref": "Nothing OLED · LT-02暗版", "name": "M15 · 暗黑红点阵 L²", "desc": "LT-02 的暗黑 OLED 进化版：实白大 L × Nothing 徕卡红大点阵 ²", "img": "logo_v40/m15.webp"}, {"id": "M16", "ref": "Nothing 全点阵", "name": "M16 · 全 LED 点阵 Liv²", "desc": "纯白大颗粒点阵 Liv + 冰青点阵 ²，数字空间与硬件极客属性一步到位", "img": "logo_v40/m16.webp"}, {"id": "M17", "ref": "Teenage Engineering", "name": "M17 · 瑞典工业石灰 LIV²", "desc": "博朗/TE 标志冷石磨砂灰 + 粗黑 LIV + 国际安全橙 ² + 极细底标尺线", "img": "logo_v40/m17.webp"}, {"id": "M18", "ref": "Mistral 像素风", "name": "M18 · 阶梯像素双色 L²", "desc": "参考 Mistral AI：实黑建筑 L × 橙金阶梯像素 ²，辨识度极高且零雷同", "img": "logo_v40/m18.webp"}, {"id": "M19", "ref": "LT-10 昼版进化", "name": "M19 · 象牙昼版 LIV/TWO", "desc": "你收藏的 LT-10 浅色昼版：实黑 LIV / 朱红地平线 / 冰蓝点阵 TWO", "img": "logo_v40/m19.webp"}]}, {"key": "SWISS", "title": "5 · 瑞士方印 / 平行切片 / 军工等宽派（5 款）", "sub": "延展 LT-05 红方印与 Palantir / Anduril / Leica 硬件极简纯字标体系", "items": [{"id": "M20", "ref": "LT-05 暗黑进化", "name": "M20 · 黑底红方印 Liv²", "desc": "你收藏的 LT-05 暗黑旗舰版：纯黑底 + 粗白 Liv + 朱红方印白字 2", "img": "logo_v40/m20.webp"}, {"id": "M21", "ref": "Swiss Red 满底", "name": "M21 · 徕卡红底黑方印 Liv²", "desc": "瑞士国际红满底 + 纯白粗体 Liv + 纯黑方印 2，手机桌面吸睛度拉满", "img": "logo_v40/m21.webp"}, {"id": "M22", "ref": "虚实维度切片", "name": "M22 · 青光水平错位 Liv²", "desc": "纯白大字 Liv² 被冰青地平线拦腰切开、下半微移 4%，纯文字讲透平行世界", "img": "logo_v40/m22.webp"}, {"id": "M23", "ref": "Braun / Leica 镜头标尺", "name": "M23 · 精密标尺双栏 L|2", "desc": "拉丝暗钛底 + 居中毫米标尺线分隔白 L 与红 2/TWO，相机镜头级工业美学", "img": "logo_v40/m23.webp"}, {"id": "M24", "ref": "Anduril / Palantir", "name": "M24 · 军工等宽硬核 LIV▪2", "desc": "参考 Anduril / Palantir：重型等宽纯白 LIV + 朱红方点分隔 + 等宽 2，硬核满幅", "img": "logo_v40/m24.webp"}]}];
+const ALL = GROUPS.flatMap(g => g.items);
+const MAP = Object.fromEntries(ALL.map(x => [x.id, x]));
+const STORE_KEY = "livtwo_type_v40_picks_v1";
+
+// Pre-seed the 5 favorites from V39 + upgraded LT-11+ (user can toggle freely)
+let picks = {"LT-02": "keep", "LT-04": "keep", "LT-05": "keep", "LT-10": "keep", "LT-11+": "keep"};
+let activeId = "LT-11+";
+let wp = "dark";
+let onlyKept = false;
+
+try {
+  const saved = localStorage.getItem(STORE_KEY);
+  if (saved) picks = JSON.parse(saved);
+} catch (e) {}
+
+function savePicks() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(picks)); } catch (e) {}
+}
+
+function syncTopbarHeight() {
+  const h = document.getElementById("topbar").offsetHeight;
+  document.documentElement.style.setProperty("--topbar-h", (h + 8) + "px");
+}
+window.addEventListener("resize", syncTopbarHeight);
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove("show"), 2000);
+}
+
+function toggleBench() {
+  const card = document.getElementById("benchCard");
+  const c = card.classList.toggle("collapsed");
+  document.getElementById("benchToggleBtn").textContent = c ? "展开调研" : "收起调研";
+}
+
+function toggleFilter() {
+  onlyKept = !onlyKept;
+  document.getElementById("filterBtn").classList.toggle("on", onlyKept);
+  renderGroups();
+}
+
+function setSize(px, btn) {
+  document.documentElement.style.setProperty("--tile", px + "px");
+  document.querySelectorAll("#sizeSeg .size-btn").forEach(b => b.classList.toggle("active", b === btn));
+}
+
+function setWp(next) {
+  wp = next;
+  ["deskScreen", "modalScreen"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = "iphone-screen wp-" + wp;
+  });
+  ["deskWpBtns", "modalWpBtns"].forEach(id => {
+    const box = document.getElementById(id);
+    if (!box) return;
+    const map = ["dark", "light", "dusk", "ocean"];
+    [...box.querySelectorAll(".wp-btn")].forEach((b, i) => b.classList.toggle("active", map[i] === wp));
+  });
+}
+
+function selectIcon(id, openMobile) {
+  activeId = id;
+  const item = MAP[id];
+  if (!item) return;
+  ["bigImg", "phoneIco", "dockIco", "mobIco", "modalBigImg", "modalPhoneIco", "modalDockIco"].forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.src = item.img;
+  });
+  document.getElementById("bigRef").textContent = item.ref;
+  document.getElementById("bigName").textContent = item.name;
+  document.getElementById("bigDesc").textContent = item.desc;
+  document.getElementById("mobName").textContent = item.name;
+  document.getElementById("mobDesc").textContent = item.desc;
+  document.getElementById("modalRef").textContent = item.ref;
+  document.getElementById("modalName").textContent = item.name;
+  document.getElementById("modalDesc").textContent = item.desc;
+  document.getElementById("modalTitle").textContent = item.id + " · iPhone 桌面预览";
+  updatePickButtons();
+  document.querySelectorAll(".tile").forEach(el => el.classList.toggle("active", el.dataset.id === id));
+  if (openMobile && window.innerWidth <= 920) openModal();
+}
+
+function openModal() { document.getElementById("previewModal").classList.add("open"); }
+function closeModal() { document.getElementById("previewModal").classList.remove("open"); }
+
+function updatePickButtons() {
+  const st = picks[activeId] || "";
+  ["btnKeep", "mBtnKeep"].forEach(k => document.getElementById(k).classList.toggle("on", st === "keep"));
+  ["btnDrop", "mBtnDrop"].forEach(k => document.getElementById(k).classList.toggle("on", st === "drop"));
+  const keptCount = ALL.filter(x => picks[x.id] === "keep").length;
+  document.getElementById("copyBtn").textContent = `📋 复制选中 (${keptCount})`;
+}
+
+function togglePick(mode) {
+  picks[activeId] = picks[activeId] === mode ? "" : mode;
+  savePicks();
+  renderGroups();
+  updatePickButtons();
+  showToast(picks[activeId] === "keep" ? `已收藏 ${activeId}` : picks[activeId] === "drop" ? `已标淘汰 ${activeId}` : `已取消标记 ${activeId}`);
+}
+
+function renderGroups() {
+  const root = document.getElementById("groupsRoot");
+  root.innerHTML = GROUPS.map(g => {
+    const items = onlyKept ? g.items.filter(it => picks[it.id] === "keep") : g.items;
+    if (!items.length) return "";
+    return `
+      <div class="group-card">
+        <h2 class="g-title">${g.title}</h2>
+        <p class="g-sub">${g.sub}</p>
+        <div class="g-grid">
+          ${items.map(it => {
+            const st = picks[it.id] || "";
+            const badge = st === "keep" ? "♥" : st === "drop" ? "✕" : "";
+            return `
+              <div class="tile ${it.id === activeId ? 'active' : ''} ${st === 'keep' ? 'kept' : ''} ${st === 'drop' ? 'dropped' : ''}"
+                   data-id="${it.id}" onclick="selectIcon('${it.id}', true)">
+                <span class="tile-badge">${badge}</span>
+                <div class="tile-img"><img src="${it.img}" alt="${it.name}" loading="lazy" /></div>
+                <div class="tile-id">${it.id}</div>
+                <div class="tile-ref">${it.ref}</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function copyPicked() {
+  const kept = ALL.filter(x => picks[x.id] === "keep").map(x => x.id);
+  const dropped = ALL.filter(x => picks[x.id] === "drop").map(x => x.id);
+  const msg = `【LivTwo V40 纯文字标筛选】收藏(${kept.length})：${kept.join("、") || "无"}｜淘汰(${dropped.length})：${dropped.join("、") || "无"}`;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(msg).then(() => showToast("✓ 已复制选中清单，直接发给我！"));
+  } else {
+    const ta = document.createElement("textarea"); ta.value = msg;
+    document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+    showToast("✓ 已复制选中清单！");
+  }
+}
+
+renderGroups();
+selectIcon(activeId, false);
+syncTopbarHeight();
+</script>
+</body>
+</html>
