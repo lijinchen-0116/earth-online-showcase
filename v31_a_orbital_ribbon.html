@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <title>MockLife · V31-A Orbital Ribbon Horizon</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="assets_v6/v16_everest_ladder_poster.webp">
+  <style>
+    :root {
+      --bg: #000000;
+      --ink: #FFFFFF;
+      --ink-2: rgba(255, 255, 255, 0.78);
+      --ink-3: rgba(255, 255, 255, 0.48);
+      --line: rgba(255, 255, 255, 0.12);
+      --line-strong: rgba(255, 255, 255, 0.28);
+      --vermilion: #D9381E;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+      --nav-h: 60px;
+      --max-w: 1320px;
+      --pad-x: clamp(20px, 4.5vw, 64px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    img, video, canvas {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+    }
+
+    /* ------------------------------------------------------------
+       Flush Architectural Top Bar
+       ------------------------------------------------------------ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 40;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s var(--ease-cinema), border-color 0.35s var(--ease-cinema);
+    }
+
+    .nav.is-scrolled {
+      background: rgba(0, 0, 0, 0.88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .nav-inner {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--pad-x);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      letter-spacing: 0.18em;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.72);
+      opacity: 0;
+      transform: translateY(-5px);
+      pointer-events: none;
+      transition: opacity 0.42s var(--ease-cinema), transform 0.42s var(--ease-cinema);
+    }
+
+    .nav.is-brand-docked .brand,
+    .nav .brand:focus-visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .brand-sep {
+      width: 1px;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+
+    .brand-cn {
+      letter-spacing: 0.22em;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.84);
+    }
+
+    html[data-lang="en"] .brand-cn {
+      font-size: 10.5px;
+      letter-spacing: 0.20em;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.86);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    .nav-links a {
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: none;
+    }
+
+    .nav-lang {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 34px;
+      padding: 0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.24);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-lang:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--ink);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 122px;
+      height: 34px;
+      padding: 0 16px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      border: 1px solid rgba(255, 255, 255, 0.44);
+      border-radius: 2px;
+      background: rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    /* ------------------------------------------------------------
+       BEAT 1 — Real-Human Digital Self in Real Earth (100% Human Presence)
+       ------------------------------------------------------------ */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100svh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .hero-reel {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: var(--desk-pos, 50% 50%);
+      opacity: 0;
+      transform: scale(1.014);
+      transition: opacity 0.55s var(--ease-cinema), transform 7.5s var(--ease-cinema);
+      will-change: opacity, transform;
+      pointer-events: none;
+    }
+
+    .hero-reel.is-active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 2;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.16) 15%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.12) 56%, rgba(0, 0, 0, 0.88) 100%),
+        radial-gradient(ellipse 70% 62% at 14% 88%, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.28) 52%, rgba(0, 0, 0, 0) 100%),
+        radial-gradient(ellipse 46% 36% at 88% 92%, rgba(0, 0, 0, 0.56) 0%, rgba(0, 0, 0, 0.28) 54%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    /* Ultra-restrained Leica Online Friend Presence Pill (shown ONLY on Reel 2 Co-op!) */
+    .coop-presence {
+      position: absolute;
+      top: calc(var(--nav-h) + 22px);
+      right: max(var(--pad-x), calc((100% - var(--max-w)) / 2 + var(--pad-x)));
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 11px;
+      background: rgba(5, 8, 14, 0.58);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: rgba(255, 255, 255, 0.90);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.45s var(--ease-cinema), transform 0.45s var(--ease-cinema);
+    }
+
+    .coop-presence.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coop-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.70);
+      flex: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding: calc(var(--nav-h) + 32px) var(--pad-x) clamp(32px, 5vh, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: end;
+      gap: 40px;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-coord {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.85);
+      margin-bottom: 16px;
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-coord.is-swapping,
+    .hero-lead.is-swapping {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .live-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--vermilion);
+      flex: none;
+    }
+
+    .hero-title {
+      font-size: clamp(38px, 4.9vw, 64px);
+      font-weight: 500;
+      line-height: 1.10;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+      margin-bottom: 16px;
+    }
+
+    html[data-lang="en"] .hero-title {
+      letter-spacing: -0.032em;
+    }
+
+    .hero-lead {
+      font-size: clamp(15px, 1.2vw, 17px);
+      line-height: 1.68;
+      min-height: 3.4em;
+      color: rgba(255, 255, 255, 0.90);
+      max-width: 490px;
+      margin-bottom: 26px;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.72);
+      transition: opacity 0.22s ease, transform 0.22s var(--ease-cinema);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      height: 46px;
+      padding: 0 26px;
+      background: var(--ink);
+      color: var(--bg);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s var(--ease-cinema);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    /* Bottom-Right Sculptural Machined-Titanium Brand Pedestal + Reel Rail */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 22px;
+    }
+
+    .hero-brand-sculpture {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      width: clamp(320px, 26.5vw, 384px);
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .hero-brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.44em;
+      text-indent: 0.44em;
+      color: rgba(255, 255, 255, 0.76);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    html[data-lang="en"] .hero-brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
+    }
+
+    .hero-brand-rule {
+      width: 18px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.36);
+      flex: none;
+    }
+
+    .hero-brand-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      filter:
+        drop-shadow(0 7px 16px rgba(0, 0, 0, 0.58))
+        drop-shadow(0 2px 3px rgba(0, 0, 0, 0.76));
+      transform: translateZ(0);
+    }
+
+    .ml-sheen-bar {
+      transform: translateX(var(--sheen-x, 150px)) skewX(-22deg);
+      will-change: transform;
+    }
+
+    .hero-rail {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      width: clamp(320px, 26.5vw, 384px);
+      min-width: 0;
+    }
+
+    .reel-btn {
+      flex: 1 1 0;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 0 0 12px 0;
+      cursor: pointer;
+      position: relative;
+      color: rgba(255, 255, 255, 0.70);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.80);
+      transition: color 0.25s ease;
+    }
+
+    .reel-btn:hover,
+    .reel-btn.is-active {
+      color: var(--ink);
+    }
+
+    .reel-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+
+    .reel-idx {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      opacity: 0.55;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reel-btn.is-active .reel-idx {
+      opacity: 0.88;
+    }
+
+    .reel-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
+    }
+
+    .reel-fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    .beta-sec {
+      border-top: 1px solid var(--line);
+      background: var(--bg);
+      padding-block: clamp(44px, 5.5vw, 64px) 28px;
+      scroll-margin-top: var(--nav-h);
+    }
+
+    .beta-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 28px;
+      margin-bottom: 22px;
+    }
+
+    .beta-title {
+      font-size: clamp(22px, 2.4vw, 30px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .beta-sub {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-3);
+    }
+
+    .beta-inline-row {
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr) 168px;
+      gap: 14px;
+      align-items: stretch;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      height: 46px;
+    }
+
+    .seg-btn {
+      height: 100%;
+      background: transparent;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--line-strong);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .line-input {
+      width: 100%;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      font-size: 15px;
+      color: var(--ink);
+      padding: 0 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .line-input::placeholder {
+      color: var(--ink-3);
+    }
+
+    .line-input:focus {
+      outline: none;
+      border-color: var(--ink);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .form-submit {
+      width: 100%;
+      height: 46px;
+    }
+
+    .org-wrap {
+      margin-top: 12px;
+      max-width: 460px;
+    }
+
+    .org-wrap[hidden] {
+      display: none;
+    }
+
+    .beta-meta-row {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 24px;
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .partner-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: 12px;
+      color: var(--ink-3);
+      border-bottom: 1px solid transparent;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .partner-toggle:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-3);
+    }
+
+    .beta-clients {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 18px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-2);
+    }
+
+    .client-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .client-sep {
+      width: 1px;
+      height: 11px;
+      background: var(--line-strong);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 28px;
+      padding: 0 11px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      border-radius: 2px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+      cursor: pointer;
+    }
+
+    .dl-btn[hidden],
+    .dl-badge[hidden] {
+      display: none;
+    }
+
+    .form-status {
+      margin-top: 10px;
+      min-height: 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .form-status.is-error {
+      color: #FF7A66;
+    }
+
+    .wechat-notice {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-2);
+    }
+
+    .wechat-notice.is-visible {
+      display: block;
+    }
+
+    .footer-line {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 20px;
+      font-size: 11px;
+      color: var(--ink-3);
+    }
+
+    .footer-brand {
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      color: var(--ink-2);
+    }
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+      }
+
+      .hero-right {
+        align-items: flex-start;
+        gap: 18px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: clamp(248px, 34vw, 320px);
+        align-items: flex-start;
+      }
+
+      .hero-rail {
+        min-width: 0;
+        width: 100%;
+        max-width: 400px;
+      }
+
+    }
+    @media (max-width: 720px) {
+      :root {
+        --nav-h: 56px;
+      }
+
+      .nav {
+        background: #000000;
+        border-bottom-color: var(--line);
+      }
+
+      .nav-inner {
+        gap: 12px;
+      }
+
+      .nav .brand {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        gap: 8px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .nav:not(.is-brand-docked) .brand-en,
+      .nav:not(.is-brand-docked) .brand-sep {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 8px;
+      }
+
+      .nav-lang {
+        width: 44px;
+        height: 30px;
+        font-size: 11px;
+      }
+
+      .nav-cta {
+        height: 30px;
+        min-width: 102px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+
+      .hero {
+        min-height: 100svh;
+        padding-top: var(--nav-h);
+        justify-content: space-between;
+      }
+
+      .hero-stage {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        aspect-ratio: 6 / 5;
+        flex: none;
+      }
+
+      .hero-reel {
+        object-position: var(--mob-pos, 50% 50%);
+      }
+
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.42) 78%, rgba(0, 0, 0, 0.96) 100%);
+      }
+
+      .hero-content {
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 14px var(--pad-x) max(24px, env(safe-area-inset-bottom, 24px));
+        gap: 18px;
+      }
+
+      .hero-right {
+        order: -1;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .hero-brand-sculpture {
+        width: 204px;
+        align-items: flex-start;
+        margin-top: -42px;
+        position: relative;
+        z-index: 6;
+      }
+
+      .hero-brand-kicker {
+        display: none;
+      }
+
+      .hero-rail {
+        width: 100%;
+        max-width: none;
+        gap: 16px;
+      }
+
+      .hero-copy {
+        margin-block: auto;
+      }
+
+      .hero-coord {
+        font-size: 12px;
+        letter-spacing: 0.04em;
+        margin-bottom: 10px;
+        white-space: normal;
+      }
+
+      .coop-presence {
+        top: 12px;
+        right: 12px;
+        font-size: 10px;
+        padding: 4px 9px;
+      }
+
+      .hero-title {
+        font-size: 33px;
+        margin-bottom: 10px;
+      }
+
+      .hero-lead {
+        font-size: 14px;
+        line-height: 1.65;
+        min-height: 3.3em;
+        margin-bottom: 20px;
+      }
+
+      .reel-name {
+        font-size: 12px;
+        gap: 4px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        width: 100%;
+      }
+
+    }
+
+    [hidden] { display: none !important; }
+    .nav:not(.is-scrolled) {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.58) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+    .footer-line, .beta-sub { color: rgba(255, 255, 255, 0.68); }
+    .eyebrow, .sec-eyebrow {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.62); margin-bottom: 10px;
+    }
+
+    /* ============================================================
+       V21 STAGE (A: V18-D Ring + Cloud-Dive / B: Giant Earth Satellite Orbit)
+       ============================================================ */
+    .stage-sec {
+      position: relative; width: 100%; height: clamp(720px, 96svh, 930px);
+      background: radial-gradient(ellipse 76% 64% at 50% 48%, #09172e 0%, #02050c 66%, #000 100%);
+      border-top: 1px solid var(--line); overflow: hidden; scroll-margin-top: var(--nav-h);
+      cursor: grab;
+    }
+    .stage-sec.is-minimal {
+      background: radial-gradient(ellipse 68% 58% at 50% 50%, #101521 0%, #04060b 65%, #000 100%);
+    }
+    .stage-sec:active { cursor: grabbing; }
+    .stage-sec.is-diving .stage-top,
+    .stage-sec.is-diving .stage-bot,
+    .stage-sec.is-diving .mode-chip,
+    body.is-diving .nav { opacity: 0; transition: opacity 0.22s ease; pointer-events: none; }
+    .stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: pan-y; }
+
+    .mode-chip {
+      position: absolute; top: 16px; left: 18px; z-index: 12; pointer-events: none;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: rgba(186,230,253,0.82); padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(125,211,252,0.28); background: rgba(4,10,20,0.52); backdrop-filter: blur(10px);
+    }
+    .stage-top {
+      position: absolute; top: clamp(20px, 3.2vh, 34px); left: 0; right: 0; z-index: 12;
+      text-align: center; padding-inline: var(--pad-x); pointer-events: none;
+    }
+    .stage-top h2 {
+      font-size: clamp(24px, 3.0vw, 42px); font-weight: 500; line-height: 1.12;
+      letter-spacing: -0.028em; color: #fff; text-shadow: 0 6px 32px rgba(0,0,0,0.92);
+      text-wrap: balance;
+    }
+    .filter-pills {
+      margin: 10px auto 0; display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+      pointer-events: auto;
+    }
+    .fpill {
+      height: 28px; padding: 0 12px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.22); background: rgba(6,10,18,0.62);
+      backdrop-filter: blur(12px); color: rgba(255,255,255,0.80);
+      font-size: 11.5px; font-weight: 500; cursor: pointer; transition: all .2s; white-space: nowrap;
+    }
+    .fpill:hover { border-color: rgba(255,255,255,0.55); color: #fff; }
+    .fpill.is-active { background: #fff; color: #05070b; border-color: #fff; font-weight: 600; }
+
+    .stage-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 12;
+      padding: 46px var(--pad-x) clamp(20px, 3.2vh, 30px);
+      background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.78) 54%, rgba(0,0,0,0.96) 100%);
+      pointer-events: none;
+    }
+    .stage-bot-in {
+      max-width: var(--max-w); margin-inline: auto;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      pointer-events: auto;
+    }
+    .g-meta {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.10em;
+      text-transform: uppercase; color: rgba(255,255,255,0.72); margin-bottom: 5px;
+    }
+    .g-cat {
+      padding: 2px 8px; border: 1px solid rgba(125,211,252,0.55); border-radius: 999px;
+      color: #bae6fd; background: rgba(14,165,233,0.12); font-size: 10px;
+    }
+    .g-live {
+      padding: 2px 7px; border-radius: 999px; background: rgba(20,184,166,0.22);
+      border: 1px solid rgba(45,212,191,0.58); color: #5eead4; font-size: 9.5px;
+    }
+    .g-focus h3 { font-size: clamp(24px, 2.7vw, 36px); font-weight: 500; letter-spacing: -0.022em; line-height: 1.08; color: #fff; text-shadow: 0 4px 20px rgba(0,0,0,0.85); }
+    .g-focus p { margin-top: 5px; font-size: 13.5px; color: var(--ink-2); max-width: 490px; line-height: 1.5; text-wrap: balance; text-shadow: 0 2px 12px rgba(0,0,0,0.9); }
+    .g-ctrls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gbtn {
+      height: 40px; padding: 0 15px; border-radius: 2px;
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.28);
+      color: #fff; font-size: 12.5px; font-weight: 500; cursor: pointer;
+      backdrop-filter: blur(12px); transition: all .2s; white-space: nowrap;
+    }
+    .gbtn:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.65); }
+    .gbtn.dive {
+      background: #fff; color: #05080f; border-color: #fff; font-weight: 600;
+      padding: 0 22px; box-shadow: 0 0 36px rgba(125,211,252,0.34);
+    }
+    .gbtn.dive:hover { background: #e0f2fe; border-color: #e0f2fe; }
+
+    /* ---------- PHOTOREALISTIC CUMULUS CLOUD-DIVE OVERLAY ---------- */
+    .cloud-overlay {
+      position: fixed; inset: 0; z-index: 120; pointer-events: none;
+      opacity: 0; visibility: hidden; transition: opacity 0.16s ease, visibility 0.16s ease;
+    }
+    .cloud-overlay.is-active { opacity: 1; visibility: visible; }
+    .cloud-overlay canvas { width: 100%; height: 100%; display: block; }
+
+    /* ---------- FULLSCREEN DESTINATION REVEAL AFTER DIVE ---------- */
+    .dive-view {
+      position: fixed; inset: 0; z-index: 110; background: #000;
+      display: flex; flex-direction: column; justify-content: space-between;
+      opacity: 0; visibility: hidden; transition: opacity 0.42s ease, visibility 0.42s ease;
+    }
+    .dive-view.is-open { opacity: 1; visibility: visible; }
+    .dive-media { position: absolute; inset: 0; overflow: hidden; background: #000; }
+    .dive-media img, .dive-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dive-media img { transform: scale(1.04); animation: kenBurns 18s ease-in-out infinite alternate; }
+    @keyframes kenBurns { 0% { transform: scale(1.04) translate3d(0,0,0); } 100% { transform: scale(1.13) translate3d(-1.5%,-1%,0); } }
+    .dive-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.58) 0%, rgba(0,0,0,0) 26%),
+        linear-gradient(0deg, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.22) 38%, rgba(0,0,0,0) 68%);
+    }
+    .dive-hud-top { position: relative; z-index: 5; padding: clamp(16px,3vw,28px) clamp(18px,4vw,42px); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dive-pill {
+      height: 40px; padding: 0 16px; border-radius: 999px;
+      background: rgba(6,10,18,0.80); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.48); color: #fff; font-size: 13px; font-weight: 500;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    }
+    .dive-pill:hover { background: rgba(255,255,255,0.22); border-color: #fff; }
+    .dive-nav-grp { display: flex; gap: 8px; }
+    .dive-hud-bot { position: relative; z-index: 5; padding: clamp(20px,4vw,44px) clamp(18px,4vw,42px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .dive-copy h3 { font-size: clamp(32px,5vw,60px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; color: #fff; text-shadow: 0 8px 34px rgba(0,0,0,0.8); }
+    .dive-copy p { margin-top: 10px; max-width: 560px; font-size: clamp(14.5px,1.3vw,17px); line-height: 1.6; color: rgba(255,255,255,0.86); text-shadow: 0 2px 16px rgba(0,0,0,0.9); }
+    .dive-cta { height: 44px; padding: 0 24px; border-radius: 2px; background: #fff; color: #05070c; font-size: 13.5px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+
+    /* ---------- MAYA & DAD IDENTITY BRIDGE ---------- */
+    .sec-pad { padding-block: clamp(68px, 8.5vw, 118px); border-top: 1px solid var(--line); background: #000; }
+    .sec-head-split { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: 20px 56px; align-items: end; margin-bottom: clamp(32px,4.5vw,52px); }
+    .sec-h2 { font-size: clamp(28px,3.6vw,48px); font-weight: 500; line-height: 1.12; letter-spacing: -0.028em; color: #fff; }
+    .sec-lead { font-size: clamp(14.5px,1.2vw,16.5px); line-height: 1.68; color: var(--ink-2); max-width: 540px; }
+    .human-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px; }
+    .human-card { background: #07090d; border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; }
+    .human-media { position: relative; aspect-ratio: 16/10; background: #000; overflow: hidden; }
+    .human-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+    .human-inset { position: absolute; right: 16px; bottom: 16px; width: 118px; aspect-ratio: 4/3; border: 1px solid rgba(255,255,255,0.44); border-radius: 3px; box-shadow: 0 10px 28px rgba(0,0,0,0.68); overflow: hidden; background: #000; }
+    .human-inset img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%; display: block; }
+    .human-inset span { position: absolute; left: 6px; bottom: 6px; font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; color: #fff; background: rgba(0,0,0,0.72); padding: 2px 6px; border-radius: 999px; }
+    .human-body { padding: 18px 20px 20px; }
+    .human-body strong { display: block; font-size: 18px; font-weight: 500; margin-bottom: 5px; color: #fff; }
+    .human-body p { font-size: 13.5px; line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
+
+    /* ---------- BETA FOOTER ---------- */
+    .beta-mode-bar { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; margin-bottom: 18px; overflow: hidden; }
+    .bmode-btn { height: 36px; padding: 0 16px; background: transparent; border: none; font-size: 12.5px; font-weight: 500; color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+    .bmode-btn + .bmode-btn { border-left: 1px solid var(--line-strong); }
+    .bmode-btn[aria-pressed="true"] { background: #fff; color: #000; }
+    .code-row { display: grid; grid-template-columns: minmax(0,1fr) 210px; gap: 14px; align-items: stretch; }
+    .app-dl-cards { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .store-chip { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border: 1px solid var(--line-strong); border-radius: 2px; background: rgba(255,255,255,0.04); font-size: 12.5px; color: #fff; }
+    .store-chip small { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--ink-3); }
+
+    @media (max-width: 900px) { .sec-head-split, .human-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 720px) {
+      .mode-chip { display: none; }
+      .stage-sec { height: 730px; }
+      .stage-top { top: 20px; }
+      .stage-top h2 { font-size: 23px; }
+      .filter-pills { gap: 5px; margin-top: 9px; }
+      .fpill { height: 26px; padding: 0 9px; font-size: 10.5px; }
+      .stage-bot { padding: 34px var(--pad-x) 20px; }
+      .stage-bot-in { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .g-ctrls { width: 100%; }
+      .gbtn { height: 38px; padding: 0 12px; font-size: 12px; }
+      .gbtn.dive { flex: 1; text-align: center; }
+      .human-inset { width: 96px; right: 12px; bottom: 12px; }
+      .code-row { grid-template-columns: 1fr; }
+      .beta-mode-bar { width: 100%; }
+      .bmode-btn { flex: 1; padding: 0 10px; font-size: 12px; }
+      .beta-inline-row { grid-template-columns: minmax(0,1fr); gap: 12px; }
+      .client-sep { display: none; }
+    }
+
+
+    .gesture-hint {
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em;
+      color: rgba(255,255,255,0.46); margin-top: 6px; transition: opacity .45s ease;
+    }
+    .gesture-hint.is-faded { opacity: 0.18; }
+
+
+    .v31-stage {
+      position: relative; width: 100%; height: clamp(690px, 89vh, 744px); min-height: 670px; scroll-margin-top: 56px;
+      background: #06090f; overflow: hidden; user-select: none;
+    }
+    .v31-horizon {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 248px; z-index: 4;
+      cursor: grab; touch-action: none;
+    }
+    .v31-horizon.is-dragging { cursor: grabbing; }
+    .v31-horizon canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .v31-pins { position: absolute; inset: 0; pointer-events: none; z-index: 6; overflow: hidden; }
+    .v31-tether { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+    .h-dot {
+      position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
+      pointer-events: auto; cursor: pointer; transition: opacity .28s ease, transform .2s ease;
+    }
+    .h-dot::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
+    .h-dot.is-idle { width: 3.5px; height: 3.5px; background: rgba(203,213,225,0.52); }
+    .h-dot.is-vid  { width: 5px; height: 5px; background: #5eead4; box-shadow: 0 0 10px rgba(94,234,212,0.8); }
+    .h-dot.is-act {
+      width: 7px; height: 7px; background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(186,230,253,0.22), 0 0 22px rgba(186,230,253,0.95);
+    }
+    .h-dot.is-act::after, .h-dot.is-act .h-ring2 {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      border: 1px solid rgba(186,230,253,0.72);
+      animation: hPulse 3.2s cubic-bezier(0.16,1,0.3,1) infinite;
+    }
+    .h-dot.is-act .h-ring2 { animation-delay: 1.6s; }
+    .h-dot.is-gold-idle { width: 3.5px; height: 3.5px; background: rgba(218,184,118,0.52); }
+    .h-dot.is-gold-act {
+      width: 7px; height: 7px; background: #fff4d6;
+      box-shadow: 0 0 0 4px rgba(232,201,138,0.24), 0 0 22px rgba(232,201,138,0.92);
+    }
+    .h-dot.is-gold-act::after, .h-dot.is-gold-act .h-ring2 {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 20px; height: 20px;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      border: 1px solid rgba(232,201,138,0.78);
+      animation: hPulse 3.2s cubic-bezier(0.16,1,0.3,1) infinite;
+    }
+    .h-dot.is-gold-act .h-ring2 { animation-delay: 1.6s; }
+    @keyframes hPulse {
+      0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.85; }
+      100% { transform: translate(-50%, -50%) scale(3.4); opacity: 0; }
+    }
+    .h-dot:hover { transform: translate(-50%, -50%) scale(1.38); }
+    .v31-hud-top {
+      position: absolute; top: 14px; left: clamp(18px,3vw,42px); right: clamp(18px,3vw,42px);
+      z-index: 16; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: none;
+    }
+    .v31-hud-top > * { pointer-events: auto; }
+    .v31-mode {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em;
+      padding: 4px 10px; border-radius: 999px; color: rgba(226,232,240,0.86);
+      background: rgba(8,12,20,0.58); border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); white-space: nowrap;
+    }
+    .v31-mode.is-gold { color: #f6e2b3; border-color: rgba(232,201,138,0.32); }
+    .v31-top-acts { display: flex; align-items: center; gap: 7px; }
+    .v31-tour-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 11px; border-radius: 999px; font-family: var(--font-mono);
+      font-size: 10px; letter-spacing: 0.08em; cursor: pointer; white-space: nowrap;
+      background: rgba(8,12,20,0.62); border: 1px solid rgba(255,255,255,0.18);
+      color: rgba(241,245,249,0.9); backdrop-filter: blur(10px);
+      transition: border-color .2s, background .2s, color .2s;
+    }
+    .v31-tour-btn:hover { border-color: rgba(186,230,253,0.7); color: #fff; }
+    .v31-tour-btn .tdot { width: 5px; height: 5px; border-radius: 50%; background: #5eead4; }
+    .v31-tour-btn.is-paused .tdot { background: #64748b; }
+    .v31-tour-btn.is-gold .tdot { background: #e8c98a; }
+    .v31-tour-btn.is-gold.is-paused .tdot { background: #64748b; }
+    .v31-live {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.08em;
+      padding: 2.5px 8px; border-radius: 999px;
+      background: rgba(94,234,212,0.14); color: #99f6e4; border: 1px solid rgba(94,234,212,0.44);
+    }
+    .v31-live::before {
+      content: ""; width: 5px; height: 5px; border-radius: 50%; background: #5eead4;
+      animation: liveBlink 1.8s ease-in-out infinite;
+    }
+    .v31-live.is-gold {
+      background: rgba(232,201,138,0.14); color: #f6e2b3; border-color: rgba(232,201,138,0.45);
+    }
+    .v31-live.is-gold::before { background: #e8c98a; }
+    @keyframes liveBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .v31-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 17px; border-radius: 999px; border: 0;
+      background: #f8fafc; color: #05080f; font-size: 12px; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: transform .18s ease, background .2s ease;
+    }
+    .v31-cta:hover { transform: translateY(-1px); background: #fff; }
+    .v31-cta.is-gold { background: #e8c98a; color: #161108; }
+    .v31-cta.is-gold:hover { background: #f2d9a2; }
+    .v31-nav-arrow {
+      width: 30px; height: 30px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.18);
+      color: #f1f5f9; font-size: 13px; cursor: pointer; transition: background .2s, border-color .2s;
+    }
+    .v31-nav-arrow:hover { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.42); }
+    .v31-meta {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em;
+      color: rgba(186,204,226,0.9); font-variant-numeric: tabular-nums;
+    }
+    .v31-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .v31-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 500;
+      background: rgba(8,12,20,0.58); border: 1px solid rgba(255,255,255,0.14);
+      color: rgba(226,232,240,0.88); cursor: pointer; white-space: nowrap;
+      backdrop-filter: blur(8px); transition: all .18s ease;
+    }
+    .v31-chip:hover { border-color: rgba(186,230,253,0.7); color: #fff; }
+    .v31-chip.is-active { background: #fff; border-color: #fff; color: #05080f; font-weight: 600; }
+    .v31-chip.is-gold.is-active { background: #e8c98a; border-color: #e8c98a; color: #161108; }
+    .v31-chip .cdot { width: 4.5px; height: 4.5px; border-radius: 50%; background: #5eead4; }
+    .v31-chip.is-active .cdot { background: #0f766e; }
+    .v31-chip.is-gold .cdot { background: #e8c98a; }
+    .v31-chip.is-gold.is-active .cdot { background: #4a3712; }
+    .v31-kb { animation: v31KenBurns 13s ease-in-out infinite alternate; will-change: transform; }
+    @keyframes v31KenBurns { from { transform: scale(1.0); } to { transform: scale(1.055); } }
+    @media (prefers-reduced-motion: reduce) {
+      .v31-kb, .h-dot.is-act::after, .h-dot.is-act .h-ring2, .v31-live::before { animation: none !important; }
+    }
+    .v31-stage.is-diving .v31-hud-top,
+    .v31-stage.is-diving .v31-tether,
+    .v31-stage.is-diving .v31-pins,
+    .v31-stage.is-diving .v31-upper { opacity: 0; transition: opacity .24s ease; pointer-events: none; }
+    @media (max-width: 860px) {
+      .v31-stage { height: 668px; min-height: 620px; }
+      .v31-horizon { height: 196px; }
+      .v31-mode { display: none; }
+      .v31-hud-top { top: 10px; left: 14px; right: 14px; }
+    }
+
+    .v31a { background: radial-gradient(ellipse 90% 52% at 50% 62%, rgba(28,62,108,0.34) 0%, rgba(6,9,15,0.96) 72%), #05080f; }
+    .v31a-upper {
+      position: absolute; top: 58px; left: 0; right: 0; bottom: 158px; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 8px 16px 0;
+    }
+    .v31a-ribbon {
+      position: relative; width: 100%; height: 294px; cursor: grab; touch-action: pan-y;
+      perspective: 1100px;
+    }
+    .v31a-ribbon.is-dragging { cursor: grabbing; }
+    .r-card {
+      position: absolute; left: 50%; top: 50%; width: 512px; height: 282px;
+      margin-left: -256px; margin-top: -141px; border-radius: 14px; overflow: hidden;
+      background: #090e18; border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: 0 28px 72px rgba(0,0,0,0.68);
+      transform-origin: center center; will-change: transform, opacity;
+      transition: transform .62s cubic-bezier(0.18,0.95,0.28,1), opacity .52s ease, filter .52s ease, border-color .35s ease;
+      cursor: pointer;
+    }
+    .r-card.is-center { border-color: rgba(186,230,253,0.48); box-shadow: 0 32px 84px rgba(0,0,0,0.72), 0 0 42px rgba(56,189,248,0.14); }
+    .r-card.is-small-frame { background: radial-gradient(circle at 50% 45%, #121c2c, #080c14); display: flex; align-items: center; justify-content: center; }
+    .r-card.is-small-frame img { width: auto; height: auto; max-width: 90%; max-height: 90%; object-fit: contain; border-radius: 8px; }
+    .r-card img, .r-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .r-card video { opacity: 0; transition: opacity .6s ease; }
+    .r-card video.is-playing { opacity: 1; }
+    .r-card-float { position: absolute; inset: 0; animation: rDrift 7.4s ease-in-out infinite; }
+    @keyframes rDrift { 0%,100% { transform: translateY(-2.5px); } 50% { transform: translateY(2.5px); } }
+    .r-prog {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255,255,255,0.12); z-index: 6;
+    }
+    .r-prog i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #38bdf8, #e0f2fe); transform-origin: left center; transform: scaleX(0); }
+    .v31a-info {
+      position: relative; z-index: 12; text-align: center; margin-top: 12px; padding: 0 18px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .v31a-title-row { display: flex; align-items: center; justify-content: center; gap: 12px; }
+    .v31a-info h3 { font-size: clamp(23px, 2.5vw, 31px); font-weight: 500; color: #f8fafc; letter-spacing: -0.025em; line-height: 1.1; }
+    .v31a-info p { font-size: 12.5px; color: rgba(203,213,225,0.84); max-width: 560px; }
+    .v31a-act-bar { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .v31a-beam {
+      position: absolute; left: 50%; width: 28px; bottom: 130px; height: 92px; transform: translateX(-50%);
+      pointer-events: none; z-index: 5; transform-origin: bottom center;
+      background: linear-gradient(0deg, rgba(125,211,252,0.52) 0%, rgba(125,211,252,0.14) 55%, transparent 100%);
+      filter: blur(8px); opacity: 0.72; transition: transform .22s ease, opacity .25s ease;
+    }
+    @media (max-width: 860px) {
+      .v31a-upper { top: 62px; bottom: 142px; padding: 10px 10px 0; justify-content: flex-start; }
+      .v31a-ribbon { height: 196px; }
+      .r-card { width: 316px; height: 182px; margin-left: -158px; margin-top: -91px; border-radius: 12px; }
+      .v31a-info { margin-top: 12px; gap: 5px; }
+      .v31a-info h3 { font-size: 24px; }
+      .v31a-info p { font-size: 12px; }
+      .v31a-chips-wrap { display: flex; justify-content: center; }
+      .v31a-beam { width: 16px; height: 64px; bottom: 122px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-reel,
+      .ridge-anchor::after,
+      .joy-base.is-idle-hint .joy-puck,
+      .ml-sheen-bar {
+        transition: none !important;
+        animation: none !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" id="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="MockLife Home">
+        <span class="brand-en">MOCKLIFE</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-cn" data-i18n="nav.brandSub">REAL EARTH</span>
+      </a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary navigation">
+        <a href="#hero" data-i18n="nav.reel">Experiences</a>
+        <a href="#globe-stage" data-i18n="nav.mid">Explore Earth</a>
+        <a href="#beta" data-i18n="nav.betaLink">Invite &amp; App</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="nav-lang" id="lang-toggle" type="button" aria-pressed="false"><span lang="zh-Hans">中文</span></button>
+        <a class="nav-cta" href="#beta" data-i18n="nav.cta">Get Invite</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="hero" data-i18n-aria="hero.sectionAria" aria-label="MockLife real Earth experience">
+      <div class="hero-stage" id="hero-stage">
+        <video
+          class="hero-reel is-active"
+          data-reel="0"
+          data-i18n-aria="hero.videoAria.0"
+          style="--desk-pos: 50% 45%; --mob-pos: 66% 42%;"
+          src="assets_v6/v16_everest_ladder_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_everest_ladder_poster.webp?v=161"
+          muted
+          playsinline
+          preload="auto"
+          aria-label="Third-person over-the-shoulder view of your avatar crossing a suspended aluminum ladder over Everest's Khumbu Icefall"></video>
+        <video
+          class="hero-reel"
+          data-reel="1"
+          data-i18n-aria="hero.videoAria.1"
+          style="--desk-pos: 50% 48%; --mob-pos: 62% 46%;"
+          src="assets_v6/v16_orca_swim_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_orca_swim_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Underwater third-person view of your freediving avatar swimming beside giant wild orcas in sunlit polar water"></video>
+        <video
+          class="hero-reel"
+          data-reel="2"
+          data-i18n-aria="hero.videoAria.2"
+          style="--desk-pos: 50% 40%; --mob-pos: 62% 36%;"
+          src="assets_v6/v16_friends_coop_8s_1080p.mp4?v=161"
+          poster="assets_v6/v16_friends_coop_poster.webp?v=161"
+          muted
+          playsinline
+          preload="metadata"
+          aria-label="Third-person co-op view of a real-life friend reaching out to pull you up a sunlit Himalayan snow ridge above the clouds"></video>
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="coop-presence" id="coop-presence" aria-hidden="true">
+          <span class="coop-dot"></span>
+          <span data-i18n="hero.coop">Lin Xia · Co-Climbing</span>
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <div class="hero-coord" id="hero-coord">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="hero-coord-text">01 · Cross the Everest Ice Ladder</span>
+          </div>
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">Control your avatar.<br>Step into real Earth.</h1>
+          <p class="hero-lead" id="hero-lead-text">Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#beta" data-i18n="hero.cta">Request Beta</a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-brand-sculpture" id="hero-brand-sculpture" data-i18n-aria="hero.brandAria" aria-label="MOCKLIFE · Real Earth">
+            <div class="hero-brand-kicker" aria-hidden="true">
+              <span class="hero-brand-rule"></span>
+              <span data-i18n="hero.brandKicker">REAL EARTH</span>
+            </div>
+            <svg class="hero-brand-svg" id="hero-brand-svg" viewBox="0 0 642 84" role="img" aria-label="MOCKLIFE">
+              <defs>
+                <!-- Precision Extended Geometric Compound Path (optically kerned M-O-C-K-L-I-F-E) -->
+                <path id="ml-glyphs" fill-rule="evenodd" d="
+                  M2 74V4H16.5L45 52.5L73.5 4H88V74H76.5V22L48.5 74H41.5L13.5 22V74Z
+                  M150 3.5C177.3 3.5 194 17 194 39C194 61 177.3 74.5 150 74.5C122.7 74.5 106 61 106 39C106 17 122.7 3.5 150 3.5ZM150 14C129.8 14 117.5 23.5 117.5 39C117.5 54.5 129.8 64 150 64C170.2 64 182.5 54.5 182.5 39C182.5 23.5 170.2 14 150 14Z
+                  M291 25.5C285.5 11 272 3.5 252.5 3.5C226 3.5 210.5 17 210.5 39C210.5 61 226 74.5 252.5 74.5C272 74.5 285.5 67 291 52.5H279C274.5 60.5 265.5 64 253 64C233.5 64 222 54.5 222 39C222 23.5 233.5 14 253 14C265.5 14 274.5 17.5 279 25.5Z
+                  M309 4H320.5V36L364.5 4H383L342 34L386.5 74H369.5L333 40.5L320.5 49.8V74H309Z
+                  M401 4H412.5V63.5H460V74H401Z
+                  M472 4H483.5V74H472Z
+                  M501 4H561V14.5H512.5V34.5H554V44.5H512.5V74H501Z
+                  M577 4H638V14.5H588.5V34.5H632V44.5H588.5V63.5H639V74H577Z" />
+
+                <!-- Anodized Brushed Silver-Titanium Face Gradient -->
+                <linearGradient id="ml-face-grad" x1="0%" y1="0%" x2="4%" y2="100%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0.98"/>
+                  <stop offset="24%"  stop-color="#EEF2F7" stop-opacity="0.95"/>
+                  <stop offset="54%"  stop-color="#C7D0DC" stop-opacity="0.92"/>
+                  <stop offset="80%"  stop-color="#DCE3EC" stop-opacity="0.91"/>
+                  <stop offset="100%" stop-color="#A8B3C2" stop-opacity="0.89"/>
+                </linearGradient>
+
+                <!-- Brushed Specular Glint Band -->
+                <linearGradient id="ml-sheen-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%"   stop-color="#FFFFFF" stop-opacity="0"/>
+                  <stop offset="38%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="50%"  stop-color="#FFFFFF" stop-opacity="0.34"/>
+                  <stop offset="62%"  stop-color="#FFFFFF" stop-opacity="0.08"/>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                </linearGradient>
+
+                <!-- 1px Top Specular Chamfer Rim -->
+                <mask id="ml-top-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, 1.75)"/>
+                </mask>
+
+                <!-- Subtle Lower Face-to-Wall Separation Crease -->
+                <mask id="ml-bot-rim">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                  <use href="#ml-glyphs" fill="#000000" transform="translate(0, -1.1)"/>
+                </mask>
+
+                <!-- Safari-Safe Face Mask for Pointer Sheen -->
+                <mask id="ml-face-mask">
+                  <use href="#ml-glyphs" fill="#FFFFFF"/>
+                </mask>
+              </defs>
+
+              <!-- 5-Step Vertical CNC-Machined Titanium Extrusion Sidewall -->
+              <use href="#ml-glyphs" fill="#0D1015" opacity="0.94" transform="translate(0, 4.0)"/>
+              <use href="#ml-glyphs" fill="#1E232B" opacity="0.90" transform="translate(0, 3.2)"/>
+              <use href="#ml-glyphs" fill="#363E4A" opacity="0.85" transform="translate(0, 2.4)"/>
+              <use href="#ml-glyphs" fill="#5B6574" opacity="0.80" transform="translate(0, 1.6)"/>
+              <use href="#ml-glyphs" fill="#8E98A6" opacity="0.74" transform="translate(0, 0.8)"/>
+
+              <!-- Machined Brushed Titanium Face -->
+              <use href="#ml-glyphs" fill="url(#ml-face-grad)"/>
+
+              <!-- Precision Top Specular Chamfer + Bottom Lip Crease -->
+              <use href="#ml-glyphs" fill="#FFFFFF" opacity="0.95" mask="url(#ml-top-rim)"/>
+              <use href="#ml-glyphs" fill="#0A0E15" opacity="0.28" mask="url(#ml-bot-rim)"/>
+
+              <!-- Desktop Pointer-Reactive Light Sheen -->
+              <g mask="url(#ml-face-mask)">
+                <rect class="ml-sheen-bar" x="-110" y="-40" width="220" height="164" fill="url(#ml-sheen-grad)"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="hero-rail" role="tablist" data-i18n-aria="hero.railAria" aria-label="Switch showcase reel">
+            <button class="reel-btn is-active" type="button" role="tab" aria-selected="true" data-select-reel="0">
+              <span class="reel-name"><span class="reel-idx">01</span><span data-i18n="hero.tabs.0">Ice Ladder</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="0"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="1">
+              <span class="reel-name"><span class="reel-idx">02</span><span data-i18n="hero.tabs.1">Orca Swim</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="1"></span></span>
+            </button>
+            <button class="reel-btn" type="button" role="tab" aria-selected="false" data-select-reel="2">
+              <span class="reel-name"><span class="reel-idx">03</span><span data-i18n="hero.tabs.2">Co-Climb</span></span>
+              <span class="reel-track"><span class="reel-fill" data-fill="2"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="v31-stage v31a" id="globe-stage">
+      <div class="v31-hud-top">
+        <span class="v31-mode">V31-A · 轨道弧带 + 信标光柱</span>
+        <div class="v31-top-acts">
+          <div class="v31-chips v31a-chips-wrap" id="quick-chips"></div>
+          <button type="button" class="v31-tour-btn" id="tour-btn"><span class="tdot"></span><span>自动漫游</span></button>
+        </div>
+      </div>
+      <div class="v31-upper v31a-upper">
+        <div class="v31a-ribbon" id="ribbon"></div>
+        <div class="v31a-info">
+          <div class="v31-meta"><span id="gf-idx">01 / 36</span><span id="gf-cat">雪山骑行</span><span class="v31-live" id="gf-live" hidden>1080P 实景</span><span id="gf-coords">46.51° N · 11.83° E</span></div>
+          <div class="v31a-title-row">
+            <button type="button" class="v31-nav-arrow" id="prev-btn" aria-label="上一站">←</button>
+            <h3 id="gf-title">多洛米蒂峰林</h3>
+            <button type="button" class="v31-nav-arrow" id="next-btn" aria-label="下一站">→</button>
+          </div>
+          <p id="gf-desc">沿白云石峭壁下的阳光盘山路破风骑行。</p>
+          <div class="v31a-act-bar">
+            <button type="button" class="v31-cta" id="fly-cta">穿云进入 ↗</button>
+          </div>
+        </div>
+      </div>
+      <div class="v31a-beam" id="beam-glow" aria-hidden="true"></div>
+      <svg class="v31-tether" id="tether-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="v31aBeamG" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.95"/>
+            <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.38"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path id="tether-line" fill="none" stroke="url(#v31aBeamG)" stroke-width="1.3"/>
+      </svg>
+      <div class="v31-horizon" id="globe-box">
+        <canvas id="globe-gl" aria-label="Semi-flat atmospheric Earth horizon"></canvas>
+        <div class="v31-pins" id="ss-pins"></div>
+      </div>
+    </section>
+    <section class="sec-pad" id="people" aria-labelledby="ppl-h2">
+      <div class="container">
+        <div class="sec-head-split">
+          <div>
+            <p class="sec-eyebrow" data-i18n="people.eyebrow">WHY PEOPLE STAY &amp; SHARE</p>
+            <h2 class="sec-h2" id="ppl-h2" data-i18n-html="people.titleHtml">Not a game skin.<br>The real you — and family.</h2>
+          </div>
+          <p class="sec-lead" data-i18n="people.lead">Real Earth is only half the story. MockLife brings your real face and the people you love into places most of us will never fly to.</p>
+        </div>
+        <div class="human-grid">
+          <article class="human-card">
+            <div class="human-media">
+              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_maya_world_poster.webp">
+                <source src="./assets_v6/avatar_maya_world.mp4" type="video/mp4">
+              </video>
+              <div class="human-inset"><img src="./assets_v6/avatar_maya_real.webp" alt="Maya real"><span data-i18n="people.realTag">REAL</span></div>
+            </div>
+            <div class="human-body">
+              <strong data-i18n="people.c1t">From your sofa to the Khumbu Icefall</strong>
+              <p data-i18n="people.c1d">Open your phone and step straight onto Everest — then pull friends up the ridge beside you.</p>
+            </div>
+          </article>
+          <article class="human-card">
+            <div class="human-media">
+              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_dad_world_poster.webp">
+                <source src="./assets_v6/avatar_dad_world.mp4" type="video/mp4">
+              </video>
+              <div class="human-inset"><img src="./assets_v6/avatar_dad_real.webp" alt="Dad real"><span data-i18n="people.realTag">REAL</span></div>
+            </div>
+            <div class="human-body">
+              <strong data-i18n="people.c2t">Take Dad where flights can't reach</strong>
+              <p data-i18n="people.c2d">Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="beta-sec" id="beta" aria-labelledby="beta-heading">
+    <div class="container">
+      <div class="beta-head">
+        <div>
+          <p class="eyebrow" data-i18n-html="beta.eyebrowHtml">CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span></p>
+          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">Get Your Invite &amp; Download</h2>
+        </div>
+        <p class="beta-sub" data-i18n="beta.sub">Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.</p>
+      </div>
+      <div class="beta-mode-bar" role="group" data-i18n-aria="beta.modeAria" aria-label="Invite mode">
+        <button class="bmode-btn" type="button" id="bmode-apply" aria-pressed="true" data-i18n="beta.modeApply">Request Invite Code</button>
+        <button class="bmode-btn" type="button" id="bmode-redeem" aria-pressed="false" data-i18n="beta.modeRedeem">Have a Code · Download App</button>
+      </div>
+      <form id="waitlist-form" novalidate>
+        <div class="beta-inline-row" id="apply-row">
+          <div class="seg-group" role="group" data-i18n-aria="beta.platformAria" aria-label="Select your mobile platform">
+            <button class="seg-btn" type="button" data-platform="ios" aria-pressed="true">iOS · iPhone</button>
+            <button class="seg-btn" type="button" data-platform="android" aria-pressed="false">Android · APK</button>
+          </div>
+          <input class="line-input" id="waitlist-email" name="email" type="email" inputmode="email" autocomplete="email"
+            data-i18n-aria="beta.emailAria" data-i18n-placeholder="beta.emailPlaceholder"
+            aria-label="Email address for your invite code" placeholder="Email for your invite code (name@example.com)" required>
+          <button class="btn-primary form-submit" type="submit" id="waitlist-submit" data-i18n="beta.submit">Get Invite Code</button>
+        </div>
+        <div class="code-row" id="redeem-row" hidden>
+          <input class="line-input" id="invite-code-input" type="text" autocomplete="off" spellcheck="false"
+            data-i18n-aria="beta.codeAria" data-i18n-placeholder="beta.codePlaceholder"
+            aria-label="Enter invite code" placeholder="Enter your invite code (e.g. ML-2026-XXXX)">
+          <button class="btn-primary form-submit" type="button" id="redeem-btn" data-i18n="beta.redeemBtn">Verify &amp; Unlock App</button>
+        </div>
+        <div class="org-wrap" id="org-wrap" hidden>
+          <input class="line-input" id="waitlist-org" name="organization" type="text" autocomplete="organization"
+            data-i18n-aria="beta.orgAria" data-i18n-placeholder="beta.orgPlaceholder"
+            aria-label="Investor or partner note (optional)" placeholder="Fund or partner name (optional)">
+        </div>
+        <div class="app-dl-cards">
+          <div class="store-chip"><span>iOS · TestFlight</span><small data-i18n="beta.iosBadge">Unlock with invite</small></div>
+          <div class="store-chip"><span>Android · APK</span><small data-i18n="beta.androidBadge">Android 12+ · Batch 1</small></div>
+          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">Partner / Investor →</button>
+        </div>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+      </form>
+      <div class="wechat-notice" id="wechat-notice" data-i18n="beta.wechatNotice">
+        Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".
+      </div>
+      <div class="footer-line">
+        <span class="footer-brand" data-i18n="footer.brand">© 2026 MOCKLIFE</span>
+        <span data-i18n="footer.legal">Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta</span>
+      </div>
+    </div>
+  </footer>
+
+
+  <div class="cloud-overlay" id="cloud-overlay" aria-hidden="true">
+    <canvas id="cloud-canvas"></canvas>
+  </div>
+
+  <div class="dive-view" id="dive-view" role="dialog" aria-modal="true" aria-label="Destination view" hidden>
+    <div class="dive-media">
+      <img id="dv-img" src="./assets_v6/flagship_dolomites_poster.webp" alt="">
+      <video id="dv-vid" muted loop playsinline preload="none" hidden></video>
+    </div>
+    <div class="dive-scrim"></div>
+    <div class="dive-hud-top">
+      <button type="button" class="dive-pill" id="dv-back" data-i18n="dive.back">← Back to Earth Orbit</button>
+      <div class="dive-nav-grp">
+        <button type="button" class="dive-pill" id="dv-prev" aria-label="Previous destination">←</button>
+        <button type="button" class="dive-pill" id="dv-next" aria-label="Next destination">→</button>
+      </div>
+    </div>
+    <div class="dive-hud-bot">
+      <div class="dive-copy">
+        <div class="g-meta" style="margin-bottom:8px;">
+          <span class="g-cat" id="dv-cat">Climb</span>
+          <span id="dv-meta">27.99° N · 86.93° E</span>
+          <span class="g-live" id="dv-live" hidden data-i18n="globe.liveTag">1080P FILM</span>
+        </div>
+        <h3 id="dv-title">Mount Everest</h3>
+        <p id="dv-desc"></p>
+      </div>
+      <a class="dive-cta" href="#beta" id="dv-cta" data-i18n="dive.cta">Get Invite for This Place →</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'mocklife_lang';
+      const DICT = { en: {
+          htmlLang: 'en',
+          nav: { brandAria: 'MockLife Home', brandSub: 'REAL EARTH', aria: 'Primary navigation', reel: 'Experiences', mid: 'Explore Earth', betaLink: 'Invite & App', cta: 'Get Invite', langLabel: '中文', langCode: 'zh-Hans', langAria: 'Switch language to Chinese (中文)' },
+          hero: {
+            sectionAria: 'MockLife real Earth experience', brandAria: 'MOCKLIFE · Real Earth', brandKicker: 'REAL EARTH',
+            videoAria: ["Avatar crossing Everest's ladder", 'Swimming beside wild orcas', 'Co-climbing a Himalayan ridge'],
+            coop: 'Lin Xia · Co-Climbing', titleHtml: 'Control your avatar.<br>Step into real Earth.', cta: 'Get Invite Code',
+            railAria: 'Switch showcase reel', tabs: ['Ice Ladder', 'Orca Swim', 'Co-Climb'],
+            reels: [
+              { coord: '01 · Cross the Everest Ice Ladder', lead: "Guide your lifelike avatar on mobile and cross Everest's Khumbu Icefall ladder." },
+              { coord: '02 · Swim with Wild Orcas · Roadmap', lead: 'Dive into polar waters, kick forward, and swim side by side with wild orcas.' },
+              { coord: '03 · Co-Climb with Friends · Phased', lead: 'Bring real friends on mobile, pull each other up the ridge, and summit together.' }
+            ]
+          },
+          globe: {
+            eyebrow: 'ORBITAL RIBBON · SEMI-FLAT HORIZON',
+            title: 'Curved orbit. Live beam.',
+            sub: 'Drag the planet or orbiting gallery — tap any destination to pierce the clouds and land on the ground.',
+            fAll: 'All 36', fMtn: 'Mountains', fSea: 'Ocean & Polar', fWonder: 'Wonders', fCity: 'Cities',
+            pause: 'Pause', dive: 'Dive Through Clouds ↗', liveTag: '1080P FILM'
+          },
+          dive: { back: '← Back to Earth Orbit', cta: 'Get Invite for This Place →' },
+          people: {
+            eyebrow: 'WHY PEOPLE STAY & SHARE', titleHtml: 'Not a game skin.<br>The real you — and family.',
+            lead: 'Real Earth is only half the story. MockLife brings your real face and the people you love into places most of us will never fly to.',
+            realTag: 'REAL',
+            c1t: 'From your sofa to the Khumbu Icefall', c1d: 'Open your phone and step straight onto Everest — then pull friends up the ridge beside you.',
+            c2t: "Take Dad where flights can't reach", c2d: 'Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.'
+          },
+          beta: {
+            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span>',
+            title: 'Get Your Invite & Download', sub: 'Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.',
+            modeAria: 'Invite mode', modeApply: 'Request Invite Code', modeRedeem: 'Have a Code · Download App',
+            platformAria: 'Select your mobile platform', emailAria: 'Email address', emailPlaceholder: 'Email for your invite code (name@example.com)', submit: 'Get Invite Code',
+            codeAria: 'Enter invite code', codePlaceholder: 'Enter your invite code (e.g. ML-2026-XXXX)', redeemBtn: 'Verify & Unlock App',
+            partnerClosed: 'Partner / Investor →', partnerOpen: 'Hide partner note', orgAria: 'Partner note', orgPlaceholder: 'Fund or partner name (optional)',
+            iosBadge: 'Unlock with invite', androidBadge: 'Android 12+ · Batch 1',
+            errEmail: 'Please enter a valid email address.', errCode: 'Please enter your invite code (at least 4 characters).',
+            okPreview: (email, osLabel) => `Request noted (${email} · ${osLabel}). Live invite codes dispatch once the beta API connects.`,
+            okCodePreview: (code) => `Code "${code}" noted. Direct TestFlight & APK links unlock automatically once the invite server connects.`,
+            wechatNotice: 'Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".'
+          },
+          footer: { brand: '© 2026 MOCKLIFE', legal: 'Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta' }
+}, zh: {
+          htmlLang: 'zh-CN',
+          nav: { brandAria: 'MockLife 寰行首页', brandSub: '寰行', aria: '主导航', reel: '实景视频', mid: '探索地球', betaLink: '邀请码与下载', cta: '拿邀请码', langLabel: 'EN', langCode: 'en', langAria: 'Switch to English' },
+          hero: {
+            sectionAria: 'MockLife 真实地球进场体验', brandAria: 'MOCKLIFE 寰行', brandKicker: '寰行',
+            videoAria: ['珠峰冰瀑悬空铝梯', '与野生虎鲸并肩同游', '亲友协作登顶'],
+            coop: '林夏 · 同行中', titleHtml: '操控你的分身，<br>亲身闯真实地球。', cta: '拿邀请码',
+            railAria: '切换进场视频', tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友齐闯关'],
+            reels: [
+              { coord: '01 · 亲手跨越珠峰冰梯', lead: '拿起手机操控真人数字分身，亲手迈过珠峰昆布冰瀑悬空铝梯。' },
+              { coord: '02 · 潜海与野生虎鲸并游 · 远期路线', lead: '潜入极地海域，主动加速，与巨型野生虎鲸并肩同游。' },
+              { coord: '03 · 拉上现实亲友协作登顶 · 批次解锁', lead: '叫上现实中的好友各自进场，在雪脊拉一把、并肩登顶。' }
+            ]
+          },
+          globe: {
+            eyebrow: '轨道弧带 + 宽弧地球地平线',
+            title: '弧光胶片带，光柱直连地平线。',
+            sub: '拖拽星球或环绕画廊，点击地标穿云直达现场。',
+            fAll: '全部 36', fMtn: '雪山攀登', fSea: '海洋极地', fWonder: '世界奇观', fCity: '城市人文',
+            pause: '暂停巡航', dive: '穿云进入此地 ↗', liveTag: '1080P 实片'
+          },
+          dive: { back: '← 返回地球轨道', cta: '拿邀请码体验此地 →' },
+          people: {
+            eyebrow: '为什么大家会留下来、愿意分享', titleHtml: '不是冷冰冰的游戏皮，<br>是真实的你和家人。',
+            lead: '震撼的地球景观只是第一步。真正打动人的是：你自己的脸，还有平时飞不到的爸妈，都在这里同框。',
+            realTag: '现实',
+            c1t: '从下班后的沙发，到 6,000 米昆布冰瀑', c1d: '打开手机就能在昆布冰川前出发，还能随时喊朋友上来会合。',
+            c2t: '带爸爸去一趟平时飞不到的地方', c2d: '有些旅程太远、太陡。真人分身让全家人都能在雪山里笑成一片。'
+          },
+          beta: {
+            eyebrowHtml: '首批定向内测 · <span style="text-transform:none">iOS / Android</span>',
+            title: '拿邀请码 · 下载内测 App', sub: '登记邮箱申请首批邀请码；已有邀请码可直接验证解锁 iOS TestFlight / Android APK 安装。',
+            modeAria: '选择操作模式', modeApply: '申请邀请码', modeRedeem: '我有邀请码 · 下载 App',
+            platformAria: '选择手机系统', emailAria: '接收邀请码的邮箱', emailPlaceholder: '输入常用邮箱接收邀请码（name@example.com）', submit: '申请邀请码',
+            codeAria: '输入邀请码', codePlaceholder: '输入你的邀请码（例如：ML-2026-XXXX）', redeemBtn: '验证并解锁下载',
+            partnerClosed: '投资 / 合作交流 →', partnerOpen: '收起合作备注', orgAria: '机构备注', orgPlaceholder: '机构或称呼（选填）',
+            iosBadge: '凭邀请码解锁', androidBadge: '系统 12+ · 首批开放中',
+            errEmail: '请输入有效的电子邮箱地址。', errCode: '请输入有效的邀请码（至少 4 位）。',
+            okPreview: (email, osLabel) => `已登记申请（${email} · ${osLabel}）。演示版暂未直连发码服务，正式接入后将自动发码。`,
+            okCodePreview: (code) => `已记录邀请码「${code}」。演示版暂未直连验证服务，正式接入后将放出 TestFlight 与 APK 下载链接。`,
+            wechatNotice: '微信内无法直接下载安装 APK。请点击右上角「···」选择「在默认浏览器中打开」。'
+          },
+          footer: { brand: '© 2026 MOCKLIFE 寰行', legal: '地球影像来源：NASA Blue Marble · 人像数据仅在本人授权下使用 · 首批定向内测' }
+} };
+      const resolvePath = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
+      const resolveInit = () => {
+        try { const q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); if (q === 'zh' || q === 'zh-cn') return 'zh'; if (q === 'en') return 'en'; } catch (_) {}
+        try { const s = localStorage.getItem(STORAGE_KEY); if (s === 'zh' || s === 'en') return s; } catch (_) {}
+        return 'en';
+      };
+      let curLang = resolveInit();
+      const apply = (lang) => {
+        const d = DICT[lang];
+        document.documentElement.lang = d.htmlLang; document.documentElement.dataset.lang = lang;
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-html')); if (typeof v === 'string') el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-placeholder')); if (typeof v === 'string') el.setAttribute('placeholder', v); });
+        document.querySelectorAll('[data-i18n-aria]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-aria')); if (typeof v === 'string') el.setAttribute('aria-label', v); });
+        const btn = document.getElementById('lang-toggle');
+        if (btn) { btn.setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false'); btn.setAttribute('aria-label', d.nav.langAria); btn.innerHTML = `<span lang="${d.nav.langCode}">${d.nav.langLabel}</span>`; }
+      };
+      window.MockLifeI18n = {
+        getLang: () => curLang, getDict: () => DICT[curLang],
+        setLang: (n) => { curLang = n === 'zh' ? 'zh' : 'en'; apply(curLang); try { localStorage.setItem(STORAGE_KEY, curLang); } catch (_) {} window.dispatchEvent(new CustomEvent('mocklife:langchange', { detail: { lang: curLang } })); },
+        toggleLang: () => window.MockLifeI18n.setLang(curLang === 'en' ? 'zh' : 'en')
+      };
+      apply(curLang);
+      document.getElementById('lang-toggle')?.addEventListener('click', () => window.MockLifeI18n.toggleLang());
+      window.addEventListener('message', (ev) => { if (ev.data && (ev.data.type === 'set-lang' || ev.data.type === 'ml-lang')) window.MockLifeI18n.setLang(ev.data.lang === 'zh' ? 'zh' : 'en'); });
+    })();
+  </script>
+  <script type="module">
+    import * as THREE from './vendor/three.module.js';
+    const REELS = [{ dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: true }];
+    const POIS = [{"id": "dolomites", "cat": "mountain", "lat": 46.51, "lon": 11.83, "thumb": "./assets_v19/pois/dolomites_t.webp", "full": "./assets_v6/flagship_dolomites_poster.webp", "enCat": "Climb & Ride", "zhCat": "雪山骑行", "enName": "Dolomites", "zhName": "多洛米蒂峰林", "enDesc": "Ride sunlit Alpine switchbacks flanked by soaring limestone towers.", "zhDesc": "沿白云石峭壁下的阳光盘山路破风骑行。", "meta": "46.51° N · 11.83° E", "card": "./assets_v6/flagship_dolomites_poster.webp"}, {"id": "everest", "cat": "mountain", "lat": 27.99, "lon": 86.93, "thumb": "./assets_v19/pois/everest_t.webp", "full": "./assets_v6/v16_everest_ladder_poster.webp", "video": "./assets_v6/v16_everest_ladder_8s_1080p.mp4", "enCat": "Climb", "zhCat": "极境攀登", "enName": "Mount Everest", "zhName": "珠穆朗玛峰", "enDesc": "Step across crevasse ladders on the real Khumbu Icefall route.", "zhDesc": "跨越昆布冰瀑悬空铝梯，沿南坡直攀世界之巅。", "meta": "27.99° N · 86.93° E · 8,848 M", "card": "./assets_v6/v16_everest_ladder_poster.webp"}, {"id": "orcas", "cat": "ocean", "lat": 70.03, "lon": 20.97, "thumb": "./assets_v19/pois/orcas_t.webp", "full": "./assets_v6/v16_orca_swim_poster.webp", "video": "./assets_v6/v16_orca_swim_8s_1080p.mp4", "enCat": "Dive", "zhCat": "海洋深潜", "enName": "Skjervøy Fjord", "zhName": "挪威虎鲸峡湾", "enDesc": "Freedive under winter polar light beside wild Norwegian orcas.", "zhDesc": "在极地冬日阳光碎影下，与野生虎鲸并肩潜游。", "meta": "70.03° N · 20.97° E", "card": "./assets_v6/v16_orca_swim_poster.webp"}, {"id": "maldives", "cat": "ocean", "lat": 5.73, "lon": 73.41, "thumb": "./assets_v19/pois/maldives_t.webp", "full": "./assets_v6/hero_maldives_lagoon_poster.webp", "enCat": "Lagoon", "zhCat": "海岛漫游", "enName": "Soneva Jani", "zhName": "马尔代夫潟湖", "enDesc": "Glide over emerald sandbars and jump straight into coral reefs.", "zhDesc": "飞掠翡翠环礁与水上木屋，转身跃入珊瑚海。", "meta": "5.73° N · 73.41° E", "card": "./assets_v6/hero_maldives_lagoon_poster.webp"}, {"id": "matterhorn", "cat": "mountain", "lat": 45.98, "lon": 7.66, "thumb": "./assets_v19/pois/matterhorn_t.webp", "full": "./assets_v19/pois/matterhorn.webp", "enCat": "Alpine", "zhCat": "雪山倒影", "enName": "Matterhorn & Riffelsee", "zhName": "瑞士马特洪峰", "enDesc": "Watch golden alpenglow mirror across still Riffelsee alpine water.", "zhDesc": "在如镜的里费尔湖畔，仰望金色日照金山。", "meta": "45.98° N · 7.66° E · 4,478 M", "card": "./assets_v19/pois/matterhorn.webp"}, {"id": "fuji", "cat": "mountain", "lat": 35.36, "lon": 138.73, "thumb": "./assets_v19/pois/fuji_t.webp", "full": "./assets_v19/pois/fuji.webp", "enCat": "Summit", "zhCat": "云海火山", "enName": "Mount Fuji", "zhName": "日本富士山", "enDesc": "Rise above a sea of golden dawn clouds around the snow-crowned cone.", "zhDesc": "穿出金色黎明云海，亲临白雪覆盖的火山锥。", "meta": "35.36° N · 138.73° E · 3,776 M", "card": "./assets_v19/pois/fuji.webp"}, {"id": "roraima", "cat": "wonder", "lat": 5.14, "lon": -60.76, "thumb": "./assets_v19/pois/roraima_t.webp", "full": "./assets_v19/pois/roraima.webp", "enCat": "Tepui", "zhCat": "天空秘境", "enName": "Mount Roraima", "zhName": "南美罗赖马山", "enDesc": "Stand atop sheer sandstone cliffs piercing morning jungle clouds.", "zhDesc": "跃上垂直矗立云海之上的南美远古桌面山。", "meta": "5.14° N · 60.76° W", "card": "./assets_v19/pois/roraima.webp"}, {"id": "tahiti", "cat": "ocean", "lat": -17.86, "lon": -149.25, "thumb": "./assets_v19/pois/tahiti_t.webp", "full": "./assets_v19/pois/tahiti.webp", "enCat": "Ocean", "zhCat": "海浪峡谷", "enName": "Tahiti Teahupo'o", "zhName": "大溪地特阿胡波", "enDesc": "Face crystal curling Pacific swells framed by emerald volcanic peaks.", "zhDesc": "直面通透翡翠巨浪与云雾缭绕的热带火山峰。", "meta": "17.86° S · 149.25° W", "card": "./assets_v19/pois/tahiti.webp"}, {"id": "maasai", "cat": "wonder", "lat": -1.38, "lon": 35.02, "thumb": "./assets_v19/pois/maasai_t.webp", "full": "./assets_v19/pois/maasai.webp", "enCat": "Wildlife", "zhCat": "旷野奇观", "enName": "Maasai Mara", "zhName": "肯尼亚马赛马拉", "enDesc": "Hover at sunrise over the thunderous Mara River migration crossing.", "zhDesc": "黎明低空掠过马拉河，亲历壮阔生命大迁徙。", "meta": "1.38° S · 35.02° E", "card": "./assets_v19/pois/maasai.webp"}, {"id": "neptune", "cat": "ocean", "lat": -35.24, "lon": 136.07, "thumb": "./assets_v19/pois/neptune_t.webp", "full": "./assets_v19/pois/neptune.webp", "enCat": "Deep Sea", "zhCat": "远洋潜游", "enName": "Neptune Islands", "zhName": "澳洲海王星群岛", "enDesc": "Float beneath sunlit South Australian beams as great whites glide past.", "zhDesc": "潜入澄澈蓝海光柱之间，近观大白鲨优雅巡游。", "meta": "35.24° S · 136.07° E", "card": "./assets_v19/pois/neptune.webp"}, {"id": "antelope", "cat": "wonder", "lat": 36.86, "lon": -111.37, "thumb": "./assets_v19/pois/antelope_t.webp", "full": "./assets_v19/pois/antelope.webp", "enCat": "Canyon", "zhCat": "光影峡谷", "enName": "Upper Antelope Canyon", "zhName": "上羚羊峡谷", "enDesc": "Follow blazing vertical sunbeams through swirling amber sandstone.", "zhDesc": "穿行红砂岩波浪谷，追逐从天而降的金色光束。", "meta": "36.86° N · 111.37° W", "card": "./assets_v19/pois/antelope.webp"}, {"id": "shirakawago", "cat": "city", "lat": 36.26, "lon": 136.91, "thumb": "./assets_v19/pois/shirakawago_t.webp", "full": "./assets_v19/pois/shirakawago.webp", "enCat": "Village", "zhCat": "雪夜灯火", "enName": "Shirakawa-go", "zhName": "白川乡合掌造", "enDesc": "Walk quiet snowbound trails beneath warm-lit thatched gables at dusk.", "zhDesc": "踏入暮色蓝调里的皑皑雪村，看茅屋灯火初上。", "meta": "36.26° N · 136.91° E", "card": "./assets_v19/pois/shirakawago.webp"}, {"id": "coop", "cat": "mountain", "lat": 28.04, "lon": 86.99, "thumb": "./assets_v19/pois/coop_t.webp", "full": "./assets_v6/v16_friends_coop_poster.webp", "video": "./assets_v6/v16_friends_coop_8s_1080p.mp4", "enCat": "Together", "zhCat": "亲友同行", "enName": "Himalayan Ridge", "zhName": "喜马拉雅雪脊", "enDesc": "Bring real friends on mobile and pull each other up to the cloud sea.", "zhDesc": "拉上现实好友各自进场，在云海雪脊并肩登顶。", "meta": "28.04° N · 86.99° E", "card": "./assets_v6/v16_friends_coop_poster.webp"}, {"id": "kilimanjaro", "cat": "mountain", "lat": -3.08, "lon": 37.35, "thumb": "./assets_v19/pois/kilimanjaro_t.webp", "full": "./assets_v19/pois/kilimanjaro.webp", "enCat": "Summit", "zhCat": "赤道雪峰", "enName": "Mount Kilimanjaro", "zhName": "乞力马扎罗山", "enDesc": "Watch savanna mist clear beneath Africa's glowing equatorial glacier.", "zhDesc": "在东非草原晨雾与象群之上，仰望金色赤道雪顶。", "meta": "3.08° S · 37.35° E · 5,895 M", "card": "./assets_v19/pois/kilimanjaro.webp"}, {"id": "horseshoe", "cat": "wonder", "lat": 36.88, "lon": -111.51, "thumb": "./assets_v19/pois/horseshoe_t.webp", "full": "./assets_v19/pois/horseshoe.webp", "enCat": "Canyon", "zhCat": "旷野峡湾", "enName": "Horseshoe Bend", "zhName": "美国马蹄湾", "enDesc": "Soar above the emerald Colorado River bending through fiery stone.", "zhDesc": "俯瞰翡翠色科罗拉多河在赤红峡谷中划出弧线。", "meta": "36.88° N · 111.51° W", "card": "./assets_v19/pois/horseshoe.webp"}, {"id": "colosseum", "cat": "city", "lat": 41.89, "lon": 12.49, "thumb": "./assets_v19/pois/colosseum_t.webp", "full": "./assets_v19/pois/colosseum.webp", "enCat": "Heritage", "zhCat": "历史遗迹", "enName": "Rome Colosseum", "zhName": "罗马斗兽场", "enDesc": "Stroll tranquil twilight cobblestones before glowing ancient arches.", "zhDesc": "在暮蓝夜幕下漫步空旷石街，近观千年石拱。", "meta": "41.89° N · 12.49° E", "card": "./assets_v19/pois/colosseum.webp"}, {"id": "petra", "cat": "wonder", "lat": 30.32, "lon": 35.45, "thumb": "./assets_v19/pois/petra_t.webp", "full": "./assets_r3/petra_prism.webp", "enCat": "Wonder", "zhCat": "玫瑰古城", "enName": "Petra Treasury", "zhName": "约旦佩特拉", "enDesc": "Step out of the rose-sandstone gorge into glowing desert morning.", "zhDesc": "走出百米玫瑰砂岩峡谷，直面晨光照亮的古城。", "meta": "30.32° N · 35.45° E", "card": "./assets_r3/petra_prism.webp"}, {"id": "sipadan", "cat": "ocean", "lat": 4.12, "lon": 118.63, "thumb": "./assets_v19/pois/sipadan_t.webp", "full": "./assets_mocklife/sipadan.webp", "enCat": "Dive", "zhCat": "深蓝风暴", "enName": "Sipadan Vortex", "zhName": "诗巴丹梭鱼风暴", "enDesc": "Spin inside a cathedral swirl of silver barracudas beneath blue rays.", "zhDesc": "潜入数千条银色梭鱼围成的深蓝水下漩涡。", "meta": "4.12° N · 118.63° E", "card": "./assets_mocklife/sipadan.webp"}, {"id": "paris", "cat": "city", "lat": 48.86, "lon": 2.31, "thumb": "./assets_v19/pois/paris_t.webp", "full": "./assets_v19/pois/paris.webp", "enCat": "City", "zhCat": "暮色水岸", "enName": "Paris Seine", "zhName": "巴黎塞纳河畔", "enDesc": "Cross gilded Pont Alexandre III facing the rose-lit Eiffel silhouette.", "zhDesc": "漫步金色亚历山大三世桥，远眺晚霞中的铁塔。", "meta": "48.86° N · 2.31° E", "card": "./assets_v19/pois/paris.webp"}, {"id": "yosemite", "cat": "mountain", "lat": 37.72, "lon": -119.64, "thumb": "./assets_v19/pois/yosemite_t.webp", "full": "./assets_v19/pois/yosemite.webp", "enCat": "Valley", "zhCat": "花岗岩谷", "enName": "Yosemite El Capitan", "zhName": "优胜美地酋长岩", "enDesc": "Pause beside mirrored valley pines beneath amber granite monoliths.", "zhDesc": "在倒映松林的河谷边，仰望夕阳点燃的酋长岩。", "meta": "37.72° N · 119.64° W", "card": "./assets_v19/pois/yosemite.webp"}, {"id": "neko", "cat": "ocean", "lat": -64.0, "lon": -62.0, "thumb": "./assets_v19/pois/neko_t.webp", "full": "./assets_r3/glacier_monolith.webp", "enCat": "Polar", "zhCat": "极地冰湾", "enName": "Neko Harbour", "zhName": "南极尼科港", "enDesc": "Stand quietly before sculpted blue icebergs on mirror basalt seas.", "zhDesc": "站在如镜的南极玄武岩海湾，仰望静谧蓝冰山。", "meta": "64.00° S · 62.00° W", "card": "./assets_r3/glacier_monolith.webp"}, {"id": "torii", "cat": "city", "lat": 34.97, "lon": 135.77, "thumb": "./assets_v19/pois/torii_t.webp", "full": "./assets_v19/pois/torii.webp", "enCat": "Trail", "zhCat": "林间古道", "enName": "Senbon Torii", "zhName": "京都千本鸟居", "enDesc": "Walk quiet dawn sunbeams inside Kyoto's endless vermilion corridor.", "zhDesc": "穿过清晨阳光洒落的朱红鸟居隧道与古杉林。", "meta": "34.97° N · 135.77° E", "card": "./assets_v19/pois/torii.webp"}, {"id": "london", "cat": "city", "lat": 51.5, "lon": -0.08, "thumb": "./assets_v19/pois/london_t.webp", "full": "./assets_v19/pois/london.webp", "enCat": "City", "zhCat": "泰晤士暮色", "enName": "London Tower Bridge", "zhName": "伦敦塔桥仓库街", "enDesc": "Wander calm blue-hour riverfront views across glowing Gothic towers.", "zhDesc": "沿泰晤士河静赏暮色灯火点亮的哥特式双塔。", "meta": "51.50° N · 0.08° W", "card": "./assets_v19/pois/london.webp"}, {"id": "teide", "cat": "mountain", "lat": 28.27, "lon": -16.64, "thumb": "./assets_v19/pois/teide_t.webp", "full": "./assets_v19/pois/teide.webp", "enCat": "Volcano", "zhCat": "星空云海", "enName": "Mount Teide", "zhName": "西班牙泰德峰", "enDesc": "Watch first stars emerge over Atlantic cloud seas from volcanic ridges.", "zhDesc": "在大西洋银色云海之上，静看暮色火山与初星。", "meta": "28.27° N · 16.64° W · 3,715 M", "card": "./assets_v19/pois/teide.webp"}, {"id": "titanic", "cat": "ocean", "lat": 41.73, "lon": -49.95, "thumb": "./assets_v19/pois/titanic_t.webp", "full": "./assets_mocklife/titanic.webp", "enCat": "Abyss", "zhCat": "深海探秘", "enName": "RMS Titanic Wreck", "zhName": "泰坦尼克号深海", "enDesc": "Descend 3,800 m into North Atlantic darkness toward the storied bow.", "zhDesc": "下潜三千八百米幽蓝深海，探访传奇船首遗迹。", "meta": "41.73° N · 49.95° W · −3,800 M", "card": "./assets_mocklife/titanic.webp"}, {"id": "shenzhen", "cat": "city", "lat": 22.53, "lon": 114.06, "thumb": "./assets_v19/pois/shenzhen_t.webp", "full": "./assets_v19/pois/shenzhen.webp", "enCat": "Skyline", "zhCat": "都市天际", "enName": "Shenzhen Bay", "zhName": "深圳湾天际线", "enDesc": "Glide across sleek mirrored glass towers glowing at coastal dusk.", "zhDesc": "在华灯初上的深圳湾畔，掠过现代玻璃天际线。", "meta": "22.53° N · 114.06° E", "card": "./assets_v19/pois/shenzhen.webp"}, {"id": "berlin", "cat": "city", "lat": 52.52, "lon": 13.38, "thumb": "./assets_v19/pois/berlin_t.webp", "full": "./assets_v19/pois/berlin.webp", "enCat": "Heritage", "zhCat": "城市广场", "enName": "Brandenburg Gate", "zhName": "柏林勃兰登堡门", "enDesc": "Walk quiet sunrise granite across Europe's timeless neoclassical gate.", "zhDesc": "在金色晨曦中走进静谧开阔的柏林历史广场。", "meta": "52.52° N · 13.38° E", "card": "./assets_v19/pois/berlin.webp"}, {"id": "lofoten", "cat": "wonder", "lat": 69.51, "lon": 17.6, "thumb": "./assets_v19/pois/lofoten_t.webp", "full": "./assets_mocklife/lofoten.webp", "enCat": "Fjord", "zhCat": "极北峡湾", "enName": "Lofoten & Segla", "zhName": "挪威塞尼亚峡湾", "enDesc": "Wander coastal villages nestled below jagged Arctic granite peaks.", "zhDesc": "漫步北极圈内险峻花岗岩峰脚下的海岸渔村。", "meta": "69.51° N · 17.60° E", "card": "./assets_mocklife/lofoten.webp"}, {"id": "sf", "cat": "city", "lat": 37.8, "lon": -122.41, "thumb": "./assets_v19/pois/sf_t.webp", "full": "./assets_v19/pois/sf.webp", "enCat": "Coast", "zhCat": "湾区雾霭", "enName": "Coit Tower SF", "zhName": "旧金山科伊特塔", "enDesc": "Catch golden Bay Bridge sunlight drifting beneath Pacific sea fog.", "zhDesc": "在太平洋薄雾与金色夕阳里远望海湾大桥。", "meta": "37.80° N · 122.41° W", "card": "./assets_v19/pois/sf.webp"}, {"id": "kamakura", "cat": "city", "lat": 35.31, "lon": 139.5, "thumb": "./assets_v19/pois/kamakura_t.webp", "full": "./assets_v19/pois/kamakura.webp", "enCat": "Coast", "zhCat": "海岸铁道", "enName": "Kamakura Crossing", "zhName": "镰仓高校前道口", "enDesc": "Pause beside shimmering Sagami Bay as the green seaside tram rolls by.", "zhDesc": "听海浪拍岸，看复古电车驶过金色相模湾道口。", "meta": "35.31° N · 139.50° E", "card": "./assets_v19/pois/kamakura.webp"}, {"id": "gasadalur", "cat": "wonder", "lat": 62.11, "lon": -7.43, "thumb": "./assets_v19/pois/gasadalur_t.webp", "full": "./assets_mocklife/gasadalur.webp", "enCat": "Cliff", "zhCat": "入海瀑布", "enName": "Gásadalur", "zhName": "法罗加萨达鲁", "enDesc": "Stand on emerald cliffs watching a waterfall drop into the Atlantic.", "zhDesc": "伫立翠绿海崖边，看瀑布直落北大西洋。", "meta": "62.11° N · 7.43° W", "card": "./assets_mocklife/gasadalur.webp"}, {"id": "chamonix", "cat": "mountain", "lat": 45.92, "lon": 6.87, "thumb": "./assets_v19/pois/chamonix_t.webp", "full": "./assets_mocklife/chamonix.webp", "enCat": "Alpine", "zhCat": "阿尔卑斯", "enName": "Chamonix Mont Blanc", "zhName": "夏蒙尼勃朗峰", "enDesc": "Breathe crisp glacier air sweeping across high French Alpine meadows.", "zhDesc": "置身勃朗峰下，俯瞰冰川与绵延翠绿山谷。", "meta": "45.92° N · 6.87° E", "card": "./assets_mocklife/chamonix.webp"}, {"id": "dunhuang", "cat": "wonder", "lat": 40.09, "lon": 94.67, "thumb": "./assets_v19/pois/dunhuang_t.webp", "full": "./assets_mocklife/dunhuang.webp", "enCat": "Desert", "zhCat": "大漠孤烟", "enName": "Dunhuang Dunes", "zhName": "敦煌鸣沙山", "enDesc": "Trace Silk Road crests curving down around serene crescent oasis water.", "zhDesc": "沿丝路沙脊蜿蜒而行，遥望大漠月牙绿洲。", "meta": "40.09° N · 94.67° E", "card": "./assets_mocklife/dunhuang.webp"}, {"id": "hongkong", "cat": "city", "lat": 22.28, "lon": 114.15, "thumb": "./assets_v19/pois/hongkong_t.webp", "full": "./assets_mocklife/hongkong.webp", "enCat": "Night", "zhCat": "维港夜景", "enName": "Victoria Peak", "zhName": "香港太平山顶", "enDesc": "Look down over glittering harbor towers glowing deep into night.", "zhDesc": "立于太平山巅，俯瞰维多利亚港璀璨夜色。", "meta": "22.28° N · 114.15° E", "card": "./assets_mocklife/hongkong.webp"}, {"id": "kyoto", "cat": "city", "lat": 35.03, "lon": 135.77, "thumb": "./assets_v19/pois/kyoto_t.webp", "full": "./assets_mocklife/kyoto.webp", "enCat": "Garden", "zhCat": "古木庭院", "enName": "Kyoto Timber Paths", "zhName": "京都古寺庭院", "enDesc": "Slow down beneath sunlit cedar eaves and quiet white gravel paths.", "zhDesc": "在古朴木构飞檐与白砂松影间放慢脚步。", "meta": "35.03° N · 135.77° E", "card": "./assets_mocklife/kyoto.webp"}, {"id": "venice", "cat": "city", "lat": 45.44, "lon": 12.34, "thumb": "./assets_v19/pois/venice_t.webp", "full": "./assets_mocklife/venice.webp", "enCat": "Canal", "zhCat": "水城暮光", "enName": "Venice San Marco", "zhName": "威尼斯圣马可", "enDesc": "Stroll marble squares reflected in deep twilight Adriatic blue.", "zhDesc": "穿过暮色倒映的大理石广场与运河拱桥。", "meta": "45.44° N · 12.34° E", "card": "./assets_mocklife/venice.webp"}];
+    const EXTRA_PINS = [[54.84, 18.31], [36.01, 139.08], [33.85, 132.79], [35.3, 139.48], [46.58, 8.39], [37.02, -111.54], [34.05, -118.25], [-43.23, 171.72], [27.91, 108.69], [-37.87, 175.68], [34.65, 135.52], [35.66, 139.67], [35.69, 139.71], [34.48, 134.19], [-8.04, 114.44], [28.45, 121.9]];
+    /* ------------------------------------------------------------
+       1. Flush Top Bar + Scroll-Driven Brand Handoff
+       ------------------------------------------------------------ */
+    const nav = document.getElementById('site-nav');
+    const syncNav = () => {
+      const y = window.scrollY;
+      const dockAt = window.innerWidth <= 720 ? 220 : Math.min(window.innerHeight * 0.48, 420);
+      nav.classList.toggle('is-scrolled', y > 40);
+      nav.classList.toggle('is-brand-docked', y > dockAt);
+    };
+    syncNav();
+    window.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav, { passive: true });
+
+    /* ------------------------------------------------------------
+       2. Beat 1 — Native 1080p 8s Hero Cinema Controller + Pointer Specular Sheen
+       ------------------------------------------------------------ */
+    const reelVideos = Array.from(document.querySelectorAll('.hero-reel'));
+    const reelButtons = Array.from(document.querySelectorAll('[data-select-reel]'));
+    const reelFills = Array.from(document.querySelectorAll('[data-fill]'));
+    const coordWrap = document.getElementById('hero-coord');
+    const coordText = document.getElementById('hero-coord-text');
+    const leadText = document.getElementById('hero-lead-text');
+    const coopPill = document.getElementById('coop-presence');
+    const heroEl = document.getElementById('hero');
+    const heroBrandSvg = document.getElementById('hero-brand-svg');
+    const climbEl = document.getElementById('climb');
+
+    if (heroBrandSvg && heroEl && window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+      let targetSheenX = 150;
+      let curSheenX = 150;
+      let sheenRaf = 0;
+      const tickSheen = () => {
+        curSheenX += (targetSheenX - curSheenX) * 0.08;
+        heroBrandSvg.style.setProperty('--sheen-x', `${curSheenX.toFixed(1)}px`);
+        if (Math.abs(targetSheenX - curSheenX) > 0.4) {
+          sheenRaf = window.requestAnimationFrame(tickSheen);
+        } else {
+          sheenRaf = 0;
+        }
+      };
+      heroEl.addEventListener('pointermove', (e) => {
+        const r = heroEl.getBoundingClientRect();
+        targetSheenX = -90 + ((e.clientX - r.left) / Math.max(1, r.width)) * 620;
+        if (!sheenRaf) sheenRaf = window.requestAnimationFrame(tickSheen);
+      }, { passive: true });
+    }
+
+    let activeIdx = 0;
+    let heroVisible = true;
+    let climbVisible = false;
+    let reelActivatedAt = performance.now();
+    let dwellLoopsLeft = 0;
+    let swapTimer = null;
+
+    const safePlay = (video, rate) => {
+      if (!video) return;
+      if (rate) {
+        try { video.playbackRate = rate; } catch (_) {}
+      }
+      const p = video.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const syncHeroCopy = (idx, animate) => {
+      const meta = REELS[idx] || REELS[0];
+      const copy = window.MockLifeI18n.getDict().hero.reels[idx] || window.MockLifeI18n.getDict().hero.reels[0];
+      if (coopPill) coopPill.classList.toggle('is-visible', Boolean(meta.showCoop));
+      if (!animate) {
+        if (coordText) coordText.textContent = copy.coord;
+        if (leadText) leadText.textContent = copy.lead;
+        return;
+      }
+      if (swapTimer) window.clearTimeout(swapTimer);
+      if (coordWrap) coordWrap.classList.add('is-swapping');
+      if (leadText) leadText.classList.add('is-swapping');
+      swapTimer = window.setTimeout(() => {
+        const freshCopy = window.MockLifeI18n.getDict().hero.reels[activeIdx] || copy;
+        if (coordText) coordText.textContent = freshCopy.coord;
+        if (leadText) leadText.textContent = freshCopy.lead;
+        if (coordWrap) coordWrap.classList.remove('is-swapping');
+        if (leadText) leadText.classList.remove('is-swapping');
+      }, 150);
+    };
+
+    const activateReel = (idx, isManual = false) => {
+      const nextIdx = ((idx % REELS.length) + REELS.length) % REELS.length;
+      const changed = nextIdx !== activeIdx;
+      activeIdx = nextIdx;
+      reelActivatedAt = performance.now();
+      dwellLoopsLeft = isManual ? 1 : 0;
+
+      reelVideos.forEach((v, i) => {
+        const on = i === nextIdx;
+        v.classList.toggle('is-active', on);
+        if (on) {
+          try { v.currentTime = 0; } catch (_) {}
+          if (heroVisible) safePlay(v, REELS[nextIdx].rate || 1.0);
+        } else {
+          window.setTimeout(() => {
+            if (activeIdx !== i) v.pause();
+          }, 620);
+        }
+      });
+
+      const upcoming = reelVideos[(nextIdx + 1) % REELS.length];
+      if (upcoming && upcoming.preload !== 'auto') upcoming.preload = 'auto';
+
+      reelButtons.forEach((btn, i) => {
+        const on = i === nextIdx;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+
+      reelFills.forEach((fill) => {
+        fill.style.transform = 'scaleX(0)';
+      });
+
+      syncHeroCopy(nextIdx, changed);
+    };
+
+    window.addEventListener('mocklife:langchange', () => {
+      syncHeroCopy(activeIdx, false);
+    });
+
+    const advanceOrDwell = () => {
+      if (dwellLoopsLeft > 0) {
+        dwellLoopsLeft -= 1;
+        const vid = reelVideos[activeIdx];
+        if (vid) {
+          try { vid.currentTime = 0; } catch (_) {}
+          safePlay(vid, REELS[activeIdx].rate || 1.0);
+        }
+        reelActivatedAt = performance.now();
+        return;
+      }
+      activateReel(activeIdx + 1, false);
+    };
+
+    reelButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-select-reel'));
+        if (!Number.isNaN(target)) activateReel(target, true);
+      });
+    });
+
+    reelVideos.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i === activeIdx && heroVisible) advanceOrDwell();
+      });
+    });
+
+    const tickHero = (now) => {
+      if (heroVisible) {
+        const vid = reelVideos[activeIdx];
+        const dur = (vid && Number.isFinite(vid.duration) && vid.duration > 0.5)
+          ? vid.duration
+          : REELS[activeIdx].dur;
+        let ratio = 0;
+        if (vid && !vid.paused && vid.readyState >= 2) {
+          ratio = Math.min(1, Math.max(0, vid.currentTime / dur));
+          if (vid.currentTime >= dur - 0.55) advanceOrDwell();
+        } else if (vid && (vid.error || (now - reelActivatedAt) > 3500)) {
+          /* Fallback timer ONLY if autoplay blocked (Low Power Mode) or load error */
+          const elapsed = (now - reelActivatedAt - 3500) / 1000;
+          ratio = Math.min(1, Math.max(0, elapsed / dur));
+          if (ratio >= 1) advanceOrDwell();
+        }
+        if (reelFills[activeIdx]) {
+          reelFills[activeIdx].style.transform = `scaleX(${ratio.toFixed(4)})`;
+        }
+      }
+      window.requestAnimationFrame(tickHero);
+    };
+
+    activateReel(0, false);
+    window.requestAnimationFrame(tickHero);
+
+    if ('IntersectionObserver' in window && heroEl) {
+      new IntersectionObserver((es) => {
+        heroVisible = es[0].isIntersecting;
+        if (heroVisible) safePlay(reelVideos[activeIdx], 1.0);
+        else reelVideos.forEach((v) => v.pause());
+      }, { threshold: 0.12 }).observe(heroEl);
+    }
+
+      const SMALL_POSTERS = new Set(['sipadan', 'lofoten', 'dunhuang', 'hongkong', 'kyoto', 'venice']);
+      const ALT_MAP = {
+        everest: '8,848 M', matterhorn: '4,478 M', fuji: '3,776 M',
+        kilimanjaro: '5,895 M', teide: '3,715 M', titanic: '−3,800 M'
+      };
+      function parseCoordText(p) {
+        const parts = (p.meta || '').split('·').map(s => s.trim());
+        return parts.slice(0, 2).join(' · ') || p.meta || '';
+      }
+      function latLonToVec3(latDeg, lonDeg, r) {
+        const phi = (90 - latDeg) * (Math.PI / 180), theta = (lonDeg + 180) * (Math.PI / 180);
+        return new THREE.Vector3(-r * Math.sin(phi) * Math.cos(theta), r * Math.cos(phi), r * Math.sin(phi) * Math.sin(theta));
+      }
+      function normLon(d) { while (d > 180) d -= 360; while (d < -180) d += 360; return d; }
+
+      function makeSemiFlatHorizon(canvas, opts) {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = opts.gold ? 1.12 : 1.08;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(16, 1, 0.5, 160);
+        const EARTH_R = 24.0;
+        const CREST_LAT = 84.0;
+
+        const earthRoot = new THREE.Group();
+        earthRoot.position.set(0, -23.2, 0);
+        const latGroup = new THREE.Group(); earthRoot.add(latGroup);
+        const lonGroup = new THREE.Group(); latGroup.add(lonGroup);
+        scene.add(earthRoot);
+
+        const tLoader = new THREE.TextureLoader();
+        const isGold = Boolean(opts.gold);
+        const dayTex = isGold ? null : tLoader.load('./assets_v19/earth/earth_day.jpg');
+        if (dayTex) dayTex.colorSpace = THREE.SRGBColorSpace;
+        const lightsTex = tLoader.load('./assets_v19/earth/earth_lights.jpg'); lightsTex.colorSpace = THREE.SRGBColorSpace;
+        const specTex = tLoader.load('./assets_v19/earth/earth_spec.jpg');
+        const cloudTex = isGold ? null : tLoader.load('./assets_v19/earth/earth_clouds.png');
+        const sunDir = new THREE.Vector3(...(opts.sun || [0.42, 0.55, 0.72])).normalize();
+
+        const earthMat = isGold ? new THREE.ShaderMaterial({
+          uniforms: { uSpec: { value: specTex }, uLights: { value: lightsTex }, uSun: { value: sunDir }, uTime: { value: 0 }, uSheen: { value: 0 } },
+          extensions: { derivatives: true },
+          vertexShader: `varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+            void main(){ vUv=uv; vec4 wp=modelMatrix*vec4(position,1.0); vPosW=wp.xyz; vNormalW=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*wp; }`,
+          fragmentShader: `precision highp float;
+            uniform sampler2D uSpec; uniform sampler2D uLights; uniform vec3 uSun; uniform float uTime; uniform float uSheen;
+            varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+            void main(){
+              vec3 N = normalize(vNormalW), V = normalize(cameraPosition - vPosW), L = normalize(uSun);
+              float ndv = max(dot(N, V), 0.0);
+              float ndl = dot(N, L);
+              float day = smoothstep(-0.30, 0.55, ndl);
+              float spec = texture2D(uSpec, vUv).r;
+              float land = 1.0 - smoothstep(0.18, 0.82, spec);
+              float fw = max(fwidth(land), 0.018);
+              float coast = 1.0 - smoothstep(0.05, 0.05 + fw * 1.6, abs(land - 0.5));
+              vec3 ocean = mix(vec3(0.012,0.020,0.040), vec3(0.026,0.048,0.095), day * 0.85 + 0.15);
+              vec3 goldLand = mix(vec3(0.068,0.056,0.036), vec3(0.28,0.22,0.13), day * 0.85 + 0.15);
+              vec3 H = normalize(L + V);
+              float sheen = pow(max(dot(N, H), 0.0), 18.0) * land * 0.22 * day;
+              // 15-degree fine latitude/longitude graticule fading softly toward horizon edges
+              vec2 deg = vec2(vUv.x * 360.0, vUv.y * 180.0) / 15.0;
+              vec2 gd = abs(fract(deg + 0.5) - 0.5) / max(fwidth(deg), vec2(0.002));
+              float grat = (1.0 - smoothstep(0.45, 1.35, min(gd.x, gd.y))) * smoothstep(0.12, 0.44, ndv) * 0.22;
+              vec3 nightPts = texture2D(uLights, vUv).rgb * vec3(1.18, 0.90, 0.52) * (0.35 + 0.65 * smoothstep(0.22, -0.25, ndl)) * 0.58;
+              float sweep = exp(-pow((vPosW.x - uSheen) * 0.28, 2.0)) * pow(1.0 - ndv, 1.6) * 0.30;
+              float fres = pow(1.0 - ndv, 3.0);
+              vec3 col = mix(ocean, goldLand, land)
+                + vec3(0.96, 0.80, 0.48) * coast * (0.34 + 0.48 * day)
+                + vec3(0.90, 0.76, 0.50) * sheen
+                + vec3(0.84, 0.68, 0.42) * grat
+                + nightPts
+                + vec3(0.98, 0.84, 0.54) * sweep
+                + vec3(0.84, 0.66, 0.38) * fres * 0.42
+                + vec3(0.14, 0.22, 0.38) * fres * 0.28;
+              gl_FragColor = vec4(col, 1.0);
+            }`
+        }) : new THREE.ShaderMaterial({
+          uniforms: {
+            uDay: { value: dayTex }, uNight: { value: lightsTex }, uSpec: { value: specTex },
+            uSun: { value: sunDir }, uTint: { value: new THREE.Color(opts.tint || '#89add4') },
+            uOcean: { value: new THREE.Color(opts.ocean || '#112640') },
+            uLandGain: { value: opts.landGain ?? 0.86 }, uMood: { value: opts.mood ?? 0.68 },
+            uAccent: { value: new THREE.Color(opts.accent || '#75b4f0') }
+          },
+          vertexShader: `varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+            void main(){ vUv=uv; vec4 wp=modelMatrix*vec4(position,1.0); vPosW=wp.xyz; vNormalW=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*wp; }`,
+          fragmentShader: `precision highp float;
+            uniform sampler2D uDay; uniform sampler2D uNight; uniform sampler2D uSpec;
+            uniform vec3 uSun; uniform vec3 uTint; uniform vec3 uOcean; uniform float uLandGain; uniform float uMood; uniform vec3 uAccent;
+            varying vec2 vUv; varying vec3 vNormalW; varying vec3 vPosW;
+            void main(){
+              vec3 N = normalize(vNormalW), V = normalize(cameraPosition - vPosW), L = normalize(uSun);
+              float ndv = max(dot(N, V), 0.0);
+              float ndl = dot(N, L);
+              float day = smoothstep(-0.34, 0.56, ndl);
+              vec3 raw = texture2D(uDay, vUv).rgb;
+              float pole = smoothstep(0.76, 0.98, abs(vUv.y * 2.0 - 1.0));
+              raw = mix(raw, vec3(0.32, 0.44, 0.58), pole * 0.56);
+              float lum = dot(raw, vec3(0.299, 0.587, 0.114));
+              vec3 desat = mix(vec3(lum) * uTint * 1.32, raw * uTint * 1.15, 0.34);
+              vec3 graded = mix(raw, desat, uMood);
+              float spec = texture2D(uSpec, vUv).r;
+              graded = mix(graded * uLandGain, mix(uOcean, graded * 0.58, 0.30), smoothstep(0.30, 0.72, spec));
+              vec3 night = texture2D(uNight, vUv).rgb * vec3(1.0, 0.80, 0.48) * smoothstep(0.20, -0.26, ndl) * 0.46;
+              vec3 H = normalize(L + V);
+              float glint = pow(max(dot(N, H), 0.0), 28.0) * spec * 0.10 * day;
+              float fres = pow(1.0 - ndv, 3.0);
+              vec3 col = graded * (0.48 + 0.86 * day) + night + vec3(0.65, 0.84, 1.0) * glint + uAccent * fres * 0.62;
+              gl_FragColor = vec4(col, 1.0);
+            }`
+        });
+
+        lonGroup.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R, 108, 68), earthMat));
+
+        let cloudMesh = null;
+        if (cloudTex) {
+          const cm = new THREE.ShaderMaterial({
+            uniforms: { uCloud: { value: cloudTex }, uAlpha: { value: opts.cloudAlpha ?? 0.18 } },
+            vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+            fragmentShader: `precision highp float; uniform sampler2D uCloud; uniform float uAlpha; varying vec2 vUv;
+              void main(){ float c=texture2D(uCloud,vUv).a; float pf=1.0-smoothstep(0.72,0.95,abs(vUv.y*2.0-1.0)); gl_FragColor=vec4(vec3(0.88,0.94,1.0), c*uAlpha*pf); }`,
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+          });
+          cloudMesh = new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.006, 84, 52), cm);
+          lonGroup.add(cloudMesh);
+        }
+
+        const atmoCol = isGold ? [0.84, 0.66, 0.36] : (opts.atmoCol || [0.38, 0.68, 0.98]);
+        const atmoMat = new THREE.ShaderMaterial({
+          uniforms: { uCol: { value: new THREE.Color(...atmoCol) } },
+          vertexShader: `varying vec3 vN; varying vec3 vV; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }`,
+          fragmentShader: `uniform vec3 uCol; varying vec3 vN; varying vec3 vV;
+            void main(){ float d=max(dot(-vN,vV),0.0); float h=pow(smoothstep(0.08,0.72,d), 2.7);
+              gl_FragColor=vec4(uCol, h * ${opts.atmoAlpha ?? 0.56}); }`,
+          side: THREE.BackSide, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false
+        });
+        earthRoot.add(new THREE.Mesh(new THREE.SphereGeometry(EARTH_R * 1.032, 72, 48), atmoMat));
+
+        const resize = (box) => {
+          const bw = box.clientWidth || window.innerWidth;
+          const bh = box.clientHeight || 248;
+          renderer.setSize(bw, bh, false);
+          camera.aspect = bw / bh;
+          const isMob = window.innerWidth < 860;
+          camera.fov = isMob ? 38 : 16;
+          camera.position.set(0, isMob ? 2.8 : 2.6, isMob ? 14.0 : 16.5);
+          camera.lookAt(0, isMob ? -1.25 : -0.15, 0);
+          camera.updateProjectionMatrix();
+          return { bw, bh, isMob };
+        };
+
+        const wpTmp = new THREE.Vector3(), nrmTmp = new THREE.Vector3(), vTmp = new THREE.Vector3(), ecTmp = new THREE.Vector3();
+        const project = (lat, lon, bw, bh, elev = 1.003) => {
+          const loc = latLonToVec3(lat, lon, EARTH_R * elev);
+          wpTmp.copy(loc).applyMatrix4(lonGroup.matrixWorld);
+          earthRoot.getWorldPosition(ecTmp);
+          nrmTmp.copy(wpTmp).sub(ecTmp).normalize();
+          vTmp.copy(camera.position).sub(wpTmp).normalize();
+          const dV = nrmTmp.dot(vTmp);
+          const pr = wpTmp.clone().project(camera);
+          return { x: (pr.x * 0.5 + 0.5) * bw, y: (-pr.y * 0.5 + 0.5) * bh, dV };
+        };
+
+        const setView = (lonDeg, latDeg, dt, sheenX) => {
+          if (cloudMesh) cloudMesh.rotation.y += dt * 0.010;
+          if (isGold && typeof sheenX === 'number') earthMat.uniforms.uSheen.value = sheenX;
+          latGroup.rotation.x = (latDeg - CREST_LAT) * (Math.PI / 180);
+          lonGroup.rotation.y = -(lonDeg + 90) * (Math.PI / 180);
+          earthRoot.updateMatrixWorld(true);
+          renderer.render(scene, camera);
+        };
+
+        const setAccent = (hex) => {
+          if (!isGold && earthMat.uniforms.uAccent) {
+            earthMat.uniforms.uAccent.value.set(hex);
+            atmoMat.uniforms.uCol.value.set(hex);
+          }
+        };
+
+        return { resize, project, setView, setAccent };
+      }
+
+      function makeChips(container, ids, onPick, gold) {
+        const btns = [];
+        ids.forEach((id) => {
+          const idx = POIS.findIndex((p) => p.id === id);
+          if (idx < 0) return;
+          const p = POIS[idx];
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'v31-chip' + (gold ? ' is-gold' : '');
+          const short = p.id === 'dolomites' ? '多洛米蒂' : p.id === 'everest' ? '珠峰' : p.id === 'orcas' ? '虎鲸峡湾' : p.id === 'coop' ? '雪脊结组' : p.id === 'fuji' ? '富士山' : p.id === 'horseshoe' ? '马蹄湾' : p.zhName.slice(0, 4);
+          b.innerHTML = (p.video ? '<span class="cdot"></span>' : '') + short;
+          b.addEventListener('click', (e) => { e.stopPropagation(); onPick(idx); });
+          container.appendChild(b);
+          btns.push({ idx, b });
+        });
+        return (activeIdx) => btns.forEach(({ idx, b }) => b.classList.toggle('is-active', idx === activeIdx));
+      }
+
+    (function initV31A() {
+      const stage = document.getElementById('globe-stage'), box = document.getElementById('globe-box');
+      const ribbon = document.getElementById('ribbon'), pinLayer = document.getElementById('ss-pins');
+      const tetherLine = document.getElementById('tether-line'), beamGlow = document.getElementById('beam-glow');
+      const earth = makeSemiFlatHorizon(document.getElementById('globe-gl'), {
+        mood: 0.66, tint: '#8fb4dc', ocean: '#112640', landGain: 0.88, cloudAlpha: 0.16, accent: '#6bb0f4', atmoAlpha: 0.56
+      });
+
+      // Curated order featuring flagship high-res stops first
+      const DECK = POIS.map((_, i) => i).sort((a, b) => POIS[a].lon - POIS[b].lon);
+      const N = DECK.length, wIdx = (k) => ((k % N) + N) % N;
+      let deckPos = Math.max(0, DECK.indexOf(POIS.findIndex(p => p.id === 'everest')));
+      let focusIdx = DECK[deckPos], curLon = POIS[focusIdx].lon, targetLon = curLon, curLat = POIS[focusIdx].lat, targetLat = curLat;
+
+      // 5 pooled ribbon cards (-2, -1, 0, +1, +2)
+      const SLOTS = [-2, -1, 0, 1, 2];
+      const cards = SLOTS.map((off) => {
+        const el = document.createElement('div');
+        el.className = 'r-card';
+        el.innerHTML = `<div class="r-card-float" style="animation-delay:${(off*0.28).toFixed(2)}s"><img alt="" decoding="async">${off === 0 ? '<video id="c-vid" muted loop playsinline preload="none"></video><div class="r-prog"><i id="c-prog"></i></div>' : ''}</div>`;
+        el.addEventListener('click', () => {
+          if (moved > 8) return;
+          if (off === 0) launchDive(focusIdx);
+          else step(off);
+        });
+        ribbon.appendChild(el);
+        return { off, el, img: el.querySelector('img') };
+      });
+      const cVid = document.getElementById('c-vid'), cProg = document.getElementById('c-prog');
+
+      // Screen-space horizon beacons (only curated sparse anchors + active pulse!)
+      const ANCHORS = ['dolomites', 'orcas', 'everest', 'coop', 'fuji', 'yosemite', 'horseshoe', 'maldives', 'roraima'];
+      const dots = ANCHORS.map((id) => {
+        const idx = POIS.findIndex(p => p.id === id); if (idx < 0) return null;
+        const el = document.createElement('div'); el.className = 'h-dot ' + (POIS[idx].video ? 'is-vid' : 'is-idle');
+        el.addEventListener('click', (e) => { e.stopPropagation(); if (idx === focusIdx) launchDive(idx); else selectPoi(idx); });
+        pinLayer.appendChild(el); return { idx, el };
+      }).filter(Boolean);
+      const actDot = document.createElement('div'); actDot.className = 'h-dot is-act'; actDot.innerHTML = '<span class="h-ring2"></span>';
+      actDot.addEventListener('click', (e) => { e.stopPropagation(); launchDive(focusIdx); });
+      pinLayer.appendChild(actDot);
+
+      const syncChips = makeChips(document.getElementById('quick-chips'), ['everest', 'orcas', 'dolomites', 'coop'], (idx) => {
+        if (focusIdx === idx) launchDive(idx); else selectPoi(idx);
+      }, false);
+
+      let dragging = false, startX = 0, lastX = 0, moved = 0, dragDX = 0, vidTok = 0, visible = true;
+      let autoTour = !window.matchMedia('(prefers-reduced-motion: reduce)').matches, tourElapsed = 0, hoverPaused = false;
+      const tourBtn = document.getElementById('tour-btn');
+      const setTourLabel = () => {
+        tourBtn.classList.toggle('is-paused', !autoTour);
+        tourBtn.querySelector('span:last-child').textContent = autoTour ? '自动漫游' : '已暂停';
+      };
+      setTourLabel();
+      tourBtn.addEventListener('click', () => { autoTour = !autoTour; tourElapsed = 0; setTourLabel(); });
+
+      const layoutCards = () => {
+        const isMob = window.innerWidth < 860;
+        const sp = isMob ? 290 : 495;
+        cards.forEach(({ off, el }) => {
+          const x = off * sp + dragDX * 0.42;
+          const y = 0.00022 * x * x;
+          const absO = Math.abs(off);
+          const sc = off === 0 ? 1 : absO === 1 ? (isMob ? 0.86 : 0.80) : 0.65;
+          const ry = Math.max(-22, Math.min(22, -x * 0.032));
+          el.classList.toggle('is-center', off === 0);
+          el.style.zIndex = String(10 - absO);
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${sc}) rotateY(${ry.toFixed(1)}deg)`;
+          el.style.opacity = off === 0 ? '1' : absO === 1 ? (isMob ? '0.46' : '0.62') : (isMob ? '0' : '0.26');
+          el.style.filter = off === 0 ? 'none' : 'brightness(0.62) saturate(0.75)';
+        });
+      };
+
+      const syncUI = () => {
+        focusIdx = DECK[wIdx(deckPos)];
+        const p = POIS[focusIdx], zh = window.MockLifeI18n.getLang() === 'zh';
+        targetLon = curLon + normLon(p.lon - curLon);
+        targetLat = Math.max(-38, Math.min(64, p.lat));
+        tourElapsed = 0;
+        document.getElementById('gf-idx').textContent = `${String(deckPos + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+        document.getElementById('gf-cat').textContent = zh ? p.zhCat : p.enCat;
+        document.getElementById('gf-live').hidden = !p.video;
+        document.getElementById('gf-coords').textContent = p.meta;
+        document.getElementById('gf-title').textContent = zh ? p.zhName : p.enName;
+        document.getElementById('gf-desc').textContent = zh ? p.zhDesc : p.enDesc;
+        syncChips(focusIdx);
+        cards.forEach(({ off, el, img }) => {
+          const cp = POIS[DECK[wIdx(deckPos + off)]];
+          const isSmall = SMALL_POSTERS.has(cp.id);
+          el.classList.toggle('is-small-frame', isSmall);
+          img.src = cp.full;
+          img.className = (!cp.video && off === 0 && !isSmall) ? 'v31-kb' : '';
+        });
+        layoutCards();
+        beamGlow.style.transform = 'translateX(-50%) scaleY(0.28)';
+        setTimeout(() => { beamGlow.style.transform = 'translateX(-50%) scaleY(1)'; }, 220);
+
+        const tok = ++vidTok;
+        if (p.video) {
+          cVid.classList.remove('is-playing'); cVid.poster = p.full; cVid.src = p.video;
+          cVid.addEventListener('canplay', () => {
+            if (tok !== vidTok) return;
+            cVid.play().then(() => { if (tok === vidTok) cVid.classList.add('is-playing'); }).catch(() => {});
+          }, { once: true });
+          cVid.load();
+        } else {
+          cVid.classList.remove('is-playing');
+          setTimeout(() => { if (tok === vidTok) { cVid.pause(); cVid.removeAttribute('src'); } }, 350);
+        }
+      };
+
+      const selectPoi = (idx) => { const k = DECK.indexOf(idx); if (k >= 0) { deckPos = k; syncUI(); } };
+      const step = (d) => { deckPos = wIdx(deckPos + d); syncUI(); };
+      const _ensureLoader = typeof tLoader !== 'undefined' ? tLoader : new THREE.TextureLoader();
+
+      // Photorealistic 79 KB cloud-deck cumulus breakthrough transition!
+      const cloudOverlay = document.getElementById('cloud-overlay');
+      const cloudCanvas = document.getElementById('cloud-canvas');
+      const cRenderer = new THREE.WebGLRenderer({ canvas: cloudCanvas, alpha: true, premultipliedAlpha: false, antialias: false, powerPreference: 'high-performance' });
+      cRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+      const cScene = new THREE.Scene();
+      const cCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+      const cloudTexDive = _ensureLoader.load('./assets_v20/cloud_deck.webp');
+      cloudTexDive.colorSpace = THREE.SRGBColorSpace;
+      cloudTexDive.wrapS = THREE.MirroredRepeatWrapping;
+      cloudTexDive.wrapT = THREE.MirroredRepeatWrapping;
+      const cloudMatGL = new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: {
+          uCloud: { value: cloudTexDive }, uTime: { value: 0 }, uAsp: { value: 1.6 },
+          uDive: { value: 0 }, uDensity: { value: 0 }, uAperture: { value: 0.0 }, uBreak: { value: 0 }
+        },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
+        fragmentShader: `
+          precision highp float;
+          uniform sampler2D uCloud; uniform float uTime; uniform float uAsp;
+          uniform float uDive; uniform float uDensity; uniform float uAperture; uniform float uBreak;
+          varying vec2 vUv;
+          void main() {
+            vec2 p = (vUv - 0.5) * vec2(uAsp, 1.0);
+            float r = length(p);
+            float t = uDive;
+            vec2 baseUv = vUv - 0.5;
+            vec2 uvFar  = baseUv * mix(1.06, 0.54, t) + vec2(0.5 + uTime * 0.004, 0.5 - t * 0.02);
+            vec2 uvNear = (baseUv * mix(0.84, 0.30, t)) * mat2(0.985, 0.17, -0.17, 0.985) + vec2(0.52 - uTime * 0.006, 0.48 + t * 0.03);
+            vec3 cFar  = texture2D(uCloud, uvFar).rgb;
+            vec3 cNear = texture2D(uCloud, uvNear).rgb;
+            float lFar  = dot(cFar, vec3(0.299, 0.587, 0.114));
+            float lNear = dot(cNear, vec3(0.299, 0.587, 0.114));
+            vec3 col = mix(cFar, cNear, smoothstep(0.32, 0.88, lNear) * 0.72 + 0.18 * t);
+            float sunBloom = exp(-r * r * mix(3.4, 1.35, uBreak));
+            col = mix(col, vec3(1.0, 0.97, 0.90), sunBloom * uBreak * 0.42);
+            col *= mix(0.96, 1.12, uBreak * 0.65);
+            float wobble = (lNear - 0.5) * 0.24;
+            float hole = uAperture <= 0.001 ? 1.0 : smoothstep(uAperture - 0.18, uAperture + 0.32, r + wobble);
+            float entryCov = mix(smoothstep(0.28, 0.78, max(lFar, lNear)), 1.0, smoothstep(0.18, 0.54, t));
+            float alpha = clamp(uDensity * hole * entryCov, 0.0, 1.0);
+            gl_FragColor = vec4(clamp(col, 0.0, 1.0), alpha);
+          }`
+      });
+      cScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), cloudMatGL));
+      const resizeCloud = () => {
+        const w = window.innerWidth, h = window.innerHeight;
+        cRenderer.setSize(w, h, false);
+        cloudMatGL.uniforms.uAsp.value = w / Math.max(1, h);
+      };
+      resizeCloud();
+      window.addEventListener('resize', resizeCloud, { passive: true });
+      window.__v21PreviewCloud = (diveVal, dens, aper, brk) => {
+        document.body.classList.add('is-diving');
+        stage.classList.add('is-diving');
+        cloudOverlay.classList.add('is-active');
+        cloudMatGL.uniforms.uDive.value = diveVal;
+        cloudMatGL.uniforms.uDensity.value = dens;
+        cloudMatGL.uniforms.uAperture.value = aper;
+        cloudMatGL.uniforms.uBreak.value = brk;
+        cRenderer.render(cScene, cCam);
+      };
+
+      const diveView = document.getElementById('dive-view'), dvImg = document.getElementById('dv-img'), dvVid = document.getElementById('dv-vid');
+      let diving = false, diveOpen = false, diveT = 0, diveDir = 0;
+      const fillDiveCard = (idx) => {
+        const p = POIS[idx], zh = window.MockLifeI18n.getLang() === 'zh';
+        document.getElementById('dv-cat').textContent = zh ? p.zhCat : p.enCat;
+        document.getElementById('dv-meta').textContent = p.meta;
+        document.getElementById('dv-title').textContent = zh ? p.zhName : p.enName;
+        document.getElementById('dv-desc').textContent = zh ? p.zhDesc : p.enDesc;
+        document.getElementById('dv-live').hidden = !p.video;
+        dvImg.src = p.full;
+        if (p.video) { dvVid.poster = p.full; dvVid.src = p.video; dvVid.hidden = false; dvVid.play().catch(() => {}); }
+        else { dvVid.pause(); dvVid.removeAttribute('src'); dvVid.hidden = true; }
+      };
+      const launchDive = (idx) => {
+        if (diving) return;
+        selectPoi(idx, true); fillDiveCard(idx);
+        diving = true; diveDir = 1; diveT = 0;
+        stage.classList.add('is-diving'); document.body.classList.add('is-diving'); cloudOverlay.classList.add('is-active');
+      };
+      const exitDive = () => {
+        if (!diveOpen && !diving) return;
+        diveDir = -1; diving = true; diveT = 0; cloudOverlay.classList.add('is-active');
+      };
+      document.getElementById('dv-back').addEventListener('click', exitDive);
+      document.getElementById('dv-cta').addEventListener('click', exitDive);
+      document.getElementById('dv-prev').addEventListener('click', () => { step(-1); fillDiveCard(focusIdx); });
+      document.getElementById('dv-next').addEventListener('click', () => { step(1); fillDiveCard(focusIdx); });
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && diveOpen) exitDive();
+        if (!diving && !diveOpen && e.key === 'ArrowLeft') step(-1);
+        if (!diving && !diveOpen && e.key === 'ArrowRight') step(1);
+      });
+      window.addEventListener('mocklife:langchange', () => { syncUI(); if (diveOpen) fillDiveCard(focusIdx); });
+      const stepCloud = (dt, now) => {
+        cloudMatGL.uniforms.uTime.value = now * 0.001;
+        if (!diving) return;
+        diveT += dt / (diveDir === 1 ? 1.48 : 0.92);
+        const t = Math.min(1, diveT);
+        if (diveDir === 1) {
+          if (t < 0.45) {
+            const k = t / 0.45;
+            cloudMatGL.uniforms.uDensity.value = Math.min(1, k * 1.15);
+            cloudMatGL.uniforms.uDive.value = k * 0.50;
+            cloudMatGL.uniforms.uAperture.value = 0.0;
+            cloudMatGL.uniforms.uBreak.value = k * 0.65;
+          } else if (t < 0.72) {
+            const k = (t - 0.45) / 0.27;
+            cloudMatGL.uniforms.uDensity.value = 1.0;
+            cloudMatGL.uniforms.uDive.value = 0.50 + k * 0.38;
+            cloudMatGL.uniforms.uBreak.value = 0.65 + Math.sin(k * Math.PI) * 0.35;
+            cloudMatGL.uniforms.uAperture.value = Math.max(0, (k - 0.32) * 0.32);
+            if (t >= 0.56 && !diveOpen) {
+              diveOpen = true; diveView.hidden = false;
+              requestAnimationFrame(() => diveView.classList.add('is-open'));
+              document.body.style.overflow = 'hidden';
+            }
+          } else {
+            const k = (t - 0.72) / 0.28;
+            cloudMatGL.uniforms.uAperture.value = 0.22 + k * 1.35;
+            cloudMatGL.uniforms.uDensity.value = (1 - k) * 0.96;
+            cloudMatGL.uniforms.uDive.value = 0.88 + k * 0.12;
+            cloudMatGL.uniforms.uBreak.value = (1 - k) * 0.55;
+          }
+          cRenderer.render(cScene, cCam);
+          if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); }
+        } else {
+          if (t >= 0.35 && diveOpen) {
+            dvVid.pause(); diveView.classList.remove('is-open');
+            stage.classList.remove('is-diving'); document.body.classList.remove('is-diving');
+            diveView.hidden = true; diveOpen = false; document.body.style.overflow = '';
+          }
+          const ec = 1 - Math.pow(1 - t, 3);
+          cloudMatGL.uniforms.uDive.value = 1 - t;
+          cloudMatGL.uniforms.uDensity.value = Math.sin(t * Math.PI) * 0.95;
+          cloudMatGL.uniforms.uAperture.value = 0.08 + ec * 1.0;
+          cloudMatGL.uniforms.uBreak.value = Math.sin(t * Math.PI) * 0.5;
+          cRenderer.render(cScene, cCam);
+          if (t >= 1) { diving = false; cloudOverlay.classList.remove('is-active'); document.body.classList.remove('is-diving'); }
+        }
+      };
+
+      document.getElementById('prev-btn').addEventListener('click', () => step(-1));
+      document.getElementById('next-btn').addEventListener('click', () => step(1));
+      document.getElementById('fly-cta').addEventListener('click', () => launchDive(focusIdx));
+
+      const bindDrag = (el, lonScale) => {
+        el.addEventListener('pointerdown', (e) => {
+          if (diving || diveOpen || e.target.closest('.h-dot, button')) return;
+          dragging = true; startX = lastX = e.clientX; moved = 0; dragDX = 0; el.classList.add('is-dragging');
+          try { el.setPointerCapture?.(e.pointerId); } catch (_) {}
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx); dragDX = e.clientX - startX;
+          targetLon -= dx * lonScale; curLon = targetLon; layoutCards();
+        });
+        const end = (e) => {
+          if (!dragging) return; dragging = false; el.classList.remove('is-dragging');
+          try { el.releasePointerCapture?.(e.pointerId); } catch (_) {}
+          const d = dragDX; dragDX = 0;
+          if (moved > 28) step(d < 0 ? 1 : -1); else layoutCards();
+        };
+        el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+      };
+      bindDrag(ribbon, 0.24); bindDrag(box, 0.28);
+      stage.addEventListener('pointerenter', () => { hoverPaused = true; });
+      stage.addEventListener('pointerleave', () => { hoverPaused = false; });
+
+      let dims = earth.resize(box);
+      const onResize = () => { dims = earth.resize(box); layoutCards(); };
+      window.addEventListener('resize', onResize, { passive: true });
+      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+      syncUI();
+
+      let prev = performance.now();
+      const tick = (now) => {
+        requestAnimationFrame(tick);
+        if (!visible && !diving) return;
+        const dt = Math.min(0.05, (now - prev) / 1000); prev = now;
+        stepCloud(dt, now);
+        if (!dragging && !diving && !diveOpen) {
+          curLon += (targetLon - curLon) * Math.min(1, dt * 6.5);
+          curLat += (targetLat - curLat) * Math.min(1, dt * 6.5);
+          if (autoTour && !hoverPaused) {
+            const dur = POIS[focusIdx].video ? 9.2 : 6.6;
+            tourElapsed += dt;
+            if (cProg) cProg.style.transform = `scaleX(${Math.min(1, tourElapsed / dur).toFixed(3)})`;
+            if (tourElapsed >= dur) step(1);
+          }
+        }
+        earth.setView(curLon, curLat, dt);
+
+        const p = POIS[focusIdx];
+        const stH = stage.clientHeight || 744;
+        const ap = earth.project(p.lat, p.lon, dims.bw, dims.bh);
+        const visAct = ap.dV > 0.10;
+        actDot.style.left = `${ap.x.toFixed(1)}px`; actDot.style.top = `${ap.y.toFixed(1)}px`;
+        actDot.style.opacity = visAct ? '1' : '0';
+        dots.forEach((d) => {
+          const dp = POIS[d.idx];
+          const pp = earth.project(dp.lat, dp.lon, dims.bw, dims.bh);
+          const f = Math.max(0, Math.min(1, (pp.dV - 0.08) / 0.20));
+          d.el.style.left = `${pp.x.toFixed(1)}px`; d.el.style.top = `${pp.y.toFixed(1)}px`;
+          d.el.style.opacity = (d.idx === focusIdx ? 0 : f * 0.82).toFixed(2);
+          d.el.style.pointerEvents = f > 0.2 && d.idx !== focusIdx ? 'auto' : 'none';
+        });
+
+        const sy = stH - dims.bh + ap.y;
+        const ctaR = document.getElementById('fly-cta').getBoundingClientRect();
+        const stR = stage.getBoundingClientRect();
+        const targetY = Math.min(stH - dims.bh - 20, (ctaR.bottom - stR.top) + 6);
+        if (visAct && !diving && !diveOpen && sy > targetY + 10) {
+          tetherLine.setAttribute('d', `M${ap.x.toFixed(1)},${sy.toFixed(1)} L${ap.x.toFixed(1)},${targetY.toFixed(1)}`);
+          beamGlow.style.left = `${ap.x.toFixed(1)}px`;
+          beamGlow.style.opacity = '0.72';
+        } else {
+          tetherLine.setAttribute('d', '');
+          beamGlow.style.opacity = '0';
+        }
+      };
+      requestAnimationFrame(tick);
+    })();
+
+
+    (function initBeta() {
+      const ua = navigator.userAgent || '';
+      let mode = 'apply', selectedPlatform = /Android/i.test(ua) ? 'android' : 'ios', isPartnerMode = false, lastState = null;
+      const bApply = document.getElementById('bmode-apply'), bRedeem = document.getElementById('bmode-redeem');
+      const applyRow = document.getElementById('apply-row'), redeemRow = document.getElementById('redeem-row');
+      const orgWrap = document.getElementById('org-wrap'), partnerToggle = document.getElementById('partner-toggle');
+      const emailInput = document.getElementById('waitlist-email'), codeInput = document.getElementById('invite-code-input');
+      const redeemBtn = document.getElementById('redeem-btn'), statusEl = document.getElementById('waitlist-status');
+      const syncMode = () => {
+        bApply.setAttribute('aria-pressed', mode === 'apply' ? 'true' : 'false');
+        bRedeem.setAttribute('aria-pressed', mode === 'redeem' ? 'true' : 'false');
+        applyRow.hidden = mode !== 'apply'; redeemRow.hidden = mode !== 'redeem';
+        if (orgWrap) orgWrap.hidden = mode !== 'apply' || !isPartnerMode;
+      };
+      bApply.addEventListener('click', () => { mode = 'apply'; lastState = null; statusEl.textContent = ''; syncMode(); });
+      bRedeem.addEventListener('click', () => { mode = 'redeem'; lastState = null; statusEl.textContent = ''; syncMode(); codeInput?.focus(); });
+      const platformBtns = Array.from(document.querySelectorAll('[data-platform]'));
+      const syncPlatforms = () => platformBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.platform === selectedPlatform ? 'true' : 'false'));
+      platformBtns.forEach((b) => b.addEventListener('click', () => { selectedPlatform = b.dataset.platform; syncPlatforms(); }));
+      syncPlatforms();
+      const renderMsg = () => {
+        const b = window.MockLifeI18n.getDict().beta;
+        partnerToggle.textContent = isPartnerMode ? b.partnerOpen : b.partnerClosed;
+        if (!lastState) { statusEl.textContent = ''; return; }
+        statusEl.classList.toggle('is-error', lastState.err);
+        statusEl.textContent = lastState.msg(b);
+      };
+      window.addEventListener('mocklife:langchange', renderMsg);
+      partnerToggle.addEventListener('click', () => { isPartnerMode = !isPartnerMode; mode = 'apply'; syncMode(); renderMsg(); });
+      if (/MicroMessenger/i.test(ua)) document.getElementById('wechat-notice')?.classList.add('is-visible');
+      redeemBtn.addEventListener('click', () => {
+        const code = (codeInput.value || '').trim().toUpperCase();
+        if (code.length < 4) { lastState = { err: true, msg: (b) => b.errCode }; renderMsg(); codeInput.focus(); return; }
+        lastState = { err: false, msg: (b) => b.okCodePreview(code) }; renderMsg();
+      });
+      document.getElementById('waitlist-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (mode === 'redeem') { redeemBtn.click(); return; }
+        const email = (emailInput.value || '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { lastState = { err: true, msg: (b) => b.errEmail }; renderMsg(); emailInput.focus(); return; }
+        lastState = { err: false, msg: (b) => b.okPreview(email, selectedPlatform === 'ios' ? 'iOS TestFlight' : 'Android APK') };
+        renderMsg();
+      });
+    })();
+
+  </script>
+</body>
+</html>
