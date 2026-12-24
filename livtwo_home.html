@@ -1331,10 +1331,7 @@
       .v32-stage { height: 656px; min-height: 580px; }
       .v32-earth-front { height: 174px; }
       .v32-hud { top: 12px; left: 14px; right: 14px; flex-direction: column; gap: 8px; }
-      .v32-right-hud { order: -1; align-items: flex-start; width: 100%; }
-      .v32-mode { display: none; }
-      .v32-chips { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; padding-bottom: 2px; scrollbar-width: none; }
-      .v32-chips::-webkit-scrollbar { display: none; }
+      .v32-right-hud { display: none; }
       .v32-cap h2 { font-size: 25px; }
       .v32-cap p { display: none; }
       .v32-cap-acts { margin-top: 7px; }
@@ -1528,7 +1525,7 @@
       </div>
     </section>
     <section class="v32-stage" id="globe-stage">
-      <div class="v32-bg" id="bg-film" role="button" tabindex="0" aria-label="点击进入当前场景">
+      <div class="v32-bg" id="bg-film" role="button" tabindex="0" aria-label="点击预览当前场景大图">
         <div class="v32-layer" id="bg-a"><img id="bg-a-img" alt="" decoding="async"><video id="bg-a-vid" muted loop playsinline preload="none"></video></div>
         <div class="v32-layer" id="bg-b" style="opacity:0;"><img id="bg-b-img" alt="" decoding="async"><video id="bg-b-vid" muted loop playsinline preload="none"></video></div>
         <div class="v32c-veil" aria-hidden="true"></div>
@@ -1541,21 +1538,19 @@
           <h2 id="gf-title">多洛米蒂峰林</h2>
           <p id="gf-desc">沿白云石峭壁下的阳光盘山路破风骑行。</p>
           <div class="v32-cap-acts">
-            <button type="button" class="v32-cta" id="fly-cta">穿云进入 ↗</button>
             <button type="button" class="v32-arrow" id="prev-btn" aria-label="上一个地点">←</button>
             <button type="button" class="v32-arrow" id="next-btn" aria-label="下一个地点">→</button>
           </div>
         </div>
         <div class="v32-right-hud">
           <span class="v32-mode" id="gf-mode-tag">LivTwo · 36 处真实坐标</span>
-          <div class="v32-chips" id="quick-chips"></div>
         </div>
       </div>
       <div class="v32-earth-front" id="globe-box">
         <canvas id="globe-gl" aria-label="Rotatable semi-flat Earth in foreground"></canvas>
         <div class="v32-pins" id="ss-pins"></div>
       </div>
-      <div class="v32-drag-cue">拖动真实地球旋转切景 · 点光点或后方画面穿云飞入</div>
+      <div class="v32-drag-cue" id="drag-cue">拖动真实地球旋转切景 · 点击画面预览大图</div>
     </section>
     <section class="sec-pad" id="people" aria-labelledby="ppl-h2">
       <div class="container">
@@ -1780,6 +1775,7 @@
       const apply = (lang) => {
         const d = DICT[lang];
         document.documentElement.lang = d.htmlLang; document.documentElement.dataset.lang = lang;
+        document.title = lang === 'zh' ? 'LivTwo · 真实地球体验' : 'LivTwo · Real Earth Experience';
         document.querySelectorAll('[data-i18n]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n')); if (typeof v === 'string') el.textContent = v; });
         document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-html')); if (typeof v === 'string') el.innerHTML = v; });
         document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const v = resolvePath(d, el.getAttribute('data-i18n-placeholder')); if (typeof v === 'string') el.setAttribute('placeholder', v); });
@@ -2185,22 +2181,16 @@
         return { resize, project, setView, setAccent };
       }
 
-      function makeChips(container, ids, onPick, gold) {
-        const btns = [];
-        ids.forEach((id) => {
-          const idx = POIS.findIndex(p => p.id === id);
-          if (idx < 0) return;
-          const p = POIS[idx];
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = 'v32-chip' + (gold ? ' is-gold' : '');
-          const short = p.id === 'dolomites' ? '多洛米蒂' : p.id === 'everest' ? '珠峰' : p.id === 'orcas' ? '虎鲸峡湾' : p.id === 'coop' ? '雪脊结组' : p.id === 'fuji' ? '富士山' : p.zhName.slice(0, 4);
-          b.innerHTML = (p.video ? '<span class="cdot"></span>' : '') + short;
-          b.addEventListener('click', (e) => { e.stopPropagation(); onPick(idx); });
-          container.appendChild(b);
-          btns.push({ idx, b });
-        });
-        return (activeIdx) => btns.forEach(({ idx, b }) => b.classList.toggle('is-active', idx === activeIdx));
+      const PIN_SHORT_ZH = { everest: '珠峰', orcas: '虎鲸峡湾', dolomites: '多洛米蒂', coop: '雪脊结组', fuji: '富士山' };
+      const PIN_SHORT_EN = {
+        dolomites: 'Dolomites', matterhorn: 'Matterhorn', venice: 'Venice', everest: 'Everest',
+        orcas: 'Orcas', lofoten: 'Lofoten', coop: 'Co-Climb', fuji: 'Mt. Fuji', kyoto: 'Kyoto',
+        yosemite: 'Yosemite', horseshoe: 'Horseshoe', maldives: 'Maldives', petra: 'Petra',
+        dunhuang: 'Dunhuang', shenzhen: 'Shenzhen', roraima: 'Roraima', kilimanjaro: 'Kilimanjaro'
+      };
+      function pinShortLabel(p, zh) {
+        if (zh) return PIN_SHORT_ZH[p.id] || p.zhName.slice(0, 5);
+        return PIN_SHORT_EN[p.id] || p.enName.split(' ')[0];
       }
 
       function skyGlowColor(p) {
@@ -2212,13 +2202,13 @@
 
       // Reusable pointer-drag + inertia + click-vs-drag controller on the foreground Earth!
       function attachFrontEarthControls(box, pinLayer, earth, isGold, getFocus, onRotateFocus, onPinFly, onSpin) {
+        const initZh = window.LivTwoI18n.getLang() === 'zh';
         const pins = CURATED.map((poiIdx) => {
           const p = POIS[poiIdx];
           const wrap = document.createElement('div'); wrap.className = 'v32-pin';
           const dot = document.createElement('div'); dot.className = 'v32-pin-dot';
           const lbl = document.createElement('div'); lbl.className = 'v32-pin-lbl' + (isGold ? ' is-gold' : '');
-          const short = p.id === 'everest' ? '珠峰' : p.id === 'orcas' ? '虎鲸峡湾' : p.id === 'dolomites' ? '多洛米蒂' : p.id === 'coop' ? '雪脊结组' : p.id === 'fuji' ? '富士山' : p.zhName.slice(0, 5);
-          lbl.textContent = short;
+          lbl.textContent = pinShortLabel(p, initZh);
           lbl.addEventListener('click', (e) => { e.stopPropagation(); if (totalMove < 7) onPinFly(poiIdx); });
           dot.addEventListener('click', (e) => { e.stopPropagation(); if (totalMove < 7) onPinFly(poiIdx); });
           wrap.appendChild(lbl); wrap.appendChild(dot);
@@ -2282,7 +2272,10 @@
             pin.lbl.style.pointerEvents = (vis > 0.22 || isAct) ? 'auto' : 'none';
           });
         };
-        return { isDragging: () => dragging, updatePins };
+        const updatePinLang = (zh) => {
+          pins.forEach((pin) => { pin.lbl.textContent = pinShortLabel(POIS[pin.poiIdx], zh); });
+        };
+        return { isDragging: () => dragging, updatePins, updatePinLang };
       }
 
     (function initV32() {
@@ -2300,10 +2293,6 @@
       let focusIdx = Math.max(0, POIS.findIndex(p => p.id === 'orcas'));
       let curLon = POIS[focusIdx].lon, targetLon = curLon, curLat = POIS[focusIdx].lat, targetLat = curLat;
       let velLon = 0, velLat = 0, useA = true, tok = 0, visible = true, lastDir = 1, activeAnim = null;
-
-      const syncChips = makeChips(document.getElementById('quick-chips'), ['dolomites', 'everest', 'orcas', 'coop', 'fuji'], (idx) => {
-        if (idx === focusIdx) launchDive(idx); else selectPoi(idx);
-      }, false);
 
       const MOB_OBJ_POS = {
         dolomites: '46% 58%', everest: '68% 30%', orcas: '58% 34%', coop: '68% 18%',
@@ -2352,15 +2341,19 @@
       const syncUI = (dir = 1) => {
         const p = POIS[focusIdx], zh = window.LivTwoI18n.getLang() === 'zh';
         const _mt = document.getElementById('gf-mode-tag'); if (_mt) _mt.textContent = zh ? 'LivTwo · 36 处真实坐标' : 'LivTwo · 36 Real Coordinates';
+        const _dc = document.getElementById('drag-cue'); if (_dc) _dc.textContent = zh ? '拖动真实地球旋转切景 · 点击画面预览大图' : 'Drag real Earth to rotate · Tap scene to preview';
+        const _bg = document.getElementById('bg-film'); if (_bg) _bg.setAttribute('aria-label', zh ? '点击预览当前场景大图' : 'Tap to preview current scene');
+        const _pb = document.getElementById('prev-btn'); if (_pb) _pb.setAttribute('aria-label', zh ? '上一个地点' : 'Previous destination');
+        const _nb = document.getElementById('next-btn'); if (_nb) _nb.setAttribute('aria-label', zh ? '下一个地点' : 'Next destination');
         document.getElementById('gf-idx').textContent = `${String(focusIdx + 1).padStart(2, '0')} / ${String(POIS.length).padStart(2, '0')}`;
         document.getElementById('gf-cat').textContent = zh ? p.zhCat : p.enCat;
-        document.getElementById('gf-live').hidden = !p.video;
+        const _lv = document.getElementById('gf-live'); _lv.textContent = zh ? '1080P 实景' : '1080P FILM'; _lv.hidden = !p.video;
         document.getElementById('gf-coords').textContent = p.meta;
         const h2 = document.getElementById('gf-title');
         h2.style.transform = `translateY(${dir >= 0 ? '8px' : '-8px'})`; h2.style.opacity = '0.5';
         setTimeout(() => { h2.textContent = zh ? p.zhName : p.enName; h2.style.transform = 'translateY(0)'; h2.style.opacity = '1'; }, 90);
         document.getElementById('gf-desc').textContent = zh ? p.zhDesc : p.enDesc;
-        syncChips(focusIdx);
+        if (typeof ctrl !== 'undefined') ctrl.updatePinLang(zh);
 
         const sky = skyGlowColor(p);
         earth.setAccent('#5aaeff');
@@ -2555,7 +2548,6 @@
         launchDive(idx);
         setTimeout(() => { window.__v32Diving = false; }, 900);
       };
-      document.getElementById('fly-cta').addEventListener('click', (e) => { e.stopPropagation(); fly(focusIdx); });
       document.getElementById('prev-btn').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
       document.getElementById('next-btn').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
       bgFilm.addEventListener('click', () => { if (!diving && !diveOpen) fly(focusIdx); });
