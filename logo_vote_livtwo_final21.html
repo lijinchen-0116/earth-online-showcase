@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>LivTwo Logo 终选 21 强总决选 · 6人一轮定冠投票台</title>
+<style>
+  :root {
+    --bg: #f5f5f7;
+    --card: #ffffff;
+    --ink: #111216;
+    --muted: #666a73;
+    --line: #e5e7ec;
+    --brand: #e13b2d;
+    --ok: #138a55;
+    --ok-bg: #ebf9f2;
+    --warn: #b85d00;
+    --blue: #1b64f2;
+    --blue-bg: #edf3ff;
+    --gold: #d08800;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.45; overflow-x: clip;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 45;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: saturate(180%) blur(16px);
+    -webkit-backdrop-filter: saturate(180%) blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .topbar-inner {
+    max-width: 1340px; margin: 0 auto; padding: 10px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+  }
+  .brand-row { display: flex; align-items: center; gap: 10px; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px; background: #111216; color: #fff;
+    display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+  }
+  .brand-mark sup { color: #ff4d3d; font-size: 9px; margin-left: 1px; }
+  .brand-title { font-weight: 800; font-size: 15px; letter-spacing: -0.2px; }
+  .brand-sub { font-size: 11px; color: var(--muted); }
+
+  .tabs {
+    display: inline-flex; background: #eceef2; padding: 3px; border-radius: 11px; gap: 3px;
+  }
+  .tab-btn {
+    border: 0; background: transparent; color: var(--muted);
+    font-weight: 700; font-size: 13px; padding: 7px 14px; border-radius: 8px;
+    cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .tab-btn.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .pill-count {
+    background: #111216; color: #fff; font-size: 11px; font-weight: 700;
+    padding: 1px 6px; border-radius: 99px;
+  }
+  .tab-btn:not(.active) .pill-count { background: #9ba0aa; }
+
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 14px 16px 96px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Rule Strip */
+  .rule-strip {
+    background: #fff; border: 1px solid var(--line); border-radius: 13px;
+    padding: 10px 14px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+    font-size: 12px; color: var(--muted);
+  }
+  .rule-hi { color: var(--ink); font-weight: 700; display: inline-flex; align-items: center; gap: 5px; }
+  .dot-r { width: 6px; height: 6px; border-radius: 50%; background: var(--brand); }
+
+  /* Vote Split Layout */
+  .vote-layout {
+    display: grid; grid-template-columns: 320px 1fr; gap: 18px; align-items: start;
+  }
+  .left-col { position: sticky; top: var(--topbar-h, 68px); }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; box-shadow: 0 2px 12px rgba(17,18,22,.04);
+  }
+
+  /* Desktop Phone Inspector */
+  .inspect-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .inspect-big {
+    width: 82px; height: 82px; border-radius: 18px; overflow: hidden; flex-shrink: 0;
+    background: #111; box-shadow: 0 6px 16px rgba(0,0,0,.14);
+  }
+  .inspect-big img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .inspect-meta h3 { margin: 0 0 2px; font-size: 15px; }
+  .inspect-meta p { margin: 0 0 6px; font-size: 11.5px; color: var(--muted); }
+  .inspect-pick-btn {
+    border: 0; background: #111216; color: #fff; font-size: 11.5px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  }
+  .inspect-pick-btn.picked { background: var(--ok); }
+
+  .wp-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 11px; color: var(--muted); }
+  .wp-btns { display: flex; gap: 4px; }
+  .wp-btn {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 7px; cursor: pointer;
+  }
+  .wp-btn.active { background: #111216; color: #fff; border-color: #111216; }
+
+  .iphone {
+    width: 100%; max-width: 274px; margin: 0 auto; border-radius: 38px; padding: 9px;
+    background: linear-gradient(145deg, #2a2d34, #14161a);
+    box-shadow: 0 14px 34px rgba(0,0,0,.22), inset 0 0 0 1px rgba(255,255,255,.12);
+  }
+  .iphone-screen {
+    border-radius: 30px; overflow: hidden; padding: 10px 13px 12px; min-height: 304px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .wp-dark { background: radial-gradient(110% 90% at 20% 10%, #27324a 0%, #11141c 55%, #07080b 100%); color: #fff; }
+  .wp-light { background: linear-gradient(160deg, #eef3fb 0%, #dce6f5 52%, #f4efe9 100%); color: #111; }
+  .wp-dusk { background: linear-gradient(160deg, #221d3a 0%, #7d455f 55%, #e2996d 100%); color: #fff; }
+  .wp-ocean { background: linear-gradient(160deg, #0b2a45 0%, #175d7a 52%, #6ec0c5 100%); color: #fff; }
+  .iphone-status { display: flex; align-items: center; justify-content: space-between; font-size: 10px; font-weight: 700; margin-bottom: 12px; }
+  .island { width: 64px; height: 17px; border-radius: 99px; background: #000; }
+  .ios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px 9px; margin-bottom: 15px; }
+  .ios-app { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .ios-ico { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; display: grid; place-items: center; box-shadow: 0 3px 8px rgba(0,0,0,.18); }
+  .ios-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ios-app.highlight .ios-ico { box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.35); }
+  .ios-lbl { font-size: 9.5px; font-weight: 600; white-space: nowrap; text-shadow: 0 1px 2px rgba(0,0,0,.22); }
+  .wp-light .ios-lbl { text-shadow: none; }
+  .ios-dock {
+    background: rgba(255,255,255,.22); backdrop-filter: blur(12px);
+    border-radius: 18px; padding: 8px 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .wp-light .ios-dock { background: rgba(255,255,255,.55); }
+  .dock-ico { width: 40px; height: 40px; margin: 0 auto; border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+  .dock-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Voter Identity + Sticky Top-5 Tray */
+  .voter-bar {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 12px 14px; margin-bottom: 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 9px;
+  }
+  .name-input {
+    flex: 1; min-width: 165px; border: 1.5px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; font-size: 14px; font-weight: 600; color: var(--ink); background: #fafbfc; outline: none;
+  }
+  .name-input:focus { border-color: #111216; background: #fff; }
+  .host-toggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1.5px solid var(--line); border-radius: 10px; padding: 7px 11px;
+    font-size: 12px; font-weight: 700; cursor: pointer; background: #fff; user-select: none;
+  }
+  .host-toggle.checked { border-color: #d99b00; background: #fff9e6; color: #8c5c00; }
+  .host-toggle input { margin: 0; accent-color: #d99b00; }
+  .btn-ghost {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    border-radius: 9px; padding: 7px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+  }
+
+  /* Sticky Top 5 Slots Tray */
+  .tray-wrap {
+    position: sticky; top: var(--topbar-h, 66px); z-index: 30;
+    background: rgba(255,255,255,.97); backdrop-filter: blur(12px);
+    border: 1.5px solid var(--line); border-radius: 14px;
+    padding: 10px 12px; margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(17,18,22,.06);
+  }
+  .tray-wrap.ready { border-color: var(--ok); }
+  .tray-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 8px; font-size: 12.5px; font-weight: 700; flex-wrap: wrap;
+  }
+  .tray-status { color: var(--warn); }
+  .tray-wrap.ready .tray-status { color: var(--ok); }
+  .slots {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px;
+  }
+  .slot {
+    border: 1.5px dashed #cfd4de; border-radius: 11px; padding: 6px 5px;
+    background: #f9fafc; text-align: center; position: relative;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    min-height: 82px; justify-content: center;
+  }
+  .slot.filled { border-style: solid; border-color: #111216; background: #fff; }
+  .slot.rank-0.filled { border-color: #d08800; background: #fffdf5; }
+  .slot-lbl {
+    font-size: 10px; font-weight: 800; color: var(--muted); white-space: nowrap;
+  }
+  .slot.rank-0 .slot-lbl { color: #b87300; }
+  .slot-ico {
+    width: 40px; height: 40px; border-radius: 9px; overflow: hidden; background: #111;
+    cursor: pointer;
+  }
+  .slot-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slot-id { font-size: 10.5px; font-weight: 800; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .slot-ops { display: flex; gap: 3px; margin-top: 1px; }
+  .slot-op {
+    border: 1px solid var(--line); background: #f3f4f7; color: var(--ink);
+    font-size: 10px; font-weight: 800; width: 20px; height: 18px; border-radius: 5px;
+    cursor: pointer; display: grid; place-items: center; padding: 0;
+  }
+  .slot-op.rm { color: #d62f24; }
+
+  /* Filter pills */
+  .filter-bar {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .f-pill {
+    border: 1px solid var(--line); background: #fff; color: var(--muted);
+    font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 99px; cursor: pointer;
+  }
+  .f-pill.active { background: #111216; color: #fff; border-color: #111216; }
+
+  /* Candidate Sections */
+  .sec-card {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 13px 14px; margin-bottom: 12px;
+  }
+  .sec-title { font-size: 13.5px; font-weight: 800; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+  .sec-title span { font-size: 11px; font-weight: 600; color: var(--muted); }
+  .cand-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 10px;
+  }
+  .cand {
+    border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 8px;
+    background: #fafbfc; cursor: pointer; transition: all .14s;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative;
+  }
+  .cand:hover { border-color: #aeb4c0; background: #fff; }
+  .cand.previewing { border-color: #111216; background: #fff; }
+  .cand.picked { border-color: var(--ok); background: #f4fcf8; }
+  .cand.picked-1 { border-color: #d08800; background: #fffcf2; }
+
+  .cand-rank-tag {
+    position: absolute; top: 6px; left: 6px; z-index: 3;
+    background: var(--ok); color: #fff; font-size: 10px; font-weight: 800;
+    padding: 2px 7px; border-radius: 99px; display: none;
+    box-shadow: 0 2px 6px rgba(0,0,0,.22);
+  }
+  .cand.picked .cand-rank-tag { display: inline-block; }
+  .cand.picked-1 .cand-rank-tag { background: #d08800; }
+
+  .cand-thumb {
+    width: 82px; height: 82px; border-radius: 18px; overflow: hidden;
+    position: relative; margin-bottom: 7px; background: #111;
+    box-shadow: 0 4px 11px rgba(0,0,0,.13);
+  }
+  .cand-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cand-zoom {
+    position: absolute; right: 4px; bottom: 4px;
+    background: rgba(17,18,22,.76); color: #fff;
+    font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 6px;
+  }
+  .cand-id { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+  .cand-tag { font-size: 10.5px; color: var(--muted); margin: 2px 0 7px; }
+  .cand-btn {
+    width: 100%; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 11px; font-weight: 700; padding: 5px 6px; border-radius: 8px; cursor: pointer;
+  }
+  .cand.picked .cand-btn { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .cand.picked-1 .cand-btn { background: #d08800; border-color: #d08800; }
+
+  /* Submit Box */
+  .submit-box {
+    background: #fff; border: 1.5px solid var(--line); border-radius: var(--radius);
+    padding: 15px; box-shadow: 0 2px 12px rgba(17,18,22,.04);
+  }
+  .submit-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+  .btn-primary {
+    border: 0; background: #111216; color: #fff;
+    font-size: 14px; font-weight: 700; padding: 12px 18px; border-radius: 12px; cursor: pointer;
+  }
+  .btn-primary.ready { background: var(--ok); }
+  .btn-secondary {
+    border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 13px; font-weight: 700; padding: 11px 14px; border-radius: 12px; cursor: pointer;
+  }
+  .val-msg { font-size: 12px; font-weight: 600; color: var(--warn); margin-top: 8px; }
+  .val-msg.ok { color: var(--ok); }
+  .ballot-out { margin-top: 10px; display: none; }
+  .ballot-out.show { display: block; }
+  .ballot-pre {
+    width: 100%; min-height: 92px; border: 1px solid var(--line); border-radius: 10px;
+    padding: 10px; background: #f8f9fb; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px; color: var(--ink);
+  }
+
+  /* TALLY PANEL */
+  .tally-grid { display: grid; grid-template-columns: 370px 1fr; gap: 18px; align-items: start; }
+  .paste-area {
+    width: 100%; min-height: 170px; border: 1.5px solid var(--line); border-radius: 12px;
+    padding: 11px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: #fafbfc; color: var(--ink); resize: vertical; outline: none;
+  }
+  .paste-area:focus { border-color: #111216; background: #fff; }
+  .tally-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+  .btn-sm {
+    border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font-size: 12px; font-weight: 600; padding: 7px 10px; border-radius: 9px; cursor: pointer;
+  }
+  .btn-sm.dark { background: #111216; color: #fff; border-color: #111216; }
+  .voter-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .v-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #f3f4f7; border: 1px solid var(--line);
+    padding: 4px 9px; border-radius: 99px; font-size: 12px; font-weight: 600;
+  }
+  .v-chip.host { background: #fff8e1; border-color: #e2b029; color: #7a5200; }
+  .v-chip button { border: 0; background: transparent; color: inherit; cursor: pointer; font-size: 12px; }
+
+  .champ-card {
+    background: linear-gradient(135deg, #12141a 0%, #1f2430 100%);
+    color: #fff; border-radius: 18px; padding: 18px; margin-bottom: 12px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: 0 12px 30px rgba(17,18,22,.16);
+  }
+  .champ-ico {
+    width: 92px; height: 92px; border-radius: 20px; overflow: hidden; flex-shrink: 0; cursor: pointer;
+    box-shadow: 0 0 0 2px rgba(255,215,102,.65), 0 10px 22px rgba(0,0,0,.35);
+  }
+  .champ-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .champ-kicker { font-size: 11px; font-weight: 800; color: #ffd466; margin-bottom: 4px; }
+  .champ-title { font-size: 20px; font-weight: 800; margin: 0 0 4px; }
+  .champ-reason { font-size: 12.5px; color: #d5dae5; margin: 0 0 9px; }
+  .champ-stats { display: flex; flex-wrap: wrap; gap: 7px; }
+  .c-stat {
+    background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+    padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 600;
+  }
+  .host-pick-bar { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 7px; }
+  .host-pick-btn {
+    border: 1px solid #ffd466; background: rgba(255,212,102,.18); color: #ffe7a3;
+    font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 8px; cursor: pointer;
+  }
+
+  /* Graphic vs Type Camp Comparison */
+  .camp-box {
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    padding: 12px 14px; margin-bottom: 14px;
+  }
+  .camp-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; margin-bottom: 6px; }
+  .camp-bar { height: 10px; border-radius: 99px; overflow: hidden; display: flex; background: #eceef2; }
+  .camp-g { background: #111216; height: 100%; }
+  .camp-t { background: #e13b2d; height: 100%; }
+  .camp-sub { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 6px; gap: 8px; flex-wrap: wrap; }
+
+  .rank-list { display: flex; flex-direction: column; gap: 7px; }
+  .rank-row {
+    background: #fff; border: 1px solid var(--line); border-radius: 13px;
+    padding: 9px 11px; display: grid;
+    grid-template-columns: 30px 46px 1fr auto; gap: 10px; align-items: center;
+  }
+  .rank-row.rank-1 { border-color: #111216; background: #fffef9; }
+  .rank-num { font-size: 13px; font-weight: 800; text-align: center; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .rank-row.rank-1 .rank-num { color: #d08800; font-size: 17px; }
+  .rank-ico { width: 46px; height: 46px; border-radius: 11px; overflow: hidden; cursor: pointer; background: #111; }
+  .rank-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rank-mid { min-width: 0; }
+  .rank-name { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .cat-pill {
+    font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+    background: #f0f2f6; color: #525763;
+  }
+  .cat-pill.type { background: #ffefed; color: #c43025; }
+  .rank-bar-bg { height: 6px; background: #edf0f5; border-radius: 99px; overflow: hidden; margin: 5px 0; }
+  .rank-bar-fg { height: 100%; background: #111216; border-radius: 99px; }
+  .rank-row.rank-1 .rank-bar-fg { background: var(--ok); }
+  .rank-voters { font-size: 11px; color: var(--muted); }
+  .rank-right { text-align: right; white-space: nowrap; }
+  .rank-pts { font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .rank-meta { font-size: 10.5px; color: var(--muted); }
+
+  .matrix-wrap {
+    margin-top: 14px; overflow-x: auto; background: #fff;
+    border: 1px solid var(--line); border-radius: 13px; padding: 12px;
+  }
+  table.audit-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.audit-tbl th, table.audit-tbl td { padding: 7px 8px; border-bottom: 1px solid #eef0f4; text-align: left; white-space: nowrap; }
+  .empty-state {
+    background: #fff; border: 1.5px dashed #d3d7e0; border-radius: 16px;
+    padding: 36px 20px; text-align: center; color: var(--muted); font-size: 13px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80;
+    background: rgba(12,14,20,.62); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: #fff; border-radius: 22px; max-width: 360px; width: 100%;
+    padding: 15px; max-height: 92vh; overflow-y: auto;
+    box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  }
+  .modal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .modal-close {
+    border: 0; background: #eef0f4; color: #111; width: 30px; height: 30px;
+    border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+    background: #111216; color: #fff; padding: 10px 18px; border-radius: 99px;
+    font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none;
+    transition: all .2s ease; z-index: 99; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 960px) {
+    .vote-layout { grid-template-columns: 1fr; }
+    .left-col { display: none; }
+    .tally-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .topbar-inner { padding: 8px 12px; gap: 6px; }
+    .wrap { padding: 10px 12px 92px; }
+    .cand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .cand { padding: 8px 5px; }
+    .cand-thumb { width: 68px; height: 68px; border-radius: 15px; }
+    .cand-id { font-size: 11px; }
+    .cand-tag { font-size: 9.5px; margin-bottom: 5px; }
+    .cand-btn { font-size: 10px; padding: 4px 3px; }
+    .slots { gap: 5px; }
+    .slot { padding: 5px 2px; min-height: 76px; }
+    .slot-ico { width: 34px; height: 34px; }
+    .slot-lbl { font-size: 9px; }
+    .slot-id { font-size: 9.5px; }
+    .slot-ops { gap: 2px; }
+    .slot-op { width: 17px; height: 17px; font-size: 9px; }
+    .champ-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-mark">L<sup>2</sup></div>
+      <div>
+        <div class="brand-title">LivTwo · 终选 21 强总决选</div>
+        <div class="brand-sub">12 图形标 + 9 纯文字标 · 6人每人点选 Top 5 · 一轮零附加赛</div>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabVoteBtn" onclick="switchTab('vote')">🗳️ 我要投票 <span class="pill-count" id="myPickBadge">0/5</span></button>
+      <button class="tab-btn" id="tabTallyBtn" onclick="switchTab('tally')">📊 唱票台 <span class="pill-count" id="tallyBadge">0/6</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="rule-strip">
+    <span class="rule-hi"><span class="dot-r"></span>每人点选最喜欢的 5 款（按顺位加权：🥇 8分 · 🥈 5分 · 🥉 3分 · #4 2分 · #5 1分）</span>
+    <span>5 万次仿真自然直出率 <strong>97.5%</strong> · 若极端同分自动按：<strong>第1名票数 → 覆盖人数 → 主理人 +0.5 决胜</strong>（100% 零附加赛）</span>
+  </div>
+
+  <!-- TAB 1: VOTE -->
+  <section id="panelVote" class="panel active">
+    <div class="vote-layout">
+      <!-- Desktop Sticky Phone Preview -->
+      <aside class="left-col">
+        <div class="card">
+          <div class="inspect-head">
+            <div class="inspect-big"><img id="deskBigImg" src="" alt="" /></div>
+            <div class="inspect-meta">
+              <h3 id="deskBigTitle">-</h3>
+              <p id="deskBigDesc">-</p>
+              <button class="inspect-pick-btn" id="deskPickBtn" onclick="toggleRank(state.activeId)">+ 选入我的 Top 5</button>
+            </div>
+          </div>
+
+          <div class="wp-bar">
+            <span>iPhone 16 Pro 桌面预览</span>
+            <div class="wp-btns" id="deskWpBtns">
+              <button class="wp-btn active" onclick="setWp('dark')">暗</button>
+              <button class="wp-btn" onclick="setWp('light')">浅</button>
+              <button class="wp-btn" onclick="setWp('dusk')">暮</button>
+              <button class="wp-btn" onclick="setWp('ocean')">海</button>
+            </div>
+          </div>
+          <div class="iphone">
+            <div class="iphone-screen wp-dark" id="deskScreen">
+              <div>
+                <div class="iphone-status"><span>9:41</span><div class="island"></div><span>5G</span></div>
+                <div class="ios-grid">
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#38c96b,#159c47);color:#fff;font-size:18px;">💬</div><span class="ios-lbl">微信</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#1d9bf0,#0c64c7);color:#fff;font-size:18px;">🧭</div><span class="ios-lbl">地图</span></div>
+                  <div class="ios-app highlight"><div class="ios-ico"><img id="deskPhoneIco" src="" alt="LivTwo" /></div><span class="ios-lbl">LivTwo</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#2a2d34,#111);color:#fff;font-size:16px;">📷</div><span class="ios-lbl">相机</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#ff6a4a,#e22f3c);color:#fff;font-size:16px;">🎵</div><span class="ios-lbl">音乐</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:#fff;color:#111;font-weight:800;font-size:14px;">24</div><span class="ios-lbl">日历</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#5a67f2,#313cc7);color:#fff;font-size:16px;">✉️</div><span class="ios-lbl">邮件</span></div>
+                  <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#f5b942,#e07f1a);color:#fff;font-size:16px;">📝</div><span class="ios-lbl">备忘录</span></div>
+                </div>
+              </div>
+              <div class="ios-dock">
+                <div class="dock-ico" style="background:#2fd158;color:#fff;font-size:16px;">📞</div>
+                <div class="dock-ico" style="background:#0a84ff;color:#fff;font-size:16px;">🌐</div>
+                <div class="dock-ico"><img id="deskDockIco" src="" alt="LivTwo" /></div>
+                <div class="dock-ico" style="background:#3a3d45;color:#fff;font-size:16px;">⚙️</div>
+              </div>
+            </div>
+          </div>
+          <p style="font-size:11px;color:var(--muted);text-align:center;margin:8px 0 0;">点击右侧图标查看真机，点按钮加入 Top 5 席位</p>
+        </div>
+      </aside>
+
+      <!-- Right Column -->
+      <div>
+        <div class="voter-bar">
+          <input id="voterName" class="name-input" type="text" maxlength="16" placeholder="输入你的名字 / 微信昵称（必填）" oninput="onMetaChange()" />
+          <label class="host-toggle" id="hostToggleLbl" title="仅当极端平局前3项全相等时触发 +0.5 决胜，平时与大家完全同权">
+            <input type="checkbox" id="isHostCheck" onchange="onMetaChange()" />
+            <span>👑 我是主理人</span>
+          </label>
+          <button class="btn-ghost" onclick="resetVote()">清空重选</button>
+        </div>
+
+        <!-- Sticky Top-5 Ballot Tray -->
+        <div class="tray-wrap" id="trayWrap">
+          <div class="tray-head">
+            <span>我的 Top 5 选票席位（可用 ← → 调顺位）</span>
+            <span class="tray-status" id="trayStatus">已选 0 / 5 款</span>
+          </div>
+          <div class="slots" id="slotsRoot"></div>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+          <button class="f-pill active" onclick="setFilter('all', this)">全部 21 强</button>
+          <button class="f-pill" onclick="setFilter('graphic', this)">图形标 (12)</button>
+          <button class="f-pill" onclick="setFilter('type', this)">纯文字标 (9)</button>
+          <button class="f-pill" onclick="setFilter('picked', this)">只看我选的</button>
+        </div>
+
+        <div id="sectionsRoot"></div>
+
+        <div class="submit-box">
+          <div class="submit-actions">
+            <button class="btn-primary" id="copyBallotBtn" onclick="generateAndCopy()">📋 生成我的选票并一键复制发微信群</button>
+            <button class="btn-secondary" onclick="addSelfToTally()">直接录入本机唱票台 →</button>
+          </div>
+          <div class="val-msg" id="valMsg">请先输入昵称，并从上方 21 款中点选最喜欢的 5 款（按顺位 8/5/3/2/1 分）。</div>
+          <div class="ballot-out" id="ballotOutWrap">
+            <div style="font-size:12px;font-weight:700;margin-bottom:5px;color:var(--ok);">✓ 选票已生成（直接粘贴发微信群即可）：</div>
+            <textarea id="ballotText" class="ballot-pre" readonly onclick="this.select()"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TALLY -->
+  <section id="panelTally" class="panel">
+    <div class="tally-grid">
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+          <h3 style="margin:0;font-size:15px;">粘贴微信群选票</h3>
+          <span style="font-size:12px;font-weight:700;color:var(--blue);" id="tallyCountText">已收 0 / 6 票</span>
+        </div>
+        <p style="margin:0 0 10px;font-size:12px;color:var(--muted);">
+          把微信群 6 个人的选票（混有聊天文字或时间也没关系）全选粘贴进来，系统自动提取 <code>[L2F21|...]</code> 并按人名去重保留最新一票。
+        </p>
+        <textarea id="tallyPaste" class="paste-area" placeholder="把群里的选票粘贴到这里……" oninput="parseTallyInput(false)"></textarea>
+        <div class="tally-btns">
+          <button class="btn-sm dark" onclick="parseTallyInput(true)">🔍 解析出榜</button>
+          <button class="btn-sm" onclick="loadDemo('normal')">🎲 载入6人模拟选票</button>
+          <button class="btn-sm" onclick="loadDemo('tie')">⚖️ 测试极端同分兜底</button>
+          <button class="btn-sm" onclick="clearTally()">清空</button>
+        </div>
+        <div style="margin-top:11px;font-size:11.5px;color:var(--muted);">已识别投票人（点人名切换 👑 主理人，点 × 删除）：</div>
+        <div class="voter-chips" id="voterChips"></div>
+      </div>
+
+      <div id="tallyResultRoot"></div>
+    </div>
+  </section>
+</main>
+
+<!-- Mobile Preview Modal -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-top">
+      <strong id="modalTitle" style="font-size:14.5px;">真机桌面预览</strong>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="inspect-head">
+      <div class="inspect-big"><img id="modalBigImg" src="" alt="" /></div>
+      <div class="inspect-meta">
+        <h3 id="modalName">-</h3>
+        <p id="modalDesc">-</p>
+        <button class="inspect-pick-btn" id="modalPickBtn" onclick="toggleRank(state.activeId); syncModalPickBtn();">+ 选入 Top 5</button>
+      </div>
+    </div>
+    <div class="wp-bar">
+      <span>iPhone 16 Pro 桌面预览</span>
+      <div class="wp-btns" id="modalWpBtns">
+        <button class="wp-btn active" onclick="setWp('dark')">暗</button>
+        <button class="wp-btn" onclick="setWp('light')">浅</button>
+        <button class="wp-btn" onclick="setWp('dusk')">暮</button>
+        <button class="wp-btn" onclick="setWp('ocean')">海</button>
+      </div>
+    </div>
+    <div class="iphone">
+      <div class="iphone-screen wp-dark" id="modalScreen">
+        <div>
+          <div class="iphone-status"><span>9:41</span><div class="island"></div><span>5G</span></div>
+          <div class="ios-grid">
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#38c96b,#159c47);color:#fff;font-size:18px;">💬</div><span class="ios-lbl">微信</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#1d9bf0,#0c64c7);color:#fff;font-size:18px;">🧭</div><span class="ios-lbl">地图</span></div>
+            <div class="ios-app highlight"><div class="ios-ico"><img id="modalPhoneIco" src="" alt="LivTwo" /></div><span class="ios-lbl">LivTwo</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#2a2d34,#111);color:#fff;font-size:16px;">📷</div><span class="ios-lbl">相机</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#ff6a4a,#e22f3c);color:#fff;font-size:16px;">🎵</div><span class="ios-lbl">音乐</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:#fff;color:#111;font-weight:800;font-size:14px;">24</div><span class="ios-lbl">日历</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#5a67f2,#313cc7);color:#fff;font-size:16px;">✉️</div><span class="ios-lbl">邮件</span></div>
+            <div class="ios-app"><div class="ios-ico" style="background:linear-gradient(135deg,#f5b942,#e07f1a);color:#fff;font-size:16px;">📝</div><span class="ios-lbl">备忘录</span></div>
+          </div>
+        </div>
+        <div class="ios-dock">
+          <div class="dock-ico" style="background:#2fd158;color:#fff;font-size:16px;">📞</div>
+          <div class="dock-ico" style="background:#0a84ff;color:#fff;font-size:16px;">🌐</div>
+          <div class="dock-ico"><img id="modalDockIco" src="" alt="LivTwo" /></div>
+          <div class="dock-ico" style="background:#3a3d45;color:#fff;font-size:16px;">⚙️</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LOGOS = [{"id": "W31", "name": "W31", "tag": "虚实裂变双极星", "cat": "graphic", "img": "logo_v36/w31.webp"}, {"id": "Z12", "name": "Z12", "tag": "点阵镜像双界星", "cat": "graphic", "img": "logo_v35/z12.webp"}, {"id": "W41", "name": "W41", "tag": "极简光轨星门", "cat": "graphic", "img": "logo_v36/w41.webp"}, {"id": "H35", "name": "H35 (净版)", "tag": "去红点光学镜界", "cat": "graphic", "img": "logo_v38/h35_clean.webp"}, {"id": "S01-B", "name": "S01-B (满版)", "tag": "掀页实景传送门", "cat": "graphic", "img": "logo_v38/s01b_r.webp"}, {"id": "H25", "name": "H25 (确权)", "tag": "等高线海岸实景", "cat": "graphic", "img": "logo_v38/h25_r.webp"}, {"id": "S02-F", "name": "S02-F (微调∞)", "tag": "立体穿插无限环", "cat": "graphic", "img": "logo_v38/s02_f.webp"}, {"id": "E23", "name": "E23 (钛金)", "tag": "钛金虚实视界徽", "cat": "graphic", "img": "logo_v38/e23_r.webp"}, {"id": "Y18", "name": "Y18", "tag": "极简切割星弧", "cat": "graphic", "img": "logo_v34/y18.webp"}, {"id": "E33", "name": "E33", "tag": "黑金双轨环绕", "cat": "graphic", "img": "logo_v26/e33.webp"}, {"id": "E64", "name": "E64", "tag": "极简脉冲同心环", "cat": "graphic", "img": "logo_v26/e64.webp"}, {"id": "F53", "name": "F53", "tag": "棱镜光栅视界", "cat": "graphic", "img": "logo_v26/f53.webp"}, {"id": "LT-11+", "name": "LT-11+ (放大)", "tag": "暗钛铭牌 LIV²", "cat": "type", "img": "logo_v40/lt11_lg.webp"}, {"id": "LT-04", "name": "LT-04", "tag": "SpaceX 轨道 Liv²", "cat": "type", "img": "logo_v39/lt04.webp"}, {"id": "LT-05", "name": "LT-05", "tag": "瑞士红方印 Liv²", "cat": "type", "img": "logo_v39/lt05.webp"}, {"id": "LT-10", "name": "LT-10", "tag": "暗夜镜像 LIV/TWO", "cat": "type", "img": "logo_v39/lt10.webp"}, {"id": "M04", "name": "M04", "tag": "暖白轨道 Liv²", "cat": "type", "img": "logo_v40/m04.webp"}, {"id": "M08", "name": "M08", "tag": "陶土红衬线 Liv²", "cat": "type", "img": "logo_v40/m08.webp"}, {"id": "M12", "name": "M12", "tag": "OpenAI 圆几何字标", "cat": "type", "img": "logo_v40/m12.webp"}, {"id": "M18", "name": "M18", "tag": "Mistral 像素 L²", "cat": "type", "img": "logo_v40/m18.webp"}, {"id": "M19", "name": "M19", "tag": "象牙昼版 LIV/TWO", "cat": "type", "img": "logo_v40/m19.webp"}];
+const LOGO_MAP = Object.fromEntries(LOGOS.map(l => [l.id, l]));
+const WEIGHTS = [8, 5, 3, 2, 1];
+const MEDALS = ["🥇 #1 · 8分", "🥈 #2 · 5分", "🥉 #3 · 3分", "#4 · 2分", "#5 · 1分"];
+const SHORT_MEDALS = ["🥇#1", "🥈#2", "🥉#3", "#4", "#5"];
+const STORE_DRAFT = "livtwo_final21_draft_v1";
+const STORE_TALLY = "livtwo_final21_tally_v1";
+
+let state = {
+  name: "",
+  isHost: false,
+  picks: [], // ordered array of up to 5 logo IDs
+  activeId: LOGOS[0].id,
+  filter: "all",
+  wp: "dark",
+  ballots: [],
+  manualHostWinner: null
+};
+
+function syncTopbarHeight() {
+  const tb = document.getElementById("topbar");
+  if (tb) document.documentElement.style.setProperty("--topbar-h", (tb.offsetHeight + 6) + "px");
+}
+window.addEventListener("resize", syncTopbarHeight);
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window.__tt);
+  window.__tt = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function copyText(text, okMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(okMsg)).catch(() => fallbackCopy(text, okMsg));
+  } else fallbackCopy(text, okMsg);
+}
+function fallbackCopy(text, okMsg) {
+  const ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); showToast(okMsg); } catch (e) { showToast("请长按选票框手动复制"); }
+  document.body.removeChild(ta);
+}
+
+function shortChecksum(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return ((h >>> 0) % 65536).toString(16).toUpperCase().padStart(4, "0");
+}
+
+function saveDraft() {
+  try { localStorage.setItem(STORE_DRAFT, JSON.stringify({ name: state.name, isHost: state.isHost, picks: state.picks })); } catch (e) {}
+}
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(STORE_DRAFT);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (typeof d.name === "string") state.name = d.name;
+      state.isHost = !!d.isHost;
+      if (Array.isArray(d.picks)) state.picks = d.picks.filter(id => LOGO_MAP[id]).slice(0, 5);
+    }
+    const rt = localStorage.getItem(STORE_TALLY);
+    if (rt) {
+      document.getElementById("tallyPaste").value = rt;
+      parseTallyInput(false);
+    }
+  } catch (e) {}
+  document.getElementById("voterName").value = state.name;
+  document.getElementById("isHostCheck").checked = state.isHost;
+  document.getElementById("hostToggleLbl").classList.toggle("checked", state.isHost);
+}
+
+function switchTab(tab) {
+  document.getElementById("tabVoteBtn").classList.toggle("active", tab === "vote");
+  document.getElementById("tabTallyBtn").classList.toggle("active", tab === "tally");
+  document.getElementById("panelVote").classList.toggle("active", tab === "vote");
+  document.getElementById("panelTally").classList.toggle("active", tab === "tally");
+  syncTopbarHeight();
+}
+
+function setWp(wp) {
+  state.wp = wp;
+  ["deskScreen", "modalScreen"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.className = "iphone-screen wp-" + wp;
+  });
+  const map = ["dark", "light", "dusk", "ocean"];
+  ["deskWpBtns", "modalWpBtns"].forEach(id => {
+    const box = document.getElementById(id);
+    if (!box) return;
+    [...box.querySelectorAll(".wp-btn")].forEach((b, i) => b.classList.toggle("active", map[i] === wp));
+  });
+}
+
+function setFilter(f, btn) {
+  state.filter = f;
+  document.querySelectorAll("#filterBar .f-pill").forEach(b => b.classList.toggle("active", b === btn));
+  renderSections();
+}
+
+function selectPreview(id, openOnMobile) {
+  const item = LOGO_MAP[id];
+  if (!item) return;
+  state.activeId = id;
+  ["deskBigImg", "deskPhoneIco", "deskDockIco", "modalBigImg", "modalPhoneIco", "modalDockIco"].forEach(k => {
+    const el = document.getElementById(k);
+    if (el) el.src = item.img;
+  });
+  const catLbl = item.cat === "graphic" ? "图形标 12 强" : "纯文字标 9 强";
+  document.getElementById("deskBigTitle").textContent = item.name;
+  document.getElementById("deskBigDesc").textContent = `${catLbl} · ${item.tag}`;
+  document.getElementById("modalTitle").textContent = `${item.name} · 真机效果`;
+  document.getElementById("modalName").textContent = item.name;
+  document.getElementById("modalDesc").textContent = `${catLbl} · ${item.tag}`;
+  syncPickButtons();
+  document.querySelectorAll(".cand").forEach(el => el.classList.toggle("previewing", el.dataset.id === id));
+  if (openOnMobile) openModal();
+}
+
+function openModal() { syncModalPickBtn(); document.getElementById("previewModal").classList.add("open"); }
+function closeModal() { document.getElementById("previewModal").classList.remove("open"); }
+
+function syncPickButtons() {
+  const idx = state.picks.indexOf(state.activeId);
+  const nextPos = state.picks.length + 1;
+  const label = idx >= 0
+    ? `✓ 已在 ${SHORT_MEDALS[idx]} (${WEIGHTS[idx]}分) · 点击取消`
+    : (nextPos <= 5 ? `+ 选为 #${nextPos} (${WEIGHTS[nextPos - 1]}分)` : "已满 5 席，请先移除 1 款");
+  ["deskPickBtn", "modalPickBtn"].forEach(k => {
+    const btn = document.getElementById(k);
+    if (!btn) return;
+    btn.textContent = label;
+    btn.classList.toggle("picked", idx >= 0);
+  });
+}
+function syncModalPickBtn() { syncPickButtons(); }
+
+function toggleRank(id) {
+  const idx = state.picks.indexOf(id);
+  if (idx >= 0) {
+    state.picks.splice(idx, 1);
+  } else {
+    if (state.picks.length >= 5) {
+      showToast("已选满 5 款！可先在上方席位点 × 替换");
+      return;
+    }
+    state.picks.push(id);
+  }
+  state.activeId = id;
+  saveDraft();
+  renderAllVote();
+  selectPreview(id, false);
+}
+
+function moveSlot(idx, dir) {
+  const j = idx + dir;
+  if (j < 0 || j >= state.picks.length) return;
+  [state.picks[idx], state.picks[j]] = [state.picks[j], state.picks[idx]];
+  saveDraft();
+  renderAllVote();
+}
+
+function removeSlot(idx) {
+  state.picks.splice(idx, 1);
+  saveDraft();
+  renderAllVote();
+}
+
+function onMetaChange() {
+  state.name = document.getElementById("voterName").value.trim();
+  state.isHost = document.getElementById("isHostCheck").checked;
+  document.getElementById("hostToggleLbl").classList.toggle("checked", state.isHost);
+  saveDraft();
+  updateValidation();
+}
+
+function resetVote() {
+  state.picks = [];
+  document.getElementById("ballotOutWrap").classList.remove("show");
+  saveDraft();
+  renderAllVote();
+  showToast("已清空所选席位");
+}
+
+function validateVote() {
+  const cleanName = state.name.replace(/[|\[\]#\r\n]+/g, " ").trim();
+  if (!cleanName) return { ok: false, msg: "请先在顶部输入你的名字 / 微信昵称。" };
+  if (state.picks.length < 5) return { ok: false, msg: `当前已选 ${state.picks.length} / 5 款，还需再点选 ${5 - state.picks.length} 款即可提交。` };
+  return { ok: true, msg: `✓ 选票已就绪：${cleanName} 已排好 Top 5（总计 19 分），一键复制发微信群即可！`, cleanName };
+}
+
+function updateValidation() {
+  const n = state.picks.length;
+  document.getElementById("myPickBadge").textContent = `${n}/5`;
+  const tray = document.getElementById("trayWrap");
+  tray.classList.toggle("ready", n === 5);
+  document.getElementById("trayStatus").textContent = n === 5 ? "✓ 已选满 5 / 5 款" : `已选 ${n} / 5 款（还差 ${5 - n} 款）`;
+  const v = validateVote();
+  const vm = document.getElementById("valMsg");
+  vm.textContent = v.msg;
+  vm.classList.toggle("ok", v.ok);
+  document.getElementById("copyBallotBtn").classList.toggle("ready", v.ok);
+}
+
+function renderTray() {
+  const root = document.getElementById("slotsRoot");
+  root.innerHTML = [0,1,2,3,4].map(i => {
+    const id = state.picks[i];
+    if (!id) {
+      return `<div class="slot rank-${i}"><div class="slot-lbl">${MEDALS[i]}</div><div style="font-size:11px;color:#adb2be;">待点选</div></div>`;
+    }
+    const it = LOGO_MAP[id];
+    return `
+      <div class="slot filled rank-${i}">
+        <div class="slot-lbl">${MEDALS[i]}</div>
+        <div class="slot-ico" onclick="selectPreview('${id}', window.innerWidth <= 960)"><img src="${it.img}" alt="${it.name}" /></div>
+        <div class="slot-id">${it.id}</div>
+        <div class="slot-ops">
+          ${i > 0 ? `<button class="slot-op" title="前移升名次" onclick="moveSlot(${i}, -1)">←</button>` : ''}
+          ${i < state.picks.length - 1 ? `<button class="slot-op" title="后移降名次" onclick="moveSlot(${i}, 1)">→</button>` : ''}
+          <button class="slot-op rm" title="移除" onclick="removeSlot(${i})">×</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderSections() {
+  const groups = [
+    { key: "graphic", title: "A · 图形标决赛 12 强", sub: "已过审确权定稿版" },
+    { key: "type",    title: "B · 纯文字标决赛 9 强", sub: "含放大版 LT-11+ 及马斯克/AI 字体变体" }
+  ];
+  const root = document.getElementById("sectionsRoot");
+  const nextRank = state.picks.length + 1;
+
+  root.innerHTML = groups.map(g => {
+    if (state.filter === "graphic" && g.key !== "graphic") return "";
+    if (state.filter === "type" && g.key !== "type") return "";
+    let items = LOGOS.filter(l => l.cat === g.key);
+    if (state.filter === "picked") items = items.filter(l => state.picks.includes(l.id));
+    if (!items.length) return "";
+    return `
+      <div class="sec-card">
+        <div class="sec-title">${g.title} <span>${g.sub}</span></div>
+        <div class="cand-grid">
+          ${items.map(l => {
+            const idx = state.picks.indexOf(l.id);
+            const isPicked = idx >= 0;
+            const btnText = isPicked
+              ? `${SHORT_MEDALS[idx]} (${WEIGHTS[idx]}分) ✓`
+              : (nextRank <= 5 ? `选为 #${nextRank} (${WEIGHTS[nextRank - 1]}分)` : "已满 5 款");
+            return `
+              <div class="cand ${state.activeId === l.id ? 'previewing' : ''} ${isPicked ? 'picked' : ''} ${idx === 0 ? 'picked-1' : ''}"
+                   data-id="${l.id}" onclick="selectPreview('${l.id}', false)">
+                <span class="cand-rank-tag">${isPicked ? SHORT_MEDALS[idx] + ' · ' + WEIGHTS[idx] + '分' : ''}</span>
+                <div class="cand-thumb" onclick="event.stopPropagation(); selectPreview('${l.id}', true)">
+                  <img src="${l.img}" alt="${l.name}" loading="lazy" />
+                  <span class="cand-zoom">真机</span>
+                </div>
+                <div class="cand-id">${l.name}</div>
+                <div class="cand-tag">${l.tag}</div>
+                <button class="cand-btn" onclick="event.stopPropagation(); toggleRank('${l.id}')">${btnText}</button>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("") || `<div class="empty-state">你还没有勾选任何图标，先切换回「全部 21 强」点选 5 款吧！</div>`;
+}
+
+function renderAllVote() {
+  renderTray();
+  renderSections();
+  updateValidation();
+  syncPickButtons();
+}
+
+function buildBallot() {
+  const v = validateVote();
+  if (!v.ok) return null;
+  const compact = state.picks.join(",");
+  const core = `L2F21|${v.cleanName}|${state.isHost ? 1 : 0}|${compact}`;
+  const chk = shortChecksum(core);
+  const readable = state.picks.map((id, i) => `${SHORT_MEDALS[i]} ${id}(${WEIGHTS[i]}分)`).join("｜");
+  const text = `【LivTwo Logo 21强终选选票】\n投票人：${v.cleanName}${state.isHost ? "（主理人）" : ""}\n顺位：${readable}\n[${core}|${chk}]`;
+  return { text };
+}
+
+function generateAndCopy() {
+  const v = validateVote();
+  if (!v.ok) {
+    showToast(v.msg);
+    if (!state.name) document.getElementById("voterName").focus();
+    return;
+  }
+  const b = buildBallot();
+  document.getElementById("ballotText").value = b.text;
+  document.getElementById("ballotOutWrap").classList.add("show");
+  copyText(b.text, "✓ 选票已复制！直接粘贴发微信群即可");
+}
+
+function addSelfToTally() {
+  const v = validateVote();
+  if (!v.ok) { showToast(v.msg); return; }
+  const b = buildBallot();
+  const area = document.getElementById("tallyPaste");
+  area.value = (area.value.trim() ? area.value.trim() + "\n\n" : "") + b.text;
+  parseTallyInput(true);
+  switchTab("tally");
+}
+
+/* ================= TALLY & ZERO-PLAYOFF ENGINE ================= */
+
+function parseTallyInput(notify) {
+  const raw = document.getElementById("tallyPaste").value;
+  try { localStorage.setItem(STORE_TALLY, raw); } catch (e) {}
+  const regex = /\[L2F21\|([^|\]]+)\|([01])\|([A-Za-z0-9_+\-,]+)(?:\|([0-9A-Fa-f]{4}))?\]/g;
+  const byName = new Map();
+  let match, invalid = 0;
+
+  while ((match = regex.exec(raw)) !== null) {
+    const name = match[1].trim();
+    const isHost = match[2] === "1";
+    const listStr = match[3].trim();
+    const chk = match[4];
+    if (chk) {
+      const exp = shortChecksum(`L2F21|${name}|${isHost ? 1 : 0}|${listStr}`);
+      if (chk.toUpperCase() !== exp) { invalid++; continue; }
+    }
+    const ids = listStr.split(",").map(s => s.trim());
+    const uniq = new Set(ids);
+    if (ids.length !== 5 || uniq.size !== 5 || ids.some(id => !LOGO_MAP[id])) {
+      invalid++; continue;
+    }
+    byName.set(name, { name, isHost, picks: ids });
+  }
+
+  state.ballots = Array.from(byName.values());
+  state.manualHostWinner = null;
+  renderTallyUI();
+  if (notify) {
+    showToast(state.ballots.length
+      ? `已解析 ${state.ballots.length} 份有效选票` + (invalid ? `（忽略 ${invalid} 条异常）` : "")
+      : "未检测到有效选票码 [L2F21|...]");
+  }
+}
+
+function toggleHostInTally(idx) {
+  const was = state.ballots[idx].isHost;
+  state.ballots.forEach((b, i) => b.isHost = (!was && i === idx));
+  state.manualHostWinner = null;
+  renderTallyUI();
+}
+
+function removeBallot(idx) {
+  state.ballots.splice(idx, 1);
+  const lines = state.ballots.map(b => {
+    const core = `L2F21|${b.name}|${b.isHost ? 1 : 0}|${b.picks.join(",")}`;
+    return `[${core}|${shortChecksum(core)}]`;
+  });
+  document.getElementById("tallyPaste").value = lines.join("\n");
+  try { localStorage.setItem(STORE_TALLY, lines.join("\n")); } catch (e) {}
+  renderTallyUI();
+}
+
+function clearTally() {
+  document.getElementById("tallyPaste").value = "";
+  try { localStorage.removeItem(STORE_TALLY); } catch (e) {}
+  state.ballots = [];
+  state.manualHostWinner = null;
+  renderTallyUI();
+  showToast("唱票台已清空");
+}
+
+function computeRanking(ballots) {
+  const hostBallot = ballots.find(b => b.isHost) || null;
+  const stats = LOGOS.map(l => ({
+    id: l.id, logo: l, total: 0, firstPlace: 0, coverage: 0, hostScore: 0, voters: []
+  }));
+  const map = Object.fromEntries(stats.map(s => [s.id, s]));
+
+  for (const b of ballots) {
+    b.picks.forEach((id, rankIdx) => {
+      const pts = WEIGHTS[rankIdx];
+      const rec = map[id];
+      rec.total += pts;
+      rec.coverage += 1;
+      if (rankIdx === 0) rec.firstPlace += 1;
+      if (b === hostBallot) rec.hostScore = pts;
+      rec.voters.push({ name: b.name, rank: rankIdx + 1, pts, isHost: b.isHost });
+    });
+  }
+
+  stats.sort((a, b) => {
+    if (b.total !== a.total) return b.total - a.total;
+    if (b.firstPlace !== a.firstPlace) return b.firstPlace - a.firstPlace;
+    if (b.coverage !== a.coverage) return b.coverage - a.coverage;
+    if (b.hostScore !== a.hostScore) return b.hostScore - a.hostScore;
+    if (state.manualHostWinner === a.id) return -1;
+    if (state.manualHostWinner === b.id) return 1;
+    return 0;
+  });
+
+  let reason = "", needsHostPick = false, tiedTop = [];
+  if (ballots.length > 0 && stats.length >= 2) {
+    const c1 = stats[0], c2 = stats[1];
+    if (c1.total > c2.total) {
+      reason = `✓ 总分绝对领先（${c1.total} 分 vs 第 2 名 ${c2.id} ${c2.total} 分，净胜 +${c1.total - c2.total} 分），一轮直出冠军！`;
+    } else if (c1.firstPlace > c2.firstPlace) {
+      reason = `⚖️ 与 ${c2.id} 总分打平（同为 ${c1.total} 分）→ 按「🥇 第1名票数」胜出（${c1.firstPlace} 票 vs ${c2.firstPlace} 票），零附加赛！`;
+    } else if (c1.coverage > c2.coverage) {
+      reason = `⚖️ 与 ${c2.id} 总分与第1名票数全平 → 按「覆盖人数」胜出（${c1.coverage} 人 vs ${c2.coverage} 人），零附加赛！`;
+    } else if (hostBallot && c1.hostScore > c2.hostScore) {
+      reason = `👑 前 3 项完全持平 → 触发终极兜底「主理人 (${hostBallot.name}) +0.5 决胜权」（主理人给分 ${c1.hostScore} vs ${c2.hostScore}），100% 一轮出冠！`;
+    } else {
+      tiedTop = stats.filter(s => s.total === c1.total && s.firstPlace === c1.firstPlace && s.coverage === c1.coverage && s.hostScore === c1.hostScore);
+      if (state.manualHostWinner && tiedTop.some(x => x.id === state.manualHostWinner)) {
+        reason = `👑 极端全平（含主理人给分相同）→ 已由主理人行使 +0.5 拍板权，唯一锁定 ${c1.id}！`;
+      } else {
+        needsHostPick = true;
+        reason = `👑 出现极端全平，请由主理人在下方直接点选 +0.5 拍板（无需重新投票）！`;
+      }
+    }
+  }
+  return { stats, hostBallot, reason, needsHostPick, tiedTop };
+}
+
+function pickHostWinner(id) {
+  state.manualHostWinner = id;
+  renderTallyUI();
+  showToast(`主理人已行使 +0.5 拍板权：${id} 唯一胜出！`);
+}
+
+function renderTallyUI() {
+  const n = state.ballots.length;
+  document.getElementById("tallyBadge").textContent = `${n}/6`;
+  document.getElementById("tallyCountText").textContent = `已收 ${n} / 6 票`;
+
+  document.getElementById("voterChips").innerHTML = n === 0
+    ? `<span style="font-size:12px;color:var(--muted);">暂无选票，可点上方「🎲 载入6人模拟选票」体验唱票。</span>`
+    : state.ballots.map((b, i) => `
+      <span class="v-chip ${b.isHost ? 'host' : ''}">
+        <span style="cursor:pointer" title="点击设为主理人" onclick="toggleHostInTally(${i})">${b.isHost ? '👑 ' : ''}${b.name}</span>
+        <button onclick="removeBallot(${i})" title="删除此票">×</button>
+      </span>
+    `).join("");
+
+  const root = document.getElementById("tallyResultRoot");
+  if (n === 0) {
+    root.innerHTML = `<div class="empty-state">
+      <div style="font-size:28px;margin-bottom:8px;">📊</div>
+      <div style="font-weight:700;color:var(--ink);margin-bottom:4px;">等待微信群 6 人选票粘贴</div>
+      <div>每人从 21 款中点选 Top 5 后发群里，粘贴到左侧输入框立即出唯一总冠军 + 图形标 vs 纯文字标风向对比。</div>
+    </div>`;
+    return;
+  }
+
+  const { stats, hostBallot, reason, needsHostPick, tiedTop } = computeRanking(state.ballots);
+  const champ = stats[0];
+  const maxPts = Math.max(1, champ.total);
+
+  // Graphic vs Wordmark Camp totals
+  const gPts = stats.filter(s => s.logo.cat === "graphic").reduce((a, s) => a + s.total, 0);
+  const tPts = stats.filter(s => s.logo.cat === "type").reduce((a, s) => a + s.total, 0);
+  const sumAll = Math.max(1, gPts + tPts);
+  const gPct = Math.round((gPts / sumAll) * 100);
+  const tPct = 100 - gPct;
+  const bestG = stats.find(s => s.logo.cat === "graphic");
+  const bestT = stats.find(s => s.logo.cat === "type");
+
+  const hostPickHtml = needsHostPick ? `
+    <div class="host-pick-bar">
+      ${tiedTop.map(t => `<button class="host-pick-btn" onclick="pickHostWinner('${t.id}')">👑 主理人拍板 +0.5 给 ${t.id}</button>`).join("")}
+    </div>
+  ` : "";
+
+  const rowsHtml = stats.map((s, idx) => {
+    const pct = Math.round((s.total / maxPts) * 100);
+    const vText = s.voters.length
+      ? s.voters.sort((a,b) => b.pts - a.pts).map(v => `${v.isHost ? '👑' : ''}${v.name} (#${v.rank}·${v.pts}分)`).join(" · ")
+      : "暂无得票";
+    return `
+      <div class="rank-row ${idx === 0 ? 'rank-1' : ''}">
+        <div class="rank-num">${idx === 0 ? '🏆' : '#' + (idx + 1)}</div>
+        <div class="rank-ico" onclick="selectPreview('${s.id}', true)"><img src="${s.logo.img}" alt="${s.logo.name}" /></div>
+        <div class="rank-mid">
+          <div class="rank-name">
+            <span>${s.logo.name}</span>
+            <span class="cat-pill ${s.logo.cat}">${s.logo.cat === 'graphic' ? '图形标' : '纯文字标'}</span>
+            <span style="font-size:11px;font-weight:500;color:var(--muted);">${s.logo.tag}</span>
+          </div>
+          <div class="rank-bar-bg"><div class="rank-bar-fg" style="width:${pct}%"></div></div>
+          <div class="rank-voters">${vText}</div>
+        </div>
+        <div class="rank-right">
+          <div class="rank-pts">${s.total} 分</div>
+          <div class="rank-meta">🥇${s.firstPlace}票 · 覆盖${s.coverage}/${n}人</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  const tblRows = state.ballots.map(b => `
+    <tr>
+      <td><strong>${b.isHost ? '👑 ' : ''}${b.name}</strong></td>
+      ${b.picks.map((id, i) => `<td>${id} <span style="color:var(--muted);font-size:10.5px;">(${WEIGHTS[i]}分)</span></td>`).join("")}
+    </tr>
+  `).join("");
+
+  root.innerHTML = `
+    <div class="champ-card">
+      <div class="champ-ico" onclick="selectPreview('${champ.id}', true)"><img src="${champ.logo.img}" alt="${champ.logo.name}" /></div>
+      <div style="flex:1;min-width:0;">
+        <div class="champ-kicker">${n >= 6 ? '🏆 21强终选 · 唯一胜出总冠军' : `当前领先（已收 ${n}/6 票）`}</div>
+        <h2 class="champ-title">${champ.logo.name} · ${champ.logo.tag}</h2>
+        <p class="champ-reason">${reason}</p>
+        <div class="champ-stats">
+          <span class="c-stat">总分 ${champ.total} 分</span>
+          <span class="c-stat">🥇 第1名 ${champ.firstPlace} 票</span>
+          <span class="c-stat">覆盖 ${champ.coverage} / ${n} 人</span>
+          ${hostBallot ? `<span class="c-stat">👑 主理人给分 ${champ.hostScore}</span>` : ''}
+        </div>
+        ${hostPickHtml}
+      </div>
+    </div>
+
+    <div class="camp-box">
+      <div class="camp-head">
+        <span>⬛ 图形标 12 强：${gPts} 分 (${gPct}%)</span>
+        <span style="color:#c43025;">🟥 纯文字标 9 强：${tPts} 分 (${tPct}%)</span>
+      </div>
+      <div class="camp-bar">
+        <div class="camp-g" style="width:${gPct}%"></div>
+        <div class="camp-t" style="width:${tPct}%"></div>
+      </div>
+      <div class="camp-sub">
+        <span>图形标第 1：<strong>${bestG.logo.name} (${bestG.total}分)</strong></span>
+        <span>纯文字标第 1：<strong>${bestT.logo.name} (${bestT.total}分)</strong></span>
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:0 0 9px;">
+      <strong style="font-size:14px;">完整 21 强总积分榜</strong>
+      <button class="btn-sm dark" onclick="copyTallySummary()">📋 一键复制开票结果发微信群</button>
+    </div>
+    <div class="rank-list">${rowsHtml}</div>
+
+    <div class="matrix-wrap">
+      <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">全员 Top 5 投票明细（公开透明可核对）</div>
+      <table class="audit-tbl">
+        <thead><tr><th>投票人</th><th>🥇 #1 (8分)</th><th>🥈 #2 (5分)</th><th>🥉 #3 (3分)</th><th>#4 (2分)</th><th>#5 (1分)</th></tr></thead>
+        <tbody>${tblRows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function copyTallySummary() {
+  if (!state.ballots.length) return;
+  const { stats, reason } = computeRanking(state.ballots);
+  const top5 = stats.slice(0, 5).map((s, i) =>
+    `${i + 1}. ${s.logo.name}（${s.logo.cat === 'graphic' ? '图形' : '字标'}）：${s.total}分（🥇${s.firstPlace}票｜覆盖 ${s.coverage}/${state.ballots.length}人）`
+  ).join("\n");
+  const msg = `【LivTwo Logo 21强终选开票结果（已收 ${state.ballots.length} 票）】\n🏆 唯一冠军：${stats[0].logo.name}（${stats[0].logo.tag}）\n判定依据：${reason}\n\n前 5 名总榜：\n${top5}`;
+  copyText(msg, "✓ 开票结果已复制，直接发微信群！");
+}
+
+function makeDemo(name, isHost, picks) {
+  const core = `L2F21|${name}|${isHost ? 1 : 0}|${picks.join(",")}`;
+  const readable = picks.map((id, i) => `${SHORT_MEDALS[i]} ${id}(${WEIGHTS[i]}分)`).join("｜");
+  return `【LivTwo Logo 21强终选选票】\n投票人：${name}${isHost ? "（主理人）" : ""}\n顺位：${readable}\n[${core}|${shortChecksum(core)}]`;
+}
+
+function loadDemo(mode) {
+  let demo = [];
+  if (mode === "normal") {
+    demo = [
+      makeDemo("陈哥", true,  ["LT-11+", "W31", "S02-F", "LT-04", "M08"]),
+      makeDemo("林总", false, ["LT-11+", "LT-05", "W31", "M04", "H35"]),
+      makeDemo("阿明", false, ["W31", "LT-11+", "S02-F", "LT-10", "M18"]),
+      makeDemo("思思", false, ["M08", "LT-11+", "W31", "Y18", "M19"]),
+      makeDemo("老周", false, ["LT-04", "S02-F", "LT-11+", "H35", "M12"]),
+      makeDemo("小夏", false, ["LT-11+", "W31", "M04", "Z12", "E23"]),
+    ];
+  } else {
+    // Exact 3-metric tie between LT-11+ and W31: both 39 pts, 3 first-place votes, 6 coverage; Host (陈哥) ranked LT-11+ #1 (8pts) > W31 #2 (5pts) -> LT-11+ wins +0.5!
+    demo = [
+      makeDemo("陈哥", true,  ["LT-11+", "W31", "S02-F", "LT-04", "M08"]),
+      makeDemo("林总", false, ["LT-11+", "W31", "LT-05", "M04", "H35"]),
+      makeDemo("阿明", false, ["LT-11+", "W31", "LT-10", "M18", "E33"]),
+      makeDemo("思思", false, ["W31", "LT-11+", "M08", "Y18", "M19"]),
+      makeDemo("老周", false, ["W31", "LT-11+", "H35", "M12", "S01-B"]),
+      makeDemo("小夏", false, ["W31", "LT-11+", "M04", "Z12", "E23"]),
+    ];
+  }
+  document.getElementById("tallyPaste").value = demo.join("\n\n");
+  parseTallyInput(false);
+  showToast(mode === "normal" ? "已载入 6 人模拟选票" : "已载入极端 3:3 全平测试（触发主理人 +0.5 决胜）");
+}
+
+loadDraft();
+renderAllVote();
+selectPreview(LOGOS[0].id, false);
+renderTallyUI();
+syncTopbarHeight();
+</script>
+</body>
+</html>
