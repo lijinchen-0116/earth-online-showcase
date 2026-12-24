@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#080b12" />
+  <title>MockLife · V30 五方案实测对比台（黑金地球 / 三联画幕 / 双图叙事 / 左球右画 / 云海画窗）</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
+    :root { --bg:#080b12; --card:#101520; --ink:#f3f6fb; --muted:#97a5b8; --line:rgba(255,255,255,0.10); --acc:#38bdf8; --gold:#e8c98a; }
+    html, body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans SC", sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    .top { position: sticky; top: 0; z-index: 40; background: rgba(8,11,18,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); padding: 0 clamp(16px,4vw,48px); height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .shell { max-width: 1380px; margin: 0 auto; padding: 32px clamp(16px,4vw,48px) 72px; }
+    .kicker { font-family: ui-monospace, monospace; font-size: 11px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+    h1 { font-size: clamp(24px,3vw,35px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.18; margin-bottom: 10px; }
+    .lead { max-width: 900px; font-size: 13.5px; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+    .lead strong { color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .ecard { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+    .ecard.top1 { border-color: rgba(232,201,138,0.68); box-shadow: 0 0 36px rgba(232,201,138,0.12); }
+    .ecard:hover { border-color: rgba(232,201,138,0.75); transform: translateY(-2px); }
+    .eframe { position: relative; aspect-ratio: 16/10; background: #05080f; overflow: hidden; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .eframe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease; }
+    .ecard:hover .eframe img { transform: scale(1.025); }
+    .ref-poster { width: 100%; height: 100%; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(circle at 75% 20%, rgba(56,189,248,0.18), transparent 55%), linear-gradient(135deg, #0b1220 0%, #06090f 100%); }
+    .ref-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ref-tags span { font-family: ui-monospace, monospace; font-size: 10.5px; color: #cbd5e1; border: 1px solid rgba(255,255,255,0.16); padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.04); }
+    .ebody { padding: 15px 17px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; flex: 1; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .ebody small { display: block; font-family: ui-monospace, monospace; font-size: 9.5px; color: var(--muted); letter-spacing: 0.06em; }
+    .badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 2.5px 9px; border-radius: 999px; background: rgba(255,255,255,0.08); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.16); white-space: nowrap; }
+    .badge.rec { background: var(--gold); color: #161108; border-color: var(--gold); font-weight: 700; }
+    .badge.alt { background: rgba(56,189,248,0.18); color: #7dd3fc; border-color: rgba(56,189,248,0.45); }
+    .ebody h3 { font-size: 16px; font-weight: 600; margin-bottom: 5px; color: #f8fafc; }
+    .ebody p { font-size: 12.2px; line-height: 1.58; color: var(--muted); }
+    .scores { font-family: ui-monospace, monospace; font-size: 10.5px; color: rgba(226,232,240,0.82); margin-top: 8px; }
+    .acts { display: flex; flex-wrap: wrap; gap: 7px; padding-top: 10px; border-top: 1px solid var(--line); }
+    .btn { border: 1px solid rgba(255,255,255,0.22); background: transparent; color: var(--ink); padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn.pri { background: #fff; color: #05080f; border-color: #fff; font-weight: 600; }
+    .btn.gold { background: var(--gold); color: #161108; border-color: var(--gold); font-weight: 700; }
+    .viewer { position: fixed; inset: 0; z-index: 100; background: #080b12; display: flex; flex-direction: column; height: 100dvh; }
+    .vbar { flex: 0 0 48px; background: #101520; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow-x: auto; }
+    .vgrp { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .vbtn { border: 0; background: transparent; color: rgba(255,255,255,0.78); font-size: 11.5px; padding: 6px 10px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+    .vbtn.active { background: var(--gold); color: #161108; font-weight: 700; }
+    .vbody { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; background: #000; overflow: hidden; }
+    .viewer iframe { width: 100%; height: 100%; border: 0; background: #000; }
+    .viewer.mob .vbody { background: #181a20; }
+    .viewer.mob iframe { width: 390px; height: min(844px, calc(100% - 28px)); border-radius: 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 0 8px #262932; }
+    @media (max-width: 980px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <span class="brand">MOCKLIFE · V30 地球与实景构图对比</span>
+    <button type="button" class="btn" id="hub-lang">默认打开：中文</button>
+  </header>
+  <main class="shell">
+    <p class="kicker">4 ART-DIRECTOR AGENTS · 5 ARCHITECTURES · INDEPENDENT VC &amp; MOBILE CRITICS</p>
+    <h1>五种“地球 ↔ 实景”关系全部重做并经双端盲评排序。</h1>
+    <p class="lead">按两位独立评审（投资品牌总监 + 手机体验总监）对实拍渲染图的盲评结论排序：<strong>#1 V30-E 黑金极简地球</strong>（桌面与手机双料冠军）→ <strong>#2 V30-C 三联画幕</strong> → <strong>#3 V30-B 双图叙事</strong> → <strong>#4 V30-A 左球右画</strong> → <strong>#5 V30-D 云海画窗</strong>。点击任一卡片可全屏体验“转地球切图 + 1080p 实景播放 + 穿云飞入”。</p>
+    <div class="grid" id="grid"></div>
+  </main>
+  <div class="viewer" id="viewer" hidden>
+    <div class="vbar">
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-back">← 返回</button>
+        <button type="button" class="vbtn" data-open="e">E 黑金地球</button>
+        <button type="button" class="vbtn" data-open="c">C 三联画幕</button>
+        <button type="button" class="vbtn" data-open="b">B 双图叙事</button>
+        <button type="button" class="vbtn" data-open="a">A 左球右画</button>
+        <button type="button" class="vbtn" data-open="d">D 云海画窗</button>
+      </div>
+      <div class="vgrp">
+        <button type="button" class="vbtn" id="vb-lang">中文 / EN</button>
+        <button type="button" class="vbtn" id="vb-mob">iPhone 竖屏</button>
+        <a class="vbtn" id="vb-raw" href="#" target="_blank" rel="noopener">新窗口 ↗</a>
+      </div>
+    </div>
+    <div class="vbody"><iframe id="vf" src="about:blank"></iframe></div>
+  </div>
+  <script>
+    const ITEMS = [
+      { id: 'e', top: true,  cls: 'rec', badge: '双端 #1 · 推荐定稿', sub: 'OBSIDIAN GOLD · CORNER CARD', title: 'E · 黑金极简地球 + 悬浮景窗', img: './assets_v30/v30_e_thumb.webp', src: './v30_e_obsidian_gold.html', desc: '彻底去掉花绿卫星噪点，重做为黑曜石海洋 + 拉丝古金大陆与极细航线，已修平滑海岸抗锯齿并放大右侧景窗。', scores: '品牌 9.0/10 · 手机 8.5/10' },
+      { id: 'c', top: false, cls: 'alt', badge: '桌面 #2 · 画廊氛围', sub: '3 PHOTOS · TRIPTYCH + HORIZON', title: 'C · 三联画幕 + 低弧地平线', img: './assets_v30/v30_c_thumb.webp', src: './v30_c_triptych_horizon.html', desc: '前/中/后三张电影画幕浮在纯暗背景上，底部低弧地球只标相邻 3 点；本轮补齐了显眼「穿云进入」按钮并收紧手机黑带。', scores: '品牌 8.5/10 · 手机已收紧' },
+      { id: 'b', top: false, cls: '',    badge: '叙事最强 · 2 图联动', sub: '2 PHOTOS · REGIONAL DIPTYCH', title: 'B · 同区域双图错落叙事', img: './assets_v30/v30_b_thumb.webp', src: './v30_b_dual_story.html', desc: '按真实地理成对展示（珠峰+雪脊、虎鲸+峡湾、多洛米蒂+马特洪峰），点副图切主图，左下静谧弧球只连 2 点。', scores: '品牌 8.0/10 · 手机 6.5/10' },
+      { id: 'a', top: false, cls: 'alt', badge: '手机 #2 · 稳健零重叠', sub: '1 PHOTO · LEFT GLOBE / RIGHT HERO', title: 'A · 左球右画（零重叠分栏）', img: './assets_v30/v30_a_thumb.webp', src: './v30_a_split_single.html', desc: '左侧哑光地球仅留 12 枚克制微点，右侧无遮挡高清 16:10 大图/1080p 视频，地球与实景互不打架，耐看度稳健。', scores: '品牌 6.5/10 · 手机 7.0/10' },
+      { id: 'd', top: false, cls: '',    badge: '实验稿 · 云海包缝', sub: '1 FRAMED WINDOW · CLOUD BRIDGE', title: 'D · 云海包缝 + 适中画窗', img: './assets_v30/v30_d_thumb.webp', src: './v30_d_cloud_framed.html', desc: '实拍云层物理包住画框下沿接缝；评审提醒晴天骑行与阴云色温略有落差，更适合雪山/峡湾雾天场景。', scores: '品牌 6.0/10 · 实测对照' },
+    ];
+    let lang = 'zh', mob = false, cur = null;
+    const render = () => {
+      const cards = ITEMS.map((it) => `
+        <article class="ecard ${it.top ? 'top1' : ''}">
+          <div class="eframe" data-open="${it.id}">
+            <img src="${it.img}" alt="${it.title}" loading="lazy">
+          </div>
+          <div class="ebody">
+            <div>
+              <div class="meta-row"><small>${it.sub}</small><span class="badge ${it.cls}">${it.badge}</span></div>
+              <h3>${it.title}</h3>
+              <p>${it.desc}</p>
+              <div class="scores">${it.scores}</div>
+            </div>
+            <div class="acts">
+              <button type="button" class="btn ${it.top ? 'gold' : 'pri'}" data-open="${it.id}">全屏体验 ↗</button>
+              <button type="button" class="btn" data-mob="${it.id}">iPhone 竖屏</button>
+              <a class="btn" href="${it.src}?lang=${lang}" target="_blank" rel="noopener">独立打开</a>
+            </div>
+          </div>
+        </article>`).join('');
+      const refCard = `
+        <article class="ecard">
+          <a class="eframe" href="./refs_v30/index.html" target="_blank" rel="noopener" style="text-decoration:none;">
+            <div class="ref-poster">
+              <small style="font-family:ui-monospace,monospace;font-size:10px;color:#7dd3fc;letter-spacing:0.12em;">BENCHMARK BOARD · 7 SITES</small>
+              <div style="font-size:21px;font-weight:600;color:#f8fafc;line-height:1.25;">真实 Awwwards<br>参考对标板 ↗</div>
+              <div class="ref-tags">
+                <span>Journeys</span><span>Aerodynamics</span><span>Genomines</span><span>Onramper</span><span>Clear Street</span>
+              </div>
+            </div>
+          </a>
+          <div class="ebody">
+            <div>
+              <div class="meta-row"><small>EXTERNAL BENCHMARKS</small><span class="badge">设计依据</span></div>
+              <h3>为什么 V28/V29 看起来怪？</h3>
+              <p>收录 7 个真实获奖地球站与 2 个反例对比，解释为什么全屏强光实景不该硬撞花绿卫星球，以及本轮 5 套架构从何而来。</p>
+              <div class="scores">正例 5 站 · 反例 2 站</div>
+            </div>
+            <div class="acts">
+              <a class="btn pri" href="./refs_v30/index.html" target="_blank" rel="noopener">查看对标板 ↗</a>
+            </div>
+          </div>
+        </article>`;
+      document.getElementById('grid').innerHTML = cards + refCard;
+    };
+    const viewer = document.getElementById('viewer'), vf = document.getElementById('vf');
+    const openV = (id, asMob = false) => {
+      const it = ITEMS.find((x) => x.id === id); if (!it) return;
+      cur = id; mob = asMob; vf.src = `${it.src}?lang=${lang}`;
+      viewer.hidden = false; viewer.classList.toggle('mob', mob); document.body.style.overflow = 'hidden';
+      document.getElementById('vb-raw').href = `${it.src}?lang=${lang}`;
+      document.getElementById('vb-mob').classList.toggle('active', mob);
+      document.querySelectorAll('.vbar [data-open]').forEach((b) => b.classList.toggle('active', b.dataset.open === id));
+    };
+    document.addEventListener('click', (e) => {
+      const o = e.target.closest('[data-open]'); if (o) return openV(o.dataset.open, false);
+      const m = e.target.closest('[data-mob]'); if (m) return openV(m.dataset.mob, true);
+    });
+    document.getElementById('vb-back').addEventListener('click', () => { viewer.hidden = true; vf.src = 'about:blank'; document.body.style.overflow = ''; });
+    document.getElementById('vb-mob').addEventListener('click', () => { mob = !mob; viewer.classList.toggle('mob', mob); document.getElementById('vb-mob').classList.toggle('active', mob); });
+    document.getElementById('hub-lang').addEventListener('click', (e) => { lang = lang === 'zh' ? 'en' : 'zh'; e.target.textContent = lang === 'zh' ? '默认打开：中文' : 'Default: English'; render(); });
+    document.getElementById('vb-lang').addEventListener('click', () => { lang = lang === 'zh' ? 'en' : 'zh'; vf.contentWindow?.postMessage({ type: 'set-lang', lang }, '*'); if (cur) document.getElementById('vb-raw').href = `${ITEMS.find((x) => x.id === cur).src}?lang=${lang}`; });
+    render();
+  </script>
+</body>
+</html>
