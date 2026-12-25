@@ -1,11 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-lang="en">
+<html lang="zh-CN" data-lang="zh">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <meta name="color-scheme" content="dark">
   <title>LivTwo · 真实地球体验</title>
+  <meta name="description" content="LivTwo lets you step into the real world on mobile — no headset required. Explore 36 landmarks through concept previews and join the overseas Wave 1 beta waitlist.">
+  <link rel="canonical" href="https://mocklife-qa-d5gt4yuqlfc092307-1308600480.tcloudbaseapp.com/showcase/livtwo_home.html">
+  <link rel="alternate" hreflang="en" href="https://mocklife-qa-d5gt4yuqlfc092307-1308600480.tcloudbaseapp.com/showcase/livtwo_home.html?lang=en">
+  <link rel="alternate" hreflang="zh-CN" href="https://mocklife-qa-d5gt4yuqlfc092307-1308600480.tcloudbaseapp.com/showcase/livtwo_home.html?lang=zh">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="LivTwo · Step into the real world">
+  <meta property="og:description" content="No headset needed. Guide your lifelike avatar across 36 global landmarks. Wave 1 beta (overseas first) preview for iOS TestFlight & Android 12+.">
+  <meta property="og:image" content="https://mocklife-qa-d5gt4yuqlfc092307-1308600480.tcloudbaseapp.com/showcase/assets_v33/livtwo_thumb.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="assets_v6/v16_everest_ladder_poster.webp">
   <style>
@@ -1255,7 +1264,7 @@
       background: rgba(6,14,22,0.68); color: #99f6e4; border: 1px solid rgba(94,234,212,0.52);
       backdrop-filter: blur(8px);
     }
-    .v32-live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #5eead4; animation: v32Blink 1.8s ease-in-out infinite; }
+    .v32-live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #5eead4; opacity: 0.78; }
     .v32-live.is-gold { color: #f6e2b3; border-color: rgba(232,201,138,0.52); }
     .v32-live.is-gold::before { background: #e8c98a; }
     @keyframes v32Blink { 0%,100%{opacity:1;} 50%{opacity:0.35;} }
@@ -1367,17 +1376,17 @@
 <body>
   <header class="nav" id="site-nav">
     <div class="nav-inner">
-      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="LivTwo Home">
-        <span class="brand-en">LivTwo</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-cn" data-i18n="nav.brandSub">REAL EARTH</span>
+      <a class="brand" href="#hero" data-i18n-aria="nav.brandAria" aria-label="LivTwo 首页">
+        <span class="brand-en">LivTwo</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-cn" data-i18n="nav.brandSub">真实地球</span>
       </a>
-      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="Primary navigation">
-        <a href="#hero" data-i18n="nav.reel">Experiences</a>
-        <a href="#globe-stage" data-i18n="nav.mid">Explore Earth</a>
-        <a href="#beta" data-i18n="nav.betaLink">Invite &amp; App</a>
+      <nav class="nav-links" data-i18n-aria="nav.aria" aria-label="主导航">
+        <a href="#hero" data-i18n="nav.reel">概念演示</a>
+        <a href="#globe-stage" data-i18n="nav.mid">探索地球</a>
+        <a href="#beta" data-i18n="nav.betaLink">邀请码与下载</a>
       </nav>
       <div class="nav-actions">
-        <button class="nav-lang" id="lang-toggle" type="button" aria-pressed="false"><span lang="zh-Hans">中文</span></button>
-        <a class="nav-cta" href="#beta" data-i18n="nav.cta">Get Invite</a>
+        <button class="nav-lang" id="lang-toggle" type="button" aria-pressed="true"><span lang="en">EN</span></button>
+        <a class="nav-cta" href="#beta" data-i18n="nav.cta">申请邀请码</a>
       </div>
     </div>
   </header>
@@ -1428,12 +1437,12 @@
         <div class="hero-copy">
           <div class="hero-coord" id="hero-coord">
             <span class="live-dot" aria-hidden="true"></span>
-            <span id="hero-coord-text">01 · Cross the Everest Ice Ladder</span>
+            <span id="hero-coord-text">01 · 珠峰冰梯 · 概念演示</span>
           </div>
-          <h1 class="hero-title" data-i18n-html="hero.titleHtml">Control your avatar.<br>Step into real Earth.</h1>
-          <p class="hero-lead" id="hero-lead-text">Guide your lifelike avatar on mobile and cross Everest's 1:1 Khumbu Icefall ladder.</p>
+          <h1 class="hero-title" data-i18n-html="hero.titleHtml">操控你的分身，<br>走进真实的地球。</h1>
+          <p class="hero-lead" id="hero-lead-text">无需 VR 头显，手机即可操控数字分身跨越昆布冰瀑悬空铝梯（概念演示画面）。</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#beta" data-i18n="hero.cta">Request Beta</a>
+            <a class="btn-primary" href="#beta" data-i18n="hero.cta">申请邀请码</a>
           </div>
         </div>
 
@@ -1534,7 +1543,7 @@
       <div class="v32-haze" id="horizon-haze" aria-hidden="true"></div>
       <div class="v32-hud">
         <div class="v32-cap">
-          <div class="v32-meta"><span id="gf-idx">01 / 36</span><span id="gf-cat">雪山骑行</span><span class="v32-live" id="gf-live" hidden>1080P 实景</span><span id="gf-coords">46.51° N · 11.83° E</span></div>
+          <div class="v32-meta"><span id="gf-idx">01 / 36</span><span id="gf-cat">雪山骑行</span><span class="v32-live" id="gf-live" hidden>概念视频</span><span id="gf-coords">46.51° N · 11.83° E</span></div>
           <h2 id="gf-title">多洛米蒂峰林</h2>
           <p id="gf-desc">沿白云石峭壁下的阳光盘山路破风骑行。</p>
           <div class="v32-cap-acts">
@@ -1543,11 +1552,11 @@
           </div>
         </div>
         <div class="v32-right-hud">
-          <span class="v32-mode" id="gf-mode-tag">LivTwo · 36 处真实坐标</span>
+          <span class="v32-mode" id="gf-mode-tag">LivTwo · 36 处地标 · 7 段短片</span>
         </div>
       </div>
       <div class="v32-earth-front" id="globe-box">
-        <canvas id="globe-gl" aria-label="Rotatable semi-flat Earth in foreground"></canvas>
+        <canvas id="globe-gl" aria-label="可拖拽旋转的前景真实地球"></canvas>
         <div class="v32-pins" id="ss-pins"></div>
       </div>
       <div class="v32-drag-cue" id="drag-cue">拖动真实地球旋转切景 · 点击画面预览大图</div>
@@ -1556,34 +1565,34 @@
       <div class="container">
         <div class="sec-head-split">
           <div>
-            <p class="sec-eyebrow" data-i18n="people.eyebrow">WHY PEOPLE STAY &amp; SHARE</p>
-            <h2 class="sec-h2" id="ppl-h2" data-i18n-html="people.titleHtml">Not a game skin.<br>The real you — and family.</h2>
+            <p class="sec-eyebrow" data-i18n="people.eyebrow">为你和所爱之人</p>
+            <h2 class="sec-h2" id="ppl-h2" data-i18n-html="people.titleHtml">不是虚拟角色，<br>是真实的你和家人。</h2>
           </div>
-          <p class="sec-lead" data-i18n="people.lead">Real Earth is only half the story. LivTwo brings your real face and the people you love into places most of us will never fly to.</p>
+          <p class="sec-lead" data-i18n="people.lead">LivTwo，让你在现实之外活出另一段真实旅程。无需 VR 头显，手机即可用本人授权肖像生成数字分身；亲友同框将分批开放。</p>
         </div>
         <div class="human-grid">
           <article class="human-card">
             <div class="human-media">
-              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_maya_world_poster.webp">
-                <source src="./assets_v6/avatar_maya_world.mp4" type="video/mp4">
+              <video id="ppl-vid-1" autoplay muted loop playsinline preload="metadata" poster="./assets_v33/avatar_pair_poster.webp" aria-label="本人与家人在雪山日出前的概念演示">
+                <source src="./assets_v33/avatar_pair_720p.mp4" type="video/mp4">
               </video>
-              <div class="human-inset"><img src="./assets_v6/avatar_maya_real.webp" alt="Maya real"><span data-i18n="people.realTag">REAL</span></div>
+              <div class="human-inset"><img id="ppl-img-1" src="./assets_v6/avatar_maya_real.webp" alt="本人参考照片示意"><span data-i18n="people.realTag">本人照</span></div>
             </div>
             <div class="human-body">
-              <strong data-i18n="people.c1t">From your sofa to the Khumbu Icefall</strong>
-              <p data-i18n="people.c1d">Open your phone and step straight onto Everest — then pull friends up the ridge beside you.</p>
+              <strong data-i18n="people.c1t">从下班后的沙发，到 5,500 米级昆布冰瀑</strong>
+              <p data-i18n="people.c1d">打开手机即可从冰瀑前出发；多人会合功能将随版本分批开放。</p>
             </div>
           </article>
           <article class="human-card">
             <div class="human-media">
-              <video autoplay muted loop playsinline preload="metadata" poster="./assets_v6/avatar_dad_world_poster.webp">
-                <source src="./assets_v6/avatar_dad_world.mp4" type="video/mp4">
+              <video id="ppl-vid-2" autoplay muted loop playsinline preload="metadata" poster="./assets_v33/avatar_dad_coast_poster.webp" aria-label="家人数字分身漫步阳光海岸的概念演示">
+                <source src="./assets_v33/avatar_dad_coast_720p.mp4" type="video/mp4">
               </video>
-              <div class="human-inset"><img src="./assets_v6/avatar_dad_real.webp" alt="Dad real"><span data-i18n="people.realTag">REAL</span></div>
+              <div class="human-inset"><img id="ppl-img-2" src="./assets_v6/avatar_dad_real.webp" alt="家人参考照片示意"><span data-i18n="people.realTag">本人照</span></div>
             </div>
             <div class="human-body">
-              <strong data-i18n="people.c2t">Take Dad where flights can't reach</strong>
-              <p data-i18n="people.c2d">Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.</p>
+              <strong data-i18n="people.c2t">带爸爸去一趟平时飞不到的地方</strong>
+              <p data-i18n="people.c2d">让现实中不便远行的家人，也有机会一起漫步阳光海岸（概念示意）。</p>
             </div>
           </article>
         </div>
@@ -1596,9 +1605,9 @@
       <div class="beta-head">
         <div>
           <p class="eyebrow" data-i18n-html="beta.eyebrowHtml">CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span></p>
-          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">Get Your Invite &amp; Download</h2>
+          <h2 class="beta-title" id="beta-heading" data-i18n="beta.title">申请邀请码 · 下载内测 App</h2>
         </div>
-        <p class="beta-sub" data-i18n="beta.sub">Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.</p>
+        <p class="beta-sub" data-i18n="beta.sub">首批免费内测仅面向海外开放（暂不上国内），无需 VR 头显，支持 iOS TestFlight（需 Apple ID 邮箱）与 Android 12 及以上 APK（Google Play 后续上架）。当前页面为静态预览，暂未直连发码接口。</p>
       </div>
       <div class="beta-mode-bar" role="group" data-i18n-aria="beta.modeAria" aria-label="Invite mode">
         <button class="bmode-btn" type="button" id="bmode-apply" aria-pressed="true" data-i18n="beta.modeApply">Request Invite Code</button>
@@ -1628,17 +1637,17 @@
         </div>
         <div class="app-dl-cards">
           <div class="store-chip"><span>iOS · TestFlight</span><small data-i18n="beta.iosBadge">Unlock with invite</small></div>
-          <div class="store-chip"><span>Android · APK</span><small data-i18n="beta.androidBadge">Android 12+ · Batch 1</small></div>
-          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">Partner / Investor →</button>
+          <div class="store-chip"><span>Android · APK</span><small data-i18n="beta.androidBadge">Android 12 及以上 · 首批内测</small></div>
+          <button class="partner-toggle" type="button" id="partner-toggle" data-i18n="beta.partnerClosed">投资 / 合作交流 →</button>
         </div>
         <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
       </form>
       <div class="wechat-notice" id="wechat-notice" data-i18n="beta.wechatNotice">
-        Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".
+        当前内置浏览器不支持直接安装 APK。请点击右上角「···」选择「在默认浏览器中打开」，并仅从 LivTwo 官方域名下载。
       </div>
       <div class="footer-line">
-        <span class="footer-brand" data-i18n="footer.brand">© 2026 LivTwo</span>
-        <span data-i18n="footer.legal">Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta</span>
+        <span class="footer-brand" data-i18n-html="footer.brandHtml">© 2026 LivTwo · <a href="mailto:contact@livtwo.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">contact@livtwo.com</a></span>
+        <span data-i18n="footer.legal">地球影像：NASA Blue Marble / Black Marble（不代表 NASA 背书）· 画面含概念演示，非实机录屏 · 人像仅限本人或获授权成年人使用，不用于公开训练，可随时联系邮箱申请删除</span>
       </div>
     </div>
   </footer>
@@ -1650,7 +1659,7 @@
 
   <div class="dive-view" id="dive-view" role="dialog" aria-modal="true" aria-label="Destination view" hidden>
     <div class="dive-media">
-      <img id="dv-img" src="./assets_v6/flagship_dolomites_poster.webp" alt="">
+      <img id="dv-img" src="./assets_v6/flagship_dolomites_poster.webp" alt="地标预览大图">
       <video id="dv-vid" muted loop playsinline preload="none" hidden></video>
     </div>
     <div class="dive-scrim"></div>
@@ -1665,8 +1674,8 @@
       <div class="dive-copy">
         <div class="g-meta" style="margin-bottom:8px;">
           <span class="g-cat" id="dv-cat">Climb</span>
-          <span id="dv-meta">27.99° N · 86.93° E</span>
-          <span class="g-live" id="dv-live" hidden data-i18n="globe.liveTag">1080P FILM</span>
+          <span id="dv-meta">27.99° N · 86.93° E · 8,848.86 M</span>
+          <span class="g-live" id="dv-live" hidden data-i18n="globe.liveTag">概念视频</span>
         </div>
         <h3 id="dv-title">Mount Everest</h3>
         <p id="dv-desc"></p>
@@ -1680,90 +1689,108 @@
       const STORAGE_KEY = 'livtwo_lang';
       const DICT = { en: {
           htmlLang: 'en',
-          nav: { brandAria: 'LivTwo Home', brandSub: 'REAL EARTH', aria: 'Primary navigation', reel: 'Experiences', mid: 'Explore Earth', betaLink: 'Invite & App', cta: 'Get Invite', langLabel: '中文', langCode: 'zh-Hans', langAria: 'Switch language to Chinese (中文)' },
+          nav: { brandAria: 'LivTwo Home', brandSub: 'REAL EARTH', aria: 'Primary navigation', reel: 'Concept Reels', mid: 'Explore Earth', betaLink: 'Invite & App', cta: 'Request Invite', langLabel: '中文', langCode: 'zh-Hans', langAria: 'Switch language to Chinese (中文)' },
           hero: {
-            sectionAria: 'LivTwo real Earth experience', brandAria: 'LivTwo · Real Earth', brandKicker: 'REAL EARTH',
-            videoAria: ["Avatar crossing Everest's ladder", 'Swimming beside wild orcas', 'Co-climbing a Himalayan ridge'],
-            coop: 'Lin Xia · Co-Climbing', titleHtml: 'Control your avatar.<br>Step into real Earth.', cta: 'Get Invite Code',
+            sectionAria: 'LivTwo concept preview experience', brandAria: 'LivTwo · Real Earth', brandKicker: 'REAL EARTH',
+            videoAria: ["Concept preview of crossing Everest's ladder", 'Concept preview of swimming beside wild orcas', 'Concept preview of co-climbing a Himalayan ridge'],
+            coop: 'Co-Climb · Planned', titleHtml: 'Control your avatar.<br>Step into the real world.', cta: 'Request Invite',
             railAria: 'Switch showcase reel', tabs: ['Ice Ladder', 'Orca Swim', 'Co-Climb'],
             reels: [
-              { coord: '01 · Cross the Everest Ice Ladder', lead: "Guide your lifelike avatar on mobile and cross Everest's Khumbu Icefall ladder." },
-              { coord: '02 · Swim with Wild Orcas · Roadmap', lead: 'Dive into polar waters, kick forward, and swim side by side with wild orcas.' },
-              { coord: '03 · Co-Climb with Friends · Phased', lead: 'Bring real friends on mobile, pull each other up the ridge, and summit together.' }
+              { coord: '01 · Everest Ice Ladder · Concept Preview', lead: "No headset needed. Guide your avatar on mobile across Everest's Khumbu Icefall ladder (concept preview)." },
+              { coord: '02 · Swim with Wild Orcas · Planned', lead: 'Dive into polar waters and swim beside wild orcas — planned for a future release.' },
+              { coord: '03 · Co-Climb with Friends · Phased Rollout', lead: 'Bring real friends on mobile to climb together — rolling out in phased waves.' }
             ]
           },
           globe: {
-            eyebrow: 'LIVTWO · REAL EARTH',
-            title: 'Spin the real Earth. Step straight in.',
-            sub: 'Drag the planet or orbiting gallery — tap any destination to pierce the clouds and land on the ground.',
-            fAll: 'All 36', fMtn: 'Mountains', fSea: 'Ocean & Polar', fWonder: 'Wonders', fCity: 'Cities',
-            pause: 'Pause', dive: 'Dive Through Clouds ↗', liveTag: '1080P FILM'
+            eyebrow: 'LIVTWO · 36 PLACES',
+            title: '36 landmarks, 7 concept films.',
+            sub: 'Drag the globe or use arrows to browse all 36 landmarks; tap any scene to preview.',
+            modeTag: 'LivTwo · 36 Places · 7 Films',
+            dragCue: 'Drag the globe · Tap scene to preview',
+            bgAria: 'Tap to preview current scene',
+            prevAria: 'Previous destination',
+            nextAria: 'Next destination',
+            globeAria: 'Rotatable foreground Earth',
+            liveTag: 'CONCEPT FILM'
           },
-          dive: { back: '← Back to Earth Orbit', cta: 'Get Invite for This Place →' },
+          dive: { back: '← Back to Globe', cta: 'Request Invite for This Place →' },
           people: {
-            eyebrow: 'WHY PEOPLE STAY & SHARE', titleHtml: 'Not a game skin.<br>The real you — and family.',
-            lead: 'Real Earth is only half the story. LivTwo brings your real face and the people you love into places most of us will never fly to.',
-            realTag: 'REAL',
-            c1t: 'From your sofa to the Khumbu Icefall', c1d: 'Open your phone and step straight onto Everest — then pull friends up the ridge beside you.',
-            c2t: "Take Dad where flights can't reach", c2d: 'Some journeys are too far or too steep in real life. Real avatars let the whole family share Everest together.'
+            eyebrow: 'YOU & THE PEOPLE YOU LOVE', titleHtml: 'Not a character.<br>Just you — and the ones you love.',
+            lead: 'LivTwo lets you live a second journey beyond everyday life — right on your phone, no headset required. Use your own consented portrait, with family & friends joining in phased releases.',
+            realTag: 'PHOTO',
+            vid1Aria: 'Concept preview of a lifelike avatar before the Khumbu Icefall',
+            vid2Aria: 'Concept preview of family avatars strolling along a sunlit coastal trail',
+            img1Alt: 'Sample user reference photo',
+            img2Alt: 'Sample family reference photo',
+            c1t: 'From your sofa to the Khumbu Icefall', c1d: 'Open your phone and step straight onto the icefall. Group meetups roll out in phased waves.',
+            c2t: "Take Dad where flights can't reach", c2d: 'Bring loved ones who cannot travel far to walk sunlit coasts beside you (concept preview).'
           },
           beta: {
-            eyebrowHtml: 'CLOSED BETA · <span style="text-transform:none">iOS &amp; Android</span>',
-            title: 'Get Your Invite & Download', sub: 'Request a Batch 1 invite code, or redeem your code directly to install iOS TestFlight / Android APK.',
+            eyebrowHtml: 'WAVE 1 BETA · <span style="text-transform:none">Overseas First</span>',
+            title: 'Request Invite & Download', sub: 'Free Wave 1 beta (overseas first, no headset). iOS uses TestFlight (Apple Account email required); Android 12+ uses a direct APK (Google Play planned). Static preview — live signup and dispatch are not yet connected.',
             modeAria: 'Invite mode', modeApply: 'Request Invite Code', modeRedeem: 'Have a Code · Download App',
-            platformAria: 'Select your mobile platform', emailAria: 'Email address', emailPlaceholder: 'Email for your invite code (name@example.com)', submit: 'Get Invite Code',
-            codeAria: 'Enter invite code', codePlaceholder: 'Enter your invite code (e.g. LT-2026-XXXX)', redeemBtn: 'Verify & Unlock App',
-            partnerClosed: 'Partner / Investor →', partnerOpen: 'Hide partner note', orgAria: 'Partner note', orgPlaceholder: 'Fund or partner name (optional)',
-            iosBadge: 'Unlock with invite', androidBadge: 'Android 12+ · Batch 1',
+            platformAria: 'Select your mobile platform', emailAria: 'Email address', emailPlaceholder: 'Your email (Apple ID for iOS)', submit: 'Request Invite',
+            codeAria: 'Enter invite code', codePlaceholder: 'Invite code (e.g. LT-2026-XXXX)', redeemBtn: 'Check Invite Code',
+            partnerClosed: 'Partner / Investor →', partnerOpen: 'Hide partner note', orgAria: 'Investor or partner note', orgPlaceholder: 'Fund, partner, or demo note (or email contact@livtwo.com)',
+            iosBadge: 'TestFlight · Invite only', androidBadge: 'Android 12+ · APK',
             errEmail: 'Please enter a valid email address.', errCode: 'Please enter your invite code (at least 4 characters).',
-            okPreview: (email, osLabel) => `Request noted (${email} · ${osLabel}). Live invite codes dispatch once the beta API connects.`,
-            okCodePreview: (code) => `Code "${code}" noted. Direct TestFlight & APK links unlock automatically once the invite server connects.`,
-            wechatNotice: 'Direct APK install is blocked inside WeChat. Tap "···" and choose "Open in Default Browser".'
+            okPreview: (email, osLabel, org, place) => `Demo only — noted (${email} · ${osLabel}${org ? ' · ' + org : ''}${place ? ' · Interest: ' + place : ''}). Nothing was sent; live Wave 1 dispatch connects at launch.`,
+            okCodePreview: (code) => `Demo only — received "${code}". Verification and TestFlight / APK links activate once the invite backend connects (no public codes yet).`,
+            wechatNotice: 'In-app browsers (Instagram, TikTok, WeChat, etc.) block direct APK install. Tap "···" and choose "Open in Default Browser", and download only from LivTwo\'s official domain.'
           },
-          footer: { brand: '© 2026 LivTwo', legal: 'Earth imagery: NASA Blue Marble · Portrait data used only with consent · Batch 1 closed beta' }
+          footer: { brandHtml: '© 2026 LivTwo · <a href="mailto:contact@livtwo.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">contact@livtwo.com</a>', legal: 'Earth imagery: NASA Blue Marble / Black Marble (not endorsed by NASA) · Concept visuals shown, not final app capture · Consented adult portraits only; never used for public training; email us to delete' }
 }, zh: {
           htmlLang: 'zh-CN',
-          nav: { brandAria: 'LivTwo 首页', brandSub: '真实地球', aria: '主导航', reel: '实景视频', mid: '探索地球', betaLink: '邀请码与下载', cta: '拿邀请码', langLabel: 'EN', langCode: 'en', langAria: 'Switch to English' },
+          nav: { brandAria: 'LivTwo 首页', brandSub: '真实地球', aria: '主导航', reel: '概念演示', mid: '探索地球', betaLink: '邀请码与下载', cta: '申请邀请码', langLabel: 'EN', langCode: 'en', langAria: 'Switch to English' },
           hero: {
-            sectionAria: 'LivTwo 真实地球进场体验', brandAria: 'LivTwo · 真实地球', brandKicker: '真实地球',
-            videoAria: ['珠峰冰瀑悬空铝梯', '与野生虎鲸并肩同游', '亲友协作登顶'],
-            coop: '林夏 · 同行中', titleHtml: '操控你的分身，<br>亲身闯真实地球。', cta: '拿邀请码',
-            railAria: '切换进场视频', tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友齐闯关'],
+            sectionAria: 'LivTwo 概念演示体验', brandAria: 'LivTwo · 真实地球', brandKicker: '真实地球',
+            videoAria: ['珠峰冰瀑悬空铝梯概念演示', '与野生虎鲸并游概念演示', '亲友同行登顶概念演示'],
+            coop: '林夏 · 协作规划中', titleHtml: '操控你的分身，<br>走进真实的地球。', cta: '申请邀请码',
+            railAria: '切换概念演示', tabs: ['过珠峰冰梯', '与虎鲸并游', '亲友同行'],
             reels: [
-              { coord: '01 · 亲手跨越珠峰冰梯', lead: '拿起手机操控真人数字分身，亲手迈过珠峰昆布冰瀑悬空铝梯。' },
-              { coord: '02 · 潜海与野生虎鲸并游 · 远期路线', lead: '潜入极地海域，主动加速，与巨型野生虎鲸并肩同游。' },
-              { coord: '03 · 拉上现实亲友协作登顶 · 批次解锁', lead: '叫上现实中的好友各自进场，在雪脊拉一把、并肩登顶。' }
+              { coord: '01 · 珠峰冰梯 · 概念演示', lead: '无需 VR 头显，手机即可操控数字分身跨越昆布冰瀑悬空铝梯（概念演示画面）。' },
+              { coord: '02 · 与野生虎鲸并游 · 规划中', lead: '潜入极地海域与野生虎鲸并肩同游——纳入后续版本规划。' },
+              { coord: '03 · 亲友同行登顶 · 分批开放', lead: '邀请现实亲友在手机端并肩登山——将随版本分批开放。' }
             ]
           },
           globe: {
-            eyebrow: 'LIVTWO · 真实地球',
-            title: '转动真实地球，推开世界之窗。',
-            sub: '拖拽星球或环绕画廊，点击地标穿云直达现场。',
-            fAll: '全部 36', fMtn: '雪山攀登', fSea: '海洋极地', fWonder: '世界奇观', fCity: '城市人文',
-            pause: '暂停巡航', dive: '穿云进入此地 ↗', liveTag: '1080P 实片'
+            eyebrow: 'LIVTWO · 36 处地标',
+            title: '36 处地标预览，7 段概念短片。',
+            sub: '拖拽地球或点击箭头浏览全部 36 处地标，点击画面放大预览。',
+            modeTag: 'LivTwo · 36 处地标 · 7 段短片',
+            dragCue: '拖动真实地球旋转切景 · 点击画面预览大图',
+            bgAria: '点击预览当前场景大图',
+            prevAria: '上一个地点',
+            nextAria: '下一个地点',
+            globeAria: '可拖拽旋转的前景真实地球',
+            liveTag: '概念视频'
           },
-          dive: { back: '← 返回地球轨道', cta: '拿邀请码体验此地 →' },
+          dive: { back: '← 返回地球', cta: '申请邀请码体验此地 →' },
           people: {
-            eyebrow: '为什么大家会留下来、愿意分享', titleHtml: '不是冷冰冰的游戏皮，<br>是真实的你和家人。',
-            lead: '震撼的地球景观只是第一步。真正打动人的是：你自己的脸，还有平时飞不到的爸妈，都在这里同框。',
-            realTag: '现实',
-            c1t: '从下班后的沙发，到 6,000 米昆布冰瀑', c1d: '打开手机就能在昆布冰川前出发，还能随时喊朋友上来会合。',
-            c2t: '带爸爸去一趟平时飞不到的地方', c2d: '有些旅程太远、太陡。真人分身让全家人都能在雪山里笑成一片。'
+            eyebrow: '为你和所爱之人', titleHtml: '不是虚拟角色，<br>是真实的你和家人。',
+            lead: 'LivTwo，让你在现实之外活出另一段真实旅程。无需 VR 头显，手机即可用本人授权肖像生成数字分身；亲友同框将分批开放。',
+            realTag: '本人照',
+            vid1Aria: '数字分身在昆布冰瀑前的概念演示',
+            vid2Aria: '家人数字分身漫步阳光海岸的概念演示',
+            img1Alt: '本人参考照片示意',
+            img2Alt: '家人参考照片示意',
+            c1t: '从下班后的沙发，到 5,500 米级昆布冰瀑', c1d: '打开手机即可从冰瀑前出发；多人会合功能将随版本分批开放。',
+            c2t: '带爸爸去一趟平时飞不到的地方', c2d: '让现实中不便远行的家人，也有机会一起漫步阳光海岸（概念示意）。'
           },
           beta: {
-            eyebrowHtml: '首批定向内测 · <span style="text-transform:none">iOS / Android</span>',
-            title: '拿邀请码 · 下载内测 App', sub: '登记邮箱申请首批邀请码；已有邀请码可直接验证解锁 iOS TestFlight / Android APK 安装。',
+            eyebrowHtml: '首批海外内测 · <span style="text-transform:none">iOS &amp; Android</span>',
+            title: '申请邀请码 · 下载内测 App', sub: '首批免费内测仅面向海外开放（暂不上国内），无需 VR 头显，支持 iOS TestFlight（需 Apple ID 邮箱）与 Android 12 及以上 APK（Google Play 后续上架）。当前页面为静态预览，暂未直连发码接口。',
             modeAria: '选择操作模式', modeApply: '申请邀请码', modeRedeem: '我有邀请码 · 下载 App',
-            platformAria: '选择手机系统', emailAria: '接收邀请码的邮箱', emailPlaceholder: '输入常用邮箱接收邀请码（name@example.com）', submit: '申请邀请码',
-            codeAria: '输入邀请码', codePlaceholder: '输入你的邀请码（例如：LT-2026-XXXX）', redeemBtn: '验证并解锁下载',
-            partnerClosed: '投资 / 合作交流 →', partnerOpen: '收起合作备注', orgAria: '机构备注', orgPlaceholder: '机构或称呼（选填）',
-            iosBadge: '凭邀请码解锁', androidBadge: '系统 12+ · 首批开放中',
+            platformAria: '选择手机系统', emailAria: '接收邀请码的邮箱', emailPlaceholder: '输入邮箱接收邀请码', submit: '申请邀请码',
+            codeAria: '输入邀请码', codePlaceholder: '输入邀请码（如 LT-2026-XXXX）', redeemBtn: '校验邀请码',
+            partnerClosed: '投资 / 合作交流 →', partnerOpen: '收起合作备注', orgAria: '机构或合作备注', orgPlaceholder: '机构 / 合作或 BP 备注（也可直邮 contact@livtwo.com）',
+            iosBadge: 'TestFlight · 凭码解锁', androidBadge: 'Android 12+ · 首批海外',
             errEmail: '请输入有效的电子邮箱地址。', errCode: '请输入有效的邀请码（至少 4 位）。',
-            okPreview: (email, osLabel) => `已登记申请（${email} · ${osLabel}）。演示版暂未直连发码服务，正式接入后将自动发码。`,
-            okCodePreview: (code) => `已记录邀请码「${code}」。演示版暂未直连验证服务，正式接入后将放出 TestFlight 与 APK 下载链接。`,
-            wechatNotice: '微信内无法直接下载安装 APK。请点击右上角「···」选择「在默认浏览器中打开」。'
+            okPreview: (email, osLabel, org, place) => `演示模式已记录（${email} · ${osLabel}${org ? ' · 备注：' + org : ''}${place ? ' · 意向地点：' + place : ''}）。未真实发信，正式海外内测开放后将按顺序通知。`,
+            okCodePreview: (code) => `演示模式已接收「${code}」。正式验证接口接入后，将开放 TestFlight 与官方 APK 下载（当前暂无公开码）。`,
+            wechatNotice: '当前内置浏览器不支持直接安装 APK。请点击右上角「···」选择「在默认浏览器中打开」，并仅从 LivTwo 官方域名下载。'
           },
-          footer: { brand: '© 2026 LivTwo', legal: '地球影像来源：NASA Blue Marble · 人像数据仅在本人授权下使用 · 首批定向内测' }
+          footer: { brandHtml: '© 2026 LivTwo · <a href="mailto:contact@livtwo.com" style="color:inherit;text-decoration:underline;text-underline-offset:3px">contact@livtwo.com</a>', legal: '地球影像：NASA Blue Marble / Black Marble（不代表 NASA 背书）· 画面含概念演示，非实机录屏 · 人像仅限本人或获授权成年人使用，不用于公开训练，可随时联系邮箱申请删除' }
 } };
       const resolvePath = (o, p) => p.split('.').reduce((a, k) => (a == null ? undefined : a[k]), o);
       const resolveInit = () => {
@@ -1785,7 +1812,7 @@
       };
       window.LivTwoI18n = {
         getLang: () => curLang, getDict: () => DICT[curLang],
-        setLang: (n) => { curLang = n === 'zh' ? 'zh' : 'en'; apply(curLang); try { localStorage.setItem(STORAGE_KEY, curLang); } catch (_) {} window.dispatchEvent(new CustomEvent('livtwo:langchange', { detail: { lang: curLang } })); },
+        setLang: (n) => { curLang = n === 'zh' ? 'zh' : 'en'; apply(curLang); try { localStorage.setItem(STORAGE_KEY, curLang); } catch (_) {} try { const u = new URL(location.href); u.searchParams.set('lang', curLang); history.replaceState(null, '', u.pathname + u.search + u.hash); } catch (_) {} window.dispatchEvent(new CustomEvent('livtwo:langchange', { detail: { lang: curLang } })); },
         toggleLang: () => window.LivTwoI18n.setLang(curLang === 'en' ? 'zh' : 'en')
       };
       apply(curLang);
@@ -1796,8 +1823,7 @@
   <script type="module">
     import * as THREE from './vendor/three.module.js';
     const REELS = [{ dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: false }, { dur: 8.0, rate: 1.0, showCoop: true }];
-    const POIS = [{"id": "dolomites", "cat": "mountain", "lat": 46.51, "lon": 11.83, "thumb": "./assets_v19/pois/dolomites_t.webp", "full": "./assets_v6/flagship_dolomites_poster.webp", "enCat": "Climb & Ride", "zhCat": "雪山骑行", "enName": "Dolomites", "zhName": "多洛米蒂峰林", "enDesc": "Ride sunlit Alpine switchbacks flanked by soaring limestone towers.", "zhDesc": "沿白云石峭壁下的阳光盘山路破风骑行。", "meta": "46.51° N · 11.83° E", "card": "./assets_v6/flagship_dolomites_poster.webp"}, {"id": "everest", "cat": "mountain", "lat": 27.99, "lon": 86.93, "thumb": "./assets_v19/pois/everest_t.webp", "full": "./assets_v6/v16_everest_ladder_poster.webp", "video": "./assets_v6/v16_everest_ladder_8s_1080p.mp4", "enCat": "Climb", "zhCat": "极境攀登", "enName": "Mount Everest", "zhName": "珠穆朗玛峰", "enDesc": "Step across crevasse ladders on the real Khumbu Icefall route.", "zhDesc": "跨越昆布冰瀑悬空铝梯，沿南坡直攀世界之巅。", "meta": "27.99° N · 86.93° E · 8,848 M", "card": "./assets_v6/v16_everest_ladder_poster.webp"}, {"id": "orcas", "cat": "ocean", "lat": 70.03, "lon": 20.97, "thumb": "./assets_v19/pois/orcas_t.webp", "full": "./assets_v6/v16_orca_swim_poster.webp", "video": "./assets_v6/v16_orca_swim_8s_1080p.mp4", "enCat": "Dive", "zhCat": "海洋深潜", "enName": "Skjervøy Fjord", "zhName": "挪威虎鲸峡湾", "enDesc": "Freedive under winter polar light beside wild Norwegian orcas.", "zhDesc": "在极地冬日阳光碎影下，与野生虎鲸并肩潜游。", "meta": "70.03° N · 20.97° E", "card": "./assets_v6/v16_orca_swim_poster.webp"}, {"id": "maldives", "cat": "ocean", "lat": 5.73, "lon": 73.41, "thumb": "./assets_v19/pois/maldives_t.webp", "full": "./assets_v6/hero_maldives_lagoon_poster.webp", "enCat": "Lagoon", "zhCat": "海岛漫游", "enName": "Soneva Jani", "zhName": "马尔代夫潟湖", "enDesc": "Glide over emerald sandbars and jump straight into coral reefs.", "zhDesc": "飞掠翡翠环礁与水上木屋，转身跃入珊瑚海。", "meta": "5.73° N · 73.41° E", "card": "./assets_v6/hero_maldives_lagoon_poster.webp"}, {"id": "matterhorn", "cat": "mountain", "lat": 45.98, "lon": 7.66, "thumb": "./assets_v19/pois/matterhorn_t.webp", "full": "./assets_v19/pois/matterhorn.webp", "enCat": "Alpine", "zhCat": "雪山倒影", "enName": "Matterhorn & Riffelsee", "zhName": "瑞士马特洪峰", "enDesc": "Watch golden alpenglow mirror across still Riffelsee alpine water.", "zhDesc": "在如镜的里费尔湖畔，仰望金色日照金山。", "meta": "45.98° N · 7.66° E · 4,478 M", "card": "./assets_v19/pois/matterhorn.webp"}, {"id": "fuji", "cat": "mountain", "lat": 35.36, "lon": 138.73, "thumb": "./assets_v19/pois/fuji_t.webp", "full": "./assets_v19/pois/fuji.webp", "enCat": "Summit", "zhCat": "云海火山", "enName": "Mount Fuji", "zhName": "日本富士山", "enDesc": "Rise above a sea of golden dawn clouds around the snow-crowned cone.", "zhDesc": "穿出金色黎明云海，亲临白雪覆盖的火山锥。", "meta": "35.36° N · 138.73° E · 3,776 M", "card": "./assets_v19/pois/fuji.webp"}, {"id": "roraima", "cat": "wonder", "lat": 5.14, "lon": -60.76, "thumb": "./assets_v19/pois/roraima_t.webp", "full": "./assets_v19/pois/roraima.webp", "enCat": "Tepui", "zhCat": "天空秘境", "enName": "Mount Roraima", "zhName": "南美罗赖马山", "enDesc": "Stand atop sheer sandstone cliffs piercing morning jungle clouds.", "zhDesc": "跃上垂直矗立云海之上的南美远古桌面山。", "meta": "5.14° N · 60.76° W", "card": "./assets_v19/pois/roraima.webp"}, {"id": "tahiti", "cat": "ocean", "lat": -17.86, "lon": -149.25, "thumb": "./assets_v19/pois/tahiti_t.webp", "full": "./assets_v19/pois/tahiti.webp", "enCat": "Ocean", "zhCat": "海浪峡谷", "enName": "Tahiti Teahupo'o", "zhName": "大溪地特阿胡波", "enDesc": "Face crystal curling Pacific swells framed by emerald volcanic peaks.", "zhDesc": "直面通透翡翠巨浪与云雾缭绕的热带火山峰。", "meta": "17.86° S · 149.25° W", "card": "./assets_v19/pois/tahiti.webp"}, {"id": "maasai", "cat": "wonder", "lat": -1.38, "lon": 35.02, "thumb": "./assets_v19/pois/maasai_t.webp", "full": "./assets_v19/pois/maasai.webp", "enCat": "Wildlife", "zhCat": "旷野奇观", "enName": "Maasai Mara", "zhName": "肯尼亚马赛马拉", "enDesc": "Hover at sunrise over the thunderous Mara River migration crossing.", "zhDesc": "黎明低空掠过马拉河，亲历壮阔生命大迁徙。", "meta": "1.38° S · 35.02° E", "card": "./assets_v19/pois/maasai.webp"}, {"id": "neptune", "cat": "ocean", "lat": -35.24, "lon": 136.07, "thumb": "./assets_v19/pois/neptune_t.webp", "full": "./assets_v19/pois/neptune.webp", "enCat": "Deep Sea", "zhCat": "远洋潜游", "enName": "Neptune Islands", "zhName": "澳洲海王星群岛", "enDesc": "Float beneath sunlit South Australian beams as great whites glide past.", "zhDesc": "潜入澄澈蓝海光柱之间，近观大白鲨优雅巡游。", "meta": "35.24° S · 136.07° E", "card": "./assets_v19/pois/neptune.webp"}, {"id": "antelope", "cat": "wonder", "lat": 36.86, "lon": -111.37, "thumb": "./assets_v19/pois/antelope_t.webp", "full": "./assets_v19/pois/antelope.webp", "enCat": "Canyon", "zhCat": "光影峡谷", "enName": "Upper Antelope Canyon", "zhName": "上羚羊峡谷", "enDesc": "Follow blazing vertical sunbeams through swirling amber sandstone.", "zhDesc": "穿行红砂岩波浪谷，追逐从天而降的金色光束。", "meta": "36.86° N · 111.37° W", "card": "./assets_v19/pois/antelope.webp"}, {"id": "shirakawago", "cat": "city", "lat": 36.26, "lon": 136.91, "thumb": "./assets_v19/pois/shirakawago_t.webp", "full": "./assets_v19/pois/shirakawago.webp", "enCat": "Village", "zhCat": "雪夜灯火", "enName": "Shirakawa-go", "zhName": "白川乡合掌造", "enDesc": "Walk quiet snowbound trails beneath warm-lit thatched gables at dusk.", "zhDesc": "踏入暮色蓝调里的皑皑雪村，看茅屋灯火初上。", "meta": "36.26° N · 136.91° E", "card": "./assets_v19/pois/shirakawago.webp"}, {"id": "coop", "cat": "mountain", "lat": 28.04, "lon": 86.99, "thumb": "./assets_v19/pois/coop_t.webp", "full": "./assets_v6/v16_friends_coop_poster.webp", "video": "./assets_v6/v16_friends_coop_8s_1080p.mp4", "enCat": "Together", "zhCat": "亲友同行", "enName": "Himalayan Ridge", "zhName": "喜马拉雅雪脊", "enDesc": "Bring real friends on mobile and pull each other up to the cloud sea.", "zhDesc": "拉上现实好友各自进场，在云海雪脊并肩登顶。", "meta": "28.04° N · 86.99° E", "card": "./assets_v6/v16_friends_coop_poster.webp"}, {"id": "kilimanjaro", "cat": "mountain", "lat": -3.08, "lon": 37.35, "thumb": "./assets_v19/pois/kilimanjaro_t.webp", "full": "./assets_v19/pois/kilimanjaro.webp", "enCat": "Summit", "zhCat": "赤道雪峰", "enName": "Mount Kilimanjaro", "zhName": "乞力马扎罗山", "enDesc": "Watch savanna mist clear beneath Africa's glowing equatorial glacier.", "zhDesc": "在东非草原晨雾与象群之上，仰望金色赤道雪顶。", "meta": "3.08° S · 37.35° E · 5,895 M", "card": "./assets_v19/pois/kilimanjaro.webp"}, {"id": "horseshoe", "cat": "wonder", "lat": 36.88, "lon": -111.51, "thumb": "./assets_v19/pois/horseshoe_t.webp", "full": "./assets_v19/pois/horseshoe.webp", "enCat": "Canyon", "zhCat": "旷野峡湾", "enName": "Horseshoe Bend", "zhName": "美国马蹄湾", "enDesc": "Soar above the emerald Colorado River bending through fiery stone.", "zhDesc": "俯瞰翡翠色科罗拉多河在赤红峡谷中划出弧线。", "meta": "36.88° N · 111.51° W", "card": "./assets_v19/pois/horseshoe.webp"}, {"id": "colosseum", "cat": "city", "lat": 41.89, "lon": 12.49, "thumb": "./assets_v19/pois/colosseum_t.webp", "full": "./assets_v19/pois/colosseum.webp", "enCat": "Heritage", "zhCat": "历史遗迹", "enName": "Rome Colosseum", "zhName": "罗马斗兽场", "enDesc": "Stroll tranquil twilight cobblestones before glowing ancient arches.", "zhDesc": "在暮蓝夜幕下漫步空旷石街，近观千年石拱。", "meta": "41.89° N · 12.49° E", "card": "./assets_v19/pois/colosseum.webp"}, {"id": "petra", "cat": "wonder", "lat": 30.32, "lon": 35.45, "thumb": "./assets_v19/pois/petra_t.webp", "full": "./assets_r3/petra_prism.webp", "enCat": "Wonder", "zhCat": "玫瑰古城", "enName": "Petra Treasury", "zhName": "约旦佩特拉", "enDesc": "Step out of the rose-sandstone gorge into glowing desert morning.", "zhDesc": "走出百米玫瑰砂岩峡谷，直面晨光照亮的古城。", "meta": "30.32° N · 35.45° E", "card": "./assets_r3/petra_prism.webp"}, {"id": "sipadan", "cat": "ocean", "lat": 4.12, "lon": 118.63, "thumb": "./assets_v19/pois/sipadan_t.webp", "full": "./assets_mocklife/sipadan.webp", "enCat": "Dive", "zhCat": "深蓝风暴", "enName": "Sipadan Vortex", "zhName": "诗巴丹梭鱼风暴", "enDesc": "Spin inside a cathedral swirl of silver barracudas beneath blue rays.", "zhDesc": "潜入数千条银色梭鱼围成的深蓝水下漩涡。", "meta": "4.12° N · 118.63° E", "card": "./assets_mocklife/sipadan.webp"}, {"id": "paris", "cat": "city", "lat": 48.86, "lon": 2.31, "thumb": "./assets_v19/pois/paris_t.webp", "full": "./assets_v19/pois/paris.webp", "enCat": "City", "zhCat": "暮色水岸", "enName": "Paris Seine", "zhName": "巴黎塞纳河畔", "enDesc": "Cross gilded Pont Alexandre III facing the rose-lit Eiffel silhouette.", "zhDesc": "漫步金色亚历山大三世桥，远眺晚霞中的铁塔。", "meta": "48.86° N · 2.31° E", "card": "./assets_v19/pois/paris.webp"}, {"id": "yosemite", "cat": "mountain", "lat": 37.72, "lon": -119.64, "thumb": "./assets_v19/pois/yosemite_t.webp", "full": "./assets_v19/pois/yosemite.webp", "enCat": "Valley", "zhCat": "花岗岩谷", "enName": "Yosemite El Capitan", "zhName": "优胜美地酋长岩", "enDesc": "Pause beside mirrored valley pines beneath amber granite monoliths.", "zhDesc": "在倒映松林的河谷边，仰望夕阳点燃的酋长岩。", "meta": "37.72° N · 119.64° W", "card": "./assets_v19/pois/yosemite.webp"}, {"id": "neko", "cat": "ocean", "lat": -64.0, "lon": -62.0, "thumb": "./assets_v19/pois/neko_t.webp", "full": "./assets_r3/glacier_monolith.webp", "enCat": "Polar", "zhCat": "极地冰湾", "enName": "Neko Harbour", "zhName": "南极尼科港", "enDesc": "Stand quietly before sculpted blue icebergs on mirror basalt seas.", "zhDesc": "站在如镜的南极玄武岩海湾，仰望静谧蓝冰山。", "meta": "64.00° S · 62.00° W", "card": "./assets_r3/glacier_monolith.webp"}, {"id": "torii", "cat": "city", "lat": 34.97, "lon": 135.77, "thumb": "./assets_v19/pois/torii_t.webp", "full": "./assets_v19/pois/torii.webp", "enCat": "Trail", "zhCat": "林间古道", "enName": "Senbon Torii", "zhName": "京都千本鸟居", "enDesc": "Walk quiet dawn sunbeams inside Kyoto's endless vermilion corridor.", "zhDesc": "穿过清晨阳光洒落的朱红鸟居隧道与古杉林。", "meta": "34.97° N · 135.77° E", "card": "./assets_v19/pois/torii.webp"}, {"id": "london", "cat": "city", "lat": 51.5, "lon": -0.08, "thumb": "./assets_v19/pois/london_t.webp", "full": "./assets_v19/pois/london.webp", "enCat": "City", "zhCat": "泰晤士暮色", "enName": "London Tower Bridge", "zhName": "伦敦塔桥仓库街", "enDesc": "Wander calm blue-hour riverfront views across glowing Gothic towers.", "zhDesc": "沿泰晤士河静赏暮色灯火点亮的哥特式双塔。", "meta": "51.50° N · 0.08° W", "card": "./assets_v19/pois/london.webp"}, {"id": "teide", "cat": "mountain", "lat": 28.27, "lon": -16.64, "thumb": "./assets_v19/pois/teide_t.webp", "full": "./assets_v19/pois/teide.webp", "enCat": "Volcano", "zhCat": "星空云海", "enName": "Mount Teide", "zhName": "西班牙泰德峰", "enDesc": "Watch first stars emerge over Atlantic cloud seas from volcanic ridges.", "zhDesc": "在大西洋银色云海之上，静看暮色火山与初星。", "meta": "28.27° N · 16.64° W · 3,715 M", "card": "./assets_v19/pois/teide.webp"}, {"id": "titanic", "cat": "ocean", "lat": 41.73, "lon": -49.95, "thumb": "./assets_v19/pois/titanic_t.webp", "full": "./assets_mocklife/titanic.webp", "enCat": "Abyss", "zhCat": "深海探秘", "enName": "RMS Titanic Wreck", "zhName": "泰坦尼克号深海", "enDesc": "Descend 3,800 m into North Atlantic darkness toward the storied bow.", "zhDesc": "下潜三千八百米幽蓝深海，探访传奇船首遗迹。", "meta": "41.73° N · 49.95° W · −3,800 M", "card": "./assets_mocklife/titanic.webp"}, {"id": "shenzhen", "cat": "city", "lat": 22.53, "lon": 114.06, "thumb": "./assets_v19/pois/shenzhen_t.webp", "full": "./assets_v19/pois/shenzhen.webp", "enCat": "Skyline", "zhCat": "都市天际", "enName": "Shenzhen Bay", "zhName": "深圳湾天际线", "enDesc": "Glide across sleek mirrored glass towers glowing at coastal dusk.", "zhDesc": "在华灯初上的深圳湾畔，掠过现代玻璃天际线。", "meta": "22.53° N · 114.06° E", "card": "./assets_v19/pois/shenzhen.webp"}, {"id": "berlin", "cat": "city", "lat": 52.52, "lon": 13.38, "thumb": "./assets_v19/pois/berlin_t.webp", "full": "./assets_v19/pois/berlin.webp", "enCat": "Heritage", "zhCat": "城市广场", "enName": "Brandenburg Gate", "zhName": "柏林勃兰登堡门", "enDesc": "Walk quiet sunrise granite across Europe's timeless neoclassical gate.", "zhDesc": "在金色晨曦中走进静谧开阔的柏林历史广场。", "meta": "52.52° N · 13.38° E", "card": "./assets_v19/pois/berlin.webp"}, {"id": "lofoten", "cat": "wonder", "lat": 69.51, "lon": 17.6, "thumb": "./assets_v19/pois/lofoten_t.webp", "full": "./assets_mocklife/lofoten.webp", "enCat": "Fjord", "zhCat": "极北峡湾", "enName": "Lofoten & Segla", "zhName": "挪威塞尼亚峡湾", "enDesc": "Wander coastal villages nestled below jagged Arctic granite peaks.", "zhDesc": "漫步北极圈内险峻花岗岩峰脚下的海岸渔村。", "meta": "69.51° N · 17.60° E", "card": "./assets_mocklife/lofoten.webp"}, {"id": "sf", "cat": "city", "lat": 37.8, "lon": -122.41, "thumb": "./assets_v19/pois/sf_t.webp", "full": "./assets_v19/pois/sf.webp", "enCat": "Coast", "zhCat": "湾区雾霭", "enName": "Coit Tower SF", "zhName": "旧金山科伊特塔", "enDesc": "Catch golden Bay Bridge sunlight drifting beneath Pacific sea fog.", "zhDesc": "在太平洋薄雾与金色夕阳里远望海湾大桥。", "meta": "37.80° N · 122.41° W", "card": "./assets_v19/pois/sf.webp"}, {"id": "kamakura", "cat": "city", "lat": 35.31, "lon": 139.5, "thumb": "./assets_v19/pois/kamakura_t.webp", "full": "./assets_v19/pois/kamakura.webp", "enCat": "Coast", "zhCat": "海岸铁道", "enName": "Kamakura Crossing", "zhName": "镰仓高校前道口", "enDesc": "Pause beside shimmering Sagami Bay as the green seaside tram rolls by.", "zhDesc": "听海浪拍岸，看复古电车驶过金色相模湾道口。", "meta": "35.31° N · 139.50° E", "card": "./assets_v19/pois/kamakura.webp"}, {"id": "gasadalur", "cat": "wonder", "lat": 62.11, "lon": -7.43, "thumb": "./assets_v19/pois/gasadalur_t.webp", "full": "./assets_mocklife/gasadalur.webp", "enCat": "Cliff", "zhCat": "入海瀑布", "enName": "Gásadalur", "zhName": "法罗加萨达鲁", "enDesc": "Stand on emerald cliffs watching a waterfall drop into the Atlantic.", "zhDesc": "伫立翠绿海崖边，看瀑布直落北大西洋。", "meta": "62.11° N · 7.43° W", "card": "./assets_mocklife/gasadalur.webp"}, {"id": "chamonix", "cat": "mountain", "lat": 45.92, "lon": 6.87, "thumb": "./assets_v19/pois/chamonix_t.webp", "full": "./assets_mocklife/chamonix.webp", "enCat": "Alpine", "zhCat": "阿尔卑斯", "enName": "Chamonix Mont Blanc", "zhName": "夏蒙尼勃朗峰", "enDesc": "Breathe crisp glacier air sweeping across high French Alpine meadows.", "zhDesc": "置身勃朗峰下，俯瞰冰川与绵延翠绿山谷。", "meta": "45.92° N · 6.87° E", "card": "./assets_mocklife/chamonix.webp"}, {"id": "dunhuang", "cat": "wonder", "lat": 40.09, "lon": 94.67, "thumb": "./assets_v19/pois/dunhuang_t.webp", "full": "./assets_mocklife/dunhuang.webp", "enCat": "Desert", "zhCat": "大漠孤烟", "enName": "Dunhuang Dunes", "zhName": "敦煌鸣沙山", "enDesc": "Trace Silk Road crests curving down around serene crescent oasis water.", "zhDesc": "沿丝路沙脊蜿蜒而行，遥望大漠月牙绿洲。", "meta": "40.09° N · 94.67° E", "card": "./assets_mocklife/dunhuang.webp"}, {"id": "hongkong", "cat": "city", "lat": 22.28, "lon": 114.15, "thumb": "./assets_v19/pois/hongkong_t.webp", "full": "./assets_mocklife/hongkong.webp", "enCat": "Night", "zhCat": "维港夜景", "enName": "Victoria Peak", "zhName": "香港太平山顶", "enDesc": "Look down over glittering harbor towers glowing deep into night.", "zhDesc": "立于太平山巅，俯瞰维多利亚港璀璨夜色。", "meta": "22.28° N · 114.15° E", "card": "./assets_mocklife/hongkong.webp"}, {"id": "kyoto", "cat": "city", "lat": 35.03, "lon": 135.77, "thumb": "./assets_v19/pois/kyoto_t.webp", "full": "./assets_mocklife/kyoto.webp", "enCat": "Garden", "zhCat": "古木庭院", "enName": "Kyoto Timber Paths", "zhName": "京都古寺庭院", "enDesc": "Slow down beneath sunlit cedar eaves and quiet white gravel paths.", "zhDesc": "在古朴木构飞檐与白砂松影间放慢脚步。", "meta": "35.03° N · 135.77° E", "card": "./assets_mocklife/kyoto.webp"}, {"id": "venice", "cat": "city", "lat": 45.44, "lon": 12.34, "thumb": "./assets_v19/pois/venice_t.webp", "full": "./assets_mocklife/venice.webp", "enCat": "Canal", "zhCat": "水城暮光", "enName": "Venice San Marco", "zhName": "威尼斯圣马可", "enDesc": "Stroll marble squares reflected in deep twilight Adriatic blue.", "zhDesc": "穿过暮色倒映的大理石广场与运河拱桥。", "meta": "45.44° N · 12.34° E", "card": "./assets_mocklife/venice.webp"}];
-    const EXTRA_PINS = [[54.84, 18.31], [36.01, 139.08], [33.85, 132.79], [35.3, 139.48], [46.58, 8.39], [37.02, -111.54], [34.05, -118.25], [-43.23, 171.72], [27.91, 108.69], [-37.87, 175.68], [34.65, 135.52], [35.66, 139.67], [35.69, 139.71], [34.48, 134.19], [-8.04, 114.44], [28.45, 121.9]];
+    const POIS = [{"id": "dolomites", "cat": "mountain", "lat": 46.51, "lon": 11.83, "thumb": "./assets_v19/pois/dolomites_t.webp", "full": "./assets_v6/flagship_dolomites_poster.webp", "enCat": "Climb & Ride", "zhCat": "雪山骑行", "enName": "Dolomites", "zhName": "多洛米蒂峰林", "enDesc": "Ride sunlit Alpine switchbacks flanked by soaring dolomite towers.", "zhDesc": "沿白云石峭壁下的阳光盘山路破风骑行。", "meta": "46.51° N · 11.83° E", "card": "./assets_v6/flagship_dolomites_poster.webp", "video": "./assets_v33/dolomites_720p.mp4"}, {"id": "everest", "cat": "mountain", "lat": 27.99, "lon": 86.93, "thumb": "./assets_v19/pois/everest_t.webp", "full": "./assets_v6/v16_everest_ladder_poster.webp", "video": "./assets_v6/v16_everest_ladder_8s_1080p.mp4?v=161", "enCat": "Climb", "zhCat": "极境攀登", "enName": "Mount Everest", "zhName": "珠穆朗玛峰", "enDesc": "Step across crevasse ladders on the real Khumbu Icefall route.", "zhDesc": "跨越昆布冰瀑悬空铝梯，沿南坡直攀世界之巅。", "meta": "27.99° N · 86.93° E · 8,848.86 M", "card": "./assets_v6/v16_everest_ladder_poster.webp"}, {"id": "orcas", "cat": "ocean", "lat": 70.03, "lon": 20.97, "thumb": "./assets_v19/pois/orcas_t.webp", "full": "./assets_v6/v16_orca_swim_poster.webp", "video": "./assets_v6/v16_orca_swim_8s_1080p.mp4?v=161", "enCat": "Freedive", "zhCat": "极地并游", "enName": "Skjervøy, Norway", "zhName": "挪威斯凯尔沃伊", "enDesc": "Freedive in Arctic winter blue twilight beside wild Norwegian orcas.", "zhDesc": "在极地冬日蓝调微光下，与野生虎鲸并肩潜游。", "meta": "70.03° N · 20.97° E", "card": "./assets_v6/v16_orca_swim_poster.webp"}, {"id": "maldives", "cat": "ocean", "lat": 5.73, "lon": 73.41, "thumb": "./assets_v19/pois/maldives_t.webp", "full": "./assets_v6/hero_maldives_lagoon_poster.webp", "enCat": "Lagoon", "zhCat": "海岛漫游", "enName": "Soneva Jani", "zhName": "马尔代夫 · 索尼娃贾尼", "enDesc": "Glide over emerald sandbars and jump straight into coral reefs.", "zhDesc": "飞掠翡翠环礁与水上木屋，转身跃入印度洋珊瑚礁海。", "meta": "5.73° N · 73.41° E", "card": "./assets_v6/hero_maldives_lagoon_poster.webp", "video": "./assets_v33/maldives_720p.mp4"}, {"id": "matterhorn", "cat": "mountain", "lat": 45.98, "lon": 7.66, "thumb": "./assets_v19/pois/matterhorn_t.webp", "full": "./assets_v19/pois/matterhorn.webp", "enCat": "Alpine", "zhCat": "雪山倒影", "enName": "Matterhorn & Riffelsee", "zhName": "瑞士马特洪峰 · 里费尔湖", "enDesc": "Watch golden alpenglow mirror across still Riffelsee alpine water.", "zhDesc": "在如镜的里费尔湖畔，仰望金色日照金山。", "meta": "45.98° N · 7.66° E · 4,478 M", "card": "./assets_v19/pois/matterhorn.webp", "video": "./assets_v33/matterhorn_720p.mp4"}, {"id": "fuji", "cat": "mountain", "lat": 35.36, "lon": 138.73, "thumb": "./assets_v19/pois/fuji_t.webp", "full": "./assets_v19/pois/fuji.webp", "enCat": "Summit", "zhCat": "云海火山", "enName": "Mount Fuji", "zhName": "日本富士山", "enDesc": "Rise above a sea of golden dawn clouds around the snow-crowned cone.", "zhDesc": "穿出金色黎明云海，亲临白雪覆盖的火山锥。", "meta": "35.36° N · 138.73° E · 3,776 M", "card": "./assets_v19/pois/fuji.webp"}, {"id": "roraima", "cat": "wonder", "lat": 5.14, "lon": -60.76, "thumb": "./assets_v19/pois/roraima_t.webp", "full": "./assets_v19/pois/roraima.webp", "enCat": "Tepui", "zhCat": "天空秘境", "enName": "Mount Roraima", "zhName": "南美罗赖马山", "enDesc": "Stand atop sheer sandstone cliffs piercing morning jungle clouds.", "zhDesc": "跃上垂直矗立云海之上的南美远古桌面山。", "meta": "5.14° N · 60.76° W", "card": "./assets_v19/pois/roraima.webp"}, {"id": "tahiti", "cat": "ocean", "lat": -17.86, "lon": -149.25, "thumb": "./assets_v19/pois/tahiti_t.webp", "full": "./assets_v19/pois/tahiti.webp", "enCat": "Ocean", "zhCat": "巨浪礁岸", "enName": "Tahiti Teahupo'o", "zhName": "大溪地特阿胡波", "enDesc": "Face crystal curling Pacific swells framed by emerald volcanic peaks.", "zhDesc": "直面通透翡翠巨浪与云雾缭绕的热带火山峰。", "meta": "17.86° S · 149.25° W", "card": "./assets_v19/pois/tahiti.webp"}, {"id": "maasai", "cat": "wonder", "lat": -1.38, "lon": 35.02, "thumb": "./assets_v19/pois/maasai_t.webp", "full": "./assets_v19/pois/maasai.webp", "enCat": "Wildlife", "zhCat": "旷野奇观", "enName": "Maasai Mara", "zhName": "肯尼亚马赛马拉", "enDesc": "Hover at sunrise over the thunderous Mara River migration crossing.", "zhDesc": "黎明低空掠过马拉河，亲历壮阔生命大迁徙。", "meta": "1.38° S · 35.02° E", "card": "./assets_v19/pois/maasai.webp"}, {"id": "neptune", "cat": "ocean", "lat": -35.24, "lon": 136.07, "thumb": "./assets_v19/pois/neptune_t.webp", "full": "./assets_v33/neptune_poster.webp", "enCat": "Shark Dive", "zhCat": "近海潜游", "enName": "Neptune Islands", "zhName": "澳洲海王星群岛", "enDesc": "Float beneath sunlit South Australian beams as great whites glide past.", "zhDesc": "潜入澄澈蓝海光柱之间，近观大白鲨优雅巡游。", "meta": "35.24° S · 136.07° E", "card": "./assets_v33/neptune_poster.webp", "video": "./assets_v33/neptune_hook_720p.mp4"}, {"id": "antelope", "cat": "wonder", "lat": 36.86, "lon": -111.37, "thumb": "./assets_v19/pois/antelope_t.webp", "full": "./assets_v19/pois/antelope.webp", "enCat": "Canyon", "zhCat": "光影峡谷", "enName": "Upper Antelope Canyon", "zhName": "上羚羊峡谷", "enDesc": "Follow blazing vertical sunbeams through swirling amber sandstone.", "zhDesc": "穿行红砂岩狭缝峡谷，追逐从上方倾泻而下的金色光束。", "meta": "36.86° N · 111.37° W", "card": "./assets_v19/pois/antelope.webp"}, {"id": "shirakawago", "cat": "city", "lat": 36.26, "lon": 136.91, "thumb": "./assets_v19/pois/shirakawago_t.webp", "full": "./assets_v19/pois/shirakawago.webp", "enCat": "Village", "zhCat": "雪夜灯火", "enName": "Shirakawa-go", "zhName": "白川乡合掌造", "enDesc": "Walk quiet snowbound trails beneath warm-lit thatched gables at dusk.", "zhDesc": "踏入暮色蓝调里的皑皑雪村，看茅屋灯火初上。", "meta": "36.26° N · 136.91° E", "card": "./assets_v19/pois/shirakawago.webp"}, {"id": "coop", "cat": "mountain", "lat": 28.04, "lon": 86.99, "thumb": "./assets_v19/pois/coop_t.webp", "full": "./assets_v6/v16_friends_coop_poster.webp", "video": "./assets_v6/v16_friends_coop_8s_1080p.mp4?v=161", "enCat": "Together", "zhCat": "亲友同行", "enName": "Himalayan Ridge", "zhName": "喜马拉雅雪脊", "enDesc": "Bring real friends on mobile and pull each other up to the cloud sea.", "zhDesc": "拉上现实好友各自进场，在云海雪脊并肩前行。", "meta": "28.04° N · 86.99° E", "card": "./assets_v6/v16_friends_coop_poster.webp"}, {"id": "kilimanjaro", "cat": "mountain", "lat": -3.07, "lon": 37.36, "thumb": "./assets_v19/pois/kilimanjaro_t.webp", "full": "./assets_v19/pois/kilimanjaro.webp", "enCat": "Summit", "zhCat": "东非雪峰", "enName": "Mount Kilimanjaro", "zhName": "乞力马扎罗山", "enDesc": "Watch savanna mist clear beneath Africa's glowing near-equatorial glacier.", "zhDesc": "在东非草原晨雾与象群之上，仰望金色赤道雪顶。", "meta": "3.07° S · 37.36° E · 5,895 M", "card": "./assets_v19/pois/kilimanjaro.webp"}, {"id": "horseshoe", "cat": "wonder", "lat": 36.88, "lon": -111.51, "thumb": "./assets_v19/pois/horseshoe_t.webp", "full": "./assets_v19/pois/horseshoe.webp", "enCat": "Canyon", "zhCat": "赤红河曲", "enName": "Horseshoe Bend", "zhName": "美国马蹄湾", "enDesc": "Soar above the emerald Colorado River bending through fiery stone.", "zhDesc": "俯瞰翡翠色科罗拉多河在赤红峡谷中划出弧线。", "meta": "36.88° N · 111.51° W", "card": "./assets_v19/pois/horseshoe.webp"}, {"id": "colosseum", "cat": "city", "lat": 41.89, "lon": 12.49, "thumb": "./assets_v19/pois/colosseum_t.webp", "full": "./assets_v19/pois/colosseum.webp", "enCat": "Heritage", "zhCat": "历史遗迹", "enName": "Rome Colosseum", "zhName": "罗马斗兽场", "enDesc": "Stroll tranquil twilight cobblestones before glowing ancient arches.", "zhDesc": "在暮蓝夜幕下漫步空旷石街，近观近两千年石拱。", "meta": "41.89° N · 12.49° E", "card": "./assets_v19/pois/colosseum.webp"}, {"id": "petra", "cat": "wonder", "lat": 30.32, "lon": 35.45, "thumb": "./assets_v33/petra_t.webp", "full": "./assets_v33/petra_poster.webp", "enCat": "Wonder", "zhCat": "玫瑰古城", "enName": "Petra Treasury", "zhName": "约旦佩特拉", "enDesc": "Step out of the mile-long rose-sandstone gorge before Petra's Treasury facade.", "zhDesc": "走出高近百米、绵延一公里余的玫瑰砂岩峡谷，直面卡兹涅神殿。", "meta": "30.32° N · 35.45° E", "card": "./assets_v33/petra_poster.webp"}, {"id": "sipadan", "cat": "ocean", "lat": 4.12, "lon": 118.63, "thumb": "./assets_v19/pois/sipadan_t.webp", "full": "./assets_mocklife/sipadan.webp", "enCat": "Dive", "zhCat": "深蓝风暴", "enName": "Sipadan Vortex", "zhName": "诗巴丹梭鱼风暴", "enDesc": "Spin inside a cathedral swirl of silver barracudas beneath blue rays.", "zhDesc": "潜入数千条银色梭鱼围成的深蓝水下漩涡。", "meta": "4.12° N · 118.63° E", "card": "./assets_mocklife/sipadan.webp"}, {"id": "paris", "cat": "city", "lat": 48.86, "lon": 2.31, "thumb": "./assets_v19/pois/paris_t.webp", "full": "./assets_v19/pois/paris.webp", "enCat": "City", "zhCat": "暮色水岸", "enName": "Paris Seine", "zhName": "巴黎塞纳河畔", "enDesc": "Cross gilded Pont Alexandre III facing the rose-lit Eiffel silhouette.", "zhDesc": "漫步金色亚历山大三世桥，远眺晚霞中的铁塔。", "meta": "48.86° N · 2.31° E", "card": "./assets_v19/pois/paris.webp"}, {"id": "yosemite", "cat": "mountain", "lat": 37.72, "lon": -119.64, "thumb": "./assets_v19/pois/yosemite_t.webp", "full": "./assets_v19/pois/yosemite.webp", "enCat": "Valley", "zhCat": "花岗岩谷", "enName": "Yosemite El Capitan", "zhName": "优胜美地酋长岩", "enDesc": "Pause beside mirrored valley pines beneath amber granite monoliths.", "zhDesc": "在倒映松林的河谷边，仰望夕阳点燃的酋长岩。", "meta": "37.72° N · 119.64° W", "card": "./assets_v19/pois/yosemite.webp"}, {"id": "neko", "cat": "ocean", "lat": -64.84, "lon": -62.53, "thumb": "./assets_v33/neko_t.webp", "full": "./assets_mocklife/neko.webp", "enCat": "Polar", "zhCat": "极地冰湾", "enName": "Neko Harbour", "zhName": "南极尼科港", "enDesc": "Stand quietly before sculpted blue icebergs and penguins in a calm Antarctic bay.", "zhDesc": "站在静谧的南极冰川海湾，看蓝冰山与企鹅掠过海面。", "meta": "64.84° S · 62.53° W", "card": "./assets_mocklife/neko.webp"}, {"id": "torii", "cat": "city", "lat": 34.97, "lon": 135.77, "thumb": "./assets_v19/pois/torii_t.webp", "full": "./assets_v19/pois/torii.webp", "enCat": "Trail", "zhCat": "林间古道", "enName": "Senbon Torii", "zhName": "京都千本鸟居", "enDesc": "Walk quiet dawn sunbeams inside Kyoto's endless vermilion corridor.", "zhDesc": "穿过清晨阳光洒落的朱红鸟居隧道与古杉林。", "meta": "34.97° N · 135.77° E", "card": "./assets_v19/pois/torii.webp"}, {"id": "london", "cat": "city", "lat": 51.51, "lon": -0.08, "thumb": "./assets_v19/pois/london_t.webp", "full": "./assets_v19/pois/london.webp", "enCat": "City", "zhCat": "泰晤士暮色", "enName": "London Tower Bridge", "zhName": "伦敦塔桥", "enDesc": "Wander calm blue-hour riverfront views across glowing Gothic Revival towers.", "zhDesc": "沿泰晤士河静赏暮色灯火点亮的新哥特式双塔。", "meta": "51.51° N · 0.08° W", "card": "./assets_v19/pois/london.webp"}, {"id": "teide", "cat": "mountain", "lat": 28.27, "lon": -16.64, "thumb": "./assets_v19/pois/teide_t.webp", "full": "./assets_v19/pois/teide.webp", "enCat": "Volcano", "zhCat": "星空云海", "enName": "Mount Teide", "zhName": "西班牙泰德峰", "enDesc": "Watch first stars emerge over Atlantic cloud seas from volcanic ridges.", "zhDesc": "在大西洋银色云海之上，静看暮色火山与初星。", "meta": "28.27° N · 16.64° W · 3,715 M", "card": "./assets_v19/pois/teide.webp"}, {"id": "titanic", "cat": "ocean", "lat": 41.73, "lon": -49.95, "thumb": "./assets_v19/pois/titanic_t.webp", "full": "./assets_mocklife/titanic.webp", "enCat": "Abyss", "zhCat": "深海探秘", "enName": "RMS Titanic Wreck", "zhName": "泰坦尼克号深海", "enDesc": "Descend 3,800 m into North Atlantic darkness toward the storied bow.", "zhDesc": "下潜三千八百米幽蓝深海，探访传奇船首遗迹。", "meta": "41.73° N · 49.95° W · −3,800 M", "card": "./assets_mocklife/titanic.webp"}, {"id": "shenzhen", "cat": "city", "lat": 22.52, "lon": 113.95, "thumb": "./assets_v19/pois/shenzhen_t.webp", "full": "./assets_v19/pois/shenzhen.webp", "enCat": "Skyline", "zhCat": "都市天际", "enName": "Shenzhen Bay", "zhName": "深圳湾天际线", "enDesc": "Glide across sleek mirrored glass towers glowing at coastal dusk.", "zhDesc": "在华灯初上的深圳湾畔，掠过现代玻璃天际线。", "meta": "22.52° N · 113.95° E", "card": "./assets_v19/pois/shenzhen.webp"}, {"id": "berlin", "cat": "city", "lat": 52.52, "lon": 13.38, "thumb": "./assets_v19/pois/berlin_t.webp", "full": "./assets_v19/pois/berlin.webp", "enCat": "Heritage", "zhCat": "城市广场", "enName": "Brandenburg Gate", "zhName": "柏林勃兰登堡门", "enDesc": "Walk quiet golden dusk granite across Europe's timeless neoclassical gate.", "zhDesc": "在金色暮光中走进静谧开阔的柏林历史广场。", "meta": "52.52° N · 13.38° E", "card": "./assets_v19/pois/berlin.webp"}, {"id": "lofoten", "cat": "wonder", "lat": 67.93, "lon": 13.09, "thumb": "./assets_v19/pois/lofoten_t.webp", "full": "./assets_mocklife/lofoten.webp", "enCat": "Fjord", "zhCat": "极北峡湾", "enName": "Reine, Lofoten", "zhName": "挪威罗弗敦群岛", "enDesc": "Wander red fishing cabins nestled below jagged Arctic granite peaks in Reine.", "zhDesc": "漫步北极圈内雷讷渔村，仰望花岗岩尖峰与清冽峡湾。", "meta": "67.93° N · 13.09° E", "card": "./assets_mocklife/lofoten.webp"}, {"id": "sf", "cat": "city", "lat": 37.8, "lon": -122.41, "thumb": "./assets_v19/pois/sf_t.webp", "full": "./assets_v19/pois/sf.webp", "enCat": "Coast", "zhCat": "湾区雾霭", "enName": "Coit Tower SF", "zhName": "旧金山科伊特塔", "enDesc": "Catch golden Bay Bridge sunlight drifting beneath Pacific sea fog.", "zhDesc": "在太平洋薄雾与金色阳光里远望海湾大桥。", "meta": "37.80° N · 122.41° W", "card": "./assets_v19/pois/sf.webp"}, {"id": "kamakura", "cat": "city", "lat": 35.31, "lon": 139.5, "thumb": "./assets_v19/pois/kamakura_t.webp", "full": "./assets_v19/pois/kamakura.webp", "enCat": "Coast", "zhCat": "海岸铁道", "enName": "Kamakura Crossing", "zhName": "镰仓高校前道口", "enDesc": "Pause beside shimmering Sagami Bay as the green seaside tram rolls by.", "zhDesc": "听海浪拍岸，看复古电车驶过金色相模湾道口。", "meta": "35.31° N · 139.50° E", "card": "./assets_v19/pois/kamakura.webp"}, {"id": "gasadalur", "cat": "wonder", "lat": 62.11, "lon": -7.44, "thumb": "./assets_v19/pois/gasadalur_t.webp", "full": "./assets_mocklife/gasadalur.webp", "enCat": "Cliff", "zhCat": "入海瀑布", "enName": "Gásadalur", "zhName": "法罗加萨达鲁尔", "enDesc": "Stand on emerald cliffs watching a waterfall drop into the Atlantic.", "zhDesc": "伫立翠绿海崖边，看瀑布直落北大西洋。", "meta": "62.11° N · 7.44° W", "card": "./assets_mocklife/gasadalur.webp"}, {"id": "chamonix", "cat": "mountain", "lat": 45.92, "lon": 6.87, "thumb": "./assets_v19/pois/chamonix_t.webp", "full": "./assets_mocklife/chamonix.webp", "enCat": "Alpine", "zhCat": "阿尔卑斯", "enName": "Chamonix Mont Blanc", "zhName": "夏蒙尼勃朗峰", "enDesc": "Breathe crisp glacier air sweeping across high French Alpine meadows.", "zhDesc": "置身勃朗峰下，俯瞰冰川与绵延翠绿山谷。", "meta": "45.92° N · 6.87° E", "card": "./assets_mocklife/chamonix.webp"}, {"id": "dunhuang", "cat": "wonder", "lat": 40.09, "lon": 94.67, "thumb": "./assets_v19/pois/dunhuang_t.webp", "full": "./assets_mocklife/dunhuang.webp", "enCat": "Desert", "zhCat": "大漠孤烟", "enName": "Dunhuang Dunes", "zhName": "敦煌鸣沙山", "enDesc": "Trace Silk Road crests curving down around serene crescent oasis water.", "zhDesc": "沿丝路沙脊蜿蜒而行，遥望大漠月牙绿洲。", "meta": "40.09° N · 94.67° E", "card": "./assets_mocklife/dunhuang.webp"}, {"id": "hongkong", "cat": "city", "lat": 22.28, "lon": 114.15, "thumb": "./assets_v19/pois/hongkong_t.webp", "full": "./assets_mocklife/hongkong.webp", "enCat": "Night", "zhCat": "维港夜景", "enName": "Victoria Peak", "zhName": "香港太平山顶", "enDesc": "Look down over glittering harbor towers glowing deep into night.", "zhDesc": "立于太平山巅，俯瞰维多利亚港璀璨夜色。", "meta": "22.28° N · 114.15° E", "card": "./assets_mocklife/hongkong.webp"}, {"id": "kyoto", "cat": "city", "lat": 35.03, "lon": 135.77, "thumb": "./assets_v19/pois/kyoto_t.webp", "full": "./assets_mocklife/kyoto.webp", "enCat": "Garden", "zhCat": "古木庭院", "enName": "Kyoto Timber Paths", "zhName": "京都古寺庭院", "enDesc": "Slow down beneath sunlit cedar eaves and quiet white gravel paths.", "zhDesc": "在古朴木构飞檐与白砂松影间放慢脚步。", "meta": "35.03° N · 135.77° E", "card": "./assets_mocklife/kyoto.webp"}, {"id": "venice", "cat": "city", "lat": 45.43, "lon": 12.34, "thumb": "./assets_v19/pois/venice_t.webp", "full": "./assets_mocklife/venice.webp", "enCat": "Canal", "zhCat": "水城暮光", "enName": "Venice San Marco", "zhName": "威尼斯圣马可", "enDesc": "Stroll stone squares reflected in deep twilight lagoon blue.", "zhDesc": "穿过暮色倒映的石砌广场，感受水城静谧蓝调。", "meta": "45.43° N · 12.34° E", "card": "./assets_mocklife/venice.webp"}];
     /* ------------------------------------------------------------
        1. Flush Top Bar + Scroll-Driven Brand Handoff
        ------------------------------------------------------------ */
@@ -2181,16 +2207,31 @@
         return { resize, project, setView, setAccent };
       }
 
-      const PIN_SHORT_ZH = { everest: '珠峰', orcas: '虎鲸峡湾', dolomites: '多洛米蒂', coop: '雪脊结组', fuji: '富士山' };
+      const PIN_SHORT_ZH = {
+        dolomites: '多洛米蒂', everest: '珠峰', orcas: '斯凯尔沃伊', maldives: '马尔代夫',
+        matterhorn: '马特洪峰', fuji: '富士山', roraima: '罗赖马山', tahiti: '大溪地',
+        maasai: '马赛马拉', neptune: '海王星群岛', antelope: '羚羊峡谷', shirakawago: '白川乡',
+        coop: '协作登顶', kilimanjaro: '乞力马扎罗', horseshoe: '马蹄湾', colosseum: '斗兽场',
+        petra: '佩特拉', sipadan: '诗巴丹', paris: '巴黎', yosemite: '优胜美地',
+        neko: '尼科港', torii: '千本鸟居', london: '伦敦塔桥', teide: '泰德峰',
+        titanic: '泰坦尼克', shenzhen: '深圳湾', berlin: '勃兰登堡门', lofoten: '罗弗敦',
+        sf: '旧金山', kamakura: '镰仓道口', gasadalur: '加萨达鲁尔', chamonix: '夏蒙尼',
+        dunhuang: '敦煌', hongkong: '香港维港', kyoto: '京都', venice: '威尼斯'
+      };
       const PIN_SHORT_EN = {
-        dolomites: 'Dolomites', matterhorn: 'Matterhorn', venice: 'Venice', everest: 'Everest',
-        orcas: 'Orcas', lofoten: 'Lofoten', coop: 'Co-Climb', fuji: 'Mt. Fuji', kyoto: 'Kyoto',
-        yosemite: 'Yosemite', horseshoe: 'Horseshoe', maldives: 'Maldives', petra: 'Petra',
-        dunhuang: 'Dunhuang', shenzhen: 'Shenzhen', roraima: 'Roraima', kilimanjaro: 'Kilimanjaro'
+        dolomites: 'Dolomites', everest: 'Everest', orcas: 'Orcas', maldives: 'Maldives',
+        matterhorn: 'Matterhorn', fuji: 'Mt. Fuji', roraima: 'Roraima', tahiti: 'Tahiti',
+        maasai: 'Maasai Mara', neptune: 'Neptune', antelope: 'Antelope', shirakawago: 'Shirakawa',
+        coop: 'Co-Climb', kilimanjaro: 'Kilimanjaro', horseshoe: 'Horseshoe', colosseum: 'Colosseum',
+        petra: 'Petra', sipadan: 'Sipadan', paris: 'Paris', yosemite: 'Yosemite',
+        neko: 'Neko Bay', torii: 'Torii', london: 'Tower Bridge', teide: 'Mt. Teide',
+        titanic: 'Titanic', shenzhen: 'Shenzhen', berlin: 'Berlin', lofoten: 'Lofoten',
+        sf: 'San Francisco', kamakura: 'Kamakura', gasadalur: 'Gásadalur', chamonix: 'Chamonix',
+        dunhuang: 'Dunhuang', hongkong: 'Hong Kong', kyoto: 'Kyoto', venice: 'Venice'
       };
       function pinShortLabel(p, zh) {
-        if (zh) return PIN_SHORT_ZH[p.id] || p.zhName.slice(0, 5);
-        return PIN_SHORT_EN[p.id] || p.enName.split(' ')[0];
+        if (zh) return PIN_SHORT_ZH[p.id] || p.zhName;
+        return PIN_SHORT_EN[p.id] || p.enName;
       }
 
       function skyGlowColor(p) {
@@ -2209,8 +2250,8 @@
           const dot = document.createElement('div'); dot.className = 'v32-pin-dot';
           const lbl = document.createElement('div'); lbl.className = 'v32-pin-lbl' + (isGold ? ' is-gold' : '');
           lbl.textContent = pinShortLabel(p, initZh);
-          lbl.addEventListener('click', (e) => { e.stopPropagation(); if (totalMove < 7) onPinFly(poiIdx); });
-          dot.addEventListener('click', (e) => { e.stopPropagation(); if (totalMove < 7) onPinFly(poiIdx); });
+          lbl.addEventListener('click', (e) => { e.stopPropagation(); });
+          dot.addEventListener('click', (e) => { e.stopPropagation(); });
           wrap.appendChild(lbl); wrap.appendChild(dot);
           pinLayer.appendChild(wrap);
           return { poiIdx, wrap, dot, lbl, isVid: Boolean(p.video) };
@@ -2254,11 +2295,21 @@
         box.addEventListener('pointercancel', finish);
         pins.forEach((p) => { p.wrap.dataset.poi = String(p.poiIdx); });
 
+        const extraWrap = document.createElement('div'); extraWrap.className = 'v32-pin'; extraWrap.style.opacity = '0';
+        const extraDot = document.createElement('div'); extraDot.className = 'v32-pin-dot is-act';
+        const extraLbl = document.createElement('div'); extraLbl.className = 'v32-pin-lbl' + (isGold ? ' is-gold' : '');
+        extraLbl.addEventListener('click', (e) => { e.stopPropagation(); });
+        extraDot.addEventListener('click', (e) => { e.stopPropagation(); });
+        extraWrap.appendChild(extraLbl); extraWrap.appendChild(extraDot);
+        pinLayer.appendChild(extraWrap);
+
         const updatePins = (bw, bh, focusIdx) => {
+          let curatedActive = false;
           pins.forEach((pin) => {
             const p = POIS[pin.poiIdx];
             const pr = earth.project(p.lat, p.lon, bw, bh);
             const isAct = pin.poiIdx === focusIdx;
+            if (isAct) curatedActive = true;
             const vis = Math.max(0, Math.min(1, (pr.dV - 0.03) / 0.18));
             pin.wrap.style.left = `${pr.x.toFixed(1)}px`;
             pin.wrap.style.top = `${pr.y.toFixed(1)}px`;
@@ -2271,9 +2322,29 @@
             pin.dot.style.pointerEvents = (vis > 0.22 || isAct) ? 'auto' : 'none';
             pin.lbl.style.pointerEvents = (vis > 0.22 || isAct) ? 'auto' : 'none';
           });
+          if (!curatedActive && focusIdx >= 0 && POIS[focusIdx]) {
+            const p = POIS[focusIdx];
+            const pr = earth.project(p.lat, p.lon, bw, bh);
+            const zhNow = window.LivTwoI18n.getLang() === 'zh';
+            extraWrap.dataset.poi = String(focusIdx);
+            extraLbl.textContent = pinShortLabel(p, zhNow);
+            extraWrap.style.left = `${pr.x.toFixed(1)}px`;
+            extraWrap.style.top = `${pr.y.toFixed(1)}px`;
+            extraWrap.style.opacity = pr.dV > 0.08 ? '1' : '0';
+            extraWrap.style.zIndex = '15';
+            extraDot.className = 'v32-pin-dot ' + (isGold ? 'is-gold-act' : 'is-act');
+            extraDot.style.pointerEvents = pr.dV > 0.08 ? 'auto' : 'none';
+            extraLbl.style.pointerEvents = pr.dV > 0.08 ? 'auto' : 'none';
+          } else {
+            extraWrap.style.opacity = '0';
+            extraDot.style.pointerEvents = 'none';
+            extraLbl.style.pointerEvents = 'none';
+          }
         };
         const updatePinLang = (zh) => {
           pins.forEach((pin) => { pin.lbl.textContent = pinShortLabel(POIS[pin.poiIdx], zh); });
+          const curIdx = Number(extraWrap.dataset.poi || -1);
+          if (curIdx >= 0 && POIS[curIdx]) extraLbl.textContent = pinShortLabel(POIS[curIdx], zh);
         };
         return { isDragging: () => dragging, updatePins, updatePinLang };
       }
@@ -2290,7 +2361,7 @@
         mood: 0.08, tint: '#dcebff', ocean: '#092a5c', landGain: 1.08, cloudAlpha: 0.34, atmoAlpha: 0.74, atmoCol: [0.36, 0.68, 1.0], accent: '#5aaeff'
       });
 
-      let focusIdx = Math.max(0, POIS.findIndex(p => p.id === 'orcas'));
+      let focusIdx = Math.max(0, POIS.findIndex(p => p.id === 'everest'));
       let curLon = POIS[focusIdx].lon, targetLon = curLon, curLat = POIS[focusIdx].lat, targetLat = curLat;
       let velLon = 0, velLat = 0, useA = true, tok = 0, visible = true, lastDir = 1, activeAnim = null;
 
@@ -2339,15 +2410,20 @@
 
       let prevIdx = -1;
       const syncUI = (dir = 1) => {
-        const p = POIS[focusIdx], zh = window.LivTwoI18n.getLang() === 'zh';
-        const _mt = document.getElementById('gf-mode-tag'); if (_mt) _mt.textContent = zh ? 'LivTwo · 36 处真实坐标' : 'LivTwo · 36 Real Coordinates';
-        const _dc = document.getElementById('drag-cue'); if (_dc) _dc.textContent = zh ? '拖动真实地球旋转切景 · 点击画面预览大图' : 'Drag real Earth to rotate · Tap scene to preview';
-        const _bg = document.getElementById('bg-film'); if (_bg) _bg.setAttribute('aria-label', zh ? '点击预览当前场景大图' : 'Tap to preview current scene');
-        const _pb = document.getElementById('prev-btn'); if (_pb) _pb.setAttribute('aria-label', zh ? '上一个地点' : 'Previous destination');
-        const _nb = document.getElementById('next-btn'); if (_nb) _nb.setAttribute('aria-label', zh ? '下一个地点' : 'Next destination');
+        const p = POIS[focusIdx], zh = window.LivTwoI18n.getLang() === 'zh', gd = window.LivTwoI18n.getDict().globe, pd = window.LivTwoI18n.getDict().people;
+        const _mt = document.getElementById('gf-mode-tag'); if (_mt) _mt.textContent = gd.modeTag;
+        const _dc = document.getElementById('drag-cue'); if (_dc) _dc.textContent = gd.dragCue;
+        const _bg = document.getElementById('bg-film'); if (_bg) _bg.setAttribute('aria-label', gd.bgAria);
+        const _pb = document.getElementById('prev-btn'); if (_pb) _pb.setAttribute('aria-label', gd.prevAria);
+        const _nb = document.getElementById('next-btn'); if (_nb) _nb.setAttribute('aria-label', gd.nextAria);
+        const _gl = document.getElementById('globe-gl'); if (_gl) _gl.setAttribute('aria-label', gd.globeAria);
+        const _v1 = document.getElementById('ppl-vid-1'); if (_v1) _v1.setAttribute('aria-label', pd.vid1Aria);
+        const _v2 = document.getElementById('ppl-vid-2'); if (_v2) _v2.setAttribute('aria-label', pd.vid2Aria);
+        const _i1 = document.getElementById('ppl-img-1'); if (_i1) _i1.alt = pd.img1Alt;
+        const _i2 = document.getElementById('ppl-img-2'); if (_i2) _i2.alt = pd.img2Alt;
         document.getElementById('gf-idx').textContent = `${String(focusIdx + 1).padStart(2, '0')} / ${String(POIS.length).padStart(2, '0')}`;
         document.getElementById('gf-cat').textContent = zh ? p.zhCat : p.enCat;
-        const _lv = document.getElementById('gf-live'); _lv.textContent = zh ? '1080P 实景' : '1080P FILM'; _lv.hidden = !p.video;
+        const _lv = document.getElementById('gf-live'); _lv.textContent = gd.liveTag; _lv.hidden = !p.video;
         document.getElementById('gf-coords').textContent = p.meta;
         const h2 = document.getElementById('gf-title');
         h2.style.transform = `translateY(${dir >= 0 ? '8px' : '-8px'})`; h2.style.opacity = '0.5';
@@ -2389,9 +2465,7 @@
         syncUI(d);
       };
       const step = (d) => {
-        const ci = CURATED.indexOf(focusIdx);
-        if (ci >= 0) selectPoi(CURATED[(ci + d + CURATED.length) % CURATED.length]);
-        else selectPoi(focusIdx + d);
+        selectPoi(focusIdx + d);
       };
       const _ensureLoader = typeof tLoader !== 'undefined' ? tLoader : new THREE.TextureLoader();
 
@@ -2468,7 +2542,7 @@
         document.getElementById('dv-title').textContent = zh ? p.zhName : p.enName;
         document.getElementById('dv-desc').textContent = zh ? p.zhDesc : p.enDesc;
         document.getElementById('dv-live').hidden = !p.video;
-        dvImg.src = p.full;
+        dvImg.src = p.full; dvImg.alt = zh ? p.zhName : p.enName;
         if (p.video) { dvVid.poster = p.full; dvVid.src = p.video; dvVid.hidden = false; dvVid.play().catch(() => {}); }
         else { dvVid.pause(); dvVid.removeAttribute('src'); dvVid.hidden = true; }
       };
@@ -2478,16 +2552,38 @@
         diving = true; diveDir = 1; diveT = 0;
         stage.classList.add('is-diving'); document.body.classList.add('is-diving'); cloudOverlay.classList.add('is-active');
       };
-      const exitDive = () => {
-        if (!diveOpen && !diving) return;
+      const exitDive = (jumpToBeta = false) => {
+        if ((!diveOpen && !diving) || (diving && diveDir === -1)) return;
+        if (jumpToBeta) {
+          document.body.style.overflow = '';
+          dvVid.pause(); diveView.classList.remove('is-open'); diveView.hidden = true; diveOpen = false;
+          stage.classList.remove('is-diving'); document.body.classList.remove('is-diving');
+          diving = false; cloudOverlay.classList.remove('is-active');
+          document.getElementById('beta')?.scrollIntoView({ behavior: 'smooth' });
+          return;
+        }
         diveDir = -1; diving = true; diveT = 0; cloudOverlay.classList.add('is-active');
       };
-      document.getElementById('dv-back').addEventListener('click', exitDive);
-      document.getElementById('dv-cta').addEventListener('click', exitDive);
+      document.getElementById('dv-back').addEventListener('click', () => exitDive(false));
+      document.getElementById('dv-cta').addEventListener('click', (e) => {
+        e.preventDefault();
+        const p = POIS[focusIdx];
+        window.__livtwoPendingPlace = { zh: p.zhName, en: p.enName };
+        window.dispatchEvent(new CustomEvent('livtwo:placepick'));
+        exitDive(true);
+      });
       document.getElementById('dv-prev').addEventListener('click', () => { step(-1); fillDiveCard(focusIdx); });
       document.getElementById('dv-next').addEventListener('click', () => { step(1); fillDiveCard(focusIdx); });
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && diveOpen) exitDive();
+        const tag = (e.target && e.target.tagName) || '';
+        const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || Boolean(e.target && e.target.isContentEditable);
+        if (e.key === 'Escape' && diveOpen) { exitDive(false); return; }
+        if (isTyping) return;
+        if (diveOpen && diveDir !== -1) {
+          if (e.key === 'ArrowLeft') { step(-1); fillDiveCard(focusIdx); }
+          if (e.key === 'ArrowRight') { step(1); fillDiveCard(focusIdx); }
+          return;
+        }
         if (!diving && !diveOpen && e.key === 'ArrowLeft') step(-1);
         if (!diving && !diveOpen && e.key === 'ArrowRight') step(1);
       });
@@ -2512,7 +2608,7 @@
             cloudMatGL.uniforms.uAperture.value = Math.max(0, (k - 0.32) * 0.32);
             if (t >= 0.56 && !diveOpen) {
               diveOpen = true; diveView.hidden = false;
-              requestAnimationFrame(() => diveView.classList.add('is-open'));
+              diveView.classList.add('is-open'); void diveView.offsetWidth; document.getElementById('dv-back')?.focus({ preventScroll: true }); setTimeout(() => { if (diveOpen) document.getElementById('dv-back')?.focus({ preventScroll: true }); }, 120);
               document.body.style.overflow = 'hidden';
             }
           } else {
@@ -2528,7 +2624,7 @@
           if (t >= 0.35 && diveOpen) {
             dvVid.pause(); diveView.classList.remove('is-open');
             stage.classList.remove('is-diving'); document.body.classList.remove('is-diving');
-            diveView.hidden = true; diveOpen = false; document.body.style.overflow = '';
+            diveView.hidden = true; diveOpen = false; document.body.style.overflow = ''; bgFilm?.focus({ preventScroll: true });
           }
           const ec = 1 - Math.pow(1 - t, 3);
           cloudMatGL.uniforms.uDive.value = 1 - t;
@@ -2546,11 +2642,12 @@
         syncUI(1);
         window.__v32Diving = true;
         launchDive(idx);
-        setTimeout(() => { window.__v32Diving = false; }, 900);
+        setTimeout(() => { window.__v32Diving = false; }, 1550);
       };
       document.getElementById('prev-btn').addEventListener('click', (e) => { e.stopPropagation(); step(-1); });
       document.getElementById('next-btn').addEventListener('click', (e) => { e.stopPropagation(); step(1); });
       bgFilm.addEventListener('click', () => { if (!diving && !diveOpen) fly(focusIdx); });
+      bgFilm.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !diving && !diveOpen) { e.preventDefault(); fly(focusIdx); } });
 
       const pickNearest = () => {
         let best = focusIdx, bestD = 999;
@@ -2584,7 +2681,7 @@
 
       let dims = earth.resize(box);
       window.addEventListener('resize', () => { dims = earth.resize(box); }, { passive: true });
-      if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+      if ('IntersectionObserver' in window) { new IntersectionObserver(es => { visible = es[0].isIntersecting; if (!visible) { vidA.pause(); vidB.pause(); } else { const av = useA ? vidA : vidB; if (POIS[focusIdx]?.video && av.src) av.play().catch(() => {}); } }, { threshold: 0.05 }).observe(stage); const ppl = document.getElementById('people'); if (ppl) new IntersectionObserver(es => { const on = es[0].isIntersecting; ppl.querySelectorAll('video').forEach(v => on ? v.play().catch(() => {}) : v.pause()); }, { threshold: 0.05 }).observe(ppl); }
       syncUI(1);
 
       let prev = performance.now(), sheenT = 0;
@@ -2618,7 +2715,7 @@
       const bApply = document.getElementById('bmode-apply'), bRedeem = document.getElementById('bmode-redeem');
       const applyRow = document.getElementById('apply-row'), redeemRow = document.getElementById('redeem-row');
       const orgWrap = document.getElementById('org-wrap'), partnerToggle = document.getElementById('partner-toggle');
-      const emailInput = document.getElementById('waitlist-email'), codeInput = document.getElementById('invite-code-input');
+      const emailInput = document.getElementById('waitlist-email'), codeInput = document.getElementById('invite-code-input'), orgInput = document.getElementById('waitlist-org');
       const redeemBtn = document.getElementById('redeem-btn'), statusEl = document.getElementById('waitlist-status');
       const syncMode = () => {
         bApply.setAttribute('aria-pressed', mode === 'apply' ? 'true' : 'false');
@@ -2640,8 +2737,9 @@
         statusEl.textContent = lastState.msg(b);
       };
       window.addEventListener('livtwo:langchange', renderMsg);
+      window.addEventListener('livtwo:placepick', () => { const pp = window.__livtwoPendingPlace; if (pp) { mode = 'apply'; syncMode(); lastState = { err: false, msg: () => (window.LivTwoI18n.getLang() === 'zh' ? `已记住意向地点：「${pp.zh}」，填完邮箱即可一并记录。` : `Saved interest: "${pp.en}" — enter your email below to note it.`) }; renderMsg(); } });
       partnerToggle.addEventListener('click', () => { isPartnerMode = !isPartnerMode; mode = 'apply'; syncMode(); renderMsg(); });
-      if (/MicroMessenger/i.test(ua)) document.getElementById('wechat-notice')?.classList.add('is-visible');
+      if (/Android/i.test(ua) && /(MicroMessenger|BytedanceWebview|aweme|xhs|QQ\/|Instagram|FBAN|FBAV)/i.test(ua)) document.getElementById('wechat-notice')?.classList.add('is-visible');
       redeemBtn.addEventListener('click', () => {
         const code = (codeInput.value || '').trim().toUpperCase();
         if (code.length < 4) { lastState = { err: true, msg: (b) => b.errCode }; renderMsg(); codeInput.focus(); return; }
@@ -2652,7 +2750,9 @@
         if (mode === 'redeem') { redeemBtn.click(); return; }
         const email = (emailInput.value || '').trim();
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { lastState = { err: true, msg: (b) => b.errEmail }; renderMsg(); emailInput.focus(); return; }
-        lastState = { err: false, msg: (b) => b.okPreview(email, selectedPlatform === 'ios' ? 'iOS TestFlight' : 'Android APK') };
+        const orgNote = (orgInput?.value || '').trim();
+        const placeObj = window.__livtwoPendingPlace;
+        lastState = { err: false, msg: (b) => b.okPreview(email, selectedPlatform === 'ios' ? 'iOS TestFlight' : 'Android APK', orgNote, placeObj ? (window.LivTwoI18n.getLang() === 'zh' ? placeObj.zh : placeObj.en) : '') };
         renderMsg();
       });
     })();
